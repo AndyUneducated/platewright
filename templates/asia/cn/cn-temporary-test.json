@@ -1,0 +1,339 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-temporary-test",
+  "names": {
+    "en": "China · Temporary plate for test vehicles",
+    "zh": "中国 · 试验车临时行驶车号牌"
+  },
+  "country": "CN",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "H L NNNN 试",
+    "sample": "京 A 0000 试",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 4 digits + 试 (test) or 超 (oversize vehicle)",
+      "zh": "省份简称 + 发牌机关字母 + 4 位数字 + “试”（特型车为“超”）"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0000",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "试",
+        "sample": "试",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "Gidole with a stroke stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Size (220 x 140 mm), wording and layout follow GA 36-2018 (figures 17 and B.20); positions are measured from the picture because it carries no dimensions. The fine background pattern and the horse-drawn carriage are simplified original drawings. The brown print marks test vehicles; plates for oversize vehicles are the same with 超. The two legends that limit the area are hidden parts.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#FBF4F0"
+      },
+      {
+        "id": "pattern",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 5.5,
+        "y": 4,
+        "width": 209,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          209,
+          132
+        ],
+        "markup": "<defs><path id=\"r\" d=\"M1.6 1.6l1.8 1.8m4.2 0l1.8-1.8M1.6 9.4l1.8-1.8m4.2 0l1.8 1.8M3.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M5.5 0v2m0 7v2M0 5.5h2m7 0h2M12.6 1.6l1.8 1.8m4.2 0l1.8-1.8M12.6 9.4l1.8-1.8m4.2 0l1.8 1.8M14.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M16.5 0v2m0 7v2M11 5.5h2m7 0h2M23.6 1.6l1.8 1.8m4.2 0l1.8-1.8M23.6 9.4l1.8-1.8m4.2 0l1.8 1.8M25.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M27.5 0v2m0 7v2M22 5.5h2m7 0h2M34.6 1.6l1.8 1.8m4.2 0l1.8-1.8M34.6 9.4l1.8-1.8m4.2 0l1.8 1.8M36.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M38.5 0v2m0 7v2M33 5.5h2m7 0h2M45.6 1.6l1.8 1.8m4.2 0l1.8-1.8M45.6 9.4l1.8-1.8m4.2 0l1.8 1.8M47.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M49.5 0v2m0 7v2M44 5.5h2m7 0h2M56.6 1.6l1.8 1.8m4.2 0l1.8-1.8M56.6 9.4l1.8-1.8m4.2 0l1.8 1.8M58.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M60.5 0v2m0 7v2M55 5.5h2m7 0h2M67.6 1.6l1.8 1.8m4.2 0l1.8-1.8M67.6 9.4l1.8-1.8m4.2 0l1.8 1.8M69.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M71.5 0v2m0 7v2M66 5.5h2m7 0h2M78.6 1.6l1.8 1.8m4.2 0l1.8-1.8M78.6 9.4l1.8-1.8m4.2 0l1.8 1.8M80.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M82.5 0v2m0 7v2M77 5.5h2m7 0h2M89.6 1.6l1.8 1.8m4.2 0l1.8-1.8M89.6 9.4l1.8-1.8m4.2 0l1.8 1.8M91.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M93.5 0v2m0 7v2M88 5.5h2m7 0h2M100.6 1.6l1.8 1.8m4.2 0l1.8-1.8M100.6 9.4l1.8-1.8m4.2 0l1.8 1.8M102.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M104.5 0v2m0 7v2M99 5.5h2m7 0h2M111.6 1.6l1.8 1.8m4.2 0l1.8-1.8M111.6 9.4l1.8-1.8m4.2 0l1.8 1.8M113.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M115.5 0v2m0 7v2M110 5.5h2m7 0h2M122.6 1.6l1.8 1.8m4.2 0l1.8-1.8M122.6 9.4l1.8-1.8m4.2 0l1.8 1.8M124.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M126.5 0v2m0 7v2M121 5.5h2m7 0h2M133.6 1.6l1.8 1.8m4.2 0l1.8-1.8M133.6 9.4l1.8-1.8m4.2 0l1.8 1.8M135.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M137.5 0v2m0 7v2M132 5.5h2m7 0h2M144.6 1.6l1.8 1.8m4.2 0l1.8-1.8M144.6 9.4l1.8-1.8m4.2 0l1.8 1.8M146.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M148.5 0v2m0 7v2M143 5.5h2m7 0h2M155.6 1.6l1.8 1.8m4.2 0l1.8-1.8M155.6 9.4l1.8-1.8m4.2 0l1.8 1.8M157.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M159.5 0v2m0 7v2M154 5.5h2m7 0h2M166.6 1.6l1.8 1.8m4.2 0l1.8-1.8M166.6 9.4l1.8-1.8m4.2 0l1.8 1.8M168.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M170.5 0v2m0 7v2M165 5.5h2m7 0h2M177.6 1.6l1.8 1.8m4.2 0l1.8-1.8M177.6 9.4l1.8-1.8m4.2 0l1.8 1.8M179.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M181.5 0v2m0 7v2M176 5.5h2m7 0h2M188.6 1.6l1.8 1.8m4.2 0l1.8-1.8M188.6 9.4l1.8-1.8m4.2 0l1.8 1.8M190.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M192.5 0v2m0 7v2M187 5.5h2m7 0h2M199.6 1.6l1.8 1.8m4.2 0l1.8-1.8M199.6 9.4l1.8-1.8m4.2 0l1.8 1.8M201.8 5.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M203.5 0v2m0 7v2M198 5.5h2m7 0h2\"/></defs><g fill=\"none\" stroke=\"#D9B9A6\" stroke-width=\"0.7\"><use href=\"#r\" y=\"0\"/><use href=\"#r\" y=\"11\"/><use href=\"#r\" y=\"22\"/><use href=\"#r\" y=\"33\"/><use href=\"#r\" y=\"44\"/><use href=\"#r\" y=\"55\"/><use href=\"#r\" y=\"66\"/><use href=\"#r\" y=\"77\"/><use href=\"#r\" y=\"88\"/><use href=\"#r\" y=\"99\"/><use href=\"#r\" y=\"110\"/><use href=\"#r\" y=\"121\"/></g>"
+      },
+      {
+        "id": "carriage",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 45,
+        "y": 55,
+        "width": 130,
+        "height": 38,
+        "viewBox": [
+          0,
+          0,
+          130,
+          38
+        ],
+        "markup": "<g stroke=\"#B9896E\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"103\" cy=\"24\" r=\"11\" fill=\"#FFFFFF\"/><circle cx=\"103\" cy=\"24\" r=\"2\"/><path d=\"M103 13 V35 M92 24 H114 M95.2 16.2 L110.8 31.8 M110.8 16.2 L95.2 31.8\"/><path d=\"M84 20 H122 L125 10 M84 20 L80 10 M78 6 Q102 -3 128 6 M88 20 V4 M118 20 V4\"/><path d=\"M84 21 L44 17\"/><path d=\"M50 14 Q38 9 28 13 Q22 6 14 8 L8 16 L12 18 L18 15 Q20 22 26 24 L22 30 L27 36 M30 24 L33 31 L30 37 M46 22 L52 28 L49 36 M43 24 L41 31 L44 37 M50 14 Q55 18 54 25 M26 24 Q36 27 46 22 Q50 19 50 14\"/></g>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 215,
+        "height": 135,
+        "radius": 3,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.5,
+        "y": 18,
+        "width": 29,
+        "size": 50,
+        "text": "京",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.92
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 37.5,
+        "y": 18.75,
+        "width": 27,
+        "size": 48.5,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.8,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 65.4,
+        "y": 18.75,
+        "width": 111.2,
+        "size": 48.5,
+        "text": "0000",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.72,
+        "letterSpacing": 0.4,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 175.5,
+        "y": 18,
+        "width": 29,
+        "size": 50,
+        "text": "试",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.92
+      },
+      {
+        "id": "area-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": false,
+        "x": 23,
+        "y": 75,
+        "width": 28.1,
+        "size": 8,
+        "text": "限定在",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "area-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": false,
+        "x": 152,
+        "y": 75,
+        "width": 46,
+        "size": 8,
+        "text": "区域内行驶",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "valid-1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 86,
+        "width": 10.1,
+        "size": 8.6,
+        "text": "有",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "valid-2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 95.4,
+        "width": 10.1,
+        "size": 8.6,
+        "text": "效",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "valid-3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 104.8,
+        "width": 10.1,
+        "size": 8.6,
+        "text": "期",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "valid-4",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 114.2,
+        "width": 10.1,
+        "size": 8.6,
+        "text": "至",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 61,
+        "y": 100,
+        "width": 20.1,
+        "size": 18,
+        "text": "年",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "month",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 100,
+        "width": 20.1,
+        "size": 18,
+        "text": "月",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "day",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 189,
+        "y": 100,
+        "width": 20.1,
+        "size": 18,
+        "text": "日",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

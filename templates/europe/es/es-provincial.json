@@ -8,23 +8,23 @@
   },
   "country": "ES",
   "category": "historic",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "1971-2000",
   "serial": {
     "pattern": "\\M-NNNN-LL",
     "sample": "M-1234-AB",
+    "letters": "ABCDEFGHIJKLMNOPSTUVWXYZ",
     "hint": {
       "en": "Province + 4 digits + 1-2 letters",
       "zh": "省份代码 + 4 位数字 + 1-2 位字母"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
     "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
-    "https://matriculasdelmundo.com/en/spain.html",
-    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Spanish dies. The plate size and colours follow the sources; the character height, the band width and the shades are estimates, as the dimension tables of the regulation could not be read. The hologram is left out. M is the code of Madrid. The 520 x 110 mm size is assumed to be the same as today.",
+  "notes": "Gidole stands in for the thin lettering used until 1986; later plates have heavier characters. M is the code of Madrid; the hyphens follow the article, while photographs show small raised dots. The sources give no measurements for this issue, so size and character height are those of the 1999 regulation.",
   "design": {
     "plate": {
       "width": 520,
@@ -48,29 +48,32 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.5,
-        "y": 2.5,
-        "width": 515,
-        "height": 105,
-        "radius": 8,
-        "stroke": "#111111",
-        "strokeWidth": 1.5
+        "x": 4.7,
+        "y": 4.7,
+        "width": 510.6,
+        "height": 100.6,
+        "radius": 6,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 16.5,
-        "width": 488,
-        "size": 77,
+        "x": 8,
+        "y": 17.5,
+        "width": 504,
+        "size": 75.02,
+        "scaleX": 0.94,
         "text": "M-1234-AB",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0.56,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 6
+        "stroke": "#111111",
+        "strokeWidth": 1.98
       }
     ]
   }

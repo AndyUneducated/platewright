@@ -58,12 +58,19 @@ export function resizeLayer(design: Design, id: string, box: Box): Design {
   const height = round(Math.max(MIN_SIZE, box.height));
   const position = { x: round(box.x), y: round(box.y) };
   if (layer.type === "text") {
-    // Tracking follows the character height so the text keeps its look.
+    // Spacing follows the character height so the text keeps its look.
     const k = height / layer.size;
-    const spacing = layer.letterSpacing ? round(layer.letterSpacing * k) : layer.letterSpacing;
-    return updateLayer(design, id, { ...position, width, size: height, letterSpacing: spacing, ...scaleLettering(layer, k) });
+    return updateLayer(design, id, { ...position, width, size: height, ...scaleSpacing(layer, k), ...scaleLettering(layer, k) });
   }
   return updateLayer(design, id, { ...position, width, height });
+}
+
+/** Letter and word spacing. Only properties the layer has are returned. */
+function scaleSpacing({ letterSpacing, wordSpacing }: TextLayer, k: number): Pick<TextLayer, "letterSpacing" | "wordSpacing"> {
+  return {
+    ...(letterSpacing ? { letterSpacing: round(letterSpacing * k) } : {}),
+    ...(wordSpacing ? { wordSpacing: round(wordSpacing * k) } : {}),
+  };
 }
 
 /** The arc and the inline symbol of a text follow its character height. */
@@ -128,9 +135,8 @@ export function resizePlate(design: Design, plate: Plate): Design {
     const moved = { ...l, x: round(l.x * kx), y: round(l.y * ky), width: round(l.width * kx) };
     if (moved.type !== "text") return { ...moved, height: round(box.height * ky) } as Layer;
     const size = round(moved.size * ky);
-    return { ...moved, size, letterSpacing: moved.letterSpacing ? round(moved.letterSpacing * k) : moved.letterSpacing, ...scaleLettering(moved, ky) };
+    return { ...moved, size, ...scaleSpacing(moved, k), ...scaleLettering(moved, ky) };
   });
-  for (const l of layers) if (l.type === "text" && l.letterSpacing === undefined) delete l.letterSpacing;
   return { ...design, plate: { ...plate }, layers };
 }
 

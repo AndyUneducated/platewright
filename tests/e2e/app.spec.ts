@@ -1,65 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { inflateSync } from "node:zlib";
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import type { Design } from "../../src/model/types";
-
-type Tab = "Templates" | "Text" | "Colours" | "Parts" | "Export";
-
-const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) <= 860;
-
-/** On a phone, shows a panel through the tab bar. On a computer every panel is already visible. */
-async function panel(page: Page, name: Tab) {
-  if (isPhone(page)) await page.getByRole("navigation", { name: "Editor sections" }).getByRole("button", { name }).click();
-  else if (await page.getByRole("button", { name: "Done", exact: true }).isVisible()) await page.getByRole("button", { name: "Done", exact: true }).click();
-}
-
-async function open(page: Page) {
-  const problems: string[] = [];
-  page.on("pageerror", (e) => problems.push(e.message));
-  page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
-  await page.goto("./");
-  await expect(page.getByTestId("plate").locator("svg")).toBeVisible();
-  await expect(page.getByText("Loading lettering…")).toHaveCount(0);
-  return problems;
-}
-
-async function choose(page: Page, id: string) {
-  await panel(page, "Templates");
-  await page.getByTestId(`template-${id}`).click();
-}
-
-const serial = (page: Page) => page.getByTestId("serial-input");
-
-/** The design as the app exports it: the most direct look at the real state. */
-async function exported(page: Page): Promise<Design> {
-  await panel(page, "Export");
-  await page.getByRole("button", { name: "SVG", exact: true }).click();
-  const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-button").click()]);
-  return JSON.parse(extractDesignJson(await readFile(await file.path(), "utf8")) as string) as Design;
-}
-
-async function save(page: Page) {
-  if (isPhone(page)) {
-    await panel(page, "Export");
-    await page.getByRole("button", { name: "Save to my collection" }).click();
-  } else await page.getByTestId("save-button").click();
-  await expect(page.getByText("Saved on this device")).toBeVisible();
-}
-
-async function drag(page: Page, from: Locator, dx: number, dy: number) {
-  const box = (await from.boundingBox())!;
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
-  await page.mouse.move(x + dx, y + dy, { steps: 4 });
-  await page.mouse.up();
-}
-
-const view = (page: Page, name: "Design" | "Templates" | "Saved") =>
-  page.getByRole("navigation", { name: "Views" }).getByRole("link", { name }).click();
+import { choose, drag, exported, isPhone, open, panel, save, serial, view } from "./helpers";
 
 test("loads, uses a template and edits its text", async ({ page }) => {
   const problems = await open(page);
@@ -274,7 +218,7 @@ test("the template browser searches and filters", async ({ page }) => {
   await open(page);
   await view(page, "Templates");
   const all = page.getByTestId("templates-view");
-  await all.getByRole("searchbox").fill("US-CA");
+  await all.getByRole("searchbox").fill("us-ca-standard");
   await expect(all.locator(".tile")).toHaveCount(1);
   await expect(all.locator(".tile img")).toBeVisible();
   await all.getByRole("searchbox").fill("");
@@ -444,7 +388,7 @@ test("edits a serial on two layers with a symbol, and its letter shape", async (
   await view(page, "Design");
   await choose(page, "my-lettered");
   await panel(page, "Text");
-  const prefix = page.getByLabel("Province");
+  const prefix = page.getByLabel("Province", { exact: true });
   const number = page.getByTestId("segment-serial");
   await expect(prefix).toHaveValue("AB");
   await expect(number).toHaveValue("CD◈123");

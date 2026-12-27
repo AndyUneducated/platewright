@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-front-short",
+  "names": {
+    "en": "Spain · Short front plate",
+    "zh": "西班牙 · 短前牌"
+  },
+  "country": "ES",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "NNNN LLL",
+    "sample": "1234 BCD",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "4 digits + 3 consonants",
+      "zh": "4 位数字 + 3 位辅音字母"
+    }
+  },
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
+  ],
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. For cars whose front mounting is too narrow for the long plate, and for three-wheelers and quadricycles. The holograms and watermark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 330.6,
+        "height": 100.6,
+        "radius": 6,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 40,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 38,
+        "size": 20,
+        "text": "E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 25,
+        "width": 288,
+        "size": 60,
+        "scaleX": 0.82,
+        "text": "1234 BCD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.36,
+        "wordSpacing": -3.13,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

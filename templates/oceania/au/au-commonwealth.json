@@ -1,0 +1,232 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-commonwealth",
+  "names": {
+    "en": "Commonwealth Government",
+    "zh": "联邦政府"
+  },
+  "country": "AU",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "1979-2000",
+  "serial": {
+    "pattern": "ZLL￼NNN",
+    "sample": "ZPR￼482",
+    "hint": {
+      "en": "Z, 2 letters + 3 digits",
+      "zh": "Z，2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "Z",
+        "sample": "Z",
+        "label": {
+          "en": "Commonwealth prefix",
+          "zh": "联邦前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL￼NNN",
+        "sample": "PR￼482"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia",
+    "https://commons.wikimedia.org/wiki/File:1979_Commonwealth_of_Australia_registration_plate_ZPK%E2%99%A6619_federal_government.jpg"
+  ],
+  "notes": "Plate of federal government vehicles until the Commonwealth registry closed in 2000. The Z is red and has a layer of its own. States have since issued Z plates of their own design. The start year is that of the photographed type. The plate size is the Australian standard; character heights and positions are measured from a photograph. Barlow Condensed stands in for the serial dies and Gidole with a stroke for the small embossed letters.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 365.2,
+        "height": 127.2,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "legend-c",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 149,
+        "y": 8,
+        "width": 14,
+        "size": 14,
+        "text": "C",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 1
+      },
+      {
+        "id": "legend-of",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 11.5,
+        "width": 18,
+        "size": 10,
+        "text": "OF",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "legend-a",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 187,
+        "y": 8,
+        "width": 16,
+        "size": 14,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 1
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 34,
+        "width": 44,
+        "size": 82,
+        "text": "Z",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8432B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 34,
+        "width": 290,
+        "size": 82,
+        "text": "PR￼482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 5,
+        "inline": {
+          "asset": "diamond",
+          "width": 9,
+          "height": 12,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

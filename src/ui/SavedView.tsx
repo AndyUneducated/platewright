@@ -1,6 +1,6 @@
 /** The personal collection. */
 
-import { exportCollection, go, pickImport, runExport, saveAsTemplate } from "../actions";
+import { exportCollection, go, openDesign, pickImport, runExport, saveAsTemplate } from "../actions";
 import { useT } from "../i18n";
 import { duplicateDesign } from "../model/ops";
 import type { Design } from "../model/types";
@@ -38,7 +38,7 @@ function Card({ design }: { design: Design }) {
   const { putDesigns, removeDesign } = useLibrary.getState();
   const attempt = (task: Promise<unknown>) => void task.catch(() => toast(t("save.failed"), { kind: "error" }));
   const open = () => {
-    useEditor.getState().open(design);
+    openDesign(design);
     go("design");
   };
   const rename = async () => {

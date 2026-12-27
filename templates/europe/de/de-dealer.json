@@ -38,11 +38,11 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
     "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
-    "https://matriculasdelmundo.com/en/germany.html"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
   ],
-  "notes": "Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for FE-Schrift. Plate size, 75 mm characters and their pitch, gaps between the groups, Euro field and the 35 mm and 45 mm sticker circles follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal and the inspection sticker are simplified original drawings without lettering or a real coat of arms. The district and the digits are separate parts because of the seals between them. Characters and frame are red, there is no inspection sticker, and dealer numbers begin with 06.",
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size, 75 mm characters 47.5 mm (letters) and 44.5 mm (digits) wide, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal is a simplified original drawing with the three lions of Baden-Württemberg and dashes instead of lettering. The parts of the number are separate layers because of the seals between them. Characters and frame are red (shade estimated) and there is no inspection sticker. Numbers beginning with 06 are for test and transfer drives; 07 is for collectors of historic vehicles.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -66,10 +66,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 42,
-        "height": 102,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
         "fill": "#003399"
       },
       {
@@ -77,10 +77,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 10,
-        "y": 18.3,
-        "width": 30,
-        "height": 30,
+        "x": 8.2,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -88,9 +88,9 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 6,
-        "y": 68.7,
-        "width": 38,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
         "size": 20,
         "text": "D",
         "font": "barlow-semi-condensed",
@@ -103,60 +103,62 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.2,
-        "y": 3.2,
-        "width": 513.6,
-        "height": 103.6,
-        "radius": 7,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
         "stroke": "#C8102E",
-        "strokeWidth": 2.4
+        "strokeWidth": 3
       },
       {
         "id": "district",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 59.9,
-        "y": 19.2,
-        "width": 110.6,
-        "size": 71.6,
+        "x": 64.5,
+        "y": 18.6,
+        "width": 112,
+        "size": 72.74,
+        "scaleX": 1.23,
         "text": "KA",
         "font": "share-tech-mono",
         "align": "middle",
+        "letterSpacing": -12.69,
         "fit": "squeeze",
         "fill": "#C8102E",
         "stroke": "#C8102E",
-        "strokeWidth": 3.4
+        "strokeWidth": 2.26
       },
       {
         "id": "seal",
         "role": "sticker",
         "type": "asset",
         "visible": true,
-        "x": 175,
-        "y": 32.5,
+        "x": 182.8,
+        "y": 53,
         "width": 45,
         "height": 45,
-        "asset": "de-seal"
+        "asset": "de-seal-baden-wuerttemberg"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 224.6,
-        "y": 19.2,
-        "width": 276.5,
-        "size": 71.6,
-        "scaleX": 1.08,
+        "x": 234,
+        "y": 18.8,
+        "width": 266.5,
+        "size": 72.48,
+        "scaleX": 1.18,
         "text": "06123",
         "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 3.2,
+        "letterSpacing": -4.87,
         "fit": "squeeze",
         "fill": "#C8102E",
         "stroke": "#C8102E",
-        "strokeWidth": 3.4
+        "strokeWidth": 2.52
       }
     ]
   }

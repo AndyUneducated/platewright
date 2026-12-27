@@ -14,7 +14,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `category` | `passenger commercial motorcycle electric government diplomatic police military temporary historic other` |
 | `fidelity` | `faithful`: size, layout, colours, typeface character and recognisable artwork all match. `likeness`: recognisable, but something notable is simplified or uncertain. `fictional`, `blank` |
 | `era` | Optional: `"2011-present"` |
-| `serial.pattern` | `L` letter, `N` digit, `X` either, `H` Chinese province character. `\` makes the next character literal, the rest is literal. Empty when the format cannot be expressed; the Random button is then hidden |
+| `serial.pattern` | `L` letter, `N` digit, `X` either (letters and digits alike as `L` and `N`), `H` Chinese province character. `\` makes the next character literal, the rest is literal. Empty when the format cannot be expressed; the Random button is then hidden |
 | `serial.sample` | The text on the plate. Must match the pattern and the `serial` layer |
 | `serial.letters` | Optional. The letters that `L` and `X` stand for, as one string: `"АВЕКМНОРСТУХ"`. The default is the Latin alphabet without I, O and Q. Letters without capitals, such as hangul or Arabic, are fine here |
 | `serial.segments` | Optional, for a registration spread over several layers. See [below](#serial-numbers-on-several-layers) |
@@ -36,7 +36,7 @@ Every layer has `id` (unique in the file, short and descriptive), `role`, `type`
 |---|---|
 | `rect` | `width height`, optional `radius fill stroke strokeWidth` |
 | `ellipse` | `width height`, optional `fill stroke strokeWidth` |
-| `text` | `text font size width align fill`, optional `letterSpacing fit scaleX skew arc features inline stroke strokeWidth` |
+| `text` | `text font size width align fill`, optional `letterSpacing wordSpacing fit scaleX skew arc features inline stroke strokeWidth` |
 | `asset` | `asset width height`, optional `colors` |
 | `svg` | `width height viewBox markup` |
 | `image` | `width height href`: embedded PNG or JPEG. Avoid it in templates |
@@ -45,11 +45,12 @@ Every layer has `id` (unique in the file, short and descriptive), `role`, `type`
 - A stroke is centred on the edge of the shape.
 - **Text `size` is the height of capitals and digits**, not a font size. The box is `width` by `size`, and capitals fill it from top to bottom. Take the character height from the specification and use it as is.
 - `fit: "squeeze"` narrows the text when it is wider than the box. Use it for serials and legends so that edited text still fits.
-- `scaleX` (0.1 to 10, default 1) makes characters wider or narrower than the font's own. Height, stroke and letter spacing do not change.
+- `scaleX` (0.1 to 10, default 1) makes characters wider or narrower than the font's own. Height, stroke, letter spacing and word spacing do not change.
 - `skew` (degrees, -60 to 60, default 0) slants the characters, positive to the right.
 - `arc` (mm, default 0) bends the line. It is the height of the arc over the full `width` of the box: how far the middle of the baseline rises above its ends. The middle stays in the box and the ends hang below it, so leave `arc` mm of room underneath. A negative value bends the other way.
 - `features` lists OpenType feature tags to switch on, such as `["tnum"]`. A font without them ignores them. The bundled files keep few features, mainly `tnum`, `pnum` and `frac`; **none has `zero`**. For a slashed zero use `share-tech-mono`, whose zero always has one.
 - `inline` draws a shared asset inside the text: `{ "asset": "diamond", "width": 9, "height": 9, "colors": { "fill": "#111111" } }`. Write `\uFFFC` in `text` where it belongs, and in `serial.pattern` and `serial.sample` too when it is part of the serial. It moves with the letters, unlike an `emblem` layer.
+- `wordSpacing` (mm, default 0) is added to every space character, the narrow ones included. A negative value moves words closer together. Use it to set the gap between the groups of a serial exactly, instead of stacking spaces.
 - Narrow gaps: `\u2005`, `\u2009` (thin space) or `\u202F`, `\u2006` and `\u200A` are 75, 50, 40 and 25 percent of an ordinary space. All other space characters are ordinary spaces. Letter spacing is added on both sides of a space, as for a letter.
 - `asset` names a file in `templates/_assets/`. Names in `colors` are declared in that file's `data-colors`.
 - `svg` markup may contain only `g path rect circle ellipse line polyline polygon defs linearGradient radialGradient stop clipPath use`. No text, no style sheets, no links. Give the layer the same proportions as its `viewBox`.
@@ -96,6 +97,6 @@ The Parts panel switches all layers of a role together, so give related layers t
 
 ## What the validator checks
 
-Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern, sources and notes, layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
+Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), sources and notes, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
 
 Warnings: stretched artwork, text squeezed below 70 percent, a Chinese name without Chinese characters.

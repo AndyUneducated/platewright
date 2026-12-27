@@ -4,7 +4,7 @@
  */
 
 import { layerBox, round } from "../model/geometry";
-import type { Design, Layer, Paint, TextLayer } from "../model/types";
+import type { Design, Layer, Paint, RectLayer, TextLayer } from "../model/types";
 import { bendText } from "../text/arc";
 import { shapeLayer, type TextShaper } from "../text/shaper";
 import { renderAsset, type AssetLibrary } from "./assets";
@@ -35,6 +35,19 @@ export function splitColor(color: string): { color: string; opacity: number } {
   return { color: `#${m[1]}`, opacity: m[2] ? round(parseInt(m[2], 16) / 255) : 1 };
 }
 
+/** The base layer that colours the plate, if there is one, and the colour. */
+function plateFill(design: Drawable): { base: RectLayer | undefined; fill: Paint } {
+  const base = design.layers.find((l): l is RectLayer => l.role === "base" && l.type === "rect" && l.visible);
+  return { base, fill: base?.fill || "#FFFFFF" };
+}
+
+/** Whether nothing behind the plate shines through it. */
+export function isPlateOpaque(design: Drawable): boolean {
+  const { base, fill } = plateFill(design);
+  const colors = typeof fill === "string" ? [fill] : fill.stops.map((s) => s.color);
+  return (base?.opacity ?? 1) === 1 && colors.length > 0 && colors.every((c) => splitColor(c).opacity === 1);
+}
+
 class Drawing {
   private readonly defs: string[] = [];
 
@@ -48,8 +61,7 @@ class Drawing {
     this.defs.push(`<clipPath id="${clip}">${shape}/></clipPath>`);
 
     // The base layer gives the plate shape its fill, so it needs no rectangle of its own.
-    const base = design.layers.find((l) => l.role === "base" && l.type === "rect" && l.visible);
-    const fill = base?.type === "rect" && base.fill ? base.fill : "#FFFFFF";
+    const { base, fill } = plateFill(design);
     const opacity = base?.opacity !== undefined && base.opacity < 1 ? ` opacity="${n(base.opacity)}"` : "";
     const plate = `${shape}${this.paint("fill", fill, "base-fill")}${opacity}/>`;
 

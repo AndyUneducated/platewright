@@ -1,0 +1,192 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-diplomatic",
+  "names": {
+    "en": "Germany · Diplomatic",
+    "zh": "德国 · 外交牌照"
+  },
+  "country": "DE",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "0 NN-NN",
+    "sample": "0 57-23",
+    "hint": {
+      "en": "0 + country code + serial number",
+      "zh": "0 + 国家代码 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "0",
+        "sample": "0",
+        "label": {
+          "en": "Status",
+          "zh": "身份代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "57-23",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Diplomatenkennzeichen_(Deutschland)",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate and character sizes follow Annex 4 of the vehicle registration ordinance (FZV); the hyphen between the country code and the serial number follows a photograph. The 0 is for diplomats, other embassy staff have the district letter (B or BN) instead. The seal carries a simplified eagle in place of the real seal of the authority.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.2,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 105.5,
+        "y": 18.8,
+        "width": 52.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -4.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 169.2,
+        "y": 11,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 178.8,
+        "y": 23.7,
+        "width": 16,
+        "size": 9.5,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 164.2,
+        "y": 51.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 215.5,
+        "y": 18.8,
+        "width": 244,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "57-23",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -4.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

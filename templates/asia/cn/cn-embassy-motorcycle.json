@@ -1,0 +1,164 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-embassy-motorcycle",
+  "names": {
+    "en": "China · Embassy motorcycle",
+    "zh": "中国 · 使馆摩托车"
+  },
+  "country": "CN",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "NNN NNN 使",
+    "sample": "224 578 使",
+    "hint": {
+      "en": "3-digit mission number above 3 digits, 使 at the right",
+      "zh": "上行 3 位使馆编号，下行 3 位序号，右侧为“使”"
+    },
+    "segments": [
+      {
+        "layer": "country",
+        "pattern": "NNN",
+        "sample": "224",
+        "label": {
+          "en": "Mission",
+          "zh": "使馆编号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "578",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "使",
+        "sample": "使",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character widths, and Noto Sans SC stand in for it. Size, digits (35 x 48 mm), the tall 使 (45 x 90 mm), border and holes follow figure 10 of GA 36-2018, colours table 1 and figure B.13. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 7,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 0,
+        "y": 25,
+        "width": 150,
+        "size": 46,
+        "text": "224",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.21,
+        "letterSpacing": 3.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 0,
+        "y": 83,
+        "width": 150,
+        "size": 46,
+        "text": "578",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.21,
+        "letterSpacing": 3.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 156.6,
+        "y": 32,
+        "width": 50.8,
+        "size": 90,
+        "text": "使",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 21.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 191.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

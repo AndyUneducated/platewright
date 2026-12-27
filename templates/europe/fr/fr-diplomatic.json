@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-diplomatic",
+  "names": {
+    "en": "France · Diplomatic",
+    "zh": "法国 · 外交牌照"
+  },
+  "country": "FR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNN \\C\\D NN",
+    "sample": "168 CD 66",
+    "hint": {
+      "en": "Country code + CD + serial number",
+      "zh": "国家代码 + CD + 序号"
+    }
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0671/7210/6508/files/arrete-du09-02-2009.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
+  ],
+  "notes": "Orange characters on jasper green are laid down for the CD and CMD series; C and K have white characters. The order gives no format for the number, so the three groups and the thin orange frame follow a photograph of a Czech embassy plate. Gidole with a stroke stands in, size and character height are the general ones, and the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#17806B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#F2A21B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 19.5,
+        "width": 500,
+        "size": 71.09,
+        "scaleX": 0.81,
+        "text": "168 CD 66",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.97,
+        "wordSpacing": 5.07,
+        "fit": "squeeze",
+        "fill": "#F2A21B",
+        "stroke": "#F2A21B",
+        "strokeWidth": 3.91
+      }
+    ]
+  }
+}

@@ -8,7 +8,7 @@ import type { Layer, Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, shaper, type TemplateFile } from "./node";
-import { folderFor, type Plan } from "./plan";
+import { folderFor, isReal, type Plan } from "./plan";
 
 export interface Problem {
   file: string;
@@ -19,7 +19,7 @@ export interface Problem {
 /** How far a part may stick out of the plate, in mm. Artwork may bleed because the plate clips it. */
 const BLEED = 0.5;
 
-export async function validateTemplates(files: TemplateFile[], plan: Plan): Promise<Problem[]> {
+export async function validateTemplates(files: TemplateFile[], plan: Plan, now = new Date()): Promise<Problem[]> {
   const problems: Problem[] = [];
   const ids = new Map<string, string>();
   for (const { file, json, error } of files) {
@@ -39,6 +39,7 @@ export async function validateTemplates(files: TemplateFile[], plan: Plan): Prom
     ids.set(template.id, file);
     checkPlace(template, file, plan, add);
     checkMetadata(template, add);
+    checkVerified(template, now, add);
     checkLayers(template, add);
     await checkText(template, add);
   }
@@ -62,12 +63,22 @@ function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
 function checkMetadata(t: Template, add: Add) {
   if ((t.country === "XF") !== (t.fidelity === "fictional")) add(`fidelity "fictional" and country "XF" go together`);
   if ((t.country === "XB") !== (t.fidelity === "blank")) add(`fidelity "blank" and country "XB" go together`);
-  const real = t.fidelity === "faithful" || t.fidelity === "likeness";
+  const real = isReal(t);
   if (real && t.sources.length === 0) add("a real plate needs at least one source URL");
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");
   if (t.notes?.startsWith("TODO")) add("notes still hold the scaffold's TODO text");
   if (!/\p{Script=Han}/u.test(t.names.zh)) add("names.zh has no Chinese characters", "warning");
   if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample, t.serial.letters)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"${t.serial.letters ? ` with the letters ${t.serial.letters}` : ""}`);
+}
+
+function checkVerified(t: Template, now: Date, add: Add) {
+  if (t.verified === undefined) return;
+  if (t.sources.length === 0) add("verified needs at least one source URL to have been checked against");
+  const day = new Date(`${t.verified}T00:00:00Z`);
+  // Date rolls 02-30 over into March, or refuses it.
+  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== t.verified) return add(`verified "${t.verified}" is not a date`);
+  // Today, wherever the author is: the first time zone is 14 hours ahead of UTC.
+  if (day.getTime() > now.getTime() + 14 * 3_600_000) add(`verified "${t.verified}" is in the future`);
 }
 
 function checkLayers(t: Template, add: Add) {

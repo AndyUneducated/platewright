@@ -11,19 +11,60 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "HL ￼ XXXX学",
-    "sample": "苏E ￼ F027学",
+    "pattern": "H L XXNN 学",
+    "sample": "苏 E F027 学",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "Province + letter + 4 characters + 学",
-      "zh": "省份简称 + 字母 + 4 位 + 学"
-    }
+      "en": "Province + office letter + 4 characters + 学 (driving school)",
+      "zh": "省份简称 + 发牌机关字母 + 4 位 + “学”"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "苏",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "E",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXNN",
+        "sample": "F027",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "suffix",
+        "pattern": "学",
+        "sample": "学",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is the official 10 mm dot, placed in the text as a symbol; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "notes": "The official typeface is not freely licensed: Gidole, narrowed and with a stroke in the same colour, matches the published width (45 mm), height (90 mm) and stroke (about 10 mm) of the characters; condensed Noto Sans SC stands in for the Chinese characters. Plate size, character height and pitch, 10 mm separator dot, border and bolt slots follow figure 1 of GA 36-2018, colours table 1 and figure B.9. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 440,
@@ -56,72 +97,125 @@
         "strokeWidth": 3
       },
       {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.6,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "苏",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71.25,
+        "y": 26,
+        "width": 47.5,
+        "size": 88,
+        "text": "E",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 129.5,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#111111"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 11.8,
-        "y": 25,
-        "width": 415.8,
-        "size": 90,
-        "text": "苏E ￼ F027学",
-        "font": "barlow-condensed",
+        "x": 145.5,
+        "y": 26,
+        "width": 228,
+        "size": 88,
+        "text": "F027",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2.2,
-        "inline": {
-          "asset": "dot",
-          "width": 10,
-          "height": 10,
-          "colors": {
-            "fill": "#111111"
-          }
-        }
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 376.6,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "学",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       }
     ]
   }

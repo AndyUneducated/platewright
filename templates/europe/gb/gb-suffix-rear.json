@@ -1,0 +1,82 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-suffix-rear",
+  "names": {
+    "en": "United Kingdom · Suffix format · Rear",
+    "zh": "英国 · 1963 年字母后缀格式 · 后牌"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1973-1983",
+  "serial": {
+    "pattern": "LLL NNNL",
+    "sample": "ABC 123T",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters + 3 digits + year letter",
+      "zh": "3 位字母 + 3 位数字 + 年份字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the older width that the regulations keep for plates fitted before September 2001 and for classic plates. Reflective plates, white in front and yellow behind, became compulsory for new vehicles in 1973.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 16,
+        "width": 508,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "ABC 123T",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -3.56,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

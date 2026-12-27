@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { readTemplates, ROOT } from "./lib/node";
-import { coverageOf, readPlan, type CountryCoverage } from "./lib/plan";
+import { coverageOf, qualityOf, readPlan, type CountryCoverage } from "./lib/plan";
 
 const templates = readTemplates();
 const plan = readPlan();
@@ -11,6 +11,13 @@ const rows = plan.countries.map((c) => coverageOf(c, templates));
 const needed = rows.filter((r) => r.required > 0);
 const sum = (list: CountryCoverage[], key: "required" | "done") => list.reduce((n, r) => n + r[key], 0);
 const state = (r: CountryCoverage) => (r.required === 0 ? "n/a" : r.done === r.required ? "done" : r.done > 0 || r.count > 0 ? "partial" : "missing");
+
+const tierOf = new Map(plan.countries.map((c) => [c.code, c.tier]));
+const share = (part: number, whole: number) => (whole === 0 ? "0" : `${part} (${Math.floor((part / whole) * 100)}%)`);
+const qualityRow = (label: string, list: typeof templates) => {
+  const q = qualityOf(list);
+  return `| ${label} | ${q.real} | ${share(q.verified, q.real)} | ${share(q.faithful, q.real)} |`;
+};
 
 const out = [
   "# Coverage",
@@ -27,6 +34,15 @@ const out = [
     const group = needed.filter((r) => r.country.milestone === m);
     return `| ${m} | ${sum(group, "required")} | ${sum(group, "done")} |`;
   }),
+  "",
+  "## Accuracy and fidelity",
+  "",
+  "Real templates only, without blank and fictional ones. *Verified*: every property was compared with the sources, see `verified` in [TEMPLATE_FORMAT.md](TEMPLATE_FORMAT.md). *Faithful*: marked `faithful`.",
+  "",
+  "| Tier | Real templates | Verified | Faithful |",
+  "|---|---|---|---|",
+  ...[1, 2, 3].map((tier) => qualityRow(`Tier ${tier}`, templates.filter((t) => tierOf.get(t.country) === tier))),
+  qualityRow("All", templates),
 ];
 for (const tier of [1, 2, 3]) {
   out.push("", `## Tier ${tier}`, "", "| Country | Code | Milestone | State | Done | Templates |", "|---|---|---|---|---|---|");

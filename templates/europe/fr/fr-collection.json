@@ -1,0 +1,68 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-collection",
+  "names": {
+    "en": "France · Classic vehicle, black",
+    "zh": "法国 · 收藏车辆（黑底）"
+  },
+  "country": "FR",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL-NNN-LL",
+    "sample": "AB-123-CD",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0671/7210/6508/files/arrete-du09-02-2009.pdf",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
+  ],
+  "notes": "The order of 9 February 2009 (read in a copy of the Journal officiel) sets the size, 9 mm corners, 75 mm characters 39 mm wide with an 11 mm stroke, and bands at least 44 mm wide, but no typeface: Gidole with a stroke has the usual plain look. Vehicles registered as collectors' items may have white characters on black, without the Euro band and the regional band.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#151515"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 3,
+        "y": 19.5,
+        "width": 514,
+        "size": 71.09,
+        "scaleX": 0.81,
+        "text": "AB-123-CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.97,
+        "fit": "squeeze",
+        "fill": "#E9EAEC",
+        "stroke": "#E9EAEC",
+        "strokeWidth": 3.91
+      }
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-large",
+  "names": {
+    "en": "South Korea · Large vehicle",
+    "zh": "韩国 · 大型车"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "NNL NNNN",
+    "sample": "82가 3018",
+    "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주",
+    "hint": {
+      "en": "2 digits + hangul + 4 digits",
+      "zh": "2 位数字 + 韩文 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "82",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "가",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3018",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://upload.wikimedia.org/wikipedia/commons/9/91/South_Korean_license_plates%2C_2006%E2%80%932019.webp"
+  ],
+  "notes": "Private buses and lorries. Gidole, narrowed and with a stroke, and Noto Sans KR stand in for the official typeface. The size is official; character sizes and positions are measured from the small picture in the ministry's table of plates reproduced on Wikimedia Commons, so they are good to about 3 mm.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 220,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 220,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433,
+        "height": 213,
+        "radius": 8.5,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 73.5,
+        "width": 118,
+        "size": 101,
+        "text": "82",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.74,
+        "letterSpacing": 0.61,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 129.5,
+        "y": 92,
+        "width": 55,
+        "size": 83,
+        "text": "가",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.64
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 194,
+        "y": 73.5,
+        "width": 236,
+        "size": 101,
+        "text": "3018",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.74,
+        "letterSpacing": 0.61,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 69,
+        "y": 27,
+        "width": 10,
+        "height": 10
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 361,
+        "y": 27,
+        "width": 10,
+        "height": 10
+      }
+    ]
+  }
+}

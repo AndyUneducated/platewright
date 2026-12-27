@@ -30,23 +30,58 @@ jobs:
       - run: npm run validate
       - name: docs/COVERAGE.md is up to date
         run: npm run coverage && git diff --exit-code docs/COVERAGE.md
-      - run: npx playwright install --with-deps chromium
-      # Playwright builds the site itself and tests that build, which is then deployed.
-      - run: npm run e2e
+      # The templates are valid at this point, so every one of them gets its thumbnail.
+      - run: npm run build
       - uses: actions/upload-artifact@v7
-        if: failure()
         with:
-          name: playwright-report
-          path: |
-            playwright-report
-            test-results
+          name: dist
+          path: dist
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
 
-  deploy:
+  # Every browser runs the whole suite, in parallel, against the build that is deployed.
+  e2e:
     needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            projects: --project=desktop --project=phone
+          - browser: firefox
+            projects: --project=firefox
+          - browser: webkit
+            projects: --project=webkit --project=iphone
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run e2e -- ${{ matrix.projects }}
+        env:
+          E2E_PREBUILT: "1"
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.browser }}
+          path: |
+            playwright-report
+            test-results
+
+  deploy:
+    needs: [test, e2e]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

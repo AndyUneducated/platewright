@@ -9,9 +9,10 @@
   "country": "CH",
   "subdivision": "CH-GE",
   "category": "motorcycle",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
+  "era": "1973-present",
   "serial": {
-    "pattern": "",
+    "pattern": "GE NNNNN",
     "sample": "GE 19604",
     "hint": {
       "en": "Up to 6 digits below the canton",
@@ -40,15 +41,16 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
-    "https://fr.wikipedia.org/wiki/Plaque_d%27immatriculation_suisse",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Switzerland_(rear_high_format)"
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed"
   ],
-  "notes": "Barlow Condensed stands in for the Swiss dies. The plate size and the order of the parts follow the sources; character height and shield size are estimates from photographs. Both shields are simplified original drawings. Shown for Geneva.",
+  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); character height and the smaller shields are measured from a photograph. Both shields are simplified original drawings. Shown for Geneva.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 180,
       "height": 140,
-      "cornerRadius": 9
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -67,23 +69,23 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 1.2,
-        "y": 1.2,
-        "width": 177.6,
-        "height": 137.6,
-        "radius": 8,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 178.8,
+        "height": 138.8,
+        "radius": 9.4,
         "stroke": "#B9BDC4",
-        "strokeWidth": 1.2
+        "strokeWidth": 0.8
       },
       {
         "id": "shield-federal",
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 13,
-        "y": 17,
-        "width": 34.8,
-        "height": 40,
+        "x": 9.2,
+        "y": 13.2,
+        "width": 36.71,
+        "height": 42.21,
         "asset": "ch-federal"
       },
       {
@@ -91,10 +93,10 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 132.2,
-        "y": 17,
-        "width": 34.8,
-        "height": 40,
+        "x": 134,
+        "y": 13.2,
+        "width": 36.71,
+        "height": 42.21,
         "asset": "ch-ge"
       },
       {
@@ -102,32 +104,38 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 13,
-        "width": 72,
-        "size": 48,
+        "x": 52,
+        "y": 12.8,
+        "width": 76,
+        "size": 47.33,
+        "scaleX": 0.84,
         "text": "GE",
-        "font": "barlow-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 3.08,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 3
+        "stroke": "#111111",
+        "strokeWidth": 1.67
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 10,
-        "y": 74,
-        "width": 160,
-        "size": 52,
+        "x": 8,
+        "y": 75.9,
+        "width": 164,
+        "size": 50.12,
+        "scaleX": 0.8,
         "text": "19604",
-        "font": "barlow-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 1.21,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2
+        "stroke": "#111111",
+        "strokeWidth": 1.88
       }
     ]
   }

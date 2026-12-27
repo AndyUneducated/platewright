@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-historic-square",
+  "names": {
+    "en": "United Kingdom · Black and silver · Two rows",
+    "zh": "英国 · 黑底银字历史牌照（双行）"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1932-1963",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "KGP 676",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 3 letters; lower row: 3 digits",
+      "zh": "上行 3 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LLL",
+        "sample": "KGP",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "676",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Overpass stands in for the Charles Wright face. Characters are 89 mm high and 64 mm wide with 13 mm between them and 19 mm between the rows, the large size in the regulations. The plate size and the silver frame are estimates from a photograph of a 1950s plate.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 240,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 240,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 273,
+        "height": 233,
+        "radius": 9,
+        "stroke": "#BFC2C7",
+        "strokeWidth": 4
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 21,
+        "width": 272,
+        "size": 89,
+        "scaleX": 0.96,
+        "text": "KGP",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.24,
+        "fit": "squeeze",
+        "fill": "#D7D9DD"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 129,
+        "width": 272,
+        "size": 89,
+        "scaleX": 0.96,
+        "text": "676",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.24,
+        "fit": "squeeze",
+        "fill": "#D7D9DD"
+      }
+    ]
+  }
+}

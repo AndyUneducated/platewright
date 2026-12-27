@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-temporary-company",
+  "names": {
+    "en": "Spain · Temporary, companies",
+    "zh": "西班牙 · 企业临时牌照（红色）"
+  },
+  "country": "ES",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "\\S NNNN LLL",
+    "sample": "S 1234 BCD",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "S + 4 digits + 3 consonants",
+      "zh": "S + 4 位数字 + 3 位辅音字母"
+    }
+  },
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a"
+  ],
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. White on red with a white strip that shows the month of expiry in Roman and the year in Arabic figures, in red. S is for vehicles that are not yet registered, V for registered ones. The strip is drawn 45 mm wide after the diagram, and the shade of red is an estimate.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#D8261C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 510.6,
+        "height": 100.6,
+        "radius": 6,
+        "stroke": "#EFA7A2",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 25,
+        "width": 430,
+        "size": 60,
+        "scaleX": 0.82,
+        "text": "S 1234 BCD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.64,
+        "wordSpacing": 14.37,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expiry-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 470,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expiry-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 474,
+        "y": 25,
+        "width": 37,
+        "size": 22,
+        "text": "VIII",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8261C",
+        "stroke": "#D8261C",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "expiry-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 474,
+        "y": 63,
+        "width": 37,
+        "size": 22,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8261C",
+        "stroke": "#D8261C",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

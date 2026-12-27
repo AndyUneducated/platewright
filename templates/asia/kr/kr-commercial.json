@@ -12,11 +12,11 @@
   "era": "2006-present",
   "serial": {
     "pattern": "",
-    "sample": "서 울 31바 1234",
-    "letters": "바사아자",
+    "sample": "서 울 31 바 1234",
+    "letters": "바사아자배",
     "hint": {
-      "en": "2 digits + hangul + 4 digits",
-      "zh": "2 位数字 + 韩文 + 4 位数字"
+      "en": "Region + 2 digits + hangul + 4 digits",
+      "zh": "地区 + 2 位数字 + 韩文 + 4 位数字"
     },
     "segments": [
       {
@@ -38,9 +38,28 @@
         }
       },
       {
+        "layer": "class",
+        "pattern": "3N",
+        "sample": "31",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "바",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        },
+        "letters": "바사아자배"
+      },
+      {
         "layer": "serial",
-        "pattern": "3NL NNNN",
-        "sample": "31바 1234",
+        "pattern": "NNNN",
+        "sample": "1234",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -51,14 +70,17 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
     "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+    "https://www.law.go.kr/LSW/flDownload.do?flSeq=143032701",
+    "https://upload.wikimedia.org/wikipedia/commons/9/91/South_Korean_license_plates%2C_2006%E2%80%932019.webp",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e2/Plak-Tejari-KOR.png"
   ],
-  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. Heights and positions are measured from illustrations on Wikimedia Commons. The region name is written vertically in two text layers. The shade of yellow is approximated.",
+  "notes": "Gidole, narrowed and with a stroke, stands in for the digits and Noto Sans KR, narrowed, for the hangul. The size, stroke and spacing of the characters follow the glyph drawings in appendix 2 of the enforcement rules of the Construction Machinery Management Act (digits 74.8 x 40 mm, stroke about 9.5 mm, hangul 64.8 mm high), the same lettering as on cars. The digits are close; the real 1 is a little wider at the top and the hangul lighter. The size and the arrangement follow the ministry's table of plates reproduced on Wikimedia Commons. The region name is written vertically in two text layers. 배 is used by parcel vans. The shade of yellow is approximated.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
       "height": 110,
-      "cornerRadius": 9
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -70,90 +92,128 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#F6C445"
+        "fill": "#F2BA1D"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 512,
-        "height": 102,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
         "radius": 7,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 2.2
       },
       {
         "id": "region-1",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 28,
+        "x": 31.5,
         "y": 14,
-        "width": 40,
-        "size": 38,
+        "width": 51,
+        "size": 37,
         "text": "서",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#141414"
+        "fill": "#141414",
+        "scaleX": 1.35
       },
       {
         "id": "region-2",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 28,
+        "x": 31.5,
         "y": 58,
-        "width": 40,
-        "size": 38,
+        "width": 51,
+        "size": 37,
         "text": "울",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#141414"
+        "fill": "#141414",
+        "scaleX": 1.35
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 18.8,
+        "width": 100,
+        "size": 72.4,
+        "text": "31",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.89,
+        "letterSpacing": -0.17,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 195.55,
+        "y": 23.9,
+        "width": 52.9,
+        "size": 64.8,
+        "text": "바",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.79
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 78,
-        "y": 20.5,
-        "width": 410,
-        "size": 69,
-        "text": "31바 1234",
+        "x": 271,
+        "y": 18.8,
+        "width": 220,
+        "size": 72.4,
+        "text": "1234",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 6,
+        "scaleX": 0.89,
+        "letterSpacing": 4.83,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 2.4
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 12.0,
-        "y": 50.0,
-        "width": 10,
-        "height": 10,
-        "asset": "bolt"
+        "x": 16,
+        "y": 51,
+        "width": 8,
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 498.0,
-        "y": 50.0,
-        "width": 10,
-        "height": 10,
-        "asset": "bolt"
+        "x": 496,
+        "y": 51,
+        "width": 8,
+        "height": 8
       }
     ]
   }

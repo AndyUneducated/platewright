@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-din",
+  "names": {
+    "en": "Germany · 1956 format, DIN lettering",
+    "zh": "德国 · 1956 年式（DIN 字体）"
+  },
+  "country": "DE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1956-2000",
+  "serial": {
+    "pattern": "LL LL NNN",
+    "sample": "KA RR 232",
+    "hint": {
+      "en": "1 to 4 digits after the district and the letters",
+      "zh": "地区代码与字母之后的 1-4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "RR",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "232",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html"
+  ],
+  "notes": "Gidole with a stroke stands in for DIN 1451 Mittelschrift. The hyphen between the inspection sticker and the grey seal, and the orange sticker (the colour of 1995), follow the article and a photograph of a Karlsruhe plate. Size and character height are taken from the present rules, because the sources give none for this issue; seal and hyphen sizes are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 514.5,
+        "height": 104.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34.5,
+        "y": 18.9,
+        "width": 113,
+        "size": 72.28,
+        "scaleX": 1,
+        "text": "KA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.72
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 157.5,
+        "y": 49,
+        "width": 28,
+        "height": 11,
+        "fill": "#111111"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 154,
+        "y": 9,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#E77E1B"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 163.5,
+        "y": 21.7,
+        "width": 16,
+        "size": 9.5,
+        "text": "95",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 154,
+        "y": 65,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 197.5,
+        "y": 18.9,
+        "width": 113,
+        "size": 72.28,
+        "scaleX": 1,
+        "text": "RR",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.72
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 330.5,
+        "y": 19.1,
+        "width": 155,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "232",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      }
+    ]
+  }
+}

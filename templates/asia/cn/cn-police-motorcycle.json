@@ -1,0 +1,202 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-police-motorcycle",
+  "names": {
+    "en": "China · Police motorcycle",
+    "zh": "中国 · 警用摩托车"
+  },
+  "country": "CN",
+  "category": "police",
+  "fidelity": "faithful",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "H L XXNN 警",
+    "sample": "京 A 0006 警",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 4 characters, then a red 警",
+      "zh": "省份简称 + 发牌机关字母 + 4 位，末尾为红色“警”"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXNN",
+        "sample": "0006",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "suffix",
+        "pattern": "警",
+        "sample": "警",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character widths, and Noto Sans SC stand in for it. Size, both rows (upper characters 50 x 50 mm, lower 30 x 60 mm), dot, border and holes follow figure 12 of GA 36-2018, colours table 1 and figure B.16. The standard provides a single plate, for the rear. The dot is 14 mm across on police plates. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 43,
+        "y": 10,
+        "width": 54,
+        "size": 50,
+        "text": "京",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.04
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 103,
+        "y": 28,
+        "width": 14,
+        "height": 14,
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 123.75,
+        "y": 11,
+        "width": 52.5,
+        "size": 48,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.27,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 71,
+        "width": 160,
+        "size": 58,
+        "text": "0006",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "letterSpacing": 2.9,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 173,
+        "y": 70,
+        "width": 34,
+        "size": 60,
+        "text": "警",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 21.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 191.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

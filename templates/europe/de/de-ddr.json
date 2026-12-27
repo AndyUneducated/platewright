@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-ddr",
+  "names": {
+    "en": "East Germany · 1953 format",
+    "zh": "民主德国（东德）· 1953 年式"
+  },
+  "country": "DE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1953-1990",
+  "serial": {
+    "pattern": "LL NN-NN",
+    "sample": "IW 99-84",
+    "letters": "ABCDEFHIKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District letter + serial letter + 4 digits",
+      "zh": "专区字母 + 序列字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_German_Democratic_Republic",
+    "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_der_DDR_(1953%E2%80%931990)",
+    "https://www.matriculasdelmundo.com/en/east-germany.html"
+  ],
+  "notes": "Gidole, narrowed and with a stroke, stands in for the condensed DIN 1451 lettering. The size 450 x 90 mm comes from a collector site; the character height, the thin black frame and the holes are estimates from photographs. I was the letter of East Berlin; from 1974 there was also a format with three letters and three digits.",
+  "design": {
+    "plate": {
+      "width": 450,
+      "height": 90,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 450,
+        "height": 90,
+        "fill": "#F7F6F0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 444.8,
+        "height": 84.8,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 16.1,
+        "width": 422,
+        "size": 57.89,
+        "scaleX": 0.85,
+        "text": "IW 99-84",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.79,
+        "wordSpacing": -4.2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.11
+      },
+      {
+        "id": "bolt-left",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 41,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-right",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 433,
+        "y": 41,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

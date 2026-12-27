@@ -1,0 +1,169 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-passenger-1996",
+  "names": {
+    "en": "South Korea · Passenger, regional plate",
+    "zh": "韩国 · 乘用车（1996 年式地区绿牌）"
+  },
+  "country": "KR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1996-2003",
+  "serial": {
+    "pattern": "",
+    "sample": "서울 55 가 7236",
+    "hint": {
+      "en": "Region + 2 digits, below hangul + 4 digits",
+      "zh": "上行 地区 + 2 位数字，下行 韩文 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "55",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "가",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7236",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://upload.wikimedia.org/wikipedia/commons/5/5a/South_Korean_license_plate_1996_to_2003%2C_personal.jpg"
+  ],
+  "notes": "Green plate with region name. From 1973 to 1995 the class had a single digit. Size and colours are documented; the layout follows a redrawn illustration on Wikimedia Commons, not an official drawing or a photograph. The real strokes are thin and round: Noto Sans KR is much too heavy for the hangul, Gidole a little light for the digits.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#2A7E33"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 326,
+        "height": 161,
+        "radius": 6.5,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 16,
+        "width": 82,
+        "size": 34,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "letterSpacing": 5
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 17.3,
+        "width": 50,
+        "size": 32.4,
+        "text": "55",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.01,
+        "letterSpacing": -0.75,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 92,
+        "width": 40,
+        "size": 35,
+        "text": "가",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.06
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 63,
+        "y": 64.2,
+        "width": 258,
+        "size": 83.6,
+        "text": "7236",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.01,
+        "letterSpacing": -1.33,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 0.4
+      }
+    ]
+  }
+}

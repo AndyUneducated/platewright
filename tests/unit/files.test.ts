@@ -3,7 +3,7 @@ import { Resvg } from "@resvg/resvg-js";
 import { describe, expect, it } from "vitest";
 import { safeFileName } from "../../src/export";
 import { ImportError, parseImport } from "../../src/export/import";
-import { pixelSize, pngChunks, withResolution } from "../../src/export/png";
+import { largestDpi, pixelSize, pngChunks, withPixelSize, withResolution } from "../../src/export/png";
 import { exportSvg, extractDesignJson, PW_NAMESPACE } from "../../src/export/svg";
 import { makeCollection } from "../../src/model/collection";
 import { templateFromDesign } from "../../src/model/ops";
@@ -99,6 +99,24 @@ describe("PNG", () => {
   it("has the physical pixel size", () => {
     expect(pixelSize(520, 110, 300)).toEqual({ width: 6142, height: 1299 });
     expect(pixelSize(25.4, 50.8, 150)).toEqual({ width: 150, height: 300 });
+  });
+  it("suggests the highest lower resolution that fits", () => {
+    const below = (area: number) => (w: number, h: number) => w * h <= area;
+    const best = (dpi: number, area: number) => largestDpi(520, 110, dpi, [150, 300, 600], below(area));
+    expect(best(600, 16.7e6)).toBe(300);
+    expect(best(600, 3e6)).toBe(150);
+    expect(best(300, 16.7e6)).toBe(150); // never the one that has just failed
+    expect(best(600, 1e6)).toBeNull();
+    expect(best(150, 1e9)).toBeNull();
+  });
+  it("puts the pixel size on the root element, whatever is there already", async () => {
+    const root = (svg: string) => new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
+    for (const svg of [await renderNode(sampleDesign()), await renderNode(sampleDesign(), { physicalSize: true }), exportSvg(sampleDesign(), options, true).trim()]) {
+      const el = root(withPixelSize(svg, 640, 320));
+      expect(el.nodeName).toBe("svg");
+      expect(["width", "height", "preserveAspectRatio", "viewBox"].map((a) => el.getAttribute(a))).toEqual(["640", "320", "none", "0 0 200 100"]);
+    }
+    expect(withPixelSize(`<svg width='5' data-width="7" height="1mm"><rect width="3"/></svg>`, 1, 2)).toBe('<svg width="1" height="2" preserveAspectRatio="none" data-width="7"><rect width="3"/></svg>');
   });
   it("carries exactly one correct pHYs chunk and stays readable", async () => {
     const raw = new Resvg(await renderNode(sampleDesign())).render().asPng();

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { cleanMarkup, sanitizeSvg, splitSvgDocument } from "../../src/render/sanitize";
-import { renderDesign, splitColor } from "../../src/render/render";
+import { isPlateOpaque, renderDesign, splitColor } from "../../src/render/render";
 import { FontStore, parseRanges } from "../../src/fonts/store";
 import { FONTS, FONT_IDS, type FontId } from "../../src/fonts/registry";
 import { HarfBuzzShaper } from "../../src/text/harfbuzz-shaper";
@@ -65,6 +65,18 @@ describe("renderDesign", () => {
     const svg = await renderNode(d);
     parse(svg);
     expect(svg).not.toMatch(/script|onclick|example\.com/);
+  });
+  it("knows when a plate lets the background through", () => {
+    const opaque = (patch: object) => {
+      const d = sampleDesign();
+      Object.assign(d.layers[0]!, patch);
+      return isPlateOpaque(d);
+    };
+    expect(opaque({})).toBe(true);
+    expect(opaque({ visible: false })).toBe(true); // drawn white
+    expect(opaque({ fill: "#11223380" })).toBe(false);
+    expect(opaque({ opacity: 0.5 })).toBe(false);
+    expect(opaque({ fill: { type: "linear", angle: 0, stops: [{ offset: 0, color: "#FFFFFF" }, { offset: 1, color: "#FFFFFF00" }] } })).toBe(false);
   });
   it("splits colours with alpha", () => {
     expect(splitColor("#11223380")).toEqual({ color: "#112233", opacity: 0.502 });
@@ -235,6 +247,16 @@ describe("text shaping", () => {
     for (const [space, ratio] of [["\u2005", 0.75], ["\u2009", 0.5], ["\u202F", 0.5], ["\u2006", 0.4], ["\u200A", 0.25], ["\u00A0", 1], ["\u3000", 1]] as const) {
       expect(await gap(space), `U+${space.charCodeAt(0).toString(16)}`).toBeCloseTo(normal * ratio, 4);
     }
+  });
+  it("adds word spacing to every space, in mm, and to nothing else", async () => {
+    const width = async (text: string, wordSpacing: number, options = {}) => (await shapeNow(text, "overpass", 3, { wordSpacing, ...options })).width;
+    expect((await width("A B C", 7)) - (await width("A B C", 0))).toBeCloseTo(14, 4);
+    expect((await width("A\u2009B", -2)) - (await width("A\u2009B", 0))).toBeCloseTo(-2, 4);
+    expect((await width("A B", 7, { scaleX: 2 })) - (await width("A B", 0, { scaleX: 2 }))).toBeCloseTo(7, 4);
+    expect(await width("ABC", 7)).toBe(await width("ABC", 0));
+    expect((await width("ب 12", 7)) - (await width("ب 12", 0))).toBeCloseTo(7, 4);
+    const [plain, wide] = [await shapeNow("A B", "overpass"), await shapeNow("A B", "overpass", 0, { wordSpacing: 7 })];
+    expect(wide.pieces[1]!.x - plain.pieces[1]!.x).toBeCloseTo(7, 4);
   });
   it("gives a separator its room even when the font calls it a mark", async () => {
     const { width } = await shapeNow("·", "overpass");

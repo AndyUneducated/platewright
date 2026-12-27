@@ -11,19 +11,59 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "粤Z ￼ XXXX港",
-    "sample": "粤Z ￼ F023港",
+    "pattern": "粤 Z XXNN 港",
+    "sample": "粤 Z F023 港",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "粤Z + 4 characters + 港",
-      "zh": "粤Z + 4 位 + 港"
-    }
+      "zh": "粤Z + 4 位 + “港”"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "粤",
+        "sample": "粤",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "Z",
+        "sample": "Z",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXNN",
+        "sample": "F023",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "suffix",
+        "pattern": "港",
+        "sample": "港",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is the official 10 mm dot, placed in the text as a symbol; colour shades are approximated, and laser marks and the reflective watermark are left out. The Macao version ends in 澳 (cn-macau-cross-border).",
+  "notes": "The official typeface is not freely licensed: Gidole, narrowed and with a stroke in the same colour, matches the published width (45 mm), height (90 mm) and stroke (about 10 mm) of the characters; condensed Noto Sans SC stands in for the Chinese characters. Plate size, character height and pitch, 10 mm separator dot, border and bolt slots follow figure 1 of GA 36-2018, colours table 1 and figure B.8a. The Hong Kong vehicle carries this plate next to its home plate. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 440,
@@ -56,72 +96,125 @@
         "strokeWidth": 3
       },
       {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.6,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "粤",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71.25,
+        "y": 26,
+        "width": 47.5,
+        "size": 88,
+        "text": "Z",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 129.5,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#FFFFFF"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12.9,
-        "y": 25,
-        "width": 413.6,
-        "size": 90,
-        "text": "粤Z ￼ F023港",
-        "font": "barlow-condensed",
+        "x": 145.5,
+        "y": 26,
+        "width": 228,
+        "size": 88,
+        "text": "F023",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 1.9,
-        "inline": {
-          "asset": "dot",
-          "width": 10,
-          "height": 10,
-          "colors": {
-            "fill": "#FFFFFF"
-          }
-        }
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 376.6,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "港",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       }
     ]
   }

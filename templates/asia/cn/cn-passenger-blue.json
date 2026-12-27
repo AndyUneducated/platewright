@@ -11,19 +11,20 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "HL ￼ XXXXX",
-    "sample": "京A ￼ 88D62",
+    "pattern": "XXNNN",
+    "sample": "F8236",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "Province + letter + 5 characters",
-      "zh": "省份简称 + 字母 + 5 位"
+      "en": "5 characters, up to 2 letters; the province and the office letter are separate fields",
+      "zh": "5 位号码，其中字母不超过 2 位；省份与发牌机关字母单独填写"
     }
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is the official 10 mm dot, placed in the text as a symbol; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "notes": "The official typeface is not freely licensed: Gidole, narrowed and with a stroke in the same colour, matches the published width (45 mm), height (90 mm) and stroke (about 10 mm) of the characters; condensed Noto Sans SC stands in for the Chinese characters. Plate size, character height and pitch, 10 mm separator dot, border and bolt slots follow figure 1 of GA 36-2018, colours table 1 and figure B.3. The province and the office letter have fixed positions on the plate, so they are layers of their own; Random changes only the 5 characters. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 440,
@@ -40,7 +41,7 @@
         "y": 0,
         "width": 440,
         "height": 140,
-        "fill": "#1849A9"
+        "fill": "#1A4299"
       },
       {
         "id": "border",
@@ -56,72 +57,112 @@
         "strokeWidth": 3
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "province",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 12.3,
+        "x": 12.6,
         "y": 25,
-        "width": 414.9,
+        "width": 50.8,
         "size": 90,
-        "text": "京A ￼ 88D62",
+        "text": "京",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 0,
-        "inline": {
-          "asset": "dot",
-          "width": 10,
-          "height": 10,
-          "colors": {
-            "fill": "#FFFFFF"
-          }
-        }
+        "name": "Province / 省份"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71.25,
+        "y": 26,
+        "width": 47.5,
+        "size": 88,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "name": "Office letter / 发牌机关"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 129.5,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 145.5,
+        "y": 26,
+        "width": 285,
+        "size": 88,
+        "text": "F8236",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       }
     ]
   }

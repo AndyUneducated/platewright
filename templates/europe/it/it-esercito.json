@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-esercito",
+  "names": {
+    "en": "Italy · Army",
+    "zh": "意大利 · 陆军"
+  },
+  "country": "IT",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "\\E\\I LL￼NNN",
+    "sample": "EI BL￼235",
+    "letters": "ABCDEFGHIJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "EI + 2 letters + 3 digits",
+      "zh": "EI + 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\E\\I",
+        "sample": "EI",
+        "label": {
+          "en": "Corps",
+          "zh": "军种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL￼NNN",
+        "sample": "BL￼235",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+  ],
+  "notes": "Gidole with a stroke stands in for the Italian dies. Red EI, a green star with the repeated letters below it, and a green dot between letters and digits follow the article and a photograph of a two-row plate; the single row is the form of the front plate. The size is taken from the civilian front plate of 1985 (340 x 115 mm) and the proportions of photographs; character height and spacing are measured from them, the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 109,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 109,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 20.9,
+        "width": 72,
+        "size": 68.22,
+        "scaleX": 0.65,
+        "text": "EI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.29,
+        "fit": "squeeze",
+        "fill": "#C0281F",
+        "stroke": "#C0281F",
+        "strokeWidth": 1.78
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 84,
+        "y": 19,
+        "width": 16,
+        "height": 16,
+        "asset": "star",
+        "colors": {
+          "fill": "#0F8F7A"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 20.9,
+        "width": 230,
+        "size": 68.22,
+        "scaleX": 0.65,
+        "text": "BL￼235",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.29,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "dot",
+          "width": 12,
+          "height": 12,
+          "colors": {
+            "fill": "#0F8F7A"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.78
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 107.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code-small",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 62.2,
+        "width": 20,
+        "size": 7.64,
+        "scaleX": 0.99,
+        "text": "EI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.41,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.36,
+        "rotation": -90
+      }
+    ]
+  }
+}

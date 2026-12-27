@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mo-motorcycle",
+  "names": {
+    "en": "Macao · Motorcycle",
+    "zh": "中国澳门 · 重型电单车"
+  },
+  "country": "MO",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LL NN-NN",
+    "sample": "MU 72-35",
+    "hint": {
+      "en": "2 letters above 2 + 2 digits",
+      "zh": "上行 2 位字母，下行 2 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "MU",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "72-35",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Macau",
+    "https://matriculasdelmundo.com/en/macao.html",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167410510"
+  ],
+  "notes": "Motorcycles over 50 cc carry a single two-row plate at the rear from the general series; a collector page names the MU series. The size of the motorcycle plate was not found: that of the two-row car plate is used. Overpass Bold stands in for the lettering, and the character height is judged by eye.",
+  "design": {
+    "plate": {
+      "width": 245,
+      "height": 134,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 245,
+        "height": 134,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": false,
+        "x": 4,
+        "y": 4,
+        "width": 237,
+        "height": 126,
+        "radius": 4,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 47.5,
+        "y": 12,
+        "width": 150,
+        "size": 51,
+        "text": "MU",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.88,
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 71,
+        "width": 225,
+        "size": 51,
+        "text": "72-35",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.88,
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

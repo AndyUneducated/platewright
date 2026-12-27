@@ -8,18 +8,19 @@
   },
   "country": "GB",
   "category": "motorcycle",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "2001-present",
   "serial": {
     "pattern": "LLNN LLL",
     "sample": "AB12 CDE",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
     "hint": {
       "en": "Upper row: 2 letters + 2 digits; lower row: 3 letters",
       "zh": "上行 2 位字母 + 2 位数字，下行 3 位字母"
     },
     "segments": [
       {
-        "layer": "serial",
+        "layer": "top",
         "pattern": "LLNN",
         "sample": "AB12",
         "label": {
@@ -28,7 +29,7 @@
         }
       },
       {
-        "layer": "row-2",
+        "layer": "serial",
         "pattern": "LLL",
         "sample": "CDE",
         "label": {
@@ -42,7 +43,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
     "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
   ],
-  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Characters are 64 mm high and 44 mm wide with 10 mm between them and 13 mm between the rows, as prescribed. The regulations set only a margin of 11 mm; the plate size 228 x 178 mm (9 x 7 inches) is a common commercial size and was not confirmed by the sources.",
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 64 mm high and 44 mm wide with a 10 mm stroke, 10 mm between them and 13 mm between the rows, as prescribed. The regulations set only a margin of 11 mm; the plate size 228 x 178 mm (9 x 7 inches) is a common commercial size that the sources do not confirm.",
   "design": {
     "plate": {
       "width": 228,
@@ -62,36 +63,38 @@
         "fill": "#F9C80E"
       },
       {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 17.5,
+        "width": 220,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "AB12",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 18,
-        "width": 217,
+        "x": 4,
+        "y": 94.5,
+        "width": 220,
         "size": 64,
-        "text": "AB12",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 11.9
-      },
-      {
-        "id": "row-2",
-        "role": "serial-2",
-        "type": "text",
-        "visible": true,
-        "x": 16.5,
-        "y": 95,
-        "width": 195,
-        "size": 64,
+        "scaleX": 1.13,
         "text": "CDE",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.16,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4.9
+        "fill": "#111111"
       },
       {
         "id": "maker",
@@ -99,15 +102,15 @@
         "type": "text",
         "visible": true,
         "x": 54,
-        "y": 169.5,
+        "y": 171.5,
         "width": 120,
-        "size": 3,
+        "size": 3.4,
         "text": "PLATEWRIGHT MOTORS",
         "font": "noto-sans",
         "align": "middle",
+        "letterSpacing": 0.4,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 0.4
+        "fill": "#111111"
       }
     ]
   }

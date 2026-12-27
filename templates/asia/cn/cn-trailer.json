@@ -11,12 +11,12 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "H L XXXX 挂",
+    "pattern": "H L XXNN 挂",
     "sample": "冀 B F023 挂",
-    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "4 characters + 挂 below province and letter",
-      "zh": "上行省份简称 + 字母，下行 4 位 + 挂"
+      "en": "Province + office letter + 4 characters + 挂 (trailer)",
+      "zh": "省份简称 + 发牌机关字母 + 4 位 + “挂”"
     },
     "segments": [
       {
@@ -35,19 +35,21 @@
         "label": {
           "en": "Office letter",
           "zh": "发牌机关代号"
-        }
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
       },
       {
         "layer": "serial",
-        "pattern": "XXXX",
+        "pattern": "XXNN",
         "sample": "F023",
         "label": {
           "en": "Number",
           "zh": "号码"
-        }
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
       },
       {
-        "layer": "trailer-mark",
+        "layer": "suffix",
         "pattern": "挂",
         "sample": "挂",
         "label": {
@@ -61,7 +63,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
   ],
-  "notes": "The official typeface is not freely licensed: Overpass stands in for the wide upper row, Barlow and Noto Sans SC for the rest. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the upper characters are stretched towards the official width of 80 mm; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "notes": "The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character widths, and Noto Sans SC stand in for it. Size, both rows (upper characters 80 x 60 mm, lower 65 x 110 mm), dot, border and bolt slots follow figure 6 of GA 36-2018, colours table 1 and figure B.2. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 440,
@@ -98,16 +101,16 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 110,
+        "x": 107,
         "y": 15,
-        "width": 80,
+        "width": 86,
         "size": 60,
-        "scaleX": 1.28,
         "text": "冀",
-        "font": "overpass",
+        "font": "noto-sans-sc",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "scaleX": 1.39
       },
       {
         "id": "dot",
@@ -125,91 +128,97 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 250,
-        "y": 15,
-        "width": 80,
-        "size": 60,
-        "scaleX": 1.4,
+        "x": 248,
+        "y": 16,
+        "width": 84,
+        "size": 58,
         "text": "B",
-        "font": "overpass",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "scaleX": 1.71,
+        "stroke": "#111111",
+        "strokeWidth": 2
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18.4,
-        "y": 90,
-        "width": 323.1,
-        "size": 110,
+        "x": 20,
+        "y": 90.5,
+        "width": 320,
+        "size": 109,
         "text": "F023",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4.8
+        "scaleX": 1,
+        "letterSpacing": -5,
+        "stroke": "#111111",
+        "strokeWidth": 1
       },
       {
-        "id": "trailer-mark",
+        "id": "suffix",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 347.5,
+        "x": 344,
         "y": 90,
-        "width": 65,
+        "width": 72,
         "size": 110,
         "text": "挂",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "scaleX": 1.18
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 81,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 336,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 203.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 203.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       }
     ]
   }

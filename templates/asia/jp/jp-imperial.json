@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-imperial",
+  "names": {
+    "en": "Japan · Imperial household",
+    "zh": "日本 · 皇室用车"
+  },
+  "country": "JP",
+  "category": "government",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "皇 N",
+    "sample": "皇 5",
+    "hint": {
+      "en": "皇 (imperial) + number",
+      "zh": "“皇” + 数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "皇",
+        "sample": "皇",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "5",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://laws.e-gov.go.jp/data/MinisterialOrdinance/326M50000800074/637174_1/pict/2FH00000003944.pdf",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+  ],
+  "notes": "Round plate for the emperor's cars: 100 mm across, 皇 35 x 35 mm above a number 25 x 35 mm, strokes 4 mm, gold on a silver matt ground, all from form 1-2 of the enforcement regulation of the Road Transport Vehicle Act. The ornament in the regulation is only hinted at here by an original drawing. Noto Sans JP and Gidole with a stroke stand in for the drawn characters.",
+  "design": {
+    "plate": {
+      "width": 100,
+      "height": 100,
+      "cornerRadius": 50
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "fill": "#C9CDD1"
+      },
+      {
+        "id": "pattern",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<circle cx=\"50\" cy=\"50\" r=\"48.4\" fill=\"none\" stroke=\"#8F959B\" stroke-width=\"1.6\"/><circle cx=\"50\" cy=\"50\" r=\"45.5\" fill=\"#B4B9BE\"/><path d=\"M9.500 29A45 45 0 0 1 32 8.500Q31 20 30 26Q24 25 22 30Q15 29 9.500 29ZM90.500 29A45 45 0 0 0 68 8.500Q69 20 70 26Q76 25 78 30Q85 29 90.500 29ZM9.500 71A45 45 0 0 0 32 91.500Q31 80 30 74Q24 75 22 70Q15 71 9.500 71ZM90.500 71A45 45 0 0 1 68 91.500Q69 80 70 74Q76 75 78 70Q85 71 90.500 71Z\" fill=\"#E3E6E8\"/><circle cx=\"50\" cy=\"50\" r=\"45.5\" fill=\"none\" stroke=\"#8F959B\" stroke-width=\"0.8\"/>"
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 31,
+        "y": 12,
+        "width": 38,
+        "size": 35,
+        "text": "皇",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A67C1A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 53.3,
+        "width": 40,
+        "size": 34.4,
+        "text": "5",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A67C1A",
+        "scaleX": 1.15,
+        "stroke": "#A67C1A",
+        "strokeWidth": 0.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-electric-motorcycle-light",
+  "names": {
+    "en": "Taiwan · Electric light motorcycle",
+    "zh": "台湾 · 电动普通轻型机车"
+  },
+  "country": "TW",
+  "category": "electric",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "LLL￼NNNN",
+    "sample": "EWG￼2901",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters + 4 digits; first letters EW to EZ. I, O and the digit 4 are not used",
+      "zh": "3 位字母 + 4 位数字；首字母 EW to EZ。不使用 I、O 和数字 4"
+    }
+  },
+  "sources": [
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://finance.technews.tw/2017/12/15/electric-motocycle-license-plate-2018-start/",
+    "https://upload.wikimedia.org/wikipedia/commons/3/30/Motorbikes_with_green_plates_in_Taiwan_2026_03_26_091449.jpg"
+  ],
+  "notes": "Gidole, narrowed and with a stroke, stands in for the official lettering, whose stroke is 12 to 13 mm on cars; the narrow official W and M are wider here. Size, colours and letter codes follow the list of the Ministry of Environment and Chinese Wikipedia. Character height, separator, slots and blossoms are measured from drawings at 1 pixel per millimetre on Wikimedia Commons and agree with photographs from 2026. The raised edge has the colour of the plate. The three plum blossoms are simplified original drawings; the outer two are reflective, the middle one is only embossed. The laser micro-lettering is left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 260,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 140,
+        "fill": "#0B7D58"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 251,
+        "height": 131,
+        "radius": 5.5,
+        "stroke": "#08694A",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 41,
+        "width": 244,
+        "size": 63,
+        "text": "EWG￼2901",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.73,
+        "letterSpacing": -1.6,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "inline": {
+          "asset": "tw-separator",
+          "width": 11.04,
+          "height": 6.9,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        }
+      },
+      {
+        "id": "electric-mark",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 8,
+        "width": 92,
+        "size": 23,
+        "text": "電動車",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6
+      },
+      {
+        "id": "plum-1",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 36.5,
+        "y": 112.5,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#FFFFFF",
+          "core": "#0B7D58"
+        },
+        "opacity": 0.45
+      },
+      {
+        "id": "plum-2",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 122.5,
+        "y": 112.5,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#FFFFFF",
+          "core": "#0B7D58"
+        },
+        "opacity": 0.18
+      },
+      {
+        "id": "plum-3",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 208.5,
+        "y": 112.5,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#FFFFFF",
+          "core": "#0B7D58"
+        },
+        "opacity": 0.45
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 46,
+        "y": 14.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 186,
+        "y": 14.13,
+        "width": 28,
+        "height": 9.74
+      }
+    ]
+  }
+}

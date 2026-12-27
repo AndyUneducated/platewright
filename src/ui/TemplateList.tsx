@@ -1,13 +1,13 @@
 /** Template tiles, shared by the editor's left column and the full-page browser. */
 
-import { useMemo, useState } from "react";
+import { memo, useDeferredValue, useMemo, useState, type CSSProperties } from "react";
 import { chooseTemplate, go } from "../actions";
 import { useT } from "../i18n";
 import { CATEGORIES, FIDELITIES } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { confirmDialog, useUi } from "../state/ui";
-import { builtIn, countryName, filterTemplates, GROUPS, loadTemplate, personalMeta, subdivisionName, type Group, type TemplateMeta } from "../templates/library";
+import { builtIn, filterTemplates, GROUPS, groupTemplates, loadTemplate, personalMeta, thumbUrl, type Group, type TemplateMeta } from "../templates/library";
 import { sizeLabel } from "./labels";
 import { PlateThumb } from "./rendered";
 
@@ -28,7 +28,22 @@ function Chips({ value, onChange, mine }: { value: Group | "all"; onChange(group
   );
 }
 
-function Tile({ meta, current, onChosen, removable }: { meta: TemplateMeta; current: boolean; onChosen(): void; removable?: boolean }) {
+/** The picture made at build time. Personal templates, and built-in ones whose picture is missing, are drawn here. */
+function TemplateThumb({ meta }: { meta: TemplateMeta }) {
+  const [failed, setFailed] = useState(false);
+  const ratio = meta.plate.width / meta.plate.height;
+  if (meta.continent === "mine" || failed) {
+    return <PlateThumb cacheKey={`t:${meta.id}`} ratio={ratio} load={async () => (await loadTemplate(meta, useLibrary.getState().templates)).design} />;
+  }
+  return (
+    <span className="thumb" style={{ aspectRatio: ratio }}>
+      {/* React sets attributes in this order. Safari starts loading at once when src comes before loading. */}
+      <img loading="lazy" decoding="async" src={thumbUrl(meta.id)} alt="" draggable={false} onError={() => setFailed(true)} />
+    </span>
+  );
+}
+
+const Tile = memo(function Tile({ meta, current, onChosen, removable }: { meta: TemplateMeta; current: boolean; onChosen?: () => void; removable?: boolean }) {
   const { t, language } = useT();
   const name = meta.names[language];
   const remove = async () => {
@@ -43,10 +58,10 @@ function Tile({ meta, current, onChosen, removable }: { meta: TemplateMeta; curr
         data-testid={`template-${meta.id}`}
         aria-label={t("templates.use", { name })}
         title={meta.notes ? `${name}\n${meta.notes}` : name}
-        onClick={() => void chooseTemplate(meta).then(onChosen)}
+        onClick={() => void chooseTemplate(meta).then((opened) => opened && onChosen?.())}
       >
         <span className="tile-plate">
-          <PlateThumb cacheKey={`t:${meta.id}`} ratio={meta.plate.width / meta.plate.height} load={async () => (await loadTemplate(meta, useLibrary.getState().templates)).design} />
+          <TemplateThumb meta={meta} />
         </span>
         <span className="tile-name">{name}</span>
         <span className="tile-sub">{sizeLabel(meta.plate)}</span>
@@ -54,7 +69,10 @@ function Tile({ meta, current, onChosen, removable }: { meta: TemplateMeta; curr
       {removable ? <button type="button" className="tile-x" aria-label={`${t("action.delete")}: ${name}`} onClick={() => void remove()}>×</button> : null}
     </div>
   );
-}
+});
+
+/** Lets the style sheet estimate how large a country is before it has been laid out. */
+const extent = (n: number) => ({ "--n": Math.min(n, 3), "--rows": Math.ceil(n / 6), "--rows-m": Math.ceil(n / 2) }) as CSSProperties;
 
 /** Left column on a computer, first tab on a phone. */
 export function TemplateColumn() {
@@ -63,17 +81,23 @@ export function TemplateColumn() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<Group | "all">("all");
   const current = useEditor((s) => s.history?.present.templateId);
-  const list = filterTemplates(all, { query, group });
+  const search = useDeferredValue(query);
+  const list = useMemo(() => filterTemplates(all, { query: search, group }), [all, search, group]);
   return (
     <div className="lbody">
       <input type="search" className="search" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
       <Chips value={group} onChange={setGroup} mine={all.some((m) => m.continent === "mine")} />
       <div className="tiles">
-        {list.map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={() => {}} />)}
+        {list.map((m) => <Tile key={m.id} meta={m} current={m.id === current} />)}
       </div>
       {list.length === 0 ? <p className="empty">{t("templates.none")}</p> : null}
     </div>
   );
+}
+
+function openChosen() {
+  useUi.getState().setTab("text");
+  go("design");
 }
 
 /** Full-page browser: continent, then country, then subdivision. */
@@ -85,28 +109,11 @@ export function TemplatesView() {
   const [fidelity, setFidelity] = useState("all");
   const [category, setCategory] = useState("all");
   const current = useEditor((s) => s.history?.present.templateId);
-  const list = filterTemplates(all, { query, group, fidelity, category });
-  const usedCategories = CATEGORIES.filter((c) => all.some((m) => m.category === c));
-
-  const sections = (["mine", ...GROUPS] as Group[]).flatMap((g) => {
-    const items = list.filter((m) => m.continent === g);
-    if (items.length === 0) return [];
-    const collator = new Intl.Collator(language);
-    const countries = [...Map.groupBy(items, (m) => m.country)]
-      .map(([code, metas]) => ({
-        code,
-        name: countryName(code, language),
-        // National plates first, then subdivisions by name.
-        metas: metas.sort((a, b) => collator.compare(a.subdivision ? subdivisionName(a.subdivision)[language] : "", b.subdivision ? subdivisionName(b.subdivision)[language] : "") || collator.compare(a.names[language], b.names[language])),
-      }))
-      .sort((a, b) => collator.compare(a.name, b.name));
-    return [{ group: g, count: items.length, countries }];
-  });
-
-  const chosen = () => {
-    useUi.getState().setTab("text");
-    go("design");
-  };
+  // Typing stays quick: the list follows when there is time.
+  const search = useDeferredValue(query);
+  const list = useMemo(() => filterTemplates(all, { query: search, group, fidelity, category }), [all, search, group, fidelity, category]);
+  const sections = useMemo(() => groupTemplates(list, language), [list, language]);
+  const usedCategories = useMemo(() => CATEGORIES.filter((c) => all.some((m) => m.category === c)), [all]);
 
   return (
     <main className="page" data-testid="templates-view">
@@ -132,15 +139,15 @@ export function TemplatesView() {
             <h2 className="g-head">{t(`group.${s.group}`)} <span>{s.count}</span></h2>
             {s.group === "mine" || s.group === "blank" || s.group === "fictional" ? (
               <div className="tiles wide-tiles">
-                {s.countries.flatMap((c) => c.metas).map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={chosen} removable={s.group === "mine"} />)}
+                {s.countries.flatMap((c) => c.metas).map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} removable={s.group === "mine"} />)}
               </div>
             ) : (
               <div className="countries">
                 {s.countries.map((c) => (
-                  <div key={c.code} className="country">
+                  <div key={c.code} className="country" style={extent(c.metas.length)}>
                     <h3>{c.name} <span>{c.code}</span></h3>
                     <div className="tiles wide-tiles">
-                      {c.metas.map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={chosen} />)}
+                      {c.metas.map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} />)}
                     </div>
                   </div>
                 ))}

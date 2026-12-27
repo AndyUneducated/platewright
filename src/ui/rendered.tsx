@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "../i18n";
 import { renderDesign, type Drawable } from "../render/render";
 import { renderOptions, shaper } from "../services";
+import { loadLayerFonts } from "../state/fonts";
 import { toast } from "../state/ui";
 import { ensureFonts } from "../text/shaper";
 
@@ -15,13 +16,12 @@ export function useRendered(design: Drawable, idPrefix: string): { svg: string; 
   useEffect(() => {
     let live = true;
     setLoading(true);
-    ensureFonts(design.layers.filter((l) => l.visible), shaper)
-      .catch(() => toast(t("canvas.fontFailed"), { kind: "error" }))
-      .finally(() => {
-        if (!live) return;
-        setLoading(false);
-        setFonts((n) => n + 1);
-      });
+    void loadLayerFonts(design.layers, shaper).then((failed) => {
+      if (failed) toast(t("canvas.fontFailed"), { kind: "error" });
+      if (!live) return;
+      setLoading(false);
+      setFonts((n) => n + 1);
+    });
     return () => {
       live = false;
     };

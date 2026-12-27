@@ -13,6 +13,7 @@
   "serial": {
     "pattern": "LLNN LLL",
     "sample": "AB12 CDE",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
     "hint": {
       "en": "2 letters + 2 digits + 3 letters",
       "zh": "2 位字母 + 2 位数字 + 3 位字母"
@@ -22,7 +23,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
     "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
   ],
-  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Characters are 79 mm high on a 50 mm by 11 mm pitch with a 33 mm group gap (14 mm stroke); single letters differ a little from the fixed 50 mm width. The flag is a simplified original drawing; its size and the size of the letters UK are estimates.",
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 79 mm high and 50 mm wide on average with a 14 mm stroke, 11 mm between characters and 33 mm between the groups, as prescribed since September 2001. The plate size 520 x 111 mm is the usual one; the regulations set only margins. The flag is a simplified original drawing; its size and the size of the letters are estimates from photographs. Since September 2021 the identifier is UK without a blue band; blue or black letters are allowed.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -47,9 +49,9 @@
         "type": "asset",
         "visible": true,
         "x": 6,
-        "y": 27,
-        "width": 30,
-        "height": 18,
+        "y": 24,
+        "width": 32,
+        "height": 19.2,
         "asset": "gb-union-flag"
       },
       {
@@ -58,11 +60,11 @@
         "type": "text",
         "visible": true,
         "x": 5,
-        "y": 58,
-        "width": 32,
-        "size": 18,
+        "y": 60,
+        "width": 34,
+        "size": 17,
         "text": "UK",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#0B2A8C"
@@ -72,16 +74,18 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 55,
+        "x": 48,
         "y": 16,
-        "width": 454,
+        "width": 468,
         "size": 79,
+        "scaleX": 1.04,
         "text": "AB12 CDE",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0.95,
+        "wordSpacing": -2.37,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#111111"
       },
       {
         "id": "maker",
@@ -95,9 +99,9 @@
         "text": "PLATEWRIGHT MOTORS",
         "font": "noto-sans",
         "align": "middle",
+        "letterSpacing": 0.4,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 0.4
+        "fill": "#111111"
       },
       {
         "id": "standard-mark",

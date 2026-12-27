@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-moped-white",
+  "names": {
+    "en": "Japan · Motorcycle up to 50 cc",
+    "zh": "日本 · 原付一种（50 cc 以下，白牌）"
+  },
+  "country": "JP",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "台東区 さ 42-51",
+    "hint": {
+      "en": "Municipality, kana, up to 4 digits; the municipality decides the details",
+      "zh": "市区町村名 + 假名 + 最多 4 位数字；细节由各地自定"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "台東区",
+        "label": {
+          "en": "Municipality",
+          "zh": "市区町村"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "L",
+        "sample": "さ",
+        "label": {
+          "en": "Kana",
+          "zh": "假名"
+        },
+        "letters": "あいうえかきくけこさすせそたちつてとなにぬねのはひふほまみむめもやゆよらるを"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "42-51",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
+    "https://kuruma-news.jp/post/524317",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0c/Japanese_2_wheel_vehicle_registration_plate_white_and_black.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3d/Japanese_vehicle_registration_plate_pink_and_black.jpg"
+  ],
+  "notes": "Municipal plate, white for mopeds up to 50 cc. Municipalities choose shape and size within limits: 170 x 100 mm is one of the two common sizes. The layout is measured from a photograph of a white plate from Taito, Tokyo. M PLUS Rounded 1c stands in for the lettering. The insurance sticker is an optional hidden part, drawn blank.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 100,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 100,
+        "fill": "#FAFAF8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 163,
+        "height": 93,
+        "radius": 5.5,
+        "stroke": "#D9DADB",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 39,
+        "y": 13,
+        "width": 92,
+        "size": 18.5,
+        "text": "台東区",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15203F",
+        "letterSpacing": 9
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 63,
+        "width": 24,
+        "size": 18,
+        "text": "さ",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15203F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 39,
+        "y": 45,
+        "width": 112,
+        "size": 40,
+        "text": "42-51",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15203F",
+        "scaleX": 0.72,
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 23,
+        "y": 8.5,
+        "width": 12,
+        "height": 12
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 134,
+        "y": 8.5,
+        "width": 12,
+        "height": 12
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": false,
+        "x": 6,
+        "y": 24,
+        "width": 34,
+        "height": 34,
+        "fill": "#6A2D73"
+      }
+    ]
+  }
+}

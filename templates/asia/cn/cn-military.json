@@ -11,21 +11,30 @@
   "fidelity": "likeness",
   "era": "2013-present",
   "serial": {
-    "pattern": "LL NNNNN",
-    "sample": "KA 02715",
+    "pattern": "L L NNNNN",
+    "sample": "K A 02715",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "5 digits after two red letters",
-      "zh": "两位红色字头 + 5 位数字"
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
     },
     "segments": [
       {
-        "layer": "prefix",
-        "pattern": "LL",
-        "sample": "KA",
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "K",
         "label": {
-          "en": "Prefix",
-          "zh": "前缀"
+          "en": "Branch",
+          "zh": "军种"
+        }
+      },
+      {
+        "layer": "letter-2",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
         }
       },
       {
@@ -44,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",
     "https://mil.huanqiu.com/article/9CaKrnJzTZX"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Colours, the square separator and the character order follow the sources and show the front plate: letters and separator are red (on the rear plate only the first letters are red). The size (440 x 140 mm) and the spacing are assumed to match civilian plates; no official drawing was found.",
+  "notes": "Gidole with a stroke stands in for the official characters. Colours, the square separator (cars only) and the character order follow the sources and show the front plate: letters and separator are red (on the rear plate only the letters are red). The size (440 x 140 mm) and the spacing are assumed to match civilian plates; no official drawing was found.",
   "design": {
     "plate": {
       "width": 440,
@@ -77,27 +86,47 @@
         "strokeWidth": 3
       },
       {
-        "id": "prefix",
+        "id": "letter-1",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 10.8,
-        "y": 25,
-        "width": 113.4,
-        "size": 90,
-        "text": "KA",
-        "font": "barlow-condensed",
+        "x": 14.25,
+        "y": 26,
+        "width": 47.5,
+        "size": 88,
+        "text": "K",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#D0212B",
-        "letterSpacing": -3.6
+        "scaleX": 0.83,
+        "stroke": "#D0212B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "letter-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71.25,
+        "y": 26,
+        "width": 47.5,
+        "size": 88,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 0.83,
+        "stroke": "#D0212B",
+        "strokeWidth": 2
       },
       {
         "id": "separator",
         "role": "emblem",
         "type": "rect",
         "visible": true,
-        "x": 129,
+        "x": 129.5,
         "y": 65,
         "width": 10,
         "height": 10,
@@ -108,60 +137,62 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 146.4,
-        "y": 25,
-        "width": 282.8,
-        "size": 90,
+        "x": 145.5,
+        "y": 26,
+        "width": 285,
+        "size": 88,
         "text": "02715",
-        "font": "barlow-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 7.3
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 96,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 321,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       }
     ]
   }

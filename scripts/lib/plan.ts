@@ -68,3 +68,19 @@ export function coverageOf(country: PlanCountry, templates: Template[]): Country
   }
   return { country, count: own.length, required, done: required - missing.length, missing };
 }
+
+/** How trustworthy the real templates are, see "Phase 2" in docs/ROADMAP.md. */
+export interface Quality {
+  /** Templates of real plates: not blank, not fictional. */
+  real: number;
+  /** Compared with their sources, property by property. */
+  verified: number;
+  faithful: number;
+}
+
+export const isReal = (t: Template) => t.fidelity === "faithful" || t.fidelity === "likeness";
+
+export function qualityOf(templates: Template[]): Quality {
+  const real = templates.filter(isReal);
+  return { real: real.length, verified: real.filter((t) => t.verified).length, faithful: real.filter((t) => t.fidelity === "faithful").length };
+}

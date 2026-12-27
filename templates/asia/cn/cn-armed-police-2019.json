@@ -1,0 +1,200 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-2019",
+  "names": {
+    "en": "China · Armed police, 2019 series, two rows",
+    "zh": "中国 · 武警汽车（2019 式，双行）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "WJ L NNNNN",
+    "sample": "WJ Z 10098",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "WJ + unit letter, below 5 digits",
+      "zh": "上行 WJ + 单位字母，下行 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "Z",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "10098",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://news.ifeng.com/c/7qdjGayLt1n",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "Only one small press photograph of this plate was found: a white plate with WJ and a letter in red above the black number; the province character is gone. The report says that size and colours follow the plates of the armed forces, but gives no figures: 440 x 220 mm, the character sizes and the number of digits are taken from the civilian two-row plate and the 5-digit military number. Gidole with a stroke stands in for the characters.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 220,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 220,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 214,
+        "radius": 8.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 97,
+        "y": 16,
+        "width": 106,
+        "size": 58,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 1.2,
+        "letterSpacing": 4,
+        "stroke": "#D0212B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 215,
+        "y": 40,
+        "width": 10,
+        "height": 10,
+        "fill": "#D0212B"
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 243,
+        "y": 16,
+        "width": 84,
+        "size": 58,
+        "text": "Z",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 1.4,
+        "stroke": "#D0212B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 90.5,
+        "width": 400,
+        "size": 109,
+        "text": "10098",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1,
+        "letterSpacing": -5,
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 81,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 336,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 203.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 203.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

@@ -9,19 +9,20 @@
   "country": "NL",
   "category": "motorcycle",
   "fidelity": "faithful",
+  "era": "2026-present",
   "serial": {
-    "pattern": "ML NN-LL",
-    "sample": "MB 01-BB",
+    "pattern": "NN \\MLL-N",
+    "sample": "00 MBB-1",
     "letters": "BDFGHJKLNPRSTVXZ",
     "hint": {
-      "en": "Upper row: M + letter; lower row: 2 digits + 2 letters",
-      "zh": "上行 M + 字母，下行 2 位数字 + 2 位字母"
+      "en": "Upper row: 2 digits; lower row: M + 2 letters + digit",
+      "zh": "上行 2 位数字，下行 M + 2 位字母 + 1 位数字"
     },
     "segments": [
       {
         "layer": "serial-top",
-        "pattern": "ML",
-        "sample": "MB",
+        "pattern": "NN",
+        "sample": "00",
         "label": {
           "en": "Upper row",
           "zh": "上行"
@@ -29,8 +30,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NN-LL",
-        "sample": "01-BB",
+        "pattern": "\\MLL-N",
+        "sample": "MBB-1",
         "label": {
           "en": "Lower row",
           "zh": "下行"
@@ -39,17 +40,18 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
-    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://zoek.officielebekendmakingen.nl/stcrt-2005-161-p27-SC71210.pdf",
     "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Netherlands"
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
   ],
-  "notes": "Overpass, narrowed where needed, stands in for the Dutch plate typeface. The plate size and colours follow RDW and Wikipedia; the character height, the band width and the shades are estimates from photographs, because the sources give none. Motorcycle series begin with M.",
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. Plate size, layout, black edge and proportions follow the official models published in the Staatscourant (2005, no. 161); character height and band width are measured from these drawings. Model 27.10B. Motorcycle numbers begin with M; this order (sidecode 7) is used for them since March 2026. The shades are estimates. The maker's mark, laminate code and duplicate code are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 210,
       "height": 143,
-      "cornerRadius": 9
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -68,10 +70,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 36,
-        "height": 66,
+        "x": 5,
+        "y": 5,
+        "width": 35,
+        "height": 67,
         "fill": "#003399"
       },
       {
@@ -79,10 +81,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 9,
-        "y": 8.8,
-        "width": 25,
-        "height": 25,
+        "x": 9.4,
+        "y": 5.4,
+        "width": 26.25,
+        "height": 26.25,
         "asset": "eu-stars"
       },
       {
@@ -90,10 +92,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 47.3,
-        "width": 32,
-        "size": 13,
+        "x": 6,
+        "y": 48,
+        "width": 33,
+        "size": 15,
         "text": "NL",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -105,45 +107,47 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.6,
-        "y": 2.6,
-        "width": 204.8,
-        "height": 137.8,
-        "radius": 7,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 204.6,
+        "height": 137.6,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 1.8
+        "strokeWidth": 3
       },
       {
         "id": "serial-top",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 58,
-        "y": 14,
-        "width": 112,
-        "size": 52,
-        "text": "MB",
+        "x": 43,
+        "y": 12.5,
+        "width": 159,
+        "size": 51,
+        "scaleX": 0.89,
+        "text": "00",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": -1.56,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 2
+        "fill": "#111111"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 77,
-        "width": 186,
-        "size": 52,
-        "text": "01-BB",
+        "x": 8,
+        "y": 79.5,
+        "width": 194,
+        "size": 51,
+        "scaleX": 0.89,
+        "text": "MBB-1",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": -1.56,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 1
+        "fill": "#111111"
       }
     ]
   }

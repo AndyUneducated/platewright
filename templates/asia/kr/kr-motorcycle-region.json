@@ -1,0 +1,164 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-motorcycle-region",
+  "names": {
+    "en": "South Korea · Motorcycle, regional plate",
+    "zh": "韩国 · 摩托车（地区号牌）"
+  },
+  "country": "KR",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1984-2026",
+  "serial": {
+    "pattern": "",
+    "sample": "경기수원 너 2741",
+    "hint": {
+      "en": "Region, below hangul + 4 digits",
+      "zh": "上行地区名，下行 韩文 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "경기수원",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "너",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2741",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://www.kgnews.co.kr/mobile/article.html?no=888166",
+    "https://img1.newsis.com/2026/03/18/NISI20260318_0021213212_web.jpg"
+  ],
+  "notes": "Blue on white, 210 x 115 mm, with province and town. Existing plates stay valid. The layout is measured from a press photograph of 2026. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 115,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 115,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 198,
+        "height": 103,
+        "radius": 4,
+        "stroke": "#2F62BE",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 15,
+        "width": 100,
+        "size": 25,
+        "text": "경기수원",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F62BE",
+        "scaleX": 0.92
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13.5,
+        "y": 68,
+        "width": 31,
+        "size": 28,
+        "text": "너",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F62BE",
+        "scaleX": 0.97
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 52.2,
+        "width": 144,
+        "size": 44.6,
+        "text": "2741",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F62BE",
+        "scaleX": 0.86,
+        "letterSpacing": 6.01,
+        "stroke": "#2F62BE",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 22,
+        "y": 19,
+        "width": 10,
+        "height": 10
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 176,
+        "y": 19,
+        "width": 10,
+        "height": 10
+      }
+    ]
+  }
+}

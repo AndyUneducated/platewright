@@ -1,0 +1,143 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-transit",
+  "names": {
+    "en": "France · Temporary transit",
+    "zh": "法国 · 临时过境牌照"
+  },
+  "country": "FR",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL-NNN-LL",
+    "sample": "AA-572-BF",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0671/7210/6508/files/arrete-du09-02-2009.pdf",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
+  ],
+  "notes": "The order of 9 February 2009 (read in a copy of the Journal officiel) sets the size, 9 mm corners, 75 mm characters 39 mm wide with an 11 mm stroke, and bands at least 44 mm wide, but no typeface: Gidole with a stroke has the usual plain look. Vehicles in temporary transit have white characters on red and the month and year of expiry on the right. The shade of red and the size of the date are estimates from a photograph.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#D5232B"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 50,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 1,
+        "y": 67,
+        "width": 48,
+        "size": 20,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "date-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 470,
+        "y": 18.6,
+        "width": 46,
+        "size": 24.71,
+        "scaleX": 0.84,
+        "text": "04",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.33,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.29
+      },
+      {
+        "id": "date-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 470,
+        "y": 66.6,
+        "width": 46,
+        "size": 24.71,
+        "scaleX": 0.84,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.33,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.29
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 19.5,
+        "width": 414,
+        "size": 71.09,
+        "scaleX": 0.81,
+        "text": "AA-572-BF",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.97,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.91
+      }
+    ]
+  }
+}

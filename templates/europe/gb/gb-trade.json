@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-trade",
+  "names": {
+    "en": "United Kingdom · Trade plate",
+    "zh": "英国 · 经销商牌照"
+  },
+  "country": "GB",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "65591",
+    "hint": {
+      "en": "5 digits",
+      "zh": "5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face; its 1 has a flag where the official one is a plain bar. Red on white with a red border, five digits and the note of the licensing agency on the right follow the article and a photograph. The size, the character height and the small seals are estimates from the photograph; later plates have a letter in place of the first digit.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 133,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 133,
+        "fill": "#D8202A"
+      },
+      {
+        "id": "panel",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 11,
+        "y": 11,
+        "width": 438,
+        "height": 111,
+        "fill": "#FFFFFF",
+        "radius": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 27,
+        "width": 300,
+        "size": 79,
+        "scaleX": 1.04,
+        "text": "65591",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.95,
+        "fit": "squeeze",
+        "fill": "#D8202A"
+      },
+      {
+        "id": "divider",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 352,
+        "y": 44,
+        "width": 0.8,
+        "height": 46,
+        "fill": "#111111"
+      },
+      {
+        "id": "agency-1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 356,
+        "y": 58,
+        "width": 46,
+        "size": 5,
+        "text": "Driver & Vehicle",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "agency-2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 356,
+        "y": 67,
+        "width": 46,
+        "size": 5,
+        "text": "Licensing",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "agency-3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 356,
+        "y": 76,
+        "width": 46,
+        "size": 5,
+        "text": "Agency",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "crown",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 356,
+        "y": 46,
+        "width": 10,
+        "height": 8.5,
+        "asset": "crown",
+        "colors": {
+          "fill": "#111111",
+          "gap": "#FFFFFF"
+        }
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 415,
+        "y": 20,
+        "width": 24,
+        "height": 24,
+        "asset": "gb-trade-seal"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 407,
+        "y": 68,
+        "width": 15,
+        "height": 15,
+        "fill": "#D9DCC8",
+        "radius": 1.5,
+        "stroke": "#8B8F96",
+        "strokeWidth": 0.4
+      }
+    ]
+  }
+}

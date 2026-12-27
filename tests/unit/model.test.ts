@@ -72,6 +72,14 @@ describe("editing operations", () => {
     expect(l).toMatchObject({ size: 30, width: 90, letterSpacing: 1 });
   });
 
+  it("scales word spacing like letter spacing, and leaves it out when there is none", () => {
+    const d = updateLayer(sampleDesign(), "serial", { wordSpacing: -4 });
+    expect(validateDesign(d)).toMatchObject({ ok: true });
+    expect(findLayer(resizeLayer(d, "serial", { x: 10, y: 20, width: 90, height: 30 }), "serial")).toMatchObject({ letterSpacing: 1, wordSpacing: -2 });
+    expect(findLayer(resizePlate(d, { width: 400, height: 300, cornerRadius: 8 }), "serial")).toMatchObject({ letterSpacing: 4, wordSpacing: -8 });
+    expect(findLayer(resizePlate(sampleDesign(), { width: 400, height: 300, cornerRadius: 8 }), "serial")).not.toHaveProperty("wordSpacing");
+  });
+
   it("resizes the plate and everything on it, but not the bolts", () => {
     const d = resizePlate(sampleDesign(), { width: 400, height: 200, cornerRadius: 8 });
     expect(findLayer(d, "base")).toMatchObject({ width: 400, height: 200 });
@@ -183,6 +191,15 @@ describe("serial patterns", () => {
   it("uses the numerals of the sample", () => {
     expect(sampleSerial("NNNN", "١٢٣٤")).toMatch(/^[٠-٩]{4}$/);
     expect(sampleSerial("NN", "12", () => 0.9999)).toBe("99");
+    // X draws its digits from the same numerals as N, and a text with two kinds of digits does not match.
+    expect(sampleSerial("XX", "١٢", () => 0.9999, "ب")).toBe("٩٩");
+    for (let i = 0; i < 40; i++) {
+      const text = sampleSerial("NX", "١٢", Math.random, "ب");
+      expect(text).toMatch(/^[٠-٩][ب٠-٩]$/);
+      expect(matchesPattern("NX", text, "ب")).toBe(true);
+    }
+    expect(matchesPattern("NN", "1٢")).toBe(false);
+    expect(matchesPattern("NX", "١2")).toBe(false);
   });
 });
 

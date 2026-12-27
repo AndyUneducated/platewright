@@ -9,10 +9,11 @@
   "country": "GB",
   "category": "historic",
   "fidelity": "faithful",
-  "era": "1963-1983",
+  "era": "1963-1973",
   "serial": {
     "pattern": "LLL NNNL",
     "sample": "ABC 123D",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
     "hint": {
       "en": "3 letters + 3 digits + year letter",
       "zh": "3 位字母 + 3 位数字 + 年份字母"
@@ -22,7 +23,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
     "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
   ],
-  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. 79 mm characters on the 57 mm by 11 mm pitch. Black plates with silver characters may today be used on historic vehicles built before 1980; the era names the suffix number format. The slim silver frame is typical, not prescribed.",
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the older width that the regulations keep for plates fitted before September 2001 and for classic plates. Black plates with silver characters may today be used on historic vehicles built before 1980; the era is that of the suffix number on such a plate. The slim silver frame is typical, not prescribed.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -39,36 +41,38 @@
         "y": 0,
         "width": 520,
         "height": 111,
-        "fill": "#121212"
+        "fill": "#111111"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 513,
-        "height": 104,
-        "radius": 6,
-        "stroke": "#C9CCD0",
-        "strokeWidth": 1.5
+        "x": 2.2,
+        "y": 2.2,
+        "width": 515.6,
+        "height": 106.6,
+        "radius": 7,
+        "stroke": "#C9CCD1",
+        "strokeWidth": 1.4
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 11.5,
+        "x": 6,
         "y": 16,
-        "width": 497,
+        "width": 508,
         "size": 79,
+        "scaleX": 0.97,
         "text": "ABC 123D",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -3.56,
         "fit": "squeeze",
-        "fill": "#D9DBDE",
-        "letterSpacing": 10.8
+        "fill": "#D7D9DD"
       }
     ]
   }

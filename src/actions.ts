@@ -1,6 +1,7 @@
 /** What buttons do: the steps that touch storage, files or more than one store. */
 
 import { download, exportDesign } from "./export";
+import { PngTooLargeError } from "./export/png";
 import { t } from "./i18n";
 import { collectionFileName, makeCollection, planMerge } from "./model/collection";
 import { addLayer, designFromTemplate, templateFromDesign } from "./model/ops";
@@ -25,20 +26,46 @@ export function currentDesign(): Design | null {
 
 export const isSaved = (design: Design, designs: Design[]) => designs.find((d) => d.id === design.id)?.updatedAt === design.updatedAt;
 
-export async function chooseTemplate(meta: TemplateMeta) {
+/** Goes up with every request to open something, so that a slow file cannot replace a later choice. */
+let openRequest = 0;
+
+/** Opens a copy of a template. Resolves to false when it failed or something else was opened meanwhile. */
+export async function chooseTemplate(meta: TemplateMeta): Promise<boolean> {
+  const request = ++openRequest;
   let template: Template;
   try {
     template = await loadTemplate(meta, useLibrary.getState().templates);
   } catch {
-    toast(t("templates.failed"), { kind: "error" });
-    return;
+    if (request === openRequest) toast(t("templates.failed"), { kind: "error" });
+    return false;
   }
+  if (request !== openRequest) return false;
   const name = meta.names[useSettings.getState().language];
   const { history, open, undo } = useEditor.getState();
   // Only mention the previous design when it holds work that is not saved anywhere.
   const unsaved = history !== null && history.past.length > 0 && !isSaved(history.present, useLibrary.getState().designs);
   open(designFromTemplate(template, name));
   if (unsaved) toast(t("templates.replaced", { name }), { action: { label: t("action.undo"), run: undo } });
+  return true;
+}
+
+export function openDesign(design: Design) {
+  openRequest++;
+  useEditor.getState().open(design);
+}
+
+const FIRST_TEMPLATE = "cn-passenger-blue";
+
+/** The plate a new visitor starts with. Anything the user has chosen in the meantime stays. */
+export async function openDefaultTemplate() {
+  const meta = builtIn.find((m) => m.id === FIRST_TEMPLATE) ?? builtIn[0];
+  if (!meta) return;
+  try {
+    const template = await loadTemplate(meta, []);
+    if (useEditor.getState().history === null) useEditor.getState().reset(designFromTemplate(template, meta.names[useSettings.getState().language]));
+  } catch {
+    toast(t("templates.failed"), { kind: "error" });
+  }
 }
 
 export async function saveCurrent() {
@@ -73,6 +100,11 @@ export async function runExport(design: Design | null = currentDesign()): Promis
     download(blob, fileName);
     toast(t("export.done", { name: fileName }));
   } catch (error) {
+    if (error instanceof PngTooLargeError) {
+      const { dpi, best } = error;
+      toast(best === null ? t("export.tooLargeAny") : t("export.tooLarge", { dpi, best }), { kind: "error" });
+      return;
+    }
     console.error(error);
     toast(t("export.failed"), { kind: "error" });
   }
@@ -84,7 +116,20 @@ export function exportCollection() {
   download(new Blob([json], { type: "application/json" }), collectionFileName());
 }
 
+/**
+ * Largest file that is read, in megabytes. An embedded picture is at most 2400 pixels long and
+ * usually takes 1 to 8 MB as text, so this leaves room for a collection with dozens of them.
+ * The whole file has to fit in memory several times over (text, JSON, objects); far beyond this
+ * a phone closes the page and a browser refuses to make the string.
+ */
+const MAX_IMPORT_MB = 200;
+
 export async function importFile(file: File) {
+  const size = file.size / 1e6;
+  if (size > MAX_IMPORT_MB) {
+    toast(t("import.too-large", { size: Math.ceil(size), limit: MAX_IMPORT_MB }), { kind: "error" });
+    return;
+  }
   // The schema validator is only needed here, so it is not part of the first download.
   const { parseImport, ImportError } = await import("./export/import");
   let imported;
@@ -128,7 +173,7 @@ export async function importFile(file: File) {
   }
   if (imported.kind === "design") {
     const design = useLibrary.getState().designs.find((d) => d.id === imported.design.id) ?? imported.design;
-    useEditor.getState().open(design);
+    openDesign(design);
     go("design");
     toast(t("import.opened", { name: design.name }));
     return;
@@ -160,6 +205,7 @@ export async function addImageFile(file: File) {
       canvas.width = Math.max(1, Math.round(bitmap.width * k));
       canvas.height = Math.max(1, Math.round(bitmap.height * k));
       canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close(); // a decoded photo can take more than 100 MB
       // Photos stay JPEG; everything else becomes PNG, which keeps transparency.
       const href = file.type === "image/jpeg" ? canvas.toDataURL("image/jpeg", 0.9) : canvas.toDataURL("image/png");
       layer = newImageElement(design, href, canvas.width, canvas.height);

@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-moped",
+  "names": {
+    "en": "Netherlands · Moped, 45 km/h",
+    "zh": "荷兰 · 轻便摩托车（45 公里/小时）"
+  },
+  "country": "NL",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "\\DLL NNL",
+    "sample": "DHN 19D",
+    "letters": "BDFGHJKLNPRSTVXZ",
+    "hint": {
+      "en": "D or F + 2 letters + 2 digits + letter",
+      "zh": "D 或 F + 2 位字母 + 2 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "\\DLL",
+        "sample": "DHN",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNL",
+        "sample": "19D",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://zoek.officielebekendmakingen.nl/stcrt-2005-161-p27-SC71210.pdf",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. Plate size, 40 mm characters in 28 mm cells, the 20 mm hologram and the edge follow the official model published in the Staatscourant (2005, no. 161). The hologram is a plain square here. Yellow with black characters for mopeds up to 45 km/h. An upright form of 100 x 175 mm exists. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 145,
+      "height": 125,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 145,
+        "height": 125,
+        "fill": "#F5B800"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 138.6,
+        "height": 118.6,
+        "radius": 11,
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 51,
+        "y": 15.5,
+        "width": 82,
+        "size": 40,
+        "scaleX": 0.69,
+        "text": "DHN",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 0.44,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 51,
+        "y": 68,
+        "width": 82,
+        "size": 40,
+        "scaleX": 0.69,
+        "text": "19D",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 0.44,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 17,
+        "y": 82,
+        "width": 20,
+        "height": 20,
+        "fill": "#C9D6D3",
+        "radius": 2,
+        "stroke": "#8FA3A0",
+        "strokeWidth": 0.4
+      }
+    ]
+  }
+}

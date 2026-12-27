@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-trailer",
+  "names": {
+    "en": "Netherlands · Light trailer, white",
+    "zh": "荷兰 · 轻型挂车（白色）"
+  },
+  "country": "NL",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "LLL-NN-L",
+    "sample": "GBB-01-B",
+    "letters": "BDFGHJKLNPRSTVXZ",
+    "hint": {
+      "en": "Number of the towing car",
+      "zh": "与牵引车相同的号码"
+    }
+  },
+  "sources": [
+    "https://zoek.officielebekendmakingen.nl/stcrt-2005-161-p27-SC71210.pdf",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. Plate size, layout, black edge and proportions follow the official models published in the Staatscourant (2005, no. 161); character height and band width are measured from these drawings. White plate for trailers up to 750 kg and for bicycle carriers; it repeats the number of the towing car and has no Euro band. The shades are estimates. The maker's mark, laminate code and duplicate code are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 513.8,
+        "height": 103.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 18.5,
+        "width": 502,
+        "size": 73,
+        "scaleX": 0.92,
+        "text": "GBB-01-B",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -2.62,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

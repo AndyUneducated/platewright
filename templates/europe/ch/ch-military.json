@@ -1,0 +1,91 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-military",
+  "names": {
+    "en": "Switzerland · Army",
+    "zh": "瑞士 · 军用车辆"
+  },
+  "country": "CH",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1973-present",
+  "serial": {
+    "pattern": "M·NNNNN",
+    "sample": "M·18977",
+    "hint": {
+      "en": "M + up to 5 digits",
+      "zh": "M + 最多 5 位数字"
+    }
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swiss dies. White on black with the federal shield, M and the number. Plate size and corners come from the ordinance (VZV) and the article; the place of the shield and the character height are measured from a photograph. The shield is a simplified original drawing.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#23262A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 498.8,
+        "height": 108.8,
+        "radius": 9.4,
+        "stroke": "#4A4E55",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 76.3,
+        "y": 26,
+        "width": 49.88,
+        "height": 57.36,
+        "asset": "ch-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 22.1,
+        "width": 300,
+        "size": 65.89,
+        "scaleX": 0.89,
+        "text": "M·18977",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.08,
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "stroke": "#F4F4F4",
+        "strokeWidth": 2.11
+      }
+    ]
+  }
+}

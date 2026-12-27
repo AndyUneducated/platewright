@@ -11,22 +11,32 @@
   "fidelity": "faithful",
   "era": "2016-present",
   "serial": {
-    "pattern": "HL LNNNNN",
-    "sample": "粤B D12345",
+    "pattern": "H L LNNNNN",
+    "sample": "粤 B D12345",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "Letter (D electric, F hybrid) + 5 digits; province and office on the left",
-      "zh": "字母（D 纯电、F 非纯电）+ 5 位数字，左侧为省份简称和发牌机关代号"
+      "en": "Province + office letter + 6 characters; first letter D, A, B, C or E: battery electric, F, G, H, J or K: other new energy",
+      "zh": "省份简称 + 发牌机关字母 + 6 位；首位 D、A、B、C、E 为纯电动，F、G、H、J、K 为非纯电动"
     },
     "segments": [
       {
-        "layer": "region",
-        "pattern": "HL",
-        "sample": "粤B",
+        "layer": "province",
+        "pattern": "H",
+        "sample": "粤",
         "label": {
-          "en": "Province and office",
-          "zh": "省份与发牌机关"
+          "en": "Province",
+          "zh": "省份"
         }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
       },
       {
         "layer": "serial",
@@ -36,7 +46,7 @@
           "en": "Number",
           "zh": "号码"
         },
-        "letters": "DF"
+        "letters": "ABCDEFGHJK"
       }
     ]
   },
@@ -45,7 +55,8 @@
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the new-energy mark is a simplified original drawing; the gradient is matched by eye; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "notes": "The official new-energy typeface (43 x 90 mm, a 1 with a foot, rounded corners) is not freely licensed: Gidole, narrowed and with a stroke, matches its width and stroke but not those details; condensed Noto Sans SC stands in for the Chinese characters. Size, character pitch, 4 mm border and bolt slots follow figure 7 of GA 36-2018. The new-energy mark is a simplified original drawing of a plug in a striped disc, placed as in figure B.5; the gradient is matched to the same figure by eye. The second character may also be a letter. Chinese Wikipedia reports further first letters (P) since 2026. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 480,
@@ -76,7 +87,7 @@
             },
             {
               "offset": 1,
-              "color": "#3DBB6E"
+              "color": "#5FC184"
             }
           ]
         }
@@ -86,100 +97,120 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 473,
-        "height": 133,
-        "radius": 8.25,
+        "x": 4,
+        "y": 4,
+        "width": 472,
+        "height": 132,
+        "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 3
+        "strokeWidth": 4
       },
       {
-        "id": "region",
+        "id": "province",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 11,
+        "x": 12.6,
         "y": 25,
-        "width": 108.1,
+        "width": 50.8,
         "size": 90,
-        "text": "粤B",
+        "text": "粤",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68.25,
+        "y": 26,
+        "width": 45.5,
+        "size": 88,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": -2.1
+        "scaleX": 0.79,
+        "stroke": "#111111",
+        "strokeWidth": 2
       },
       {
         "id": "new-energy-mark",
         "role": "emblem",
         "type": "asset",
+        "asset": "cn-new-energy-plug",
         "visible": true,
-        "x": 123.5,
-        "y": 57,
-        "width": 27,
-        "height": 27,
-        "asset": "cn-new-energy-mark"
+        "x": 123,
+        "y": 56.5,
+        "width": 28,
+        "height": 28
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 155.6,
-        "y": 25,
-        "width": 314.8,
-        "size": 90,
+        "x": 159,
+        "y": 26,
+        "width": 308,
+        "size": 88,
         "text": "D12345",
-        "font": "barlow-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": -1.2
+        "scaleX": 0.79,
+        "letterSpacing": -2.4,
+        "stroke": "#111111",
+        "strokeWidth": 2
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 116,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 341,
         "y": 8.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 116,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
         "x": 341,
         "y": 123.5,
         "width": 23,
-        "height": 8,
-        "asset": "cn-slot"
+        "height": 8
       }
     ]
   }

@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-state-1992",
+  "names": {
+    "en": "North Korea · State-owned, 1992 series",
+    "zh": "朝鲜 · 国有车辆（1992 年式白牌）"
+  },
+  "country": "KP",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1992-2016",
+  "serial": {
+    "pattern": "",
+    "sample": "평양 74-1551",
+    "hint": {
+      "en": "Province + 2 digits, hyphen, 3 or 4 digits",
+      "zh": "省份 + 2 位数字 - 3 至 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "평양",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNNN",
+        "sample": "74-1551",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "https://koryogroup.com/blog/license-plates-of-dprk",
+    "https://upload.wikimedia.org/wikipedia/commons/2/23/License_plate_North_Korea_state_owned.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/North_Korea_-_Registration_plate_(5393893036).jpg"
+  ],
+  "notes": "Black on white, replaced by white on blue from November 2016. The layout is measured from one photographed plate from Pyongyang, with an embossed colourless stamp under the hyphen, and agrees with a second photograph. North Korea publishes no plate specification: the size is unknown, 440 mm is assumed for the width and the height follows the photographed proportions. The syllables in the stamp are only hinted at. Gidole with a stroke and Noto Sans KR stand in for the lettering. 74 marks travel companies.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 128,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 128,
+        "fill": "#F3F4F1"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 432,
+        "height": 120,
+        "radius": 2,
+        "stroke": "#C9CCC8",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 25,
+        "y": 24,
+        "width": 94,
+        "size": 79,
+        "text": "평양",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17191C",
+        "scaleX": 0.56
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 115,
+        "y": 22.8,
+        "width": 302,
+        "size": 78.4,
+        "text": "74-1551",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17191C",
+        "scaleX": 0.79,
+        "letterSpacing": 0.19,
+        "stroke": "#17191C",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 209,
+        "y": 79,
+        "width": 31,
+        "height": 31,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"14.500\" fill=\"none\" stroke=\"#C2C6C3\" stroke-width=\"1.2\"/><path d=\"M9 9.500H16M9 15H16M10.500 9.500V15M14.500 9.500V15M19 8.500V17M19 11H22M19 14H22M9 19H16V22.500H9ZM19 18.500V24M19 21H22\" fill=\"none\" stroke=\"#C2C6C3\" stroke-width=\"1.3\"/>"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 86.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 333.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

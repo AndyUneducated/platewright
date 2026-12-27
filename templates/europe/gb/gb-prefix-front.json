@@ -13,6 +13,7 @@
   "serial": {
     "pattern": "LNNN LLL",
     "sample": "A123 BCD",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
     "hint": {
       "en": "Year letter + 3 digits + 3 letters",
       "zh": "年份字母 + 3 位数字 + 3 位字母"
@@ -22,7 +23,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
     "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
   ],
-  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Characters are 79 mm high on the older 57 mm by 11 mm pitch with a 33 mm group gap, which fills almost the whole plate. ",
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the older width that the regulations keep for plates fitted before September 2001 and for classic plates. ",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -46,16 +48,18 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 11.5,
+        "x": 6,
         "y": 16,
-        "width": 497,
+        "width": 508,
         "size": 79,
+        "scaleX": 0.97,
         "text": "A123 BCD",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -3.56,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 10.8
+        "fill": "#111111"
       },
       {
         "id": "maker",
@@ -69,9 +73,9 @@
         "text": "PLATEWRIGHT MOTORS",
         "font": "noto-sans",
         "align": "middle",
+        "letterSpacing": 0.4,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 0.4
+        "fill": "#111111"
       }
     ]
   }

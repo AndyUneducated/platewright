@@ -85,3 +85,34 @@ export function filterTemplates(list: TemplateMeta[], { query = "", group = "all
       words.every((w) => haystack(t).includes(w)),
   );
 }
+
+export interface CountrySection {
+  code: string;
+  name: string;
+  metas: TemplateMeta[];
+}
+
+const collators = new Map<string, Intl.Collator>();
+const collatorOf = (language: string) => collators.get(language) ?? collators.set(language, new Intl.Collator(language)).get(language) as Intl.Collator;
+
+/** The full-page browser: groups in display order, countries by name, national plates before subdivisions. */
+export function groupTemplates(list: TemplateMeta[], language: "en" | "zh"): { group: Group; count: number; countries: CountrySection[] }[] {
+  const { compare } = collatorOf(language);
+  const place = (m: TemplateMeta) => (m.subdivision ? subdivisionName(m.subdivision)[language] : "");
+  const groups = Map.groupBy(list, (m) => m.continent);
+  return (["mine", ...GROUPS] as Group[]).flatMap((group) => {
+    const items = groups.get(group);
+    if (!items) return [];
+    const countries = [...Map.groupBy(items, (m) => m.country)]
+      .map(([code, metas]) => ({
+        code,
+        name: countryName(code, language),
+        metas: metas.sort((a, b) => compare(place(a), place(b)) || compare(a.names[language], b.names[language])),
+      }))
+      .sort((a, b) => compare(a.name, b.name));
+    return [{ group, count: items.length, countries }];
+  });
+}
+
+/** Where the build puts the picture of a built-in template. */
+export const thumbUrl = (id: string) => `${import.meta.env.BASE_URL}thumbs/${id}.svg`;

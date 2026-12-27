@@ -1,10 +1,10 @@
 /** One entry point for every export of a design. */
 
 import type { Design } from "../model/types";
-import { renderDesign, type RenderOptions } from "../render/render";
+import { isPlateOpaque, renderDesign, type RenderOptions } from "../render/render";
 import { ensureFonts } from "../text/shaper";
 import { exportSvg } from "./svg";
-import { pixelSize, rasterize } from "./png";
+import { canvasFits, largestDpi, pixelSize, PngTooLargeError, rasterize } from "./png";
 
 export type ExportFormat = "svg" | "png" | "pdf";
 export const DPIS = [150, 300, 600] as const;
@@ -34,8 +34,12 @@ export async function exportDesign(design: Design, settings: ExportSettings, opt
     }
     case "png": {
       const px = pixelSize(width, height, settings.dpi);
+      const tooLarge = () => new PngTooLargeError(settings.dpi, largestDpi(width, height, settings.dpi, DPIS));
+      if (!canvasFits(px.width, px.height)) throw tooLarge();
       const svg = renderDesign(design, settings.transparent ? options : { ...options, background: "#FFFFFF" });
-      return { blob: new Blob([await rasterize(svg, px.width, px.height, settings.dpi)], { type: "image/png" }), fileName: `${name}.png` };
+      const png = await rasterize(svg, px.width, px.height, settings.dpi, !settings.transparent || isPlateOpaque(design));
+      if (!png) throw tooLarge();
+      return { blob: new Blob([png], { type: "image/png" }), fileName: `${name}.png` };
     }
     case "pdf": {
       const { svgToPdf } = await import("./pdf");

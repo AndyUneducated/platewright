@@ -10,28 +10,27 @@
   "subdivision": "MX-YUC",
   "category": "passenger",
   "fidelity": "faithful",
-  "era": "current in 2025",
+  "era": "2025-present",
   "serial": {
     "pattern": "LLL-NNN-L",
-    "sample": "ZBN-471-E",
+    "sample": "ZAV-628-F",
     "hint": {
       "en": "3 letters + 3 digits + 1 letter",
       "zh": "3 位字母 + 3 位数字 + 1 位字母"
     }
   },
   "sources": [
-    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
-    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
-    "https://www.matriculasdelmundo.com/mexico.html",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
-    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+    "https://sidof.segob.gob.mx/notas/docFuente/5442476",
+    "http://www.worldlicenseplates.com/world/MX_YUCA.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico"
   ],
-  "notes": "Plain white plate with green lettering. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "notes": "Maroon tab with the state name, and a maroon and gold strip at the bottom, for the 2024-2030 government. NOM-001-SCT-2-2016 fixes the size of 300 x 150 mm, the 14 mm corners, the slots, the rivet, the 20 mm QR code and the characters: letters 60 mm and digits 56 mm high, 24 mm wide with 5.6 mm strokes. All characters are 60 mm high here. Narrowed Share Tech with a stroke stands in for the official alphabet. Seals, arms and logos are simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The series YWA to ZCZ belong to this state.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 300,
       "height": 150,
-      "cornerRadius": 12
+      "cornerRadius": 14
     },
     "layers": [
       {
@@ -46,36 +45,81 @@
         "fill": "#FFFFFF"
       },
       {
+        "id": "tabs",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          300,
+          150
+        ],
+        "markup": "<path d=\"M76 0 H224 V24 C224 29 221 32 216 32 H84 C79 32 76 29 76 24 Z\" fill=\"#8E2F2C\"/><path d=\"M42 150 V141 C42 137 45 134 50 134 H250 C255 134 258 137 258 141 V150 Z\" fill=\"#A08A2E\"/><path d=\"M80 134 L84 129 H216 L220 134 Z\" fill=\"#8E2F2C\"/>"
+      },
+      {
+        "id": "flower",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 104,
+        "y": 6,
+        "width": 20,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.800\"><circle cx=\"10\" cy=\"10\" r=\"3\"/><circle cx=\"4\" cy=\"4\" r=\"2.400\"/><circle cx=\"16\" cy=\"4\" r=\"2.400\"/><circle cx=\"4\" cy=\"16\" r=\"2.400\"/><circle cx=\"16\" cy=\"16\" r=\"2.400\"/></g>"
+      },
+      {
         "id": "state",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 88,
-        "y": 12,
-        "width": 124,
-        "size": 17,
+        "x": 129,
+        "y": 11,
+        "width": 68,
+        "size": 10,
         "text": "YUCATÁN",
-        "font": "noto-sans",
+        "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#58B45A",
-        "letterSpacing": 1
+        "fill": "#FFFFFF"
       },
       {
         "id": "service",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 72,
-        "y": 121,
-        "width": 156,
-        "size": 6,
+        "x": 92,
+        "y": 129.8,
+        "width": 116,
+        "size": 3.4,
         "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#58B45A",
-        "letterSpacing": 0.3
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 28,
+        "y": 9,
+        "width": 18,
+        "height": 18,
+        "fill": "#C9BDB2",
+        "stroke": "#B39C8A",
+        "strokeWidth": 0.6
       },
       {
         "id": "border",
@@ -86,7 +130,7 @@
         "y": 3,
         "width": 294,
         "height": 144,
-        "radius": 9.5,
+        "radius": 11,
         "stroke": "#C6CAD0",
         "strokeWidth": 0.8
       },
@@ -95,38 +139,58 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 14,
-        "y": 115,
-        "width": 25,
-        "height": 25,
-        "asset": "mx-national-seal"
+        "x": 12,
+        "y": 117,
+        "width": 22,
+        "height": 22,
+        "asset": "mx-national-seal",
+        "colors": {
+          "line": "#4A4F57",
+          "field": "#FFFFFF"
+        }
       },
       {
         "id": "state-arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 264,
-        "y": 114,
-        "width": 21.67,
-        "height": 26,
+        "x": 267,
+        "y": 116,
+        "width": 19.17,
+        "height": 23,
         "viewBox": [
           0,
           0,
           20,
           24
         ],
-        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><path d=\"M5 13 L6.5 10 12 9.5 14 6.5 16.3 7 15.5 8.3 14 9 13 12 15 15 13.8 15.3 11.5 12.7 8 12.7 5.5 16 4.5 15.5 6.3 13 Z M14 6.5 L13 4 M14.8 6.5 L15.5 4\" fill=\"#3A3E44\" stroke=\"#3A3E44\" stroke-width=\"0.6\"/><path d=\"M6 20 L10 15 14 20 Z\" fill=\"#3A3E44\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#3A3E44\" stroke-width=\"1\"/>"
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#16181B\" stroke-width=\"1.4\"/><path d=\"M4 14 C6 8 10 7 12 9 L15 6 14 10 16 12 13 13 12 18 10 15 7 18 Z\" fill=\"#16181B\"/>"
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 12,
+        "width": 16,
+        "size": 14,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8E2F2C",
+        "name": "Position: T rear, F front"
       },
       {
         "id": "qr-code",
         "role": "sticker",
         "type": "asset",
         "visible": true,
-        "x": 252,
-        "y": 11,
-        "width": 23,
-        "height": 23,
+        "x": 258,
+        "y": 9.5,
+        "width": 20,
+        "height": 20,
         "asset": "mx-qr"
       },
       {
@@ -134,8 +198,8 @@
         "role": "sticker",
         "type": "ellipse",
         "visible": true,
-        "x": 281,
-        "y": 11,
+        "x": 283.5,
+        "y": 9.5,
         "width": 7,
         "height": 7,
         "fill": "#D9DCE1",
@@ -143,82 +207,83 @@
         "strokeWidth": 0.6
       },
       {
-        "id": "position",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 12,
-        "y": 12,
-        "width": 16,
-        "size": 15,
-        "text": "T",
-        "font": "barlow-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#16181B",
-        "name": "Position: T rear, F front"
-      },
-      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 11,
-        "y": 45,
-        "width": 278,
-        "size": 58,
-        "text": "ZBN-471-E",
-        "font": "big-shoulders",
+        "x": 12,
+        "y": 41.8,
+        "width": 276,
+        "size": 58.4,
+        "text": "ZAV-628-F",
+        "font": "share-tech",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#16181B",
-        "letterSpacing": 4,
+        "letterSpacing": 6.5,
+        "scaleX": 0.84,
         "stroke": "#16181B",
-        "strokeWidth": 0.6
+        "strokeWidth": 1.6
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 52,
-        "y": 7,
-        "width": 15,
+        "x": 50,
+        "y": 10,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 233,
-        "y": 7,
-        "width": 15,
+        "x": 230,
+        "y": 10,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 52,
-        "y": 137,
-        "width": 15,
+        "x": 50,
+        "y": 134,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 233,
-        "y": 137,
-        "width": 15,
+        "x": 230,
+        "y": 134,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       }
     ]
   }

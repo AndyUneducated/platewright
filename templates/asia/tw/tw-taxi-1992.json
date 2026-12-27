@@ -1,0 +1,149 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-taxi-1992",
+  "names": {
+    "en": "Taiwan · Taxi, 1992 series",
+    "zh": "台湾 · 营业小客车（1992 年式）"
+  },
+  "country": "TW",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1992-2012",
+  "serial": {
+    "pattern": "LL￼NNN",
+    "sample": "ZC￼263",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 3 digits; later the other way round",
+      "zh": "2 位字母 + 3 位数字；后期改为 3 + 2"
+    }
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
+    "https://upload.wikimedia.org/wikipedia/commons/4/48/Taiwan_ROC_1992_license_plates.gif"
+  ],
+  "notes": "Gidole, narrowed and with a stroke, stands in for the official lettering (stroke 12 mm). Size, colours and format follow Chinese Wikipedia and the Ministry of Environment list; positions are measured from drawings at 1 pixel per millimetre on Wikimedia Commons. The place name was 台灣省, 台北市, 高雄市, 金門縣 or 連江縣 and was dropped in 2007. The raised edge has the colour of the plate.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 312,
+        "height": 142,
+        "radius": 6,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "region",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 97,
+        "y": 6.5,
+        "width": 126,
+        "size": 22,
+        "text": "高雄市",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8202F",
+        "letterSpacing": 22
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 39.5,
+        "width": 306,
+        "size": 86,
+        "text": "ZC￼263",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8202F",
+        "scaleX": 0.73,
+        "letterSpacing": 1,
+        "stroke": "#C8202F",
+        "strokeWidth": 5,
+        "inline": {
+          "asset": "tw-separator",
+          "width": 12.8,
+          "height": 8,
+          "colors": {
+            "fill": "#C8202F"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 51,
+        "y": 10.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 241,
+        "y": 10.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 51,
+        "y": 130.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 241,
+        "y": 130.13,
+        "width": 28,
+        "height": 9.74
+      }
+    ]
+  }
+}

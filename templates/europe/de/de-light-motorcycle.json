@@ -1,0 +1,219 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-light-motorcycle",
+  "names": {
+    "en": "Germany · Light motorcycle, small two rows",
+    "zh": "德国 · 轻型摩托车（小号双行）"
+  },
+  "country": "DE",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "LL LL NNN",
+    "sample": "KA PW 123",
+    "hint": {
+      "en": "1 to 4 digits after the district and the letters",
+      "zh": "地区代码与字母之后的 1-4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "PW",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. The reduced two-row plate for light motorcycles and slow tractors: size, 49 mm characters, the 35 x 56 mm Euro field and the order of the stickers follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal is a simplified original drawing with the three lions of Baden-Württemberg and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027).",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 255,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 255,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 35,
+        "height": 56,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.4,
+        "y": 6.2,
+        "width": 28.12,
+        "height": 28.12,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 39.5,
+        "width": 33,
+        "size": 15,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 250.6,
+        "height": 125.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 10.7,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "KA",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 134,
+        "y": 8,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-baden-wuerttemberg"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 196,
+        "y": 13,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 205.5,
+        "y": 25.7,
+        "width": 16,
+        "size": 9.5,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 27.2,
+        "y": 71.7,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "PW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 114.8,
+        "y": 71.8,
+        "width": 113,
+        "size": 47.35,
+        "scaleX": 1.18,
+        "text": "123",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      }
+    ]
+  }
+}

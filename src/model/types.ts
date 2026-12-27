@@ -73,9 +73,11 @@ export interface TextLayer extends LayerBase {
   width: number;
   align: "start" | "middle" | "end";
   letterSpacing?: number;
+  /** Added to the advance of every space character, in mm. May be negative. */
+  wordSpacing?: number;
   /** "squeeze" scales the text horizontally when it is wider than the box. */
   fit?: "none" | "squeeze";
-  /** Horizontal scale of the glyphs, 1 by default. Letter spacing is not scaled. */
+  /** Horizontal scale of the glyphs, 1 by default. Letter and word spacing are not scaled. */
   scaleX?: number;
   /** Slant in degrees, positive to the right. */
   skew?: number;

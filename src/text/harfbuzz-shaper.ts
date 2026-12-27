@@ -63,11 +63,11 @@ export class HarfBuzzShaper implements TextShaper {
       this.cache.clear();
       this.cacheVersion = this.fonts.version;
     }
-    const { scaleX = 1, skew = 0, features = [], inline } = options;
-    const key = [font, size, letterSpacing, scaleX, skew, features.join(), inline?.width, inline?.height, text].join("|");
+    const { wordSpacing = 0, scaleX = 1, skew = 0, features = [], inline } = options;
+    const key = [font, size, letterSpacing, wordSpacing, scaleX, skew, features.join(), inline?.width, inline?.height, text].join("|");
     let shaped = this.cache.get(key);
     if (!shaped) {
-      shaped = this.compute(text, font, size, letterSpacing, { scaleX, skew, features, inline });
+      shaped = this.compute(text, font, size, letterSpacing, { wordSpacing, scaleX, skew, features, inline });
       this.cache.set(key, shaped);
     }
     return shaped;
@@ -81,7 +81,7 @@ export class HarfBuzzShaper implements TextShaper {
     for (const run of runs) {
       if (run.kind === "object") {
         if (inline) pen.object(inline.width);
-      } else if (run.face) this.drawRun(run, run.face, size, (run.cjk ? (fontInfo(fontId).cjkWidth ?? 1) : 1) * scaleX, options.features ?? [], pen);
+      } else if (run.face) this.drawRun(run, run.face, size, (run.cjk ? (fontInfo(fontId).cjkWidth ?? 1) : 1) * scaleX, options, pen);
       else for (const _ of run.text) pen.block(run.pending, scaleX);
     }
     return {
@@ -130,7 +130,7 @@ export class HarfBuzzShaper implements TextShaper {
     return runs;
   }
 
-  private drawRun(run: Run, face: LoadedFont, size: number, xScale: number, features: string[], pen: Pen) {
+  private drawRun(run: Run, face: LoadedFont, size: number, xScale: number, { features = [], wordSpacing = 0 }: ShapeOptions, pen: Pen) {
     const { font, info } = face;
     const em = run.cjk ? size / (CJK_TOP - CJK_BOTTOM) : size / info.capHeight;
     const baseline = run.cjk ? em * CJK_TOP : size;
@@ -170,7 +170,9 @@ export class HarfBuzzShaper implements TextShaper {
         x += run.falseMark && at.xAdvance === 0 ? font.glyphHAdvance(glyph) : at.xAdvance;
       }
       x *= NARROW_SPACES[letter.charAt(0)] ?? 1;
-      pen.add(parts.join(""), x * k * xScale, !run.joined);
+      // Like letter spacing, word spacing is in mm whatever the width of the letters.
+      const extra = /^\s/u.test(letter) ? wordSpacing : 0;
+      pen.add(parts.join(""), x * k * xScale + extra, !run.joined);
     }
   }
 }

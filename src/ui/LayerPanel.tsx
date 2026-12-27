@@ -70,6 +70,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
           <div className="nums">
             <NumberField label={t("layer.charHeight")} unit="mm" value={layer.size} min={0.5} max={2000} onChange={(size) => set({ size }, "size")} />
             <NumberField label={t("layer.spacing")} unit="mm" value={layer.letterSpacing ?? 0} min={-100} max={500} step={0.5} onChange={(letterSpacing) => set({ letterSpacing }, "spacing")} />
+            <NumberField label={t("layer.wordSpacing")} unit="mm" value={layer.wordSpacing ?? 0} min={-100} max={500} step={0.5} onChange={(wordSpacing) => set({ wordSpacing: wordSpacing || undefined }, "wordSpacing")} />
           </div>
           <Toggle label={t("layer.squeeze")} on={layer.fit === "squeeze"} onChange={(on) => set({ fit: on ? "squeeze" : "none" })} />
         </Section>

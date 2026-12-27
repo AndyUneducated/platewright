@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-rear-square",
+  "names": {
+    "en": "France · Two rows",
+    "zh": "法国 · 双行牌照"
+  },
+  "country": "FR",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL - NNN-LL",
+    "sample": "AB - 123-CD",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
+    "hint": {
+      "en": "Upper row: 2 letters; lower row: 3 digits + 2 letters",
+      "zh": "上行 2 位字母，下行 3 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL -",
+        "sample": "AB -",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-LL",
+        "sample": "123-CD",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0671/7210/6508/files/arrete-du09-02-2009.pdf",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise"
+  ],
+  "notes": "The order of 9 February 2009 (read in a copy of the Journal officiel) sets 300 x 200 mm (275 mm is the other permitted length), 9 mm corners, 75 mm characters with an 11 mm stroke and half-height bands. No typeface is laid down: Gidole with a stroke stands in. The star is a simplified drawing that stands in for the Île-de-France logo.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 200,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 50,
+        "height": 103,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 1,
+        "y": 67,
+        "width": 48,
+        "size": 20,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 250,
+        "y": 0,
+        "width": 50,
+        "height": 103,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 256,
+        "y": 10,
+        "width": 38,
+        "height": 38,
+        "asset": "fr-ile-de-france"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 251,
+        "y": 65,
+        "width": 48,
+        "size": 30.03,
+        "scaleX": 0.71,
+        "text": "75",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.9,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.97
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 298.8,
+        "height": 198.8,
+        "radius": 8.4,
+        "stroke": "#111111",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 15,
+        "width": 194,
+        "size": 70.98,
+        "scaleX": 0.78,
+        "text": "AB -",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.42,
+        "wordSpacing": -20.63,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.02
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 113,
+        "width": 286,
+        "size": 70.98,
+        "scaleX": 0.78,
+        "text": "123-CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.42,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.02
+      }
+    ]
+  }
+}

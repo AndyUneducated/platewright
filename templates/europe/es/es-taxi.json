@@ -20,12 +20,12 @@
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
     "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
-    "https://matriculasdelmundo.com/en/spain.html",
-    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Spanish dies. The plate size and colours follow the sources; the character height, the band width and the shades are estimates, as the dimension tables of the regulation could not be read. The hologram is left out. Only the rear plate is blue; the front one is white.",
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. Only the rear plate is blue, with a white strip beside the Euro band; the front one is white. The shade of blue is an estimate. The holograms and watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -42,17 +42,30 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#1E63C8"
+        "fill": "#1C5FC4"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 510.6,
+        "height": 100.6,
+        "radius": 6,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 5,
+        "y": 5,
+        "width": 40,
+        "height": 100,
         "fill": "#003399"
       },
       {
@@ -60,10 +73,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 7.5,
-        "y": 13.2,
-        "width": 30,
-        "height": 30,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -71,10 +84,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 2,
-        "y": 72.6,
-        "width": 41,
-        "size": 22,
+        "x": 6,
+        "y": 67,
+        "width": 38,
+        "size": 20,
         "text": "E",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -82,44 +95,35 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "band-divider",
+        "id": "band-line",
         "role": "band-left",
         "type": "rect",
         "visible": true,
         "x": 45,
-        "y": 0,
-        "width": 1.2,
-        "height": 110,
+        "y": 5,
+        "width": 1.5,
+        "height": 100,
         "fill": "#FFFFFF"
-      },
-      {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 2.5,
-        "y": 2.5,
-        "width": 515,
-        "height": 105,
-        "radius": 8,
-        "stroke": "#FFFFFF",
-        "strokeWidth": 1.5
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 53,
-        "y": 16.5,
-        "width": 456,
-        "size": 77,
+        "x": 51,
+        "y": 17.5,
+        "width": 460,
+        "size": 75.02,
+        "scaleX": 0.94,
         "text": "1234 KLM",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 2.56,
+        "wordSpacing": -4.95,
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 4
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.98
       }
     ]
   }

@@ -1,6 +1,7 @@
 import { Component, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { t as translateNow, useT } from "../i18n";
 import { moveLayer } from "../model/ops";
+import { startFresh } from "../startup";
 import { useDesign, useEditor } from "../state/editor";
 import { useSettings } from "../state/settings";
 import { useUi, type PhoneTab } from "../state/ui";
@@ -126,7 +127,7 @@ function useShortcuts() {
   }, []);
 }
 
-/** Shows a way out instead of a blank page. The draft is safe in storage. */
+/** Shows a way out instead of a blank page. When the open design itself is the cause, a reload does not help. */
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError() {
@@ -138,6 +139,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
       <div className="crash">
         <p>{translateNow("app.error")}</p>
         <button type="button" className="primary" onClick={() => location.reload()}>{translateNow("app.reload")}</button>
+        <button type="button" className="ghost" onClick={() => void startFresh()}>{translateNow("app.fresh")}</button>
       </div>
     );
   }

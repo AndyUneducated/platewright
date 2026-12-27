@@ -31,7 +31,7 @@ A `Design` saved as a bare `.json` file can be imported too, and so can a single
 | PNG | 150, 300 or 600 DPI. Pixels are `round(mm / 25.4 * DPI)`. A `pHYs` chunk stores the resolution, so the picture opens at its physical size. Outside the rounded corners it is transparent, or white when "Transparent background" is off |
 | PDF | One page, exactly the size of the plate. Vector, no fonts. Colours are device RGB with sRGB values and no embedded profile |
 
-Very large PNGs can exceed what a phone browser can draw. The export then fails with a message; choose a lower resolution.
+Very large PNGs can exceed what a browser can draw, above all on a phone. The export then fails with a message that names the highest resolution that works on this device, or suggests SVG or PDF.
 
 ## Collection backup: `platewright-collection-<date>.json`
 
@@ -50,6 +50,10 @@ Very large PNGs can exceed what a phone browser can draw. The export then fails 
 - identical: skipped
 - not on this device, or older here: written
 - newer here, or a template that differs: the user chooses between the file and their own version
+
+## Size
+
+Files larger than 200 MB are refused before they are read. A picture inside a design takes 1 to 8 MB, so a backup reaches that only with dozens of pictures.
 
 ## Safety
 

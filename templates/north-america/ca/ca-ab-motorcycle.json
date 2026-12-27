@@ -1,0 +1,272 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-ab-motorcycle",
+  "names": {
+    "en": "Alberta, motorcycle",
+    "zh": "艾伯塔省，摩托车"
+  },
+  "country": "CA",
+  "subdivision": "CA-AB",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "LLLNN",
+    "sample": "WKP48",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "3 letters + 2 digits",
+      "zh": "3 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Alberta",
+    "https://commons.wikimedia.org/wiki/File:ABMSMH81.jpg",
+    "https://commons.wikimedia.org/wiki/File:Alberta-Motorcycle-Plate-ALP84.jpg"
+  ],
+  "notes": "Red on white \"Wild Rose Country\" plate with the current Alberta wordmark. No source gives the size; 8 x 5 inches is assumed because it fits the proportions of the photographs. The skipped vowels are assumed to be the same as on car plates. Barlow Condensed stands in for the serial dies and Kaushan Script for the wordmark. The rose is an original drawing. The month and year stickers are left empty.",
+  "design": {
+    "plate": {
+      "width": 203.2,
+      "height": 127,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 203.2,
+        "height": 127,
+        "fill": "#FDFDFD"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 197.2,
+        "height": 121,
+        "radius": 8,
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 10,
+        "width": 44,
+        "size": 13,
+        "text": "Alberta",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24429A"
+      },
+      {
+        "id": "wordmark-square",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 87.5,
+        "y": 16.5,
+        "width": 6,
+        "height": 6.55,
+        "viewBox": [
+          0,
+          0,
+          11,
+          12
+        ],
+        "markup": "<rect width=\"11\" height=\"12\" fill=\"#24429A\"/><path d=\"M4 0 C7 3 6.5 7 3 10\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" fill=\"none\"/>"
+      },
+      {
+        "id": "wild-rose",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 96,
+        "y": 6,
+        "width": 33,
+        "height": 22,
+        "viewBox": [
+          0,
+          0,
+          33,
+          22
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#C9202E\" stroke-width=\"1\"><path d=\"M17 11 C12 9 12 3 17 3 C18 -1 25 0 25 4 C30 3 32 9 28 11 C31 15 26 19 23 16 C20 20 14 17 17 11 Z\"/><circle cx=\"21.500\" cy=\"9.500\" r=\"2.200\"/><path d=\"M15 13 C10 14 6 17 2 21 M9 15.500 C6 12 5 9 6 6 M12 14 C10 11 9 9 10 6 M8 16 C5 15 2 13 1 11\"/></g>"
+      },
+      {
+        "id": "slogan-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 131,
+        "y": 8,
+        "width": 24,
+        "size": 4.6,
+        "text": "Wild",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#24429A"
+      },
+      {
+        "id": "slogan-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 14.5,
+        "width": 24,
+        "size": 4.6,
+        "text": "Rose",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#24429A"
+      },
+      {
+        "id": "slogan-3",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 141,
+        "y": 21,
+        "width": 26,
+        "size": 4.6,
+        "text": "Country",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#24429A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 33,
+        "width": 171.2,
+        "size": 56,
+        "text": "WKP48",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A31E2B",
+        "letterSpacing": 7
+      },
+      {
+        "id": "month-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 56,
+        "y": 96,
+        "width": 38,
+        "height": 20,
+        "radius": 2,
+        "stroke": "#D3D7DC",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "year-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 108,
+        "y": 96,
+        "width": 38,
+        "height": 20,
+        "radius": 2,
+        "stroke": "#D3D7DC",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 63,
+        "y": 102,
+        "width": 24,
+        "size": 3,
+        "text": "MONTH",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5F78B8"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 115,
+        "y": 102,
+        "width": 24,
+        "size": 3,
+        "text": "YEAR",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5F78B8"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 9,
+        "width": 18,
+        "height": 7.2,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 172,
+        "y": 9,
+        "width": 18,
+        "height": 7.2,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 109,
+        "width": 18,
+        "height": 7.2,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 172,
+        "y": 109,
+        "width": 18,
+        "height": 7.2,
+        "asset": "slot"
+      }
+    ]
+  }
+}

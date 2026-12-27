@@ -1,0 +1,312 @@
+/** Slow networks, damaged storage, odd files, small devices, and scripts other than Latin. */
+
+import { readFileSync } from "node:fs";
+import { open as openFile, readFile } from "node:fs/promises";
+import path from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { extractDesignJson } from "../../src/export/svg";
+import { matchesPattern } from "../../src/model/serial";
+import type { Design, Template } from "../../src/model/types";
+import { choose, exported, importFile, isPhone, open, panel, save, serial, standIns, store, storedKeys, view } from "./helpers";
+
+const ARABIC = /\p{Script=Arabic}/u;
+/** What the plate of a first visit says. */
+async function defaultText(page: Page) {
+  await panel(page, "Text");
+  return serial(page).inputValue();
+}
+const readTemplate = (file: string) => JSON.parse(readFileSync(path.join(import.meta.dirname, "../../templates", file), "utf8")) as Template;
+
+/** Replaces what is stored and reloads. Waits first, so that the app's own autosave is over. */
+async function reloadWith(page: Page, key: string, value: unknown) {
+  await page.waitForTimeout(500);
+  await store(page, key, value);
+  await page.reload();
+}
+
+test.describe("thumbnails", () => {
+  test("are ready-made pictures", async ({ page }) => {
+    const files: string[] = [];
+    page.on("request", (r) => files.push(new URL(r.url()).pathname));
+    await page.goto("./#/templates");
+    const pictures = page.getByTestId("templates-view").locator(".tile img");
+    await expect
+      .poll(() => pictures.evaluateAll((all) => (all as HTMLImageElement[]).filter((i) => i.complete && i.naturalHeight > 0 && /\/thumbs\/[a-z0-9-]+\.svg$/.test(i.src)).length))
+      .toBeGreaterThanOrEqual(isPhone(page) ? 6 : 12);
+    // Only pictures near the window are fetched, and no template file but the start-up plate's.
+    const total = await pictures.count();
+    expect(files.filter((f) => f.includes("/thumbs/")).length).toBeLessThan(total / 2);
+    expect(files.filter((f) => /\/assets\/(blank|af|am)-/.test(f))).toEqual([]);
+  });
+
+  test("are drawn in the page when the picture is missing", async ({ page }) => {
+    await page.route("**/thumbs/blank-440.svg", (route) => route.abort());
+    await page.goto("./#/templates");
+    await expect(page.getByTestId("template-blank-440").locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
+  });
+});
+
+test("the last template chosen wins, even when an earlier one arrives later", async ({ page }) => {
+  await open(page);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  let delivered = false;
+  await page.route(/\/assets\/es-standard-[^/]+\.js/, async (route) => {
+    await held;
+    await route.continue();
+    delivered = true;
+  });
+  await choose(page, "es-standard");
+  await choose(page, "nl-standard");
+  const chosen = page.getByTestId("template-nl-standard");
+  await expect(chosen).toHaveClass(/\bon\b/);
+  release();
+  await expect.poll(() => delivered).toBe(true);
+  await page.waitForTimeout(400);
+  await expect(chosen).toHaveClass(/\bon\b/);
+  await expect(page.getByTestId("template-es-standard")).not.toHaveClass(/\bon\b/);
+});
+
+test.describe("damaged storage", () => {
+  for (const [name, damage] of [
+    ["cannot be drawn", (d: Design) => ({ ...d, layers: [null] })],
+    ["does not match the schema", (d: Design) => ({ ...d, surprise: true })],
+  ] as const) {
+    test(`a draft that ${name} is set aside`, async ({ page }) => {
+      await open(page);
+      const text = await defaultText(page);
+      await serial(page).fill("BROKEN");
+      const design = damage(await exported(page));
+      await reloadWith(page, "draft", { design });
+      await expect(page.getByText("is damaged and could not be opened")).toBeVisible();
+      await panel(page, "Text");
+      await expect(serial(page)).toHaveValue(text);
+      const key = (await storedKeys(page)).find((k) => k.startsWith("damaged-draft:"));
+      expect(await store(page, key as string)).toEqual({ design });
+      // The next visit is an ordinary one.
+      await page.waitForTimeout(500);
+      await page.reload();
+      await panel(page, "Text");
+      await expect(serial(page)).toHaveValue(text);
+      await page.waitForTimeout(1000);
+      await expect(page.getByText("is damaged and could not be opened")).toHaveCount(0);
+    });
+  }
+
+  test("the crash screen offers a fresh plate", async ({ page }) => {
+    // Stands in for a mistake in the renderer that a valid design brings out.
+    await page.addInitScript(() => {
+      const trim = String.prototype.trim;
+      String.prototype.trim = function () {
+        if (String(this) === "CRASH") throw new Error("test");
+        return trim.call(this);
+      };
+    });
+    await page.goto("./");
+    const text = await defaultText(page);
+    // The first plate is not an edit, so nothing is stored until there is one.
+    await serial(page).fill("EDITED");
+    await expect.poll(() => store(page, "draft")).toBeTruthy();
+    const { design } = (await store(page, "draft")) as { design: Design };
+    const crash = { ...design, layers: design.layers.map((l) => (l.role === "serial" ? { ...l, text: "CRASH" } : l)) };
+    await reloadWith(page, "draft", { design: crash });
+    await expect(page.getByText("Something went wrong")).toBeVisible();
+    await page.getByRole("button", { name: "Reload" }).click();
+    await expect(page.getByText("Something went wrong")).toBeVisible();
+    await page.getByRole("button", { name: "Start with a fresh plate" }).click();
+    await panel(page, "Text");
+    await expect(serial(page)).toHaveValue(text);
+    expect((await storedKeys(page)).some((k) => k.startsWith("damaged-draft:"))).toBe(true);
+  });
+
+  test("a saved design that is damaged is left out, and kept", async ({ page }) => {
+    await open(page);
+    await save(page);
+    await store(page, "design:broken", { format: "platewright-design", version: 1, id: "broken" });
+    await reloadWith(page, "template:broken", "nonsense");
+    await expect(page.getByText("2 saved items are damaged")).toBeVisible();
+    await view(page, "Saved");
+    await expect(page.getByTestId("saved-card")).toHaveCount(1);
+    expect(await storedKeys(page)).toEqual(expect.arrayContaining(["design:broken", "template:broken"]));
+  });
+});
+
+test.describe("importing", () => {
+  test("explains files it cannot use", async ({ page }) => {
+    await open(page);
+    await importFile(page, { name: "notes.json", content: '{"hello":"world"}' });
+    await expect(page.getByText("This is not a Platewright file.")).toBeVisible();
+    await importFile(page, { name: "new.json", content: '{"format":"platewright-design","version":2}' });
+    await expect(page.getByText("made by a newer version")).toBeVisible();
+    await importFile(page, { name: "logo.svg", content: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>' });
+    await expect(page.getByText("no editable design inside")).toBeVisible();
+  });
+
+  test("refuses a file that is far too large", async ({ page }) => {
+    const file = test.info().outputPath("huge.json");
+    const handle = await openFile(file, "w");
+    await handle.truncate(201e6); // takes no room on disk
+    await handle.close();
+    await open(page);
+    await importFile(page, file);
+    await expect(page.getByText("too large to import: 201 MB. The limit is 200 MB.")).toBeVisible();
+  });
+});
+
+test.describe("PNG size", () => {
+  const exportPng = async (page: Page, dpi: number) => {
+    await panel(page, "Export");
+    await page.getByRole("button", { name: "PNG", exact: true }).click();
+    await page.getByRole("button", { name: String(dpi), exact: true }).click();
+    await page.getByTestId("export-button").click();
+  };
+  const limit = (page: Page, area: number) => page.addInitScript((a) => void (globalThis.__platewrightMaxCanvasArea = a), area);
+
+  test("names a resolution that works when the picture is too large", async ({ page }) => {
+    await limit(page, 3e6);
+    await open(page);
+    await exportPng(page, 600);
+    await expect(page.getByText("At 600 DPI this plate is too large a picture for this device. 150 DPI works.")).toBeVisible();
+    await Promise.all([page.waitForEvent("download"), exportPng(page, 150)]);
+  });
+
+  test("points to SVG and PDF when no resolution works", async ({ page }) => {
+    await limit(page, 1000);
+    await open(page);
+    await exportPng(page, 150);
+    await expect(page.getByText("Choose SVG or PDF instead.")).toBeVisible();
+  });
+
+  test("a large picture has its full size and is not empty", async ({ page }) => {
+    await open(page);
+    const [file] = await Promise.all([page.waitForEvent("download", { timeout: 20_000 }), exportPng(page, 600)]);
+    const png = await readFile(await file.path());
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([10394, 3307]);
+    expect(png.length).toBeGreaterThan(100_000);
+  });
+});
+
+test("word spacing moves words apart", async ({ page }) => {
+  await open(page);
+  await panel(page, "Parts");
+  await page.getByRole("button", { name: "+ Text" }).click();
+  const layer = page.getByTestId("layer-panel");
+  await layer.getByRole("textbox", { name: "Text", exact: true }).fill("I I");
+  await expect(page.getByText("Loading lettering…")).toHaveCount(0);
+  const text = page.getByTestId("plate").locator("path[transform^='translate']").last();
+  const width = () => text.evaluate((e) => (e as SVGPathElement).getBBox().width);
+  const before = await width();
+  await layer.getByLabel("Word spacing").fill("20");
+  await expect.poll(width).toBeCloseTo(before + 20, 1);
+  const design = await exported(page);
+  expect(design.layers.at(-1)).toMatchObject({ text: "I I", wordSpacing: 20 });
+});
+
+test("a right-to-left plate is drawn and can be edited", async ({ page }) => {
+  const problems = await open(page);
+  await choose(page, "sa-standard");
+  await expect(page.getByTestId("template-sa-standard")).toHaveClass(/\bon\b/);
+  await expect(standIns(page)).toHaveCount(0);
+  await panel(page, "Text");
+  // Digits alone would not test the joining and the direction, so take the field with letters.
+  const inputs = page.locator('.sec[data-tab="text"] input');
+  const values = await inputs.evaluateAll((all) => (all as HTMLInputElement[]).map((i) => i.value));
+  const letters = inputs.nth(values.findIndex((v) => ARABIC.test(v) && !/\p{Nd}/u.test(v)));
+  const before = await page.getByTestId("plate").innerHTML();
+  await letters.fill("ب س م");
+  await expect(letters).toHaveValue("ب س م");
+  await expect.poll(() => page.getByTestId("plate").innerHTML()).not.toBe(before);
+  await expect(standIns(page)).toHaveCount(0);
+  expect((await exported(page)).layers.some((l) => l.type === "text" && l.text === "ب س م")).toBe(true);
+  expect(problems).toEqual([]);
+});
+
+test("Random fills every part of a registration", async ({ page }) => {
+  const { serial: format } = readTemplate("africa/bf/bf-standard.json");
+  expect(format.segments!.length).toBeGreaterThan(1);
+  await open(page);
+  await choose(page, "bf-standard");
+  await panel(page, "Text");
+  const values = () => Promise.all(format.segments!.map((s) => page.getByTestId(`segment-${s.layer}`).inputValue()));
+  await expect.poll(values).toEqual(format.segments!.map((s) => s.sample));
+  await page.getByRole("button", { name: "Random" }).click();
+  await expect.poll(values).not.toEqual(format.segments!.map((s) => s.sample));
+  (await values()).forEach((value, i) => {
+    const s = format.segments![i]!;
+    if (s.pattern) expect(matchesPattern(s.pattern, value, s.letters ?? format.letters), `${s.layer}: ${value}`).toBe(true);
+  });
+});
+
+test("a plain SVG holds only the drawing, an editable one opens again", async ({ page }) => {
+  await open(page);
+  await panel(page, "Text");
+  await serial(page).fill("ROUND 1");
+  await panel(page, "Export");
+  const download = async () => {
+    const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-button").click()]);
+    return { name: file.suggestedFilename(), text: await readFile(await file.path(), "utf8") };
+  };
+  const editable = await download();
+  await page.getByRole("switch", { name: "Keep editable" }).click();
+  const plain = await download();
+  expect(plain.name).not.toContain(".plate.");
+  expect(plain.text).not.toContain("<metadata");
+  expect(plain.text).not.toContain("ROUND 1");
+  expect(plain.text.match(/<svg /g)).toHaveLength(1);
+  // Apart from the metadata the two files are the same.
+  expect(editable.text.replace(/<metadata>[\s\S]*<\/metadata>/, "")).toBe(plain.text);
+
+  await panel(page, "Text");
+  await serial(page).fill("OTHER");
+  await importFile(page, { name: editable.name, content: editable.text });
+  await panel(page, "Text");
+  await expect(serial(page)).toHaveValue("ROUND 1");
+  await panel(page, "Export");
+  await page.getByRole("switch", { name: "Keep editable" }).click();
+  expect(await exported(page)).toEqual(JSON.parse(extractDesignJson(editable.text) as string));
+});
+
+test("the header is readable in every theme", async ({ page }) => {
+  await open(page);
+  for (const theme of ["Night", "Blue", "Cream", "White"]) {
+    if (isPhone(page)) await page.getByRole("button", { name: "Theme" }).click();
+    await page.getByRole("button", { name: theme, exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme.toLowerCase());
+    const ratios = await page.getByRole("navigation", { name: "Views" }).getByRole("link").evaluateAll((links) => {
+      const rgb = (css: string) => (css.match(/[\d.]+/g) ?? []).map(Number);
+      const luminance = (css: string) => {
+        const [r = 0, g = 0, b = 0] = rgb(css).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      return links.map((link) => {
+        let behind: Element | null = link;
+        while (behind && (rgb(getComputedStyle(behind).backgroundColor)[3] ?? 1) === 0) behind = behind.parentElement;
+        const [a, b] = [luminance(getComputedStyle(link).color), luminance(getComputedStyle(behind ?? document.body).backgroundColor)];
+        return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      });
+    });
+    expect(ratios).toHaveLength(3);
+    for (const ratio of ratios) expect(ratio, theme).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+test.describe("a walk through the library", () => {
+  const PARTS = 4;
+  const SAMPLE = 64;
+  for (let part = 0; part < PARTS; part++) {
+    test(`templates open and draw, part ${part + 1} of ${PARTS}`, async ({ page }) => {
+      test.setTimeout(90_000);
+      const problems = await open(page);
+      // Every nth template of the list, which is ordered by continent and country.
+      const ids = await page.locator("[data-testid^='template-']").evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.testid!.slice("template-".length)));
+      const sample = Array.from({ length: SAMPLE }, (_, i) => ids[Math.floor((i * ids.length) / SAMPLE)]!);
+      for (const id of sample.filter((_, i) => i % PARTS === part)) {
+        await choose(page, id);
+        await expect(page.getByTestId(`template-${id}`)).toHaveClass(/\bon\b/);
+        await expect(standIns(page), id).toHaveCount(0);
+        await expect(page.getByTestId("plate").locator("svg > g").locator("path, rect, ellipse, polygon").first(), id).toBeAttached();
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+});

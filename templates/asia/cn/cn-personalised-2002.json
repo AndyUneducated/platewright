@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-personalised-2002",
+  "names": {
+    "en": "China · Personalised, 2002 series",
+    "zh": "中国 · 个性化号牌（2002 式）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2002",
+  "serial": {
+    "pattern": "H L LLL-NNN",
+    "sample": "京 A ABC-123",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter, below LLL-NNN, NNN-LLL or NNN-NNN",
+      "zh": "上行省份简称 + 发牌机关字母，下行为 3 位字母 + 3 位数字、3 位数字 + 3 位字母或 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL-NNN",
+        "sample": "ABC-123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",
+    "https://upload.wikimedia.org/wikipedia/commons/a/af/2002_Edition_Vehicle_license_Plate_of_P.R.China.png"
+  ],
+  "notes": "Owners chose the combination themselves. Issued in Beijing, Tianjin, Hangzhou and Shenzhen for about ten days in August 2002. The layout is measured from an illustration on Wikimedia Commons. No published size was found: 440 x 195 mm assumes that the plate is as wide as other Chinese plates and has the same bolt slots. The vehicle identification number and the bar code printed along the lower edge are left out, and the two sticker fields are drawn blank. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 195,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 195,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.74,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#1FB4EE"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 434.4,
+        "height": 189.4,
+        "radius": 13.2,
+        "stroke": "#111111",
+        "strokeWidth": 5.6
+      },
+      {
+        "id": "sticker-left",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 15,
+        "y": 14,
+        "width": 50,
+        "height": 38,
+        "radius": 4,
+        "fill": "#F4F5F6"
+      },
+      {
+        "id": "sticker-right",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 375,
+        "y": 14,
+        "width": 50,
+        "height": 38,
+        "radius": 4,
+        "fill": "#F4F5F6"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 162,
+        "y": 13,
+        "width": 46,
+        "size": 43,
+        "text": "京",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 226.5,
+        "y": 14.5,
+        "width": 45,
+        "size": 40,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.2,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 69,
+        "width": 408,
+        "size": 95,
+        "text": "ABC-123",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.86,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 88.5,
+        "y": 13,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321.5,
+        "y": 13,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 88.5,
+        "y": 174,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321.5,
+        "y": 174,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-dealer-transit",
+  "names": {
+    "en": "Japan · Dealer transit plate",
+    "zh": "日本 · 回送运行许可（经销商）"
+  },
+  "country": "JP",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "横 浜 12-34",
+    "hint": {
+      "en": "Office + 4 digits",
+      "zh": "运输支局 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "office-1",
+        "pattern": "",
+        "sample": "横",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "office-2",
+        "pattern": "",
+        "sample": "浜",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "12-34",
+        "label": {
+          "en": "Serial number",
+          "zh": "一连番号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://wwwtb.mlit.go.jp/hokkaido/content/000183082.jpg"
+  ],
+  "notes": "White with black characters and a red frame is documented; the plate may be moved between vehicles of a dealer or manufacturer. No specimen was found: size and layout follow the temporary permit plate, and the width of the frame is a guess. Gidole with a stroke and Noto Sans JP stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 165,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 165,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 7,
+        "y": 7,
+        "width": 316,
+        "height": 151,
+        "radius": 1,
+        "stroke": "#E8261C",
+        "strokeWidth": 8
+      },
+      {
+        "id": "office-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 33,
+        "width": 46,
+        "size": 38,
+        "text": "横",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616"
+      },
+      {
+        "id": "office-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 80,
+        "width": 46,
+        "size": 38,
+        "text": "浜",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 46.75,
+        "width": 236,
+        "size": 68.5,
+        "text": "12-34",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616",
+        "scaleX": 1,
+        "stroke": "#161616",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 80,
+        "y": 16,
+        "width": 10,
+        "height": 10
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 251,
+        "y": 16,
+        "width": 10,
+        "height": 10
+      }
+    ]
+  }
+}

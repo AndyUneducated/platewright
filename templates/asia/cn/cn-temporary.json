@@ -11,19 +11,49 @@
   "fidelity": "likeness",
   "era": "2018-present",
   "serial": {
-    "pattern": "HLNNNNN",
-    "sample": "京A00001",
+    "pattern": "H L NNNNN",
+    "sample": "京 A 00001",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "Province + letter + 5 digits",
-      "zh": "省份简称 + 字母 + 5 位数字"
-    }
+      "en": "Province + office letter + 5 digits",
+      "zh": "省份简称 + 发牌机关字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "00001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Size, wording and layout follow GA 36-2018 (figures 17 and B.18); positions are measured from the picture because it carries no dimensions. The fine background pattern and the horse-drawn carriage are simplified original drawings. The two legends that limit the area are hidden: since May 2022 the blue plate is no longer limited to one area. The exact print of the 2022 version was not checked.",
+  "notes": "Gidole with a stroke stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Size (220 x 140 mm), wording and layout follow GA 36-2018 (figures 17 and B.18); positions are measured from the picture because it carries no dimensions. The fine background pattern and the horse-drawn carriage are simplified original drawings. The two legends that limit the area are hidden: since May 2022 the blue plate is no longer limited to one area. The exact print of the 2022 version was not checked.",
   "design": {
     "plate": {
       "width": 220,
@@ -90,20 +120,57 @@
         "strokeWidth": 2
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "province",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 8.3,
+        "x": 9.5,
         "y": 18,
-        "width": 197.4,
+        "width": 29,
         "size": 50,
-        "text": "京A00001",
+        "text": "京",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": -2
+        "scaleX": 0.92
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 37.5,
+        "y": 18.75,
+        "width": 27,
+        "size": 48.5,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.8,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 65.25,
+        "y": 18.75,
+        "width": 139,
+        "size": 48.5,
+        "text": "00001",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.72,
+        "letterSpacing": 0.4,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
       },
       {
         "id": "area-1",

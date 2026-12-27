@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hk-motorcycle",
+  "names": {
+    "en": "Hong Kong · Motorcycle",
+    "zh": "中国香港 · 电单车"
+  },
+  "country": "HK",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "AB 2427",
+    "hint": {
+      "en": "2 letters above up to 4 digits",
+      "zh": "上行 2 位字母，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2427",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.dsat.gov.mo/pdf/cap_374e_schedule4eng.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hong_Kong"
+  ],
+  "notes": "Overpass Bold stands in for the lettering, which Schedule 4 of Cap. 374E shows in diagram 3 without dimensions. Colours, arrangement and the B.S. AU 145a mark follow that schedule; it allows characters 50 to 110 on motorcycles mm high, 58 mm is used. Motorcycles carry a rear plate only. The regulation sets no plate size: 230 x 170 mm is an assumption. The maker's name is left out.",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 170,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 170,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": false,
+        "x": 4,
+        "y": 4,
+        "width": 222,
+        "height": 162,
+        "radius": 4,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 18,
+        "width": 150,
+        "size": 58,
+        "text": "AB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.92,
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 90,
+        "width": 208,
+        "size": 58,
+        "text": "2427",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.92,
+        "letterSpacing": 2
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 98.2,
+        "y": 161,
+        "width": 33.6,
+        "size": 3.2,
+        "text": "B.S. AU 145a",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

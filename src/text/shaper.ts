@@ -4,7 +4,9 @@ import type { FontId } from "../fonts/registry";
 import type { TextLayer } from "../model/types";
 
 export interface ShapeOptions {
-  /** Horizontal scale of the glyphs. Letter spacing stays in mm. */
+  /** Added to the advance of every space character, in mm. */
+  wordSpacing?: number;
+  /** Horizontal scale of the glyphs. Letter and word spacing stay in mm. */
   scaleX?: number;
   /** Slant in degrees, positive to the right, about the middle of the character height. */
   skew?: number;
@@ -31,7 +33,7 @@ export interface ShapedText {
   pieces: Piece[];
   /** Where the inline symbols go. */
   inlines: { x: number; width: number }[];
-  /** Advance width in mm, including letter spacing between characters. */
+  /** Advance width in mm, including letter and word spacing. */
   width: number;
   /** True while a font is loading; `d` then holds neutral blocks. */
   pending: boolean;
@@ -48,8 +50,8 @@ export interface TextShaper {
 
 /** Shapes the text of a layer with everything the layer asks for, except `fit` and `arc`. */
 export function shapeLayer(shaper: TextShaper, layer: TextLayer): ShapedText {
-  const { scaleX, skew, features, inline } = layer;
-  return shaper.shape(layer.text, layer.font, layer.size, layer.letterSpacing ?? 0, { scaleX, skew, features, inline });
+  const { wordSpacing, scaleX, skew, features, inline } = layer;
+  return shaper.shape(layer.text, layer.font, layer.size, layer.letterSpacing ?? 0, { wordSpacing, scaleX, skew, features, inline });
 }
 
 /** Loads every font a drawing needs. */

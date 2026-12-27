@@ -70,6 +70,7 @@ type Layer =
   | LayerBase & { type: "text"; text: string; font: FontId; size: number;      // size = height of capitals and digits in mm
                   width: number;                                               // box width; text is aligned inside it
                   align: "start" | "middle" | "end"; letterSpacing?: number;   // mm
+                  wordSpacing?: number;                                        // mm added to every space, may be negative
                   fit?: "none" | "squeeze";                                    // squeeze: scale horizontally to stay within width
                   scaleX?: number;                                             // horizontal scale of the glyphs, 1 by default
                   skew?: number;                                               // slant in degrees, positive to the right
@@ -95,10 +96,10 @@ Rules
 - Safe `style` declarations inside `svg` markup are turned into attributes. A `<use>` may not point at content that contains another `<use>`.
 - The base plate shape is always drawn first from `plate` and clips everything else. A `base` layer gives it its fill; without one it is white.
 - **Text is measured by character height, not by font size.** The box of a text layer is `width` by `size`: capitals and digits run exactly from its top edge to its bottom edge, whatever the font. Official specifications give character heights, so they can be copied straight into a template, and changing the font never changes the height. Chinese, Japanese and Korean characters are scaled to fill the same height. Descenders hang below the box.
-- **Letter shape.** `scaleX` widens or narrows the glyphs; letter spacing stays in mm. `skew` slants them about the middle of their height, so the text stays where it is. `fit: "squeeze"` comes on top of both.
+- **Letter shape.** `scaleX` widens or narrows the glyphs; letter and word spacing stay in mm. `skew` slants them about the middle of their height, so the text stays where it is. `fit: "squeeze"` comes on top of both.
 - **Arc.** `arc` bends the baseline into a circular arc over the width of the box. The middle of the text stays in the box; with a positive value the ends hang up to `arc` mm below it, with a negative one they stand above it. Letters are turned, not distorted. The curve does not depend on the text, so it holds when the text is edited. The limit is a half circle.
 - **Inline symbols.** Every U+FFFC in `text` is drawn as the shared asset in `inline`, centred on the capitals. It takes its `width` in the line, so it moves with the letters and takes part in alignment, `fit` and `arc`. `scaleX` and `skew` leave it alone. Text fields in the editor show it as ◈.
-- **Spaces.** U+2005, U+2009, U+202F, U+2006 and U+200A are 75, 50, 50, 40 and 25 percent of an ordinary space. Every other space character is an ordinary space.
+- **Spaces.** U+2005, U+2009, U+202F, U+2006 and U+200A are 75, 50, 50, 40 and 25 percent of an ordinary space. Every other space character is an ordinary space. `wordSpacing` is added to the advance of each of them, in mm, on top of letter spacing. Both follow the character height when a layer or the plate is resized.
 - `angle` of a gradient: 0 runs left to right, 90 top to bottom.
 
 Editing operations are pure functions over `Design` (`src/model/ops.ts`): add, remove, update, reorder, duplicate, move, resize, set text. Undo history stores designs, capped at 100 steps.
@@ -106,6 +107,10 @@ Editing operations are pure functions over `Design` (`src/model/ops.ts`): add, r
 ## 4. Rendering
 
 One function, `renderDesign(design, options) => SVG string`, in `src/render/`. It is used for the canvas, thumbnails, every export and the command-line renderer. Nothing else draws plates. Output is plain SVG 1.1 with a `viewBox` in millimetres, so screen and export cannot diverge.
+
+**Thumbnails of built-in templates are drawn at build time**, by the same function running in Node, as `thumbs/<template id>.svg` (`templateThumbs` in `vite-plugins.ts`, `scripts/lib/thumbs.ts`). A tile shows that file as an ordinary lazy image, so the browser of 800 templates needs no template file, no font and no text engine. The development server draws the same paths on request. A template that cannot be drawn gets a build warning and no file; validation, which CI runs before the build, is the gate. When a picture is missing, and for personal templates and saved designs, the page draws the thumbnail itself.
+
+Tiles and country sections use `content-visibility: auto`, so what is outside the window costs no layout or paint. WebKit is left out: there it can freeze the page for seconds while the list is first laid out.
 
 ## 5. Text and fonts
 
@@ -117,7 +122,7 @@ One function, `renderDesign(design, options) => SVG string`, in `src/render/`. I
 - Fonts are bundled, loaded on demand and cached. Only open-licensed fonts (OFL, Apache 2.0) are allowed. Each is registered in `src/fonts/registry.ts` with id, family, licence, source and scripts covered, and listed in `docs/FONTS.md`.
 - Font files are the `.woff` subsets of the `@fontsource` packages, version 5 (version 6 ships only `.woff2`; WOFF 1 can be unpacked with what browsers have built in). The build copies them to `dist/fonts/`; only the subsets that contain the characters in use are downloaded.
 - Condensed plate fonts set `cjkWidth`, which narrows Chinese, Japanese and Korean characters to match: on Chinese plates 京 is 45 mm wide and 90 mm tall.
-- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Hebrew, Thai, Indic or other script font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives.
+- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Hebrew, Thai, Indic or other script font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives. When a font cannot be fetched, the user is told once for that font, until it has loaded.
 - Official plate typefaces are proprietary. Templates use the closest open lookalike and say so in the template's `notes`.
 
 ## 6. Files
@@ -131,13 +136,21 @@ The portable, editable format, in the spirit of a PSD but openable anywhere.
 ### Plain exports
 - **SVG**: same drawing; "Keep editable" (on by default) decides whether the metadata is included.
 - **PNG**: rendered at a chosen DPI (300 by default; 150 and 600 offered). The file carries a `pHYs` chunk so its physical size is correct in print software. Optional transparent background outside the plate shape.
+  Browsers limit the size of a canvas, and iOS Safari draws an empty picture beyond 4096 x 4096 pixels of area instead of failing. Sizes up to that are used as they are, larger ones are tried out on an empty canvas first, and more than 128 megapixels or 16384 pixels on a side is refused. After drawing, a plate that must be opaque is checked for being blank. The message names the highest resolution that works, or points to SVG and PDF.
 - **PDF**: vector, one page exactly the size of the plate.
 - Colours are sRGB. In PDF they are written as plain device RGB without an embedded profile, so a colour-managed viewer may show them slightly differently.
 
 ### Collection backup: `platewright-collection-<date>.json`
 `{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item. Personal templates carry no date, so any difference counts as newer.
 
-Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. See `docs/FILE_FORMAT.md`.
+Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. Files above 200 MB are refused before they are read. See `docs/FILE_FORMAT.md`.
+
+### What is stored on the device
+Stored designs, templates and the draft (the open design) are not trusted either: they may come from an older build, an interrupted write or a manual edit. They are checked in two steps (`src/startup.ts`), so that the schema validator does not delay the first plate:
+1. At once, `src/model/precheck.ts` asks for everything the renderer and the interface rely on. Then `cleanDesign` replaces unknown fonts and sanitises artwork.
+2. Half a second after the start the validator is loaded and checks everything against the schemas.
+
+A draft that fails is moved to the key `damaged-draft:<time>`, never deleted, and the app starts with the default template and a message. If step 2 finds the damage, edits made in that half second are lost. Library entries that fail stay in storage but are left out of the lists and of backups, with one message saying how many. If drawing fails all the same, the crash screen offers "Start with a fresh plate", which moves the draft aside and reloads.
 
 ## 7. Templates
 
@@ -161,13 +174,14 @@ interface Template {
   };
   sources: string[];                 // URLs consulted
   notes?: string;                    // what is approximated and why
+  verified?: string;                 // YYYY-MM-DD: when every property was compared with the sources
   design: { plate: Design["plate"]; layers: Layer[] };
 }
 ```
 
-- `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; a backslash makes the next character literal, and anything else is literal already. Random digits use the numerals of `sample`. It produces random samples and the input hint. It is never enforced.
+- `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; a backslash makes the next character literal, and anything else is literal already. Random digits, of `N` and `X` alike, use the numerals of `sample`; a sample that matches has all its digits in one set of numerals. It produces random samples and the input hint. It is never enforced.
 - `serial.segments` is for a registration spread over several text layers. It lists all of them in reading order, by layer id; the layer with the role `serial` is one of them. Random fills every segment, and the Plate text panel shows one input per segment. `pattern` and `sample` then describe the whole registration. Without `segments` they describe the `serial` layer.
-- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. The step can be undone, so the previous design is never lost.
+- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. When several are chosen quickly, only the last one opens. The step can be undone, so the previous design is never lost.
 - The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches the layers of one template at a time.
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
 - Blank templates cover the common physical sizes and a few layouts (single row, two rows, with band).
@@ -176,7 +190,7 @@ interface Template {
 - `npm run validate`: schema, sanitiser, unique ids, known fonts and assets, layers inside the plate, bilingual fields present.
 - `npm run render -- <id> [...]`: writes `out/render/<id>.png` so the author can look at the result. `--all` renders a contact sheet per country.
 - `npm run new-template -- <id>`: scaffolds a file in the right folder.
-- `npm run coverage`: regenerates `docs/COVERAGE.md` from `templates/_coverage/plan.json` (every country and required subdivision, with its tier) against the templates that exist.
+- `npm run coverage`: regenerates `docs/COVERAGE.md` from `templates/_coverage/plan.json` (every country and required subdivision, with its tier) against the templates that exist, and counts how many real templates are `verified` and `faithful`, overall and per tier.
 - `AGENTS.md` and `docs/ADDING_TEMPLATES.md` give the exact procedure, worked examples and a checklist.
 
 ## 8. Interface
@@ -215,8 +229,8 @@ Other
 Testing is continuous, not a final step. A milestone is not done until all of this passes.
 - **Unit (Vitest)**: model operations and undo; render output for fixed designs; text shaping; sanitiser (hostile markup is stripped); export SVG is well-formed and round-trips through import with an identical design; PNG has the right pixel size and `pHYs`; collection export and import; serial pattern sampling; i18n key parity.
 - **Templates**: `npm run validate` over every file, run as a test too. Every template renders without error.
-- **End to end (Playwright)**, on a computer viewport and a phone viewport: load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language.
-- **CI**: typecheck, lint, unit, validate, build and end-to-end run on every push. Deployment happens only when they pass.
+- **End to end (Playwright)**, in Chromium (computer and phone), Firefox (computer) and WebKit (computer and iPhone): load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language; recover from damaged storage; refuse files and pictures that are too large; open a sample of 64 templates from every continent. The tests lower the canvas limit through the global `__platewrightMaxCanvasArea`, which nothing in the interface sets.
+- **CI**: typecheck, lint, unit, validate, build and end-to-end run on every push. The browsers share the end-to-end tests in parallel jobs, each testing the one build that is then deployed. Deployment happens only when they pass.
 - After each deploy, the live site is opened and checked.
 
 ## 10. Milestones

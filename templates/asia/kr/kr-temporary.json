@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-temporary",
+  "names": {
+    "en": "South Korea · Temporary permit",
+    "zh": "韩国 · 临时行驶许可"
+  },
+  "country": "KR",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "임 광주광역시장 1234",
+    "hint": {
+      "en": "임 (temporary), issuing mayor, 4 digits",
+      "zh": "“임”（临时）+ 发证机关 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "임",
+        "sample": "임",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "광주광역시장",
+        "label": {
+          "en": "Issued by",
+          "zh": "发证机关"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4a/Plak-Movaqqat-KOR.png"
+  ],
+  "notes": "The only source for the layout is an illustration on Wikimedia Commons of the 520 x 110 mm version: 임, the issuing mayor or governor, a number and two red lines. No regulation or photograph was checked. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "red-lines",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          520,
+          110
+        ],
+        "markup": "<path d=\"M71 110L282 0M178 110L390 0\" stroke=\"#B3202A\" stroke-width=\"3\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 11,
+        "width": 50,
+        "size": 50,
+        "text": "임",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.96
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 39,
+        "y": 71,
+        "width": 176,
+        "size": 26,
+        "text": "광주광역시장",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 259,
+        "y": 23.2,
+        "width": 192,
+        "size": 69.6,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.92,
+        "letterSpacing": -2.17,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 17,
+        "y": 52,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 495,
+        "y": 52,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

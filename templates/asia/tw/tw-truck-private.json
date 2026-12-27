@@ -1,0 +1,156 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-truck-private",
+  "names": {
+    "en": "Taiwan · Private truck",
+    "zh": "台湾 · 自用大货车"
+  },
+  "country": "TW",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLL￼NNNN",
+    "sample": "KSV￼2280",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters + 4 digits; first letters KE to KH, KS. I, O and the digit 4 are not used",
+      "zh": "3 位字母 + 4 位数字；首字母 KE to KH, KS。不使用 I、O 和数字 4"
+    }
+  },
+  "sources": [
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Taiwan_ROC_2014_license_plates.gif"
+  ],
+  "notes": "Gidole, narrowed and with a stroke, stands in for the official lettering, whose stroke is 12 to 13 mm on cars; the narrow official W and M are wider here. Size, colours and letter codes follow the list of the Ministry of Environment and Chinese Wikipedia. Character height, separator, slots and blossoms are measured from drawings at 1 pixel per millimetre on Wikimedia Commons. The raised edge has the colour of the plate. The three plum blossoms are simplified original drawings; the outer two are reflective, the middle one is only embossed. The laser micro-lettering is left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 380,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 371,
+        "height": 151,
+        "radius": 5.5,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 42.5,
+        "width": 362,
+        "size": 85,
+        "text": "KSV￼2280",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B7D58",
+        "scaleX": 0.77,
+        "letterSpacing": -1,
+        "stroke": "#0B7D58",
+        "strokeWidth": 5,
+        "inline": {
+          "asset": "tw-separator",
+          "width": 15.2,
+          "height": 9.5,
+          "colors": {
+            "fill": "#0B7D58"
+          }
+        }
+      },
+      {
+        "id": "plum-1",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 87.5,
+        "y": 134,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#A9D2E8",
+          "core": "#FFFFFF"
+        }
+      },
+      {
+        "id": "plum-2",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 182.5,
+        "y": 134,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#D9DDE0",
+          "core": "#FFFFFF"
+        }
+      },
+      {
+        "id": "plum-3",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 277.5,
+        "y": 134,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#A9D2E8",
+          "core": "#FFFFFF"
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 80,
+        "y": 14.29,
+        "width": 30,
+        "height": 10.43
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 270,
+        "y": 14.29,
+        "width": 30,
+        "height": 10.43
+      }
+    ]
+  }
+}

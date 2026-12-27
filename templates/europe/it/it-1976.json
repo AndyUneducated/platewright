@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-1976",
+  "names": {
+    "en": "Italy · 1976, orange province code",
+    "zh": "意大利 · 1976 年式（橙色省份代码）"
+  },
+  "country": "IT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1976-1985",
+  "serial": {
+    "pattern": "LL LNNNNN",
+    "sample": "MI X74306",
+    "letters": "ABCDEFGHIJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "Province + letter or digit + 5 digits",
+      "zh": "省份代码 + 1 位字母或数字 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "LL",
+        "sample": "MI",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LNNNNN",
+        "sample": "X74306",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+  ],
+  "notes": "Gidole with a stroke stands in for the Italian dies. White on black with the province code in orange. The size 486 x 109 mm comes from the article; character height and spacing are measured from photographs. The plate is made of two pieces, for the province and for the number. The small mark is a simplified original drawing of the state emblem. ",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 486,
+      "height": 109,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 486,
+        "height": 109,
+        "fill": "#141414"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 16.9,
+        "width": 132,
+        "size": 75.13,
+        "scaleX": 0.96,
+        "text": "MI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.89,
+        "fit": "squeeze",
+        "fill": "#E8772E",
+        "stroke": "#E8772E",
+        "strokeWidth": 1.87
+      },
+      {
+        "id": "joint",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 152,
+        "y": 1,
+        "width": 0.6,
+        "height": 107,
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "province-small",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 157,
+        "y": 37.3,
+        "width": 28,
+        "size": 12.45,
+        "scaleX": 1.11,
+        "text": "MI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.42,
+        "fit": "squeeze",
+        "fill": "#F2F2F0",
+        "stroke": "#F2F2F0",
+        "strokeWidth": 0.55
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 165,
+        "y": 60,
+        "width": 12,
+        "height": 12,
+        "asset": "it-state-mark",
+        "colors": {
+          "line": "#F2F2F0"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 186,
+        "y": 17,
+        "width": 294,
+        "size": 74.97,
+        "scaleX": 0.81,
+        "text": "X74306",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.5,
+        "fit": "squeeze",
+        "fill": "#F2F2F0",
+        "stroke": "#F2F2F0",
+        "strokeWidth": 2.03
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 484.8,
+        "height": 107.8,
+        "radius": 4.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      }
+    ]
+  }
+}

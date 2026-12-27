@@ -10,27 +10,27 @@
   "subdivision": "MX-TAM",
   "category": "passenger",
   "fidelity": "faithful",
-  "era": "current in 2025",
+  "era": "2025-present",
   "serial": {
     "pattern": "LLL-NNN-L",
-    "sample": "WXG-738-C",
+    "sample": "XBA-473-D",
     "hint": {
       "en": "3 letters + 3 digits + 1 letter",
       "zh": "3 位字母 + 3 位数字 + 1 位字母"
     }
   },
   "sources": [
-    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
-    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
-    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+    "https://sidof.segob.gob.mx/notas/docFuente/5442476",
+    "http://www.worldlicenseplates.com/world/MX_TMPS.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico"
   ],
-  "notes": "The legend says NACIONAL because border-zone vehicles have their own plates. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "notes": "Red lower field with a gold corner and a white eagle silhouette. The legend says NACIONAL because border-zone vehicles have their own plates. NOM-001-SCT-2-2016 fixes the size of 300 x 150 mm, the 14 mm corners, the slots, the rivet, the 20 mm QR code and the characters: letters 60 mm and digits 56 mm high, 24 mm wide with 5.6 mm strokes. All characters are 60 mm high here. Narrowed Share Tech with a stroke stands in for the official alphabet. Seals, arms and logos are simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The series WXA to XSZ belong to this state.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 300,
       "height": 150,
-      "cornerRadius": 12
+      "cornerRadius": 14
     },
     "layers": [
       {
@@ -45,98 +45,81 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "ribbon",
+        "id": "eagle-field",
         "role": "art",
         "type": "svg",
         "visible": true,
         "x": 0,
-        "y": 104,
+        "y": 106,
         "width": 300,
-        "height": 46,
+        "height": 44,
         "viewBox": [
           0,
           0,
           300,
-          46
+          44
         ],
-        "markup": "<path d=\"M0 4 C60 12 150 14 300 14 V46 H0 Z\" fill=\"#6E1826\"/><path d=\"M0 0 C40 8 80 12 130 13 C80 14 40 14 0 10 Z\" fill=\"#C79A6B\"/><path d=\"M60 13 C140 14 220 13 300 13 C260 24 240 38 206 46 H150 C120 30 90 20 60 13 Z\" fill=\"#9A1F2C\"/><path d=\"M300 12 C262 24 240 38 208 46 H300 Z\" fill=\"#DDB892\"/>"
-      },
-      {
-        "id": "t-mark",
-        "role": "legend-top",
-        "type": "svg",
-        "visible": true,
-        "x": 104,
-        "y": 7,
-        "width": 36,
-        "height": 29,
-        "viewBox": [
-          0,
-          0,
-          36,
-          29
-        ],
-        "markup": "<path d=\"M0 0 C10 6 22 7 34 2 C32 9 26 11 20 11 C20 18 18 24 14 29 C11 22 13 15 14 11 C8 10 3 6 0 0 Z\" fill=\"#9A1F2C\"/><path d=\"M20 11 C26 11 32 9 34 2 L36 8 C33 13 27 15 21 15 Z\" fill=\"#C79A6B\"/>"
-      },
-      {
-        "id": "state-top",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 143,
-        "y": 12,
-        "width": 62,
-        "size": 9,
-        "text": "Tamaulipas",
-        "font": "noto-sans",
-        "align": "start",
-        "fit": "squeeze",
-        "fill": "#6E1826"
-      },
-      {
-        "id": "government",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 143,
-        "y": 26,
-        "width": 52,
-        "size": 4.4,
-        "text": "Gobierno del Estado",
-        "font": "noto-sans",
-        "align": "start",
-        "fit": "squeeze",
-        "fill": "#8A7A62"
+        "markup": "<path d=\"M0 3 C30 -2 50 2 70 6 H300 V44 H0 Z\" fill=\"#D9232E\"/><path d=\"M0 3 C22 4 40 14 54 44 H0 Z\" fill=\"#D9B36C\"/><path d=\"M40 4 C62 2 84 10 92 24 C86 20 82 21 80 24 C86 28 88 32 88 36 C78 26 66 26 58 32 C56 18 48 9 40 4 Z\" fill=\"#FFFFFF\"/><path d=\"M200 44 C230 40 262 30 300 12 V44 Z\" fill=\"#B3141F\"/>"
       },
       {
         "id": "state",
-        "role": "legend-bottom",
+        "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 90,
-        "y": 119,
-        "width": 118,
-        "size": 11,
+        "x": 92,
+        "y": 10,
+        "width": 116,
+        "size": 14.5,
         "text": "Tamaulipas",
         "font": "noto-sans",
         "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9232E"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 28.5,
+        "width": 36,
+        "size": 4.6,
+        "text": "MÉXICO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B"
+      },
+      {
+        "id": "service-1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 118,
+        "width": 128,
+        "size": 5,
+        "text": "TRANSPORTE PRIVADO NACIONAL",
+        "font": "noto-sans",
+        "align": "start",
         "fit": "squeeze",
         "fill": "#FFFFFF"
       },
       {
-        "id": "service",
+        "id": "service-2",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 74,
-        "y": 134,
-        "width": 148,
-        "size": 4.4,
-        "text": "TRANSPORTE PRIVADO NACIONAL AUTOMÓVIL",
+        "x": 98,
+        "y": 127,
+        "width": 80,
+        "size": 8,
+        "text": "AUTOMÓVIL",
         "font": "noto-sans",
-        "align": "middle",
+        "align": "start",
         "fit": "squeeze",
-        "fill": "#F0D9C4"
+        "fill": "#FFFFFF"
       },
       {
         "id": "border",
@@ -147,7 +130,7 @@
         "y": 3,
         "width": 294,
         "height": 144,
-        "radius": 9.5,
+        "radius": 11,
         "stroke": "#C6CAD0",
         "strokeWidth": 0.8
       },
@@ -156,14 +139,14 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 13,
-        "y": 114,
-        "width": 26,
-        "height": 26,
+        "x": 12,
+        "y": 117,
+        "width": 22,
+        "height": 22,
         "asset": "mx-national-seal",
         "colors": {
           "line": "#FFFFFF",
-          "field": "#6E1826"
+          "field": "#CFA55C"
         }
       },
       {
@@ -171,41 +154,17 @@
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 264,
-        "y": 114,
-        "width": 22.5,
-        "height": 27,
+        "x": 267,
+        "y": 116,
+        "width": 19.17,
+        "height": 23,
         "viewBox": [
           0,
           0,
           20,
           24
         ],
-        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#D9A98C\"/><path d=\"M1 1 H10 V11 H1 Z\" fill=\"#D9A98C\"/><path d=\"M10 1 H19 V11 H10 Z\" fill=\"#C98F70\"/><path d=\"M1 11 H10 V23.3 C5 21.5 1 19 1 14 Z\" fill=\"#C98F70\"/><path d=\"M10 11 H19 V14 C19 19 15 21.5 10 23.3 Z\" fill=\"#D9A98C\"/><path d=\"M2 17 L7 9 10 13 13 7 18 17 C15 20.5 13 21.5 10 22.5 C7 21.5 5 20.5 2 17 Z\" fill=\"#FFFFFF\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>"
-      },
-      {
-        "id": "qr-code",
-        "role": "sticker",
-        "type": "asset",
-        "visible": true,
-        "x": 252,
-        "y": 11,
-        "width": 23,
-        "height": 23,
-        "asset": "mx-qr"
-      },
-      {
-        "id": "sct-rivet",
-        "role": "sticker",
-        "type": "ellipse",
-        "visible": true,
-        "x": 281,
-        "y": 11,
-        "width": 7,
-        "height": 7,
-        "fill": "#D9DCE1",
-        "stroke": "#9AA0A8",
-        "strokeWidth": 0.6
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"/><path d=\"M4 16 L8 9 11 13 13 10 16 16 Z\" fill=\"#FFFFFF\"/>"
       },
       {
         "id": "position",
@@ -215,75 +174,116 @@
         "x": 12,
         "y": 12,
         "width": 16,
-        "size": 15,
+        "size": 14,
         "text": "T",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#C2463A",
+        "fill": "#16181B",
         "name": "Position: T rear, F front"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 258,
+        "y": 9.5,
+        "width": 20,
+        "height": 20,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 283.5,
+        "y": 9.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 11,
-        "y": 43,
-        "width": 278,
-        "size": 57,
-        "text": "WXG-738-C",
-        "font": "big-shoulders",
+        "x": 12,
+        "y": 41.8,
+        "width": 276,
+        "size": 58.4,
+        "text": "XBA-473-D",
+        "font": "share-tech",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#16181B",
-        "letterSpacing": 4,
+        "letterSpacing": 6.5,
+        "scaleX": 0.84,
         "stroke": "#16181B",
-        "strokeWidth": 0.6
+        "strokeWidth": 1.6
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 52,
-        "y": 8,
-        "width": 15,
+        "x": 50,
+        "y": 10,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 233,
-        "y": 8,
-        "width": 15,
+        "x": 230,
+        "y": 10,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       },
       {
         "id": "bolt-3",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 52,
-        "y": 140,
-        "width": 15,
+        "x": 50,
+        "y": 134,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       },
       {
         "id": "bolt-4",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 233,
-        "y": 140,
-        "width": 15,
+        "x": 230,
+        "y": 134,
+        "width": 20,
         "height": 6,
-        "asset": "slot"
+        "asset": "mx-slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
       }
     ]
   }

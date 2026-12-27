@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-special-vehicle",
+  "names": {
+    "en": "Spain · Special vehicle",
+    "zh": "西班牙 · 特种车辆"
+  },
+  "country": "ES",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "\\E NNNN LLL",
+    "sample": "E 1234 BCD",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "E + 4 digits + 3 consonants",
+      "zh": "E + 4 位数字 + 3 位辅音字母"
+    }
+  },
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
+  ],
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. Red characters on white for farm tractors and works vehicles. The shade of red is an estimate.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 330.6,
+        "height": 100.6,
+        "radius": 6,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 25,
+        "width": 324,
+        "size": 60,
+        "scaleX": 0.82,
+        "text": "E 1234 BCD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.36,
+        "wordSpacing": -12.13,
+        "fit": "squeeze",
+        "fill": "#C8201A"
+      }
+    ]
+  }
+}

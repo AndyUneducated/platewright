@@ -13,8 +13,8 @@
     "pattern": "",
     "sample": "외교 123-456",
     "hint": {
-      "en": "3 digits for the country + 3 digits",
-      "zh": "3 位国家代码 + 3 位数字"
+      "en": "Class (외교 embassy, 영사 consulate) + 3-digit country number + 3 digits",
+      "zh": "类别（외교 为使馆，영사 为领馆）+ 3 位国家代码 + 3 位数字"
     },
     "segments": [
       {
@@ -40,9 +40,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
     "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+    "https://upload.wikimedia.org/wikipedia/commons/f/f3/Plak-Diplomatic-335x155-KOR.png"
   ],
-  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. Heights and positions are measured from illustrations on Wikimedia Commons. The shade of blue is approximated.",
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. The size is that of the ordinary plate; character sizes and positions are measured from an illustration on Wikimedia Commons. The shade of blue is approximated.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 335,
@@ -59,18 +60,18 @@
         "y": 0,
         "width": 335,
         "height": 155,
-        "fill": "#14358F"
+        "fill": "#0B348F"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 328,
-        "height": 148,
-        "radius": 9,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 147,
+        "radius": 7,
         "stroke": "#FBFBFB",
         "strokeWidth": 3
       },
@@ -79,16 +80,17 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 104,
+        "x": 105,
         "y": 14,
-        "width": 127,
-        "size": 38,
+        "width": 110,
+        "size": 39,
         "text": "외교",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FBFBFB",
-        "letterSpacing": 18
+        "scaleX": 1,
+        "letterSpacing": 20
       },
       {
         "id": "serial",
@@ -96,39 +98,40 @@
         "type": "text",
         "visible": true,
         "x": 20,
-        "y": 68.5,
-        "width": 295,
-        "size": 69,
+        "y": 75.7,
+        "width": 290,
+        "size": 57.6,
         "text": "123-456",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FBFBFB",
-        "letterSpacing": 3,
+        "scaleX": 1.02,
+        "letterSpacing": -3.92,
         "stroke": "#FBFBFB",
-        "strokeWidth": 3
+        "strokeWidth": 2.4
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 28.5,
-        "y": 9.5,
-        "width": 11,
-        "height": 11,
-        "asset": "bolt"
+        "x": 38,
+        "y": 13,
+        "width": 12,
+        "height": 12
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 295.5,
-        "y": 9.5,
-        "width": 11,
-        "height": 11,
-        "asset": "bolt"
+        "x": 274,
+        "y": 13,
+        "width": 12,
+        "height": 12
       }
     ]
   }

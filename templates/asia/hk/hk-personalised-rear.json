@@ -1,0 +1,93 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hk-personalised-rear",
+  "names": {
+    "en": "Hong Kong · Personalised, rear",
+    "zh": "中国香港 · 自订车牌后牌（黄）"
+  },
+  "country": "HK",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "",
+    "sample": "HK 1997",
+    "hint": {
+      "en": "Up to 8 letters, digits and spaces; I and O count as 1 and 0",
+      "zh": "最多 8 位字母、数字与空格；I、O 视同 1、0"
+    }
+  },
+  "sources": [
+    "https://www.dsat.gov.mo/pdf/cap_374e_schedule4eng.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hong_Kong"
+  ],
+  "notes": "Overpass Bold stands in for the lettering, which Schedule 4 of Cap. 374E shows in diagram 3 without dimensions. Colours, arrangement and the B.S. AU 145a mark follow that schedule; it allows characters 80 to 110 mm high, 80 mm is used. For personalised marks it also prescribes 10 to 32 mm between characters and 55 to 70 mm for a blank space. The regulation sets no plate size: the common British size is used. The maker's name is left out. Owners choose the mark, so there is no pattern for Random.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": false,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 103,
+        "radius": 4,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14,
+        "width": 488,
+        "size": 80,
+        "text": "HK 1997",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.95,
+        "letterSpacing": 6
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 243.2,
+        "y": 104,
+        "width": 33.6,
+        "size": 3.2,
+        "text": "B.S. AU 145a",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

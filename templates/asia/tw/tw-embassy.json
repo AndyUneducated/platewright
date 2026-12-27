@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-embassy",
+  "names": {
+    "en": "Taiwan · Embassy",
+    "zh": "台湾 · 使馆车辆"
+  },
+  "country": "TW",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1992-present",
+  "serial": {
+    "pattern": "使 NNN",
+    "sample": "使 225",
+    "hint": {
+      "en": "使 + 2 or 3 digits",
+      "zh": "“使” + 2 至 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "使",
+        "sample": "使",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "225",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://licenseplatemania.com/landenpaginas/taiwan.htm",
+    "https://upload.wikimedia.org/wikipedia/commons/4/48/Taiwan_ROC_1992_license_plates.gif"
+  ],
+  "notes": "Size, colours and arrangement follow Chinese Wikipedia, a collector page and a drawing at 1 pixel per millimetre on Wikimedia Commons. The series kept the 320 x 150 mm size when other plates grew in 2012. The real Chinese character is brush-like; Noto Sans JP stands in for it and Gidole with a stroke for the digits.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 150,
+        "height": 150,
+        "fill": "#E5123F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 312,
+        "height": 142,
+        "radius": 6,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 41,
+        "width": 86,
+        "size": 82,
+        "text": "使",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 153,
+        "y": 39.5,
+        "width": 158,
+        "size": 86,
+        "text": "225",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.73,
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 51,
+        "y": 10.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 241,
+        "y": 10.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 51,
+        "y": 130.13,
+        "width": 28,
+        "height": 9.74
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 241,
+        "y": 130.13,
+        "width": 28,
+        "height": 9.74
+      }
+    ]
+  }
+}

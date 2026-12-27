@@ -8,24 +8,25 @@
   },
   "country": "TW",
   "category": "electric",
-  "fidelity": "likeness",
-  "era": "2012-2017",
+  "fidelity": "faithful",
+  "era": "2012-2018",
   "serial": {
-    "pattern": "LLL-NNNN",
-    "sample": "EAB-2357",
+    "pattern": "LLL￼NNNN",
+    "sample": "EAB￼2357",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "3 letters + 4 digits",
-      "zh": "3 位字母 + 4 位数字"
+      "en": "3 letters + 4 digits; first letters EA. I, O and the digit 4 are not used",
+      "zh": "3 位字母 + 4 位数字；首字母 EA。不使用 I、O 和数字 4"
     }
   },
   "sources": [
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
     "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Taiwan",
-    "https://licenseplatemania.com/landenpaginas/taiwan.htm",
-    "https://news.u-car.com.tw/news/article/12793"
+    "https://news.u-car.com.tw/news/article/12793",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Taiwan_ROC_2014_license_plates.gif"
   ],
-  "notes": "Barlow Condensed stands in for the official lettering. Size, colours, number format, frame and the plum blossoms that replaced the lower bolt holes follow the sources. No official drawing was found: character height, holes and the position of the blossoms are judged by eye, and the blossom is an original drawing. The laser micro-lettering is left out. Older version with green bands and 電動車 in white; the band height is judged by eye. Sources disagree on when the bands were dropped (Chinese Wikipedia: 2018).",
+  "notes": "Gidole, narrowed and with a stroke, stands in for the official lettering, whose stroke is 12 to 13 mm on cars; the narrow official W and M are wider here. Size, colours and letter codes follow the list of the Ministry of Environment and Chinese Wikipedia. Character height, separator, slots and blossoms are measured from drawings at 1 pixel per millimetre on Wikimedia Commons. The raised edge has the colour of the plate. The three plum blossoms are simplified original drawings; the outer two are reflective, the middle one is only embossed. The laser micro-lettering is left out. Older version with green bands and 電動車 in white. The heights of the bands are measured from the same drawing.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 380,
@@ -52,8 +53,8 @@
         "x": 0,
         "y": 0,
         "width": 380,
-        "height": 30,
-        "fill": "#0B7A45"
+        "height": 36,
+        "fill": "#0B7D58"
       },
       {
         "id": "green-bottom",
@@ -61,99 +62,136 @@
         "type": "rect",
         "visible": true,
         "x": 0,
-        "y": 136,
+        "y": 133,
         "width": 380,
-        "height": 24,
-        "fill": "#0B7A45"
+        "height": 27,
+        "fill": "#0B7D58"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 5,
-        "y": 5,
-        "width": 370,
-        "height": 150,
-        "radius": 7.5,
-        "stroke": "#FFFFFF",
-        "strokeWidth": 2
+        "x": 4.5,
+        "y": 4.5,
+        "width": 371,
+        "height": 151,
+        "radius": 5.5,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 17.1,
-        "y": 46,
-        "width": 345.8,
-        "size": 74,
-        "text": "EAB-2357",
-        "font": "barlow-condensed",
+        "x": 9,
+        "y": 42.5,
+        "width": 362,
+        "size": 85,
+        "text": "EAB￼2357",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": -1.6
+        "scaleX": 0.77,
+        "letterSpacing": -1,
+        "stroke": "#111111",
+        "strokeWidth": 5,
+        "inline": {
+          "asset": "tw-separator",
+          "width": 15.2,
+          "height": 9.5,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
       },
       {
         "id": "electric-mark",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 154.8,
-        "y": 10,
-        "width": 70.5,
-        "size": 14,
+        "x": 115,
+        "y": 9.5,
+        "width": 150,
+        "size": 20,
         "text": "電動車",
         "font": "noto-sans-jp",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 12.4
+        "letterSpacing": 16
       },
       {
         "id": "plum-1",
         "role": "emblem",
         "type": "asset",
+        "asset": "tw-plum",
         "visible": true,
-        "x": 63.5,
-        "y": 137.5,
-        "width": 13,
-        "height": 13,
-        "asset": "tw-plum"
+        "x": 87.5,
+        "y": 134,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#FFFFFF",
+          "core": "#0B7D58"
+        },
+        "opacity": 0.45
       },
       {
         "id": "plum-2",
         "role": "emblem",
         "type": "asset",
+        "asset": "tw-plum",
         "visible": true,
-        "x": 303.5,
-        "y": 137.5,
-        "width": 13,
-        "height": 13,
-        "asset": "tw-plum"
+        "x": 182.5,
+        "y": 134,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#FFFFFF",
+          "core": "#0B7D58"
+        },
+        "opacity": 0.18
+      },
+      {
+        "id": "plum-3",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "tw-plum",
+        "visible": true,
+        "x": 277.5,
+        "y": 134,
+        "width": 15,
+        "height": 15,
+        "colors": {
+          "petal": "#FFFFFF",
+          "core": "#0B7D58"
+        },
+        "opacity": 0.45
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
-        "x": 65.5,
-        "y": 12.5,
-        "width": 9,
-        "height": 9,
-        "asset": "hole"
+        "x": 80,
+        "y": 14.29,
+        "width": 30,
+        "height": 10.43
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "cn-slot",
         "visible": true,
-        "x": 305.5,
-        "y": 12.5,
-        "width": 9,
-        "height": 9,
-        "asset": "hole"
+        "x": 270,
+        "y": 14.29,
+        "width": 30,
+        "height": 10.43
       }
     ]
   }

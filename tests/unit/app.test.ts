@@ -72,7 +72,7 @@ describe("storage", () => {
     await useLibrary.getState().load();
     expect(useLibrary.getState().designs.map((d) => d.id)).toEqual(["b", sampleDesign().id]);
     expect(useLibrary.getState().templates).toHaveLength(1);
-    expect((await loadDraft())?.design).toEqual(sampleDesign());
+    expect(await loadDraft()).toEqual({ design: sampleDesign() });
     await useLibrary.getState().removeDesign("b");
     await useLibrary.getState().load();
     expect(useLibrary.getState().designs).toHaveLength(1);

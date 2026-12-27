@@ -11,8 +11,8 @@
   "fidelity": "faithful",
   "era": "2000-present",
   "serial": {
-    "pattern": "L-NNN-LL",
-    "sample": "G-002-BB",
+    "pattern": "LLL-NN-L",
+    "sample": "GBB-02-B",
     "letters": "BDFGHJKLNPRSTVXZ",
     "hint": {
       "en": "Same format as cars",
@@ -20,12 +20,13 @@
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
-    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://zoek.officielebekendmakingen.nl/stcrt-2005-161-p27-SC71210.pdf",
     "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Netherlands"
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
   ],
-  "notes": "Overpass, narrowed where needed, stands in for the Dutch plate typeface. The plate size and colours follow RDW and Wikipedia; the character height, the band width and the shades are estimates from photographs, because the sources give none. Black on light blue. The photograph consulted shows no Euro band.",
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. Plate size, layout, black edge and proportions follow the official models published in the Staatscourant (2005, no. 161); character height and band width are measured from these drawings. Black on light blue, without a Euro band. The shades are estimates. The maker's mark, laminate code and duplicate code are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -42,36 +43,37 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#5DB3E6"
+        "fill": "#4FA9E0"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 8,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 513.8,
+        "height": 103.8,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3.8
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 24,
-        "y": 19,
-        "width": 472,
-        "size": 72,
-        "text": "G-002-BB",
+        "x": 9,
+        "y": 18.5,
+        "width": 502,
+        "size": 73,
+        "scaleX": 0.92,
+        "text": "GBB-02-B",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": -2.62,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 0
+        "fill": "#111111"
       }
     ]
   }

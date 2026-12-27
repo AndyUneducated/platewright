@@ -57,26 +57,94 @@ export function withResolution(png: Uint8Array, dpi: number): Uint8Array<ArrayBu
   return out;
 }
 
-/** Draws an SVG on a canvas and returns PNG bytes. Browser only. */
-export async function rasterize(svg: string, width: number, height: number, dpi: number): Promise<Uint8Array<ArrayBuffer>> {
-  // Browsers need pixel sizes on the root element to scale the drawing sharply.
-  const sized = svg.replace(/^<svg /, `<svg width="${width}" height="${height}" preserveAspectRatio="none" `);
-  const url = URL.createObjectURL(new Blob([sized], { type: "image/svg+xml" }));
+/**
+ * Sizes that every supported browser can draw. iOS Safari allows 4096 x 4096 pixels of canvas
+ * area in any shape and draws nothing, without an error, beyond that.
+ */
+const SAFE_AREA = 4096 * 4096;
+const SAFE_SIDE = 8192;
+/** Never tried: some browsers accept such a canvas and then run out of memory (4 bytes a pixel). */
+const MAX_AREA = 128e6;
+const MAX_SIDE = 16384;
+
+/** Lets the end-to-end tests stand in for a small device. Nothing in the interface sets it. */
+declare global {
+  var __platewrightMaxCanvasArea: number | undefined;
+}
+
+/** Whether this device can draw a canvas of this size. Sizes that are not safe everywhere are tried out. */
+export function canvasFits(width: number, height: number): boolean {
+  const area = width * height;
+  if (area > Math.min(MAX_AREA, globalThis.__platewrightMaxCanvasArea ?? Infinity) || Math.max(width, height) > MAX_SIDE) return false;
+  if (area <= SAFE_AREA && Math.max(width, height) <= SAFE_SIDE) return true;
+  const canvas = document.createElement("canvas");
+  try {
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) return false;
+    context.fillRect(width - 1, height - 1, 1, 1);
+    return alphaAt(context, width - 1, height - 1) > 0;
+  } catch {
+    return false;
+  } finally {
+    canvas.width = 0;
+  }
+}
+
+const alphaAt = (context: CanvasRenderingContext2D, x: number, y: number) => context.getImageData(x, y, 1, 1).data[3] ?? 0;
+
+/** The PNG is too large for this device. `best` is the highest resolution that works, if any. */
+export class PngTooLargeError extends Error {
+  constructor(readonly dpi: number, readonly best: number | null) {
+    super(`PNG at ${dpi} DPI is too large for this device`);
+  }
+}
+
+/** The highest of the given resolutions, below `dpi`, at which the plate fits on a canvas. */
+export function largestDpi(widthMm: number, heightMm: number, dpi: number, choices: readonly number[], fits = canvasFits): number | null {
+  const lower = choices.filter((d) => d < dpi).sort((a, b) => b - a);
+  return lower.find((d) => {
+    const px = pixelSize(widthMm, heightMm, d);
+    return fits(px.width, px.height);
+  }) ?? null;
+}
+
+/** Browsers need pixel sizes on the root element to scale the drawing sharply. Sizes that are there are replaced. */
+export function withPixelSize(svg: string, width: number, height: number): string {
+  return svg.replace(/<svg\b((?:[^>"']|"[^"]*"|'[^']*')*)>/, (_, attributes: string) => {
+    const rest = attributes.replace(/\s(?:width|height|preserveAspectRatio)\s*=\s*(?:"[^"]*"|'[^']*')/g, "");
+    return `<svg width="${width}" height="${height}" preserveAspectRatio="none"${rest}>`;
+  });
+}
+
+/**
+ * Draws an SVG on a canvas and returns PNG bytes, or null when the device failed to draw it.
+ * `opaque` says that the plate covers everything behind it, so an empty canvas is a failure.
+ * Browser only.
+ */
+export async function rasterize(svg: string, width: number, height: number, dpi: number, opaque: boolean): Promise<Uint8Array<ArrayBuffer> | null> {
+  const url = URL.createObjectURL(new Blob([withPixelSize(svg, width, height)], { type: "image/svg+xml" }));
+  const canvas = document.createElement("canvas");
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
-    const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
     const context = canvas.getContext("2d");
-    if (!context) throw new Error("canvas unavailable");
+    if (!context) return null;
     context.drawImage(image, 0, 0, width, height);
+    if (opaque) {
+      // The centre and the middle of each edge are inside the plate however round its corners are.
+      const [right, bottom, x, y] = [width - 1, height - 1, width >> 1, height >> 1];
+      const points = [[x, y], [Math.min(2, x), y], [Math.max(right - 2, x), y], [x, Math.min(2, y)], [x, Math.max(bottom - 2, y)]] as const;
+      if (points.every(([px, py]) => alphaAt(context, px, py) === 0)) return null;
+    }
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-    canvas.width = 0; // frees the memory at once on phones
-    if (!blob) throw new Error("image too large for this device");
-    return withResolution(new Uint8Array(await blob.arrayBuffer()), dpi);
+    return blob && withResolution(new Uint8Array(await blob.arrayBuffer()), dpi);
   } finally {
+    canvas.width = 0; // frees the memory at once on phones
     URL.revokeObjectURL(url);
   }
 }

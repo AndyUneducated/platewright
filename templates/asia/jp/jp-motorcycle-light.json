@@ -43,7 +43,7 @@
           "en": "Kana",
           "zh": "假名"
         },
-        "letters": "あいうえかきくけこさすせそたちつてとなにぬねのはひふほまみむめもやゆよらるろを"
+        "letters": "あいうえかきくけこさすせそたちつてとなにぬねのはひふほまみむめもやゆよらるを"
       },
       {
         "layer": "serial",
@@ -58,9 +58,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
-    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://kuruma-news.jp/post/524317",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Japanese_vehicle_registration_plate_white_and_green.jpg"
   ],
-  "notes": "M PLUS Rounded 1c stands in for the official rounded characters. Size, colours, the missing frame and the class digit 1 or 2 are documented. No picture was found: the position of the class digit before the office name is an assumption, and the rest follows the plate for larger motorcycles.",
+  "notes": "M PLUS Rounded 1c, narrowed, stands in for the official characters. Size (230 x 125 mm), colours and kana are documented; character sizes and positions follow a photograph. The class digit is 1 or 2. No picture was found: the position of the class digit before the office name is an assumption, and the rest follows the plate for larger motorcycles.",
   "design": {
     "plate": {
       "width": 230,
@@ -88,7 +90,7 @@
         "y": 2.5,
         "width": 225,
         "height": 120,
-        "radius": 5,
+        "radius": 4.5,
         "stroke": "#D5D8D3",
         "strokeWidth": 1.4
       },
@@ -97,31 +99,32 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 30,
-        "y": 13,
-        "width": 18,
-        "size": 29,
+        "x": 24,
+        "y": 16,
+        "width": 20,
+        "size": 27,
         "text": "1",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#0B5D3B"
+        "fill": "#0B5D3B",
+        "scaleX": 0.8
       },
       {
         "id": "office",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 78,
-        "y": 13,
+        "x": 76,
+        "y": 16,
         "width": 74,
-        "size": 29,
+        "size": 27,
         "text": "品川",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#0B5D3B",
-        "letterSpacing": 2
+        "letterSpacing": 5
       },
       {
         "id": "kana",
@@ -129,9 +132,9 @@
         "type": "text",
         "visible": true,
         "x": 182,
-        "y": 13,
+        "y": 16,
         "width": 30,
-        "size": 29,
+        "size": 27,
         "text": "あ",
         "font": "mplus-rounded",
         "align": "middle",
@@ -143,38 +146,39 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 15,
-        "y": 50,
-        "width": 200,
+        "x": 12,
+        "y": 53.5,
+        "width": 204,
         "size": 60,
         "text": "12-34",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#0B5D3B",
-        "letterSpacing": 2
+        "scaleX": 0.7,
+        "letterSpacing": 6
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 55.0,
-        "y": 15.0,
-        "width": 10,
-        "height": 10,
-        "asset": "bolt"
+        "x": 49.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 165.0,
-        "y": 15.0,
-        "width": 10,
-        "height": 10,
-        "asset": "bolt"
+        "x": 168.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
       }
     ]
   }

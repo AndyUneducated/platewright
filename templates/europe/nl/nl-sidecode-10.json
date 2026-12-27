@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-sidecode-10",
+  "names": {
+    "en": "Netherlands · Sidecode 10",
+    "zh": "荷兰 · 编码格式 10"
+  },
+  "country": "NL",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2019-2024",
+  "serial": {
+    "pattern": "L-NNN-LL",
+    "sample": "G-001-BB",
+    "letters": "BDFGHJKLNPRSTVXZ",
+    "hint": {
+      "en": "Letter + 3 digits + 2 letters",
+      "zh": "1 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://zoek.officielebekendmakingen.nl/stcrt-2005-161-p27-SC71210.pdf",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. Plate size, layout, black edge and proportions follow the official models published in the Staatscourant (2005, no. 161); character height and band width are measured from these drawings. Issued to passenger cars from 2019 to 2024. The shades are estimates. The maker's mark, laminate code and duplicate code are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F5B800"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 11.2,
+        "y": 8.8,
+        "width": 32.5,
+        "height": 32.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 43,
+        "size": 20,
+        "text": "NL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 513.8,
+        "height": 103.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 18.5,
+        "width": 457,
+        "size": 73,
+        "scaleX": 0.92,
+        "text": "G-001-BB",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -2.62,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

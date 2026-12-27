@@ -63,7 +63,19 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .chip { padding: 3px 10px; border-radius: calc(var(--r) * 3); border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 .chip.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.tile-wrap { position: relative; min-width: 0; }
+/*
+ * Tiles and countries outside the window are not laid out or painted. That also clips them to
+ * their box, so --halo leaves room for the outline of the selected or focused tile.
+ */
+.tile-wrap, .country { --halo: 4px; padding: var(--halo); margin: calc(-1 * var(--halo)); }
+/*
+ * Not in WebKit (the only engine with this font keyword): there, measuring anything while hundreds
+ * of such boxes are first laid out can block the page for seconds. Seen in WebKit 27.2.
+ */
+@supports not (font: -apple-system-body) {
+  .tile-wrap, .country { content-visibility: auto; }
+}
+.tile-wrap { position: relative; min-width: 0; contain-intrinsic-size: auto 134px auto 109px; }
 .tile { width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 9px 8px 7px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-align: left; min-width: 0; }
 .tile:hover { border-color: var(--muted); }
 .tile.on { border-color: var(--ring); box-shadow: 0 0 0 2px var(--ring); }
@@ -72,7 +84,7 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .75)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)); }
 .tile-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-sub { font-size: 11px; color: var(--muted); }
-.tile-x { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); font-size: 15px; line-height: 1; }
+.tile-x { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); font-size: 15px; line-height: 1; }
 .empty { color: var(--muted); padding: 24px 4px; }
 
 /* ---------- Canvas ---------- */
@@ -220,12 +232,13 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .g-head { font-size: 17px; padding-bottom: 6px; border-bottom: 1.5px solid var(--line); margin-bottom: 12px; }
 .g-head span, .country h3 span { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 4px; }
 .countries { display: flex; flex-wrap: wrap; gap: 18px 26px; }
-.country { min-width: 0; }
-.country:has(.tile-wrap:nth-child(4)) { flex-basis: 100%; }
+.country { min-width: 0; contain-intrinsic-size: auto calc(var(--n) * 196px - 10px) auto calc(var(--rows) * 145px + 17px); }
+.country:has(.tile-wrap:nth-child(4)) { flex-basis: calc(100% + 2 * var(--halo)); }
 .country h3 { font-size: 13.5px; margin-bottom: 7px; }
 .wide-tiles { grid-template-columns: repeat(auto-fill, 186px); gap: 10px; }
 .country .wide-tiles { display: flex; flex-wrap: wrap; }
-.country .wide-tiles .tile-wrap { width: 186px; }
+.wide-tiles .tile-wrap { contain-intrinsic-size: auto 186px auto 135px; }
+.country .wide-tiles .tile-wrap { width: calc(186px + 2 * var(--halo)); }
 .wide-tiles .tile { padding: 14px 12px 10px; }
 .wide-tiles .tile-plate { height: 62px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
@@ -321,8 +334,8 @@ dialog input { width: 100%; padding: 9px 11px; }
   .filters .search { grid-column: 1 / -1; }
   .wide-tiles, .country .wide-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .country .wide-tiles .tile-wrap { width: auto; }
-  .country { flex-basis: 100%; }
-  .tile-x { width: 44px; height: 44px; top: 0; right: 0; }
+  .country, .country:has(.tile-wrap:nth-child(4)) { flex-basis: calc(100% + 2 * var(--halo)); contain-intrinsic-height: auto calc(var(--rows-m) * 145px + 17px); }
+  .tile-x { width: 44px; height: 44px; top: 4px; right: 4px; }
   .toasts { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {

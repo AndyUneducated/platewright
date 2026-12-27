@@ -17,14 +17,45 @@
     "hint": {
       "en": "2 digits + hangul + 4 digits",
       "zh": "2 位数字 + 韩文 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "12",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "가",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
     "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+    "https://upload.wikimedia.org/wikipedia/commons/9/91/South_Korean_license_plates%2C_2006%E2%80%932019.webp"
   ],
-  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. Heights and positions are measured from illustrations on Wikimedia Commons. The private 335 x 155 mm plate has a single row of characters set low on the plate; the two-row short layouts are the commercial and diplomatic ones.",
+  "notes": "Gidole, narrowed and with a stroke, and Noto Sans KR stand in for the official typeface. The size is official; character sizes and positions are measured from the small picture in the ministry's table of plates reproduced on Wikimedia Commons, so they are good to about 2 mm.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 335,
@@ -48,53 +79,89 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 328,
-        "height": 148,
-        "radius": 9,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 50.2,
+        "width": 86,
+        "size": 74.6,
+        "text": "12",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.75,
+        "letterSpacing": -0.93,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 62,
+        "width": 47,
+        "size": 62,
+        "text": "가",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.72
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 13,
-        "y": 67.5,
-        "width": 309,
-        "size": 68,
-        "text": "12가 3456",
+        "x": 146.5,
+        "y": 50.2,
+        "width": 182,
+        "size": 74.6,
+        "text": "3456",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 3,
+        "scaleX": 0.76,
+        "letterSpacing": 0.91,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 2.4
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 28.5,
-        "y": 9.5,
-        "width": 11,
-        "height": 11,
-        "asset": "bolt"
+        "x": 59,
+        "y": 20,
+        "width": 8,
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 295.5,
-        "y": 9.5,
-        "width": 11,
-        "height": 11,
-        "asset": "bolt"
+        "x": 268,
+        "y": 20,
+        "width": 8,
+        "height": 8
       }
     ]
   }

@@ -1,10 +1,11 @@
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../scripts/lib/node";
-import { CONTINENTS, coverageOf, readPlan } from "../../scripts/lib/plan";
+import { CONTINENTS, coverageOf, qualityOf, readPlan } from "../../scripts/lib/plan";
+import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
 import type { Template, TextLayer } from "../../src/model/types";
-import { countryName, filterTemplates, builtIn } from "../../src/templates/library";
+import { countryName, filterTemplates, groupTemplates, builtIn } from "../../src/templates/library";
 
 const files = readTemplateFiles();
 const plan = readPlan();
@@ -41,6 +42,10 @@ describe("the validator", () => {
     ["a sample that breaks the pattern", (t) => Object.assign(t.serial, { sample: "???" }), /does not match/],
     ["missing sources", (t) => Object.assign(t, { sources: [] }), /source/],
     ["text that overflows", (t) => Object.assign(serial(t), { fit: "none", width: 100 }), /wide but the box/],
+    ["words spaced beyond the box", (t) => Object.assign(serial(t), { fit: "none", text: "A B", wordSpacing: 480 }), /wide but the box/],
+    ["a check date without sources", (t) => Object.assign(t, { sources: [], verified: "2026-12-27" }), /verified needs at least one source/],
+    ["a check date that does not exist", (t) => Object.assign(t, { verified: "2026-02-30" }), /is not a date/],
+    ["a check date in the future", (t) => Object.assign(t, { verified: "2999-01-01" }), /in the future/],
     ["undrawable characters", (t) => Object.assign(serial(t), { text: "\u{10FFFD}" }), /no bundled font/],
     ["a country outside the plan", (t) => Object.assign(t, { country: "QQ" }), /not in templates/],
   ])("rejects %s", async (_, change, message) => expect(await problemsOf(change)).toMatch(message));
@@ -63,6 +68,12 @@ describe("the validator", () => {
     expect(await problemsOf((t) => Object.assign(serial(t), { inline }))).toMatch(/no U\+FFFC/);
     expect(await problemsOf((t) => Object.assign(serial(t), { inline: { ...inline, asset: "nope" } }))).toMatch(/unknown asset/);
     expect(await problemsOf((t) => Object.assign(serial(t), { arc: 90 }))).toMatch(/outside the plate/);
+  });
+  it("accepts a check date of today in every time zone", async () => {
+    const json = { ...(good.json as Template), verified: "2026-12-28" };
+    const at = async (time: string) => (await validateTemplates([{ file: good.file, json }], plan, new Date(time))).filter((p) => p.level === "error");
+    expect(await at("2026-12-27T12:00:00Z")).toEqual([]);
+    expect(await at("2026-12-27T08:00:00Z")).toHaveLength(1);
   });
   it("rejects a file in the wrong folder and a repeated id", async () => {
     expect(await problemsOf(() => {}, "asia/de/de-standard.json")).toMatch(/file must be/);
@@ -92,6 +103,53 @@ describe("the coverage plan", () => {
   });
 });
 
+describe("quality figures", () => {
+  it("count real templates only", () => {
+    const [real] = readTemplates().filter((t) => t.id === "de-standard") as [Template];
+    const list: Template[] = [
+      { ...real, fidelity: "faithful", verified: "2026-01-01" },
+      { ...real, fidelity: "likeness", verified: undefined },
+      { ...real, fidelity: "fictional", verified: "2026-01-01" },
+      { ...real, fidelity: "blank" },
+    ];
+    expect(qualityOf(list)).toEqual({ real: 2, verified: 1, faithful: 1 });
+  });
+});
+
+describe("thumbnails", () => {
+  it("skip a template that cannot be drawn, and name it", async () => {
+    const good = files.find((f) => f.file.endsWith("/de-standard.json"))!;
+    const warnings: string[] = [];
+    const thumbs = await renderThumbs([{ file: "a/broken.json", json: { id: "broken" } }, { file: "a/half.json", json: undefined, error: "Unexpected end" }, good], (m) => warnings.push(m));
+    expect([...thumbs.keys()]).toEqual(["de-standard"]);
+    expect(warnings).toHaveLength(2);
+    expect(warnings[0]).toContain("a/broken.json");
+  });
+  it("are drawn on request and kept until the file changes", async () => {
+    const cache = new ThumbCache();
+    const svg = await cache.get("de-standard");
+    expect(svg).toMatch(/^<svg [\s\S]*<\/svg>$/);
+    expect(await cache.get("de-standard")).toBe(svg);
+    expect(await cache.get("no-such-id")).toBeUndefined();
+  });
+});
+
+describe("the template browser", () => {
+  it("groups by continent and country, national plates before subdivisions", () => {
+    const groups = groupTemplates(builtIn, "en");
+    expect(groups[0]?.group).toBe("blank");
+    expect(groups.reduce((n, g) => n + g.count, 0)).toBe(builtIn.length);
+    const europe = groups.find((g) => g.group === "europe")!;
+    const names = europe.countries.map((c) => c.name);
+    expect(names).toEqual([...names].sort(new Intl.Collator("en").compare));
+    for (const { metas } of groups.flatMap((g) => g.countries)) {
+      const first = metas.findIndex((m) => m.subdivision);
+      if (first >= 0) expect(metas.slice(first).every((m) => m.subdivision)).toBe(true);
+    }
+    expect(groupTemplates([], "zh")).toEqual([]);
+  });
+});
+
 describe("search", () => {
   const ids = (query: string) => filterTemplates(builtIn, { query }).map((m) => m.id);
   it("finds by name, country, state and code, in both languages, ignoring accents and case", () => {
@@ -99,6 +157,7 @@ describe("search", () => {
     expect(ids("california dmv")).toEqual([]);
     expect(ids("加利福尼亚")).toContain("us-ca-standard");
     expect(ids("US-NY")).toContain("us-ny-standard");
+    expect(ids("US-NY").every((id) => id.startsWith("us-ny-"))).toBe(true);
     expect(ids("germany")).toContain("de-standard");
     expect(ids("德国")).toContain("de-standard");
     expect(ids("zzzz")).toEqual([]);

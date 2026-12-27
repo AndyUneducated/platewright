@@ -11,10 +11,10 @@
   "fidelity": "faithful",
   "serial": {
     "pattern": "",
-    "sample": "외 교 123-456",
+    "sample": "외 교 123 - 456",
     "hint": {
-      "en": "3 digits for the country + 3 digits",
-      "zh": "3 位国家代码 + 3 位数字"
+      "en": "Class (외교 embassy, 영사 consulate) + 3-digit country number + 3 digits",
+      "zh": "类别（외교 为使馆，영사 为领馆）+ 3 位国家代码 + 3 位数字"
     },
     "segments": [
       {
@@ -37,8 +37,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NNN-NNN",
-        "sample": "123-456",
+        "pattern": "NNN - NNN",
+        "sample": "123 - 456",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -49,9 +49,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
     "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+    "https://upload.wikimedia.org/wikipedia/commons/0/07/Plak-Diplomatic-KOR.png"
   ],
-  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. Heights and positions are measured from illustrations on Wikimedia Commons. 외교 marks embassy vehicles; consular ones carry 영사. The shade of blue is approximated.",
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. The size is that of the ordinary plate; character sizes and positions are measured from an illustration on Wikimedia Commons. The shade of blue is approximated.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -68,7 +69,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#14358F"
+        "fill": "#0B348F"
       },
       {
         "id": "border",
@@ -79,7 +80,7 @@
         "y": 4,
         "width": 512,
         "height": 102,
-        "radius": 7,
+        "radius": 6,
         "stroke": "#FBFBFB",
         "strokeWidth": 3
       },
@@ -88,70 +89,73 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 34,
-        "y": 14,
-        "width": 40,
-        "size": 38,
+        "x": 38,
+        "y": 12,
+        "width": 43,
+        "size": 37,
         "text": "외",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FBFBFB"
+        "fill": "#FBFBFB",
+        "scaleX": 1.12
       },
       {
         "id": "region-2",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 34,
+        "x": 38,
         "y": 58,
-        "width": 40,
-        "size": 38,
+        "width": 43,
+        "size": 35,
         "text": "교",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FBFBFB"
+        "fill": "#FBFBFB",
+        "scaleX": 1.18
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 98,
-        "y": 20.5,
-        "width": 388,
-        "size": 69,
-        "text": "123-456",
+        "x": 100,
+        "y": 22.2,
+        "width": 390,
+        "size": 67.6,
+        "text": "123 - 456",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FBFBFB",
-        "letterSpacing": 8,
+        "scaleX": 0.94,
+        "letterSpacing": -2.9,
         "stroke": "#FBFBFB",
-        "strokeWidth": 3
+        "strokeWidth": 2.4
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 12.0,
-        "y": 50.0,
+        "x": 16,
+        "y": 50,
         "width": 10,
-        "height": 10,
-        "asset": "bolt"
+        "height": 10
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 498.0,
-        "y": 50.0,
+        "x": 494,
+        "y": 50,
         "width": 10,
-        "height": 10,
-        "asset": "bolt"
+        "height": 10
       }
     ]
   }

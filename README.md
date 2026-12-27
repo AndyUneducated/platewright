@@ -26,7 +26,7 @@ npm run dev          # http://localhost:5173/platewright/
 |---|---|
 | `npm run typecheck`, `npm run lint` | Static checks |
 | `npm test` | Unit tests, including validation of every template |
-| `npx playwright install chromium`, then `npm run e2e` | End-to-end tests on a computer and a phone viewport |
+| `npx playwright install chromium firefox webkit`, then `npm run e2e` | End-to-end tests in three browsers, on computer and phone viewports. `-- --project=desktop` runs one of them |
 | `npm run build` | Production build in `dist/` |
 | `npm run validate` | Checks every template file |
 | `npm run render -- <id>` | Draws a template to `out/render/<id>.png` |

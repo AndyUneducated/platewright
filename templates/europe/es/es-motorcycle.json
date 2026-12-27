@@ -20,7 +20,7 @@
     },
     "segments": [
       {
-        "layer": "serial",
+        "layer": "top",
         "pattern": "NNNN",
         "sample": "1234",
         "label": {
@@ -29,7 +29,7 @@
         }
       },
       {
-        "layer": "row-2",
+        "layer": "serial",
         "pattern": "LLL",
         "sample": "BCD",
         "label": {
@@ -40,17 +40,17 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
     "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
-    "https://matriculasdelmundo.com/en/spain.html",
-    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Spanish dies. The plate size and colours follow the sources; the character height, the band width and the shades are estimates, as the dimension tables of the regulation could not be read. The hologram is left out. The half-height band follows photographs.",
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. The Euro band is 40 x 100 mm as on cars. The holograms and watermark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 220,
       "height": 160,
-      "cornerRadius": 9
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -65,14 +65,27 @@
         "fill": "#FFFFFF"
       },
       {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 210.6,
+        "height": 150.6,
+        "radius": 6,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
+      },
+      {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 37,
-        "height": 80,
+        "x": 5,
+        "y": 5,
+        "width": 40,
+        "height": 100,
         "fill": "#003399"
       },
       {
@@ -80,10 +93,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 9,
-        "y": 12,
-        "width": 27,
-        "height": 27,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -92,9 +105,9 @@
         "type": "text",
         "visible": true,
         "x": 6,
-        "y": 56.4,
-        "width": 33,
-        "size": 18,
+        "y": 67,
+        "width": 38,
+        "size": 20,
         "text": "E",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -102,49 +115,38 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 214,
-        "height": 154,
-        "radius": 7,
-        "stroke": "#111111",
-        "strokeWidth": 1.8
+        "x": 48,
+        "y": 15,
+        "width": 164,
+        "size": 60,
+        "scaleX": 0.82,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.64,
+        "fit": "squeeze",
+        "fill": "#111111"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 48,
-        "y": 14,
-        "width": 162,
+        "x": 8,
+        "y": 85,
+        "width": 204,
         "size": 60,
-        "text": "1234",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 1
-      },
-      {
-        "id": "row-2",
-        "role": "serial-2",
-        "type": "text",
-        "visible": true,
-        "x": 48,
-        "y": 87,
-        "width": 162,
-        "size": 60,
+        "scaleX": 0.82,
         "text": "BCD",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0.64,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 6
+        "fill": "#111111"
       }
     ]
   }

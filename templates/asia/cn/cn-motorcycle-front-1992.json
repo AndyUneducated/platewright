@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-motorcycle-front-1992",
+  "names": {
+    "en": "China · Motorcycle, front, 1992 series",
+    "zh": "中国 · 摩托车前号牌（1992 年式）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1992-2007",
+  "serial": {
+    "pattern": "XNNNN",
+    "sample": "A0062",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "5 characters, without province",
+      "zh": "5 位号码，不含省份与发牌机关代号"
+    }
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf"
+  ],
+  "notes": "Until the 2007 revision motorcycles had a front plate as well, with the number only. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character widths, and Noto Sans SC stand in for it. Size, character size and pitch, border and holes follow section 3.7 of GA 36-92, colours its table 1. The rear plate looked like cn-motorcycle without the dot. Colour shades are approximated; laser marks and the reflective watermark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 95,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 95,
+        "fill": "#F5B81C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 91,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 11,
+        "width": 200,
+        "size": 58,
+        "text": "A0062",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "letterSpacing": 2.9,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 21.5,
+        "y": 79,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 191.5,
+        "y": 79,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

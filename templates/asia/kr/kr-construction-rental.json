@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-construction-rental",
+  "names": {
+    "en": "South Korea · Construction machinery, rental",
+    "zh": "韩国 · 工程机械租赁营业用（橙牌）"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2022-present",
+  "serial": {
+    "pattern": "0NNL NNNN",
+    "sample": "006가 6235",
+    "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주하허호",
+    "hint": {
+      "en": "0 + 2-digit machine type + hangul + 4 digits (rental 6000 to 9999)",
+      "zh": "0 + 2 位机种代码 + 韩文 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "0NN",
+        "sample": "006",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "가",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주하허호"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "6235",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.law.go.kr/LSW/flDownload.do?flSeq=143032701",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Size, colours, the cells of the characters (55 mm per digit, 75 mm for the hangul), character sizes and holes follow appendix 2 of the enforcement rules of the Construction Machinery Management Act (May 2022); the colours are converted from the CIE L*a*b* values given there. Type 02 is an excavator, 06 a dump truck, 27 a tower crane. Gidole, narrowed and with a stroke, stands in for the digits and Noto Sans KR for the hangul, whose strokes are a little lighter in reality.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#D06E43"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 8.8,
+        "stroke": "#2B2E35",
+        "strokeWidth": 2
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 18.8,
+        "width": 165,
+        "size": 72.4,
+        "text": "006",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2E35",
+        "scaleX": 0.89,
+        "letterSpacing": 4.83,
+        "stroke": "#2B2E35",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 198.95,
+        "y": 23.9,
+        "width": 52.9,
+        "size": 64.8,
+        "text": "가",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2E35",
+        "scaleX": 0.79
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 270,
+        "y": 18.8,
+        "width": 220,
+        "size": 72.4,
+        "text": "6235",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2E35",
+        "scaleX": 0.89,
+        "letterSpacing": 4.83,
+        "stroke": "#2B2E35",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 16.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 496.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

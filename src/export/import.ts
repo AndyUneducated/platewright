@@ -1,9 +1,8 @@
 /** Reads files made by Platewright. Everything is validated and sanitised before it is used. */
 
-import { DEFAULT_FONT, isFontId } from "../fonts/registry";
 import { validateCollection, validateDesign, validateTemplate } from "../model/schema";
-import type { Collection, Design, Layer, Template } from "../model/types";
-import { cleanMarkup } from "../render/sanitize";
+import type { Collection, Design, Template } from "../model/types";
+import { cleanDesign, cleanTemplate } from "../render/clean";
 import { extractDesignJson } from "./svg";
 
 export type Imported =
@@ -18,20 +17,6 @@ export class ImportError extends Error {
     super(detail || code);
   }
 }
-
-function cleanLayers(layers: Layer[]): Layer[] {
-  return layers.map((l) => {
-    if (l.type === "svg") return { ...l, markup: cleanMarkup(l.markup) };
-    if (l.type === "text" && !isFontId(l.font)) return { ...l, font: DEFAULT_FONT };
-    return l;
-  });
-}
-
-export const cleanDesign = (design: Design): Design => ({ ...design, layers: cleanLayers(design.layers) });
-export const cleanTemplate = (template: Template): Template => ({
-  ...template,
-  design: { ...template.design, layers: cleanLayers(template.design.layers) },
-});
 
 export function parseImport(content: string): Imported {
   const text = content.replace(/^\uFEFF/, "").trim();

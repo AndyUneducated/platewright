@@ -1,5 +1,5 @@
 /**
- * Serial patterns: L letter, N digit, X either, H CJK province or office character.
+ * Serial patterns: L letter, N digit, X either (digits in the numerals of the sample), H CJK province or office character.
  * A backslash makes the next character literal; everything else is literal already.
  */
 
@@ -38,7 +38,7 @@ export function sampleSerial(pattern: string, sample = "", random: () => number 
     if (c === "\\") out += chars[++i] ?? "";
     else if (c === "L") out += pick(letters, random);
     else if (c === "N") out += pick(numerals, random);
-    else if (c === "X") out += pick(letters + DIGITS, random);
+    else if (c === "X") out += pick(letters + numerals, random);
     else if (c === "H") out += pick(PROVINCES, random);
     else out += c;
   }
@@ -58,17 +58,21 @@ export function randomText(format: { pattern: string; sample: string; letters?: 
   return current && !current.includes(PLACEHOLDER) ? text.replaceAll(PLACEHOLDER, "") : text;
 }
 
-/** Whether a text has the shape of the pattern. Used by tooling only, never enforced on users. */
+/**
+ * Whether a text has the shape of the pattern, with all its digits in one set of numerals, as
+ * `sampleSerial` writes them. Used by tooling only, never enforced on users.
+ */
 export function matchesPattern(pattern: string, text: string, letters?: string): boolean {
   const escape = (s: string) => s.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&");
   const letter = letters ? letters.replace(/[\\\]^-]/g, "\\$&") : "\\p{Lu}";
+  const digits = digitsOf(text);
   const chars = [...pattern];
   let source = "";
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i] as string;
     if (c === "L") source += `[${letter}]`;
-    else if (c === "N") source += "\\p{Nd}";
-    else if (c === "X") source += `[${letter}\\p{Nd}]`;
+    else if (c === "N") source += `[${digits}]`;
+    else if (c === "X") source += `[${letter}${digits}]`;
     else if (c === "H") source += "\\p{Script=Han}";
     else source += escape(c === "\\" ? (chars[++i] ?? "") : c);
   }

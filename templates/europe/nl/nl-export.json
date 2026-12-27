@@ -1,0 +1,66 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-export",
+  "names": {
+    "en": "Netherlands · Export",
+    "zh": "荷兰 · 出口牌照"
+  },
+  "country": "NL",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "NLL-LNN",
+    "sample": "1MJ-F62",
+    "letters": "BDFGHJKLNPRSTVXZM",
+    "hint": {
+      "en": "Digit + 3 letters + 2 digits",
+      "zh": "1 位数字 + 3 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://zoek.officielebekendmakingen.nl/stcrt-2005-161-p27-SC71210.pdf",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. The size comes from RDW; lettering and spacing are taken from the official model for cars. White without an edge, valid for 14 days; the number format follows a photograph. The drawing of this model for cars could not be opened. The shades are estimates. The maker's mark, laminate code and duplicate code are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 18.5,
+        "width": 502,
+        "size": 73,
+        "scaleX": 0.92,
+        "text": "1MJ-F62",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -2.62,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

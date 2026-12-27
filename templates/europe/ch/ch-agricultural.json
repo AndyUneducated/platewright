@@ -1,0 +1,82 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-agricultural",
+  "names": {
+    "en": "Switzerland · Agricultural",
+    "zh": "瑞士 · 农业车辆（绿色）"
+  },
+  "country": "CH",
+  "subdivision": "CH-GR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1972-present",
+  "serial": {
+    "pattern": "GR·NNNN",
+    "sample": "GR·1999",
+    "hint": {
+      "en": "Canton + up to 6 digits",
+      "zh": "州代码 + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed",
+    "https://matriculasdelmundo.com/en/switzerland.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); the character height is measured from photographs. Front plates have no shields. Black on light green for farm vehicles, which carry only this one plate; the shade is an estimate.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 80,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 80,
+        "fill": "#45C98A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 298.8,
+        "height": 78.8,
+        "radius": 9.4,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 15.7,
+        "width": 284,
+        "size": 48.67,
+        "scaleX": 0.96,
+        "text": "GR·1999",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.61,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.33
+      }
+    ]
+  }
+}

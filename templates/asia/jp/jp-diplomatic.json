@@ -12,10 +12,10 @@
   "era": "1971-present",
   "serial": {
     "pattern": "",
-    "sample": "外 1234",
+    "sample": "外 3006",
     "hint": {
-      "en": "3 to 5 digits: country code, then 2 digits for the vehicle",
-      "zh": "3 至 5 位数字：国家代码 + 2 位车辆号"
+      "en": "Class character + 3 to 5 digits; the last digits stand for the country",
+      "zh": "类别字 + 3 至 5 位数字，末尾数字代表国家"
     },
     "segments": [
       {
@@ -30,7 +30,7 @@
       {
         "layer": "serial",
         "pattern": "NNNN",
-        "sample": "1234",
+        "sample": "3006",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -41,14 +41,14 @@
   "sources": [
     "https://ja.wikipedia.org/wiki/日本のナンバープレート",
     "https://trafficnews.jp/post/112539",
-    "https://commons.wikimedia.org/w/index.php?search=japan+diplomatic+license+plate+%E5%A4%96&title=Special:MediaSearch&type=image"
+    "https://upload.wikimedia.org/wikipedia/commons/8/82/Japan_diplomatic_license_plate_%E5%A4%96-3006.jpg"
   ],
-  "notes": "M PLUS Rounded 1c stands in for the official rounded characters. The colours, characters and arrangement follow published descriptions and photographs. No official size was found: 330 x 140 mm is estimated from the photographed proportions. The ring marking an ambassador's car is an optional hidden part; delete the hyphen when it is shown. Consular plates use 領 in blue on white and missions 代.",
+  "notes": "M PLUS Rounded 1c stands in for the official characters. No official size was found: 330 x 134 mm follows the proportions of a photographed plate, from which the layout is measured as well, assuming the common width of 330 mm. The ring marking an ambassador's car is an optional hidden part; delete the hyphen when it is shown. Consular plates have 領 in blue on white (jp-consular), other missions and international organisations 代.",
   "design": {
     "plate": {
       "width": 330,
-      "height": 140,
-      "cornerRadius": 10
+      "height": 134,
+      "cornerRadius": 8
     },
     "layers": [
       {
@@ -59,8 +59,8 @@
         "x": 0,
         "y": 0,
         "width": 330,
-        "height": 140,
-        "fill": "#1D53AE"
+        "height": 134,
+        "fill": "#2A62C4"
       },
       {
         "id": "border",
@@ -70,8 +70,8 @@
         "x": 3,
         "y": 3,
         "width": 324,
-        "height": 134,
-        "radius": 8,
+        "height": 128,
+        "radius": 7,
         "stroke": "#4A7CCB",
         "strokeWidth": 1.6
       },
@@ -80,15 +80,16 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 20,
-        "y": 45,
-        "width": 52,
-        "size": 54,
+        "x": 17,
+        "y": 46,
+        "width": 56,
+        "size": 56,
         "text": "外",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FBFBFA"
+        "fill": "#FBFBF8",
+        "scaleX": 0.96
       },
       {
         "id": "hyphen",
@@ -96,22 +97,22 @@
         "type": "rect",
         "visible": true,
         "x": 74,
-        "y": 68,
-        "width": 17,
+        "y": 69,
+        "width": 16,
         "height": 8,
         "radius": 2,
-        "fill": "#FBFBFA"
+        "fill": "#FBFBF8"
       },
       {
         "id": "ambassador-circle",
         "role": "emblem",
         "type": "ellipse",
         "visible": false,
-        "x": 8.0,
-        "y": 34.0,
-        "width": 76,
-        "height": 76,
-        "stroke": "#FBFBFA",
+        "x": 5,
+        "y": 34,
+        "width": 80,
+        "height": 80,
+        "stroke": "#FBFBF8",
         "strokeWidth": 4
       },
       {
@@ -119,38 +120,39 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 97,
-        "y": 34,
-        "width": 214,
-        "size": 76,
-        "text": "1234",
+        "x": 94,
+        "y": 29,
+        "width": 218,
+        "size": 81,
+        "text": "3006",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FBFBFA",
-        "letterSpacing": 3
+        "fill": "#FBFBF8",
+        "scaleX": 0.7,
+        "letterSpacing": 5
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 56.0,
-        "y": 14.0,
-        "width": 12,
-        "height": 12,
-        "asset": "bolt"
+        "x": 51.5,
+        "y": 10.5,
+        "width": 11,
+        "height": 11
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 262.0,
-        "y": 14.0,
-        "width": 12,
-        "height": 12,
-        "asset": "bolt"
+        "x": 264.5,
+        "y": 10.5,
+        "width": 11,
+        "height": 11
       }
     ]
   }

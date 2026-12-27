@@ -8,15 +8,15 @@
   },
   "country": "KR",
   "category": "commercial",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2006-present",
   "serial": {
     "pattern": "",
     "sample": "서울 31 바 1234",
-    "letters": "바사아자",
+    "letters": "바사아자배",
     "hint": {
-      "en": "4 digits; region, class and hangul are separate",
-      "zh": "4 位数字；地区、分类号和韩文可分别修改"
+      "en": "Region + 2 digits + hangul + 4 digits",
+      "zh": "地区 + 2 位数字 + 韩文 + 4 位数字"
     },
     "segments": [
       {
@@ -44,7 +44,8 @@
         "label": {
           "en": "Hangul letter",
           "zh": "韩文字母"
-        }
+        },
+        "letters": "바사아자배"
       },
       {
         "layer": "serial",
@@ -60,9 +61,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
     "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+    "https://upload.wikimedia.org/wikipedia/commons/9/91/South_Korean_license_plates%2C_2006%E2%80%932019.webp"
   ],
-  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. Heights and positions are measured from illustrations on Wikimedia Commons. The sources disagree about the size: 335 x 170 mm follows the illustration, a caption says 355 x 155 mm.",
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. The size, 335 x 170 mm, follows the ministry's table of plates reproduced on Wikimedia Commons (one Wikipedia caption says 355 x 155 mm); character sizes and positions are measured from the small picture there, so they are good to about 2 mm.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 335,
@@ -79,109 +81,113 @@
         "y": 0,
         "width": 335,
         "height": 170,
-        "fill": "#F6C445"
+        "fill": "#F2BA1D"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 328,
-        "height": 163,
-        "radius": 9,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 164,
+        "radius": 8,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 2.2
       },
       {
         "id": "region",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 74,
+        "x": 77,
         "y": 12,
-        "width": 92,
-        "size": 40,
+        "width": 88,
+        "size": 41,
         "text": "서울",
         "font": "noto-sans-kr",
-        "align": "end",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 2
+        "scaleX": 0.95,
+        "letterSpacing": 1
       },
       {
         "id": "class",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 176,
-        "y": 14,
-        "width": 70,
-        "size": 37,
+        "x": 178,
+        "y": 12.5,
+        "width": 76,
+        "size": 40,
         "text": "31",
         "font": "gidole",
-        "align": "start",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 3,
+        "scaleX": 1.31,
+        "letterSpacing": -3.14,
         "stroke": "#141414",
-        "strokeWidth": 2.4
+        "strokeWidth": 1
       },
       {
         "id": "hangul",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 22,
-        "y": 76,
-        "width": 68,
-        "size": 64,
+        "x": 13,
+        "y": 77,
+        "width": 56,
+        "size": 58,
         "text": "바",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#141414"
+        "fill": "#141414",
+        "scaleX": 0.94
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 102,
-        "y": 71.5,
-        "width": 208,
-        "size": 73,
+        "x": 80,
+        "y": 74.2,
+        "width": 240,
+        "size": 80.6,
         "text": "1234",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 3,
+        "scaleX": 0.94,
+        "letterSpacing": 0.81,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 2.4
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 28.5,
-        "y": 9.5,
-        "width": 11,
-        "height": 11,
-        "asset": "bolt"
+        "x": 60,
+        "y": 20,
+        "width": 8,
+        "height": 8
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 295.5,
-        "y": 9.5,
-        "width": 11,
-        "height": 11,
-        "asset": "bolt"
+        "x": 268,
+        "y": 20,
+        "width": 8,
+        "height": 8
       }
     ]
   }

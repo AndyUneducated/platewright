@@ -20,16 +20,17 @@
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://cdn.shopify.com/s/files/1/0671/7210/6508/files/arrete-du09-02-2009.pdf",
     "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise",
-    "https://matriculasdelmundo.com/en/france.html"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France"
   ],
-  "notes": "France has no official typeface; Barlow Semi Condensed has the usual look. Characters are 75 mm high as specified (75 mm, plus or minus 5). Since 2026 temporary plates are pink and show the month and year of expiry on the right instead of the regional band. The shade of pink, the size of the date and the thin divider are estimates.",
+  "notes": "The order of 9 February 2009 (read in a copy of the Journal officiel) sets the size, 9 mm corners, 75 mm characters 39 mm wide with an 11 mm stroke, and bands at least 44 mm wide, but no typeface: Gidole with a stroke has the usual plain look. Since 2026 temporary plates are pink and show the month and year of expiry on the right instead of the regional band. The shade of pink and the size of the date are estimates from photographs.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
       "height": 110,
-      "cornerRadius": 10
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -41,7 +42,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#F5A3C7"
+        "fill": "#F45FB4"
       },
       {
         "id": "band",
@@ -50,7 +51,7 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 45,
+        "width": 50,
         "height": 110,
         "fill": "#003399"
       },
@@ -59,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 7.5,
-        "y": 13.2,
-        "width": 30,
-        "height": 30,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -70,10 +71,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 2,
-        "y": 72.6,
-        "width": 41,
-        "size": 22,
+        "x": 1,
+        "y": 67,
+        "width": 48,
+        "size": 20,
         "text": "F",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -81,45 +82,42 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "date-divider",
-        "role": "band-right",
-        "type": "rect",
-        "visible": true,
-        "x": 474,
-        "y": 14,
-        "width": 1.4,
-        "height": 82,
-        "fill": "#111111"
-      },
-      {
-        "id": "expiry-month",
-        "role": "band-right",
+        "id": "date-month",
+        "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 480,
-        "y": 21,
-        "width": 34,
-        "size": 28,
+        "x": 470,
+        "y": 18.6,
+        "width": 46,
+        "size": 24.71,
+        "scaleX": 0.84,
         "text": "04",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 2.33,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.29
       },
       {
-        "id": "expiry-year",
-        "role": "band-right",
+        "id": "date-year",
+        "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 480,
-        "y": 61,
-        "width": 34,
-        "size": 28,
+        "x": 470,
+        "y": 66.6,
+        "width": 46,
+        "size": 24.71,
+        "scaleX": 0.84,
         "text": "27",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 2.33,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.29
       },
       {
         "id": "serial",
@@ -127,15 +125,18 @@
         "type": "text",
         "visible": true,
         "x": 53,
-        "y": 17.5,
+        "y": 19.5,
         "width": 414,
-        "size": 75,
+        "size": 71.09,
+        "scaleX": 0.81,
         "text": "WW-123-AB",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0.97,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 0
+        "stroke": "#111111",
+        "strokeWidth": 3.91
       }
     ]
   }

@@ -1,0 +1,147 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-moped",
+  "names": {
+    "en": "Spain · Moped",
+    "zh": "西班牙 · 轻便摩托车"
+  },
+  "country": "ES",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "\\CN NNN LLL",
+    "sample": "C1 234 BCD",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "C + 4 digits + 3 consonants on three rows",
+      "zh": "三行：C + 4 位数字 + 3 位辅音字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "\\CN",
+        "sample": "C1",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "234",
+        "label": {
+          "en": "Middle row",
+          "zh": "中行"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "BCD",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a"
+  ],
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. Black on yellow in three rows of 30 mm characters 13 mm wide. A wider form of 140 x 120 mm exists. The shade of yellow is an estimate.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 100,
+      "height": 168,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 168,
+        "fill": "#F4B000"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 90.6,
+        "height": 158.6,
+        "radius": 6,
+        "stroke": "#B98600",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 27.4,
+        "width": 84,
+        "size": 29.21,
+        "scaleX": 0.68,
+        "text": "C1",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.98,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.79
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 69.4,
+        "width": 84,
+        "size": 29.21,
+        "scaleX": 0.68,
+        "text": "234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.98,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.79
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 111.4,
+        "width": 84,
+        "size": 29.21,
+        "scaleX": 0.68,
+        "text": "BCD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.98,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.79
+      }
+    ]
+  }
+}

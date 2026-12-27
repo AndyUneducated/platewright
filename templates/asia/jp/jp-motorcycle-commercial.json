@@ -1,0 +1,189 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-motorcycle-commercial",
+  "names": {
+    "en": "Japan · Commercial motorcycle over 250 cc",
+    "zh": "日本 · 营业用小型二轮（250 cc 以上）"
+  },
+  "country": "JP",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "",
+    "sample": "品川 り 12-34",
+    "hint": {
+      "en": "4 digits; with fewer, leading zeros become dots: ・・12",
+      "zh": "4 位数字；不足 4 位时以圆点补位：・・12"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "品川",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "L",
+        "sample": "り",
+        "label": {
+          "en": "Kana",
+          "zh": "假名"
+        },
+        "letters": "ゆりれ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "12-34",
+        "label": {
+          "en": "Serial number",
+          "zh": "一连番号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://kuruma-news.jp/post/524317",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Japanese_vehicle_registration_plate_white_and_green.jpg"
+  ],
+  "notes": "M PLUS Rounded 1c, narrowed, stands in for the official characters. Size (230 x 125 mm), colours and kana are documented; character sizes and positions are measured from a photograph of the private plate. Green with white characters and a white frame.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 125,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 125,
+        "fill": "#145239"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 222,
+        "height": 117,
+        "radius": 5,
+        "stroke": "#FBFBF8",
+        "strokeWidth": 6
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 16,
+        "width": 74,
+        "size": 27,
+        "text": "品川",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "letterSpacing": 5
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 182,
+        "y": 16,
+        "width": 30,
+        "size": 27,
+        "text": "り",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 53.5,
+        "width": 204,
+        "size": 60,
+        "text": "12-34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "scaleX": 0.7,
+        "letterSpacing": 6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 49.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 168.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": false,
+        "x": 14,
+        "y": 13,
+        "width": 28,
+        "height": 28,
+        "radius": 1.5,
+        "fill": "#8FC1E8",
+        "stroke": "#4C86B5",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "sticker-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": false,
+        "x": 16,
+        "y": 21,
+        "width": 24,
+        "size": 14,
+        "text": "10",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1A"
+      }
+    ]
+  }
+}

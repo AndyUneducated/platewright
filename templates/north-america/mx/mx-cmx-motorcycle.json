@@ -1,0 +1,273 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-cmx-motorcycle",
+  "names": {
+    "en": "Mexico City, motorcycle",
+    "zh": "墨西哥城，摩托车"
+  },
+  "country": "MX",
+  "subdivision": "MX-CMX",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "NLLLN",
+    "sample": "2KTR6",
+    "hint": {
+      "en": "Digit + 3 letters + digit",
+      "zh": "数字 + 3 位字母 + 数字"
+    }
+  },
+  "sources": [
+    "https://sidof.segob.gob.mx/notas/docFuente/5442476",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "http://www.worldlicenseplates.com/world/MX_DFXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico"
+  ],
+  "notes": "After a press photograph of an issued plate, whose format, digit + 3 letters + digit, is used here. The norm of 2016 lists other formats. The first year is taken from the matching car plate. NOM-001-SCT-2-2016 fixes the size of 215 x 134 mm, the 14 mm corners, the two slots, the 20 mm QR code and the characters: 52 mm high and 22 mm wide with 5 mm strokes. Narrowed Share Tech with a stroke stands in for the official alphabet. Seals, arms and logos are simplified original drawings, and the QR code does not scan. Only a rear plate (T, trasera) is issued.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 215,
+      "height": 134,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 215,
+        "height": 134,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 72,
+        "y": 8,
+        "width": 14,
+        "height": 16.8,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><path d=\"M3 15 H17 V13 H3 Z\" fill=\"#5B6068\"/><path d=\"M7.5 13 V7 H7 V5 H8.2 V6 H9.4 V5 H10.6 V6 H11.8 V5 H13 V7 H12.5 V13 Z\" fill=\"#5B6068\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#5B6068\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "logo",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 92,
+        "y": 8,
+        "width": 16,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<path d=\"M4 1 L10 7 16 1 19 4 13 10 19 16 16 19 10 13 4 19 1 16 7 10 1 4 Z\" fill=\"#2B8C5A\"/><path d=\"M10 7 L13 10 10 13 7 10 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "government-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 111,
+        "y": 10.5,
+        "width": 44,
+        "size": 3.4,
+        "text": "GOBIERNO DE LA",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#6E747C"
+      },
+      {
+        "id": "government-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 111,
+        "y": 17,
+        "width": 44,
+        "size": 3.6,
+        "text": "CIUDAD DE MÉXICO",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#4F8F6B"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 103,
+        "width": 114,
+        "size": 7.4,
+        "text": "09 CIUDAD DE MÉXICO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3264A"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 115,
+        "width": 114,
+        "size": 4.4,
+        "text": "TRANSPORTE PRIVADO MOTOCICLETA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B6068"
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 12,
+        "y": 104,
+        "width": 18,
+        "height": 18,
+        "asset": "mx-national-seal",
+        "colors": {
+          "line": "#4A4F57",
+          "field": "#FFFFFF"
+        }
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 10,
+        "width": 16,
+        "size": 12,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3264A",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 178,
+        "y": 104,
+        "width": 22,
+        "height": 14,
+        "radius": 1.5,
+        "fill": "#D5D9E2"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 174,
+        "y": 18,
+        "width": 20,
+        "height": 20,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 209,
+        "height": 128,
+        "radius": 11,
+        "stroke": "#C6CAD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 198.5,
+        "y": 9.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 41.7,
+        "width": 171,
+        "size": 50.6,
+        "text": "2KTR6",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 9,
+        "scaleX": 0.88,
+        "stroke": "#16181B",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 46,
+        "y": 10,
+        "width": 11,
+        "height": 4.4,
+        "asset": "slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158,
+        "y": 10,
+        "width": 11,
+        "height": 4.4,
+        "asset": "slot",
+        "colors": {
+          "rim": "#9AA0A8",
+          "hole": "#E3E6EA"
+        }
+      }
+    ]
+  }
+}

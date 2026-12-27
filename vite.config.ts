@@ -1,10 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { fonts, templateIndex } from "./vite-plugins.ts";
+import { fonts, templateIndex, templateThumbs } from "./vite-plugins.ts";
 
 export default defineConfig({
   base: "/platewright/",
-  plugins: [react(), fonts(), templateIndex()],
+  plugins: [react(), fonts(), templateIndex(), templateThumbs()],
   // HarfBuzz finds its .wasm file next to its own module, which pre-bundling would move.
   optimizeDeps: { exclude: ["harfbuzzjs"] },
   build: { target: "es2022", chunkSizeWarningLimit: 900 },

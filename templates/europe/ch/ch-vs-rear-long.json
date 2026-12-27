@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-vs-rear-long",
+  "names": {
+    "en": "Switzerland · Valais · Rear, long",
+    "zh": "瑞士 · 瓦莱州 · 后牌（长）"
+  },
+  "country": "CH",
+  "subdivision": "CH-VS",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1987-present",
+  "serial": {
+    "pattern": "VS·NNN NNN",
+    "sample": "VS·312 465",
+    "hint": {
+      "en": "Canton + up to 6 digits",
+      "zh": "州代码 + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed",
+    "https://www.astra.admin.ch/dam/it/sd-web/dhmDiBwYOx6O/weisungen-voruebergehende-erteilung-siebenstellige-kontrollschilder.pdf",
+    "https://matriculasdelmundo.com/en/switzerland.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); shield size (40 x 53 mm) and position and the proportions of the characters follow the drawings of the Federal Roads Office for the seven-digit plates. The height of the characters on six-digit plates is measured from photographs. Both shields are simplified original drawings.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 498.8,
+        "height": 108.8,
+        "radius": 9.4,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 6.3,
+        "y": 26,
+        "width": 49.88,
+        "height": 57.36,
+        "asset": "ch-federal"
+      },
+      {
+        "id": "shield-canton",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 443.9,
+        "y": 26,
+        "width": 49.88,
+        "height": 57.36,
+        "asset": "ch-vs"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 22.2,
+        "width": 394,
+        "size": 65.68,
+        "scaleX": 0.84,
+        "text": "VS·312 465",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -13.32,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.32
+      }
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-moped",
+  "names": {
+    "en": "Italy · Moped",
+    "zh": "意大利 · 轻便摩托车"
+  },
+  "country": "IT",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "XXX XXX",
+    "sample": "X5F JPD",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "X + 5 letters or digits",
+      "zh": "X + 5 位字母或数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "",
+        "sample": "X5F",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "JPD",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
+  ],
+  "notes": "Gidole with a stroke stands in for the Italian dies. The size 142 x 122 mm and the character set (no 0, 1, A, E, I, O, Q or U; every number begins with X) come from the article; Random does not know that rule for digits and for the first X. Character height and spacing are measured from a photograph. The small mark is a simplified original drawing of the state emblem. ",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 142,
+      "height": 122,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 142,
+        "height": 122,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 14.8,
+        "width": 96,
+        "size": 42.35,
+        "scaleX": 0.86,
+        "text": "X5F",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.68,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 68.8,
+        "width": 96,
+        "size": 42.35,
+        "scaleX": 0.86,
+        "text": "JPD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.68,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 29,
+        "width": 11,
+        "height": 11,
+        "asset": "it-state-mark"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 7,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 125,
+        "y": 7,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 107,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 125,
+        "y": 107,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 140.8,
+        "height": 120.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      }
+    ]
+  }
+}

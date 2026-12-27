@@ -1,7 +1,8 @@
-/** Build-time plumbing: bundled font files and the template index. */
+/** Build-time plumbing: bundled font files, template thumbnails and the template index. */
 
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { tsImport } from "tsx/esm/api";
 import type { Plugin } from "vite";
 import { FONTS, fileStyle } from "./src/fonts/registry.ts";
 
@@ -43,6 +44,45 @@ export function fonts(): Plugin {
     },
     generateBundle() {
       for (const [name, file] of fontFiles()) this.emitFile({ type: "asset", fileName: `fonts/${name}`, source: readFileSync(file) });
+    },
+  };
+}
+
+/**
+ * Draws the thumbnail of every built-in template once, at build time, as thumbs/<id>.svg. In the
+ * page a thumbnail would need the template's file, its fonts and the text engine first.
+ */
+export function templateThumbs(): Plugin {
+  // The renderer has imports without extensions, so it is loaded like the scripts are, and only when needed.
+  const load = (): Promise<typeof import("./scripts/lib/thumbs.ts")> => tsImport("./scripts/lib/thumbs.ts", import.meta.url);
+  let base = "/";
+  return {
+    name: "platewright-template-thumbs",
+    configResolved(config) {
+      base = config.base;
+    },
+    configureServer(server) {
+      const cache = load().then(({ ThumbCache }) => new ThumbCache());
+      server.middlewares.use((req, res, next) => {
+        const url = (req.url ?? "").split("?")[0] as string;
+        const id = url.startsWith(`${base}thumbs/`) ? /^([a-z0-9-]+)\.svg$/.exec(url.slice(`${base}thumbs/`.length))?.[1] : undefined;
+        if (!id) return next();
+        cache
+          .then((c) => c.get(id))
+          .catch((e: Error) => server.config.logger.warn(`no thumbnail for ${id}: ${e.message}`))
+          .then((svg) => {
+            res.statusCode = svg ? 200 : 404;
+            res.setHeader("Content-Type", "image/svg+xml");
+            res.setHeader("Cache-Control", "no-cache");
+            res.end(svg ?? "");
+          }, next);
+      });
+    },
+    async generateBundle() {
+      const { readTemplateFiles, renderThumbs } = await load();
+      const thumbs = await renderThumbs(readTemplateFiles(), (message) => this.warn(message));
+      if (thumbs.size === 0) this.error("no template thumbnail could be drawn");
+      for (const [id, source] of thumbs) this.emitFile({ type: "asset", fileName: `thumbs/${id}.svg`, source });
     },
   };
 }

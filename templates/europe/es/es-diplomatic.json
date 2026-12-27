@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-diplomatic",
+  "names": {
+    "en": "Spain · Diplomatic corps",
+    "zh": "西班牙 · 外交牌照"
+  },
+  "country": "ES",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "\\C\\D NN NN",
+    "sample": "CD 20 25",
+    "hint": {
+      "en": "CD + mission number + serial number",
+      "zh": "CD + 使团编号 + 序号"
+    }
+  },
+  "sources": [
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
+  ],
+  "notes": "Gidole with a stroke stands in for the prescribed DIN-like lettering. Plate size, 10 mm corners, the plain 5 mm rim, character height, width, stroke and spacing follow Annex XVIII of the General Vehicle Regulation. The shade of red is an estimate. Consular plates are green with CC, those of international organisations blue with OI and those of administrative staff yellow with TA.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#D8261C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 510.6,
+        "height": 100.6,
+        "radius": 6,
+        "stroke": "#EFA7A2",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 17.5,
+        "width": 504,
+        "size": 75.02,
+        "scaleX": 0.94,
+        "text": "CD 20 25",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.56,
+        "wordSpacing": 34.05,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.98
+      }
+    ]
+  }
+}

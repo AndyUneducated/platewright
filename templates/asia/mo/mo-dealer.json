@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mo-dealer",
+  "names": {
+    "en": "Macao · Dealer plate",
+    "zh": "中国澳门 · 试车牌照（ES）"
+  },
+  "country": "MO",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "ES-NNN",
+    "sample": "ES-125",
+    "hint": {
+      "en": "ES + up to 3 digits",
+      "zh": "ES + 最多 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Macau",
+    "https://matriculasdelmundo.com/en/macao.html"
+  ],
+  "notes": "Plate for dealers who drive unregistered vehicles. English Wikipedia gives red on white; a collector page says that ES plates now have the standard colours and red and white were used earlier. No picture was found: size and lettering follow the standard plate.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": false,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 4,
+        "stroke": "#C8202F",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 14.5,
+        "width": 460,
+        "size": 83,
+        "text": "ES-125",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8202F",
+        "scaleX": 0.84,
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

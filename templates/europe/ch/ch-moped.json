@@ -1,0 +1,215 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-moped",
+  "names": {
+    "en": "Switzerland · Moped",
+    "zh": "瑞士 · 轻便摩托车"
+  },
+  "country": "CH",
+  "subdivision": "CH-SG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "SG NNN NNN",
+    "sample": "SG 205 306",
+    "hint": {
+      "en": "Canton + up to 6 digits on two rows",
+      "zh": "州代码 + 两行共最多 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "SG",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial-top",
+        "pattern": "NNN",
+        "sample": "205",
+        "label": {
+          "en": "Middle row",
+          "zh": "中行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "306",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+    "https://matriculasdelmundo.com/en/switzerland.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swiss dies. The size 100 x 140 mm comes from the article; everything else is measured from a photograph. The annual sticker at the top right is reduced to the year and a number, and the shade is an estimate.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 100,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 140,
+        "fill": "#EFA71C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 98.8,
+        "height": 138.8,
+        "radius": 9.4,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 9.2,
+        "width": 44,
+        "size": 19.57,
+        "scaleX": 1.01,
+        "text": "SG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.17,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.43
+      },
+      {
+        "id": "vignette",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 62,
+        "y": 8,
+        "width": 32,
+        "height": 28,
+        "fill": "#F7F5F2",
+        "radius": 1.5,
+        "stroke": "#C9C3CC",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "vignette-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 13,
+        "width": 28,
+        "size": 12,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "vignette-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 30,
+        "width": 28,
+        "size": 3.4,
+        "text": "SG 005920",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 43.3,
+        "width": 84,
+        "size": 31.37,
+        "scaleX": 1.06,
+        "text": "205",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.28,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.63
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 92.3,
+        "width": 84,
+        "size": 31.37,
+        "scaleX": 1.06,
+        "text": "306",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.28,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.63
+      },
+      {
+        "id": "bolt-top",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 46,
+        "y": 33,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-bottom",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 46,
+        "y": 80,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

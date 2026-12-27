@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-vic-motorcycle",
+  "names": {
+    "en": "Victoria, motorcycle",
+    "zh": "维多利亚州，摩托车"
+  },
+  "country": "AU",
+  "subdivision": "AU-VIC",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NL￼NLL",
+    "sample": "3H￼7RT",
+    "hint": {
+      "en": "Digit + letter, digit + 2 letters",
+      "zh": "数字 + 字母，数字 + 2 位字母"
+    },
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Victoria",
+    "http://www.worldlicenseplates.com/world/AU_VICT.html",
+    "https://commons.wikimedia.org/wiki/File:Victoria_Motorcycle_general_issue_licence.jpg",
+    "https://www.ellaspede.com/number-plate-reflector-mount"
+  ],
+  "notes": "Blue on white. The digits are never 0 and all 26 letters are used. No source gives the size. It is worked out from the proportions of a photograph and the 160 mm hole spacing of Australian motorcycle plates that an accessory maker states. Barlow Condensed stands in for the serial dies and Gidole with a stroke for the state initials.",
+  "design": {
+    "plate": {
+      "width": 184,
+      "height": 98,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 184,
+        "height": 98,
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 178.4,
+        "height": 92.4,
+        "radius": 6.5,
+        "stroke": "#1F2F9A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60.0,
+        "y": 9.5,
+        "width": 64,
+        "size": 10,
+        "text": "VIC",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2F9A",
+        "letterSpacing": 9,
+        "stroke": "#1F2F9A",
+        "strokeWidth": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 33,
+        "width": 164,
+        "size": 49,
+        "text": "3H￼7RT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2F9A",
+        "letterSpacing": 3.4,
+        "inline": {
+          "asset": "diamond",
+          "width": 6.5,
+          "height": 8.7,
+          "colors": {
+            "fill": "#1F2F9A"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 8.0,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 167.5,
+        "y": 8.0,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 83.0,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 169.5,
+        "y": 83.0,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      }
+    ]
+  }
+}

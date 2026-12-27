@@ -1,0 +1,143 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-exceptional",
+  "names": {
+    "en": "Switzerland · Exceptional vehicle, brown",
+    "zh": "瑞士 · 特殊超限车辆（棕色）"
+  },
+  "country": "CH",
+  "subdivision": "CH-SG",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1972-present",
+  "serial": {
+    "pattern": "SG NNN",
+    "sample": "SG 592",
+    "hint": {
+      "en": "Up to 6 digits below the canton",
+      "zh": "州代码下方最多 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "SG",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "592",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
+    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed",
+    "https://www.astra.admin.ch/dam/it/sd-web/dhmDiBwYOx6O/weisungen-voruebergehende-erteilung-siebenstellige-kontrollschilder.pdf"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); shield size (40 x 53 mm) and position and the proportions of the characters follow the drawings of the Federal Roads Office for the seven-digit plates. The height of the characters on six-digit plates is measured from photographs. Both shields are simplified original drawings. Black on yellowish brown for vehicles that exceed the normal limits of size or weight; the shade is an estimate from a photograph.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 160,
+        "fill": "#C8922B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 298.8,
+        "height": 158.8,
+        "radius": 9.4,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 33.3,
+        "y": 7.5,
+        "width": 49.88,
+        "height": 57.36,
+        "asset": "ch-federal"
+      },
+      {
+        "id": "shield-canton",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 216.9,
+        "y": 7.5,
+        "width": 49.88,
+        "height": 57.36,
+        "asset": "ch-sg"
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 10.9,
+        "width": 110,
+        "size": 51.19,
+        "scaleX": 0.84,
+        "text": "SG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.65,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.81
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 85.1,
+        "width": 276,
+        "size": 63.86,
+        "scaleX": 0.87,
+        "text": "592",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.58,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.14
+      }
+    ]
+  }
+}

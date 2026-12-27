@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-military",
+  "names": {
+    "en": "France · Army",
+    "zh": "法国 · 陆军"
+  },
+  "country": "FR",
+  "category": "military",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "6NNN NNNN",
+    "sample": "6104 0252",
+    "hint": {
+      "en": "8 digits, 6 for the army",
+      "zh": "8 位数字，6 代表陆军"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise"
+  ],
+  "notes": "White plate with a black frame, a sword on tricolour bars and eight digits, after a drawing and a photograph in the articles. The mark is a simplified original drawing. Gidole with a stroke stands in; the sources give no measurements, so size, character height and spacing are estimates. 7 stands for the air force and the navy, 2 for the gendarmerie.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 515.6,
+        "height": 105.6,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 22,
+        "y": 28,
+        "width": 46,
+        "height": 52.9,
+        "asset": "fr-army-mark"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 19.6,
+        "width": 436,
+        "size": 70.88,
+        "scaleX": 0.76,
+        "text": "6104 0252",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.87,
+        "wordSpacing": 3.67,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.12
+      }
+    ]
+  }
+}

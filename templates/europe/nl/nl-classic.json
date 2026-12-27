@@ -8,24 +8,24 @@
   },
   "country": "NL",
   "category": "historic",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "1951-1978",
   "serial": {
     "pattern": "LL-NN-NN",
     "sample": "ND-00-01",
-    "letters": "BDFGHJKLNPRSTVXZ",
+    "letters": "ABDEFGHJKLMNPRSTUVXZ",
     "hint": {
       "en": "2 letters + 4 digits",
       "zh": "2 位字母 + 4 位数字"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
-    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
     "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Netherlands"
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands"
   ],
-  "notes": "Overpass, narrowed where needed, stands in for the Dutch plate typeface. The plate size and colours follow RDW and Wikipedia; the character height, the band width and the shades are estimates from photographs, because the sources give none. Size 445 x 105 mm, for vehicles first registered before 1978. Sidecode 1 is shown; 2 and 3 were used on the same plate.",
+  "notes": "Overpass stands in for the Dutch plate lettering, which cuts gaps into some letters such as P and R. The size 445 x 105 mm comes from RDW; character height, shade and the thin edge are estimates from photographs. Allowed on vehicles first registered before 1978. Sidecode 1 is shown; 2 and 3 were used on the same plate.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 445,
@@ -42,36 +42,37 @@
         "y": 0,
         "width": 445,
         "height": 105,
-        "fill": "#1B2A5C"
+        "fill": "#14275E"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 438,
-        "height": 98,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 439.4,
+        "height": 99.4,
         "radius": 6,
-        "stroke": "#E9EBEF",
-        "strokeWidth": 1.4
+        "stroke": "#F2F3F5",
+        "strokeWidth": 1.2
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 18.5,
-        "width": 409,
-        "size": 68,
+        "x": 8,
+        "y": 17.5,
+        "width": 429,
+        "size": 70,
+        "scaleX": 0.92,
         "text": "ND-00-01",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": -3.68,
         "fit": "squeeze",
-        "fill": "#F2F3F5",
-        "letterSpacing": 0
+        "fill": "#F2F3F5"
       }
     ]
   }
