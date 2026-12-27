@@ -2,14 +2,11 @@
 
 import { layerBox, round, MIN_SIZE, type Box } from "./geometry";
 import { newId } from "./ids";
-import type { Design, Layer, Plate, Role, Template } from "./types";
+import type { AssetLayer, Design, ImageLayer, Layer, Plate, RectLayer, Role, SvgLayer, Template, TextLayer } from "./types";
 
 /** A partial change to a layer. The id and type of a layer never change. */
-export type LayerPatch = Partial<Omit<import("./types").TextLayer, "id" | "type">> &
-  Partial<Omit<import("./types").RectLayer, "id" | "type">> &
-  Partial<Omit<import("./types").AssetLayer, "id" | "type">> &
-  Partial<Omit<import("./types").SvgLayer, "id" | "type">> &
-  Partial<Omit<import("./types").ImageLayer, "id" | "type">>;
+type Changes<L extends Layer> = Partial<Omit<L, "id" | "type">>;
+export type LayerPatch = Changes<TextLayer> & Changes<RectLayer> & Changes<AssetLayer> & Changes<SvgLayer> & Changes<ImageLayer>;
 
 function withLayers(design: Design, layers: Layer[]): Design {
   return { ...design, layers };

@@ -3,7 +3,7 @@
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { FONTS } from "./src/fonts/registry";
+import { FONTS } from "./src/fonts/registry.ts";
 
 const ROOT = import.meta.dirname;
 const FONTSOURCE = path.join(ROOT, "node_modules/@fontsource");

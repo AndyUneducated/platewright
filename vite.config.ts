@@ -1,6 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { fonts, templateIndex } from "./vite-plugins";
+import { fonts, templateIndex } from "./vite-plugins.ts";
 
 export default defineConfig({
   base: "/platewright/",

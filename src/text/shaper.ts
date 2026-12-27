@@ -1,6 +1,7 @@
 /** Turns text into outlines. Callers never depend on a particular font engine. */
 
 import type { FontId } from "../fonts/registry";
+import type { TextLayer } from "../model/types";
 
 export interface ShapedText {
   /**
@@ -25,6 +26,6 @@ export interface TextShaper {
 
 /** Loads every font a drawing needs. */
 export async function ensureFonts(layers: readonly { type: string }[], shaper: TextShaper): Promise<void> {
-  const texts = layers.filter((l): l is import("../model/types").TextLayer => l.type === "text");
+  const texts = layers.filter((l): l is TextLayer => l.type === "text");
   await Promise.all(texts.map((l) => shaper.ensure(l.text, l.font)));
 }
