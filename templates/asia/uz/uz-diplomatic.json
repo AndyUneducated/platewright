@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uz-diplomatic",
+  "names": {
+    "en": "Uzbekistan · Diplomatic",
+    "zh": "乌兹别克斯坦 · 外交"
+  },
+  "country": "UZ",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "\\D NNNNNN",
+    "sample": "D 012345",
+    "hint": {
+      "en": "D + 6 digits; the first 3 identify the mission",
+      "zh": "D + 6 位数字，前 3 位代表使团"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan"
+  ],
+  "notes": "Share Tech with a stroke stands in for the official lettering. Character heights and the shade of green are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#4FAE5B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 22.5,
+        "width": 440,
+        "size": 65,
+        "text": "D 012345",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

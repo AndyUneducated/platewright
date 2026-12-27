@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mm-taxi",
+  "names": {
+    "en": "Myanmar · Taxi and hire",
+    "zh": "缅甸 · 出租及营运车辆"
+  },
+  "country": "MM",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "LL-NNNN",
+    "sample": "EE-5229",
+    "hint": {
+      "en": "2 characters + 4 digits; region and model are separate",
+      "zh": "2 位字符 + 4 位数字；地区和车型可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Myanmar",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Myanmar"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the sans-serif lettering. Size from Wikipedia; heights and positions are measured from the illustrations there. The QR code is a dummy pattern. The bottom line shows the make and model of the vehicle.",
+  "design": {
+    "plate": {
+      "width": 358,
+      "height": 162,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 358,
+        "height": 162,
+        "fill": "#8F1A1D"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 350,
+        "height": 154,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "region",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 12.0,
+        "width": 178,
+        "size": 23,
+        "text": "YGN-36",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 42,
+        "y": 24,
+        "width": 15,
+        "height": 15,
+        "asset": "mx-qr",
+        "colors": {
+          "fill": "#8F1A1D",
+          "field": "#D8DADC"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 48.0,
+        "width": 318,
+        "size": 76,
+        "text": "EE-5229",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "model",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 136.0,
+        "width": 238,
+        "size": 16,
+        "text": "TOYOTA PROBOX",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

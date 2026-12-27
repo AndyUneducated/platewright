@@ -1,0 +1,195 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "qa-standard",
+  "names": {
+    "en": "Qatar",
+    "zh": "卡塔尔"
+  },
+  "country": "QA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "012345",
+    "hint": {
+      "en": "6 digits; the letter Q, T or R is a separate field",
+      "zh": "6 位数字；字母 Q、T 或 R 为单独字段"
+    }
+  },
+  "sources": [
+    "https://marhaba.qa/new-vehicle-licence-plates/",
+    "https://www.gulf-times.com/article/716916/qatar/moi-launches-project-for-vehicle-number-plate-replacement",
+    "https://qna.org.qa/en/News-Area/News/2025-12/12/ministry-of-interior-launches-vehicle-number-plate-replacement-project",
+    "https://matriculasdelmundo.com/en/qatar.html"
+  ],
+  "notes": "Design announced in December 2025 and issued to newly registered private vehicles from April 2026: black on white, QATAR, the emblem and the country name in Arabic, then the number and a letter. The layout follows press photographs. The size is that of the previous European-size plate. Barlow Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The emblem is an original simplified drawing; the security marks are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "qatar-1",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 13.0,
+        "width": 18,
+        "size": 12.5,
+        "text": "Q",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qatar-2",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 30.6,
+        "width": 18,
+        "size": 12.5,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qatar-3",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 48.2,
+        "width": 18,
+        "size": 12.5,
+        "text": "T",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qatar-4",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 65.8,
+        "width": 18,
+        "size": 12.5,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qatar-5",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 83.4,
+        "width": 18,
+        "size": 12.5,
+        "text": "R",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "qa-emblem",
+        "visible": true,
+        "x": 50,
+        "y": 9,
+        "width": 60,
+        "height": 60.0
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 75.0,
+        "width": 64,
+        "size": 17,
+        "text": "قطر",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 22.0,
+        "width": 280,
+        "size": 66,
+        "text": "012345",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 412,
+        "y": 29.0,
+        "width": 56,
+        "size": 52,
+        "text": "Q",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

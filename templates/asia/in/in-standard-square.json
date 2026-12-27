@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-standard-square",
+  "names": {
+    "en": "India · Private, two rows",
+    "zh": "印度 · 私家车双行牌"
+  },
+  "country": "IN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "AB 0123",
+    "hint": {
+      "en": "Series letters + 4 digits; state and district are on the first row",
+      "zh": "系列字母 + 4 位数字；邦和地区代码在第一行"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Barlow Condensed stands in for the embossed lettering of the rule. Size from Wikipedia; the 65 mm character height, the 20 mm hologram and all positions are measured from photographs. The Ashoka Chakra hologram is an original drawing, the laser number a dummy, and the pattern of the hot-stamped film is left out. The 340 x 200 mm size is listed for heavier vehicles and is also used on cars with a two-row space; the arrangement is estimated.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 333.2,
+        "height": 193.2,
+        "radius": 10,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 18,
+        "y": 34,
+        "width": 20,
+        "height": 20,
+        "asset": "in-chakra"
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 64.0,
+        "width": 48,
+        "size": 14,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 88.0,
+        "width": 44,
+        "size": 4.6,
+        "text": "AA 000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 28.0,
+        "width": 240,
+        "size": 65,
+        "text": "MH 12",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 110.0,
+        "width": 288,
+        "size": 65,
+        "text": "AB 0123",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 226.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

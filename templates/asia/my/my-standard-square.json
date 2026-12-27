@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-standard-square",
+  "names": {
+    "en": "Malaysia · Two rows",
+    "zh": "马来西亚 · 双行牌"
+  },
+  "country": "MY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "4827",
+    "hint": {
+      "en": "Up to 4 digits; the letters are on the first row",
+      "zh": "最多 4 位数字；字母在第一行"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+  ],
+  "notes": "Overpass stands in for the factory lettering, which is not standardised. The size is an assumption.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#121212"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 333.0,
+        "height": 193.0,
+        "radius": 9,
+        "stroke": "#F5F5F5",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 20.0,
+        "width": 260,
+        "size": 70,
+        "text": "VKL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 10
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 110.0,
+        "width": 280,
+        "size": 70,
+        "text": "4827",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 10
+      }
+    ]
+  }
+}

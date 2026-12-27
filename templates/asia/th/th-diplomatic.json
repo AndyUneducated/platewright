@@ -1,0 +1,125 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "th-diplomatic",
+  "names": {
+    "en": "Thailand · Consular and international",
+    "zh": "泰国 · 领事及国际组织"
+  },
+  "country": "TH",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1001",
+    "hint": {
+      "en": "Up to 4 digits; class letter and organisation code are separate",
+      "zh": "最多 4 位数字；类别字母和机构代码可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Thailand"
+  ],
+  "notes": "White on light blue is used for consular agents and organisations; diplomatic agents have black on white with the letter ท. Fonts are stand-ins; heights and positions are measured from a photograph.",
+  "design": {
+    "plate": {
+      "width": 387,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 387,
+        "height": 110,
+        "fill": "#4DB2E6"
+      },
+      {
+        "id": "class-letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 17.0,
+        "width": 52,
+        "size": 30,
+        "text": "ก",
+        "font": "noto-sans-thai",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 62.0,
+        "width": 52,
+        "size": 32,
+        "text": "15",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 98,
+        "y": 51,
+        "width": 38,
+        "height": 8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 18.0,
+        "width": 216,
+        "size": 74,
+        "text": "1001",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 14
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 112.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 326.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

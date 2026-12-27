@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-az-short",
+  "names": {
+    "en": "Abu Dhabi · Short plate",
+    "zh": "阿布扎比 · 短牌"
+  },
+  "country": "AE",
+  "subdivision": "AE-AZ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "10234",
+    "hint": {
+      "en": "Up to 5 digits; number code in its own field",
+      "zh": "最多 5 位数字；数字代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html"
+  ],
+  "notes": "Red code field with the category number. A newer version replaces it with the Abu Dhabi brand logo, which is not reproduced. Share Tech with a stroke stands in for FE-Schrift.  335 x 155 mm. Character heights are estimated. Noto Sans Arabic stands in for the Arabic lettering. ",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 60,
+        "viewBox": [
+          0,
+          0,
+          329,
+          60
+        ],
+        "markup": "<path d=\"M8 0 H321 A8 8 0 0 1 329 8 V60 H0 V8 A8 8 0 0 1 8 0 Z\" fill=\"#C8281E\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 13.0,
+        "width": 100,
+        "size": 16,
+        "text": "أبوظبي",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "emirate-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 41.0,
+        "width": 100,
+        "size": 14,
+        "text": "A.D",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 13.0,
+        "width": 91,
+        "size": 40,
+        "text": "20",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "uae-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 221,
+        "y": 13.0,
+        "width": 100,
+        "size": 16,
+        "text": "الإمارات",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "uae-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 221,
+        "y": 41.0,
+        "width": 100,
+        "size": 14,
+        "text": "U.A.E",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 74.5,
+        "width": 295,
+        "size": 63,
+        "text": "10234",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

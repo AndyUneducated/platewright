@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sy-commercial",
+  "names": {
+    "en": "Syria · Taxi and commercial",
+    "zh": "叙利亚 · 出租车与商用车"
+  },
+  "country": "SY",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "34567",
+    "hint": {
+      "en": "5 digits; the 2-digit class prefix is a separate field",
+      "zh": "5 位数字；2 位类别前缀为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Syria"
+  ],
+  "notes": "Series introduced in October 2024, with the flag changed in January 2025. The prefix shows the class. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#A3191F",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 18.0,
+        "width": 116,
+        "size": 74,
+        "text": "50",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3191F",
+        "letterSpacing": 3
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 144,
+        "y": 13.0,
+        "width": 76,
+        "size": 13,
+        "text": "سورية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3191F"
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "sy-flag",
+        "visible": true,
+        "x": 156,
+        "y": 37,
+        "width": 52,
+        "height": 34.67
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 144,
+        "y": 80.0,
+        "width": 76,
+        "size": 16,
+        "text": "SYR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3191F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 230,
+        "y": 18.0,
+        "width": 272,
+        "size": 74,
+        "text": "34567",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3191F",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

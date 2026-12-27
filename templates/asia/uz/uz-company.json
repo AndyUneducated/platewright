@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uz-company",
+  "names": {
+    "en": "Uzbekistan · Company vehicles",
+    "zh": "乌兹别克斯坦 · 单位车辆"
+  },
+  "country": "UZ",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "NNN LLL",
+    "sample": "123 ABC",
+    "hint": {
+      "en": "3 digits, 3 letters; the region code is a separate field",
+      "zh": "3 位数字 + 3 位字母；地区代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan"
+  ],
+  "notes": "The alternative serial format of the 2008 series; the article does not say in so many words that it is for companies. Share Tech with a stroke stands in for the official lettering. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 112,
+        "y": 3,
+        "width": 3,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 26.5,
+        "width": 86,
+        "size": 57,
+        "text": "01",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 124,
+        "y": 26.5,
+        "width": 320,
+        "size": 57,
+        "text": "123 ABC",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "flag",
+        "role": "band-right",
+        "type": "asset",
+        "asset": "uz-flag",
+        "visible": true,
+        "x": 454,
+        "y": 24,
+        "width": 48,
+        "height": 26.4
+      },
+      {
+        "id": "country",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 454,
+        "y": 62.0,
+        "width": 48,
+        "size": 26,
+        "text": "UZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C9AB7",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

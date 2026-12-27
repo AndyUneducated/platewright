@@ -1,0 +1,82 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bn-standard",
+  "names": {
+    "en": "Brunei",
+    "zh": "文莱"
+  },
+  "country": "BN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "BBF 4827",
+    "hint": {
+      "en": "Letters beginning with B or K + up to 4 digits",
+      "zh": "B 或 K 开头的字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brunei"
+  ],
+  "notes": "Overpass stands in for the lettering. No size is published in the source: 520 x 110 mm and 72 mm characters are estimated from photographs.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#101010"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 19.0,
+        "width": 464,
+        "size": 72,
+        "text": "BBF 4827",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 10
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 146.5,
+        "y": 6,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 366.5,
+        "y": 6,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

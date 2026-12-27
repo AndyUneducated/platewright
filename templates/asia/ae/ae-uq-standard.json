@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-uq-standard",
+  "names": {
+    "en": "Umm Al Quwain",
+    "zh": "乌姆盖万"
+  },
+  "country": "AE",
+  "subdivision": "AE-UQ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12345",
+    "hint": {
+      "en": "Up to 5 digits; letter code in its own field",
+      "zh": "最多 5 位数字；字母代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html"
+  ],
+  "notes": "Plain version; other versions carry the UAE flag or a calligraphic emblem in black or red, not reproduced. Barlow Semi Condensed stands in for the official dies.  The article gives 520 x 110 mm for the long plate, and labels some of its pictures 550 x 110. Character heights are estimated. Noto Sans Arabic stands in for the Arabic lettering. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18.0,
+        "width": 62,
+        "size": 74,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "uae-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 18.0,
+        "width": 130,
+        "size": 24,
+        "text": "UAE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 57.0,
+        "width": 130,
+        "size": 19,
+        "text": "ام القوين",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 238,
+        "y": 18.0,
+        "width": 264,
+        "size": 74,
+        "text": "12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

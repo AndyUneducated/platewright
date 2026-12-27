@@ -1,0 +1,126 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ps-short",
+  "names": {
+    "en": "Palestine (West Bank) · Short plate",
+    "zh": "巴勒斯坦（约旦河西岸） · 短牌"
+  },
+  "country": "PS",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "N-NNNN-L",
+    "sample": "1-0234-H",
+    "hint": {
+      "en": "1 digit - 4 digits - governorate letter (A Jenin to N Yatta)",
+      "zh": "1 位数字 - 4 位数字 - 省份字母（A 杰宁至 N 亚塔）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_State_of_Palestine"
+  ],
+  "notes": "300 x 150 mm, for imported vehicles. Big Shoulders stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The small eagle hologram is left out. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#3F8A5A",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 250,
+        "y": 18,
+        "width": 2,
+        "height": 80,
+        "fill": "#3F8A5A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 18.0,
+        "width": 236,
+        "size": 78,
+        "text": "1-0234-H",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3F8A5A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "fa",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 20.0,
+        "width": 42,
+        "size": 19.2,
+        "text": "ف",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3F8A5A"
+      },
+      {
+        "id": "fa-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 57.2,
+        "width": 34,
+        "height": 2,
+        "fill": "#3F8A5A"
+      },
+      {
+        "id": "p",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 64.4,
+        "width": 42,
+        "size": 24,
+        "text": "P",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3F8A5A"
+      }
+    ]
+  }
+}

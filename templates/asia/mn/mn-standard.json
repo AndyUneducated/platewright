@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mn-standard",
+  "names": {
+    "en": "Mongolia",
+    "zh": "蒙古"
+  },
+  "country": "MN",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1234",
+    "hint": {
+      "en": "4 digits; the 3 Cyrillic letters are a separate field (УБ Ulaanbaatar)",
+      "zh": "4 位数字；3 个西里尔字母为单独字段（УБ 为乌兰巴托）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mongolia",
+    "https://matriculasdelmundo.com/en/mongolia.html"
+  ],
+  "notes": "Overpass stands in for the Roboto and DIN 1451 lettering of the real plates. The Soyombo is an original simplified drawing. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "soyombo",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "mn-soyombo",
+        "visible": true,
+        "x": 18,
+        "y": 15,
+        "width": 44,
+        "height": 80.0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 20.0,
+        "width": 190,
+        "size": 70,
+        "text": "1234",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "oval",
+        "role": "legend-top",
+        "type": "ellipse",
+        "visible": true,
+        "x": 270,
+        "y": 38,
+        "width": 54,
+        "height": 34.6,
+        "stroke": "#111111",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 276,
+        "y": 48.3,
+        "width": 42,
+        "size": 14.0,
+        "text": "MNG",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 332,
+        "y": 20.0,
+        "width": 172,
+        "size": 70,
+        "text": "УБА",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

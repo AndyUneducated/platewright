@@ -1,0 +1,145 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kz-standard",
+  "names": {
+    "en": "Kazakhstan",
+    "zh": "哈萨克斯坦"
+  },
+  "country": "KZ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "573",
+    "hint": {
+      "en": "3 digits; the letters and the region code (02 Almaty) are separate fields",
+      "zh": "3 位数字；字母和地区代码（02 为阿拉木图）为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kazakhstan",
+    "https://matriculasdelmundo.com/en/kazakhstan.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the official dies. The letters are smaller than the digits. The flag is simplified. The size is 520 x 112 mm, or 520 x 110 in the other source. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 106,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 406,
+        "y": 3,
+        "width": 2.4,
+        "height": 106,
+        "fill": "#111111"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "kz-flag",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 50,
+        "height": 30.0
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 68.0,
+        "width": 54,
+        "size": 25,
+        "text": "KZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 18.0,
+        "width": 148,
+        "size": 76,
+        "text": "573",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 238,
+        "y": 37.0,
+        "width": 160,
+        "size": 57,
+        "text": "ABX",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 416,
+        "y": 18.0,
+        "width": 92,
+        "size": 76,
+        "text": "02",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

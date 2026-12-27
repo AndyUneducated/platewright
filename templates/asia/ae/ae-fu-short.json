@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-fu-short",
+  "names": {
+    "en": "Fujairah · Short plate",
+    "zh": "富查伊拉 · 短牌"
+  },
+  "country": "AE",
+  "subdivision": "AE-FU",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12345",
+    "hint": {
+      "en": "Up to 5 digits; letter code in its own field",
+      "zh": "最多 5 位数字；字母代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html"
+  ],
+  "notes": "Plain version; newer versions carry a calligraphic emblem in black or red, not reproduced. Barlow Semi Condensed stands in for the official dies.  335 x 155 mm. Character heights are estimated. Noto Sans Arabic stands in for the Arabic lettering. ",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 14.0,
+        "width": 295,
+        "size": 72,
+        "text": "12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      },
+      {
+        "id": "uae-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 104.0,
+        "width": 112,
+        "size": 28,
+        "text": "U.A.E",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 96.0,
+        "width": 56,
+        "size": 47,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 102.0,
+        "width": 112,
+        "size": 24,
+        "text": "الفجيرة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

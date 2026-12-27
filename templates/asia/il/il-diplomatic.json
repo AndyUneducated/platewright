@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "il-diplomatic",
+  "names": {
+    "en": "Israel · Diplomatic",
+    "zh": "以色列 · 外交"
+  },
+  "country": "IL",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN-NNN-NN",
+    "sample": "12-345-21",
+    "hint": {
+      "en": "7 digits, ending in 21 or 22; CD diplomatic, CC consular",
+      "zh": "7 位数字，以 21 或 22 结尾；CD 外交，CC 领事"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+  ],
+  "notes": "520 x 110 mm is assumed. Barlow Semi Condensed stands in for the official dies. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 17.0,
+        "width": 92,
+        "size": 76,
+        "text": "CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 17.0,
+        "width": 390,
+        "size": 76,
+        "text": "12-345-21",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

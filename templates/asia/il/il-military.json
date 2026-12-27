@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "il-military",
+  "names": {
+    "en": "Israel · Military",
+    "zh": "以色列 · 军队"
+  },
+  "country": "IL",
+  "category": "military",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "123456",
+    "hint": {
+      "en": "Number, then a Hebrew letter as a separate field",
+      "zh": "数字，希伯来字母为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+  ],
+  "notes": "520 x 110 mm. Barlow Semi Condensed stands in for the official dies. Noto Sans Hebrew stands in for the Hebrew letter. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#1B1A1C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 17.0,
+        "width": 330,
+        "size": 76,
+        "text": "123456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 366,
+        "y": 17.0,
+        "width": 34,
+        "size": 76,
+        "text": "-",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 404,
+        "y": 24.0,
+        "width": 90,
+        "size": 62,
+        "text": "צ",
+        "font": "noto-sans-hebrew",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

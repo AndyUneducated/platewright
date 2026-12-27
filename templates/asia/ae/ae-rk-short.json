@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-rk-short",
+  "names": {
+    "en": "Ras Al Khaimah · Short plate",
+    "zh": "哈伊马角 · 短牌"
+  },
+  "country": "AE",
+  "subdivision": "AE-RK",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "10234",
+    "hint": {
+      "en": "Up to 5 digits; letter code in its own field",
+      "zh": "最多 5 位数字；字母代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html"
+  ],
+  "notes": "Plain version; newer versions carry a calligraphic emblem or a fort, not reproduced. Share Tech with a stroke stands in for FE-Schrift.  335 x 155 mm. Character heights are estimated. Noto Sans Arabic stands in for the Arabic lettering. ",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 16.5,
+        "width": 295,
+        "size": 63,
+        "text": "10234",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 97.0,
+        "width": 118,
+        "size": 16,
+        "text": "رأس الخيمة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 127.0,
+        "width": 118,
+        "size": 16,
+        "text": "RAK",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 96.0,
+        "width": 56,
+        "size": 47,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "uae-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 97.0,
+        "width": 114,
+        "size": 16,
+        "text": "الإمارات",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "uae-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 127.0,
+        "width": 114,
+        "size": 16,
+        "text": "UAE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

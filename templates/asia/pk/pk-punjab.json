@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pk-punjab",
+  "names": {
+    "en": "Pakistan · Punjab",
+    "zh": "巴基斯坦 · 旁遮普省"
+  },
+  "country": "PK",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "ABC 482",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Pakistan",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Pakistan",
+    "https://www.techjuice.pk/punjab-govt-camera-readable-universal-number-plates/"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. The size of 325 x 152 mm is reported by TechJuice. Wikipedia describes the current plate only in words (white, PUNJAB on top, provincial logo on the left, ET&NC on the right), so all positions are assumed. The logo is replaced by an original wreath with a crescent and star.",
+  "design": {
+    "plate": {
+      "width": 325,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 325,
+        "height": 152,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 318.2,
+        "height": 145.2,
+        "radius": 9,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 13.0,
+        "width": 145,
+        "size": 21,
+        "text": "PUNJAB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6B3A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 13,
+        "width": 30,
+        "height": 30,
+        "asset": "pk-provincial-mark"
+      },
+      {
+        "id": "office",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 262,
+        "y": 18.0,
+        "width": 48,
+        "size": 10,
+        "text": "ET&NC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 54.3,
+        "width": 285,
+        "size": 69.4,
+        "text": "ABC 482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 5,
+        "stroke": "#141414",
+        "strokeWidth": 4.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sg-rear",
+  "names": {
+    "en": "Singapore · Reflective, rear",
+    "zh": "新加坡 · 反光牌（后）"
+  },
+  "country": "SG",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "LLL NNNNL",
+    "sample": "SNA 4827J",
+    "hint": {
+      "en": "Prefix + 4 digits + check letter",
+      "zh": "字头 + 4 位数字 + 校验字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Singapore",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Singapore",
+    "https://www.motorist.sg/ask-motorists/813/what-are-the-measurements-for-our-car-licence-plates"
+  ],
+  "notes": "Overpass stands in for the Charles Wright style lettering. Characters are 70 mm tall; their nominal width of 50 mm is only approached. The check letter of the sample is computed. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F5E02E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20.0,
+        "width": 480,
+        "size": 70,
+        "text": "SNA 4827J",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

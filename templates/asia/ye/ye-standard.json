@@ -1,0 +1,187 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ye-standard",
+  "names": {
+    "en": "Yemen",
+    "zh": "也门"
+  },
+  "country": "YE",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12345",
+    "hint": {
+      "en": "1 to 6 digits; the governorate code is a separate field",
+      "zh": "1 至 6 位数字；省份代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Yemen",
+    "https://matriculasdelmundo.com/en/yemen.html"
+  ],
+  "notes": "National design: class at the top, governorate code on the left, number on the right in both numeral systems. The size is not documented: 335 x 170 mm, the size of the two-line Aden plate, is assumed. Overpass and Noto Sans Arabic stand in for FE-Schrift and the square Kufic lettering.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#2F78BF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 164,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 50,
+        "width": 329,
+        "height": 3.6,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-column",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 82,
+        "y": 50,
+        "width": 3.6,
+        "height": 117,
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 190,
+        "y": 14.0,
+        "width": 118,
+        "size": 19,
+        "text": "اليمن",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "dash",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 14.0,
+        "width": 28,
+        "size": 20,
+        "text": "–",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 14.0,
+        "width": 112,
+        "size": 19,
+        "text": "خصوصي",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "governorate-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 66.0,
+        "width": 60,
+        "size": 40,
+        "text": "٢",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "governorate",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 122.0,
+        "width": 60,
+        "size": 30,
+        "text": "2",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "digits-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 66.0,
+        "width": 224,
+        "size": 40,
+        "text": "١٢٣٤٥",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 122.0,
+        "width": 224,
+        "size": 30,
+        "text": "12345",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 12
+      }
+    ]
+  }
+}

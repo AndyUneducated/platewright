@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pk-government",
+  "names": {
+    "en": "Pakistan · Government, Islamabad",
+    "zh": "巴基斯坦 · 政府（伊斯兰堡）"
+  },
+  "country": "PK",
+  "category": "government",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LL·NNN",
+    "sample": "GA·482",
+    "hint": {
+      "en": "2 letters + 3 digits",
+      "zh": "2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Pakistan",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Pakistan"
+  ],
+  "notes": "Wikipedia gives only the colours, white on green; the layout is borrowed from the private Islamabad plate and the shade is a guess.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#0F6B3C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298.2,
+        "height": 145.2,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 36.0,
+        "width": 257,
+        "size": 60,
+        "text": "GA·482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "territory",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 117.7,
+        "width": 205,
+        "size": 16.6,
+        "text": "ICT - ISLAMABAD",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.4
+      }
+    ]
+  }
+}

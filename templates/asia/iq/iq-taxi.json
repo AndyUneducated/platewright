@@ -1,0 +1,158 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "iq-taxi",
+  "names": {
+    "en": "Iraq · Taxi and bus",
+    "zh": "伊拉克 · 出租车与公共汽车"
+  },
+  "country": "IQ",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2024-present",
+  "serial": {
+    "pattern": "NN L NNNNN",
+    "sample": "11 G 34567",
+    "hint": {
+      "en": "Governorate code (11 Baghdad), letter, up to 5 digits",
+      "zh": "省份代码（11 为巴格达）+ 字母 + 最多 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iraq"
+  ],
+  "notes": "Governorate code, letter and number in Latin script. Barlow Semi Condensed stands in for the official dies. The hologram between code and letter is a grey block; character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bar",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 42,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          42,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H42 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#DB3A34\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 45,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "irq-1",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 12.0,
+        "width": 30,
+        "size": 23,
+        "text": "I",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "irq-2",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 43.0,
+        "width": 30,
+        "size": 23,
+        "text": "R",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "irq-3",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 74.0,
+        "width": 30,
+        "size": 23,
+        "text": "Q",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 18.0,
+        "width": 450,
+        "size": 74,
+        "text": "11 G 34567",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 135,
+        "y": 48,
+        "width": 12,
+        "height": 11,
+        "fill": "#A9B2C4"
+      }
+    ]
+  }
+}

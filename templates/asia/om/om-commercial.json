@@ -1,0 +1,158 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "om-commercial",
+  "names": {
+    "en": "Oman · Commercial and taxi",
+    "zh": "阿曼 · 商用车与出租车"
+  },
+  "country": "OM",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1255",
+    "hint": {
+      "en": "1 to 5 digits; 1 or 2 letters in a separate field",
+      "zh": "1 至 5 位数字；1 或 2 个字母为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oman",
+    "https://matriculasdelmundo.com/en/oman.html"
+  ],
+  "notes": "Number, code letters in both scripts, and the country name in Arabic. Barlow Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#E13A2B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 184,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "divider-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 326,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 17.0,
+        "width": 162,
+        "size": 76,
+        "text": "1255",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "letters-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 9.0,
+        "width": 120,
+        "size": 25,
+        "text": "ك ك",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 60.0,
+        "width": 120,
+        "size": 36,
+        "text": "K K",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6
+      },
+      {
+        "id": "security-dot",
+        "role": "sticker",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 250,
+        "y": 47,
+        "width": 11,
+        "height": 11.0,
+        "colors": {
+          "rim": "#8A8F96",
+          "hole": "#8A8F96"
+        }
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 338,
+        "y": 26.0,
+        "width": 168,
+        "size": 44,
+        "text": "عُمان",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

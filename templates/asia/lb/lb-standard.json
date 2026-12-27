@@ -1,0 +1,147 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lb-standard",
+  "names": {
+    "en": "Lebanon",
+    "zh": "黎巴嫩"
+  },
+  "country": "LB",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "123456",
+    "hint": {
+      "en": "Up to 6 digits; the area letter is a separate field (B Beirut)",
+      "zh": "最多 6 位数字；地区字母为单独字段（B 为贝鲁特）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lebanon"
+  ],
+  "notes": "The article gives no size; 520 x 110 mm is assumed for the European format. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The cedar is an original simplified drawing. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 42,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          42,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H42 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#2A62AC\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 14.0,
+        "width": 36,
+        "size": 14,
+        "text": "لبنان",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "cedar",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "lb-cedar",
+        "visible": true,
+        "x": 9,
+        "y": 38,
+        "width": 32,
+        "height": 35.2
+      },
+      {
+        "id": "class-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 83.0,
+        "width": 36,
+        "size": 8,
+        "text": "خصوصي",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18.0,
+        "width": 70,
+        "size": 74,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 18.0,
+        "width": 330,
+        "size": 74,
+        "text": "123456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

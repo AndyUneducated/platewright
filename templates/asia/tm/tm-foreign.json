@@ -1,0 +1,99 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tm-foreign",
+  "names": {
+    "en": "Turkmenistan · Foreign nationals",
+    "zh": "土库曼斯坦 · 外国公民"
+  },
+  "country": "TM",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "N \\H NNNNN",
+    "sample": "1 H 01234",
+    "hint": {
+      "en": "Province digit, H, 5 digits",
+      "zh": "省份数字 + H + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkmenistan"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the official dies. The real plate mixes DIN 1451 with former French characters. The flag is simplified. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FACB3C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "tm-flag",
+        "visible": true,
+        "x": 11,
+        "y": 11,
+        "width": 46,
+        "height": 29.9
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 66.0,
+        "width": 56,
+        "size": 27,
+        "text": "TM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 18.0,
+        "width": 428,
+        "size": 74,
+        "text": "1 H 01234",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

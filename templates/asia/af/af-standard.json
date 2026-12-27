@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "af-standard",
+  "names": {
+    "en": "Afghanistan",
+    "zh": "阿富汗"
+  },
+  "country": "AF",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12346",
+    "hint": {
+      "en": "1 to 5 digits, repeated in Persian digits above; KBL is Kabul",
+      "zh": "1 至 5 位数字，上方重复波斯数字；KBL 为喀布尔"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Afghanistan"
+  ],
+  "notes": "About 420 x 175 mm. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The building in the province emblem is a simplified original drawing. Newer Kabul plates add a sixth digit, not shown. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 175,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 175,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 414,
+        "height": 169,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "province-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 22.0,
+        "width": 96,
+        "size": 27,
+        "text": "کابل",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "building",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "af-building",
+        "visible": true,
+        "x": 32,
+        "y": 68,
+        "width": 64,
+        "height": 42.67,
+        "colors": {
+          "fill": "#8A9096",
+          "light": "#FFFFFF"
+        }
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 124.0,
+        "width": 96,
+        "size": 30,
+        "text": "KBL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "digits-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 22.0,
+        "width": 212,
+        "size": 54,
+        "text": "١٢٣٤٦",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 98.0,
+        "width": 212,
+        "size": 56,
+        "text": "12346",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8
+      },
+      {
+        "id": "class-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 344,
+        "y": 28.0,
+        "width": 60,
+        "size": 27,
+        "text": "ش",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 344,
+        "y": 124.0,
+        "width": 60,
+        "size": 30,
+        "text": "PRV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

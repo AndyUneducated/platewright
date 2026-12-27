@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jo-diplomatic",
+  "names": {
+    "en": "Jordan · Diplomatic",
+    "zh": "约旦 · 外交"
+  },
+  "country": "JO",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "N-NNNN",
+    "sample": "7-2373",
+    "hint": {
+      "en": "Prefix - number",
+      "zh": "前缀 - 号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jordan"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The real lettering resembles British plates. The article also mentions 550 x 110 mm. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "strip",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 84,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          84,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H84 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#F2B632\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 15.0,
+        "width": 74,
+        "size": 20,
+        "text": "الأردن",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 54.0,
+        "width": 74,
+        "size": 11,
+        "text": "CD",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 78.0,
+        "width": 74,
+        "size": 15,
+        "text": "JORDAN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 17.0,
+        "width": 408,
+        "size": 76,
+        "text": "7-2373",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

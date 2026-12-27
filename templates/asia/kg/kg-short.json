@@ -1,0 +1,151 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kg-short",
+  "names": {
+    "en": "Kyrgyzstan · Short plate",
+    "zh": "吉尔吉斯斯坦 · 短牌"
+  },
+  "country": "KG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "123",
+    "hint": {
+      "en": "3 digits; letters and region code are separate fields",
+      "zh": "3 位数字；字母和地区代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kyrgyzstan"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. The size is not documented; 300 x 150 mm is estimated from a picture.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 104,
+        "y": 3,
+        "width": 2.4,
+        "height": 144,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 20.0,
+        "width": 80,
+        "size": 38,
+        "text": "01",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "kg-flag",
+        "visible": true,
+        "x": 35,
+        "y": 78,
+        "width": 42,
+        "height": 25.2
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 115.0,
+        "width": 56,
+        "size": 18,
+        "text": "KG",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 20.2,
+        "width": 170,
+        "size": 49.6,
+        "text": "123",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3,
+        "stroke": "#111111",
+        "strokeWidth": 4.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 88.0,
+        "width": 170,
+        "size": 42,
+        "text": "ABC",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

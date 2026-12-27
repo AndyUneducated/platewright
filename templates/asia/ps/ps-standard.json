@@ -1,0 +1,126 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ps-standard",
+  "names": {
+    "en": "Palestine (West Bank)",
+    "zh": "巴勒斯坦（约旦河西岸）"
+  },
+  "country": "PS",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "N-NNNN-L",
+    "sample": "1-0123-A",
+    "hint": {
+      "en": "1 digit - 4 digits - governorate letter (A Jenin to N Yatta)",
+      "zh": "1 位数字 - 4 位数字 - 省份字母（A 杰宁至 N 亚塔）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_State_of_Palestine"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The small eagle hologram is left out. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#3F8A5A",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 444,
+        "y": 14,
+        "width": 2.4,
+        "height": 82,
+        "fill": "#3F8A5A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 17.0,
+        "width": 414,
+        "size": 76,
+        "text": "1-0123-A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3F8A5A",
+        "letterSpacing": 9
+      },
+      {
+        "id": "fa",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 18.0,
+        "width": 52,
+        "size": 20.0,
+        "text": "ف",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3F8A5A"
+      },
+      {
+        "id": "fa-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 456,
+        "y": 56.75,
+        "width": 44,
+        "height": 2,
+        "fill": "#3F8A5A"
+      },
+      {
+        "id": "p",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 64.2,
+        "width": 52,
+        "size": 25,
+        "text": "P",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3F8A5A"
+      }
+    ]
+  }
+}

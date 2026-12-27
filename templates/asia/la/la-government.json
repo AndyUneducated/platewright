@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "la-government",
+  "names": {
+    "en": "Laos · Government",
+    "zh": "老挝 · 政府"
+  },
+  "country": "LA",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "6884",
+    "hint": {
+      "en": "4 digits; the Lao letters and the province are separate",
+      "zh": "4 位数字；老挝文字母和省名可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Laos",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Laos"
+  ],
+  "notes": "Noto Sans Lao and Barlow Semi Condensed stand in for the official dies. Wikipedia gives 520 x 110 mm, but the photographs there show a two-row plate; 330 x 150 mm is estimated from them, as are heights and positions. The seal is a plain ring.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 150,
+        "fill": "#1F6FD0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 322,
+        "height": 142,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 20.0,
+        "width": 226,
+        "size": 20,
+        "text": "ນະຄອນຫຼວງວຽງຈັນ",
+        "font": "noto-sans-lao",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 66.0,
+        "width": 98,
+        "size": 60,
+        "text": "ກກ",
+        "font": "noto-sans-lao",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 66.0,
+        "width": 182,
+        "size": 64,
+        "text": "6884",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 7
+      },
+      {
+        "id": "seal-ground",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 304,
+        "y": 9,
+        "width": 16,
+        "height": 16,
+        "asset": "hole",
+        "colors": {
+          "rim": "#8C9196",
+          "hole": "#DDE1E4"
+        }
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 305,
+        "y": 10,
+        "width": 14,
+        "height": 14,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1.2\"/>",
+        "opacity": 0.9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60.5,
+        "y": 9.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 262.5,
+        "y": 9.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

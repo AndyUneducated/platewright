@@ -1,0 +1,158 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "il-standard",
+  "names": {
+    "en": "Israel",
+    "zh": "以色列"
+  },
+  "country": "IL",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "NNN-NN-NNN",
+    "sample": "123-45-678",
+    "hint": {
+      "en": "3 digits - 2 digits - 3 digits",
+      "zh": "3 位数字 - 2 位数字 - 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+  ],
+  "notes": "Barlow Condensed stands in for the official dies. The standards mark is simplified; character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F7C933"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 48,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          48,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H48 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#1F5BA8\"/>"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "il-flag",
+        "visible": true,
+        "x": 11,
+        "y": 10,
+        "width": 34,
+        "height": 24.73
+      },
+      {
+        "id": "il",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 40.0,
+        "width": 34,
+        "size": 27,
+        "text": "IL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 87.0,
+        "width": 38,
+        "size": 8.5,
+        "text": "إسرائيل",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-he",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 73.0,
+        "width": 38,
+        "size": 9,
+        "text": "ישראל",
+        "font": "noto-sans-hebrew",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 17.0,
+        "width": 444,
+        "size": 76,
+        "text": "123-45-678",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7
+      },
+      {
+        "id": "standards-mark",
+        "role": "sticker",
+        "type": "asset",
+        "asset": "il-stamp",
+        "visible": true,
+        "x": 200,
+        "y": 80,
+        "width": 16,
+        "height": 14.4
+      }
+    ]
+  }
+}

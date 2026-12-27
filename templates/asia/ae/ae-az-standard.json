@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-az-standard",
+  "names": {
+    "en": "Abu Dhabi",
+    "zh": "阿布扎比"
+  },
+  "country": "AE",
+  "subdivision": "AE-AZ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "10234",
+    "hint": {
+      "en": "Up to 5 digits; number code in its own field",
+      "zh": "最多 5 位数字；数字代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html"
+  ],
+  "notes": "Red code field with the category number. A newer version replaces it with the Abu Dhabi brand logo, which is not reproduced. Share Tech with a stroke stands in for FE-Schrift.  The article gives 520 x 110 mm for the long plate, and labels some of its pictures 550 x 110. Character heights are estimated. Noto Sans Arabic stands in for the Arabic lettering. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 96,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          96,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H96 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#C8281E\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 30.0,
+        "width": 82,
+        "size": 50,
+        "text": "20",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "uae-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 14.0,
+        "width": 130,
+        "size": 15,
+        "text": "الإمارات",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 43.0,
+        "width": 130,
+        "size": 15,
+        "text": "أبوظبي",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 76.0,
+        "width": 130,
+        "size": 17,
+        "text": "U.A.E A.D",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 244,
+        "y": 20.5,
+        "width": 264,
+        "size": 69,
+        "text": "10234",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

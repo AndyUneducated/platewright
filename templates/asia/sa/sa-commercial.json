@@ -1,0 +1,270 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sa-commercial",
+  "names": {
+    "en": "Saudi Arabia · Commercial",
+    "zh": "沙特阿拉伯 · 商用车"
+  },
+  "country": "SA",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "7653",
+    "hint": {
+      "en": "4 digits; the 3 letters and the Arabic lines are separate fields",
+      "zh": "4 位数字；3 个字母和阿拉伯文各为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saudi_Arabia"
+  ],
+  "notes": "Standard Saudi size, 335 x 155 mm. The strip colour and the symbol at its foot show the vehicle class. The Arabic letters read from right to left above their Latin equivalents. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The palm and swords are an original simplified drawing, the hologram is a plain grey block, and character heights and colour shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "strip",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 286,
+        "y": 3,
+        "width": 46,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          46,
+          149
+        ],
+        "markup": "<path d=\"M0 0 H38 A8 8 0 0 1 46 8 V141 A8 8 0 0 1 38 149 H0 Z\" fill=\"#2F78BF\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 76.3,
+        "width": 283,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-column",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 170,
+        "y": 3,
+        "width": 2.4,
+        "height": 149,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-strip",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 284.6,
+        "y": 3,
+        "width": 2.4,
+        "height": 149,
+        "fill": "#111111"
+      },
+      {
+        "id": "digits-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.0,
+        "width": 146,
+        "size": 42,
+        "text": "٧٦٥٣",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "letters-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 181,
+        "y": 18.0,
+        "width": 92,
+        "size": 31,
+        "text": "ح ن ط",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 90.0,
+        "width": 146,
+        "size": 49,
+        "text": "7653",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 178,
+        "y": 90.0,
+        "width": 100,
+        "size": 49,
+        "text": "TNJ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 9
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "sa-emblem",
+        "visible": true,
+        "x": 293,
+        "y": 8,
+        "width": 32,
+        "height": 35.2
+      },
+      {
+        "id": "country-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 290,
+        "y": 47.5,
+        "width": 38,
+        "size": 6.5,
+        "text": "السعودية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "ksa-1",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 290,
+        "y": 59.0,
+        "width": 38,
+        "size": 16,
+        "text": "K",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "ksa-2",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 290,
+        "y": 79.0,
+        "width": 38,
+        "size": 16,
+        "text": "S",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "ksa-3",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 290,
+        "y": 99.0,
+        "width": 38,
+        "size": 16,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 297,
+        "y": 119,
+        "width": 24,
+        "height": 7.5,
+        "fill": "#B8C0CC"
+      },
+      {
+        "id": "class-symbol",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 301,
+        "y": 130,
+        "width": 16,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<path d=\"M10 18.5 L19 1.5 H1 Z\" fill=\"#111111\"/>"
+      }
+    ]
+  }
+}

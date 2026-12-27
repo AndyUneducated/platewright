@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "il-short",
+  "names": {
+    "en": "Israel · Short plate",
+    "zh": "以色列 · 短牌"
+  },
+  "country": "IL",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "NNN-NN-NNN",
+    "sample": "123-45-678",
+    "hint": {
+      "en": "3 digits - 2 digits - 3 digits",
+      "zh": "3 位数字 - 2 位数字 - 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+  ],
+  "notes": "300 x 150 mm, for imported vehicles. Big Shoulders stands in for the official dies. The standards mark is simplified; character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#F7C933"
+      },
+      {
+        "id": "band",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 101,
+        "y": 97,
+        "width": 98,
+        "height": 50,
+        "fill": "#1F5BA8"
+      },
+      {
+        "id": "flag",
+        "role": "legend-bottom",
+        "type": "asset",
+        "asset": "il-flag",
+        "visible": true,
+        "x": 107,
+        "y": 104,
+        "width": 46,
+        "height": 33.45
+      },
+      {
+        "id": "il",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 159,
+        "y": 103.0,
+        "width": 34,
+        "size": 17,
+        "text": "IL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 158,
+        "y": 134.0,
+        "width": 36,
+        "size": 7.5,
+        "text": "إسرائيل",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-he",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 158,
+        "y": 125.0,
+        "width": 36,
+        "size": 7,
+        "text": "ישראל",
+        "font": "noto-sans-hebrew",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 16.0,
+        "width": 276,
+        "size": 72,
+        "text": "123-45-678",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "standards-mark",
+        "role": "sticker",
+        "type": "asset",
+        "asset": "il-stamp",
+        "visible": true,
+        "x": 58,
+        "y": 110,
+        "width": 17,
+        "height": 15.3
+      }
+    ]
+  }
+}

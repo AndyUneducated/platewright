@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tj-standard",
+  "names": {
+    "en": "Tajikistan",
+    "zh": "塔吉克斯坦"
+  },
+  "country": "TJ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "NNNNLLNN",
+    "sample": "4123BA07",
+    "hint": {
+      "en": "4 digits, 2 letters, 2-digit region code (01 Dushanbe)",
+      "zh": "4 位数字 + 2 位字母 + 2 位地区代码（01 为杜尚别）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tajikistan"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the official dies. The official lettering follows the Polish plate font. The flag is simplified; the chip under TJ is left out. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "tj-flag",
+        "visible": true,
+        "x": 20,
+        "y": 18,
+        "width": 56,
+        "height": 30.8
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 64.0,
+        "width": 52,
+        "size": 25,
+        "text": "TJ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 17.0,
+        "width": 416,
+        "size": 76,
+        "text": "4123BA07",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

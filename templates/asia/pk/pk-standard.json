@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pk-standard",
+  "names": {
+    "en": "Pakistan · Islamabad",
+    "zh": "巴基斯坦 · 伊斯兰堡"
+  },
+  "country": "PK",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LL·NNN",
+    "sample": "AB·482",
+    "hint": {
+      "en": "2 letters + 3 digits",
+      "zh": "2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Pakistan",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Pakistan"
+  ],
+  "notes": "Pakistan has no national plate; this is the plate of the Islamabad Capital Territory. Gidole with a stroke stands in for the lettering. Size from Wikipedia; heights and positions are measured from the illustration there. The picture of the Faisal Mosque is an original simplified drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "mosque",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 75,
+        "height": 144,
+        "asset": "pk-mosque"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298.2,
+        "height": 145.2,
+        "radius": 9,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 34.0,
+        "width": 204,
+        "size": 56,
+        "text": "AB·482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "territory",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 119.7,
+        "width": 208,
+        "size": 16.6,
+        "text": "ICT - ISLAMABAD",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1,
+        "stroke": "#141414",
+        "strokeWidth": 1.4
+      }
+    ]
+  }
+}

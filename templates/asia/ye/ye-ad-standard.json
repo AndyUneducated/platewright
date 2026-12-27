@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ye-ad-standard",
+  "names": {
+    "en": "Aden",
+    "zh": "亚丁"
+  },
+  "country": "YE",
+  "subdivision": "YE-AD",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1023",
+    "hint": {
+      "en": "4 digits",
+      "zh": "4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Yemen"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Noto Sans Arabic stands in for the Arabic lettering. The lighthouse is an original simplified drawing. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "city-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 14.0,
+        "width": 100,
+        "size": 32,
+        "text": "عدن",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "city",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 72.0,
+        "width": 100,
+        "size": 20,
+        "text": "ADEN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "lighthouse",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "ye-lighthouse",
+        "visible": true,
+        "x": 148,
+        "y": 12,
+        "width": 43,
+        "height": 86.0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 236,
+        "y": 20.5,
+        "width": 260,
+        "size": 69,
+        "text": "1023",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

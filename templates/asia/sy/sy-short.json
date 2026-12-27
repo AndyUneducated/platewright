@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sy-short",
+  "names": {
+    "en": "Syria · Short plate",
+    "zh": "叙利亚 · 短牌"
+  },
+  "country": "SY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "34567",
+    "hint": {
+      "en": "5 digits; the 2-digit class prefix is a separate field",
+      "zh": "5 位数字；2 位类别前缀为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Syria"
+  ],
+  "notes": "305 x 155 mm. The layout follows the written description: prefix top left, flag top centre, SYR top right. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 16.0,
+        "width": 62,
+        "size": 40,
+        "text": "12",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "sy-flag",
+        "visible": true,
+        "x": 122,
+        "y": 15,
+        "width": 61,
+        "height": 40.67
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 212,
+        "y": 13.0,
+        "width": 76,
+        "size": 16,
+        "text": "سورية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 212,
+        "y": 42.0,
+        "width": 76,
+        "size": 16,
+        "text": "SYR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 70.0,
+        "width": 273,
+        "size": 68,
+        "text": "34567",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

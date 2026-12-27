@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mv-taxi",
+  "names": {
+    "en": "Maldives · Taxi",
+    "zh": "马尔代夫 · 出租车"
+  },
+  "country": "MV",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "TNNNN",
+    "sample": "T1486",
+    "hint": {
+      "en": "Type letter + 4 digits; serial letters and category are on the first row",
+      "zh": "类型字母 + 4 位数字；系列字母和车辆类别在第一行"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Maldives",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Maldives"
+  ],
+  "notes": "Overpass stands in for the lettering. No size is published in the source: 300 x 150 mm is estimated from photographs, as are heights and positions.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#F4C81E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 284,
+        "height": 134,
+        "radius": 3,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 24.0,
+        "width": 160,
+        "size": 34,
+        "text": "AB1A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 75.0,
+        "width": 248,
+        "size": 50,
+        "text": "T1486",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3,
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 32.5,
+        "y": 22.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 260.5,
+        "y": 22.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

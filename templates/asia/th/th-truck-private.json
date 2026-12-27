@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "th-truck-private",
+  "names": {
+    "en": "Thailand · Private truck and bus",
+    "zh": "泰国 · 自用货车及客车"
+  },
+  "country": "TH",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1997-present",
+  "serial": {
+    "pattern": "NN-NNNN",
+    "sample": "70-2157",
+    "hint": {
+      "en": "2 series digits + 4 digits",
+      "zh": "2 位系列号 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Thailand"
+  ],
+  "notes": "Barlow Semi Condensed and Noto Sans Thai stand in for the official dies. Size from Wikipedia; heights and positions are measured from a photograph. The seal is simplified.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 220,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 220,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 430,
+        "height": 210,
+        "radius": 12,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 17.0,
+        "width": 228,
+        "size": 29,
+        "text": "THAILAND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 5
+      },
+      {
+        "id": "province-code",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 352,
+        "y": 17.0,
+        "width": 46,
+        "size": 29,
+        "text": "10",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 60.0,
+        "width": 384,
+        "size": 92,
+        "text": "70-2157",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
+      },
+      {
+        "id": "province",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 171.0,
+        "width": 210,
+        "size": 25,
+        "text": "กรุงเทพมหานคร",
+        "font": "noto-sans-thai",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 36,
+        "y": 168,
+        "width": 28,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#141414\" stroke-width=\"1.8\"/>",
+        "opacity": 1
+      },
+      {
+        "id": "seal-text",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 39,
+        "y": 177.0,
+        "width": 22,
+        "size": 10,
+        "text": "ขส",
+        "font": "noto-sans-thai",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 409.5,
+        "y": 19.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 215.5,
+        "y": 203.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bh-diplomatic",
+  "names": {
+    "en": "Bahrain · Diplomatic",
+    "zh": "巴林 · 外交"
+  },
+  "country": "BH",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "243",
+    "hint": {
+      "en": "3 digits",
+      "zh": "3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bahrain",
+    "https://matriculasdelmundo.com/en/bahrain.html"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Noto Sans Arabic stands in for the Arabic lettering. The sources call the sizes European and American without measurements; 335 x 155 mm is assumed.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 64,
+        "viewBox": [
+          0,
+          0,
+          329,
+          64
+        ],
+        "markup": "<path d=\"M8 0 H321 A8 8 0 0 1 329 8 V64 H0 V8 A8 8 0 0 1 8 0 Z\" fill=\"#4F8A6B\"/>"
+      },
+      {
+        "id": "edge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 317,
+        "y": 3,
+        "width": 15,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          15,
+          149
+        ],
+        "markup": "<path d=\"M0 0 H7 A8 8 0 0 1 15 8 V141 A8 8 0 0 1 7 149 H0 Z\" fill=\"#BFC1C4\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12.0,
+        "width": 112,
+        "size": 22,
+        "text": "BAHRAIN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 42.0,
+        "width": 112,
+        "size": 20,
+        "text": "C.D.",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 10.0,
+        "width": 150,
+        "size": 17,
+        "text": "البحرين",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 40.0,
+        "width": 150,
+        "size": 15,
+        "text": "هيئة دبلوماسية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 78.5,
+        "width": 220,
+        "size": 59,
+        "text": "243",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

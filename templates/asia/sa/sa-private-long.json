@@ -1,0 +1,234 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sa-private-long",
+  "names": {
+    "en": "Saudi Arabia · Private, long plate",
+    "zh": "沙特阿拉伯 · 私家车（长牌）"
+  },
+  "country": "SA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "7356",
+    "hint": {
+      "en": "4 digits; the 3 letters and the Arabic lines are separate fields",
+      "zh": "4 位数字；3 个字母和阿拉伯文各为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saudi_Arabia"
+  ],
+  "notes": "European size with the KSA strip in the middle. The source gives both 520 x 110 and 550 x 110 mm; 520 is used here. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The emblem is an original simplified drawing, the hologram a plain grey block; character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 233.6,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 312,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-row-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 56,
+        "width": 231,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-row-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 313,
+        "y": 56,
+        "width": 204,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "digits-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 15.0,
+        "width": 196,
+        "size": 29,
+        "text": "٧٣٥٦",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 24
+      },
+      {
+        "id": "letters-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 326,
+        "y": 13.0,
+        "width": 178,
+        "size": 24,
+        "text": "ح  ن  ط",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 66.0,
+        "width": 196,
+        "size": 33,
+        "text": "7356",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 28
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 326,
+        "y": 66.0,
+        "width": 178,
+        "size": 33,
+        "text": "TNJ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 38
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "sa-emblem",
+        "visible": true,
+        "x": 258,
+        "y": 7,
+        "width": 31,
+        "height": 34.1
+      },
+      {
+        "id": "country-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 245,
+        "y": 43.0,
+        "width": 58,
+        "size": 8,
+        "text": "السعودية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 243,
+        "y": 60.0,
+        "width": 62,
+        "size": 19,
+        "text": "KSA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 246,
+        "y": 89,
+        "width": 28,
+        "height": 9,
+        "fill": "#B8C0CC"
+      },
+      {
+        "id": "class-symbol",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 282,
+        "y": 85,
+        "width": 17,
+        "height": 17,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#111111\"/>"
+      }
+    ]
+  }
+}

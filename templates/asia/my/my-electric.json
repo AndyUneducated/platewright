@@ -1,0 +1,145 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-electric",
+  "names": {
+    "en": "Malaysia · Electric, JPJePlate",
+    "zh": "马来西亚 · 电动车电子牌"
+  },
+  "country": "MY",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2024-present",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "VKL 4827",
+    "hint": {
+      "en": "Up to 3 letters + up to 4 digits",
+      "zh": "最多 3 位字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. Size taken as the European 520 x 110 mm that Wikipedia refers to; positions are measured from the illustration there. The repeated security wording in the border and the QR code are simplified. The flag is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#161616"
+      },
+      {
+        "id": "field",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 7,
+        "y": 7,
+        "width": 506,
+        "height": 96,
+        "radius": 5,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 7,
+        "y": 7,
+        "width": 42,
+        "height": 96,
+        "radius": 5,
+        "fill": "#97BF2B"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 11,
+        "y": 17,
+        "width": 34,
+        "height": 17,
+        "asset": "my-flag"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 82.4,
+        "width": 36,
+        "size": 11.2,
+        "text": "MAL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0.6,
+        "stroke": "#141414",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 21.8,
+        "width": 426,
+        "size": 68.4,
+        "text": "VKL 4827",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 490,
+        "y": 82,
+        "width": 16,
+        "height": 16,
+        "asset": "mx-qr",
+        "colors": {
+          "fill": "#B9BDC2"
+        }
+      },
+      {
+        "id": "front",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 444,
+        "y": 94.0,
+        "width": 34,
+        "size": 5.5,
+        "text": "FRONT",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A5A9AE",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

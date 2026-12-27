@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-sh-short",
+  "names": {
+    "en": "Sharjah · Short plate",
+    "zh": "沙迦 · 短牌"
+  },
+  "country": "AE",
+  "subdivision": "AE-SH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "14567",
+    "hint": {
+      "en": "Up to 5 digits; number code in its own field",
+      "zh": "最多 5 位数字；数字代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html"
+  ],
+  "notes": "Black frame, category number 1 to 5 (some plates have an orange field). Barlow Semi Condensed stands in for the official dies.  335 x 155 mm. Character heights are estimated. Noto Sans Arabic stands in for the Arabic lettering. ",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 328.0,
+        "height": 148.0,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "emirate-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 16.0,
+        "width": 112,
+        "size": 18,
+        "text": "SHARJAH",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 12.0,
+        "width": 40,
+        "size": 32,
+        "text": "2",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 188,
+        "y": 13.0,
+        "width": 130,
+        "size": 19,
+        "text": "الشارقة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 51.0,
+        "width": 283,
+        "size": 68,
+        "text": "14567",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "uae-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 129.0,
+        "width": 70,
+        "size": 13,
+        "text": "U.A.E",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "uae-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 128.0,
+        "width": 64,
+        "size": 11,
+        "text": "ا.ع.م",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

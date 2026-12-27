@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bt-government",
+  "names": {
+    "en": "Bhutan · Government",
+    "zh": "不丹 · 政府"
+  },
+  "country": "BT",
+  "category": "government",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "BG-N-LNNNN",
+    "sample": "BG-1-A1893",
+    "hint": {
+      "en": "Type + region + letter + 4 digits",
+      "zh": "类型 + 地区 + 字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bhutan",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Bhutan"
+  ],
+  "notes": "Overpass and a Tibetan-script Noto font stand in for the lettering. No size is published in the source: 400 x 145 mm is estimated from photographs, as are heights and positions.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 145,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 145,
+        "fill": "#C9302C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 392,
+        "height": 137,
+        "radius": 5,
+        "stroke": "#F7C93B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "dzongkha",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 24.0,
+        "width": 184,
+        "size": 24,
+        "text": "གཞུང་འཁོར",
+        "font": "noto-serif-tibetan",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7C93B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 82.0,
+        "width": 368,
+        "size": 48,
+        "text": "BG-1-A1893",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7C93B",
+        "letterSpacing": 3,
+        "stroke": "#F7C93B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 87.5,
+        "y": 21.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 303.5,
+        "y": 21.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

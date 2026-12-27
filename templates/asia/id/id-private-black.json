@@ -1,0 +1,109 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "id-private-black",
+  "names": {
+    "en": "Indonesia · Private, black",
+    "zh": "印度尼西亚 · 私家车黑底牌"
+  },
+  "country": "ID",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-2022",
+  "serial": {
+    "pattern": "L NNNN LL",
+    "sample": "B 1945 KL",
+    "hint": {
+      "en": "Area letter + up to 4 digits + up to 3 letters",
+      "zh": "地区字母 + 最多 4 位数字 + 最多 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia"
+  ],
+  "notes": "Gidole with a stroke stands in for the 2011 dies. Size from Wikipedia; heights and positions are measured from an illustration. The Traffic Corps emblem is an original simplified shield. The colours were replaced in June 2022 but stayed valid for five years.",
+  "design": {
+    "plate": {
+      "width": 430,
+      "height": 135,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 135,
+        "fill": "#151515"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 424,
+        "height": 129,
+        "radius": 8,
+        "stroke": "#F4F4F4",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 16.5,
+        "width": 394,
+        "size": 67,
+        "text": "B 1945 KL",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "letterSpacing": 9,
+        "stroke": "#F4F4F4",
+        "strokeWidth": 3
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 155,
+        "y": 97.8,
+        "width": 120,
+        "size": 20.4,
+        "text": "07·16",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "letterSpacing": 4,
+        "stroke": "#F4F4F4",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "police-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 19,
+        "y": 99,
+        "width": 17,
+        "height": 19.27,
+        "asset": "id-police-mark",
+        "colors": {
+          "fill": "#5A5D61",
+          "gap": "#151515"
+        }
+      }
+    ]
+  }
+}

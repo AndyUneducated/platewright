@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "vn-diplomatic",
+  "names": {
+    "en": "Vietnam · Diplomatic",
+    "zh": "越南 · 外交"
+  },
+  "country": "VN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN-NNN",
+    "sample": "80-123",
+    "hint": {
+      "en": "Province + country code; NG and the number are separate",
+      "zh": "省份代码 + 国家代码；NG 和编号可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the police typeface. Sizes are those drawn in the 2020 template on Wikipedia; heights and positions are measured from it. The police stamp is a plain ring. Layout follows the format 80-123-NG-45 on Wikipedia and an illustration of the similar QT plate.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513.0,
+        "height": 103.0,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 21.0,
+        "width": 232,
+        "size": 68,
+        "text": "80-123",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      },
+      {
+        "id": "dash-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 21.0,
+        "width": 24,
+        "size": 68,
+        "text": "-",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "status",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 278,
+        "y": 21.0,
+        "width": 88,
+        "size": 68,
+        "text": "NG",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E02B20",
+        "letterSpacing": 4
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 370,
+        "y": 21.0,
+        "width": 130,
+        "size": 68,
+        "text": "-45",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

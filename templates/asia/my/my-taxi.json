@@ -1,0 +1,73 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-taxi",
+  "names": {
+    "en": "Malaysia · Taxi",
+    "zh": "马来西亚 · 出租车"
+  },
+  "country": "MY",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "HWD 3786",
+    "hint": {
+      "en": "Up to 3 letters + up to 4 digits",
+      "zh": "最多 3 位字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+  ],
+  "notes": "Overpass stands in for the factory lettering, which is not standardised. Plate size varies in practice; 520 x 110 mm is a common frame size and an assumption, and so is the 70 mm character height. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F3F4F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513.0,
+        "height": 103.0,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 20.0,
+        "width": 456,
+        "size": 70,
+        "text": "HWD 3786",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9
+      }
+    ]
+  }
+}

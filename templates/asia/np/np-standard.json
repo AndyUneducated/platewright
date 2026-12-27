@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "np-standard",
+  "names": {
+    "en": "Nepal · Front",
+    "zh": "尼泊尔 · 前牌"
+  },
+  "country": "NP",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "L LLNNNN",
+    "sample": "B AB0123",
+    "hint": {
+      "en": "Vehicle class + 2 letters + 4 digits",
+      "zh": "车辆类别 + 2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nepal"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. Sizes from Wikipedia; heights and positions are measured from the illustrations there. The security mark is a plain ring on grey and the flag an original drawing.",
+  "design": {
+    "plate": {
+      "width": 450,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 450,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 442.8,
+        "height": 102.8,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 20,
+        "y": 11,
+        "width": 33,
+        "height": 40.33,
+        "asset": "np-flag"
+      },
+      {
+        "id": "nep",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 55.3,
+        "width": 34,
+        "size": 11.4,
+        "text": "NEP",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3FA0",
+        "letterSpacing": 0.8,
+        "stroke": "#1F3FA0",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "mark-ground",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 24,
+        "y": 75,
+        "width": 22,
+        "height": 22,
+        "fill": "#C4C7CA"
+      },
+      {
+        "id": "mark",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 25.76,
+        "y": 76.76,
+        "width": 18.48,
+        "height": 18.48,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#8A8F96\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#8A8F96\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#8A8F96\" stroke-width=\"1.2\"/>",
+        "opacity": 1
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 11.0,
+        "width": 190,
+        "size": 14,
+        "text": "BAGMATI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 35.8,
+        "width": 340,
+        "size": 56.4,
+        "text": "B AB0123",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1,
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 433.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

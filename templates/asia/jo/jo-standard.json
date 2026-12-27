@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jo-standard",
+  "names": {
+    "en": "Jordan",
+    "zh": "约旦"
+  },
+  "country": "JO",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NN-NNNNN",
+    "sample": "10-61492",
+    "hint": {
+      "en": "Prefix - number",
+      "zh": "前缀 - 号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jordan"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The real lettering resembles British plates. The article also mentions 550 x 110 mm. Character heights and shades are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 15.0,
+        "width": 74,
+        "size": 20,
+        "text": "الأردن",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 78.0,
+        "width": 74,
+        "size": 15,
+        "text": "JORDAN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 17.0,
+        "width": 408,
+        "size": 76,
+        "text": "10-61492",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

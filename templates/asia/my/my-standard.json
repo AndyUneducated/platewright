@@ -1,0 +1,73 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-standard",
+  "names": {
+    "en": "Malaysia · Private and commercial",
+    "zh": "马来西亚 · 普通车辆"
+  },
+  "country": "MY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "VKL 4827",
+    "hint": {
+      "en": "Up to 3 letters + up to 4 digits",
+      "zh": "最多 3 位字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+  ],
+  "notes": "Overpass stands in for the factory lettering, which is not standardised. Plate size varies in practice; 520 x 110 mm is a common frame size and an assumption, and so is the 70 mm character height. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#121212"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513.0,
+        "height": 103.0,
+        "radius": 7,
+        "stroke": "#F5F5F5",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 20.0,
+        "width": 456,
+        "size": 70,
+        "text": "VKL 4827",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bh-short",
+  "names": {
+    "en": "Bahrain · Short plate",
+    "zh": "巴林 · 短牌"
+  },
+  "country": "BH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "243783",
+    "hint": {
+      "en": "Up to 6 digits",
+      "zh": "最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bahrain",
+    "https://matriculasdelmundo.com/en/bahrain.html"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Noto Sans Arabic stands in for the Arabic lettering. The sources call the sizes European and American without measurements; 335 x 155 mm is assumed.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "edge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 317,
+        "y": 3,
+        "width": 15,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          15,
+          149
+        ],
+        "markup": "<path d=\"M0 0 H7 A8 8 0 0 1 15 8 V141 A8 8 0 0 1 7 149 H0 Z\" fill=\"#BFC1C4\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#13268C",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 22.0,
+        "width": 108,
+        "size": 24,
+        "text": "BAHRAIN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#13268C"
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "bh-flag",
+        "visible": true,
+        "x": 126,
+        "y": 17,
+        "width": 62,
+        "height": 37.2
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 194,
+        "y": 20.0,
+        "width": 112,
+        "size": 23,
+        "text": "البحرين",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#13268C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 68.5,
+        "width": 292,
+        "size": 67,
+        "text": "243783",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#13268C",
+        "letterSpacing": 2,
+        "stroke": "#13268C",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

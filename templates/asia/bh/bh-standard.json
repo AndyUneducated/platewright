@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bh-standard",
+  "names": {
+    "en": "Bahrain",
+    "zh": "巴林"
+  },
+  "country": "BH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "243783",
+    "hint": {
+      "en": "Up to 6 digits",
+      "zh": "最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bahrain",
+    "https://matriculasdelmundo.com/en/bahrain.html"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Noto Sans Arabic stands in for the Arabic lettering. The sources call the sizes European and American without measurements; 520 x 110 mm is assumed. The grey stripe is the security strip.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "edge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 500,
+        "y": 3,
+        "width": 17,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          17,
+          104
+        ],
+        "markup": "<path d=\"M0 0 H9 A8 8 0 0 1 17 8 V96 A8 8 0 0 1 9 104 H0 Z\" fill=\"#BFC1C4\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#13268C",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "bh-flag",
+        "visible": true,
+        "x": 14,
+        "y": 28,
+        "width": 90,
+        "height": 54.0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 22.5,
+        "width": 254,
+        "size": 65,
+        "text": "243783",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#13268C",
+        "letterSpacing": 2,
+        "stroke": "#13268C",
+        "strokeWidth": 5
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 374,
+        "y": 20.0,
+        "width": 112,
+        "size": 20,
+        "text": "البحرين",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#13268C"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 374,
+        "y": 66.0,
+        "width": 112,
+        "size": 22,
+        "text": "BAHRAIN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#13268C"
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ir-diplomatic",
+  "names": {
+    "en": "Iran · Diplomatic",
+    "zh": "伊朗 · 外交"
+  },
+  "country": "IR",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2005-present",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "۳۴۵",
+    "hint": {
+      "en": "3 digits; the first 2 digits, the letter and the province code are separate fields",
+      "zh": "3 位数字；前 2 位数字、字母和省份代码为单独字段"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran"
+  ],
+  "notes": "Read from left to right: two digits, letter, three digits, then the province code (11 is Tehran). Noto Sans Arabic stands in for the Arabic lettering. The official plate uses its own heavier Persian lettering. Character heights and shades are estimated. The flag is simplified.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#4AA3E0"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 42,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          42,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H42 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#1D3C94\"/>"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "ir-flag",
+        "visible": true,
+        "x": 7,
+        "y": 9,
+        "width": 34,
+        "height": 19.43
+      },
+      {
+        "id": "ir-1",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 74.0,
+        "width": 34,
+        "size": 9,
+        "text": "I.R.",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "ir-2",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 88.0,
+        "width": 34,
+        "size": 10,
+        "text": "IRAN",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 406,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 22.0,
+        "width": 86,
+        "size": 66,
+        "text": "۱۲",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 24.0,
+        "width": 88,
+        "size": 62,
+        "text": "D",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 234,
+        "y": 22.0,
+        "width": 164,
+        "size": 66,
+        "text": "۳۴۵",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "iran-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 418,
+        "y": 12.0,
+        "width": 88,
+        "size": 15,
+        "text": "سیاسی",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 418,
+        "y": 41.0,
+        "width": 88,
+        "size": 54,
+        "text": "۱۱",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

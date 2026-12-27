@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ph-electric",
+  "names": {
+    "en": "Philippines · Electric and hybrid",
+    "zh": "菲律宾 · 电动及混动车"
+  },
+  "country": "PH",
+  "category": "electric",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "NNV 4827",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Philippines"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. Size from Wikipedia; heights and positions are measured from the illustrations there. The QR code is a dummy pattern.",
+  "design": {
+    "plate": {
+      "width": 390,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 140,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 384,
+        "height": 134,
+        "radius": 8,
+        "stroke": "#1F7A3E",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 84,
+        "y": 10,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot",
+        "colors": {
+          "rim": "#A5A9AE",
+          "hole": "#DDE0E3"
+        }
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 290,
+        "y": 10,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot",
+        "colors": {
+          "rim": "#A5A9AE",
+          "hole": "#DDE0E3"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 34.0,
+        "width": 362,
+        "size": 68,
+        "text": "NNV 4827",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F7A3E",
+        "stroke": "#1F7A3E",
+        "strokeWidth": 4
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 364,
+        "y": 113,
+        "width": 15,
+        "height": 15,
+        "asset": "mx-qr",
+        "colors": {
+          "fill": "#55585C",
+          "field": "#FCFCFB"
+        }
+      }
+    ]
+  }
+}
