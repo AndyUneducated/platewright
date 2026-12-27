@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pl-electric",
+  "names": {
+    "en": "Poland · Electric",
+    "zh": "波兰 · 电动车"
+  },
+  "country": "PL",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "NNNNL",
+    "sample": "4827E",
+    "hint": {
+      "en": "Area code of 2-3 letters, then 5 characters",
+      "zh": "2-3 位地区代码，后接 5 位字符"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Polen)",
+    "https://eli.gov.pl/api/acts/DU/2022/1847/text.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Polish plate typeface. The sources give no character height, so it is estimated. The size is 520 x 114 mm in the overview of European plates and 520 x 110 mm in the article on Poland. The sticker is a plain silver disc in place of the hologram; its size and position are estimated. The shade of light green is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 114,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 114,
+        "fill": "#B5DDA0"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 114,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.0,
+        "y": 14.82,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 71.82,
+        "width": 37,
+        "size": 22,
+        "text": "PL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 108,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 18.5,
+        "width": 140,
+        "size": 77,
+        "text": "WX",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 199,
+        "y": 45,
+        "width": 24,
+        "height": 24,
+        "fill": "#D3D8DC",
+        "stroke": "#8F979E",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "sticker-ring",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 203,
+        "y": 49,
+        "width": 16,
+        "height": 16,
+        "stroke": "#8F979E",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 230,
+        "y": 18.5,
+        "width": 276,
+        "size": 77,
+        "text": "4827E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

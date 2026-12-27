@@ -1,0 +1,108 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "az-standard",
+  "names": {
+    "en": "Azerbaijan",
+    "zh": "阿塞拜疆"
+  },
+  "country": "AZ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "NN-LL-NNN",
+    "sample": "10-BK-482",
+    "hint": {
+      "en": "Region number + 2 letters + 3 digits",
+      "zh": "地区编号 + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Azerbaijan",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Aserbaidschan)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. Flag and AZ stand on the left without a separate band; their sizes are estimated. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 20,
+        "width": 42,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"6.7\" fill=\"#00A3DD\"/><rect y=\"6.67\" width=\"30\" height=\"6.7\" fill=\"#E4002B\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#4DA32F\"/><circle cx=\"14.4\" cy=\"10\" r=\"2.6\" fill=\"#FFFFFF\"/><circle cx=\"15.2\" cy=\"10\" r=\"2.1\" fill=\"#E4002B\"/><path d=\"M17.4 8.6 L17.8 9.6 L18.8 10 L17.8 10.4 L17.4 11.4 L17 10.4 L16 10 L17 9.6 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 64.0,
+        "width": 42,
+        "size": 22,
+        "text": "AZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 17.0,
+        "width": 444,
+        "size": 76,
+        "text": "10-BK-482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

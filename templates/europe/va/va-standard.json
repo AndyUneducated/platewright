@@ -1,0 +1,91 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "va-standard",
+  "names": {
+    "en": "Vatican City",
+    "zh": "梵蒂冈"
+  },
+  "country": "VA",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "01482",
+    "hint": {
+      "en": "SCV, then 5 digits",
+      "zh": "SCV，后接 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vatican_City",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Vatikanstadt)",
+    "https://matriculasdelmundo.com/en/vatican.html",
+    "https://www.targheitaliane.it/vatican/vatican.html?noframe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The size is 486 x 109 mm as given by two collector sites; Wikipedia lists 520 x 110 mm. The sources describe no coat of arms on the face of current plates. SCV stands for Status Civitatis Vaticanae and marks vehicles of the state. The dot after it stands at middle height on recent plates.",
+  "design": {
+    "plate": {
+      "width": 486,
+      "height": 109,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 486,
+        "height": 109,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 18.0,
+        "width": 170,
+        "size": 72,
+        "text": "SCV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 199,
+        "y": 49,
+        "width": 10,
+        "height": 10,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 216,
+        "y": 18.0,
+        "width": 250,
+        "size": 72,
+        "text": "01482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

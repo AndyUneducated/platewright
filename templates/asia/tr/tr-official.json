@@ -1,0 +1,109 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-official",
+  "names": {
+    "en": "Türkiye · Official",
+    "zh": "土耳其 · 公务"
+  },
+  "country": "TR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "NN LL NNN",
+    "sample": "06 BK 482",
+    "hint": {
+      "en": "Province number + 2 letters + 3 digits",
+      "zh": "省份编号 + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(T%C3%BCrkei)"
+  ],
+  "notes": "Gidole with a stroke stands in for DIN 1451. Characters are 76.8 mm high as in the typeface that becomes compulsory in 2027. The blue stripe is 40 mm wide as specified. White on black. The white border is assumed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#151515"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 40,
+        "height": 102,
+        "viewBox": [
+          0,
+          0,
+          40,
+          102
+        ],
+        "markup": "<path d=\"M40 0 H7 A7 7 0 0 0 0 7 V95 A7 7 0 0 0 7 102 H40 Z\" fill=\"#003399\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 75.0,
+        "width": 32,
+        "size": 21,
+        "text": "TR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 18.85,
+        "width": 454,
+        "size": 72.3,
+        "text": "06 BK 482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4.5
+      }
+    ]
+  }
+}

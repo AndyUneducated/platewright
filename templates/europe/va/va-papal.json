@@ -1,0 +1,79 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "va-papal",
+  "names": {
+    "en": "Vatican City · Papal",
+    "zh": "梵蒂冈 · 教宗座驾"
+  },
+  "country": "VA",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1988-present",
+  "serial": {
+    "pattern": "N",
+    "sample": "1",
+    "hint": {
+      "en": "SCV, then a low number",
+      "zh": "SCV，后接小号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vatican_City",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Vatikanstadt)",
+    "https://matriculasdelmundo.com/en/vatican.html",
+    "https://www.targheitaliane.it/vatican/vatican.html?noframe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The size is 486 x 109 mm as given by two collector sites; Wikipedia lists 520 x 110 mm. The sources describe no coat of arms on the face of current plates. Vehicles of the pope and of cardinals have red characters. The shade of red and the spacing are estimated.",
+  "design": {
+    "plate": {
+      "width": 486,
+      "height": 109,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 486,
+        "height": 109,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 18.0,
+        "width": 186,
+        "size": 72,
+        "text": "SCV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8102E",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 306,
+        "y": 18.0,
+        "width": 90,
+        "size": 72,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8102E"
+      }
+    ]
+  }
+}

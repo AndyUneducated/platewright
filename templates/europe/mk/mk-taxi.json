@@ -1,0 +1,162 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mk-taxi",
+  "names": {
+    "en": "North Macedonia · Taxi",
+    "zh": "北马其顿 · 出租车"
+  },
+  "country": "MK",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "NNNN-LL",
+    "sample": "4827-AB",
+    "hint": {
+      "en": "Town code, then 4 digits + 2 letters",
+      "zh": "城市代码，后接 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The badge repeats the town code and the series letters in Cyrillic, so change it together with the serial. The sources call it red and yellow without describing it further; its drawing and place are estimated. Plates of the same design showed MK until 2019.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFD200"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 78.0,
+        "width": 37,
+        "size": 19,
+        "text": "NMK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "town",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 17.0,
+        "width": 102,
+        "size": 76,
+        "text": "SK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 163,
+        "y": 28,
+        "width": 34,
+        "height": 54,
+        "radius": 4,
+        "fill": "#D01C2A",
+        "stroke": "#F7C600",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "badge-town",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 35.0,
+        "width": 28,
+        "size": 17,
+        "text": "СК",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7D100"
+      },
+      {
+        "id": "badge-series",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 58.0,
+        "width": 28,
+        "size": 17,
+        "text": "АБ",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7D100"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 203,
+        "y": 17.0,
+        "width": 304,
+        "size": 76,
+        "text": "4827-AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

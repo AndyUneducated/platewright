@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-no-flag",
+  "names": {
+    "en": "Russia · Without flag",
+    "zh": "俄罗斯 · 无国旗"
+  },
+  "country": "RU",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "482",
+    "hint": {
+      "en": "Digits; letters and region code are separate",
+      "zh": "数字；字母和地区代码可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
+    "https://legalacts.ru/doc/gost-r-50577-2018-natsionalnyi-standart-rossiiskoi-federatsii-znaki-gosudarstvennye/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones, so the letters are separate parts and the Random button changes only the digits. Owners may order plates without the flag since 2013. The place of RUS on such plates is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513.0,
+        "height": 105.0,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 384,
+        "y": 3.5,
+        "width": 3,
+        "height": 105,
+        "fill": "#111111"
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 37.25,
+        "width": 52,
+        "size": 53.5,
+        "text": "K",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 19.75,
+        "width": 170,
+        "size": 70.5,
+        "text": "482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 5.5
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 256,
+        "y": 37.25,
+        "width": 120,
+        "size": 53.5,
+        "text": "MP",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 392,
+        "y": 15.25,
+        "width": 117,
+        "size": 53.5,
+        "text": "77",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 393,
+        "y": 81.8,
+        "width": 115,
+        "size": 16.4,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

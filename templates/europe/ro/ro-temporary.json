@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ro-temporary",
+  "names": {
+    "en": "Romania · Temporary",
+    "zh": "罗马尼亚 · 临时号牌"
+  },
+  "country": "RO",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "LL 0NNNNN",
+    "sample": "CJ 048271",
+    "hint": {
+      "en": "County code + 3 to 6 digits, starting with 0",
+      "zh": "县代码 + 3-6 位数字，以 0 开头"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Romania",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Gidole with a stroke stands in for DIN 1451. The sources give no character height, so it is estimated. Short-term plate with red characters; the red border and the shade of red are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.0,
+        "y": 14.3,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 69.3,
+        "width": 37,
+        "size": 22,
+        "text": "RO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#C8202F",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 19.25,
+        "width": 450,
+        "size": 71.5,
+        "text": "CJ 048271",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8202F",
+        "letterSpacing": 5,
+        "stroke": "#C8202F",
+        "strokeWidth": 4.5
+      }
+    ]
+  }
+}

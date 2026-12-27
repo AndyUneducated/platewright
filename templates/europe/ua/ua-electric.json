@@ -1,0 +1,140 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-electric",
+  "names": {
+    "en": "Ukraine · Electric",
+    "zh": "乌克兰 · 电动车"
+  },
+  "country": "UA",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "LL NNNN YL",
+    "sample": "KA 4827 YB",
+    "hint": {
+      "en": "Region code + 4 digits + series starting with Y (Z until 2022)",
+      "zh": "地区代码 + 4 位数字 + Y 开头的字母（2022 年前为 Z）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ukraine)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
+    "https://unn.ua/en/news/ukrainian-vehicle-license-plates-what-types-there-are-and-what-the-letters-and-numbers-mean",
+    "https://olavsplates.com/ukraine.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. Only A, B, E, I, K, M, H, O, P, C, T and X are used on ordinary plates, the Cyrillic letters that look like Latin ones; the Random button does not know this rule. The sources describe the band as blue with the flag above UA, one also mentions the coat of arms: the trident is a hidden part, drawn by us. The shade of green and the green border are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 112,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 6,
+        "y": 14,
+        "width": 34,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          34,
+          24
+        ],
+        "markup": "<rect width=\"34\" height=\"12\" fill=\"#1F63C7\"/><rect y=\"12\" width=\"34\" height=\"12\" fill=\"#FFD500\"/><rect x=\"0.4\" y=\"0.4\" width=\"33.2\" height=\"23.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 77.0,
+        "width": 38,
+        "size": 23,
+        "text": "UA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-trident",
+        "role": "band-left",
+        "type": "svg",
+        "visible": false,
+        "x": 16,
+        "y": 44,
+        "width": 14,
+        "height": 19.6,
+        "viewBox": [
+          0,
+          0,
+          20,
+          28
+        ],
+        "markup": "<path d=\"M10 1 C8.4 5 9 9 8.6 13 C8.4 15.4 6.4 16 5.4 14.4 C4.8 11 4.6 6 1 3 V21 H6.4 C7 23.6 8.4 25 10 27 C11.6 25 13 23.6 13.6 21 H19 V3 C15.4 6 15.2 11 14.6 14.4 C13.6 16 11.6 15.4 11.4 13 C11 9 11.6 5 10 1 Z\" fill=\"#FFD500\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 106,
+        "radius": 8,
+        "stroke": "#0B7A3B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 20.25,
+        "width": 450,
+        "size": 71.5,
+        "text": "KA 4827 YB",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B7A3B",
+        "letterSpacing": 4,
+        "stroke": "#0B7A3B",
+        "strokeWidth": 4.5
+      }
+    ]
+  }
+}

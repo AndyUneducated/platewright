@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pl-historic",
+  "names": {
+    "en": "Poland · Historic vehicle",
+    "zh": "波兰 · 古董车"
+  },
+  "country": "PL",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "NNL",
+    "sample": "48K",
+    "hint": {
+      "en": "Area code of 2-3 letters, then a short serial",
+      "zh": "2-3 位地区代码，后接短序号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Polen)",
+    "https://eli.gov.pl/api/acts/DU/2022/1847/text.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Polish plate typeface. The sources give no character height, so it is estimated. The size is 520 x 114 mm in the overview of European plates and 520 x 110 mm in the article on Poland. The sticker is a plain silver disc in place of the hologram; its size and position are estimated. The vehicle symbol is an original drawing in an estimated position; the length of the serial is an example.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 114,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 114,
+        "fill": "#FFD100"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 114,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.0,
+        "y": 14.82,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 71.82,
+        "width": 37,
+        "size": 22,
+        "text": "PL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 108,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 18.5,
+        "width": 140,
+        "size": 77,
+        "text": "WX",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 199,
+        "y": 45,
+        "width": 24,
+        "height": 24,
+        "fill": "#D3D8DC",
+        "stroke": "#8F979E",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "sticker-ring",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 203,
+        "y": 49,
+        "width": 16,
+        "height": 16,
+        "stroke": "#8F979E",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 230,
+        "y": 18.5,
+        "width": 176,
+        "size": 77,
+        "text": "48K",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "symbol",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 416,
+        "y": 38,
+        "width": 84,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          44,
+          23.05
+        ],
+        "markup": "<path d=\"M2 17 C2 14 5 13 9 13 L18 12 L19.6 4 H34 C35.4 4 36 5 36.4 7 L38 13 C41 13.4 42 15 42 18 H39 A5 5 0 0 0 29 18 H16 A5 5 0 0 0 6 18 H2 Z M22 6 L21 12 H27 V6 Z M29 6 V12 H35 L33.6 6 Z\" fill=\"#111111\" fill-rule=\"evenodd\"/><circle cx=\"11\" cy=\"18\" r=\"3.8\" fill=\"#111111\"/><circle cx=\"34\" cy=\"18\" r=\"3.8\" fill=\"#111111\"/>"
+      }
+    ]
+  }
+}

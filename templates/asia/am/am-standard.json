@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "am-standard",
+  "names": {
+    "en": "Armenia",
+    "zh": "亚美尼亚"
+  },
+  "country": "AM",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "NN LL NNN",
+    "sample": "48 BK 275",
+    "hint": {
+      "en": "2 digits + 2 letters + 3 digits",
+      "zh": "2 位数字 + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Armenia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Armenien)"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The sources give no character height, so it is estimated. The flag, the oval AM sign and the silver strip are placed by description; hologram and Data Matrix code are left out. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 18,
+        "width": 36,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"6.7\" fill=\"#D90012\"/><rect y=\"6.67\" width=\"30\" height=\"6.7\" fill=\"#0033A0\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#F2A800\"/>"
+      },
+      {
+        "id": "oval",
+        "role": "band-left",
+        "type": "ellipse",
+        "visible": true,
+        "x": 11,
+        "y": 61,
+        "width": 38,
+        "height": 26,
+        "fill": "#FFFFFF",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 68.0,
+        "width": 28,
+        "size": 12,
+        "text": "AM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "silver-band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 54,
+        "y": 4,
+        "width": 7,
+        "height": 102,
+        "fill": "#C3C8CD"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 18.7,
+        "width": 438,
+        "size": 72.6,
+        "text": "48 BK 275",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ax-standard",
+  "names": {
+    "en": "Åland Islands",
+    "zh": "奥兰群岛"
+  },
+  "country": "AX",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1992-present",
+  "serial": {
+    "pattern": "Å\\LL NNN",
+    "sample": "ÅLB 482",
+    "hint": {
+      "en": "ÅL and an optional letter + up to 5 digits",
+      "zh": "ÅL 及可选字母 + 最多 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_%C3%85land",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(%C3%85land)",
+    "https://matriculasdelmundo.com/en/aland.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The size is 390 x 130 mm; other sources list plates about 340 mm wide. The coat of arms (a stag) is an original, simplified drawing. The top line follows a description in words, so its spacing is estimated.",
+  "design": {
+    "plate": {
+      "width": 390,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 384,
+        "height": 124,
+        "radius": 8,
+        "stroke": "#0F4FA0",
+        "strokeWidth": 2
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 118,
+        "y": 9,
+        "width": 24,
+        "height": 27.6,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#0F5AA6\" stroke=\"#0A3E75\" stroke-width=\"1\"/><path d=\"M9 21 C12 18.6 18 19 22 18.6 L25.6 13.4 L24.6 9 L26 9 L26.8 11.4 L28.6 7.6 L29.8 8.2 L28.4 12.4 L32.4 14.8 L31.4 16.6 L28.4 16.4 L26.4 22.6 L27.6 28 L26.6 34 H24.8 L25.2 28.4 L23 25.4 L15 25.6 L13.4 29 L14.4 34 H12.6 L11 28.6 L10.8 24 L8 24.6 Z\" fill=\"#F5C518\"/>"
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 14.0,
+        "width": 112,
+        "size": 18,
+        "text": "ÅLAND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F4FA0",
+        "letterSpacing": 4
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 270,
+        "y": 12,
+        "width": 33,
+        "height": 21.6,
+        "viewBox": [
+          0,
+          0,
+          26,
+          17
+        ],
+        "markup": "<rect width=\"26\" height=\"17\" fill=\"#0064AE\"/><path d=\"M8 0 H13 V17 H8 Z M0 6 H26 V11 H0 Z\" fill=\"#FFD300\"/><path d=\"M9.5 0 H11.5 V17 H9.5 Z M0 7.5 H26 V9.5 H0 Z\" fill=\"#DB0F16\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 52.0,
+        "width": 354,
+        "size": 64,
+        "text": "ÅLB 482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F4FA0",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}
