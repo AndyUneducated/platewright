@@ -1,0 +1,112 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-standard",
+  "names": {
+    "en": "Belgium",
+    "zh": "比利时"
+  },
+  "country": "BE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "N-LLL-NNN",
+    "sample": "2-ABC-123",
+    "hint": {
+      "en": "Index digit + 3 letters + 3 digits",
+      "zh": "1 位序号 + 3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
+    "https://belgianlicenceplates.blogspot.com/2009/07/plate-styles.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Belgian typeface. The character height is not given in the sources and is estimated. Ruby red RAL 3003 is shown as #8D1D2C. The embossed DIV seal and the hologram are left out. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.5,
+        "y": 14,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 72,
+        "width": 37,
+        "size": 21,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#8D1D2C",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 16,
+        "width": 452,
+        "size": 78,
+        "text": "2-ABC-123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8D1D2C",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "al-standard",
+  "names": {
+    "en": "Albania",
+    "zh": "阿尔巴尼亚"
+  },
+  "country": "AL",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "LL  NNN LL",
+    "sample": "AB  123 CD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Albania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Albanien)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Albanian typeface. The character height is not given in the sources and is estimated. The eagle and the hologram are simplified original drawings. The right band is blank, as on most real plates; year and region code were planned but are rarely shown.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-eagle",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 7.8,
+        "y": 16,
+        "width": 34.5,
+        "height": 38,
+        "viewBox": [
+          0,
+          0,
+          40,
+          44
+        ],
+        "markup": "<g><path d=\"M20 11 C18.6 8 17.6 5.4 14.6 4.4 C12.6 3.8 11 4.6 9.4 6.6 L12.6 7 L10.4 9.4 L13.8 9.2 C14.6 10.6 15 12 14.8 13.4 C11.6 12.6 8.6 10.6 6.8 8 L6.4 11 L3.4 9.6 L4.6 13 L1.4 12.8 L3.8 16 L0.8 17 L4 19 L1.6 21.2 L5.2 21.8 L4 24.6 L7.6 23.8 L7.8 26.6 L11 24.4 C11.8 26 12.8 27.4 13.4 28.6 L9.6 31.4 L12.6 31.6 L12 34.4 L15.6 31.8 L17 34 L15.4 39 L18.2 37.6 L20 42 H20.4 V11 Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(40 0) scale(-1 1)\"><path d=\"M20 11 C18.6 8 17.6 5.4 14.6 4.4 C12.6 3.8 11 4.6 9.4 6.6 L12.6 7 L10.4 9.4 L13.8 9.2 C14.6 10.6 15 12 14.8 13.4 C11.6 12.6 8.6 10.6 6.8 8 L6.4 11 L3.4 9.6 L4.6 13 L1.4 12.8 L3.8 16 L0.8 17 L4 19 L1.6 21.2 L5.2 21.8 L4 24.6 L7.6 23.8 L7.8 26.6 L11 24.4 C11.8 26 12.8 27.4 13.4 28.6 L9.6 31.4 L12.6 31.6 L12 34.4 L15.6 31.8 L17 34 L15.4 39 L18.2 37.6 L20 42 H20.4 V11 Z\" fill=\"#FFFFFF\"/></g>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 72,
+        "width": 37,
+        "size": 20,
+        "text": "AL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 475,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 17,
+        "width": 412,
+        "size": 76,
+        "text": "AB  123 CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 174.7,
+        "y": 45.5,
+        "width": 19,
+        "height": 19,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#D5DADF\" stroke=\"#A9B1B9\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"5.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M4 14 L14 4 M6 16 L16 6\" stroke=\"#F4F7F9\" stroke-width=\"1\"/>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-standard",
+  "names": {
+    "en": "Denmark",
+    "zh": "丹麦"
+  },
+  "country": "DK",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL NN NNN",
+    "sample": "AB 12 345",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Danish typeface. The character height is not given in the sources and is estimated. The silver security strip at the right edge is approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.5,
+        "y": 14,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 72,
+        "width": 37,
+        "size": 21,
+        "text": "DK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#D01C27",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 18,
+        "width": 447,
+        "size": 74,
+        "text": "AB 12 345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "security-strip",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 505,
+        "y": 14,
+        "width": 4,
+        "height": 82,
+        "fill": "#C9CED3"
+      }
+    ]
+  }
+}

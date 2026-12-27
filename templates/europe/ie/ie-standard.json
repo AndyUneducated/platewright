@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ie-standard",
+  "names": {
+    "en": "Ireland",
+    "zh": "爱尔兰"
+  },
+  "country": "IE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "NNN-L-NNNNN",
+    "sample": "241-D-12345",
+    "hint": {
+      "en": "Year and half-year + county + number",
+      "zh": "年份与半年 + 郡代码 + 编号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the usual condensed sans serif; no typeface is prescribed. Characters are 70 mm high, the permitted maximum. The place name is Dublin in Irish; its size is approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.5,
+        "y": 14,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 72,
+        "width": 37,
+        "size": 17,
+        "text": "IRL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 32,
+        "width": 452,
+        "size": 70,
+        "text": "241-D-12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "county",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 14,
+        "width": 260,
+        "size": 10,
+        "text": "BAILE ÁTHA CLIATH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}

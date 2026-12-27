@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "li-standard",
+  "names": {
+    "en": "Liechtenstein · Rear",
+    "zh": "列支敦士登 · 后牌"
+  },
+  "country": "LI",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1987-present",
+  "serial": {
+    "pattern": "\\F\\L  NNNNN",
+    "sample": "FL  12345",
+    "hint": {
+      "en": "FL + up to 5 digits",
+      "zh": "FL + 最多 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Liechtenstein"
+  ],
+  "notes": "The long rear plate, 500 x 110 mm. Barlow Semi Condensed stands in for the Swiss-style typeface. The character height is not given in the sources and is estimated. The small arms, gold over red, are drawn from simple shapes.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 470,
+        "size": 74,
+        "text": "FL  12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 155.2,
+        "y": 34,
+        "width": 35,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          40,
+          48
+        ],
+        "markup": "<clipPath id=\"c\"><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\"/></clipPath><g clip-path=\"url(#c)\"><rect width=\"40\" height=\"23\" fill=\"#E8B923\"/><rect y=\"23\" width=\"40\" height=\"25\" fill=\"#C8102E\"/></g>"
+      }
+    ]
+  }
+}

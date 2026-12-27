@@ -1,0 +1,141 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-classic",
+  "names": {
+    "en": "Austria · Without EU band",
+    "zh": "奥地利 · 无欧盟标识"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1990-2002",
+  "serial": {
+    "pattern": "L  NNNNN L",
+    "sample": "W  23456 B",
+    "hint": {
+      "en": "District code + state arms + digits + letters",
+      "zh": "地区代码 + 州徽 + 数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)"
+  ],
+  "notes": "The 1990 to 2002 plate, without the EU band. Gidole with a stroke stands in for the Austrian typeface. The arms are those of Vienna, drawn from simple shapes; the stripe width is approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 3,
+        "width": 520,
+        "height": 2.5,
+        "fill": "#D8262C"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 8,
+        "width": 520,
+        "height": 2.5,
+        "fill": "#D8262C"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.5,
+        "width": 520,
+        "height": 2.5,
+        "fill": "#D8262C"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 114.5,
+        "width": 520,
+        "height": 2.5,
+        "fill": "#D8262C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 28.5,
+        "width": 488,
+        "size": 63,
+        "text": "W  23456 B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 100.1,
+        "y": 32,
+        "width": 35,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          40,
+          48
+        ],
+        "markup": "<path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"#D8262C\"/><path d=\"M15.6 2 H24.4 V18 H38 V26.8 H24.4 V44.2 L20 46 L15.6 44.2 V26.8 H2 V18 H15.6 Z\" fill=\"#FFFFFF\"/><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 97.6,
+        "y": 79,
+        "width": 40,
+        "size": 7.5,
+        "text": "WIEN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

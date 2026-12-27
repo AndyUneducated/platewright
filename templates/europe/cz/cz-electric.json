@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cz-electric",
+  "names": {
+    "en": "Czechia · Electric vehicle",
+    "zh": "捷克 · 电动车"
+  },
+  "country": "CZ",
+  "category": "electric",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\E\\L  NNNLL",
+    "sample": "EL  106AC",
+    "hint": {
+      "en": "EL + 3 digits + 2 letters",
+      "zh": "EL + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tschechien)"
+  ],
+  "notes": "The serial follows the example in the source, which gives no other details; the layout is taken from the standard plate. Barlow Semi Condensed stands in for the Czech typeface. The character height is not given in the sources and is estimated. The stickers are original drawings. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.5,
+        "y": 14,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 72,
+        "width": 37,
+        "size": 21,
+        "text": "CZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 17,
+        "width": 452,
+        "size": 76,
+        "text": "EL  106AC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "stickers",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 188.7,
+        "y": 24,
+        "width": 26.6,
+        "height": 62,
+        "viewBox": [
+          0,
+          0,
+          24,
+          56
+        ],
+        "markup": "<circle cx=\"12\" cy=\"13\" r=\"11.4\" fill=\"#2E9E57\"/><circle cx=\"12\" cy=\"13\" r=\"7\" fill=\"#FFFFFF\"/><path d=\"M12 13 V7.6 M12 13 L15.6 15\" stroke=\"#1C6B39\" stroke-width=\"1.4\"/><circle cx=\"12\" cy=\"43\" r=\"11.4\" fill=\"#C9D0D6\"/><circle cx=\"12\" cy=\"43\" r=\"8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/><path d=\"M8 39 H16 V44 C16 47 14 48.4 12 49 C10 48.4 8 47 8 44 Z\" fill=\"#7F8A94\"/>"
+      }
+    ]
+  }
+}

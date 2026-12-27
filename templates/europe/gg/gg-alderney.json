@@ -1,0 +1,60 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gg-alderney",
+  "names": {
+    "en": "Alderney (Guernsey) · Front",
+    "zh": "奥尔德尼岛(根西岛) · 前牌"
+  },
+  "country": "GG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\A\\Y NNNN",
+    "sample": "AY 1234",
+    "hint": {
+      "en": "AY + 1 to 4 digits",
+      "zh": "AY + 1 至 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guernsey"
+  ],
+  "notes": "Black on white is the front plate; the rear is black on yellow. Overpass stands in for the UK-style characters. The character height is not given in the sources and is estimated. The GBA code is left out because its place is not documented.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 17,
+        "width": 490,
+        "size": 76,
+        "text": "AY 1234",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

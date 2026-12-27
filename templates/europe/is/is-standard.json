@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "is-standard",
+  "names": {
+    "en": "Iceland",
+    "zh": "冰岛"
+  },
+  "country": "IS",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "LL  LNN",
+    "sample": "AB  C12",
+    "hint": {
+      "en": "3 letters + 2 digits",
+      "zh": "3 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iceland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Island)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for Helvetica Neue. The character height is not given in the sources and is estimated. The inspection sticker in the middle is shown in one of its yearly colours; the shade of blue is approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 11.8,
+        "y": 24.5,
+        "width": 26.3,
+        "height": 19,
+        "viewBox": [
+          0,
+          0,
+          36,
+          26
+        ],
+        "markup": "<rect width=\"36\" height=\"26\" fill=\"#02529C\"/><path d=\"M13 0 V26 M0 13 H36\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\"/><path d=\"M13 0 V26 M0 13 H36\" stroke=\"#DC1E35\" stroke-width=\"3.4\" fill=\"none\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 72,
+        "width": 36,
+        "size": 20,
+        "text": "IS",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A3F8F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#1A3F8F",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 18,
+        "width": 452,
+        "size": 74,
+        "text": "AB  C12",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A3F8F",
+        "letterSpacing": 4
+      },
+      {
+        "id": "sticker-disc",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 246.3,
+        "y": 38,
+        "width": 34,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "markup": "<circle cx=\"12\" cy=\"12\" r=\"11.4\" fill=\"#2E9E57\"/><circle cx=\"12\" cy=\"12\" r=\"7.4\" fill=\"#FFFFFF\"/><path d=\"M12 12 V6.6 M12 12 L15.6 14\" stroke=\"#1C6B39\" stroke-width=\"1.4\"/>"
+      }
+    ]
+  }
+}

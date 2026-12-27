@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fo-classic",
+  "names": {
+    "en": "Faroe Islands · Before 1996",
+    "zh": "法罗群岛 · 旧式(1996 年前)"
+  },
+  "country": "FO",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "until 1996",
+  "serial": {
+    "pattern": "\\F NN NNN",
+    "sample": "F 12 345",
+    "hint": {
+      "en": "F + up to 5 digits",
+      "zh": "F + 最多 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Faroe_Islands",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Färöer)"
+  ],
+  "notes": "Black Danish-style lettering with a black edge. The sources do not give the size, so 520 x 110 mm is assumed. Barlow Semi Condensed stands in for the real typeface. The character height is not given in the sources and is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 490,
+        "size": 74,
+        "text": "F 12 345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

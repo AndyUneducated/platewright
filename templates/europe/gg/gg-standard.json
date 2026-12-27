@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gg-standard",
+  "names": {
+    "en": "Guernsey",
+    "zh": "根西岛"
+  },
+  "country": "GG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12345",
+    "hint": {
+      "en": "Up to 5 digits, no letters",
+      "zh": "最多 5 位数字,无字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guernsey",
+    "https://olavsplates.com/guernsey.html"
+  ],
+  "notes": "Overpass stands in for the UK-style digits. Silver on black is one of several permitted colour schemes. The GBG oval appears on only some plates; hide the left band to remove it. The character height is not given in the sources and is estimated. The border is an assumption.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#141414"
+      },
+      {
+        "id": "oval",
+        "role": "band-left",
+        "type": "ellipse",
+        "visible": true,
+        "x": 18,
+        "y": 39,
+        "width": 48,
+        "height": 32,
+        "fill": "#FFFFFF",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "oval-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 48,
+        "width": 36,
+        "size": 14,
+        "text": "GBG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#D9DDE0",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 17,
+        "width": 424,
+        "size": 76,
+        "text": "12345",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DDE0",
+        "letterSpacing": 10
+      }
+    ]
+  }
+}

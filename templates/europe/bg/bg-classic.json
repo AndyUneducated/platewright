@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bg-classic",
+  "names": {
+    "en": "Bulgaria · Flag band",
+    "zh": "保加利亚 · 国旗标识(旧式)"
+  },
+  "country": "BG",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2000-2008",
+  "serial": {
+    "pattern": "LL NNNN LL",
+    "sample": "CA 5678 KH",
+    "hint": {
+      "en": "Province code + 4 digits + 2 letters",
+      "zh": "州代码 + 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bulgaria",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Bulgarien)"
+  ],
+  "notes": "Blue band with the national flag instead of the EU stars. Barlow Semi Condensed stands in for the Bulgarian typeface, which was lighter in this period. The character height is not given in the sources and is estimated. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 10.8,
+        "y": 24.5,
+        "width": 28.5,
+        "height": 19,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect y=\"0\" width=\"30\" height=\"6.67\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#00966E\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D62612\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 72,
+        "width": 36,
+        "size": 20,
+        "text": "BG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 17,
+        "width": 452,
+        "size": 76,
+        "text": "CA 5678 KH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

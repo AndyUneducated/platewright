@@ -1,0 +1,86 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-commercial",
+  "names": {
+    "en": "Denmark · Commercial",
+    "zh": "丹麦 · 商用车"
+  },
+  "country": "DK",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL NN NNN",
+    "sample": "EF 34 567",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)"
+  ],
+  "notes": "Yellow plate for commercial vehicles, shown without the optional EU band. Barlow Semi Condensed stands in for the Danish typeface. The character height is not given in the sources and is estimated. The security strip and the shade of yellow are approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#D01C27",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 485,
+        "size": 74,
+        "text": "EF 34 567",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "security-strip",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 505,
+        "y": 14,
+        "width": 4,
+        "height": 82,
+        "fill": "#C9CED3"
+      }
+    ]
+  }
+}

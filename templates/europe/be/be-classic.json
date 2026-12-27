@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-classic",
+  "names": {
+    "en": "Belgium · 1997-2008",
+    "zh": "比利时 · 旧式(1997-2008)"
+  },
+  "country": "BE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1997-2008",
+  "serial": {
+    "pattern": "LLL-NNN",
+    "sample": "ABC-123",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
+    "https://belgianlicenceplates.blogspot.com/2009/07/plate-styles.html"
+  ],
+  "notes": "Sources give 340 x 110 mm and 325 x 105 mm for this plate; the first is used. Barlow Semi Condensed stands in for the Belgian typeface. The character height is not given in the sources and is estimated. The exact red is approximated; seals and hologram are left out. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#C8102E",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 310,
+        "size": 74,
+        "text": "ABC-123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8102E",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

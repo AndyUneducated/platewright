@@ -1,0 +1,74 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fi-historic",
+  "names": {
+    "en": "Finland · Museum vehicle",
+    "zh": "芬兰 · 博物馆车辆"
+  },
+  "country": "FI",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL-NNN",
+    "sample": "MAA-123",
+    "hint": {
+      "en": "2-3 letters + up to 3 digits",
+      "zh": "2-3 位字母 + 最多 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Finnland)"
+  ],
+  "notes": "Barlow Condensed stands in for the Finnish typeface. Size (338 x 118 mm) is as published. The character height is not given in the sources and is estimated. The white border is an assumption.",
+  "design": {
+    "plate": {
+      "width": 338,
+      "height": 118,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 338,
+        "height": 118,
+        "fill": "#141414"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 332,
+        "height": 112,
+        "radius": 7.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 22,
+        "width": 308,
+        "size": 74,
+        "text": "MAA-123",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

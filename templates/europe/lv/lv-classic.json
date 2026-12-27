@@ -1,0 +1,109 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lv-classic",
+  "names": {
+    "en": "Latvia · Flag plate",
+    "zh": "拉脱维亚 · 国旗标识(旧式)"
+  },
+  "country": "LV",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1994-2004",
+  "serial": {
+    "pattern": "LL-NNNN",
+    "sample": "CD-2345",
+    "hint": {
+      "en": "2 letters + 1 to 4 digits",
+      "zh": "2 位字母 + 1 至 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)"
+  ],
+  "notes": "The small national flag with LV stands on the plain white plate; its exact size is approximated. Gidole with a stroke stands in for the Austrian-style typeface. The character height is not given in the sources and is estimated. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 10.8,
+        "y": 24.5,
+        "width": 28.5,
+        "height": 19,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"20\" fill=\"#9E3039\"/><rect y=\"8\" width=\"30\" height=\"4\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 72,
+        "width": 36,
+        "size": 20,
+        "text": "LV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 19.5,
+        "width": 452,
+        "size": 71,
+        "text": "CD-2345",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

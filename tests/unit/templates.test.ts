@@ -75,7 +75,8 @@ describe("the coverage plan", () => {
 describe("search", () => {
   const ids = (query: string) => filterTemplates(builtIn, { query }).map((m) => m.id);
   it("finds by name, country, state and code, in both languages, ignoring accents and case", () => {
-    expect(ids("calif")).toEqual(["us-ca-standard"]);
+    expect(ids("calif")).toContain("us-ca-standard"); // Baja California plates match too
+    expect(ids("california dmv")).toEqual([]);
     expect(ids("加利福尼亚")).toEqual(["us-ca-standard"]);
     expect(ids("US-NY")).toEqual(["us-ny-standard"]);
     expect(ids("germany")).toEqual(["de-standard"]);

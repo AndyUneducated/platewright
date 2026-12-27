@@ -1,0 +1,110 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ad-standard",
+  "names": {
+    "en": "Andorra",
+    "zh": "安道尔"
+  },
+  "country": "AD",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "L NNNN",
+    "sample": "R 2468",
+    "hint": {
+      "en": "1 letter + 4 digits",
+      "zh": "1 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Andorra",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Andorra)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the real dies. The character height is not given in the sources and is estimated. The coat of arms is a simplified original drawing, and the exact placement of arms, code and motto is approximated.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 15,
+        "width": 268,
+        "size": 68,
+        "text": "R 2468",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12.1,
+        "y": 14,
+        "width": 41.7,
+        "height": 50,
+        "viewBox": [
+          0,
+          0,
+          40,
+          48
+        ],
+        "markup": "<clipPath id=\"c\"><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\"/></clipPath><g clip-path=\"url(#c)\"><rect width=\"20\" height=\"24\" fill=\"#C8102E\"/><rect x=\"20\" width=\"20\" height=\"24\" fill=\"#F5C518\"/><path d=\"M24.5 0 V24 M30 0 V24 M35.5 0 V24\" stroke=\"#C8102E\" stroke-width=\"2.6\"/><rect y=\"24\" width=\"20\" height=\"24\" fill=\"#F5C518\"/><path d=\"M5 24 V48 M9.4 24 V48 M13.8 24 V48 M18.2 24 V48\" stroke=\"#C8102E\" stroke-width=\"2\"/><rect x=\"20\" y=\"24\" width=\"20\" height=\"24\" fill=\"#F5C518\"/><path d=\"M23 28.5 H32 L34 27 L35 30 L32.6 31 V33.5 H31 V31.5 H25.4 V33.5 H23.8 Z M22.5 36 H29.5 L31.5 34.8 L32.4 37.4 L30 38.4 V40.6 H28.6 V39 H24.6 V40.6 H23 Z\" fill=\"#C8102E\"/><path d=\"M6 18 V11 L10.5 5 L15 11 V18 Z\" fill=\"#F5C518\"/><path d=\"M10.5 7 V18 M6 14 H15\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"/></g><path d=\"M20 2 V46 M2 24 H38\" stroke=\"#7A5A12\" stroke-width=\"0.8\"/><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"none\" stroke=\"#7A5A12\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "code",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 69,
+        "width": 42,
+        "size": 14,
+        "text": "AND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 97,
+        "width": 280,
+        "size": 12,
+        "text": "PRINCIPAT D'ANDORRA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B4FA0",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

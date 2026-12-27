@@ -1,0 +1,109 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-standard",
+  "names": {
+    "en": "Belarus",
+    "zh": "白俄罗斯"
+  },
+  "country": "BY",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "NNNN LL-N",
+    "sample": "1234 AB-7",
+    "hint": {
+      "en": "4 digits + 2 letters + region (1-8)",
+      "zh": "4 位数字 + 2 位字母 + 地区代码(1-8)"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belarus",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Belarus)"
+  ],
+  "notes": "Gidole with a stroke stands in for the Belarusian typeface. The character height is not given in the sources and is estimated. The ornament on the flag is simplified. Region 7 is the city of Minsk; only letters common to Cyrillic and Latin are issued. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 7.9,
+        "y": 24.5,
+        "width": 34.2,
+        "height": 19,
+        "viewBox": [
+          0,
+          0,
+          36,
+          20
+        ],
+        "markup": "<rect width=\"36\" height=\"20\" fill=\"#CE1720\"/><rect y=\"13.3\" width=\"36\" height=\"6.7\" fill=\"#007C30\"/><rect width=\"4.6\" height=\"20\" fill=\"#FFFFFF\"/><path d=\"M2.3 0.6 L4 3.2 L2.3 5.8 L0.6 3.2 Z M2.3 7.2 L4 10 L2.3 12.8 L0.6 10 Z M2.3 14.2 L4 16.8 L2.3 19.4 L0.6 16.8 Z\" fill=\"#CE1720\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 72,
+        "width": 36,
+        "size": 20,
+        "text": "BY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 19.5,
+        "width": 452,
+        "size": 71,
+        "text": "1234 AB-7",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

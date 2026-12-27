@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lv-electric",
+  "names": {
+    "en": "Latvia · Electric vehicle",
+    "zh": "拉脱维亚 · 电动车"
+  },
+  "country": "LV",
+  "category": "electric",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LL-NNNN",
+    "sample": "EV-1234",
+    "hint": {
+      "en": "2 letters + 1 to 4 digits",
+      "zh": "2 位字母 + 1 至 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)"
+  ],
+  "notes": "Light blue characters; the shade and the black border are approximated. Gidole with a stroke stands in for the Austrian-style typeface. The character height is not given in the sources and is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.5,
+        "y": 14,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 72,
+        "width": 37,
+        "size": 21,
+        "text": "LV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 19.5,
+        "width": 452,
+        "size": 71,
+        "text": "EV-1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A7FD0",
+        "letterSpacing": 6,
+        "stroke": "#2A7FD0",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gr-classic",
+  "names": {
+    "en": "Greece · 1983-2004",
+    "zh": "希腊 · 旧式(1983-2004)"
+  },
+  "country": "GR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1983-2004",
+  "serial": {
+    "pattern": "LLL-NNNN",
+    "sample": "YAB-1234",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Greece",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Griechenland)"
+  ],
+  "notes": "The rear plate, 425 x 120 mm, without EU band. Sources date the start of this series to 1983 or 1984. Saira Semi Condensed stands in for the more angular typeface of the period. The character height is not given in the sources and is estimated. The thin frame line is not described in the sources and is assumed.",
+  "design": {
+    "plate": {
+      "width": 425,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 419,
+        "height": 114,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 24,
+        "width": 395,
+        "size": 72,
+        "text": "YAB-1234",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}
