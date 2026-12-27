@@ -12,20 +12,44 @@ Official plate typefaces are proprietary. Templates use the closest font below a
 | `barlow-semi-condensed` | Barlow Semi Condensed | 600 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Barlow+Semi+Condensed) | Medium-width plate characters: United States dies |
 | `saira-condensed` | Saira Condensed | 600 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Saira+Condensed) | Squarish narrow characters |
 | `saira-semi-condensed` | Saira Semi Condensed | 600 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Saira+Semi+Condensed) | Squarish medium-width characters |
-| `share-tech-mono` | Share Tech Mono | 400 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Share+Tech+Mono) | Equal-width characters in the spirit of FE-Schrift; thin, so add a stroke |
+| `share-tech-mono` | Share Tech Mono | 400 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Share+Tech+Mono) | Equal-width characters in the spirit of FE-Schrift, zero with a slash; thin, so add a stroke |
+| `share-tech` | Share Tech | 400 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Share+Tech) | FE-Schrift character with a plain zero; thin, so add a stroke |
 | `gidole` | Gidole | 400 | plate | latin, cyrillic, greek | OFL-1.1 | [source](https://github.com/larsenwork/Gidole) | DIN 1451 lookalike; thin, so add a stroke |
 | `overpass` | Overpass | 700 | plate | latin, cyrillic | OFL-1.1 | [source](https://fonts.google.com/specimen/Overpass) | Wide characters based on Highway Gothic: UK, Latin America |
 | `oswald` | Oswald | 600 | plate | latin, cyrillic | OFL-1.1 | [source](https://fonts.google.com/specimen/Oswald) | Heavy narrow gothic for state names |
 | `big-shoulders` | Big Shoulders Display | 700 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Big+Shoulders) | Very narrow, tall characters |
+| `bebas-neue` | Bebas Neue | 400 | plate | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Bebas+Neue) | Narrow, even strokes, close to embossed United States dies; no lower case |
+| `gothic-a1` | Gothic A1 | 600 | plate | latin, hangul | OFL-1.1 | [source](https://fonts.google.com/specimen/Gothic+A1) | Plain gothic digits and hangul: South Korea |
 | `mplus-rounded` | M PLUS Rounded 1c | 800 | plate | latin, cyrillic, greek, kana, han | OFL-1.1 | [source](https://fonts.google.com/specimen/M+PLUS+Rounded+1c) | Rounded characters and kana: Japan |
+| `barlow-italic` | Barlow | 700 | sans | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Barlow) | Slanted bold sans for slogans and web addresses |
 | `noto-sans` | Noto Sans | 700 | sans | latin, cyrillic, greek | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans) | Plain text; Cyrillic and Greek |
 | `noto-sans-sc` | Noto Sans SC | 700 | sans | latin, cyrillic, han, kana | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+SC) | Simplified Chinese |
 | `noto-sans-jp` | Noto Sans JP | 700 | sans | latin, cyrillic, kana, han | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+JP) | Japanese |
 | `noto-sans-kr` | Noto Sans KR | 700 | sans | latin, cyrillic, hangul, han | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+KR) | Korean |
 | `noto-sans-arabic` | Noto Sans Arabic | 700 | sans | latin, arabic | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Arabic) | Arabic letters and digits |
+| `noto-sans-hebrew` | Noto Sans Hebrew | 700 | sans | latin, hebrew | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Hebrew) | Hebrew letters |
+| `noto-sans-thai` | Noto Sans Thai | 700 | sans | latin, thai | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Thai) | Thai letters and digits |
+| `noto-sans-lao` | Noto Sans Lao | 700 | sans | latin, lao | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Lao) | Lao letters and digits |
+| `noto-sans-khmer` | Noto Sans Khmer | 700 | sans | latin, khmer | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Khmer) | Khmer letters and digits |
+| `noto-sans-myanmar` | Noto Sans Myanmar | 700 | sans | latin, myanmar | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Myanmar) | Burmese letters and digits |
+| `noto-sans-devanagari` | Noto Sans Devanagari | 700 | sans | latin, devanagari | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Devanagari) | Hindi, Nepali and Marathi |
+| `noto-sans-bengali` | Noto Sans Bengali | 700 | sans | latin, bengali | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Bengali) | Bengali and Assamese |
+| `noto-sans-tamil` | Noto Sans Tamil | 700 | sans | latin, tamil | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Tamil) | Tamil |
+| `noto-sans-sinhala` | Noto Sans Sinhala | 700 | sans | latin, sinhala | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Sinhala) | Sinhala |
+| `noto-sans-georgian` | Noto Sans Georgian | 700 | sans | latin, georgian | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Georgian) | Georgian |
+| `noto-sans-armenian` | Noto Sans Armenian | 700 | sans | latin, armenian | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Armenian) | Armenian |
+| `noto-sans-ethiopic` | Noto Sans Ethiopic | 700 | sans | latin, ethiopic | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Ethiopic) | Amharic and Tigrinya |
+| `noto-sans-syllabics` | Noto Sans Canadian Aboriginal | 700 | sans | latin, syllabics | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Sans+Canadian+Aboriginal) | Inuktitut, Cree and other syllabics: Nunavut |
+| `noto-serif-tibetan` | Noto Serif Tibetan | 700 | serif | latin, tibetan | OFL-1.1 | [source](https://fonts.google.com/specimen/Noto+Serif+Tibetan) | Tibetan and Dzongkha |
 | `source-serif` | Source Serif 4 | 700 | serif | latin, cyrillic, greek | OFL-1.1 | [source](https://fonts.google.com/specimen/Source+Serif+4) | Serif lettering for state names and mottos |
+| `source-serif-italic` | Source Serif 4 | 700 | serif | latin, cyrillic, greek | OFL-1.1 | [source](https://fonts.google.com/specimen/Source+Serif+4) | Italic serif for mottos and slogans |
+| `alfa-slab-one` | Alfa Slab One | 400 | serif | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Alfa+Slab+One) | Heavy slab serif, western posters |
+| `rye` | Rye | 400 | serif | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Rye) | Wild West wood type |
+| `cinzel` | Cinzel | 500 | serif | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Cinzel) | Wide, light Roman capitals in the spirit of Trajan and Copperplate; no lower case |
 | `yellowtail` | Yellowtail | 400 | script | latin | Apache-2.0 | [source](https://fonts.google.com/specimen/Yellowtail) | Brush script: California |
 | `kaushan-script` | Kaushan Script | 400 | script | latin | OFL-1.1 | [source](https://fonts.google.com/specimen/Kaushan+Script) | Lively brush script |
+
+Wide or narrow official characters: set `scaleX` on the text layer. The bundled files keep few OpenType features, mostly `tnum`, `pnum` and `frac`; none has `zero`.
 
 A character that a font lacks is drawn with the first font in its fallback chain that has it.
 

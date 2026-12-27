@@ -8,7 +8,7 @@ import type { Template } from "../../src/model/types";
 import { FontStore, type FontSource } from "../../src/fonts/store";
 import { AssetLibrary } from "../../src/render/assets";
 import { renderDesign, type Drawable, type RenderOptions } from "../../src/render/render";
-import { OpenTypeShaper } from "../../src/text/opentype-shaper";
+import { HarfBuzzShaper } from "../../src/text/harfbuzz-shaper";
 import { ensureFonts } from "../../src/text/shaper";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -30,7 +30,7 @@ export function loadAssets(): AssetLibrary {
   return new AssetLibrary(Object.fromEntries(files.map((f) => [f.slice(0, -4), readFileSync(path.join(dir, f), "utf8")])));
 }
 
-export const shaper = new OpenTypeShaper(new FontStore(nodeFontSource));
+export const shaper = new HarfBuzzShaper(new FontStore(nodeFontSource));
 export const assets = loadAssets();
 
 export async function renderNode(design: Drawable, options: Partial<RenderOptions> = {}): Promise<string> {

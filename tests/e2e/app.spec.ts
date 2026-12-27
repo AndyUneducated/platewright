@@ -11,7 +11,7 @@ const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) <= 860;
 /** On a phone, shows a panel through the tab bar. On a computer every panel is already visible. */
 async function panel(page: Page, name: Tab) {
   if (isPhone(page)) await page.getByRole("navigation", { name: "Editor sections" }).getByRole("button", { name }).click();
-  else if (await page.getByRole("button", { name: "Done" }).isVisible()) await page.getByRole("button", { name: "Done" }).click();
+  else if (await page.getByRole("button", { name: "Done", exact: true }).isVisible()) await page.getByRole("button", { name: "Done", exact: true }).click();
 }
 
 async function open(page: Page) {
@@ -400,7 +400,7 @@ test.describe("phone only", () => {
     const stage = (await page.getByTestId("stage").boundingBox())!;
     await page.touchscreen.tap(stage.x + stage.width / 2, stage.y + stage.height / 2);
     await expect(page.getByTestId("layer-panel")).toBeVisible();
-    await page.getByRole("button", { name: "Done" }).click();
+    await page.getByRole("button", { name: "Done", exact: true }).click();
     for (const tab of ["Text", "Colours", "Parts", "Export"] as const) {
       await panel(page, tab);
       const small = await page.locator(".tabs button, .right button:visible:not(.sw button), .top .icon").evaluateAll((els) =>
@@ -408,4 +408,64 @@ test.describe("phone only", () => {
       expect(small, tab).toEqual([]);
     }
   });
+});
+
+/** A template with everything the built-in ones may use only rarely. */
+const lettered = {
+  format: "platewright-template", version: 1, id: "my-lettered", names: { en: "Lettered", zh: "字形" }, country: "XB", category: "other", fidelity: "fictional",
+  serial: {
+    pattern: "LL LL\uFFFCNNN", sample: "AB CD\uFFFC123", hint: { en: "Two layers", zh: "两层" }, letters: "XYZ",
+    segments: [
+      { layer: "prefix", pattern: "LL", sample: "AB", label: { en: "Province", zh: "省份" } },
+      { layer: "serial", pattern: "LL\uFFFCNNN", sample: "CD\uFFFC123" },
+    ],
+  },
+  sources: [],
+  design: {
+    plate: { width: 300, height: 150, cornerRadius: 10 },
+    layers: [
+      { id: "base", role: "base", type: "rect", visible: true, x: 0, y: 0, width: 300, height: 150, fill: "#FFFFFF" },
+      { id: "state", role: "legend-top", type: "text", visible: true, x: 60, y: 12, width: 180, size: 16, text: "ARIZONA ไทย", font: "cinzel", align: "middle", arc: 9, fill: "#1D2C6B" },
+      { id: "prefix", role: "serial-2", type: "text", visible: true, x: 10, y: 60, width: 60, size: 40, text: "AB", font: "overpass", align: "middle", fit: "squeeze", fill: "#111111" },
+      { id: "serial", role: "serial", type: "text", visible: true, x: 80, y: 50, width: 210, size: 60, text: "CD\uFFFC123", font: "bebas-neue", align: "middle", letterSpacing: 3, fit: "squeeze", skew: 8, inline: { asset: "diamond", width: 14, height: 14, colors: { fill: "#C8102E" } }, fill: "#111111" },
+    ],
+  },
+};
+
+test("edits a serial on two layers with a symbol, and its letter shape", async ({ page }) => {
+  const problems = await open(page);
+  await view(page, "Saved");
+  const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByRole("button", { name: "Import a file" }).click()]);
+  await chooser.setFiles({ name: "lettered.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(lettered)) });
+  await expect(page.getByText("Imported 1 items")).toBeVisible();
+  await view(page, "Design");
+  await choose(page, "my-lettered");
+  await panel(page, "Text");
+  const prefix = page.getByLabel("Province");
+  const number = page.getByTestId("segment-serial");
+  await expect(prefix).toHaveValue("AB");
+  await expect(number).toHaveValue("CD◈123");
+  await page.getByRole("button", { name: "Random" }).click();
+  await expect(prefix).toHaveValue(/^[XYZ]{2}$/);
+  await expect(number).toHaveValue(/^[XYZ]{2}◈\d{3}$/);
+  // Deleting the sign removes the symbol from the plate, and it can be put back.
+  await expect(page.getByTestId("plate").locator('polygon[fill="#C8102E"]')).toHaveCount(1);
+  await number.fill("CD77");
+  await expect(page.getByTestId("plate").locator('polygon[fill="#C8102E"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "Insert the symbol ◈" }).click();
+  await expect(number).toHaveValue("CD77◈");
+
+  const plate = (await page.getByTestId("plate").boundingBox())!;
+  await page.mouse.click(plate.x + plate.width * 0.62, plate.y + plate.height * 0.55);
+  const layers = page.getByTestId("layer-panel");
+  await layers.getByLabel("Letter width").fill("80");
+  await layers.getByLabel("Slant").fill("0");
+  await layers.getByLabel("Arc").fill("5");
+  await layers.getByLabel("OpenType features").fill("tnum, xx");
+  await layers.getByRole("button", { name: "Symbol in the text, fill: #FFFFFF" }).click();
+  await layers.getByRole("button", { name: "Done", exact: true }).click();
+  const layer = (await exported(page)).layers.find((l) => l.id === "serial");
+  expect(layer).toMatchObject({ text: "CD77\uFFFC", scaleX: 0.8, arc: 5, features: ["tnum"], inline: { asset: "diamond", colors: { fill: "#FFFFFF" } } });
+  expect(layer).not.toHaveProperty("skew");
+  expect(problems).toEqual([]);
 });

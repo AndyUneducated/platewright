@@ -21,6 +21,8 @@ Official plate typefaces are proprietary. Templates use the closest font below a
 |---|---|---|---|---|---|---|---|
 ${rows.join("\n")}
 
+Wide or narrow official characters: set \`scaleX\` on the text layer. The bundled files keep few OpenType features, mostly \`tnum\`, \`pnum\` and \`frac\`; none has \`zero\`.
+
 A character that a font lacks is drawn with the first font in its fallback chain that has it.
 
 ## Adding a font

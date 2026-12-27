@@ -422,6 +422,60 @@
             "squeeze"
           ]
         },
+        "scaleX": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "skew": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 60
+        },
+        "arc": {
+          "type": "number",
+          "minimum": -2500,
+          "maximum": 2500
+        },
+        "features": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9]{4}$"
+          }
+        },
+        "inline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asset",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "asset": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 5000
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 5000
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/color"
+              }
+            }
+          }
+        },
         "fill": {
           "$ref": "#/$defs/paint"
         },

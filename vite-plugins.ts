@@ -3,7 +3,7 @@
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { FONTS } from "./src/fonts/registry.ts";
+import { FONTS, fileStyle } from "./src/fonts/registry.ts";
 
 const ROOT = import.meta.dirname;
 const FONTSOURCE = path.join(ROOT, "node_modules/@fontsource");
@@ -11,12 +11,13 @@ const FONTSOURCE = path.join(ROOT, "node_modules/@fontsource");
 /** Every file under /fonts/: "<package>/unicode.json", the woff subsets in use, and licences. */
 function fontFiles(): Map<string, string> {
   const files = new Map<string, string>();
-  for (const { package: pkg, weight } of Object.values(FONTS)) {
+  for (const info of Object.values(FONTS)) {
+    const pkg = info.package;
     const dir = path.join(FONTSOURCE, pkg);
     files.set(`${pkg}/unicode.json`, path.join(dir, "unicode.json"));
     files.set(`${pkg}/LICENSE.txt`, path.join(dir, "LICENSE"));
     for (const f of readdirSync(path.join(dir, "files"))) {
-      if (f.endsWith(`-${weight}-normal.woff`)) files.set(`${pkg}/${f}`, path.join(dir, "files", f));
+      if (f.endsWith(`-${fileStyle(info)}.woff`)) files.set(`${pkg}/${f}`, path.join(dir, "files", f));
     }
   }
   return files;

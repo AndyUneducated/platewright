@@ -75,9 +75,27 @@ export interface TextLayer extends LayerBase {
   letterSpacing?: number;
   /** "squeeze" scales the text horizontally when it is wider than the box. */
   fit?: "none" | "squeeze";
+  /** Horizontal scale of the glyphs, 1 by default. Letter spacing is not scaled. */
+  scaleX?: number;
+  /** Slant in degrees, positive to the right. */
+  skew?: number;
+  /** Rise in mm of the middle of the baseline above the ends of the box. Negative bends downward. */
+  arc?: number;
+  /** OpenType feature tags to switch on, for example "zero". Fonts without them ignore this. */
+  features?: string[];
+  /** The symbol drawn for every U+FFFC in `text`. */
+  inline?: InlineSymbol;
   fill: Paint;
   stroke?: string;
   strokeWidth?: number;
+}
+
+/** A shared asset that sits in the text like a letter, centred on the height of the capitals. */
+export interface InlineSymbol {
+  asset: string;
+  width: number;
+  height: number;
+  colors?: Record<string, string>;
 }
 
 export interface SvgLayer extends LayerBase {
@@ -150,6 +168,33 @@ export interface LocalText {
   zh: string;
 }
 
+/** A part of the registration that has a text layer of its own. */
+export interface SerialSegment {
+  /** Id of the text layer. */
+  layer: string;
+  pattern: string;
+  /** The text of that layer in the template. */
+  sample: string;
+  /** Overrides the letters of the whole registration. */
+  letters?: string;
+  /** Shown next to the input. Defaults to the name of the layer. */
+  label?: LocalText;
+}
+
+export interface SerialFormat {
+  pattern: string;
+  sample: string;
+  hint: LocalText;
+  /** The letters that L and X stand for, when it is not the Latin alphabet without I, O and Q. */
+  letters?: string;
+  /**
+   * For a registration spread over several layers: every layer that is part of it, in reading
+   * order. `pattern` and `sample` then describe the whole registration. Without it they describe
+   * the layer with the role "serial".
+   */
+  segments?: SerialSegment[];
+}
+
 export interface Template {
   format: "platewright-template";
   version: 1;
@@ -162,7 +207,7 @@ export interface Template {
   category: Category;
   fidelity: Fidelity;
   era?: string;
-  serial: { pattern: string; sample: string; hint: LocalText };
+  serial: SerialFormat;
   sources: string[];
   notes?: string;
   design: { plate: Plate; layers: Layer[] };

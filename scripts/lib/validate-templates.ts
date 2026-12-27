@@ -3,10 +3,10 @@
 import { isFontId } from "../../src/fonts/registry";
 import { layerBox, rotatedBounds } from "../../src/model/geometry";
 import { validateTemplate } from "../../src/model/schema";
-import { matchesPattern } from "../../src/model/serial";
-import type { Template } from "../../src/model/types";
+import { matchesPattern, PLACEHOLDER, segmentsOf } from "../../src/model/serial";
+import type { Layer, Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
-import { ensureFonts } from "../../src/text/shaper";
+import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, shaper, type TemplateFile } from "./node";
 import { folderFor, type Plan } from "./plan";
 
@@ -67,7 +67,7 @@ function checkMetadata(t: Template, add: Add) {
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");
   if (t.notes?.startsWith("TODO")) add("notes still hold the scaffold's TODO text");
   if (!/\p{Script=Han}/u.test(t.names.zh)) add("names.zh has no Chinese characters", "warning");
-  if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"`);
+  if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample, t.serial.letters)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"${t.serial.letters ? ` with the letters ${t.serial.letters}` : ""}`);
 }
 
 function checkLayers(t: Template, add: Add) {
@@ -86,13 +86,14 @@ function checkLayers(t: Template, add: Add) {
       if (!(vw > 0 && vh > 0)) add(`${label}: viewBox needs a positive width and height`);
       else if (Math.abs(vw / vh / (layer.width / layer.height) - 1) > 0.02) add(`${label}: viewBox and box have different proportions, the artwork is stretched`, "warning");
     }
-    if (layer.type === "asset") {
-      const asset = assets.get(layer.asset);
-      if (!asset) add(`${label}: unknown asset "${layer.asset}" (known: ${assets.names().join(", ")})`);
-      for (const c of Object.keys(layer.colors ?? {})) if (asset && !asset.colors[c]) add(`${label}: asset "${layer.asset}" has no colour named "${c}"`);
+    if (layer.type === "asset") checkAsset(layer, label, add);
+    if (layer.type === "text") {
+      if (layer.inline) checkAsset(layer.inline, label, add);
+      if (layer.text.includes(PLACEHOLDER) && !layer.inline) add(`${label}: the text contains U+FFFC but the layer has no "inline" symbol`);
+      if (layer.inline && !layer.text.includes(PLACEHOLDER)) add(`${label}: "inline" is set but the text has no U+FFFC to show it`);
     }
     if (layer.type === "text" && !isFontId(layer.font)) add(`${label}: unknown font "${layer.font}"`);
-    const b = rotatedBounds(layer);
+    const b = drawnBounds(layer);
     const outside = b.x < -BLEED || b.y < -BLEED || b.x + b.width > plate.width + BLEED || b.y + b.height > plate.height + BLEED;
     if (outside && layer.role !== "art") add(`${label}: reaches outside the plate (${plate.width} x ${plate.height} mm)`);
     if (b.x >= plate.width || b.y >= plate.height || b.x + b.width <= 0 || b.y + b.height <= 0) add(`${label}: completely outside the plate`);
@@ -107,7 +108,38 @@ function checkLayers(t: Template, add: Add) {
   const serials = layers.filter((l) => l.role === "serial");
   const serial = serials[0];
   if (serials.length !== 1 || serial?.type !== "text") add(`exactly one text layer must have the role "serial"`);
+  else if (t.serial.segments) checkSegments(t, add);
   else if (serial.text !== t.serial.sample) add(`the serial layer must show serial.sample ("${t.serial.sample}")`);
+}
+
+function checkAsset({ asset: name, colors }: { asset: string; colors?: Record<string, string> }, label: string, add: Add) {
+  const asset = assets.get(name);
+  if (!asset) add(`${label}: unknown asset "${name}" (known: ${assets.names().join(", ")})`);
+  for (const c of Object.keys(colors ?? {})) if (asset && !asset.colors[c]) add(`${label}: asset "${name}" has no colour named "${c}"`);
+}
+
+/** The box of a layer. The ends of bent text hang below it, or stand above it. */
+function drawnBounds(layer: Layer) {
+  if (layer.type !== "text" || !layer.arc) return rotatedBounds(layer);
+  const y = Math.min(layer.y, layer.y + layer.arc);
+  // A rectangle stands in for the taller text so that rotation is taken into account.
+  return rotatedBounds({ ...layer, type: "rect", fill: undefined, y, height: layer.size + Math.abs(layer.arc) } as Layer);
+}
+
+/** A registration spread over several layers: each segment matches its layer, and together they are the sample. */
+function checkSegments(t: Template, add: Add) {
+  const segments = segmentsOf(t.serial);
+  const bare = (s: string) => s.replace(/[\s\uFFFC]/gu, "");
+  for (const s of segments) {
+    const label = `serial segment "${s.layer}"`;
+    const layer = t.design.layers.find((l) => l.id === s.layer);
+    if (layer?.type !== "text") add(`${label}: there is no text layer with this id`);
+    else if (layer.text !== s.sample) add(`${label}: the layer must show the segment's sample ("${s.sample}")`);
+    if (s.pattern && !matchesPattern(s.pattern, s.sample, s.letters)) add(`${label}: sample "${s.sample}" does not match the pattern "${s.pattern}"`);
+  }
+  if (new Set(segments.map((s) => s.layer)).size !== segments.length) add("two serial segments name the same layer");
+  if (!segments.some((s) => t.design.layers.some((l) => l.id === s.layer && l.role === "serial"))) add(`one serial segment must be the layer with the role "serial"`);
+  if (bare(segments.map((s) => s.sample).join("")) !== bare(t.serial.sample)) add(`serial.sample must be the samples of all segments in order; only spaces may differ`);
 }
 
 async function checkText(t: Template, add: Add) {
@@ -115,7 +147,7 @@ async function checkText(t: Template, add: Add) {
   for (const layer of t.design.layers) {
     if (layer.type !== "text") continue;
     const label = `layer "${layer.id}"`;
-    const { width, missing } = shaper.shape(layer.text, layer.font, layer.size, layer.letterSpacing ?? 0);
+    const { width, missing } = shapeLayer(shaper, layer);
     if (missing.length > 0) add(`${label}: no bundled font can draw ${missing.map((c) => `"${c}"`).join(", ")}`);
     const ratio = width / layer.width;
     if (layer.fit !== "squeeze" && ratio > 1.005) add(`${label}: text is ${width.toFixed(1)} mm wide but the box is ${layer.width} mm; widen it, or use "fit": "squeeze"`);

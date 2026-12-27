@@ -7,8 +7,8 @@ import { pixelSize } from "../export/png";
 import { useT } from "../i18n";
 import { addLayer, findLayer, resizePlate, setText, updateRole } from "../model/ops";
 import { defaultPart, togglePart, TOGGLE_ROLES } from "../model/parts";
-import { sampleSerial } from "../model/serial";
-import type { Design, Layer, Paint, TextLayer } from "../model/types";
+import { randomText, segmentsOf } from "../model/serial";
+import type { Design, Layer, Paint, SerialSegment, TextLayer } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
@@ -18,6 +18,7 @@ import { ColorField, NumberField, Row, Section, Segmented, Toggle } from "./fiel
 import { FontSelect, LayerPanel } from "./LayerPanel";
 import { LayerList } from "./LayerList";
 import { layerLabel, sizeLabel } from "./labels";
+import { LayerTextInput, SymbolHint } from "./TextInput";
 
 const BACKGROUNDS = ["#1849A9", "#F9C80E", "#FFFFFF", "#111111", "#2FB765"];
 const INKS = ["#FFFFFF", "#111111", "#C8102E", "#1D2C6B"];
@@ -54,16 +55,44 @@ function TextSection({ design }: { design: Design }) {
   const template = builtIn.find((m) => m.id === design.templateId) ?? personal.find((x) => x.id === design.templateId);
   const texts = design.layers.filter((l): l is TextLayer => l.type === "text" && l.role !== undefined && l.visible);
   const serial = design.layers.find((l): l is TextLayer => l.type === "text" && l.role === "serial");
-  const others = texts.filter((l) => l !== serial);
+  const segments = (template ? segmentsOf(template.serial) : []).flatMap((segment) => {
+    const layer = design.layers.find((l): l is TextLayer => l.type === "text" && l.id === segment.layer);
+    return layer ? [{ segment, layer }] : [];
+  });
+  const others = texts.filter((l) => l !== serial && !segments.some((s) => s.layer === l));
   const pattern = template?.serial.pattern;
   const edit = (layer: TextLayer, text: string) => apply((d) => setText(d, layer.id, text), `${layer.id}:text`);
+  const randomise = (parts: { layer: TextLayer; format: Pick<SerialSegment, "pattern" | "sample" | "letters"> }[]) =>
+    apply((d) => parts.reduce((x, { layer, format }) => (format.pattern ? setText(x, layer.id, randomText(format, layer.text)) : x), d), "random");
+  const segmentLabel = (segment: SerialSegment, layer: TextLayer) =>
+    segment.label?.[language] ?? layer.name ?? (layer.role ? t(`role.${layer.role}`) : t("type.text"));
+  const random = (parts: Parameters<typeof randomise>[0]) =>
+    parts.some((p) => p.format.pattern) ? <button type="button" className="ghost" onClick={() => randomise(parts)}>{t("text.random")}</button> : null;
   return (
     <Section tab="text" title={t("text.title")} aside={template?.serial.hint[language]}>
-      {serial ? (
-        <div className="serial">
-          <input className="big" data-testid="serial-input" aria-label={t("text.title")} value={serial.text} maxLength={200} spellCheck={false} autoComplete="off" autoCapitalize="characters" onChange={(e) => edit(serial, e.target.value)} />
-          {pattern ? <button type="button" className="ghost" onClick={() => edit(serial, sampleSerial(pattern, template.serial.sample))}>{t("text.random")}</button> : null}
-        </div>
+      {segments.length > 0 ? (
+        <>
+          <div className="serial">
+            <div className="segments" role="group" aria-label={t("text.title")}>
+              {segments.map(({ segment, layer }) => (
+                <label key={layer.id} style={{ flexGrow: Math.max(2, [...segment.sample].length) }}>
+                  <span>{segmentLabel(segment, layer)}</span>
+                  <LayerTextInput capitals className="big" testId={`segment-${layer.id}`} layer={layer} onChange={(text) => edit(layer, text)} />
+                </label>
+              ))}
+            </div>
+            {random(segments.map(({ segment, layer }) => ({ layer, format: segment })))}
+          </div>
+          {segments.map(({ layer }) => <SymbolHint key={layer.id} layer={layer} onChange={(text) => edit(layer, text)} />)}
+        </>
+      ) : serial ? (
+        <>
+          <div className="serial">
+            <LayerTextInput capitals className="big" testId="serial-input" label={t("text.title")} layer={serial} onChange={(text) => edit(serial, text)} />
+            {pattern ? random([{ layer: serial, format: template.serial }]) : null}
+          </div>
+          <SymbolHint layer={serial} onChange={(text) => edit(serial, text)} />
+        </>
       ) : (
         <>
           <p className="hint">{t("text.none")}</p>
@@ -77,7 +106,7 @@ function TextSection({ design }: { design: Design }) {
           {others.map((l) => (
             <label key={l.id}>
               <span>{l.role ? t(`role.${l.role}`) : layerLabel(l, t)}</span>
-              <input value={l.text} maxLength={200} spellCheck={false} onChange={(e) => edit(l, e.target.value)} />
+              <LayerTextInput layer={l} onChange={(text) => edit(l, text)} />
             </label>
           ))}
         </div>
@@ -98,10 +127,13 @@ function PlateSection({ design }: { design: Design }) {
     apply((d) => (base ? updateRole(d, "base", { fill, visible: true }) : defaultPart(d, "base").reduce((x, l) => addLayer(x, { ...l, fill } as Layer, 0), d)), "background");
   const setInk = (fill: string) =>
     apply((d) => {
+      // A symbol in the text keeps the colour of the letters if it had it.
       // Lettering drawn with an outline in its own colour (to make it bolder) keeps the two in step.
       const layers = d.layers.map((l) => {
         if (l.type !== "text" || (l.role !== "serial" && l.role !== "serial-2")) return l;
-        return l.stroke && l.stroke === l.fill ? { ...l, fill, stroke: fill } : { ...l, fill };
+        const { inline } = l;
+        const symbol = inline?.colors ? { inline: { ...inline, colors: Object.fromEntries(Object.entries(inline.colors).map(([k, c]) => [k, c === l.fill ? fill : c])) } } : {};
+        return { ...l, ...symbol, fill, ...(l.stroke && l.stroke === l.fill ? { stroke: fill } : {}) };
       });
       return { ...d, layers };
     }, "ink");

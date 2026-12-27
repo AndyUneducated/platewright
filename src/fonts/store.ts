@@ -5,8 +5,10 @@
  * the code points it covers, so only the files that contain the characters in use are fetched.
  */
 
-import opentype, { type Font } from "opentype.js";
-import { DEFAULT_FONT, fontInfo, isFontId, type FontId, type FontInfo, type Script } from "./registry";
+import type { Font } from "harfbuzzjs";
+import { loadHarfBuzz } from "./harfbuzz";
+import { DEFAULT_FONT, fileStyle, fontInfo, isFontId, type FontId, type FontInfo, type Script } from "./registry";
+import { unpackWoff } from "./woff";
 
 /** Where bytes come from: HTTP in the browser, node_modules on the command line. */
 export interface FontSource {
@@ -18,6 +20,7 @@ export interface LoadedFont {
   key: string;
   info: FontInfo;
   font: Font;
+  unitsPerEm: number;
 }
 
 export type Resolution =
@@ -38,17 +41,44 @@ export function parseRanges(json: Record<string, string>): Ranges {
   }));
 }
 
+/** Scripts other than Chinese, Japanese and Korean, in the order they are tested. */
+const SCRIPTS: [Script, RegExp][] = [
+  ["latin", /\p{Script=Latin}/u],
+  // Vowel signs, tatweel and the comma belong to Arabic only through their script extensions.
+  ["arabic", /\p{Script_Extensions=Arabic}/u],
+  ["cyrillic", /\p{Script=Cyrillic}/u],
+  ["greek", /\p{Script=Greek}/u],
+  ["hebrew", /\p{Script=Hebrew}/u],
+  ["thai", /[\p{Script=Thai}฿]/u],
+  ["lao", /\p{Script=Lao}/u],
+  ["khmer", /\p{Script=Khmer}/u],
+  ["myanmar", /\p{Script=Myanmar}/u],
+  ["devanagari", /\p{Script=Devanagari}/u],
+  ["bengali", /\p{Script=Bengali}/u],
+  ["tamil", /\p{Script=Tamil}/u],
+  ["sinhala", /\p{Script=Sinhala}/u],
+  ["georgian", /\p{Script=Georgian}/u],
+  ["armenian", /\p{Script=Armenian}/u],
+  ["ethiopic", /\p{Script=Ethiopic}/u],
+  ["syllabics", /\p{Script=Canadian_Aboriginal}/u],
+  ["tibetan", /\p{Script=Tibetan}/u],
+];
+
 /** The script a character needs, or null for characters any font may have. */
 export function scriptOf(char: string): Script | null {
   if (/\p{Script=Han}/u.test(char)) return "han";
   if (/[\p{Script=Hiragana}\p{Script=Katakana}ー]/u.test(char)) return "kana";
   if (/\p{Script=Hangul}/u.test(char)) return "hangul";
-  if (/[\p{Script=Arabic}٠-٩]/u.test(char)) return "arabic";
-  if (/\p{Script=Cyrillic}/u.test(char)) return "cyrillic";
-  if (/\p{Script=Greek}/u.test(char)) return "greek";
-  if (/\p{Script=Latin}/u.test(char)) return "latin";
-  return null;
+  return SCRIPTS.find(([, test]) => test.test(char))?.[0] ?? null;
 }
+
+/** Joiners and variation selectors: they steer the letters around them and draw nothing. */
+export const isInvisible = (char: string) => /\p{Default_Ignorable_Code_Point}/u.test(char);
+
+/** Stands for a layer's `inline` symbol inside its text. */
+export const OBJECT = "\uFFFC";
+
+export const hasGlyph = (face: LoadedFont, char: string) => (face.font.nominalGlyph(char.codePointAt(0) as number) ?? 0) > 0;
 
 export class FontStore {
   private readonly ranges = new Map<string, Ranges>();
@@ -74,7 +104,7 @@ export class FontStore {
         if (!spans.some(([a, b]) => code >= a && code <= b)) continue;
         const face = this.faces.get(`${id}/${subset}`);
         if (!face) return { state: "pending", load: () => this.loadFace(id, info, subset) };
-        if (face.font.charToGlyphIndex(char) > 0) return { state: "ready", face };
+        if (hasGlyph(face, char)) return { state: "ready", face };
       }
     }
     return { state: "missing" };
@@ -82,7 +112,7 @@ export class FontStore {
 
   /** Loads everything needed to draw the text. Rejects when a file cannot be fetched. */
   async ensure(text: string, fontId: FontId): Promise<void> {
-    const chars = [...new Set(text)].filter((c) => c.trim());
+    const chars = [...new Set(text.normalize("NFC"))].filter((c) => c.trim() && c !== OBJECT && !isInvisible(c));
     // Each round may reveal the next step (ranges, then file, then fallback), so loop until settled.
     for (;;) {
       const loads = chars.flatMap((c) => {
@@ -112,8 +142,12 @@ export class FontStore {
   private loadFace(id: FontId, info: FontInfo, subset: string): Promise<void> {
     const key = `${id}/${subset}`;
     return this.once(key, async () => {
-      const bytes = await this.source.file(info.package, `${info.package}-${subset}-${info.weight}-normal.woff`);
-      this.faces.set(key, { key, info, font: opentype.parse(bytes) });
+      const [bytes, hb] = await Promise.all([
+        this.source.file(info.package, `${info.package}-${subset}-${fileStyle(info)}.woff`).then(unpackWoff),
+        loadHarfBuzz(),
+      ]);
+      const face = new hb.Face(new hb.Blob(bytes));
+      this.faces.set(key, { key, info, font: new hb.Font(face), unitsPerEm: face.upem });
       this.version++;
     });
   }

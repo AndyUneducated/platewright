@@ -3,7 +3,7 @@
 import type { FontSource } from "./fonts/store";
 import { FontStore } from "./fonts/store";
 import { AssetLibrary } from "./render/assets";
-import { OpenTypeShaper } from "./text/opentype-shaper";
+import { HarfBuzzShaper } from "./text/harfbuzz-shaper";
 
 const fontUrl = (path: string) => `${import.meta.env.BASE_URL}fonts/${path}`;
 
@@ -20,7 +20,7 @@ const source: FontSource = {
 
 const assetFiles = import.meta.glob<string>("/templates/_assets/*.svg", { query: "?raw", import: "default", eager: true });
 
-export const shaper = new OpenTypeShaper(new FontStore(source));
+export const shaper = new HarfBuzzShaper(new FontStore(source));
 export const assets = new AssetLibrary(
   Object.fromEntries(Object.entries(assetFiles).map(([path, text]) => [path.slice(path.lastIndexOf("/") + 1, -4), text])),
 );

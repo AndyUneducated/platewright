@@ -28,7 +28,7 @@ Adding a plate means writing one JSON file. No code changes. An AI coding agent 
 
 ## Worked example: Ontario
 
-**Research.** Size 12 x 6 inches, so 305 x 152 mm. White plate, blue lettering, four letters and three digits, a crown between them, ONTARIO on top, YOURS TO DISCOVER below.
+**Research.** Size 12 x 6 inches, so 304.8 x 152.4 mm. White plate, blue lettering, four letters and three digits, a crown between them, ONTARIO on top, YOURS TO DISCOVER below.
 
 **Metadata.**
 
@@ -44,42 +44,50 @@ Adding a plate means writing one JSON file. No code changes. An AI coding agent 
   "fidelity": "faithful",
   "era": "1997-present",
   "serial": {
-    "pattern": "LLLL NNN",
-    "sample": "CKWT 482",
+    "pattern": "LLLL  NNN",
+    "sample": "CKWT  482",
     "hint": { "en": "4 letters + 3 digits", "zh": "4 位字母 + 3 位数字" }
   },
   "sources": ["https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ontario"],
-  "notes": "Barlow Condensed stands in for the Ontario dies. The crown is an original drawing.",
-  "design": { "plate": { "width": 305, "height": 152, "cornerRadius": 12 }, "layers": [] }
+  "notes": "Barlow Condensed stands in for the Ontario dies and Source Serif for the province name and slogan. The crown is an original drawing.",
+  "design": { "plate": { "width": 304.8, "height": 152.4, "cornerRadius": 12 }, "layers": [] }
 }
 ```
 
 **Base and border.** The base covers the plate. The border is a rectangle with a stroke and no fill, inset by 3.5 mm.
 
 ```json
-{ "id": "base", "role": "base", "type": "rect", "visible": true, "x": 0, "y": 0, "width": 305, "height": 152, "fill": "#FFFFFF" },
-{ "id": "border", "role": "border", "type": "rect", "visible": true, "x": 3.5, "y": 3.5, "width": 298, "height": 145, "radius": 9, "stroke": "#1A3E8C", "strokeWidth": 1.2 }
+{ "id": "base", "role": "base", "type": "rect", "visible": true, "x": 0, "y": 0, "width": 304.8, "height": 152.4, "fill": "#FDFDFE" },
+{ "id": "border", "role": "border", "type": "rect", "visible": true, "x": 3.5, "y": 3.5, "width": 297.8, "height": 145.4, "radius": 9, "stroke": "#C9CDD3", "strokeWidth": 0.8 }
 ```
 
-**Legends.** `size` is the height of the capitals. ONTARIO is 19 mm tall and starts 16 mm from the top, so it ends at 35 mm. The box is centred: `x = (305 - 165) / 2 = 70`.
+**Legends.** `size` is the height of the capitals. ONTARIO is 19 mm tall and starts 11 mm from the top, so it ends at 30 mm. The box is centred: `x = (304.8 - 137) / 2`, about 84.
 
 ```json
-{ "id": "province", "role": "legend-top", "type": "text", "visible": true, "x": 70, "y": 16, "width": 165, "size": 19, "text": "ONTARIO", "font": "barlow-semi-condensed", "align": "middle", "letterSpacing": 2.5, "fit": "squeeze", "fill": "#1A3E8C" }
+{ "id": "province", "role": "legend-top", "type": "text", "visible": true, "x": 84, "y": 11, "width": 137, "size": 19, "text": "ONTARIO", "font": "source-serif", "align": "middle", "letterSpacing": 1, "fit": "squeeze", "fill": "#1F4AA0" }
 ```
 
-**Serial.** 66 mm tall, from y = 46 to y = 112, in a box that leaves 12 mm on each side. `squeeze` keeps longer text inside.
+**Serial.** 67 mm tall, from y = 42 to y = 109, in a box that leaves 9 mm on each side. `squeeze` keeps longer text inside. Two spaces hold the gap for the crown open.
 
 ```json
-{ "id": "serial", "role": "serial", "type": "text", "visible": true, "x": 12, "y": 46, "width": 281, "size": 66, "text": "CKWT 482", "font": "barlow-condensed", "align": "middle", "letterSpacing": 3.5, "fit": "squeeze", "fill": "#1A3E8C" }
+{ "id": "serial", "role": "serial", "type": "text", "visible": true, "x": 9, "y": 42, "width": 286.8, "size": 67, "text": "CKWT  482", "font": "barlow-condensed", "align": "middle", "letterSpacing": 2.2, "fit": "squeeze", "fill": "#1F4AA0" }
 ```
 
 **Crown.** A shared asset, recoloured, in the gap between letters and digits.
 
 ```json
-{ "id": "crown", "role": "emblem", "type": "asset", "asset": "crown", "visible": true, "x": 173.8, "y": 73, "width": 14, "height": 11.9, "colors": { "fill": "#1A3E8C" } }
+{ "id": "crown", "role": "emblem", "type": "asset", "asset": "crown", "visible": true, "x": 166.7, "y": 65, "width": 22, "height": 18.7, "colors": { "fill": "#1F4AA0", "gap": "#FDFDFE" } }
 ```
 
-**Look.** The first render showed the crown touching the T: the gap was narrower than expected. A narrower font and a smaller crown fixed it. The numbers alone did not reveal that; the picture did.
+A crown in a layer of its own stays put when the serial changes. In new templates put such a separator into the text instead, so that it moves with the letters:
+
+```json
+{ "id": "serial", "role": "serial", "type": "text", "text": "CKWT\uFFFC482", "inline": { "asset": "crown", "width": 22, "height": 18.7, "colors": { "fill": "#1F4AA0", "gap": "#FDFDFE" } }, "...": "the rest as above" }
+```
+
+`serial.pattern` and `serial.sample` then contain `\uFFFC` as well. The assets `diamond`, `dot`, `dash`, `square` and `star` are made for this.
+
+**Look.** The first render showed the crown touching the T: the gap was narrower than expected. A second space in the serial fixed it. The numbers alone did not reveal that; the picture did.
 
 The finished file is `templates/north-america/ca/ca-on-standard.json`. Other good models: `cn-new-energy-small` (gradient), `fr-standard` (two bands), `jp-private` (two rows, several text groups), `us-ny-standard` (scenery), `br-mercosur` (flag, emblem, code), `gb-rear` (an optional hidden part).
 
@@ -90,12 +98,18 @@ Run `npm run render` with two or three candidates and compare. [FONTS.md](FONTS.
 | Plate | Try |
 |---|---|
 | China | `barlow-condensed`; the province character is condensed automatically |
-| United States, Canada, Australia | `barlow-semi-condensed`, `saira-semi-condensed`, `barlow-condensed` for long serials |
-| Germany, Mercosur and others with FE-Schrift | `share-tech-mono` with a stroke in the same colour, 2.4 to 3.4 mm |
+| United States, Canada, Australia | `barlow-semi-condensed`, `saira-semi-condensed`, `barlow-condensed` or `bebas-neue` for long serials |
+| Germany, Mercosur and others with FE-Schrift | `share-tech` (plain zero) or `share-tech-mono` (equal widths, slashed zero) with a stroke in the same colour, 2.4 to 3.4 mm |
 | DIN 1451 | `gidole` with a stroke in the same colour |
-| United Kingdom, wide gothic lettering | `overpass` |
+| United Kingdom | `barlow-semi-condensed` at 79 mm, with letter spacing set so that the registration has the prescribed length |
+| Wide gothic lettering | `overpass` |
 | Japan | `mplus-rounded` |
-| State names | `oswald`, `source-serif`, `yellowtail`, `kaushan-script` |
+| South Korea | `gothic-a1` (digits and hangul), or `gidole` with a stroke |
+| Other scripts | Any font: Arabic, Hebrew, Thai, Lao, Khmer, Burmese, Devanagari, Bengali, Tamil, Sinhala, Tibetan, Georgian, Armenian, Ethiopic and syllabics fall back to the matching Noto font |
+| State names | `oswald`, `source-serif`, `yellowtail`, `kaushan-script`; `alfa-slab-one` and `rye` for western lettering, `cinzel` for wide light capitals |
+| Slogans | `source-serif-italic`, `barlow-italic` |
+
+When no font has the right proportions, use `scaleX` to widen or narrow the closest one, `skew` for a slanted face and `arc` for an arched state name. [TEMPLATE_FORMAT.md](TEMPLATE_FORMAT.md#layers) explains them.
 
 A stroke makes letters taller by its width. Make `size` smaller by the same amount and move `y` down by half of it.
 
@@ -109,7 +123,7 @@ A stroke makes letters taller by its width. Make `size` smaller by the same amou
 ## Common mistakes
 
 - Treating `size` as a font size. It is the height of the capitals, so letters come out about 40 percent larger than you might expect.
-- Placing the crown, dot or seal by calculation only. Text widths depend on the font; check the picture.
+- Placing the crown, dot or seal by calculation only, when it could be an `inline` symbol. Text widths depend on the font; check the picture.
 - Forgetting that a user will edit the serial. Leave room, use `squeeze`, and do not rely on one exact width.
 - Claiming `faithful` when the artwork or layout is a guess. Use `likeness`.
 - Listing a source you did not open.

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../scripts/lib/node";
 import { CONTINENTS, coverageOf, readPlan } from "../../scripts/lib/plan";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
-import type { Template } from "../../src/model/types";
+import type { Template, TextLayer } from "../../src/model/types";
 import { countryName, filterTemplates, builtIn } from "../../src/templates/library";
 
 const files = readTemplateFiles();
@@ -44,6 +44,26 @@ describe("the validator", () => {
     ["undrawable characters", (t) => Object.assign(serial(t), { text: "\u{10FFFD}" }), /no bundled font/],
     ["a country outside the plan", (t) => Object.assign(t, { country: "QQ" }), /not in templates/],
   ])("rejects %s", async (_, change, message) => expect(await problemsOf(change)).toMatch(message));
+  const split = (t: Template) => {
+    const s = serial(t) as TextLayer;
+    t.design.layers.push({ ...s, id: "city", role: "serial-2", text: "M" });
+    Object.assign(s, { text: "AB 123" });
+    t.serial = { ...t.serial, pattern: "L LL NNN", sample: "M AB 123", segments: [{ layer: "city", pattern: "L", sample: "M" }, { layer: s.id, pattern: "LL NNN", sample: "AB 123" }] };
+  };
+  it("accepts a registration in segments", async () => expect(await problemsOf(split)).toBe(""));
+  it.each<[string, (t: Template) => void, RegExp]>([
+    ["an unknown layer", (t) => Object.assign(t.serial.segments![0]!, { layer: "nope" }), /no text layer/],
+    ["a sample that is not on the layer", (t) => Object.assign(t.serial.segments![0]!, { sample: "B" }), /must show the segment/],
+    ["a sample that breaks its pattern", (t) => Object.assign(t.serial.segments![0]!, { pattern: "NN" }), /does not match/],
+    ["segments without the serial layer", (t) => void t.serial.segments!.pop(), /role "serial"/],
+    ["a total that differs", (t) => Object.assign(t.serial, { sample: "X AB 123" }), /samples of all segments/],
+  ])("rejects segments with %s", async (_, change, message) => expect(await problemsOf((t) => (split(t), change(t)))).toMatch(message));
+  it("checks inline symbols and bent text", async () => {
+    const inline = { asset: "star", width: 5, height: 5 };
+    expect(await problemsOf((t) => Object.assign(serial(t), { inline }))).toMatch(/no U\+FFFC/);
+    expect(await problemsOf((t) => Object.assign(serial(t), { inline: { ...inline, asset: "nope" } }))).toMatch(/unknown asset/);
+    expect(await problemsOf((t) => Object.assign(serial(t), { arc: 90 }))).toMatch(/outside the plate/);
+  });
   it("rejects a file in the wrong folder and a repeated id", async () => {
     expect(await problemsOf(() => {}, "asia/de/de-standard.json")).toMatch(/file must be/);
     const twice = await validateTemplates([good, { ...good }], plan);

@@ -2,6 +2,7 @@
 
 import { layerBox, round, MIN_SIZE, type Box } from "./geometry";
 import { newId } from "./ids";
+import { segmentsOf } from "./serial";
 import type { AssetLayer, Design, ImageLayer, Layer, Plate, RectLayer, Role, SvgLayer, Template, TextLayer } from "./types";
 
 /** A partial change to a layer. The id and type of a layer never change. */
@@ -58,10 +59,19 @@ export function resizeLayer(design: Design, id: string, box: Box): Design {
   const position = { x: round(box.x), y: round(box.y) };
   if (layer.type === "text") {
     // Tracking follows the character height so the text keeps its look.
-    const spacing = layer.letterSpacing ? round((layer.letterSpacing * height) / layer.size) : layer.letterSpacing;
-    return updateLayer(design, id, { ...position, width, size: height, letterSpacing: spacing });
+    const k = height / layer.size;
+    const spacing = layer.letterSpacing ? round(layer.letterSpacing * k) : layer.letterSpacing;
+    return updateLayer(design, id, { ...position, width, size: height, letterSpacing: spacing, ...scaleLettering(layer, k) });
   }
   return updateLayer(design, id, { ...position, width, height });
+}
+
+/** The arc and the inline symbol of a text follow its character height. */
+function scaleLettering({ arc, inline }: TextLayer, k: number): Pick<TextLayer, "arc" | "inline"> {
+  return {
+    ...(arc ? { arc: round(arc * k) } : {}),
+    ...(inline ? { inline: { ...inline, width: round(inline.width * k), height: round(inline.height * k) } } : {}),
+  };
 }
 
 /** Moves a layer to an absolute index in the bottom-to-top order. */
@@ -118,7 +128,7 @@ export function resizePlate(design: Design, plate: Plate): Design {
     const moved = { ...l, x: round(l.x * kx), y: round(l.y * ky), width: round(l.width * kx) };
     if (moved.type !== "text") return { ...moved, height: round(box.height * ky) } as Layer;
     const size = round(moved.size * ky);
-    return { ...moved, size, letterSpacing: moved.letterSpacing ? round(moved.letterSpacing * k) : moved.letterSpacing };
+    return { ...moved, size, letterSpacing: moved.letterSpacing ? round(moved.letterSpacing * k) : moved.letterSpacing, ...scaleLettering(moved, ky) };
   });
   for (const l of layers) if (l.type === "text" && l.letterSpacing === undefined) delete l.letterSpacing;
   return { ...design, plate: { ...plate }, layers };
@@ -142,7 +152,16 @@ export function designFromTemplate(template: Template, name: string, now = new D
 /** A personal template made from a design. Metadata comes from the template it started from, if known. */
 export function templateFromDesign(design: Design, name: string, origin?: Omit<Template, "design">): Template {
   const serial = design.layers.find((l) => l.role === "serial" && l.type === "text");
-  const sample = serial?.type === "text" ? serial.text : "";
+  const textOf = (id: string) => {
+    const layer = findLayer(design, id);
+    return layer?.type === "text" ? layer.text : undefined;
+  };
+  // Segments survive as long as their layers do.
+  const segments = origin ? segmentsOf(origin.serial).flatMap((s) => {
+    const text = textOf(s.layer);
+    return text === undefined ? [] : [{ ...s, sample: text }];
+  }) : [];
+  const sample = segments.length > 0 ? segments.map((s) => s.sample).join(" ") : serial?.type === "text" ? serial.text : "";
   return {
     format: "platewright-template",
     version: 1,
@@ -156,6 +175,8 @@ export function templateFromDesign(design: Design, name: string, origin?: Omit<T
       pattern: origin?.serial.pattern ?? "",
       sample,
       hint: origin?.serial.hint ?? { en: "Anything goes", zh: "随意填写" },
+      ...(origin?.serial.letters ? { letters: origin.serial.letters } : {}),
+      ...(segments.length > 0 ? { segments } : {}),
     },
     sources: [],
     design: { plate: structuredClone(design.plate), layers: structuredClone(design.layers) },

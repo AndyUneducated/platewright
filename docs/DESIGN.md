@@ -27,7 +27,7 @@ Anti-goals
 - Vite, React 18, TypeScript (strict). Plain CSS with custom properties; no CSS framework.
 - State: a small store with an undo history (no heavy state library needed; `zustand` is acceptable).
 - Storage: IndexedDB through `idb-keyval`.
-- Text outlines: `opentype.js` behind a `TextShaper` interface (see 5).
+- Text outlines: HarfBuzz (`harfbuzzjs`, WebAssembly) behind a `TextShaper` interface (see 5).
 - PDF: `jspdf` + `svg2pdf.js`. PNG: canvas. Schema validation: `ajv`. Headless render for tooling: `@resvg/resvg-js`.
 - Tests: Vitest (+ Testing Library) and Playwright.
 - Deploy: GitHub Actions to GitHub Pages. Vite `base` is `/platewright/`. Routing is hash-based (`#/design`, `#/templates`, `#/saved`).
@@ -71,6 +71,11 @@ type Layer =
                   width: number;                                               // box width; text is aligned inside it
                   align: "start" | "middle" | "end"; letterSpacing?: number;   // mm
                   fit?: "none" | "squeeze";                                    // squeeze: scale horizontally to stay within width
+                  scaleX?: number;                                             // horizontal scale of the glyphs, 1 by default
+                  skew?: number;                                               // slant in degrees, positive to the right
+                  arc?: number;                                                // rise of the middle of the baseline in mm
+                  features?: string[];                                         // OpenType feature tags
+                  inline?: { asset: string; width: number; height: number; colors?: Record<string, string> };
                   fill: Paint; stroke?: string; strokeWidth?: number }
   | LayerBase & { type: "svg"; width: number; height: number; viewBox: [number, number, number, number]; markup: string }
   | LayerBase & { type: "asset"; asset: string; width: number; height: number; colors?: Record<string, string> }
@@ -90,6 +95,10 @@ Rules
 - Safe `style` declarations inside `svg` markup are turned into attributes. A `<use>` may not point at content that contains another `<use>`.
 - The base plate shape is always drawn first from `plate` and clips everything else. A `base` layer gives it its fill; without one it is white.
 - **Text is measured by character height, not by font size.** The box of a text layer is `width` by `size`: capitals and digits run exactly from its top edge to its bottom edge, whatever the font. Official specifications give character heights, so they can be copied straight into a template, and changing the font never changes the height. Chinese, Japanese and Korean characters are scaled to fill the same height. Descenders hang below the box.
+- **Letter shape.** `scaleX` widens or narrows the glyphs; letter spacing stays in mm. `skew` slants them about the middle of their height, so the text stays where it is. `fit: "squeeze"` comes on top of both.
+- **Arc.** `arc` bends the baseline into a circular arc over the width of the box. The middle of the text stays in the box; with a positive value the ends hang up to `arc` mm below it, with a negative one they stand above it. Letters are turned, not distorted. The curve does not depend on the text, so it holds when the text is edited. The limit is a half circle.
+- **Inline symbols.** Every U+FFFC in `text` is drawn as the shared asset in `inline`, centred on the capitals. It takes its `width` in the line, so it moves with the letters and takes part in alignment, `fit` and `arc`. `scaleX` and `skew` leave it alone. Text fields in the editor show it as ◈.
+- **Spaces.** U+2005, U+2009, U+202F, U+2006 and U+200A are 75, 50, 50, 40 and 25 percent of an ordinary space. Every other space character is an ordinary space.
 - `angle` of a gradient: 0 runs left to right, 90 top to bottom.
 
 Editing operations are pure functions over `Design` (`src/model/ops.ts`): add, remove, update, reorder, duplicate, move, resize, set text. Undo history stores designs, capped at 100 steps.
@@ -101,11 +110,14 @@ One function, `renderDesign(design, options) => SVG string`, in `src/render/`. I
 ## 5. Text and fonts
 
 - All text is drawn as outlines (SVG paths), on screen and in exports. No output depends on installed fonts.
-- `TextShaper.shape(text, fontId, size, letterSpacing) => { d, width, pending, missing }` is synchronous and uses the fonts loaded so far; `TextShaper.ensure(text, fontId)` loads what a text needs. `pending` marks a stand-in drawing, `missing` lists characters no bundled font has. The first implementation uses `opentype.js`. It joins Arabic and Persian letters through the Unicode presentation forms in the bundled font, without marks or ligatures other than lam-alef. Scripts that need complex shaping (Arabic, Thai, Indic) arrive in milestone M4 and may switch the implementation to `harfbuzzjs` without changing callers.
+- `TextShaper.shape(text, fontId, size, letterSpacing, options?) => { d, pieces, inlines, width, pending, missing }` is synchronous and uses the fonts loaded so far; `TextShaper.ensure(text, fontId)` loads what a text needs. `pending` marks a stand-in drawing, `missing` lists characters no bundled font has, `pieces` are the outlines letter by letter (used by `arc`) and `inlines` the places of the inline symbols.
+- The implementation is HarfBuzz for every script, in the browser and in Node, so joined Arabic, stacked Thai marks, Indic conjuncts, kerning and OpenType features all come from the fonts. The WebAssembly file is fetched together with the first font, after the page has appeared.
+- Letter spacing goes between letters with their marks, and never between joined Arabic letters or Devanagari and Bengali letters that share a head line.
+- The first letter decides the direction of a line. In a right-to-left line, digits and Latin letters keep the order in which they were typed.
 - Fonts are bundled, loaded on demand and cached. Only open-licensed fonts (OFL, Apache 2.0) are allowed. Each is registered in `src/fonts/registry.ts` with id, family, licence, source and scripts covered, and listed in `docs/FONTS.md`.
-- Font files are the `.woff` subsets of the `@fontsource` packages, version 5 (version 6 ships only `.woff2`, which `opentype.js` cannot read). The build copies them to `dist/fonts/`; only the subsets that contain the characters in use are downloaded.
+- Font files are the `.woff` subsets of the `@fontsource` packages, version 5 (version 6 ships only `.woff2`; WOFF 1 can be unpacked with what browsers have built in). The build copies them to `dist/fonts/`; only the subsets that contain the characters in use are downloaded.
 - Condensed plate fonts set `cjkWidth`, which narrows Chinese, Japanese and Korean characters to match: on Chinese plates 京 is 45 mm wide and 90 mm tall.
-- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Thai or Devanagari font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives.
+- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Hebrew, Thai, Indic or other script font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives.
 - Official plate typefaces are proprietary. Templates use the closest open lookalike and say so in the template's `notes`.
 
 ## 6. Files
@@ -142,7 +154,11 @@ interface Template {
   category: string;                  // passenger, commercial, motorcycle, electric, government, diplomatic, police, military, temporary, historic, other
   fidelity: "faithful" | "likeness" | "fictional" | "blank";
   era?: string;                      // e.g. "2011-present"
-  serial: { pattern: string; sample: string; hint: { en: string; zh: string } };
+  serial: {
+    pattern: string; sample: string; hint: { en: string; zh: string };
+    letters?: string;                // what L and X stand for; default: Latin without I, O, Q
+    segments?: { layer: string; pattern: string; sample: string; letters?: string; label?: { en: string; zh: string } }[];
+  };
   sources: string[];                 // URLs consulted
   notes?: string;                    // what is approximated and why
   design: { plate: Design["plate"]; layers: Layer[] };
@@ -150,6 +166,7 @@ interface Template {
 ```
 
 - `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; a backslash makes the next character literal, and anything else is literal already. Random digits use the numerals of `sample`. It produces random samples and the input hint. It is never enforced.
+- `serial.segments` is for a registration spread over several text layers. It lists all of them in reading order, by layer id; the layer with the role `serial` is one of them. Random fills every segment, and the Plate text panel shows one input per segment. `pattern` and `sample` then describe the whole registration. Without `segments` they describe the `serial` layer.
 - Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. The step can be undone, so the previous design is never lost.
 - The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches the layers of one template at a time.
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.

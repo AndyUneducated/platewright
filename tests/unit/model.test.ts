@@ -6,7 +6,7 @@ import {
   setRoleVisible, setText, templateFromDesign, updateLayer,
 } from "../../src/model/ops";
 import { defaultPart, newShapeElement, newTextElement, TOGGLE_ROLES, togglePart } from "../../src/model/parts";
-import { matchesPattern, sampleSerial } from "../../src/model/serial";
+import { matchesPattern, randomText, sampleSerial, segmentsOf } from "../../src/model/serial";
 import { validateDesign, validateTemplate } from "../../src/model/schema";
 import { makeCollection, planMerge } from "../../src/model/collection";
 import type { Design } from "../../src/model/types";
@@ -170,9 +170,53 @@ describe("serial patterns", () => {
     expect(sampleSerial("\\N-A")).toBe("N-A");
     expect(matchesPattern("LL-NN", "AB-1C")).toBe(false);
   });
+  it("uses the letters a template allows", () => {
+    const letters = "АВЕКМНОРСТУХ";
+    for (let i = 0; i < 20; i++) expect(sampleSerial("LX", "", Math.random, letters)).toMatch(/^[АВЕКМНОРСТУХ][АВЕКМНОРСТУХ\d]$/);
+    expect(matchesPattern("LNN", "Д12", letters)).toBe(false);
+    // The set may also hold letters without capitals.
+    expect(matchesPattern("NN L", "12 가")).toBe(false);
+    expect(matchesPattern("NN L", "12 가", "가나다")).toBe(true);
+    expect(randomText({ pattern: "L", sample: "A", letters: "Z" }, "A")).toBe("Z");
+    expect(segmentsOf({ pattern: "", sample: "", hint: { en: "", zh: "" }, letters: "AB", segments: [{ layer: "a", pattern: "L", sample: "A" }, { layer: "b", pattern: "L", sample: "C", letters: "C" }] }).map((s) => s.letters)).toEqual(["AB", "C"]);
+  });
   it("uses the numerals of the sample", () => {
     expect(sampleSerial("NNNN", "١٢٣٤")).toMatch(/^[٠-٩]{4}$/);
     expect(sampleSerial("NN", "12", () => 0.9999)).toBe("99");
+  });
+});
+
+describe("new text properties and serial segments", () => {
+  const lettering = { scaleX: 1.2, skew: 10, arc: 6, features: ["tnum"], inline: { asset: "star", width: 10, height: 8, colors: { fill: "#112233" } } };
+  const withText = () => {
+    const d = sampleDesign();
+    Object.assign(findLayer(d, "serial")!, lettering);
+    return d;
+  };
+  it("are accepted by the schema, with limits", () => {
+    expect(validateDesign(withText())).toMatchObject({ ok: true });
+    for (const bad of [{ scaleX: 0 }, { skew: 80 }, { features: ["no"] }, { inline: { asset: "star" } }, { inline: { asset: "../x", width: 1, height: 1 } }]) {
+      const d = withText();
+      Object.assign(findLayer(d, "serial")!, bad);
+      expect(validateDesign(d).ok, JSON.stringify(bad)).toBe(false);
+    }
+  });
+  it("follow the character height when a layer or the plate is resized", () => {
+    expect(findLayer(resizeLayer(withText(), "serial", { x: 0, y: 0, width: 180, height: 30 }), "serial")).toMatchObject({ arc: 3, inline: { width: 5, height: 4 } });
+    expect(findLayer(resizePlate(withText(), { width: 400, height: 200, cornerRadius: 8 }), "serial")).toMatchObject({ arc: 12, inline: { width: 20, height: 16 } });
+  });
+  it("keep the inline symbol in random text unless the user deleted it", () => {
+    const format = { pattern: "LL\uFFFCNN", sample: "AB\uFFFC12" };
+    expect(randomText(format, "XY\uFFFC99")).toMatch(/^[A-Z]{2}\uFFFC\d{2}$/);
+    expect(randomText(format, "XY99")).toMatch(/^[A-Z]{2}\d{2}$/);
+    expect(randomText(format, "")).toContain("\uFFFC");
+  });
+  it("go into a personal template while their layers exist", () => {
+    const d = setText(sampleDesign(), "serial", "77");
+    const origin = { ...templateFromDesign(d, "A"), serial: { pattern: "L NN", sample: "A 12", hint: { en: "x", zh: "x" }, segments: [{ layer: "gone", pattern: "L", sample: "A" }, { layer: "serial", pattern: "NN", sample: "12" }] } };
+    const t = templateFromDesign(d, "B", origin);
+    expect(t.serial.segments).toEqual([{ layer: "serial", pattern: "NN", sample: "77" }]);
+    expect(validateTemplate(t)).toMatchObject({ ok: true });
   });
 });
 

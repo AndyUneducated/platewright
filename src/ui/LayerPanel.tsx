@@ -3,11 +3,12 @@
 import { useT } from "../i18n";
 import { FONT_IDS, FONTS } from "../fonts/registry";
 import { duplicateLayer, removeLayer, reorderLayer, updateLayer, type LayerPatch } from "../model/ops";
-import type { Design, Layer, TextLayer } from "../model/types";
+import type { Design, InlineSymbol, Layer, TextLayer } from "../model/types";
 import { assets } from "../services";
 import { useEditor } from "../state/editor";
 import { ColorField, HexInput, NumberField, PaintField, Row, Section, Segmented, SWATCHES, Toggle } from "./fields";
 import { layerLabel } from "./labels";
+import { FeaturesField, LayerTextInput, SymbolHint } from "./TextInput";
 
 export function deleteSelected() {
   const { selectedId, apply, history } = useEditor.getState();
@@ -55,7 +56,8 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
 
       {layer.type === "text" ? (
         <Section tab="layer" title={t("layer.content")}>
-          <input id="layer-text" className="big" aria-label={t("layer.content")} value={layer.text} maxLength={500} spellCheck={false} onChange={(e) => set({ text: e.target.value }, "text")} />
+          <LayerTextInput id="layer-text" className="big" label={t("layer.content")} maxLength={500} layer={layer} onChange={(text) => set({ text }, "text")} />
+          <SymbolHint layer={layer} onChange={(text) => set({ text }, "text")} />
           <Row label={t("layer.font")}><FontSelect value={layer.font} onChange={(font) => set({ font })} /></Row>
           <Row label={t("layer.align")}>
             <Segmented
@@ -72,6 +74,19 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
           <Toggle label={t("layer.squeeze")} on={layer.fit === "squeeze"} onChange={(on) => set({ fit: on ? "squeeze" : "none" })} />
         </Section>
       ) : null}
+
+      {layer.type === "text" ? (
+        <Section tab="layer" title={t("layer.shape")}>
+          <div className="nums">
+            <NumberField label={t("layer.scaleX")} unit="%" value={(layer.scaleX ?? 1) * 100} min={10} max={1000} step={5} onChange={(p) => set({ scaleX: p === 100 ? undefined : p / 100 }, "scaleX")} />
+            <NumberField label={t("layer.skew")} unit="°" value={layer.skew ?? 0} min={-60} max={60} onChange={(skew) => set({ skew: skew || undefined }, "skew")} />
+            <NumberField label={t("layer.arc")} unit="mm" value={layer.arc ?? 0} min={-2500} max={2500} onChange={(arc) => set({ arc: arc || undefined }, "arc")} />
+            <FeaturesField value={layer.features} onChange={(features) => set({ features }, "features")} />
+          </div>
+          <p className="hint">{t("layer.arcHint")} {t("layer.featuresHint")}</p>
+        </Section>
+      ) : null}
+      {layer.type === "text" && layer.inline ? <InlineSection inline={layer.inline} set={set} /> : null}
 
       {layer.type === "rect" || layer.type === "ellipse" || layer.type === "text" ? (
         <Section tab="layer" title={t("layer.colors")}>
@@ -95,7 +110,11 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
         </Section>
       ) : null}
 
-      {layer.type === "asset" ? <AssetColors layer={layer} set={set} /> : null}
+      {layer.type === "asset" && Object.keys(assets.get(layer.asset)?.colors ?? {}).length > 0 ? (
+        <Section tab="layer" title={t("layer.colors")}>
+          <AssetColors source={layer} onChange={(colors, name) => set({ colors }, `color-${name}`)} />
+        </Section>
+      ) : null}
 
       {isBase ? null : (
         <Section tab="layer" title={t("layer.position")}>
@@ -130,22 +149,29 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
   );
 }
 
-function AssetColors({ layer, set }: { layer: Extract<Layer, { type: "asset" }>; set(patch: LayerPatch, key?: string): void }) {
+function InlineSection({ inline, set }: { inline: InlineSymbol; set(patch: LayerPatch, key?: string): void }) {
   const { t } = useT();
-  const names = Object.entries(assets.get(layer.asset)?.colors ?? {});
-  if (names.length === 0) return null;
   return (
-    <Section tab="layer" title={t("layer.colors")}>
-      {names.map(([name, original]) => (
-        <Row key={name} label={<span className="cap">{name}</span>}>
-          <ColorField
-            label={name}
-            value={layer.colors?.[name] ?? original}
-            swatches={[...new Set([original, "#FFFFFF", "#111111"])]}
-            onChange={(c) => set({ colors: { ...layer.colors, [name]: c } }, `color-${name}`)}
-          />
-        </Row>
-      ))}
+    <Section tab="layer" title={t("layer.symbol")}>
+      <div className="nums">
+        <NumberField label={t("layer.width")} unit="mm" value={inline.width} min={0.5} max={5000} onChange={(width) => set({ inline: { ...inline, width } }, "inline-width")} />
+        <NumberField label={t("layer.height")} unit="mm" value={inline.height} min={0.5} max={5000} onChange={(height) => set({ inline: { ...inline, height } }, "inline-height")} />
+      </div>
+      <AssetColors source={inline} of={t("layer.symbol")} onChange={(colors, name) => set({ inline: { ...inline, colors } }, `inline-${name}`)} />
     </Section>
   );
+}
+
+/** One colour field for every colour the asset lets a layer replace. */
+function AssetColors({ source, of, onChange }: { source: { asset: string; colors?: Record<string, string> }; of?: string; onChange(colors: Record<string, string>, name: string): void }) {
+  return Object.entries(assets.get(source.asset)?.colors ?? {}).map(([name, original]) => (
+    <Row key={name} label={<span className="cap">{name}</span>}>
+      <ColorField
+        label={of ? `${of}, ${name}` : name}
+        value={source.colors?.[name] ?? original}
+        swatches={[...new Set([original, "#FFFFFF", "#111111"])]}
+        onChange={(c) => onChange({ ...source.colors, [name]: c }, name)}
+      />
+    </Row>
+  ));
 }

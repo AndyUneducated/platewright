@@ -5,7 +5,8 @@
 
 import { layerBox, round } from "../model/geometry";
 import type { Design, Layer, Paint, TextLayer } from "../model/types";
-import type { TextShaper } from "../text/shaper";
+import { bendText } from "../text/arc";
+import { shapeLayer, type TextShaper } from "../text/shaper";
 import { renderAsset, type AssetLibrary } from "./assets";
 import { escapeXml, sanitizeSvg, serializeSvg } from "./sanitize";
 
@@ -135,12 +136,34 @@ class Drawing {
 
   private text(layer: TextLayer, key: string): string {
     if (!layer.text.trim()) return "";
-    const shaped = this.options.shaper.shape(layer.text, layer.font, layer.size, layer.letterSpacing ?? 0);
+    const shaped = shapeLayer(this.options.shaper, layer);
     const { x, scale } = placeText(layer, shaped.width);
-    if (!shaped.d) return "";
+    const bent = layer.arc ? bendText(shaped, layer.size, layer.width, layer.arc, x - layer.x, scale) : null;
+    const d = bent ? bent.d : shaped.d;
+    const place = bent
+      ? `translate(${n(layer.x)} ${n(layer.y)})`
+      : `translate(${n(x)} ${n(layer.y)})${scale < 1 ? ` scale(${round(scale, 5)} 1)` : ""}`;
     // While a font is loading the shaper returns plain blocks; they are drawn faintly.
     const pending = shaped.pending ? ` opacity="0.25"` : "";
-    return `<path transform="translate(${n(x)} ${n(layer.y)})${scale < 1 ? ` scale(${round(scale, 5)} 1)` : ""}"${this.paint("fill", layer.fill, key)}${this.stroke(layer)}${layer.stroke ? ` stroke-linejoin="round"` : ""}${pending} d="${escapeXml(shaped.d)}"/>`;
+    const letters = d
+      ? `<path transform="${place}"${this.paint("fill", layer.fill, key)}${this.stroke(layer)}${layer.stroke ? ` stroke-linejoin="round"` : ""}${pending} d="${escapeXml(d)}"/>`
+      : "";
+    const middle = layer.y + layer.size / 2;
+    const symbols = bent
+      ? bent.inlines.map((s, i) => {
+          const [cx, cy] = [layer.x + s.x, layer.y + s.y];
+          return `<g transform="rotate(${n(s.angle)} ${n(cx)} ${n(cy)})">${this.symbol(layer, cx, cy - layer.size / 2, s.width, `${key}-${i}-`)}</g>`;
+        })
+      : shaped.inlines.map((s, i) => this.symbol(layer, x + (s.x + s.width / 2) * scale, middle, s.width * scale, `${key}-${i}-`));
+    return letters + symbols.join("");
+  }
+
+  /** The inline symbol of a text layer, centred on a point. */
+  private symbol(layer: TextLayer, cx: number, cy: number, width: number, key: string): string {
+    const asset = layer.inline && this.options.assets.get(layer.inline.asset);
+    if (!layer.inline || !asset) return "";
+    const { height, colors } = layer.inline;
+    return this.fitted({ x: cx - width / 2, y: cy - height / 2, width, height }, asset.viewBox, renderAsset(asset, colors, `${this.prefix}${key}`));
   }
 }
 

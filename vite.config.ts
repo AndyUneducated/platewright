@@ -5,6 +5,8 @@ import { fonts, templateIndex } from "./vite-plugins.ts";
 export default defineConfig({
   base: "/platewright/",
   plugins: [react(), fonts(), templateIndex()],
+  // HarfBuzz finds its .wasm file next to its own module, which pre-bundling would move.
+  optimizeDeps: { exclude: ["harfbuzzjs"] },
   build: { target: "es2022", chunkSizeWarningLimit: 900 },
   test: {
     include: ["tests/unit/**/*.test.{ts,tsx}"],
