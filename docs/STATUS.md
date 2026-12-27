@@ -5,8 +5,8 @@ Updated at the end of every milestone and whenever work stops. Read this first w
 | Milestone | State | Notes |
 |---|---|---|
 | M0 Foundation | done | Editor, templates and saved views, export and import, tooling, 24 seed templates (7 blank, 14 real, 3 fictional), tests, CI and Pages. |
-| M1 China, United States | not started | |
-| M2 Canada, Mexico, Australia, Japan, Koreas | not started | |
+| M1 China, United States | in progress | Started 2026-12-26 23:35. Template authors write files under templates/asia/{cn,hk,mo,tw} and templates/north-america/us and do NOT commit. Whoever resumes: run `npm run validate`, `npm run render -- --all`, look at the renders, fix, then commit the template files by name and push. |
+| M2 Canada, Mexico, Australia, Japan, Koreas | in progress | Started together with M1, same procedure: templates/north-america/{ca,mx}, templates/oceania/au, templates/asia/{jp,kr,kp}. |
 | M3 Europe | not started | |
 | M4 Rest of Asia, Oceania | not started | |
 | M5 Rest of the Americas, Africa | not started | |
