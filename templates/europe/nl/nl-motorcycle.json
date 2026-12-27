@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-motorcycle",
+  "names": {
+    "en": "Netherlands · Motorcycle",
+    "zh": "荷兰 · 摩托车"
+  },
+  "country": "NL",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NN-LL",
+    "sample": "01-BB",
+    "hint": {
+      "en": "Upper row: M + letter; lower row: 2 digits + 2 letters",
+      "zh": "上行 M + 字母，下行 2 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass, narrowed where needed, stands in for the Dutch plate typeface. The plate size and colours follow RDW and Wikipedia; the character height, the band width and the shades are estimates from photographs, because the sources give none. Motorcycle series begin with M.",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 143,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 143,
+        "fill": "#F5B800"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 36,
+        "height": 66,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 8.8,
+        "width": 25,
+        "height": 25,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 47.3,
+        "width": 32,
+        "size": 13,
+        "text": "NL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 204.8,
+        "height": 137.8,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 14,
+        "width": 112,
+        "size": 52,
+        "text": "MB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 77,
+        "width": 186,
+        "size": 52,
+        "text": "01-BB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

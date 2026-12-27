@@ -1,0 +1,93 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cl-motorcycle",
+  "names": {
+    "en": "Chile · Motorcycle",
+    "zh": "智利 · 摩托车"
+  },
+  "country": "CL",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LLL·NN",
+    "sample": "KDT·48",
+    "hint": {
+      "en": "3 letters + 2 digits",
+      "zh": "3 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Chile"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The format and the position of CHILE above the serial are documented. The sources give no size: 200 x 105 mm and the character height are estimates from the proportions of the earlier motorcycle plate.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 105,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 105,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 193.6,
+        "height": 98.6,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 11,
+        "width": 100,
+        "size": 12,
+        "text": "CHILE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 35.4,
+        "width": 176,
+        "size": 53.2,
+        "text": "KDT·48",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.5,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

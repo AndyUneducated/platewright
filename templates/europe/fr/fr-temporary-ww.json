@@ -1,0 +1,141 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-temporary-ww",
+  "names": {
+    "en": "France · Temporary WW",
+    "zh": "法国 · WW 临时牌照"
+  },
+  "country": "FR",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "2026-present",
+  "serial": {
+    "pattern": "WW-NNN-LL",
+    "sample": "WW-123-AB",
+    "hint": {
+      "en": "WW + 3 digits + 2 letters",
+      "zh": "WW + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise",
+    "https://matriculasdelmundo.com/en/france.html"
+  ],
+  "notes": "France has no official typeface; Barlow Semi Condensed has the usual look. Characters are 75 mm high as specified (75 mm, plus or minus 5). Since 2026 temporary plates are pink and show the month and year of expiry on the right instead of the regional band. The shade of pink, the size of the date and the thin divider are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F5A3C7"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 13.2,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 72.6,
+        "width": 41,
+        "size": 22,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "date-divider",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 474,
+        "y": 14,
+        "width": 1.4,
+        "height": 82,
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry-month",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 480,
+        "y": 21,
+        "width": 34,
+        "size": 28,
+        "text": "04",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry-year",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 480,
+        "y": 61,
+        "width": 34,
+        "size": 28,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 17.5,
+        "width": 414,
+        "size": 75,
+        "text": "WW-123-AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0
+      }
+    ]
+  }
+}

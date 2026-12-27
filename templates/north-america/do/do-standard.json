@@ -1,0 +1,146 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "do-standard",
+  "names": {
+    "en": "Dominican Republic",
+    "zh": "多米尼加共和国"
+  },
+  "country": "DO",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "ANNNNNN",
+    "sample": "A482917",
+    "hint": {
+      "en": "A + 6 digits",
+      "zh": "A + 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Dominican_Republic",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Dominican_Republic"
+  ],
+  "notes": "A is a private car; other letters and colours mark other classes. The view of a ruined fortress with a statue is a simplified original drawing. Colours and heights are read from photographs. Barlow Condensed stands in for the dies.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#C9C04A"
+            },
+            {
+              "offset": 0.42,
+              "color": "#F4F2DE"
+            },
+            {
+              "offset": 1,
+              "color": "#F3F4F2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "monument",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 21,
+        "y": 24,
+        "width": 52,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          52,
+          28
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"52\" height=\"28\" fill=\"#E9C9A0\"/><path d=\"M0 28 V9 H8 V4 H22 V9 H27 V28 Z\" fill=\"#A8643C\"/><rect x=\"5\" y=\"14\" width=\"5\" height=\"8\" fill=\"#5F3520\"/><rect x=\"16\" y=\"12\" width=\"5\" height=\"10\" fill=\"#5F3520\"/><path d=\"M36 28 V22 H46 V28 Z\" fill=\"#6B4A35\"/><path d=\"M39 22 V12 C39 9 43 9 43 12 V22 Z\" fill=\"#3F2E25\"/><circle cx=\"41\" cy=\"8\" r=\"1.9\" fill=\"#3F2E25\"/><path d=\"M42.6 12 L48 8.6\" fill=\"none\" stroke=\"#3F2E25\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 14,
+        "width": 141,
+        "size": 12,
+        "text": "REP. DOMINICANA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A1E",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 55,
+        "width": 269,
+        "size": 72,
+        "text": "A482917",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bo-standard",
+  "names": {
+    "en": "Bolivia",
+    "zh": "玻利维亚"
+  },
+  "country": "BO",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "NNNNLLL",
+    "sample": "4821KTD",
+    "hint": {
+      "en": "4 digits + 3 letters",
+      "zh": "4 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bolivia",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Bolivia_2006_1852PHD_La_Paz.jpg"
+  ],
+  "notes": "Barlow Condensed stands in for the original dies. The flag is a simplified drawing. L in the box is the department of La Paz; the box is white for private, red for public service and yellow for government vehicles. The character height is estimated from a photograph.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F7F7F5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 144,
+        "radius": 9,
+        "stroke": "#1F3DA8",
+        "strokeWidth": 3
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 18,
+        "width": 37,
+        "height": 26.43,
+        "viewBox": [
+          0,
+          0,
+          28,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"28\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"1\" y=\"1\" width=\"26\" height=\"6\" fill=\"#D52B1E\"/><rect x=\"1\" y=\"7\" width=\"26\" height=\"6\" fill=\"#F9E300\"/><rect x=\"1\" y=\"13\" width=\"26\" height=\"6\" fill=\"#007934\"/><ellipse cx=\"14\" cy=\"10\" rx=\"2.6\" ry=\"2.4\" fill=\"#6A8A3A\" stroke=\"#8A2B1E\" stroke-width=\".7\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 18,
+        "width": 145,
+        "size": 20,
+        "text": "BOLIVIA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3DA8",
+        "letterSpacing": 6
+      },
+      {
+        "id": "department-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 251,
+        "y": 14,
+        "width": 39,
+        "height": 31,
+        "radius": 2,
+        "fill": "#FFFFFF",
+        "stroke": "#B9C2DD",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "department",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255,
+        "y": 17,
+        "width": 31,
+        "size": 17,
+        "text": "L",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3DA8"
+      },
+      {
+        "id": "department-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 254,
+        "y": 37,
+        "width": 33,
+        "size": 5.5,
+        "text": "128480",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3E78C8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 55,
+        "width": 269,
+        "size": 74,
+        "text": "4821KTD",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3DA8",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56,
+        "y": 9,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 9,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

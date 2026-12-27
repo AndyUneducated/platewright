@@ -1,0 +1,149 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cu-standard",
+  "names": {
+    "en": "Cuba",
+    "zh": "古巴"
+  },
+  "country": "CU",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "P NNN NNN",
+    "sample": "P 025 245",
+    "hint": {
+      "en": "P + 6 digits",
+      "zh": "P + 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cuba",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Cuba"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The size of 420 x 110 mm, the letters and the band are documented; the character height is estimated from photographs. The laser marks at the top right are left out. P is a private vehicle; plates of natural persons have no blue band.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 110,
+        "fill": "#F8F8F6"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 9,
+        "y": 9,
+        "width": 34,
+        "height": 92,
+        "radius": 2,
+        "stroke": "#9AA0A6",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "country-1",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 14,
+        "width": 26,
+        "size": 14.5,
+        "text": "C",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "country-2",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 36,
+        "width": 26,
+        "size": 14.5,
+        "text": "U",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "country-3",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 58,
+        "width": 26,
+        "size": 14.5,
+        "text": "B",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "country-4",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 80,
+        "width": 26,
+        "size": 14.5,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 412.8,
+        "height": 102.8,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 19.6,
+        "width": 356,
+        "size": 70.8,
+        "text": "P 025 245",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      }
+    ]
+  }
+}

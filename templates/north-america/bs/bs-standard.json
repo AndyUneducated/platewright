@@ -1,0 +1,169 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bs-standard",
+  "names": {
+    "en": "Bahamas",
+    "zh": "巴哈马"
+  },
+  "country": "BS",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "LLNNNN",
+    "sample": "AD4821",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Bahamas",
+    "https://www.roadtraffic.gov.bs/?p=5371",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167417113"
+  ],
+  "notes": "The format with an island prefix, the island name at the top, BAHAMAS and the flag at the bottom are documented. Sources disagree about the background: blue in one, white in another; a light blue is used here. No picture was found, so positions, character height and Barlow Semi Condensed as the typeface are estimates. AD is a prefix of New Providence.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#BFE3F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "island",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 72.5,
+        "y": 16,
+        "width": 160,
+        "size": 12.5,
+        "text": "NEW PROVIDENCE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 40,
+        "width": 273,
+        "size": 68,
+        "text": "AD4821",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "flag",
+        "role": "legend-bottom",
+        "type": "svg",
+        "visible": true,
+        "x": 78,
+        "y": 118,
+        "width": 34,
+        "height": 17,
+        "viewBox": [
+          0,
+          0,
+          30,
+          15
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"30\" height=\"15\" fill=\"#00778B\"/><rect x=\"0\" y=\"5\" width=\"30\" height=\"5\" fill=\"#FFC72C\"/><path d=\"M0 0 L13 7.5 L0 15 Z\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 119,
+        "width": 116,
+        "size": 15,
+        "text": "BAHAMAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 30,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 259,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

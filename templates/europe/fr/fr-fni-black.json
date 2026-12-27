@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-fni-black",
+  "names": {
+    "en": "France · 1950 format, black",
+    "zh": "法国 · 1950 年旧制（黑底）"
+  },
+  "country": "FR",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1950-1993",
+  "serial": {
+    "pattern": "NNNN LL 75",
+    "sample": "1234 AB 75",
+    "hint": {
+      "en": "Up to 4 digits + letters + department",
+      "zh": "最多 4 位数字 + 字母 + 省份代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise",
+    "https://matriculasdelmundo.com/en/france.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in, as France had no official typeface. The slim silver frame is an estimate. The character height (75 mm) and the 520 x 110 mm size are taken from the current rules; the sources give none for this format.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#141414"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 7,
+        "stroke": "#D4D7DB",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 17.5,
+        "width": 476,
+        "size": 75,
+        "text": "1234 AB 75",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D4D7DB",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

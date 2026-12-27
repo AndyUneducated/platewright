@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-provincial",
+  "names": {
+    "en": "Spain · Provincial format",
+    "zh": "西班牙 · 省份旧制"
+  },
+  "country": "ES",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1971-2000",
+  "serial": {
+    "pattern": "\\M-NNNN-LL",
+    "sample": "M-1234-AB",
+    "hint": {
+      "en": "Province + 4 digits + 1-2 letters",
+      "zh": "省份代码 + 4 位数字 + 1-2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
+    "https://matriculasdelmundo.com/en/spain.html",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Spanish dies. The plate size and colours follow the sources; the character height, the band width and the shades are estimates, as the dimension tables of the regulation could not be read. The hologram is left out. M is the code of Madrid. The 520 x 110 mm size is assumed to be the same as today.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 16.5,
+        "width": 488,
+        "size": 77,
+        "text": "M-1234-AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

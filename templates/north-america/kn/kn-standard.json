@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kn-standard",
+  "names": {
+    "en": "Saint Kitts and Nevis",
+    "zh": "圣基茨和尼维斯"
+  },
+  "country": "KN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1997-present",
+  "serial": {
+    "pattern": "PL NNNN",
+    "sample": "PA 4821",
+    "hint": {
+      "en": "P + letter + up to 4 digits",
+      "zh": "P + 字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saint_Kitts_and_Nevis",
+    "https://commons.wikimedia.org/wiki/File:Saint_Christopher_and_Nevis_license_plate_Flickr_-_woody1778a.jpg"
+  ],
+  "notes": "Colours, format and the size are documented; the photograph shows an older, lower plate. Overpass stands in for the British style lettering and the character height is estimated.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#141414"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 146,
+        "radius": 8,
+        "stroke": "#E9E9E6",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 43,
+        "width": 269,
+        "size": 66,
+        "text": "PA 4821",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F3",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

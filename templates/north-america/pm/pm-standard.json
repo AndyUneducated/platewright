@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pm-standard",
+  "names": {
+    "en": "Saint Pierre and Miquelon",
+    "zh": "圣皮埃尔和密克隆群岛"
+  },
+  "country": "PM",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNN L",
+    "sample": "529 F",
+    "hint": {
+      "en": "SPM above 1 to 3 digits + letter",
+      "zh": "上排 SPM,下排 1-3 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://commons.wikimedia.org/wiki/File:St._Pierre_%26_Miquelon_license_plates.jpg"
+  ],
+  "notes": "Format and colours are documented; the layout follows a photograph of a two-row plate. The size of 305 x 152 mm is estimated from its proportions. The ship on the right band is an invented simple drawing, and Overpass stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 8,
+        "width": 30,
+        "height": 68,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 13,
+        "width": 24,
+        "height": 24,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 50,
+        "width": 22,
+        "size": 17,
+        "text": "F",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 269,
+        "y": 8,
+        "width": 30,
+        "height": 68,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 272,
+        "y": 12,
+        "width": 24,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"24\" height=\"24\" fill=\"#FFFFFF\" rx=\"2\"/><path d=\"M4 16 H20 L17 20 H7 Z\" fill=\"#8A5A2B\"/><path d=\"M11.4 4 V14 H5 Z\" fill=\"#C8202F\"/><path d=\"M13 6 V14 H18.6 Z\" fill=\"#2C6FB5\"/>"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 270.5,
+        "y": 50,
+        "width": 27,
+        "size": 14,
+        "text": "975",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 17,
+        "width": 201,
+        "size": 48,
+        "text": "SPM",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 80,
+        "width": 201,
+        "size": 48,
+        "text": "529 F",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 136,
+        "width": 121,
+        "size": 7,
+        "text": "Saint Pierre et Miquelon",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

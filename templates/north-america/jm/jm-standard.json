@@ -1,0 +1,97 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jm-standard",
+  "names": {
+    "en": "Jamaica",
+    "zh": "牙买加"
+  },
+  "country": "JM",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1987-present",
+  "serial": {
+    "pattern": "NNNN LL",
+    "sample": "4821 GR",
+    "hint": {
+      "en": "4 digits + 2 letters",
+      "zh": "4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jamaica",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Jamaica"
+  ],
+  "notes": "Plain blue on white without any legend. Saira Condensed stands in for the squarish dies; the character height is measured from photographs.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FDFDFD"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#12309C",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 38,
+        "width": 269,
+        "size": 74,
+        "text": "4821 GR",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12309C",
+        "letterSpacing": 5
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 50,
+        "y": 13,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 248,
+        "y": 13,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

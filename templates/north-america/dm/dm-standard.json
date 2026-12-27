@@ -1,0 +1,74 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dm-standard",
+  "names": {
+    "en": "Dominica",
+    "zh": "多米尼克"
+  },
+  "country": "DM",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "PLNNN",
+    "sample": "PA482",
+    "hint": {
+      "en": "P + letter + 3 digits",
+      "zh": "P + 字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Dominica",
+    "https://commons.wikimedia.org/wiki/File:Dominica_vehicle_registration_plate.jpg"
+  ],
+  "notes": "White on black, the size and P for private vehicles are documented; the exact split into letters and digits is not. The photograph shows digits only on a lower, wider plate. Black on white and black on yellow plates are also in use. Overpass stands in for the lettering and the character height is estimated.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#141414"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 146,
+        "radius": 8,
+        "stroke": "#E9E9E6",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 40,
+        "width": 269,
+        "size": 72,
+        "text": "PA482",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F3",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

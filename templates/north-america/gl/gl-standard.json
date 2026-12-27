@@ -1,0 +1,74 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gl-standard",
+  "names": {
+    "en": "Greenland",
+    "zh": "格陵兰"
+  },
+  "country": "GL",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "GR NN NNN",
+    "sample": "GR 35 383",
+    "hint": {
+      "en": "GR or GL + 5 digits",
+      "zh": "GR 或 GL + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://commons.wikimedia.org/wiki/File:Greenland_license_plate.jpg"
+  ],
+  "notes": "The plate is the Danish one without the Euroband. Barlow Semi Condensed stands in for the Danish typeface; the character height is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7.5,
+        "stroke": "#D01C27",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 18,
+        "width": 464,
+        "size": 74,
+        "text": "GR 35 383",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

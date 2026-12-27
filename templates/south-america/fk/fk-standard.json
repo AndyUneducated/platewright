@@ -1,0 +1,61 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fk-standard",
+  "names": {
+    "en": "Falkland Islands · Front",
+    "zh": "福克兰群岛 · 前牌"
+  },
+  "country": "FK",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "F NNN L",
+    "sample": "F 391 E",
+    "hint": {
+      "en": "F + up to 3 digits + letter",
+      "zh": "F + 最多 3 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories",
+    "https://commons.wikimedia.org/wiki/File:Falkland_Islands_number_plate_(private_car).jpg"
+  ],
+  "notes": "The front plate is white, the rear plate yellow. Colours and format are documented. The plates resemble those of the United Kingdom, so the British size of 520 x 111 mm and 79 mm characters are assumed; two-row plates also exist. Overpass stands in for the British typeface.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 16,
+        "width": 420,
+        "size": 79,
+        "text": "F 391 E",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

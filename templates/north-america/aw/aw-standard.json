@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "aw-standard",
+  "names": {
+    "en": "Aruba",
+    "zh": "阿鲁巴"
+  },
+  "country": "AW",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2019",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "48217",
+    "hint": {
+      "en": "4 or 5 digits beside the class letter A",
+      "zh": "类别字母 A 旁 4-5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Aruba",
+    "https://commons.wikimedia.org/wiki/File:License_Plate_Aruba_62.jpg"
+  ],
+  "notes": "Aruba issues new colours every year; this is the 2019 plate with its validation tab. Plates since 2020 use the same layout in other colours without the star. The number, the letter and the year on the tab are separate parts. Barlow Semi Condensed stands in for the dies. The size follows the photograph, which shows the North American format, although the source also lists 520 x 110 mm.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#E8672A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298.2,
+        "height": 145.2,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "tab",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 10,
+        "y": 10,
+        "width": 72,
+        "height": 132,
+        "radius": 3,
+        "fill": "#E9ECEE",
+        "stroke": "#C9CED3",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "tab-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 60,
+        "size": 16,
+        "text": "48217",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0561C",
+        "letterSpacing": 2
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 49,
+        "width": 40,
+        "size": 44,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0561C"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 110,
+        "width": 52,
+        "size": 20,
+        "text": "2019",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0561C",
+        "letterSpacing": 2
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 88,
+        "y": 64,
+        "width": 26,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          26,
+          26
+        ],
+        "markup": "<path d=\"M13 0 L15.8 10.2 L26 13 L15.8 15.8 L13 26 L10.2 15.8 L0 13 L10.2 10.2 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 15,
+        "width": 186,
+        "size": 13,
+        "text": "ONE HAPPY ISLAND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 117,
+        "y": 41,
+        "width": 176,
+        "size": 68,
+        "text": "48217",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "web",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 117,
+        "y": 122,
+        "width": 150,
+        "size": 14,
+        "text": "ARUBA.COM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

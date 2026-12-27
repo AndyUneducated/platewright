@@ -1,0 +1,84 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ar-1972",
+  "names": {
+    "en": "Argentina · 1972 provincial series",
+    "zh": "阿根廷 · 1972 年省份车牌"
+  },
+  "country": "AR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1972-1994",
+  "serial": {
+    "pattern": "LNNNNNN",
+    "sample": "C760915",
+    "hint": {
+      "en": "Province letter + 6 digits",
+      "zh": "省份字母 + 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Argentina"
+  ],
+  "notes": "C is the letter of the city of Buenos Aires. The sources give the colours and the format but no size; 300 x 120 mm, the character height and Barlow Condensed as the typeface are estimates from a photograph.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 120,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 120,
+        "fill": "#161616"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 26,
+        "width": 272,
+        "size": 68,
+        "text": "C760915",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F0",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 7,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 224,
+        "y": 7,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

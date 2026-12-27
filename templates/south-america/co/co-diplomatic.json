@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "co-diplomatic",
+  "names": {
+    "en": "Colombia · Diplomatic",
+    "zh": "哥伦比亚 · 外交车辆"
+  },
+  "country": "CO",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "L LL NNN",
+    "sample": "A FR 482",
+    "hint": {
+      "en": "Class letter + 2 country letters + 3 digits",
+      "zh": "类别字母 + 2 位国家字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418532",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Colombia"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Colours and layout follow a photograph of a specimen. The size of 330 x 160 mm is assumed to be that of other car plates. The seal and the code are simplified decorative marks.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 160,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 160,
+        "fill": "#F4F3EF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 322,
+        "height": 36,
+        "fill": "#3E86BE"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 13,
+        "width": 170,
+        "size": 19,
+        "text": "COLOMBIA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "seal",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 10,
+        "width": 24,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "markup": "<circle cx=\"12\" cy=\"12\" r=\"10.5\" fill=\"none\" stroke=\"#1D3F66\" stroke-width=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"none\" stroke=\"#1D3F66\" stroke-width=\"1\"/><polygon points=\"12.0,8.0 12.9,10.7 15.8,10.8 13.5,12.5 14.4,15.2 12.0,13.6 9.6,15.2 10.5,12.5 8.2,10.8 11.1,10.7\" fill=\"#1D3F66\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 322,
+        "height": 152,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 51.6,
+        "width": 302,
+        "size": 66.8,
+        "text": "A FR 482",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 18,
+        "y": 131,
+        "width": 17,
+        "height": 17,
+        "asset": "br-code"
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 278,
+        "y": 130,
+        "width": 34,
+        "height": 18,
+        "radius": 1.5,
+        "fill": "#8E9297"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 62,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 252,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pa-standard",
+  "names": {
+    "en": "Panama",
+    "zh": "巴拿马"
+  },
+  "country": "PA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2016",
+  "serial": {
+    "pattern": "LLNNNN",
+    "sample": "CK4821",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Panama",
+    "https://commons.wikimedia.org/wiki/File:2016_Panama_License_Plate.jpg"
+  ],
+  "notes": "Panama changed colours every year until 2021 and issues plates for four years since 2022; this follows a photograph of the 2016 issue with the serial format introduced in 2013. The seal and the stickers are simplified drawings. Overpass and Barlow Condensed stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F3F4F4"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 36,
+        "fill": "#5BA9DD"
+      },
+      {
+        "id": "seal",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 24,
+        "y": 9,
+        "width": 26,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          26,
+          26
+        ],
+        "markup": "<circle cx=\"13\" cy=\"13\" r=\"11.6\" fill=\"none\" stroke=\"#1F3F6B\" stroke-width=\"1.4\"/><path d=\"M8 9 H18 V15 C18 18.4 15.4 19.8 13 20.8 C10.6 19.8 8 18.4 8 15 Z\" fill=\"#1F3F6B\"/><polygon points=\"13.0,10.6 13.7,12.6 15.9,12.7 14.1,14.0 14.8,16.0 13.0,14.8 11.2,16.0 11.9,14.0 10.1,12.7 12.3,12.6\" fill=\"#5BA9DD\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 14,
+        "width": 121,
+        "size": 17,
+        "text": "PANAMA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15233B",
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 46,
+        "width": 269,
+        "size": 66,
+        "text": "CK4821",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      },
+      {
+        "id": "year",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 117,
+        "y": 120,
+        "width": 71,
+        "size": 18,
+        "text": "2016",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 119,
+        "width": 34,
+        "height": 21,
+        "radius": 1,
+        "fill": "#3AA6A0"
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 125,
+        "width": 30,
+        "size": 9.5,
+        "text": "SEP",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 62,
+        "y": 7,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 227,
+        "y": 7,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 46,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 205,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

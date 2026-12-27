@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-motorcycle",
+  "names": {
+    "en": "France · Motorcycle",
+    "zh": "法国 · 摩托车"
+  },
+  "country": "FR",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "NNN-LL",
+    "sample": "123-CD",
+    "hint": {
+      "en": "Upper row: 2 letters; lower row: 3 digits + 2 letters",
+      "zh": "上行 2 位字母，下行 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise",
+    "https://www.lerepairedesmotards.com/actualites/2015/actu_150219-taille-plaques-immatriculation-moto-unique.php"
+  ],
+  "notes": "Barlow Semi Condensed stands in, as France has no official typeface. The size is the single 210 x 130 mm format allowed for motorcycles since 2015. The character height (45 mm) and the half-height bands (29 x 60 mm) are estimates from photographs. The star stands in for the Île-de-France logo.",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 130,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 29,
+        "height": 60,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4,
+        "y": 6,
+        "width": 21,
+        "height": 21,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 41,
+        "width": 25,
+        "size": 13,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 181,
+        "y": 0,
+        "width": 29,
+        "height": 60,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 185.5,
+        "y": 7.8,
+        "width": 20,
+        "height": 20,
+        "asset": "fr-ile-de-france"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 183,
+        "y": 37.6,
+        "width": 25,
+        "size": 14,
+        "text": "75",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 208,
+        "height": 128,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 11,
+        "width": 130,
+        "size": 45,
+        "text": "AB -",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 72,
+        "width": 186,
+        "size": 45,
+        "text": "123-CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

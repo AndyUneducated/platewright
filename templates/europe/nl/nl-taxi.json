@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-taxi",
+  "names": {
+    "en": "Netherlands · Taxi",
+    "zh": "荷兰 · 出租车"
+  },
+  "country": "NL",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "L-NNN-LL",
+    "sample": "G-002-BB",
+    "hint": {
+      "en": "Same format as cars",
+      "zh": "与普通汽车相同的格式"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass, narrowed where needed, stands in for the Dutch plate typeface. The plate size and colours follow RDW and Wikipedia; the character height, the band width and the shades are estimates from photographs, because the sources give none. Black on light blue. The photograph consulted shows no Euro band.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#5DB3E6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 19,
+        "width": 472,
+        "size": 72,
+        "text": "G-002-BB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0
+      }
+    ]
+  }
+}

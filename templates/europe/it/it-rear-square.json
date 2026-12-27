@@ -1,0 +1,193 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-rear-square",
+  "names": {
+    "en": "Italy · Rear · Two rows",
+    "zh": "意大利 · 后牌（双行）"
+  },
+  "country": "IT",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "NNNLL",
+    "sample": "123CD",
+    "hint": {
+      "en": "Upper row: Z + letter; lower row: 3 digits + 2 letters",
+      "zh": "上行 Z + 字母，下行 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://matriculasdelmundo.com/en/italy.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Italian dies. The plate size is official; the character height and band width are estimates from photographs, because the sources give none. The small mark after the first letters is a simplified original drawing. The year in the yellow circle and the province code are optional stickers. Italian sources give 297 x 214 mm, English Wikipedia 360 x 220 mm; the former is used. How the serial is split between the rows and the height of the bands follow the motorcycle plate and could not be confirmed.",
+  "design": {
+    "plate": {
+      "width": 297,
+      "height": 214,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 297,
+        "height": 214,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 42,
+        "height": 105,
+        "fill": "#0B4DA2"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.3,
+        "y": 12.6,
+        "width": 29.4,
+        "height": 29.4,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 68.3,
+        "width": 38,
+        "size": 22,
+        "text": "I",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 255,
+        "y": 0,
+        "width": 42,
+        "height": 105,
+        "fill": "#0B4DA2"
+      },
+      {
+        "id": "year-ring",
+        "role": "band-right",
+        "type": "ellipse",
+        "visible": true,
+        "x": 262,
+        "y": 12.6,
+        "width": 28,
+        "height": 28,
+        "stroke": "#FFD200",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "year",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 265,
+        "y": 20.4,
+        "width": 22,
+        "size": 12.3,
+        "text": "24",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFD200"
+      },
+      {
+        "id": "province",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 70.3,
+        "width": 38,
+        "size": 20,
+        "text": "MI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18,
+        "width": 120,
+        "size": 80,
+        "text": "ZA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 205,
+        "y": 52,
+        "width": 12,
+        "height": 12,
+        "asset": "it-state-mark"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 116,
+        "width": 273,
+        "size": 80,
+        "text": "123CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 295,
+        "height": 212,
+        "radius": 9,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1.2
+      }
+    ]
+  }
+}

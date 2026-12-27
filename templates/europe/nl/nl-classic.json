@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-classic",
+  "names": {
+    "en": "Netherlands · Classic, dark blue",
+    "zh": "荷兰 · 老爷车（深蓝色）"
+  },
+  "country": "NL",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1951-1978",
+  "serial": {
+    "pattern": "LL-NN-NN",
+    "sample": "ND-00-01",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Netherlands",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Netherlands"
+  ],
+  "notes": "Overpass, narrowed where needed, stands in for the Dutch plate typeface. The plate size and colours follow RDW and Wikipedia; the character height, the band width and the shades are estimates from photographs, because the sources give none. Size 445 x 105 mm, for vehicles first registered before 1978. Sidecode 1 is shown; 2 and 3 were used on the same plate.",
+  "design": {
+    "plate": {
+      "width": 445,
+      "height": 105,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 445,
+        "height": 105,
+        "fill": "#1B2A5C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 438,
+        "height": 98,
+        "radius": 6,
+        "stroke": "#E9EBEF",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18.5,
+        "width": 409,
+        "size": 68,
+        "text": "ND-00-01",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F3F5",
+        "letterSpacing": 0
+      }
+    ]
+  }
+}

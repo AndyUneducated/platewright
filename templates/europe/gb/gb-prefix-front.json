@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-prefix-front",
+  "names": {
+    "en": "United Kingdom · Prefix format · Front",
+    "zh": "英国 · 1983 年字母前缀格式 · 前牌"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1983-2001",
+  "serial": {
+    "pattern": "LNNN LLL",
+    "sample": "A123 BCD",
+    "hint": {
+      "en": "Year letter + 3 digits + 3 letters",
+      "zh": "年份字母 + 3 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Characters are 79 mm high on the older 57 mm by 11 mm pitch with a 33 mm group gap, which fills almost the whole plate. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 16,
+        "width": 497,
+        "size": 79,
+        "text": "A123 BCD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 10.8
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.4
+      }
+    ]
+  }
+}

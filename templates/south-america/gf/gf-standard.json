@@ -1,0 +1,143 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gf-standard",
+  "names": {
+    "en": "French Guiana",
+    "zh": "法属圭亚那"
+  },
+  "country": "GF",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL-NNN-LL",
+    "sample": "AS-848-JH",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_French_Guiana",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_French_Guiana"
+  ],
+  "notes": "There is no official typeface in France; Barlow Semi Condensed has the usual look. The regional mark on the right band is an invented simple drawing that stands in for the official logo. 973 is the code of French Guiana.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 14,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 69,
+        "width": 39,
+        "size": 24,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 475,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 481,
+        "y": 14,
+        "width": 33,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          33,
+          44
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"33\" height=\"44\" fill=\"#FFFFFF\" rx=\"3\"/><path d=\"M3 3 H30 L3 41 Z\" fill=\"#F6D133\"/><path d=\"M30 3 V41 H3 Z\" fill=\"#2E9E4B\"/><polygon points=\"16.5,15.0 18.1,19.7 23.2,19.8 19.2,22.9 20.6,27.7 16.5,24.8 12.4,27.7 13.8,22.9 9.8,19.8 14.9,19.7\" fill=\"#D8262C\"/>"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 478,
+        "y": 72,
+        "width": 39,
+        "size": 20,
+        "text": "973",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 16.5,
+        "width": 408,
+        "size": 77,
+        "text": "AS-848-JH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

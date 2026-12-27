@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-historic-black",
+  "names": {
+    "en": "United Kingdom · Black and silver",
+    "zh": "英国 · 黑底银字历史牌照"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1963-1983",
+  "serial": {
+    "pattern": "LLL NNNL",
+    "sample": "ABC 123D",
+    "hint": {
+      "en": "3 letters + 3 digits + year letter",
+      "zh": "3 位字母 + 3 位数字 + 年份字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. 79 mm characters on the 57 mm by 11 mm pitch. Black plates with silver characters may today be used on historic vehicles built before 1980; the era names the suffix number format. The slim silver frame is typical, not prescribed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#121212"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#C9CCD0",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 16,
+        "width": 497,
+        "size": 79,
+        "text": "ABC 123D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DBDE",
+        "letterSpacing": 10.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-rear",
+  "names": {
+    "en": "Italy · Rear",
+    "zh": "意大利 · 后牌"
+  },
+  "country": "IT",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "LL NNNLL",
+    "sample": "AB 123CD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Italy"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Italian dies. The plate size is official; the character height and band width are estimates from photographs, because the sources give none. The small mark after the first letters is a simplified original drawing. The year in the yellow circle and the province code are optional stickers. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 42,
+        "height": 110,
+        "fill": "#0B4DA2"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.3,
+        "y": 13.2,
+        "width": 29.4,
+        "height": 29.4,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 72.6,
+        "width": 38,
+        "size": 22,
+        "text": "I",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 478,
+        "y": 0,
+        "width": 42,
+        "height": 110,
+        "fill": "#0B4DA2"
+      },
+      {
+        "id": "year-ring",
+        "role": "band-right",
+        "type": "ellipse",
+        "visible": true,
+        "x": 485,
+        "y": 13.2,
+        "width": 28,
+        "height": 28,
+        "stroke": "#FFD200",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "year",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 488,
+        "y": 21,
+        "width": 22,
+        "size": 12.3,
+        "text": "24",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFD200"
+      },
+      {
+        "id": "province",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 480,
+        "y": 74.6,
+        "width": 38,
+        "size": 20,
+        "text": "MI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 16.5,
+        "width": 422,
+        "size": 77,
+        "text": "AB 123CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 184.3,
+        "y": 50,
+        "width": 10,
+        "height": 10,
+        "asset": "it-state-mark"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 518,
+        "height": 108,
+        "radius": 9,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-northern-ireland-front",
+  "names": {
+    "en": "United Kingdom · Northern Ireland · Front",
+    "zh": "英国 · 北爱尔兰 · 前牌"
+  },
+  "country": "GB",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1966-present",
+  "serial": {
+    "pattern": "LLZ NNNN",
+    "sample": "ABZ 1234",
+    "hint": {
+      "en": "3 letters with I or Z + up to 4 digits",
+      "zh": "3 位字母（含 I 或 Z）+ 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Characters are 79 mm high on a 50 mm by 11 mm pitch with a 33 mm group gap (14 mm stroke); single letters differ a little from the fixed 50 mm width. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 33,
+        "y": 16,
+        "width": 454,
+        "size": 79,
+        "text": "ABZ 1234",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5.9
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 103,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145e",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

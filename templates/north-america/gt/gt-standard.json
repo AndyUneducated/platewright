@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gt-standard",
+  "names": {
+    "en": "Guatemala",
+    "zh": "危地马拉"
+  },
+  "country": "GT",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "PNNNLLL",
+    "sample": "P482KBD",
+    "hint": {
+      "en": "P + 3 digits + 3 letters",
+      "zh": "P + 3 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guatemala",
+    "https://commons.wikimedia.org/wiki/File:Placa_vehicular_de_Guatemala.png"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Noto Sans stands in for the legends. The emblem with a bird in a wreath and the grey label are simplified original drawings. Heights are measured from a drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 35,
+        "fill": "#1636A8"
+      },
+      {
+        "id": "emblem",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 9,
+        "width": 26,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          26,
+          26
+        ],
+        "markup": "<path d=\"M7 4 C1 10 2 20 11 24 M19 4 C25 10 24 20 15 24\" fill=\"none\" stroke=\"#C9D3F2\" stroke-width=\"2.2\"/><path d=\"M12 6 C15 5 16 7 15 9 L16 14 L13 24 L11.4 14 C10 11 10 8 12 6 Z\" fill=\"#C9D3F2\"/><path d=\"M8 16 L18 20 M18 16 L8 20\" fill=\"none\" stroke=\"#C9D3F2\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77,
+        "y": 13.5,
+        "width": 151,
+        "size": 16,
+        "text": "GUATEMALA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 267,
+        "y": 11,
+        "width": 24,
+        "height": 15,
+        "radius": 1,
+        "fill": "#E8ECF2",
+        "stroke": "#B9C2D6",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 298.6,
+        "height": 145.6,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 47.5,
+        "width": 283,
+        "size": 65,
+        "text": "P482KBD",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 124,
+        "width": 149,
+        "size": 14,
+        "text": "CENTRO AMÉRICA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 57,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 232,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

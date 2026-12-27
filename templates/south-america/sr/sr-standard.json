@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sr-standard",
+  "names": {
+    "en": "Suriname",
+    "zh": "苏里南"
+  },
+  "country": "SR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "PL·NN·NN",
+    "sample": "PN·40·77",
+    "hint": {
+      "en": "P + letter + 4 digits",
+      "zh": "P + 字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Suriname",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418712",
+    "https://commons.wikimedia.org/wiki/File:Kentekenplaat_Suriname.jpg"
+  ],
+  "notes": "Size, colours, format, and the flag and SURINAME at the bottom are documented. The arrangement of the lower line, the character height and the shade of yellow are estimated from a very small photograph. Barlow Semi Condensed stands in for the original dies.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#E8C534"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 36,
+        "width": 269,
+        "size": 66,
+        "text": "PN·40·77",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "flag",
+        "role": "legend-bottom",
+        "type": "svg",
+        "visible": true,
+        "x": 72,
+        "y": 119,
+        "width": 24,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          24,
+          16
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"24\" height=\"16\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"0\" width=\"24\" height=\"3.2\" fill=\"#377E3F\"/><rect x=\"0\" y=\"12.8\" width=\"24\" height=\"3.2\" fill=\"#377E3F\"/><rect x=\"0\" y=\"4.8\" width=\"24\" height=\"6.4\" fill=\"#B40A2D\"/><polygon points=\"12.0,5.2 12.7,7.1 14.7,7.1 13.1,8.3 13.6,10.3 12.0,9.1 10.4,10.3 10.9,8.3 9.3,7.1 11.3,7.1\" fill=\"#ECC81D\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 121,
+        "width": 122,
+        "size": 12,
+        "text": "SURINAME",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

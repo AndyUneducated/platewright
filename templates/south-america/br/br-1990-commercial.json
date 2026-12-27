@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "br-1990-commercial",
+  "names": {
+    "en": "Brazil · 1990 commercial",
+    "zh": "巴西 · 1990 年营运车牌"
+  },
+  "country": "BR",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1990-2018",
+  "serial": {
+    "pattern": "LLL·NNNN",
+    "sample": "KLV·8465",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Brazil"
+  ],
+  "notes": "White on red was for paid transport such as taxis and buses. Overpass stands in for the Mandatory typeface. The tag names the state and the municipality; its size and the character height are estimated. The lead seal is a simplified drawing.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#B9141F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 394,
+        "height": 124,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "tag",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 88,
+        "y": 9,
+        "width": 224,
+        "height": 20,
+        "radius": 2,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "city",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 13,
+        "width": 204,
+        "size": 12,
+        "text": "PE · RECIFE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 12,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt",
+        "colors": {
+          "rim": "#8E2A22",
+          "face": "#B5392F",
+          "head": "#A3322A",
+          "light": "#C24A40"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 41,
+        "width": 372,
+        "size": 72,
+        "text": "KLV·8465",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

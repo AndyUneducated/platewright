@@ -1,0 +1,273 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ht-standard",
+  "names": {
+    "en": "Haiti",
+    "zh": "海地"
+  },
+  "country": "HT",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LL-NNNNN",
+    "sample": "AA-48213",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Haiti",
+    "https://commons.wikimedia.org/wiki/File:Haitian_2014_series_Passenger_Transport_license_plate.jpg",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Haiti"
+  ],
+  "notes": "Pale blue is documented for private vehicles. No picture of the private plate was found; the layout follows the red passenger transport plate of the same series. The outline of the country is a simplified original drawing. Barlow Condensed and Kaushan Script stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8CC3E6"
+            },
+            {
+              "offset": 1,
+              "color": "#D6EAF6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "map",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 84,
+        "y": 30,
+        "width": 150,
+        "height": 88,
+        "viewBox": [
+          0,
+          0,
+          150,
+          88
+        ],
+        "markup": "<path d=\"M24 12 L46 6 L70 12 L96 4 L128 12 L134 34 L126 50 L136 66 L112 72 L84 70 L58 78 L30 74 L8 78 L4 68 L30 62 L66 60 L92 56 L84 42 L66 32 L48 28 Z M58 44 L78 48 L72 53 L56 50 Z\" fill=\"#F2F8FC\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#5F8FB3",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "country-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 22,
+        "width": 17,
+        "size": 12,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5F96"
+      },
+      {
+        "id": "country-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 43,
+        "width": 17,
+        "size": 12,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5F96"
+      },
+      {
+        "id": "country-3",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 64,
+        "width": 17,
+        "size": 12,
+        "text": "Ï",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5F96"
+      },
+      {
+        "id": "country-4",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 85,
+        "width": 17,
+        "size": 12,
+        "text": "T",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5F96"
+      },
+      {
+        "id": "country-5",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 106,
+        "width": 17,
+        "size": 12,
+        "text": "I",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5F96"
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 143,
+        "y": 9,
+        "width": 18,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "markup": "<circle cx=\"9\" cy=\"9\" r=\"8.4\" fill=\"#1F5F96\"/><path d=\"M9 3 L10 8 L14 5.6 L11 9.4 L15 11 H3 L7 9.4 L4 5.6 L8 8 Z\" fill=\"#FFFFFF\"/><rect x=\"8.3\" y=\"8\" width=\"1.4\" height=\"6\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 36,
+        "width": 259,
+        "size": 66,
+        "text": "AA-48213",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 108,
+        "width": 89,
+        "size": 12,
+        "text": "Privé",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.5
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 127,
+        "width": 129,
+        "size": 10,
+        "text": "La perle des Antilles",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5F96"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 44,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 245,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

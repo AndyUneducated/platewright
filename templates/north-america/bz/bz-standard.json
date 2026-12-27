@@ -1,0 +1,164 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bz-standard",
+  "names": {
+    "en": "Belize",
+    "zh": "伯利兹"
+  },
+  "country": "BZ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "L·NNNNN",
+    "sample": "C·41982",
+    "hint": {
+      "en": "C + 4 or 5 digits",
+      "zh": "C + 4-5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belize",
+    "https://commons.wikimedia.org/wiki/File:Belize_license_plate_graphic.png"
+  ],
+  "notes": "BZ stands for the Belize district; other districts and towns have their own codes at the left. Barlow Condensed stands in for the dies; the character height is measured from a drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 144,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 17,
+        "width": 181,
+        "size": 16,
+        "text": "BELIZE C.A.",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "district-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 48,
+        "width": 26,
+        "size": 27,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "district-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 83,
+        "width": 26,
+        "size": 27,
+        "text": "Z",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 45,
+        "width": 240,
+        "size": 70,
+        "text": "C·41982",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 12,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 248,
+        "y": 12,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 133,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 248,
+        "y": 133,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      }
+    ]
+  }
+}

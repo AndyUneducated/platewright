@@ -1,0 +1,142 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ni-standard",
+  "names": {
+    "en": "Nicaragua",
+    "zh": "尼加拉瓜"
+  },
+  "country": "NI",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2005-present",
+  "serial": {
+    "pattern": "L NNN NNN",
+    "sample": "M 482 917",
+    "hint": {
+      "en": "Department letter + 6 digits",
+      "zh": "省份字母 + 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nicaragua",
+    "https://commons.wikimedia.org/wiki/File:Dise%C3%B1os_de_matriculas_Centroamericanas.png",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418104"
+  ],
+  "notes": "M is the department of Managua. The outline of the country and the triangular emblem are simplified original drawings. One source gives 305 x 154 mm, others 6 x 12 inches. Barlow Condensed and Source Serif stand in for the lettering; heights are measured from a drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F6F7F7"
+      },
+      {
+        "id": "map",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 86,
+        "y": 20,
+        "width": 134,
+        "height": 98,
+        "viewBox": [
+          0,
+          0,
+          134,
+          98
+        ],
+        "markup": "<path d=\"M6 44 L18 34 L32 36 L44 24 L58 20 L70 10 L88 8 L104 2 L126 5 L120 22 L115 40 L118 58 L112 74 L111 92 L97 87 L84 82 L70 85 L57 80 L44 68 L30 57 L16 48 Z\" fill=\"#A9D3E8\"/><path d=\"M58 60 L70 62 L84 76 L74 76 L62 70 Z\" fill=\"#E6F2F8\"/><path d=\"M46 52 L54 54 L52 59 Z\" fill=\"#E6F2F8\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#3A3D42",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 12,
+        "width": 26,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          26,
+          24
+        ],
+        "markup": "<path d=\"M13 1 L25 23 H1 Z\" fill=\"#FFFFFF\" stroke=\"#3E8E4F\" stroke-width=\"1.6\"/><path d=\"M5.6 18 L9 12 L12 18 L15 11 L20 18 L21.6 21 H4.2 Z\" fill=\"#3E8E4F\"/><circle cx=\"13\" cy=\"8.4\" r=\"1.8\" fill=\"#F2B824\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 16,
+        "width": 121,
+        "size": 14,
+        "text": "NICARAGUA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 44,
+        "width": 269,
+        "size": 68,
+        "text": "M 482 917",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "region",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 125,
+        "width": 121,
+        "size": 11,
+        "text": "CENTROAMERICA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

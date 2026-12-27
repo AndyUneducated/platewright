@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-export",
+  "names": {
+    "en": "Germany · Export",
+    "zh": "德国 · 出口临时牌照"
+  },
+  "country": "DE",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "123",
+    "hint": {
+      "en": "1 to 4 digits + letter",
+      "zh": "1-4 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
+    "https://matriculasdelmundo.com/en/germany.html"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Plate size, 75 mm characters, sticker circle and date field follow Annex 4 of the vehicle registration ordinance (FZV). The seal is a simplified original drawing. Export plates have no Euro field; the red field shows day, month and year of expiry in black.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "date-field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 461,
+        "y": 4,
+        "width": 55,
+        "height": 102,
+        "fill": "#D8232A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35.1,
+        "y": 19.2,
+        "width": 110.6,
+        "size": 71.6,
+        "text": "KA",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 150.2,
+        "y": 37.5,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal",
+        "colors": {
+          "ground": "#EE5A24",
+          "line": "#111111"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 189.7,
+        "y": 19.2,
+        "width": 165.9,
+        "size": 71.6,
+        "text": "123",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 374.6,
+        "y": 19.2,
+        "width": 55.3,
+        "size": 71.6,
+        "text": "A",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "date-day",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 465,
+        "y": 17.5,
+        "width": 47,
+        "size": 20,
+        "text": "31",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "date-month",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 465,
+        "y": 45,
+        "width": 47,
+        "size": 20,
+        "text": "08",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "date-year",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 465,
+        "y": 72.5,
+        "width": 47,
+        "size": 20,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

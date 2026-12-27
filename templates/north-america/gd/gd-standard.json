@@ -1,0 +1,62 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gd-standard",
+  "names": {
+    "en": "Grenada",
+    "zh": "格林纳达"
+  },
+  "country": "GD",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "LLLNNN",
+    "sample": "PAA876",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Grenada",
+    "https://commons.wikimedia.org/wiki/File:Grenada_license_plate_2010_graphic.png"
+  ],
+  "notes": "This is the yellow rear plate; the front plate is white. Overpass stands in for the British typeface. The character height is measured from a drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F9D648"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 42,
+        "width": 289,
+        "size": 68,
+        "text": "PAA876",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

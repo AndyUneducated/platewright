@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pe-1995",
+  "names": {
+    "en": "Peru · 1995 series",
+    "zh": "秘鲁 · 1995 年式"
+  },
+  "country": "PE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1995-2009",
+  "serial": {
+    "pattern": "LL·NNNN",
+    "sample": "VG·7647",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Peru"
+  ],
+  "notes": "White second issue of the series; earlier plates were black on yellow in the format ABC-123. The layout follows a photograph and the character height is estimated. Overpass stands in for the original dies.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F6F7F7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 20,
+        "width": 61,
+        "size": 25,
+        "text": "PE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 59,
+        "width": 273,
+        "size": 68,
+        "text": "VG·7647",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "co-motorcycle",
+  "names": {
+    "en": "Colombia · Motorcycle",
+    "zh": "哥伦比亚 · 摩托车"
+  },
+  "country": "CO",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "LLL NNL",
+    "sample": "KTD 48F",
+    "hint": {
+      "en": "3 letters + 2 digits + letter",
+      "zh": "3 位字母 + 2 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418532",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Colombia"
+  ],
+  "notes": "Size, colours, format and the word COLOMBIA are documented. No picture was found, so the layout is derived from the car plate and the character height is estimated. Barlow Condensed stands in for the original dies.",
+  "design": {
+    "plate": {
+      "width": 235,
+      "height": 105,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 235,
+        "height": 105,
+        "fill": "#F5C518"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 228.6,
+        "height": 98.6,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 16,
+        "width": 211,
+        "size": 55,
+        "text": "KTD 48F",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 57,
+        "y": 82,
+        "width": 121,
+        "size": 11,
+        "text": "COLOMBIA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

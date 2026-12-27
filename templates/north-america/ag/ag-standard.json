@@ -1,0 +1,139 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ag-standard",
+  "names": {
+    "en": "Antigua and Barbuda",
+    "zh": "安提瓜和巴布达"
+  },
+  "country": "AG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "A NNNN",
+    "sample": "A 4821",
+    "hint": {
+      "en": "A + up to 4 digits",
+      "zh": "A + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Antigua_and_Barbuda",
+    "https://commons.wikimedia.org/wiki/File:Antigua_license_plate_graphic.png"
+  ],
+  "notes": "A is a private vehicle. Source Serif stands in for the decorative lettering and Barlow Condensed for the dies. The emblem between the two names is a simplified original drawing of a pineapple on a shield. Character height is measured from a drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#EEF0EF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298.2,
+        "height": 145.2,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "name-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 17,
+        "width": 96,
+        "size": 14,
+        "text": "ANTIGUA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "name-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 175,
+        "y": 17,
+        "width": 96,
+        "size": 14,
+        "text": "BARBUDA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 142.5,
+        "y": 11,
+        "width": 20,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          20,
+          26
+        ],
+        "markup": "<path d=\"M3 10 H17 V17 C17 22 13 24.6 10 25.6 C7 24.6 3 22 3 17 Z\" fill=\"#111111\"/><ellipse cx=\"10\" cy=\"6.8\" rx=\"3\" ry=\"3.6\" fill=\"#111111\"/><path d=\"M10 4 L6.4 .6 L9 1.6 L10 0 L11 1.6 L13.6 .6 Z\" fill=\"#111111\"/><path d=\"M4.6 17 C7 15 8 19 10.4 17 S14 15.4 15.6 17 M4.8 20.4 C7 18.6 8 22 10.4 20.4 S13.6 19 15 20.4\" fill=\"none\" stroke=\"#EEF0EF\" stroke-width=\"1.1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 42,
+        "width": 265,
+        "size": 72,
+        "text": "A 4821",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 123,
+        "width": 205,
+        "size": 12,
+        "text": "LAND OF SEA AND SUN",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

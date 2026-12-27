@@ -1,0 +1,125 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-taxi",
+  "names": {
+    "en": "Spain · Taxi and private hire, rear",
+    "zh": "西班牙 · 出租车与网约车后牌"
+  },
+  "country": "ES",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "NNNN LLL",
+    "sample": "1234 KLM",
+    "hint": {
+      "en": "4 digits + 3 consonants",
+      "zh": "4 位数字 + 3 位辅音字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
+    "https://matriculasdelmundo.com/en/spain.html",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Spanish dies. The plate size and colours follow the sources; the character height, the band width and the shades are estimates, as the dimension tables of the regulation could not be read. The hologram is left out. Only the rear plate is blue; the front one is white.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#1E63C8"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 13.2,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 72.6,
+        "width": 41,
+        "size": 22,
+        "text": "E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-divider",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 45,
+        "y": 0,
+        "width": 1.2,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 16.5,
+        "width": 456,
+        "size": 77,
+        "text": "1234 KLM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

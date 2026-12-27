@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-finistere",
+  "names": {
+    "en": "France · Finistère (29)",
+    "zh": "法国 · 菲尼斯泰尔省（29）"
+  },
+  "country": "FR",
+  "subdivision": "FR-29",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL-NNN-LL",
+    "sample": "AB-123-CD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_fran%C3%A7aise"
+  ],
+  "notes": "France has no official typeface; Barlow Semi Condensed has the usual look. Characters are 75 mm high as specified (75 mm, plus or minus 5). The flag is a simplified original drawing of the Breton flag; the ermine spots are reduced to small wedges. Front and rear plates are alike. The band width (45 mm) is an estimate.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 13.2,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 72.6,
+        "width": 41,
+        "size": 22,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 475,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 480,
+        "y": 14.3,
+        "width": 35,
+        "height": 25,
+        "asset": "fr-brittany"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 477,
+        "y": 72.6,
+        "width": 41,
+        "size": 22,
+        "text": "29",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 17.5,
+        "width": 414,
+        "size": 75,
+        "text": "AB-123-CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

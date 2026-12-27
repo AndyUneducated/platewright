@@ -1,0 +1,201 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-historic",
+  "names": {
+    "en": "Germany · Historic vehicle",
+    "zh": "德国 · 历史车辆（H）"
+  },
+  "country": "DE",
+  "category": "historic",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NN",
+    "sample": "12",
+    "hint": {
+      "en": "1 to 4 digits after the district and the letters",
+      "zh": "地区代码与字母之后的 1-4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
+    "https://matriculasdelmundo.com/en/germany.html"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Plate size, 75 mm characters and their pitch, gaps between the groups, Euro field and the 35 mm and 45 mm sticker circles follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal and the inspection sticker are simplified original drawings without lettering or a real coat of arms. The district, the letters and the digits are separate parts because of the seals between them. The H follows the number after a gap.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 42,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 18.3,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 68.7,
+        "width": 38,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68.6,
+        "y": 19.2,
+        "width": 55.3,
+        "size": 71.6,
+        "text": "K",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 133.4,
+        "y": 10.5,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 142.9,
+        "y": 23.2,
+        "width": 16,
+        "size": 9.5,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 128.4,
+        "y": 53,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 177.9,
+        "y": 19.2,
+        "width": 110.6,
+        "size": 71.6,
+        "text": "PW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 307.5,
+        "y": 19.2,
+        "width": 110.6,
+        "size": 71.6,
+        "text": "12",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 437.1,
+        "y": 19.2,
+        "width": 55.3,
+        "size": 71.6,
+        "text": "H",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

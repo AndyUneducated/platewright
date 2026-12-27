@@ -1,0 +1,74 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "vc-standard",
+  "names": {
+    "en": "Saint Vincent and the Grenadines",
+    "zh": "圣文森特和格林纳丁斯"
+  },
+  "country": "VC",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "P NNNN",
+    "sample": "P 2401",
+    "hint": {
+      "en": "P + up to 4 digits",
+      "zh": "P + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saint_Vincent_and_the_Grenadines",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Saint_Vincent_and_the_Grenadines"
+  ],
+  "notes": "The size and the colours are documented; black on white (front) and black on yellow (rear) are also in use. Overpass stands in for the British style lettering and the character height is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#141414"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#E9E9E6",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 484,
+        "size": 74,
+        "text": "P 2401",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F3",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

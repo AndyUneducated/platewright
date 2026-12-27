@@ -1,0 +1,187 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-motorcycle",
+  "names": {
+    "en": "Germany · Motorcycle",
+    "zh": "德国 · 摩托车"
+  },
+  "country": "DE",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "NN",
+    "sample": "12",
+    "hint": {
+      "en": "1 to 4 digits after the letters",
+      "zh": "字母之后的 1-4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Plate size, 49 mm characters and their pitch, gaps between the groups, Euro field and the 35 mm and 45 mm sticker circles follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal and the inspection sticker are simplified original drawings without lettering or a real coat of arms. The district, the letters and the digits are separate parts because of the seals between them. The ordinance allows widths from 180 to 220 mm.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 40,
+        "height": 88,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 12.8,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 56.2,
+        "width": 36,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 213.6,
+        "height": 193.6,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 14.2,
+        "width": 76,
+        "size": 46.6,
+        "text": "KA",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 72,
+        "y": 78,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 81.5,
+        "y": 90.7,
+        "width": 16,
+        "size": 9.5,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 134,
+        "y": 73,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 133.2,
+        "width": 76,
+        "size": 46.6,
+        "text": "PW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 133.2,
+        "width": 76,
+        "size": 46.6,
+        "text": "12",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}

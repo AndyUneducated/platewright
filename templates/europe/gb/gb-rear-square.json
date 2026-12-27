@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-rear-square",
+  "names": {
+    "en": "United Kingdom · Rear · Two rows",
+    "zh": "英国 · 后牌（双行）"
+  },
+  "country": "GB",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "LLNN",
+    "sample": "AB12",
+    "hint": {
+      "en": "Upper row: 2 letters + 2 digits; lower row: 3 letters",
+      "zh": "上行 2 位字母 + 2 位数字，下行 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Size 285 x 203 mm; characters 79 mm high with 19 mm between the rows, as prescribed.",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 203,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 203,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16.5,
+        "y": 13,
+        "width": 252,
+        "size": 79,
+        "text": "AB12",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7.3
+      },
+      {
+        "id": "row-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24.5,
+        "y": 111,
+        "width": 236,
+        "size": 79,
+        "text": "CDE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -1.7
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 82.5,
+        "y": 195.5,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.4
+      }
+    ]
+  }
+}

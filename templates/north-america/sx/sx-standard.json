@@ -1,0 +1,217 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sx-standard",
+  "names": {
+    "en": "Sint Maarten",
+    "zh": "荷属圣马丁"
+  },
+  "country": "SX",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2005-present",
+  "serial": {
+    "pattern": "L   NNNN",
+    "sample": "P   1370",
+    "hint": {
+      "en": "Letter + 4 digits",
+      "zh": "字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sint_Maarten",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Sint_Maarten_(Private)_(3).jpg"
+  ],
+  "notes": "The hills, the outline of the island and the coat of arms are simplified original drawings; colours are read from a photograph. The photograph shows the North American size, although the source also lists 520 x 110 mm. Kaushan Script and Barlow Condensed stand in for the lettering; extra spaces in the serial make room for the arms.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#DCE6F4"
+            },
+            {
+              "offset": 0.6,
+              "color": "#F3EDF3"
+            },
+            {
+              "offset": 1,
+              "color": "#E9E3EA"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hills",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 112,
+        "width": 305,
+        "height": 40,
+        "viewBox": [
+          0,
+          0,
+          305,
+          40
+        ],
+        "markup": "<path d=\"M0 40 V26 C30 20 60 26 90 16 C130 4 160 20 200 18 C240 16 270 24 305 14 V40 Z\" fill=\"#B9BECB\"/>"
+      },
+      {
+        "id": "island",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 196,
+        "y": 34,
+        "width": 88,
+        "height": 76,
+        "viewBox": [
+          0,
+          0,
+          88,
+          76
+        ],
+        "markup": "<path d=\"M8 20 L22 8 L36 14 L52 4 L68 10 L80 24 L72 40 L80 56 L60 62 L48 72 L36 60 L20 64 L6 50 L14 36 Z\" fill=\"none\" stroke=\"#8FB0DC\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#6C7078",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 13,
+        "width": 129,
+        "size": 12.5,
+        "text": "The Friendly Island",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B5232E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 44,
+        "width": 237,
+        "size": 62,
+        "text": "P   1370",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 93,
+        "y": 56,
+        "width": 32,
+        "height": 38,
+        "viewBox": [
+          0,
+          0,
+          32,
+          38
+        ],
+        "markup": "<path d=\"M4 6 H28 V22 C28 30 21 34 16 37 C11 34 4 30 4 22 Z\" fill=\"#2E6FB8\" stroke=\"#F08A24\" stroke-width=\"2\"/><path d=\"M10 24 V16 L16 11 L22 16 V24 Z\" fill=\"#FFFFFF\"/><rect x=\"14\" y=\"18\" width=\"4\" height=\"6\" fill=\"#2E6FB8\"/><circle cx=\"16\" cy=\"4.4\" r=\"3.2\" fill=\"#F2C230\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 121,
+        "width": 101,
+        "size": 15,
+        "text": "St. Maarten",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B5232E"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 44,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 245,
+        "y": 139.4,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

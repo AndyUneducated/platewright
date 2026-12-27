@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "br-collector",
+  "names": {
+    "en": "Brazil · Collector vehicle",
+    "zh": "巴西 · 收藏车辆"
+  },
+  "country": "BR",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "LLLNLNN",
+    "sample": "DKV4I61",
+    "hint": {
+      "en": "3 letters + digit + letter + 2 digits",
+      "zh": "3 位字母 + 数字 + 字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Mercosur",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Brazil"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The emblem and flag are simplified original drawings. The code is a decorative mark, not a readable QR code. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated and the security background is left out. Silver grey is for collector vehicles older than 30 years; a white on black version without the Mercosur emblem is valid inside Brazil only.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 391,
+        "height": 31.5,
+        "fill": "#0033A0"
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 7.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-emblem"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 25,
+        "width": 34,
+        "size": 4.6,
+        "text": "MERCOSUL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 14.5,
+        "width": 260,
+        "size": 12,
+        "text": "BRASIL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 361,
+        "y": 10,
+        "width": 28,
+        "height": 20,
+        "asset": "br-flag"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 125,
+        "radius": 8,
+        "stroke": "#8A8D8F",
+        "strokeWidth": 5
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 11,
+        "y": 41,
+        "width": 17,
+        "height": 17,
+        "asset": "br-code"
+      },
+      {
+        "id": "br",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 102,
+        "width": 23,
+        "size": 16,
+        "text": "BR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 48.7,
+        "width": 350,
+        "size": 61.6,
+        "text": "DKV4I61",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8D8F",
+        "letterSpacing": 1.5,
+        "stroke": "#8A8D8F",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

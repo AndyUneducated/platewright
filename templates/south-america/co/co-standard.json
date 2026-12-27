@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "co-standard",
+  "names": {
+    "en": "Colombia",
+    "zh": "哥伦比亚"
+  },
+  "country": "CO",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1991-present",
+  "serial": {
+    "pattern": "LLL   NNN",
+    "sample": "KTD   482",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418532",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Colombia"
+  ],
+  "notes": "Barlow Condensed stands in for the original dies. The mark between letters and digits is a simplified drawing of the ministry stamp; three spaces in the serial make room for it. Size and layout are documented, the character height is measured from photographs.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 160,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 160,
+        "fill": "#F5C518"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 322,
+        "height": 152,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 31,
+        "width": 302,
+        "size": 80,
+        "text": "KTD   482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "ministry-mark",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 159,
+        "y": 63,
+        "width": 16,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          14,
+          14
+        ],
+        "markup": "<circle cx=\"7\" cy=\"7\" r=\"6\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.4\"/><path d=\"M4 9.4 V5 L7 8 L10 5 V9.4\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "city",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 65,
+        "y": 125,
+        "width": 200,
+        "size": 16,
+        "text": "BOGOTA D.C.",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 48,
+        "y": 12,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 266,
+        "y": 12,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

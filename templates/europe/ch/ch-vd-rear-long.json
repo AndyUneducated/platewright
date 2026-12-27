@@ -1,0 +1,99 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-vd-rear-long",
+  "names": {
+    "en": "Switzerland · Vaud · Rear, long",
+    "zh": "瑞士 · 沃州 · 后牌（长）"
+  },
+  "country": "CH",
+  "subdivision": "CH-VD",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1987-present",
+  "serial": {
+    "pattern": "VD·NNN NNN",
+    "sample": "VD·345 172",
+    "hint": {
+      "en": "Canton + up to 6 digits",
+      "zh": "州代码 + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://fr.wikipedia.org/wiki/Plaque_d%27immatriculation_suisse",
+    "https://matriculasdelmundo.com/en/switzerland.html"
+  ],
+  "notes": "Barlow Condensed stands in for the Swiss dies. The plate size and the order of the parts follow the sources; character height and shield size are estimates from photographs. Both shields are simplified original drawings. The gold motto is reduced to dashes. ",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 497.6,
+        "height": 107.6,
+        "radius": 9,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 12,
+        "y": 28,
+        "width": 47,
+        "height": 54,
+        "asset": "ch-federal"
+      },
+      {
+        "id": "shield-canton",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 441,
+        "y": 28,
+        "width": 47,
+        "height": 54,
+        "asset": "ch-vd"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 19,
+        "width": 366,
+        "size": 72,
+        "text": "VD·345 172",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ar-motorcycle",
+  "names": {
+    "en": "Argentina · Motorcycle",
+    "zh": "阿根廷 · 摩托车"
+  },
+  "country": "AR",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "LLL",
+    "sample": "KDT",
+    "hint": {
+      "en": "Letter + 3 digits above 3 letters",
+      "zh": "上排字母 + 3 位数字,下排 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Argentina"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The emblem and flag are simplified original drawings. Plate size, 53 mm characters, band, emblem and flag size follow Mercosur Resolution 33/2014. The serial of one letter, three digits and three letters is not confirmed by the listed sources, and the arrangement in two rows is estimated.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 170,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 196,
+        "height": 30,
+        "fill": "#0033A0"
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 6,
+        "width": 25,
+        "height": 11.72,
+        "asset": "br-mercosur-emblem"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 20.5,
+        "width": 27,
+        "size": 3.8,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 11.5,
+        "width": 116,
+        "size": 10,
+        "text": "REP. ARGENTINA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 169,
+        "y": 8,
+        "width": 23.8,
+        "height": 17,
+        "asset": "ar-flag"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 196,
+        "height": 166,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 42.5,
+        "width": 160,
+        "size": 50,
+        "text": "A 048",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 105.5,
+        "width": 160,
+        "size": 50,
+        "text": "KDT",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

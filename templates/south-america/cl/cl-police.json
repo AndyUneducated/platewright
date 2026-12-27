@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cl-police",
+  "names": {
+    "en": "Chile · Carabineros",
+    "zh": "智利 · 警察"
+  },
+  "country": "CL",
+  "category": "police",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "RP   NNNN",
+    "sample": "RP   2560",
+    "hint": {
+      "en": "Prefix + 4 digits",
+      "zh": "前缀 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014.png",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Chile"
+  ],
+  "notes": "Barlow Semi Condensed stands in for Helvetica Condensed. RP is a radio patrol car; other letters stand for other vehicles of the force. The size is documented; character height and shades are read from drawings. Three spaces in the serial make room for the star.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 130,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 352,
+        "height": 122,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 36,
+        "width": 328,
+        "size": 72,
+        "text": "RP   2560",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 135,
+        "y": 63,
+        "width": 18,
+        "height": 18,
+        "asset": "star",
+        "colors": {
+          "fill": "#FFFFFF"
+        }
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 12,
+        "width": 180,
+        "size": 13,
+        "text": "CARABINEROS DE CHILE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

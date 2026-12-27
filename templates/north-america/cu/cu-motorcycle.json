@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cu-motorcycle",
+  "names": {
+    "en": "Cuba · Motorcycle",
+    "zh": "古巴 · 摩托车"
+  },
+  "country": "CU",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "28588",
+    "hint": {
+      "en": "Letter above 5 digits",
+      "zh": "上排字母,下排 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cuba",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Cuba"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The size of 200 x 140 mm and the format are documented; positions and character height are measured from a photograph.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 140,
+        "fill": "#F8F8F6"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 9,
+        "y": 9,
+        "width": 32,
+        "height": 54,
+        "radius": 2,
+        "stroke": "#9AA0A6",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "country-1",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 13,
+        "width": 26,
+        "size": 8.5,
+        "text": "C",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "country-2",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 25.4,
+        "width": 26,
+        "size": 8.5,
+        "text": "U",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "country-3",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 37.8,
+        "width": 26,
+        "size": 8.5,
+        "text": "B",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "country-4",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 50.2,
+        "width": 26,
+        "size": 8.5,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#333333"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 192.8,
+        "height": 132.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 15.5,
+        "width": 56,
+        "size": 45,
+        "text": "P",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 75.5,
+        "width": 176,
+        "size": 47,
+        "text": "28588",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tt-standard",
+  "names": {
+    "en": "Trinidad and Tobago",
+    "zh": "特立尼达和多巴哥"
+  },
+  "country": "TT",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "PLL NNNN",
+    "sample": "PDN 7919",
+    "hint": {
+      "en": "P + 2 letters + up to 4 digits",
+      "zh": "P + 2 位字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Trinidad_and_Tobago",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Trinidad_and_Tobago_06.jpg"
+  ],
+  "notes": "P is a private vehicle. White on black and black on white are both allowed. The sources give no size; 520 x 110 mm and the character height are estimated from the proportions in photographs. Overpass stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#101010"
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 517,
+        "height": 107,
+        "radius": 7,
+        "stroke": "#5A5D61",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 17,
+        "width": 484,
+        "size": 76,
+        "text": "PDN 7919",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

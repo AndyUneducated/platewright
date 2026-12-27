@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-temporary-front",
+  "names": {
+    "en": "Switzerland · Temporary · Front",
+    "zh": "瑞士 · 临时牌照 · 前牌"
+  },
+  "country": "CH",
+  "subdivision": "CH-ZH",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "Z\\H·NN NNN",
+    "sample": "ZH·30 609",
+    "hint": {
+      "en": "Canton + up to 6 digits",
+      "zh": "州代码 + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://matriculasdelmundo.com/en/switzerland.html",
+    "https://commons.wikimedia.org/wiki/Category:Temporary_license_plates_of_Switzerland"
+  ],
+  "notes": "Barlow Condensed stands in for the Swiss dies. The plate size and the order of the parts follow the sources; character height and shield size are estimates from photographs. The red sticker shows the month of expiry in black over the year in white; its microprint is reduced to two lines. ",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 80,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 80,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 297.6,
+        "height": 77.6,
+        "radius": 9,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 13,
+        "width": 246,
+        "size": 54,
+        "text": "ZH·30 609",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry-ground",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 262,
+        "y": 14,
+        "width": 27,
+        "height": 52,
+        "fill": "#E3262B",
+        "radius": 1
+      },
+      {
+        "id": "expiry-year-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 263,
+        "y": 17.2,
+        "width": 25,
+        "size": 5.4,
+        "text": "27 27",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expiry-year-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 263,
+        "y": 57.4,
+        "width": 25,
+        "size": 5.4,
+        "text": "27 27",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expiry-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 264,
+        "y": 27,
+        "width": 23,
+        "size": 26,
+        "text": "9",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

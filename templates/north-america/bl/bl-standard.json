@@ -1,0 +1,79 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bl-standard",
+  "names": {
+    "en": "Saint Barthélemy",
+    "zh": "圣巴泰勒米"
+  },
+  "country": "BL",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "NNN L",
+    "sample": "170 E",
+    "hint": {
+      "en": "1 to 3 digits + letter",
+      "zh": "1-3 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saint_Barth%C3%A9lemy",
+    "https://commons.wikimedia.org/wiki/File:Saint-Barth%C3%A9lemy_license_plate_2008_series.jpg"
+  ],
+  "notes": "Size, colours and format are documented. The coat of arms is a simplified original drawing with the crown, the cross, the lilies and the pelicans reduced to plain shapes. Barlow Semi Condensed stands in for French dies; the character height is that of French plates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 11,
+        "width": 84,
+        "height": 88,
+        "viewBox": [
+          0,
+          0,
+          84,
+          88
+        ],
+        "markup": "<path d=\"M14 24 H70 V56 C70 72 54 79 42 84 C30 79 14 72 14 56 Z\" fill=\"#FFFFFF\" stroke=\"#333333\" stroke-width=\"1.4\"/><path d=\"M14.7 24.7 H69.3 V41 H14.7 Z\" fill=\"#1F5FA8\"/><path d=\"M14.7 41 H69.3 V56 H14.7 Z\" fill=\"#C8202F\"/><circle cx=\"26\" cy=\"32.5\" r=\"3.6\" fill=\"#F2C230\"/><circle cx=\"42\" cy=\"32.5\" r=\"3.6\" fill=\"#F2C230\"/><circle cx=\"58\" cy=\"32.5\" r=\"3.6\" fill=\"#F2C230\"/><rect x=\"39\" y=\"43\" width=\"6\" height=\"11\" fill=\"#FFFFFF\"/><rect x=\"35\" y=\"46\" width=\"14\" height=\"5\" fill=\"#FFFFFF\"/><path d=\"M16.5 62 C26 58 32 66 42 62 S58 58 67.6 62 C64 72 52 77 42 82 C32 77 20 72 16.5 62 Z\" fill=\"#1F5FA8\"/><path d=\"M20 22 V9 L27 15 L34 6 L42 13 L50 6 L57 15 L64 9 V22 Z\" fill=\"#D9A520\" stroke=\"#7A5A1E\" stroke-width=\".8\"/><path d=\"M10 74 C4 62 4 44 12 34 L13 58 Z\" fill=\"#B9BDC4\"/><path d=\"M74 74 C80 62 80 44 72 34 L71 58 Z\" fill=\"#B9BDC4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 16.5,
+        "width": 360,
+        "size": 77,
+        "text": "170 E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

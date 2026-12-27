@@ -1,0 +1,73 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gy-standard",
+  "names": {
+    "en": "Guyana",
+    "zh": "圭亚那"
+  },
+  "country": "GY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "PLL NNNN",
+    "sample": "PAS 4821",
+    "hint": {
+      "en": "P + 2 letters + up to 4 digits",
+      "zh": "P + 2 位字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guyana"
+  ],
+  "notes": "White on black and characters 89 mm high (three and a half inches) with strokes of 16 mm are set by regulation. The plate size is not: 560 x 120 mm is chosen so that one row of characters 63.5 mm wide fits. Plates with two rows are also common. Overpass stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 560,
+      "height": 120,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 120,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 554,
+        "height": 114,
+        "radius": 6,
+        "stroke": "#F4F4F4",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 15.5,
+        "width": 532,
+        "size": 89,
+        "text": "PAS 4821",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

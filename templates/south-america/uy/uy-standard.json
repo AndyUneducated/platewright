@@ -1,0 +1,149 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uy-standard",
+  "names": {
+    "en": "Uruguay",
+    "zh": "乌拉圭"
+  },
+  "country": "UY",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "SBK 4821",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uruguay",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Uruguay_2016_ABC_1234_Mercosur.jpg"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The emblem and flag are simplified original drawings. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated. The first letter is the department, here S for Montevideo.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 391,
+        "height": 31.5,
+        "fill": "#0033A0"
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 7.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-emblem"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 25,
+        "width": 34,
+        "size": 4.6,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 14.5,
+        "width": 260,
+        "size": 12,
+        "text": "URUGUAY",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 361,
+        "y": 10,
+        "width": 28,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          28,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"28\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"1\" y=\"3\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"7\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"11\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"15\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"1\" width=\"10\" height=\"10\" fill=\"#FFFFFF\"/><polygon points=\"6.0,2.2 6.8,4.1 8.7,3.3 7.9,5.2 9.8,6.0 7.9,6.8 8.7,8.7 6.8,7.9 6.0,9.8 5.2,7.9 3.3,8.7 4.1,6.8 2.2,6.0 4.1,5.2 3.3,3.3 5.2,4.1\" fill=\"#FCD116\"/><circle cx=\"6\" cy=\"6\" r=\"1.8\" fill=\"#FCD116\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 125,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 48.7,
+        "width": 368,
+        "size": 61.6,
+        "text": "SBK 4821",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

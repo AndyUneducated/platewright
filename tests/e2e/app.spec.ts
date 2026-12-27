@@ -63,18 +63,18 @@ const view = (page: Page, name: "Design" | "Templates" | "Saved") =>
 
 test("loads, uses a template and edits its text", async ({ page }) => {
   const problems = await open(page);
-  await choose(page, "de-standard");
+  await choose(page, "es-standard");
   await panel(page, "Text");
-  await expect(serial(page)).toHaveValue("B MW 1234");
+  await expect(serial(page)).toHaveValue("1234 BCD");
   const before = await page.getByTestId("plate").innerHTML();
-  await serial(page).fill("HH XY 99");
+  await serial(page).fill("5678 XYZ");
   await expect.poll(() => page.getByTestId("plate").innerHTML()).not.toBe(before);
   await page.getByRole("button", { name: "Random" }).click();
-  await expect(serial(page)).toHaveValue(/^[A-Z] [A-Z]{2} \d{4}$/);
+  await expect(serial(page)).toHaveValue(/^\d{4} [A-Z]{3}$/);
   // The template itself is unchanged: choosing it again starts from the original.
-  await choose(page, "de-standard");
+  await choose(page, "es-standard");
   await panel(page, "Text");
-  await expect(serial(page)).toHaveValue("B MW 1234");
+  await expect(serial(page)).toHaveValue("1234 BCD");
   expect(problems).toEqual([]);
 });
 

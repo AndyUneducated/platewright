@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ec-municipal",
+  "names": {
+    "en": "Ecuador · Local government",
+    "zh": "厄瓜多尔 · 地方政府车辆"
+  },
+  "country": "EC",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LML-NNNN",
+    "sample": "LMA-0010",
+    "hint": {
+      "en": "Letters + 4 digits",
+      "zh": "字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ecuador",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_Ecuador_Especificaciones.svg",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Ecuador"
+  ],
+  "notes": "The specification drawing gives 404 x 154 mm, a 33 mm band, a legend 146 mm wide and 70 mm characters. Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. FE-Schrift has been used since 2022. Noto Sans stands in for Calibri. The mark of the transit agency is a simplified original drawing. The lime green band and M or S as the second letter are for regional and local governments.",
+  "design": {
+    "plate": {
+      "width": 404,
+      "height": 154,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 404,
+        "height": 154,
+        "fill": "#EDEEEE"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 404,
+        "height": 33,
+        "fill": "#8DC63F"
+      },
+      {
+        "id": "agency-mark",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 16,
+        "y": 4,
+        "width": 19,
+        "height": 19,
+        "asset": "ec-ant"
+      },
+      {
+        "id": "agency",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 25,
+        "width": 27,
+        "size": 5.5,
+        "text": "ANT",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 129,
+        "y": 6,
+        "width": 146,
+        "size": 21,
+        "text": "ECUADOR",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 402,
+        "height": 152,
+        "radius": 9,
+        "stroke": "#3B3D40",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 60.6,
+        "width": 340,
+        "size": 66.8,
+        "text": "LMA-0010",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      }
+    ]
+  }
+}

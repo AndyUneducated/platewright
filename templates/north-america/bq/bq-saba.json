@@ -1,0 +1,227 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bq-saba",
+  "names": {
+    "en": "Saba",
+    "zh": "萨巴"
+  },
+  "country": "BQ",
+  "subdivision": "BQ-SA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-2017",
+  "serial": {
+    "pattern": "S    NNN",
+    "sample": "S    240",
+    "hint": {
+      "en": "S + 3 or 4 digits",
+      "zh": "S + 3-4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Caribbean_Netherlands",
+    "https://commons.wikimedia.org/wiki/File:Caribbean_Netherlands_license_plate_(Saba).png"
+  ],
+  "notes": "Newer Saba plates with other artwork exist. The outline of the island and the flag in the round mark are simplified original drawings; colours are read from a photograph. Extra spaces in the serial make room for the mark. Barlow Condensed stands in for the dies.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8CC9A0"
+            },
+            {
+              "offset": 0.5,
+              "color": "#CDE8D2"
+            },
+            {
+              "offset": 1,
+              "color": "#7DBE93"
+            }
+          ]
+        }
+      },
+      {
+        "id": "island",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 84,
+        "y": 8,
+        "width": 140,
+        "height": 122,
+        "viewBox": [
+          0,
+          0,
+          140,
+          122
+        ],
+        "markup": "<path d=\"M44 8 L70 14 L92 4 L112 22 L132 34 L126 60 L134 84 L108 98 L96 116 L64 108 L36 114 L24 92 L6 76 L14 48 L30 34 Z\" fill=\"#4C8C68\"/>"
+      },
+      {
+        "id": "flag-mark",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 90,
+        "y": 56,
+        "width": 38,
+        "height": 38,
+        "viewBox": [
+          0,
+          0,
+          38,
+          38
+        ],
+        "markup": "<defs><clipPath id=\"c\"><circle cx=\"19\" cy=\"19\" r=\"18\"/></clipPath></defs><g clip-path=\"url(#c)\"><rect x=\"0\" y=\"0\" width=\"38\" height=\"38\" fill=\"#FFFFFF\"/><path d=\"M0 19 L19 0 H0 Z M38 19 L19 0 H38 Z\" fill=\"#D22B35\"/><path d=\"M0 19 L19 38 H0 Z M38 19 L19 38 H38 Z\" fill=\"#27408B\"/><polygon points=\"19.0,11.6 20.9,17.0 26.6,17.1 22.0,20.6 23.7,26.1 19.0,22.8 14.3,26.1 16.0,20.6 11.4,17.1 17.1,17.0\" fill=\"#F2C230\"/></g>"
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 40,
+        "width": 24,
+        "height": 74,
+        "radius": 2,
+        "fill": "#F2F5F3"
+      },
+      {
+        "id": "sticker-letter",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 48,
+        "width": 18,
+        "size": 13,
+        "text": "S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 76,
+        "width": 20,
+        "size": 7,
+        "text": "2011",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 98,
+        "width": 20,
+        "size": 7,
+        "text": "0240",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 42.4,
+        "width": 240,
+        "size": 71.2,
+        "text": "S    240",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7FBF8",
+        "letterSpacing": 5,
+        "stroke": "#F7FBF8",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 124,
+        "width": 38,
+        "size": 10,
+        "text": "SABA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#234B36",
+        "letterSpacing": 1
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 233,
+        "y": 127,
+        "width": 62,
+        "size": 5,
+        "text": "THE UNSPOILED QUEEN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#234B36",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.5,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

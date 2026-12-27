@@ -1,0 +1,109 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cl-free-zone",
+  "names": {
+    "en": "Chile · Free zone",
+    "zh": "智利 · 自由贸易区车辆"
+  },
+  "country": "CL",
+  "category": "other",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LL·LL NN",
+    "sample": "HB·LB 30",
+    "hint": {
+      "en": "4 letters + 2 digits",
+      "zh": "4 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014.png",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Chile"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The coat of arms between letters and digits is a simplified original drawing. The size is documented; the character height is measured from drawings and photographs. The embossed marks of the civil registry and the mint are left out. Red is for vehicles bought in the Iquique free zone.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 130,
+        "fill": "#C22F28"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 352,
+        "height": 122,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14.5,
+        "width": 328,
+        "size": 69,
+        "text": "HB·LB 30",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 231,
+        "y": 38,
+        "width": 22,
+        "height": 22,
+        "asset": "cl-seal",
+        "colors": {
+          "fill": "#FFFFFF",
+          "gap": "#C22F28"
+        }
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 102,
+        "width": 180,
+        "size": 13,
+        "text": "CHILE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 11
+      }
+    ]
+  }
+}

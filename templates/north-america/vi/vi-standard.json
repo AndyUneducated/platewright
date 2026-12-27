@@ -1,0 +1,220 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "vi-standard",
+  "names": {
+    "en": "U.S. Virgin Islands",
+    "zh": "美属维尔京群岛"
+  },
+  "country": "VI",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "LLL    NNN",
+    "sample": "CHK    482",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_States_Virgin_Islands",
+    "https://commons.wikimedia.org/wiki/File:2023_USVI_Standard_License_Plate.png"
+  ],
+  "notes": "The first letter is the island: C for Saint Croix, T for Saint Thomas, J for Saint John. The eagle, the seal and the conch blower in the anniversary mark are simplified original drawings. Extra spaces in the serial make room for the mark. Overpass and Barlow Condensed stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-top",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 40,
+        "fill": "#3F9C9F"
+      },
+      {
+        "id": "band-bottom",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 118,
+        "width": 305,
+        "height": 34,
+        "fill": "#E9A640"
+      },
+      {
+        "id": "eagle",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 9,
+        "width": 36,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          36,
+          24
+        ],
+        "markup": "<path d=\"M18 6 C14 1 6 1 1 4 C5 6 6 10 11 13 L13 20 L18 23 L23 20 L25 13 C30 10 31 6 35 4 C30 1 22 1 18 6 Z\" fill=\"#F2C230\"/><path d=\"M14.4 9 H21.6 V15 C21.6 18 19.6 19 18 20 C16.4 19 14.4 18 14.4 15 Z\" fill=\"#FFFFFF\"/><rect x=\"14.4\" y=\"9\" width=\"7.2\" height=\"2.6\" fill=\"#1F4E9E\"/><rect x=\"16\" y=\"12\" width=\"1\" height=\"6\" fill=\"#C8202F\"/><rect x=\"18.8\" y=\"12\" width=\"1\" height=\"6.4\" fill=\"#C8202F\"/>"
+      },
+      {
+        "id": "seal",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 263,
+        "y": 8,
+        "width": 25,
+        "height": 25,
+        "viewBox": [
+          0,
+          0,
+          25,
+          25
+        ],
+        "markup": "<circle cx=\"12.5\" cy=\"12.5\" r=\"12\" fill=\"#1F3F7B\"/><circle cx=\"12.5\" cy=\"12.5\" r=\"8.6\" fill=\"#F2C230\"/><path d=\"M5.6 14 C9 10 12 14 14 11 S18 10 19.4 13 C19 18 16 20 12.5 20 S6 18 5.6 14 Z\" fill=\"#2E8B57\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 9,
+        "width": 165,
+        "size": 16,
+        "text": "VIRGIN ISLANDS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "name-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 30,
+        "width": 121,
+        "size": 5,
+        "text": "OF THE UNITED STATES",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "conch-blower",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 134,
+        "y": 64,
+        "width": 37,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          37,
+          42
+        ],
+        "markup": "<path d=\"M17 40 L15 28 C10 26 8 21 11 17 L18 14 L22 18 L24 28 L28 40 Z\" fill=\"#111111\"/><circle cx=\"19\" cy=\"11\" r=\"4\" fill=\"#5A3220\"/><path d=\"M22 10 C26 4 33 4 35 9 C31 10 29 14 24 12 Z\" fill=\"#E07B2E\"/><path d=\"M12 20 L6 27 L10 31\" fill=\"none\" stroke=\"#5A3220\" stroke-width=\"2.6\"/><path d=\"M21 18 L27 14\" fill=\"none\" stroke=\"#5A3220\" stroke-width=\"2.4\"/>"
+      },
+      {
+        "id": "anniversary",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 49,
+        "width": 29,
+        "size": 13,
+        "text": "175",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E07B2E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 46,
+        "width": 269,
+        "size": 64,
+        "text": "CHK    482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 128,
+        "width": 165,
+        "size": 13,
+        "text": "175TH EMANCIPATION",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 46,
+        "y": 137.6,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 243,
+        "y": 137.6,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

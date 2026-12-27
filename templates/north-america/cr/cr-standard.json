@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cr-standard",
+  "names": {
+    "en": "Costa Rica",
+    "zh": "哥斯达黎加"
+  },
+  "country": "CR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "LLL-NNN",
+    "sample": "BKD-482",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Costa_Rica",
+    "https://commons.wikimedia.org/wiki/File:Costa_Rica_Private_Vehicle_2013.png"
+  ],
+  "notes": "The drawing shows blue lettering while the text of the source says black; the drawing is followed. The hologram strip at the left is a plain grey field and the security strip is left out. Overpass stands in for the plate typeface.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 13,
+        "height": 144,
+        "fill": "#A9AEB6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 301,
+        "height": 148,
+        "radius": 5,
+        "stroke": "#1D2A8C",
+        "strokeWidth": 4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 10,
+        "width": 121,
+        "size": 13,
+        "text": "COSTA RICA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2A8C",
+        "letterSpacing": 1
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 264,
+        "y": 8,
+        "width": 33,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          33,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"33\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"0\" width=\"33\" height=\"3.4\" fill=\"#002B7F\"/><rect x=\"0\" y=\"16.6\" width=\"33\" height=\"3.4\" fill=\"#002B7F\"/><rect x=\"0\" y=\"6.4\" width=\"33\" height=\"7.2\" fill=\"#CE1126\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 48,
+        "width": 266,
+        "size": 56,
+        "text": "BKD-482",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2A8C",
+        "letterSpacing": 2
+      },
+      {
+        "id": "region",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 85,
+        "y": 127,
+        "width": 135,
+        "size": 13,
+        "text": "CENTROAMÉRICA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2A8C",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

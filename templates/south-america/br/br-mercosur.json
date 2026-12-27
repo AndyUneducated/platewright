@@ -8,7 +8,7 @@
   },
   "country": "BR",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2018-present",
   "serial": {
     "pattern": "LLLNLNN",
@@ -20,10 +20,13 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Mercosur",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Brazil",
     "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7292018n.pdf",
     "https://legismap.com.br/phocadownload/anexos/anexo_contran_780-19.pdf"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. The Mercosur emblem is a simplified original drawing and the QR code is decorative: it does not scan. The height of the band and of the characters is estimated.",
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The emblem and flag are simplified original drawings. The code is a decorative mark, not a readable QR code. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated and the security background is left out.",
   "design": {
     "plate": {
       "width": 400,
@@ -47,101 +50,99 @@
         "role": "legend-top",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 400,
-        "height": 30,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 391,
+        "height": 31.5,
         "fill": "#0033A0"
       },
       {
         "id": "mercosur",
         "role": "legend-top",
-        "type": "svg",
+        "type": "asset",
         "visible": true,
-        "x": 10,
-        "y": 5,
-        "width": 36,
-        "height": 20,
-        "viewBox": [
-          0,
-          0,
-          36,
-          20
-        ],
-        "markup": "<path d=\"M2 15 C9 9 21 9 34 15\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M5 19 C12 14 22 14 31 19\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M18 1 L19 4.6 L22.6 3.6 L20 6.2 L22.6 8.8 L19 7.9 L18 11.4 L17 7.9 L13.4 8.8 L16 6.2 L13.4 3.6 L17 4.6 Z\" fill=\"#FFFFFF\"/>"
+        "x": 15,
+        "y": 7.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-emblem"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 25,
+        "width": 34,
+        "size": 4.6,
+        "text": "MERCOSUL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.4
       },
       {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 120,
-        "y": 8.5,
-        "width": 160,
-        "size": 14,
+        "x": 70,
+        "y": 14.5,
+        "width": 260,
+        "size": 12,
         "text": "BRASIL",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 3
+        "letterSpacing": 1.5
       },
       {
         "id": "flag",
         "role": "legend-top",
-        "type": "svg",
+        "type": "asset",
         "visible": true,
-        "x": 368,
-        "y": 4,
+        "x": 361,
+        "y": 10,
         "width": 28,
         "height": 20,
-        "viewBox": [
-          0,
-          0,
-          28,
-          20
-        ],
-        "markup": "<rect width=\"28\" height=\"20\" fill=\"#009739\"/><path d=\"M14 2 L26 10 L14 18 L2 10 Z\" fill=\"#FEDD00\"/><circle cx=\"14\" cy=\"10\" r=\"4.6\" fill=\"#012169\"/><path d=\"M9.7 8.6 C13 8 16.5 9.2 18.4 11.6\" stroke=\"#FFFFFF\" stroke-width=\"0.9\" fill=\"none\"/>"
+        "asset": "br-flag"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 394,
-        "height": 124,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 125,
         "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 1.6
+        "strokeWidth": 5
       },
       {
-        "id": "qr",
+        "id": "code",
         "role": "sticker",
-        "type": "svg",
+        "type": "asset",
         "visible": true,
-        "x": 12,
-        "y": 38,
-        "width": 24,
-        "height": 24,
-        "viewBox": [
-          0,
-          0,
-          21,
-          21
-        ],
-        "markup": "<path d=\"M9 0h1v1h-1zM11 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM14 20h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3z\" fill=\"#111111\" fill-rule=\"evenodd\"/>"
+        "x": 11,
+        "y": 41,
+        "width": 17,
+        "height": 17,
+        "asset": "br-code"
       },
       {
         "id": "br",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 11,
-        "y": 108,
-        "width": 24,
-        "size": 12,
+        "x": 10,
+        "y": 102,
+        "width": 23,
+        "size": 16,
         "text": "BR",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -153,10 +154,10 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 44,
-        "y": 43,
-        "width": 340,
-        "size": 68,
+        "x": 38,
+        "y": 48.7,
+        "width": 350,
+        "size": 61.6,
         "text": "BRA2E19",
         "font": "share-tech-mono",
         "align": "middle",
@@ -164,7 +165,7 @@
         "fill": "#111111",
         "letterSpacing": 1.5,
         "stroke": "#111111",
-        "strokeWidth": 2.4
+        "strokeWidth": 3.4
       }
     ]
   }

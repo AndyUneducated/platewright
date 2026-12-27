@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pe-motorcycle",
+  "names": {
+    "en": "Peru · Motorcycle",
+    "zh": "秘鲁 · 摩托车"
+  },
+  "country": "PE",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "LL-NNNN",
+    "sample": "AB-4821",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",
+    "https://commons.wikimedia.org/wiki/File:Peru_license_plate_dimensions_2010.png",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Peru"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface. The size of 190 x 110 mm is documented; the layout and the light blue follow a drawing, and the character height is estimated. Numbers from 0000 to 5999 are for small motorcycles. The holographic label is a plain grey field.",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 110,
+        "fill": "#5BC2F5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 184.4,
+        "height": 104.4,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 10,
+        "width": 27,
+        "height": 18,
+        "asset": "pe-flag"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 11,
+        "width": 66,
+        "size": 14,
+        "text": "PERU",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 155,
+        "y": 11,
+        "width": 25,
+        "height": 15,
+        "radius": 1.5,
+        "fill": "#DDE1E4",
+        "stroke": "#A9AEB3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 41.5,
+        "width": 170,
+        "size": 43,
+        "text": "AB-4821",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "control-number",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 95,
+        "width": 36,
+        "size": 5,
+        "text": "1234567",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-1994",
+  "names": {
+    "en": "Italy · 1994, without bands",
+    "zh": "意大利 · 1994 年式（无蓝条）"
+  },
+  "country": "IT",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1994-1999",
+  "serial": {
+    "pattern": "LL NNN LL",
+    "sample": "AB 123 CD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Italy"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Italian dies. The character height and band width are estimates from photographs, because the sources give none. The small mark after the first letters is a simplified original drawing. The sources say only that the later plates are about 3 cm wider, so 490 x 110 mm is derived from that.",
+  "design": {
+    "plate": {
+      "width": 490,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 490,
+        "height": 110,
+        "fill": "#F4F4F1"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 488,
+        "height": 108,
+        "radius": 7,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 17.5,
+        "width": 454,
+        "size": 75,
+        "text": "AB 123 CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 160.4,
+        "y": 50.5,
+        "width": 9,
+        "height": 9,
+        "asset": "it-state-mark"
+      }
+    ]
+  }
+}

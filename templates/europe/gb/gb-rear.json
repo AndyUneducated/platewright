@@ -20,10 +20,9 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
-    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht",
-    "https://www.gov.uk/displaying-number-plates/rules-number-plates"
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
   ],
-  "notes": "Overpass Bold stands in for Charles Wright 2001. Height (79 mm) follows the regulations; widths are close to the prescribed 50 mm but not fixed. The optional UK identifier is included as a hidden left band.",
+  "notes": "Barlow Semi Condensed stands in for Charles Wright 2001 and is spaced so that the whole registration has the prescribed length. Characters are 79 mm high on a 50 mm by 11 mm pitch with a 33 mm group gap (14 mm stroke); single letters differ a little from the fixed 50 mm width. The optional UK identifier is included as hidden parts of the left band.",
   "design": {
     "plate": {
       "width": 520,
@@ -45,29 +44,23 @@
       {
         "id": "band-flag",
         "role": "band-left",
-        "type": "svg",
+        "type": "asset",
         "visible": false,
-        "x": 8,
-        "y": 28,
+        "x": 6,
+        "y": 27,
         "width": 30,
         "height": 18,
-        "viewBox": [
-          0,
-          0,
-          60,
-          36
-        ],
-        "markup": "<clipPath id=\"f\"><rect width=\"60\" height=\"36\"/></clipPath><g clip-path=\"url(#f)\"><rect width=\"60\" height=\"36\" fill=\"#012169\"/><path d=\"M0 0 L60 36 M60 0 L0 36\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 0 L60 36 M60 0 L0 36\" stroke=\"#C8102E\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M30 0 V36 M0 18 H60\" stroke=\"#FFFFFF\" stroke-width=\"12\" fill=\"none\"/><path d=\"M30 0 V36 M0 18 H60\" stroke=\"#C8102E\" stroke-width=\"7\" fill=\"none\"/></g>"
+        "asset": "gb-union-flag"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": false,
-        "x": 6,
-        "y": 56,
-        "width": 34,
-        "size": 17,
+        "x": 5,
+        "y": 58,
+        "width": 32,
+        "size": 18,
         "text": "UK",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -75,29 +68,16 @@
         "fill": "#0B2A8C"
       },
       {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
-        "visible": false,
-        "x": 4,
-        "y": 4,
-        "width": 512,
-        "height": 103,
-        "radius": 6,
-        "stroke": "#111111",
-        "strokeWidth": 1.5
-      },
-      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 44,
-        "y": 15,
-        "width": 440,
+        "x": 33,
+        "y": 16,
+        "width": 454,
         "size": 79,
         "text": "AB12 CDE",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
@@ -108,16 +88,31 @@
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 170,
-        "y": 101.5,
-        "width": 180,
-        "size": 3.6,
-        "text": "PLATEWRIGHT MOTORS  AB1 2CD",
+        "x": 200,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
         "letterSpacing": 0.4
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 103,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145e",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
       }
     ]
   }

@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-ge-rear-tall",
+  "names": {
+    "en": "Switzerland · Geneva · Rear, tall",
+    "zh": "瑞士 · 日内瓦州 · 后牌（双行）"
+  },
+  "country": "CH",
+  "subdivision": "CH-GE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1972-present",
+  "serial": {
+    "pattern": "NNN NNN",
+    "sample": "196 004",
+    "hint": {
+      "en": "Up to 6 digits below the canton",
+      "zh": "州代码下方最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
+    "https://fr.wikipedia.org/wiki/Plaque_d%27immatriculation_suisse",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Switzerland_(rear_high_format)"
+  ],
+  "notes": "Barlow Condensed stands in for the Swiss dies. The plate size and the order of the parts follow the sources; character height and shield size are estimates from photographs. Both shields are simplified original drawings. ",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 297.6,
+        "height": 157.6,
+        "radius": 9,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 26,
+        "y": 15,
+        "width": 43.5,
+        "height": 50,
+        "asset": "ch-federal"
+      },
+      {
+        "id": "shield-canton",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 230.5,
+        "y": 15,
+        "width": 43.5,
+        "height": 50,
+        "asset": "ch-ge"
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 85,
+        "y": 13,
+        "width": 130,
+        "size": 60,
+        "text": "GE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 84,
+        "width": 276,
+        "size": 62,
+        "text": "196 004",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

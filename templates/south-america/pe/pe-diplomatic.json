@@ -1,0 +1,186 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pe-diplomatic",
+  "names": {
+    "en": "Peru · Diplomatic",
+    "zh": "秘鲁 · 外交车辆"
+  },
+  "country": "PE",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "CD-NNN",
+    "sample": "CD-123",
+    "hint": {
+      "en": "Small E + CD + 3 digits",
+      "zh": "小写位 E + CD + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",
+    "https://commons.wikimedia.org/wiki/File:Peru_license_plate_dimensions_2010.png",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Peru"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface. The size of 300 x 150 mm and the elements are documented; the character height is estimated from the dimension drawing. The holographic label is a plain grey field and the wave pattern is left out. The small E marks the special series.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 292.8,
+        "height": 142.8,
+        "radius": 10,
+        "stroke": "#D3222A",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 13,
+        "width": 39,
+        "height": 26,
+        "asset": "pe-flag"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 15,
+        "width": 100,
+        "size": 20,
+        "text": "PERU",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3222A",
+        "letterSpacing": 6
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 248,
+        "y": 14,
+        "width": 39,
+        "height": 23,
+        "radius": 2,
+        "fill": "#DDE1E4",
+        "stroke": "#A9AEB3",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "label-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 250,
+        "y": 22.5,
+        "width": 35,
+        "size": 6,
+        "text": "ECD-123",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7D8288"
+      },
+      {
+        "id": "special",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 76,
+        "width": 24,
+        "size": 38,
+        "text": "E",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3222A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 54.8,
+        "width": 243,
+        "size": 64.4,
+        "text": "CD-123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3222A",
+        "letterSpacing": 3,
+        "stroke": "#D3222A",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "control-number",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 132,
+        "width": 45,
+        "size": 6,
+        "text": "1234567",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 218,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

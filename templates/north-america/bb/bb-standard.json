@@ -1,0 +1,74 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bb-standard",
+  "names": {
+    "en": "Barbados",
+    "zh": "巴巴多斯"
+  },
+  "country": "BB",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LNNNN",
+    "sample": "M4083",
+    "hint": {
+      "en": "Parish letter + up to 4 digits",
+      "zh": "教区字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Barbados",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Barbados"
+  ],
+  "notes": "M is the parish of Saint Michael. The front plate is black on white, the rear plate may be yellow, and white on black is also allowed. The sources give no size; 520 x 110 mm fits the proportions of a drawing and 74 mm characters are estimated. Overpass stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F6F7F7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 18,
+        "width": 440,
+        "size": 74,
+        "text": "M4083",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

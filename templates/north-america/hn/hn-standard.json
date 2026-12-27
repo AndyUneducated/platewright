@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hn-standard",
+  "names": {
+    "en": "Honduras",
+    "zh": "洪都拉斯"
+  },
+  "country": "HN",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "\\HLLNNNN",
+    "sample": "HAB0482",
+    "hint": {
+      "en": "H + 2 letters + 4 digits",
+      "zh": "H + 2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Honduras",
+    "https://commons.wikimedia.org/wiki/File:Placa_vehicular_de_Honduras.png"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Noto Sans stands in for the legends. The flag is a simplified drawing, the code is a decorative mark that does not scan, and the sticker is plain. The source lists both 520 x 110 mm and the North American size; the second fits the pictures. Heights are measured from a drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 35,
+        "fill": "#1636A8"
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 11,
+        "y": 11,
+        "width": 32,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          32,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"32\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"1\" y=\"1\" width=\"30\" height=\"6\" fill=\"#1C8FC4\"/><rect x=\"1\" y=\"13\" width=\"30\" height=\"6\" fill=\"#1C8FC4\"/><polygon points=\"16.0,8.7 16.3,9.6 17.2,9.6 16.5,10.2 16.8,11.1 16.0,10.5 15.2,11.1 15.5,10.2 14.8,9.6 15.7,9.6\" fill=\"#1C8FC4\"/><polygon points=\"12.0,7.3 12.3,8.2 13.2,8.2 12.5,8.8 12.8,9.7 12.0,9.1 11.2,9.7 11.5,8.8 10.8,8.2 11.7,8.2\" fill=\"#1C8FC4\"/><polygon points=\"20.0,7.3 20.3,8.2 21.2,8.2 20.5,8.8 20.8,9.7 20.0,9.1 19.2,9.7 19.5,8.8 18.8,8.2 19.7,8.2\" fill=\"#1C8FC4\"/><polygon points=\"12.0,10.3 12.3,11.2 13.2,11.2 12.5,11.8 12.8,12.7 12.0,12.1 11.2,12.7 11.5,11.8 10.8,11.2 11.7,11.2\" fill=\"#1C8FC4\"/><polygon points=\"20.0,10.3 20.3,11.2 21.2,11.2 20.5,11.8 20.8,12.7 20.0,12.1 19.2,12.7 19.5,11.8 18.8,11.2 19.7,11.2\" fill=\"#1C8FC4\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77,
+        "y": 13.5,
+        "width": 151,
+        "size": 16,
+        "text": "HONDURAS",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 121,
+        "width": 18,
+        "height": 18,
+        "asset": "br-code"
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 254,
+        "y": 121,
+        "width": 36,
+        "height": 17,
+        "radius": 1,
+        "fill": "#D9DDE2",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "label-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 256,
+        "y": 126,
+        "width": 32,
+        "size": 7,
+        "text": "11/2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 298.6,
+        "height": 145.6,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 47.5,
+        "width": 283,
+        "size": 65,
+        "text": "HAB0482",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 124,
+        "width": 149,
+        "size": 14,
+        "text": "CENTROAMÉRICA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F52C0",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 57,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 232,
+        "y": 8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

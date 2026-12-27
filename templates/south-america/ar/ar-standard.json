@@ -1,0 +1,143 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ar-standard",
+  "names": {
+    "en": "Argentina",
+    "zh": "阿根廷"
+  },
+  "country": "AR",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "LL NNN LL",
+    "sample": "AG 482 KD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Argentina"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The emblem and flag are simplified original drawings. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated. The security background with its map is left out.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 391,
+        "height": 31.5,
+        "fill": "#0033A0"
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 7.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-emblem"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 25,
+        "width": 34,
+        "size": 4.6,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 14.5,
+        "width": 260,
+        "size": 12,
+        "text": "REPÚBLICA ARGENTINA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 361,
+        "y": 10,
+        "width": 28,
+        "height": 20,
+        "asset": "ar-flag"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 125,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 48.7,
+        "width": 368,
+        "size": 61.6,
+        "text": "AG 482 KD",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

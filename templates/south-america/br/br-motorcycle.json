@@ -1,0 +1,188 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "br-motorcycle",
+  "names": {
+    "en": "Brazil · Motorcycle",
+    "zh": "巴西 · 摩托车"
+  },
+  "country": "BR",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "NLNN",
+    "sample": "4B82",
+    "hint": {
+      "en": "3 letters above digit + letter + 2 digits",
+      "zh": "上排 3 位字母,下排数字 + 字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Mercosur",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Brazil"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The emblem and flag are simplified original drawings. The code is a decorative mark, not a readable QR code. Plate size, 53 mm characters, band, emblem and flag size follow Mercosur Resolution 33/2014; the split and the position of the rows are estimated from the older motorcycle plate.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 170,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 196,
+        "height": 30,
+        "fill": "#0033A0"
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 6,
+        "width": 25,
+        "height": 11.72,
+        "asset": "br-mercosur-emblem"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 20.5,
+        "width": 27,
+        "size": 3.8,
+        "text": "MERCOSUL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 11.5,
+        "width": 116,
+        "size": 10,
+        "text": "BRASIL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 169,
+        "y": 8,
+        "width": 23.8,
+        "height": 17,
+        "asset": "br-flag"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 196,
+        "height": 166,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 38,
+        "width": 14,
+        "height": 14,
+        "asset": "br-code"
+      },
+      {
+        "id": "br",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 147,
+        "width": 17,
+        "size": 10,
+        "text": "BR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 42.5,
+        "width": 146,
+        "size": 50,
+        "text": "RKT",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 105.5,
+        "width": 146,
+        "size": 50,
+        "text": "4B82",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}
