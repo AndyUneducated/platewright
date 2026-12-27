@@ -8,11 +8,11 @@
   },
   "country": "CV",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "1993-present",
   "serial": {
-    "pattern": "LL-NN-LL",
-    "sample": "ST-12-AB",
+    "pattern": "LL￼NN￼LL",
+    "sample": "ST￼12￼AB",
     "hint": {
       "en": "2-letter island code + 2 digits + 2 letters",
       "zh": "2 位岛屿代码 + 2 位数字 + 2 位字母"
@@ -21,9 +21,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cape_Verde",
     "https://www.matriculasdelmundo.com/en/cape-verde.html",
-    "https://www.matriculasdelmundo.com/en/africa.php"
+    "https://www.matriculasdelmundo.com/en/africa.php",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Kap_Verde)"
   ],
-  "notes": "White on black after the old Portuguese model. The blue strip with the flag is optional; switch the left band off to remove it. ST is Santiago. Gidole with a stroke stands in for the lettering, which owners may choose freely.",
+  "notes": "White on black after the old Portuguese model, with short square separators. The blue strip with the flag is optional; switch the left band off to remove it. ST is Santiago. The sources give no size; 520 x 110 mm is assumed. Gidole with a stroke stands in for the lettering, which owners may choose freely.",
   "design": {
     "plate": {
       "width": 520,
@@ -92,14 +93,22 @@
         "y": 19.5,
         "width": 444,
         "size": 72.0,
-        "text": "ST-12-AB",
+        "text": "ST￼12￼AB",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 6,
+        "letterSpacing": 8,
         "fit": "squeeze",
         "fill": "#FFFFFF",
         "stroke": "#FFFFFF",
-        "strokeWidth": 3.0
+        "strokeWidth": 3.0,
+        "inline": {
+          "asset": "square",
+          "width": 9,
+          "height": 9,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        }
       }
     ]
   }

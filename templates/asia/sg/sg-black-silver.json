@@ -1,0 +1,66 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sg-black-silver",
+  "names": {
+    "en": "Singapore · Black plate, silver lettering",
+    "zh": "新加坡 · 黑底银字牌"
+  },
+  "country": "SG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "SLL NNNN L",
+    "sample": "SKD 5127 J",
+    "letters": "BCDGHJKLMNPRTXYZ",
+    "hint": {
+      "en": "Prefix beginning with S + up to 4 digits + check letter. Check letter: last two prefix letters as A=1 to Z=26 (one letter: 0 first) and the number as 4 digits, times 9 4 5 4 3 2; add up, divide by 19; the remainder 0 to 18 picks from AZYXUTSRPMLKJHGEDCB.",
+      "zh": "S 开头的字头 + 最多 4 位数字 + 校验字母。校验字母：取字头最后两个字母（A=1 至 Z=26，只有一个字母时前面补 0）和补足 4 位的数字，依次乘以 9 4 5 4 3 2，相加后除以 19，余数 0 至 18 对应 AZYXUTSRPMLKJHGEDCB。"
+    }
+  },
+  "sources": [
+    "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/vehicle-types-and-registrations/car/standard_registration.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Singapore",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Singapore"
+  ],
+  "notes": "Overpass stands in for the Charles Wright style lettering; LTA prescribes no typeface. LTA gives characters 70 mm tall and 50 mm wide with 10 mm strokes, 10 mm between characters, 20 mm between letters and digits, and margins of 10 mm above and below and 20 mm at the sides. Eight full-width characters need slightly more than the 520 mm plate given by Wikipedia, so they are narrowed a little. LTA describes the black plate as white on black; older embossed plates in photographs show bare silver-grey letters, and this version follows them. The grey is approximate. The app cannot compute the check letter, so Random usually gives a wrong one; the sample is correct. The rule: turn the last two prefix letters into numbers (A = 1 to Z = 26, with a 0 first when there is only one), add the number padded to four digits, multiply the six values by 9, 4, 5, 4, 3 and 2, add the products and divide by 19; the remainder 0 to 18 picks a letter from AZYXUTSRPMLKJHGEDCB.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#121212"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.0,
+        "width": 492,
+        "size": 70,
+        "text": "SKD 5127 J",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C3C6C8",
+        "letterSpacing": 6,
+        "scaleX": 1.06,
+        "wordSpacing": -3
+      }
+    ]
+  }
+}

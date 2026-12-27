@@ -9,18 +9,21 @@
   "country": "MA",
   "category": "diplomatic",
   "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "era": "2022-present",
   "serial": {
-    "pattern": "NN-NN",
-    "sample": "12-34",
+    "pattern": "NNN-NN",
+    "sample": "123-20",
     "hint": {
-      "en": "Number + country of origin",
-      "zh": "编号 + 所属国家"
+      "en": "Up to 3 digits + country code; 20 is France",
+      "zh": "最多 3 位数字 + 国家代码；20 为法国"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
+    "https://www.matriculasdelmundo.com/en/morocco.html"
   ],
-  "notes": "Blue plate with CD and Maroc on the left and their Arabic equivalents on the right. The shade and the exact positions are estimated. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "notes": "Black on blue since 2022, with CD and MAROC on the left, their Arabic equivalents on the right and the year at the edge; consular vehicles use CC, heads of mission CMD. The layout follows a drawing and the shade is estimated. The size is that of ordinary plates. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
   "design": {
     "plate": {
       "width": 520,
@@ -37,7 +40,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#2456B8"
+        "fill": "#4C9FE3"
       },
       {
         "id": "border",
@@ -49,86 +52,149 @@
         "width": 514,
         "height": 104,
         "radius": 6,
-        "stroke": "#FFFFFF",
-        "strokeWidth": 2.2
+        "stroke": "#111111",
+        "strokeWidth": 2.4
       },
       {
         "id": "corps",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 16,
-        "width": 86,
-        "size": 46,
+        "x": 12,
+        "y": 14,
+        "width": 88,
+        "size": 36,
         "text": "CD",
         "font": "barlow-semi-condensed",
         "align": "middle",
-        "letterSpacing": 2,
+        "letterSpacing": 1,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#111111"
+      },
+      {
+        "id": "line-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 56,
+        "width": 102,
+        "height": 2.4,
+        "fill": "#111111"
       },
       {
         "id": "country",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 74,
-        "width": 86,
-        "size": 17,
+        "x": 12,
+        "y": 68,
+        "width": 88,
+        "size": 27,
         "text": "MAROC",
         "font": "barlow-semi-condensed",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 106,
+        "y": 4,
+        "width": 2.4,
+        "height": 102,
+        "fill": "#111111"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 114,
+        "x": 118,
         "y": 18,
-        "width": 280,
+        "width": 252,
         "size": 75,
-        "text": "12-34",
+        "text": "123-20",
         "font": "barlow-semi-condensed",
         "align": "middle",
-        "letterSpacing": 6,
+        "letterSpacing": 3,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 380,
+        "y": 4,
+        "width": 2.4,
+        "height": 102,
+        "fill": "#111111"
       },
       {
         "id": "corps-ar",
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 410,
-        "y": 16,
-        "width": 94,
-        "size": 36,
+        "x": 388,
+        "y": 14,
+        "width": 92,
+        "size": 32,
         "text": "هـ د",
         "font": "noto-sans-arabic",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#111111"
+      },
+      {
+        "id": "line-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 382,
+        "y": 56,
+        "width": 108,
+        "height": 2.4,
+        "fill": "#111111"
       },
       {
         "id": "country-ar",
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 410,
+        "x": 388,
         "y": 68,
-        "width": 94,
-        "size": 20,
+        "width": 92,
+        "size": 24,
         "text": "المغرب",
         "font": "noto-sans-arabic",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 455,
+        "y": 45,
+        "width": 96,
+        "size": 20,
+        "text": "2026",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "rotation": 90
       }
     ]
   }

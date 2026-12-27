@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sg-motorcycle-rear",
+  "names": {
+    "en": "Singapore · Motorcycle, reflective rear",
+    "zh": "新加坡 · 摩托车反光后牌"
+  },
+  "country": "SG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "FBL NNNN L",
+    "sample": "FBM 4827 M",
+    "letters": "BCDGHJKLMNPRTXYZ",
+    "hint": {
+      "en": "F and a letter or F and two letters + up to 4 digits + check letter. Check letter: last two prefix letters as A=1 to Z=26 (one letter: 0 first) and the number as 4 digits, times 9 4 5 4 3 2; add up, divide by 19; the remainder 0 to 18 picks from AZYXUTSRPMLKJHGEDCB.",
+      "zh": "F 加一个或两个字母 + 最多 4 位数字 + 校验字母。校验字母：取字头最后两个字母（A=1 至 Z=26，只有一个字母时前面补 0）和补足 4 位的数字，依次乘以 9 4 5 4 3 2，相加后除以 19，余数 0 至 18 对应 AZYXUTSRPMLKJHGEDCB。"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "FBL",
+        "sample": "FBM",
+        "label": {
+          "en": "Prefix",
+          "zh": "字头"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN L",
+        "sample": "4827 M",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/vehicle-types-and-registrations/car/standard_registration.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Singapore",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Singapore"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering; LTA prescribes no typeface. LTA gives motorcycle rear characters 50 mm tall and 30 mm wide with 5 mm strokes, 10 mm gaps, 20 mm between letters and digits, and 10 mm margins; the plate size of 220 x 130 mm is computed from them for two rows and agrees with the proportions of a photographed plate. The strokes are heavier than prescribed. The bolts follow the photograph. No plate size is published. The app cannot compute the check letter, so Random usually gives a wrong one; the sample is correct. The rule: turn the last two prefix letters into numbers (A = 1 to Z = 26, with a 0 first when there is only one), add the number padded to four digits, multiply the six values by 9, 4, 5, 4, 3 and 2, add the products and divide by 19; the remainder 0 to 18 picks a letter from AZYXUTSRPMLKJHGEDCB.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 130,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 130,
+        "fill": "#F5E02E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 126,
+        "radius": 6,
+        "stroke": "#141414",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 10,
+        "width": 192,
+        "size": 50,
+        "text": "FBM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 70,
+        "width": 200,
+        "size": 50,
+        "text": "4827 M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 27.5,
+        "y": 62.5,
+        "width": 5,
+        "height": 5
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 187.5,
+        "y": 62.5,
+        "width": 5,
+        "height": 5
+      }
+    ]
+  }
+}

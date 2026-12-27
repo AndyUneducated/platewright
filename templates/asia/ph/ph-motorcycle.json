@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ph-motorcycle",
+  "names": {
+    "en": "Philippines · Motorcycle",
+    "zh": "菲律宾 · 摩托车"
+  },
+  "country": "PH",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "NNNLLL",
+    "sample": "482NBC",
+    "hint": {
+      "en": "3 digits + 3 letters, or another mix of 6 characters. The leftmost letter gives the region. First letter: A I Ilocos, B Cagayan Valley, C R W Central Luzon, D O Calabarzon, E Bicol, F Western Visayas, G Central Visayas, H Eastern Visayas, J Zamboanga, K Northern Mindanao, L Davao, M Soccsksargen, N P Q T U X Metro Manila, S government, V Mimaropa, Y Cordillera, Z Caraga",
+      "zh": "3 位数字 + 3 位字母，或其他 6 位组合。最左边的字母表示地区。首字母：A I 伊罗戈斯，B 卡加延河谷，C R W 中吕宋，D O 甲拉巴松，E 比科尔，F 西米沙鄢，G 中米沙鄢，H 东米沙鄢，J 三宝颜，K 北棉兰老，L 达沃，M 南哥苏库萨将，N P Q T U X 马尼拉大都会，S 政府，V 民马罗巴，Y 科迪勒拉，Z 卡拉加"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Philippines",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Philippines"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Size from Wikipedia, which cites transport office memoranda that could not be opened; heights and positions are measured from the illustrations and photographs there. The QR code is a dummy pattern. Metro Manila has no coloured strips. Elsewhere two strips at the top or bottom show the region; both pairs are included as hidden layers, in the purple of Calabarzon (top) and the orange of Central Visayas (bottom). Others: pink, green, gray, blue, red and brown.",
+  "design": {
+    "plate": {
+      "width": 235,
+      "height": 135,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 235,
+        "height": 135,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "strip-top-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": false,
+        "x": 3,
+        "y": 3,
+        "width": 95,
+        "height": 30,
+        "fill": "#2B0A8C"
+      },
+      {
+        "id": "strip-top-right",
+        "role": "band-left",
+        "type": "rect",
+        "visible": false,
+        "x": 134,
+        "y": 3,
+        "width": 98,
+        "height": 30,
+        "fill": "#2B0A8C"
+      },
+      {
+        "id": "strip-bottom-left",
+        "role": "band-right",
+        "type": "rect",
+        "visible": false,
+        "x": 3,
+        "y": 102,
+        "width": 95,
+        "height": 30,
+        "fill": "#D1571F"
+      },
+      {
+        "id": "strip-bottom-right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": false,
+        "x": 134,
+        "y": 102,
+        "width": 98,
+        "height": 30,
+        "fill": "#D1571F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 229,
+        "height": 129,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 36.5,
+        "width": 217,
+        "size": 58,
+        "text": "482NBC",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3,
+        "scaleX": 1.08,
+        "stroke": "#141414",
+        "strokeWidth": 5
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "asset",
+        "asset": "mx-qr",
+        "visible": true,
+        "x": 108,
+        "y": 9,
+        "width": 17,
+        "height": 17,
+        "colors": {
+          "fill": "#55585C",
+          "field": "#FCFCFB"
+        }
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 45,
+        "y": 13.5,
+        "width": 14,
+        "height": 5.6,
+        "colors": {
+          "rim": "#8A8F96",
+          "hole": "#EDEFF1"
+        }
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 169,
+        "y": 13.5,
+        "width": 14,
+        "height": 5.6,
+        "colors": {
+          "rim": "#8A8F96",
+          "hole": "#EDEFF1"
+        }
+      }
+    ]
+  }
+}

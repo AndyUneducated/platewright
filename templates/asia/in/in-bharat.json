@@ -10,24 +10,26 @@
   "category": "passenger",
   "fidelity": "faithful",
   "era": "2021-present",
+  "verified": "2026-12-27",
   "serial": {
     "pattern": "NN B\\H NNNN LL",
     "sample": "21 BH 2345 AA",
     "hint": {
-      "en": "Year + BH + 4 digits + 1 or 2 letters",
-      "zh": "年份 + BH + 4 位数字 + 1 至 2 位字母"
+      "en": "Year of registration + BH + 4 digits + 1 or 2 letters (no I or O)",
+      "zh": "登记年份 + BH + 4 位数字 + 1 至 2 位字母（不用 I 和 O）"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
     "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
   ],
-  "notes": "Barlow Condensed stands in for the embossed lettering of the rule. Size from Wikipedia; the 65 mm character height, the 20 mm hologram and all positions are measured from photographs. The Ashoka Chakra hologram is an original drawing, the laser number a dummy, and the pattern of the hot-stamped film is left out. ",
+  "notes": "Barlow Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules give the plate size, the 65 mm character height, 10 mm strokes and gaps, the embossed border, the rounding of about 10 mm, a 20 mm chakra hologram at the top left, IND at a quarter of the character height at the left centre and a 5 mm laser number at the bottom left; exact positions are measured from photographs. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out.",
   "design": {
     "plate": {
       "width": 500,
       "height": 120,
-      "cornerRadius": 9
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -59,37 +61,40 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 18,
-        "y": 16,
+        "x": 22,
+        "y": 14,
         "width": 20,
         "height": 20,
-        "asset": "in-chakra"
+        "asset": "in-chakra",
+        "colors": {
+          "line": "#2F5FA8"
+        }
       },
       {
         "id": "ind",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 10,
-        "y": 46.0,
-        "width": 46,
-        "size": 13.5,
+        "x": 9,
+        "y": 48,
+        "width": 48,
+        "size": 16,
         "text": "IND",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#2B3FA8",
-        "letterSpacing": 1.5
+        "letterSpacing": 1
       },
       {
         "id": "laser-number",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 11,
-        "y": 68.0,
-        "width": 42,
-        "size": 4.4,
+        "x": 10,
+        "y": 98,
+        "width": 52,
+        "size": 5,
         "text": "AA 000000000",
         "font": "barlow-condensed",
         "align": "middle",
@@ -102,7 +107,7 @@
         "type": "text",
         "visible": true,
         "x": 62,
-        "y": 29.0,
+        "y": 27.5,
         "width": 424,
         "size": 65,
         "text": "21 BH 2345 AA",

@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-military",
+  "names": {
+    "en": "India · Armed forces",
+    "zh": "印度 · 军队"
+  },
+  "country": "IN",
+  "category": "military",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "￼NNL NNNNNN L",
+    "sample": "￼02B 084821 H",
+    "hint": {
+      "en": "Broad arrow + year + class letter (B: light vehicle) + 6 digits + check letter",
+      "zh": "宽箭头 + 年份 + 车型字母（B 为轻型车）+ 6 位数字 + 校验字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering; many army plates are painted by hand. No size is published in the sources: 500 x 120 mm is assumed, and layout is measured from a photograph. The check letter is not computed. The arrow is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#101010"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 8,
+        "stroke": "#F4F4F4",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 27.5,
+        "width": 464,
+        "size": 65,
+        "text": "￼02B 084821 H",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "letterSpacing": 5,
+        "inline": {
+          "asset": "in-broad-arrow",
+          "width": 26,
+          "height": 65,
+          "colors": {
+            "fill": "#F4F4F4"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 156.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 358.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

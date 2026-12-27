@@ -1,0 +1,64 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-sarawak",
+  "names": {
+    "en": "Malaysia · Sarawak",
+    "zh": "马来西亚 · 砂拉越"
+  },
+  "country": "MY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "QAB NNNN L",
+    "sample": "QAB 4827 P",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXY",
+    "hint": {
+      "en": "Q + division letter + up to 1 series letter + up to 4 digits + sometimes a suffix letter. Division: A and K Kuching, B Sri Aman and Betong, C Samarahan and Serian, D and T Bintulu, E and S Sibu and Mukah, F and R Sarikei, L Limbang, M Miri, P Kapit",
+      "zh": "Q + 省份字母 + 最多 1 位系列字母 + 最多 4 位数字 + 有时带后缀字母。省份：A 和 K 古晋，B 斯里阿曼和木中，C 三马拉汉和西连，D 和 T 民都鲁，E 和 S 诗巫和沐胶，F 和 R 泗里街，L 林梦，M 美里，P 加帛"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the factory lettering, which is not standardised. Two Malaysian guides to the road transport department's rules give characters 70 mm tall and 40 mm wide with 10 mm strokes, 10 mm between characters and 20 mm between letters and digits. The plate size is not prescribed: 520 x 110 mm is a common frame size and an assumption.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#121212"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20.0,
+        "width": 480,
+        "size": 70,
+        "text": "QAB 4827 P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

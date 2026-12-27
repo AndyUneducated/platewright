@@ -1,0 +1,96 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-un",
+  "names": {
+    "en": "India · United Nations",
+    "zh": "印度 · 联合国"
+  },
+  "country": "IN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN U\\N NN",
+    "sample": "14 UN 32",
+    "hint": {
+      "en": "Organisation number + UN + up to 4 digits",
+      "zh": "机构编号 + UN + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. No size is published for these plates: that of the ordinary plate is assumed; the blue, heights and positions are measured from a photograph of an older plate without hologram.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#2C8BE0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 8,
+        "stroke": "#F4F8FC",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 26.0,
+        "width": 420,
+        "size": 68,
+        "text": "14 UN 32",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 16
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 146.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 346.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

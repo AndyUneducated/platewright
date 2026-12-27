@@ -9,19 +9,20 @@
   "country": "SD",
   "category": "passenger",
   "fidelity": "likeness",
+  "verified": "2026-12-27",
   "era": "2009-present",
   "serial": {
     "pattern": "",
-    "sample": "KH 12345 خ ١٢٣٤٥",
+    "sample": "7KH 12345 خ ٧ ١٢٣٤٥",
     "hint": {
-      "en": "State code + 5 digits, in Arabic and Latin",
-      "zh": "州代码 + 5 位数字，阿拉伯文与拉丁文对照"
+      "en": "Series digit and state code + up to 5 digits, in Latin and Arabic",
+      "zh": "序号数字和州代码 + 最多 5 位数字，拉丁文与阿拉伯文对照"
     },
     "segments": [
       {
         "layer": "state",
         "pattern": "",
-        "sample": "KH",
+        "sample": "7KH",
         "label": {
           "en": "Code",
           "zh": "代码"
@@ -39,7 +40,7 @@
       {
         "layer": "state-ar",
         "pattern": "",
-        "sample": "خ",
+        "sample": "خ ٧",
         "label": {
           "en": "Arabic code",
           "zh": "阿拉伯文代码"
@@ -61,7 +62,7 @@
     "https://www.matriculasdelmundo.com/en/sudan.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "Private vehicle, black on white. 320 x 160 mm; خ / KH is Khartoum. A one-digit prefix before the state code, mentioned by Wikipedia, is left out. The internal proportions are estimated and the grey bar carries no lettering here. Noto Sans and Noto Sans Arabic stand in for the lettering. The number is written in two scripts, so there is no Random button: change both by hand.",
+  "notes": "Private vehicle, black on white. 320 x 160 mm; خ / KH is Khartoum, preceded by a series digit. The vertical inscription reads Republic of the Sudan. The internal proportions follow a drawing. Noto Sans and Noto Sans Arabic stand in for the lettering. The same number is written in two scripts, so there is no Random button: change both by hand.",
   "design": {
     "plate": {
       "width": 320,
@@ -147,6 +148,23 @@
         "fill": "#B9BDC1"
       },
       {
+        "id": "republic",
+        "role": "border",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 98.5,
+        "width": 104,
+        "size": 7,
+        "text": "جمهورية السودان",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#5B6168",
+        "rotation": 90
+      },
+      {
         "id": "state-ar",
         "role": "serial-2",
         "type": "text",
@@ -154,8 +172,8 @@
         "x": 16,
         "y": 58,
         "width": 82,
-        "size": 30,
-        "text": "خ",
+        "size": 32,
+        "text": "خ ٧",
         "font": "noto-sans-arabic",
         "align": "middle",
         "fit": "squeeze",
@@ -167,10 +185,10 @@
         "type": "text",
         "visible": true,
         "x": 14,
-        "y": 108,
+        "y": 111,
         "width": 86,
-        "size": 38,
-        "text": "KH",
+        "size": 33,
+        "text": "7KH",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",

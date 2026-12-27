@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "vn-international",
+  "names": {
+    "en": "Vietnam · International organisation",
+    "zh": "越南 · 国际组织"
+  },
+  "country": "VN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "NN-NNN QT -NN",
+    "sample": "80-547 QT -45",
+    "hint": {
+      "en": "Region (80 for Hanoi) + 3-digit organisation code + QT + 2 digits",
+      "zh": "地区代码（80 为河内）+ 3 位组织代码 + QT + 2 位编号"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "80-547",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "status",
+        "pattern": "QT",
+        "sample": "QT",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "-NN",
+        "sample": "-45"
+      }
+    ]
+  },
+  "sources": [
+    "https://lsvn.vn/quy-dinh-ve-bien-so-xe-tu-ngay-01-01-2025-a150959.html",
+    "https://hoatieu.vn/phap-luat/bieu-mau-thong-tu-58-2020-bca-202550",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Vietnam",
+    "https://vnexpress.net/8-loai-bien-so-xe-4767840.html",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_plate_of_Vietnam.jpg"
+  ],
+  "notes": "Barlow Condensed stands in for the police typeface. The plate size of 520 x 110 mm follows Circular 79/2024 as summarised by the Vietnam Lawyer Journal. The annex to Circular 58/2020 gives characters 63 mm tall. Red code and black numbers follow the circular and a photograph. The stamp is left out. Number 01 carries a red line, which is not drawn.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513.0,
+        "height": 103.0,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 23.5,
+        "width": 232,
+        "size": 63,
+        "text": "80-547",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      },
+      {
+        "id": "dash-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 23.5,
+        "width": 24,
+        "size": 63,
+        "text": "-",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0
+      },
+      {
+        "id": "status",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 278,
+        "y": 23.5,
+        "width": 88,
+        "size": 63,
+        "text": "QT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E02B20",
+        "letterSpacing": 4
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 370,
+        "y": 23.5,
+        "width": 130,
+        "size": 63,
+        "text": "-45",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

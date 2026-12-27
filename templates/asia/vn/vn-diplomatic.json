@@ -9,12 +9,13 @@
   "country": "VN",
   "category": "diplomatic",
   "fidelity": "likeness",
+  "verified": "2026-12-27",
   "serial": {
-    "pattern": "",
+    "pattern": "NN-NNN \\NG -NN",
     "sample": "80-123 NG -45",
     "hint": {
-      "en": "Province + country code; NG and the number are separate",
-      "zh": "省份代码 + 国家代码；NG 和编号可分别修改"
+      "en": "Region (80 for Hanoi) + 3-digit country code + NG + 2 digits; 01 is the head of mission",
+      "zh": "地区代码（80 为河内）+ 3 位国家代码 + NG + 2 位编号；01 为使团长"
     },
     "segments": [
       {
@@ -28,7 +29,7 @@
       },
       {
         "layer": "status",
-        "pattern": "",
+        "pattern": "\\NG",
         "sample": "NG",
         "label": {
           "en": "Class",
@@ -43,9 +44,14 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+    "https://lsvn.vn/quy-dinh-ve-bien-so-xe-tu-ngay-01-01-2025-a150959.html",
+    "https://hoatieu.vn/phap-luat/bieu-mau-thong-tu-58-2020-bca-202550",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Vietnam",
+    "https://vnexpress.net/8-loai-bien-so-xe-4767840.html",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_plate_of_Vietnam.jpg"
   ],
-  "notes": "Barlow Semi Condensed stands in for the police typeface. Sizes are those drawn in the 2020 template on Wikipedia; heights and positions are measured from it. The police stamp is a plain ring. Layout follows the format 80-123-NG-45 on Wikipedia and an illustration of the similar QT plate.",
+  "notes": "Barlow Condensed stands in for the police typeface. The plate size of 520 x 110 mm follows Circular 79/2024 as summarised by the Vietnam Lawyer Journal. The annex to Circular 58/2020 gives characters 63 mm tall. Red code and black numbers follow the circular and a photograph. The stamp is left out. Number 01 carries a red line, which is not drawn.",
   "design": {
     "plate": {
       "width": 520,
@@ -83,9 +89,9 @@
         "type": "text",
         "visible": true,
         "x": 18,
-        "y": 21.0,
+        "y": 23.5,
         "width": 232,
-        "size": 68,
+        "size": 63,
         "text": "80-123",
         "font": "barlow-condensed",
         "align": "end",
@@ -99,14 +105,15 @@
         "type": "text",
         "visible": true,
         "x": 252,
-        "y": 21.0,
+        "y": 23.5,
         "width": 24,
-        "size": 68,
+        "size": 63,
         "text": "-",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#141414"
+        "fill": "#141414",
+        "letterSpacing": 0
       },
       {
         "id": "status",
@@ -114,9 +121,9 @@
         "type": "text",
         "visible": true,
         "x": 278,
-        "y": 21.0,
+        "y": 23.5,
         "width": 88,
-        "size": 68,
+        "size": 63,
         "text": "NG",
         "font": "barlow-condensed",
         "align": "middle",
@@ -130,9 +137,9 @@
         "type": "text",
         "visible": true,
         "x": 370,
-        "y": 21.0,
+        "y": 23.5,
         "width": 130,
-        "size": 68,
+        "size": 63,
         "text": "-45",
         "font": "barlow-condensed",
         "align": "start",

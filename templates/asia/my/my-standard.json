@@ -10,17 +10,41 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "LLL NNNN",
+    "pattern": "VLL NNNN",
     "sample": "VKL 4827",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXY",
     "hint": {
-      "en": "Up to 3 letters + up to 4 digits",
-      "zh": "最多 3 位字母 + 最多 4 位数字"
-    }
+      "en": "Up to 3 letters + up to 4 digits. First letter: A Perak, B Selangor, C Pahang, D Kelantan, F Putrajaya, J Johor, K Kedah, KV Langkawi, L Labuan, M Malacca, N Negeri Sembilan, P Penang, R Perlis, T Terengganu, V and W Kuala Lumpur",
+      "zh": "最多 3 位字母 + 最多 4 位数字。首字母：A 霹雳，B 雪兰莪，C 彭亨，D 吉兰丹，F 布城，J 柔佛，K 吉打，KV 浮罗交怡，L 纳闽，M 马六甲，N 森美兰，P 槟城，R 玻璃市，T 登嘉楼，V 和 W 吉隆坡"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "VLL",
+        "sample": "VKL",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
   ],
-  "notes": "Overpass stands in for the factory lettering, which is not standardised. Plate size varies in practice; 520 x 110 mm is a common frame size and an assumption, and so is the 70 mm character height. ",
+  "notes": "Barlow Semi Condensed stands in for the factory lettering, which is not standardised. Two Malaysian guides to the road transport department's rules give characters 70 mm tall and 40 mm wide with 10 mm strokes, 10 mm between characters and 20 mm between letters and digits. The plate size is not prescribed: 520 x 110 mm is a common frame size and an assumption.",
   "design": {
     "plate": {
       "width": 520,
@@ -40,33 +64,36 @@
         "fill": "#121212"
       },
       {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 513.0,
-        "height": 103.0,
-        "radius": 7,
-        "stroke": "#F5F5F5",
-        "strokeWidth": 1.6
+        "x": 20,
+        "y": 20,
+        "width": 206,
+        "size": 70,
+        "text": "VKL",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 32,
-        "y": 20.0,
-        "width": 456,
+        "x": 246,
+        "y": 20,
+        "width": 250,
         "size": 70,
-        "text": "VKL 4827",
-        "font": "overpass",
-        "align": "middle",
+        "text": "4827",
+        "font": "barlow-semi-condensed",
+        "align": "start",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 9
+        "letterSpacing": 6
       }
     ]
   }

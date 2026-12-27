@@ -1,0 +1,144 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-vintage",
+  "names": {
+    "en": "India · Vintage (VA) series",
+    "zh": "印度 · 古董车（VA）系列"
+  },
+  "country": "IN",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "M\\H VA LL NNNN",
+    "sample": "MH VA AA 0123",
+    "hint": {
+      "en": "State code + VA + 2 letters + 4 digits",
+      "zh": "邦代码 + VA + 2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Barlow Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules give the plate size, the 65 mm character height, 10 mm strokes and gaps, the embossed border, the rounding of about 10 mm, a 20 mm chakra hologram at the top left, IND at a quarter of the character height at the left centre and a 5 mm laser number at the bottom left; exact positions are measured from photographs. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out. For vehicles more than 50 years old; some states use one series letter.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 22,
+        "y": 14,
+        "width": 20,
+        "height": 20,
+        "asset": "in-chakra",
+        "colors": {
+          "line": "#2F5FA8"
+        }
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 48,
+        "width": 48,
+        "size": 16,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 1
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 98,
+        "width": 52,
+        "size": 5,
+        "text": "AA 000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 27.5,
+        "width": 424,
+        "size": 65,
+        "text": "MH VA AA 0123",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 156.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 358.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

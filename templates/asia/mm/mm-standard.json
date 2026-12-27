@@ -10,19 +10,20 @@
   "category": "passenger",
   "fidelity": "faithful",
   "era": "2021-present",
+  "verified": "2026-12-27",
   "serial": {
     "pattern": "NL-NNNN",
     "sample": "1P-3574",
     "hint": {
-      "en": "2 characters + 4 digits; region and model are separate",
-      "zh": "2 位字符 + 4 位数字；地区和车型可分别修改"
+      "en": "Region and township above, 2 characters + 4 digits, make and model below. Regions: AYY BGO CHN KCN KYH KYN MDY MGY MON NPW RKE SGG SHN TNI YGN",
+      "zh": "上行为省邦和镇区，中间为 2 位字符 + 4 位数字，下行为厂牌型号。省邦：AYY BGO CHN KCN KYH KYN MDY MGY MON NPW RKE SGG SHN TNI YGN"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Myanmar",
     "https://commons.wikimedia.org/wiki/Category:License_plates_of_Myanmar"
   ],
-  "notes": "Barlow Semi Condensed stands in for the sans-serif lettering. Size from Wikipedia; heights and positions are measured from the illustrations there. The QR code is a dummy pattern. The bottom line shows the make and model of the vehicle.",
+  "notes": "Gidole with a stroke stands in for the lettering, which resembles DIN on photographed plates. Size from Wikipedia; heights and positions are measured from the illustrations there. The QR code is a dummy pattern, and the tiny letters RTA under the dash are left out. The bottom line shows the make and model of the vehicle.",
   "design": {
     "plate": {
       "width": 358,
@@ -64,11 +65,13 @@
         "width": 178,
         "size": 23,
         "text": "YGN-38",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 2
+        "letterSpacing": 2,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.4
       },
       {
         "id": "qr",
@@ -91,15 +94,17 @@
         "type": "text",
         "visible": true,
         "x": 20,
-        "y": 48.0,
+        "y": 50,
         "width": 318,
-        "size": 76,
+        "size": 70,
         "text": "1P-3574",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 4
+        "letterSpacing": 4,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.4
       },
       {
         "id": "model",
@@ -111,11 +116,13 @@
         "width": 238,
         "size": 16,
         "text": "HONDA FIT",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 1
+        "letterSpacing": 1,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.4
       }
     ]
   }

@@ -21,9 +21,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sierra_Leone",
     "https://www.matriculasdelmundo.com/en/sierra-leone.html",
-    "https://www.matriculasdelmundo.com/en/africa.php"
+    "https://www.matriculasdelmundo.com/en/africa.php",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Sierra_Leone)"
   ],
-  "notes": "Commercial vehicle with a red COM field. The flag is on the left and the vehicle class is written vertically on the right, as on the 2025 design. The code pattern is decorative and exact positions are estimated. Share Tech with a stroke stands in for the FE-Schrift dies.",
+  "notes": "Commercial vehicle: red field with COM. The flag is on the left and the vehicle class is written downwards in white in the field on the right, as on the 2025 design. The size is not given in the sources; 520 x 110 mm is assumed. The code pattern is decorative and exact positions are estimated. Share Tech with a stroke stands in for the FE-Schrift dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -54,6 +55,17 @@
         "radius": 6,
         "stroke": "#111111",
         "strokeWidth": 2.2
+      },
+      {
+        "id": "class-field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 468,
+        "y": 3,
+        "width": 49,
+        "height": 104,
+        "fill": "#D3262C"
       },
       {
         "id": "flag",
@@ -96,7 +108,7 @@
         "visible": true,
         "x": 66,
         "y": 19.55,
-        "width": 388,
+        "width": 394,
         "size": 70.9,
         "scaleX": 1.08,
         "text": "ABC 123",
@@ -109,22 +121,11 @@
         "strokeWidth": 3.1
       },
       {
-        "id": "divider",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 462,
-        "y": 3,
-        "width": 1.6,
-        "height": 104,
-        "fill": "#111111"
-      },
-      {
         "id": "class",
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 440,
+        "x": 440.5,
         "y": 43,
         "width": 104,
         "size": 24,
@@ -133,7 +134,7 @@
         "align": "middle",
         "letterSpacing": 4,
         "fit": "squeeze",
-        "fill": "#C4252B",
+        "fill": "#FFFFFF",
         "rotation": 90
       }
     ]

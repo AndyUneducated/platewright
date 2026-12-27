@@ -1,0 +1,90 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ma-police",
+  "names": {
+    "en": "Morocco · Police",
+    "zh": "摩洛哥 · 警察"
+  },
+  "country": "MA",
+  "category": "police",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "123456",
+    "hint": {
+      "en": "6 digits + ش",
+      "zh": "6 位数字 + ش"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_marocaine",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Marokko)"
+  ],
+  "notes": "Police vehicle, 520 x 110 mm: white digits on black, then ش (for الشرطة, police) in red on a white field. The layout follows a drawing. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 316,
+        "size": 75,
+        "text": "123456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 350,
+        "y": 8,
+        "width": 162,
+        "height": 94,
+        "radius": 4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 360,
+        "y": 30,
+        "width": 142,
+        "size": 42,
+        "text": "ش",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C4252B"
+      }
+    ]
+  }
+}

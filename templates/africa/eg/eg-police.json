@@ -1,0 +1,218 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "eg-police",
+  "names": {
+    "en": "Egypt · Police",
+    "zh": "埃及 · 警察"
+  },
+  "country": "EG",
+  "category": "police",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "NNNN NN L",
+    "sample": "١٢٣٤ ٦٣ س",
+    "letters": "أبجدرسصطعفقلمنهوى",
+    "hint": {
+      "en": "4 digits | 2 digits + letter",
+      "zh": "4 位数字 | 2 位数字 + 字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "١٢٣٤",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "digits-2",
+        "pattern": "NN",
+        "sample": "٦٣",
+        "label": {
+          "en": "Second number",
+          "zh": "第二组号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "L",
+        "sample": "س",
+        "label": {
+          "en": "Letter",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Egypt",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ägypten)",
+    "https://commons.wikimedia.org/wiki/File:Egypt_-_License_Plate_-_Police.png"
+  ],
+  "notes": "Police vehicle: dark blue band with POLICE and الشرطة in white instead of the country name. The layout follows a drawing. 350 x 170 mm; the character heights are estimated. Noto Sans Arabic and Noto Sans stand in for the official lettering.",
+  "design": {
+    "plate": {
+      "width": 350,
+      "height": 170,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 50,
+        "fill": "#263C8C"
+      },
+      {
+        "id": "egypt-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 14,
+        "width": 140,
+        "size": 24,
+        "text": "POLICE",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "egypt-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 12,
+        "width": 140,
+        "size": 23,
+        "text": "الشرطة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 168,
+        "y": 50,
+        "width": 14,
+        "height": 117,
+        "fill": "#B9BDC1"
+      },
+      {
+        "id": "ministry",
+        "role": "border",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 105,
+        "width": 106,
+        "size": 6.5,
+        "text": "وزارة الداخلية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A4F55",
+        "rotation": 90
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 49,
+        "width": 342,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 342,
+        "height": 162,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 78,
+        "width": 140,
+        "size": 56,
+        "text": "١٢٣٤",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "digits-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 190,
+        "y": 78,
+        "width": 82,
+        "size": 56,
+        "text": "٦٣",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 276,
+        "y": 82,
+        "width": 62,
+        "size": 46,
+        "text": "س",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

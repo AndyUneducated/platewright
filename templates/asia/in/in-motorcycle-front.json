@@ -1,0 +1,209 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-motorcycle-front",
+  "names": {
+    "en": "India · Two-wheeler, front",
+    "zh": "印度 · 两轮车前牌"
+  },
+  "country": "IN",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "M\\H NN LL NNNN",
+    "sample": "MH 12 AB 0123",
+    "hint": {
+      "en": "State code + 2-digit RTO number + 1 to 3 series letters + 4 digits. State codes: AN AP AR AS BR CG CH DD DL GA GJ HP HR JH JK KA KL LA LD MH ML MN MP MZ NL OD PB PY RJ SK TG TN TR UK UP WB",
+      "zh": "邦代码 + 2 位交通局编号 + 1 至 3 位系列字母 + 4 位数字。邦代码：AN AP AR AS BR CG CH DD DL GA GJ HP HR JH JK KA KL LA LD MH ML MN MP MZ NL OD PB PY RJ SK TG TN TR UK UP WB"
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "M\\H",
+        "sample": "MH",
+        "label": {
+          "en": "State",
+          "zh": "邦"
+        }
+      },
+      {
+        "layer": "rto",
+        "pattern": "NN",
+        "sample": "12",
+        "label": {
+          "en": "RTO number",
+          "zh": "交通局编号"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India",
+    "https://commons.wikimedia.org/wiki/File:DL_TWO_WHEEL.jpg"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules permit 285 x 45 mm on the front of motorcycles, with characters 30 mm tall, 5 mm strokes and 5 mm gaps. The hologram is smaller than the prescribed 20 mm to fit above IND, as on a photographed plate from Delhi. Positions are estimated.",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 45,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 45,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 281,
+        "height": 41,
+        "radius": 5,
+        "stroke": "#141414",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "in-chakra",
+        "visible": true,
+        "x": 8,
+        "y": 6,
+        "width": 13,
+        "height": 13,
+        "colors": {
+          "line": "#2F5FA8"
+        }
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 21.5,
+        "width": 20,
+        "size": 7.5,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 35,
+        "width": 32,
+        "size": 3.4,
+        "text": "AA 000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 7.5,
+        "width": 46,
+        "size": 30,
+        "text": "MH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "rto",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 7.5,
+        "width": 38,
+        "size": 30,
+        "text": "12",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 7.5,
+        "width": 46,
+        "size": 30,
+        "text": "AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 7.5,
+        "width": 84,
+        "size": 30,
+        "text": "0123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3.5
+      }
+    ]
+  }
+}

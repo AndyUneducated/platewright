@@ -10,13 +10,14 @@
   "category": "passenger",
   "fidelity": "faithful",
   "era": "2001-present",
+  "verified": "2026-12-27",
   "serial": {
     "pattern": "NNNN УБL",
     "sample": "1234 УБА",
-    "letters": "АБВГДЗИКЛМНОПРСТУХЦЧ",
+    "letters": "АБВГДЕЗКМНОӨРСТУҮХЭ",
     "hint": {
-      "en": "4 digits; the 3 Cyrillic letters are a separate field (УБ Ulaanbaatar)",
-      "zh": "4 位数字；3 个西里尔字母为单独字段（УБ 为乌兰巴托）"
+      "en": "4 digits + 3 Cyrillic letters, the first two for the province: УБ УН УА УЕ УК Ulaanbaatar, АР Arkhangai, БӨ Bayan-Ölgii, БУ Bulgan, БХ Bayankhongor, ГА Govi-Altai, ГС Govisümber, ДА Darkhan-Uul, ДГ Dornogovi, ДО Dornod, ДУ Dundgovi, ЗА Zavkhan, ОР Orkhon, ӨВ Övörkhangai, ӨМ Ömnögovi, СҮ Sükhbaatar, СЭ Selenge, ТӨ Töv, УВ Uvs, ХО Khovd, ХӨ Khövsgöl, ХЭ Khentii",
+      "zh": "4 位数字 + 3 位西里尔字母，前两位表示地区：УБ УН УА УЕ УК 乌兰巴托，АР 后杭爱，БӨ 巴彦乌列盖，БУ 布尔干，БХ 巴彦洪戈尔，ГА 戈壁阿尔泰，ГС 戈壁苏木贝尔，ДА 达尔汗乌勒，ДГ 东戈壁，ДО 东方，ДУ 中戈壁，ЗА 扎布汗，ОР 鄂尔浑，ӨВ 前杭爱，ӨМ 南戈壁，СҮ 苏赫巴托尔，СЭ 色楞格，ТӨ 中央，УВ 乌布苏，ХО 科布多，ХӨ 库苏古尔，ХЭ 肯特"
     },
     "segments": [
       {
@@ -41,9 +42,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mongolia",
-    "https://matriculasdelmundo.com/en/mongolia.html"
+    "https://matriculasdelmundo.com/en/mongolia.html",
+    "https://openvan.camp/en/license-plates/mongolia",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Mongolia"
   ],
-  "notes": "Overpass stands in for the Roboto and DIN 1451 lettering of the real plates. The Soyombo is an original simplified drawing. Character heights are estimated.",
+  "notes": "Gidole with a stroke stands in for DIN 1451; since about 2018 many plates use Roboto. The Soyombo is an original simplified drawing. Character heights are measured from an illustration. The third letter is a series letter for which no official list was found: the letters offered are those of the province codes, and photographs show А, К, М and Ө.",
   "design": {
     "plate": {
       "width": 520,
@@ -92,15 +95,17 @@
         "type": "text",
         "visible": true,
         "x": 74,
-        "y": 20.0,
+        "y": 22,
         "width": 190,
-        "size": 70,
+        "size": 66,
         "text": "1234",
-        "font": "overpass",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 1
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 4.4
       },
       {
         "id": "oval",
@@ -135,15 +140,17 @@
         "type": "text",
         "visible": true,
         "x": 332,
-        "y": 20.0,
+        "y": 22,
         "width": 172,
-        "size": 70,
+        "size": 66,
         "text": "УБА",
-        "font": "overpass",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 4.4
       }
     ]
   }

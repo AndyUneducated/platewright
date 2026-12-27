@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ma-diplomatic-classic",
+  "names": {
+    "en": "Morocco · Diplomatic, until 2022",
+    "zh": "摩洛哥 · 外交，至 2022 年"
+  },
+  "country": "MA",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "era": "until 2022",
+  "serial": {
+    "pattern": "NNN-NN",
+    "sample": "123-20",
+    "hint": {
+      "en": "Up to 3 digits + country code; 20 is France",
+      "zh": "最多 3 位数字 + 国家代码；20 为法国"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
+    "https://www.matriculasdelmundo.com/en/morocco.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Marokko)"
+  ],
+  "notes": "Black on yellow with CD and MAROC on the left and their Arabic equivalents on the right; blue replaced yellow in 2022. The layout follows a drawing and the shade is estimated. The size is that of ordinary plates. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F2C23A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "corps",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 14,
+        "width": 88,
+        "size": 36,
+        "text": "CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "line-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 56,
+        "width": 102,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 68,
+        "width": 88,
+        "size": 27,
+        "text": "MAROC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 106,
+        "y": 4,
+        "width": 2.4,
+        "height": 102,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 18,
+        "width": 278,
+        "size": 75,
+        "text": "123-20",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 406,
+        "y": 4,
+        "width": 2.4,
+        "height": 102,
+        "fill": "#111111"
+      },
+      {
+        "id": "corps-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 414,
+        "y": 14,
+        "width": 92,
+        "size": 32,
+        "text": "هـ د",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "line-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 408,
+        "y": 56,
+        "width": 108,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 414,
+        "y": 68,
+        "width": 92,
+        "size": 24,
+        "text": "المغرب",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

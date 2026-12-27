@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "th-diplomatic-agent",
+  "names": {
+    "en": "Thailand · Diplomatic agent",
+    "zh": "泰国 · 外交代表"
+  },
+  "country": "TH",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "",
+    "sample": "ท. 15 1001",
+    "hint": {
+      "en": "ท for diplomatic agents + country code + up to 4 digits",
+      "zh": "ท 表示外交代表 + 国家代码 + 最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class-letter",
+        "pattern": "",
+        "sample": "ท.",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "15",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Thailand"
+  ],
+  "notes": "Fonts are stand-ins. Size and colours from Wikipedia; heights and positions are measured from photographs. Black on white is used for diplomatic agents; the arrangement is that of a photographed consular plate.",
+  "design": {
+    "plate": {
+      "width": 387,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 387,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "class-letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 17.0,
+        "width": 52,
+        "size": 30,
+        "text": "ท.",
+        "font": "noto-sans-thai",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 62.0,
+        "width": 52,
+        "size": 32,
+        "text": "15",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 98,
+        "y": 51,
+        "width": 38,
+        "height": 8,
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 18.0,
+        "width": 216,
+        "size": 74,
+        "text": "1001",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 14
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 112.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 326.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

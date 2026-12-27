@@ -1,0 +1,79 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-police",
+  "names": {
+    "en": "South Africa · Police",
+    "zh": "南非 · 警察"
+  },
+  "country": "ZA",
+  "category": "police",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "BLL NNN B",
+    "sample": "BCB 123 B",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "B + 2 letters + 3 digits + B",
+      "zh": "B + 2 位字母 + 3 位数字 + B"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Südafrika)",
+    "https://www.acts.co.za/national-road/r225_35__display_of_licence_nu"
+  ],
+  "notes": "South African Police Service, black on white; in Gauteng and KwaZulu-Natal the lettering is blue and the provincial arms are added. 520 x 113 mm with 75 mm characters, as in the regulations. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "BCB 123 B",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

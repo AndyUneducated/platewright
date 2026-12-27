@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ug-motorcycle",
+  "names": {
+    "en": "Uganda · Motorcycle",
+    "zh": "乌干达 · 摩托车"
+  },
+  "country": "UG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "UML NNNLL",
+    "sample": "UMA 123AB",
+    "hint": {
+      "en": "UM + letter above 3 digits + 2 letters",
+      "zh": "上行 UM + 字母，下行 3 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "UML",
+        "sample": "UMA",
+        "label": {
+          "en": "Series",
+          "zh": "字母组"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNLL",
+        "sample": "123AB",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uganda",
+    "https://nymynet.com/uganda-digital-number-plates-explained-what-ug-lg-cd-ua-uma-and-numbers-mean/",
+    "https://www.newvision.co.ug/new_vision/news/1442799/vehicle-motor-bike-plates-changed"
+  ],
+  "notes": "Private motorcycle, black on yellow; motorcycle taxis carry white plates. The colours and the format come from a description; no photograph was found, so the arrangement and the size of 200 x 160 mm are assumed. The code pattern is decorative. Share Tech with a stroke stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 160,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 160,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 194,
+        "height": 154,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 13,
+        "width": 34,
+        "height": 22.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"3.33\" fill=\"#000000\"/><rect x=\"0\" y=\"3.33\" width=\"30\" height=\"3.33\" fill=\"#FCDC04\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"3.33\" fill=\"#D90000\"/><rect x=\"0\" y=\"10.00\" width=\"30\" height=\"3.33\" fill=\"#000000\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"3.33\" fill=\"#FCDC04\"/><rect x=\"0\" y=\"16.67\" width=\"30\" height=\"3.33\" fill=\"#D90000\"/><circle cx=\"15\" cy=\"10\" r=\"3.4\" fill=\"#FFFFFF\"/><path d=\"M14 12.6 L14.6 10 L13.8 8.6 L15.2 7.6 L16.4 9.4 L15.8 11 L16 12.6 Z\" fill=\"#6B6B6B\"/>"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 38,
+        "width": 34,
+        "size": 5.5,
+        "text": "UGANDA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qr",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 46,
+        "width": 20,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "markup": "<path d=\"M5 0h1v1h-1zM9 0h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM5 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1z\" fill=\"#111111\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 16.2,
+        "width": 130,
+        "size": 55.6,
+        "text": "UMA",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "scaleX": 1.08
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 87.2,
+        "width": 172,
+        "size": 55.6,
+        "text": "123AB",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "scaleX": 1.08
+      }
+    ]
+  }
+}

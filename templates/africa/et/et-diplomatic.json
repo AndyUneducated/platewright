@@ -1,0 +1,247 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "et-diplomatic",
+  "names": {
+    "en": "Ethiopia · Diplomatic",
+    "zh": "埃塞俄比亚 · 外交"
+  },
+  "country": "ET",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2002-2026",
+  "serial": {
+    "pattern": "NN ኮዲ NNNN CD",
+    "sample": "04 ኮዲ 0123 CD",
+    "hint": {
+      "en": "Country code + 4 digits; 04 is the United States",
+      "zh": "国家代码 + 4 位数字；04 为美国"
+    },
+    "segments": [
+      {
+        "layer": "mission",
+        "pattern": "NN",
+        "sample": "04",
+        "label": {
+          "en": "Country code",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "corps-geez-1",
+        "pattern": "",
+        "sample": "ኮ",
+        "label": {
+          "en": "Letters (Ge’ez) 1",
+          "zh": "字母（吉兹字母）1"
+        }
+      },
+      {
+        "layer": "corps-geez-2",
+        "pattern": "",
+        "sample": "ዲ",
+        "label": {
+          "en": "Letters (Ge’ez) 2",
+          "zh": "字母（吉兹字母）2"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "corps-1",
+        "pattern": "",
+        "sample": "C",
+        "label": {
+          "en": "Letters 1",
+          "zh": "字母 1"
+        }
+      },
+      {
+        "layer": "corps-2",
+        "pattern": "",
+        "sample": "D",
+        "label": {
+          "en": "Letters 2",
+          "zh": "字母 2"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ethiopia"
+  ],
+  "notes": "Black on white with two yellow fields that hold the letters ኮዲ and CD (corps diplomatique). The layout follows a drawing. The size is not published in the sources; 440 x 120 mm is estimated. Gidole with a stroke stands in for the lettering and Noto Sans Ethiopic for the Ge’ez letters.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 138,
+        "y": 3,
+        "width": 36,
+        "height": 114,
+        "fill": "#F2CF45"
+      },
+      {
+        "id": "field-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 402,
+        "y": 3,
+        "width": 35,
+        "height": 114,
+        "fill": "#F2CF45"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 432,
+        "height": 112,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "mission",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 22.6,
+        "width": 106,
+        "size": 76.8,
+        "text": "04",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "corps-geez-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 141,
+        "y": 22,
+        "width": 30,
+        "size": 28,
+        "text": "ኮ",
+        "font": "noto-sans-ethiopic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "corps-geez-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 141,
+        "y": 68,
+        "width": 30,
+        "size": 28,
+        "text": "ዲ",
+        "font": "noto-sans-ethiopic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 183,
+        "y": 54,
+        "width": 12,
+        "height": 12,
+        "fill": "#8E9AA6"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 22.6,
+        "width": 190,
+        "size": 76.8,
+        "text": "0123",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "corps-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 405,
+        "y": 16,
+        "width": 27,
+        "size": 38,
+        "text": "C",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "corps-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 405,
+        "y": 66,
+        "width": 27,
+        "size": 38,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

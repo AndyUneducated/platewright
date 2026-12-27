@@ -1,0 +1,98 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-temporary",
+  "names": {
+    "en": "India · Temporary",
+    "zh": "印度 · 临时牌"
+  },
+  "country": "IN",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "TNNNNK\\LNNNNL",
+    "sample": "T1123KL5986K",
+    "hint": {
+      "en": "T + month and year of purchase + state code + 4 digits + 1 or 2 letters",
+      "zh": "T + 购车月份和年份 + 邦代码 + 4 位数字 + 1 至 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Red on yellow with the format of Rule 53C as described on Wikipedia. Barlow Condensed stands in for the lettering. Such plates are made locally; the size is assumed to be that of the ordinary plate, and layout and shades are measured from a photograph of a plate from Kerala.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#F6B51E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 27.5,
+        "width": 472,
+        "size": 65,
+        "text": "T1123KL5986K",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C23A1C",
+        "letterSpacing": 5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 156.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 358.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

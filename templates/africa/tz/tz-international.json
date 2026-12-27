@@ -1,0 +1,112 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tz-international",
+  "names": {
+    "en": "Tanzania · International organisation",
+    "zh": "坦桑尼亚 · 国际组织"
+  },
+  "country": "TZ",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "era": "c. 2000-present",
+  "serial": {
+    "pattern": "T NNN CD NNN",
+    "sample": "T 203 CD 113",
+    "hint": {
+      "en": "T + organisation code + CD + number",
+      "zh": "T + 组织代码 + CD + 号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tanzania",
+    "https://www.matriculasdelmundo.com/en/tanzania.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tansania)",
+    "https://blog.europlate.org.uk/category/zanzibar/"
+  ],
+  "notes": "White on light blue for the United Nations and other international organisations; 203 is the UNDP. The colours follow a photograph of a two-row plate. The hologram is a plain grey seal. Saira Semi Condensed stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#3F8FDC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 14,
+        "width": 30,
+        "height": 30.0,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9.4\" fill=\"#D3D8DD\" stroke=\"#A4ADB5\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"none\" stroke=\"#F2F4F6\" stroke-width=\"1.2\"/><path d=\"M4 13 L13 4 M7 16 L16 7\" stroke=\"#EEF1F4\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 13,
+        "y": 58,
+        "width": 44,
+        "height": 29.33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"20\" fill=\"#1EB53A\"/><path d=\"M30 0 V20 H0 Z\" fill=\"#00A3DD\"/><path d=\"M0 20 V13 L19.5 0 H30 V7 L10.5 20 Z\" fill=\"#FCD116\"/><path d=\"M0 20 V15 L22.5 0 H30 V5 L7.5 20 Z\" fill=\"#000000\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 18.5,
+        "width": 440,
+        "size": 74,
+        "text": "T 203 CD 113",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-diplomatic",
+  "names": {
+    "en": "Malaysia · Diplomatic",
+    "zh": "马来西亚 · 外交"
+  },
+  "country": "MY",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN-NN-DC",
+    "sample": "39-08-DC",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXY",
+    "hint": {
+      "en": "Country number + rank number + DC (CC consular, UN United Nations, PA other organisations)",
+      "zh": "国家编号 + 等级编号 + DC（CC 为领事，UN 为联合国，PA 为其他组织）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the factory lettering, which is not standardised. Two Malaysian guides to the road transport department's rules give characters 70 mm tall and 40 mm wide with 10 mm strokes, 10 mm between characters and 20 mm between letters and digits. The plate size is not prescribed: 520 x 110 mm is a common frame size and an assumption. White on red, or white on black in some cases. The red is matched to photographs.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#C4252B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20.0,
+        "width": 480,
+        "size": 70,
+        "text": "39-08-DC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FAFAFA",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

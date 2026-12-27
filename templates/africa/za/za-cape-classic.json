@@ -1,0 +1,85 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-cape-classic",
+  "names": {
+    "en": "South Africa · Cape Province, until 1975",
+    "zh": "南非 · 开普省，至 1975 年"
+  },
+  "country": "ZA",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "until c. 1975",
+  "serial": {
+    "pattern": "CL￼NNNN",
+    "sample": "CL￼1234",
+    "hint": {
+      "en": "C + town code + up to 6 digits",
+      "zh": "C + 城镇代码 + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Südafrika)"
+  ],
+  "notes": "White on black, used across the country until about 1975, with a town code that begins with C; CL is Stellenbosch, as on a photographed plate of 1963. The size is assumed to be that of the present plates. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#0E0E0E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#F2F2F2",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "CL￼1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#F2F2F2",
+        "stroke": "#F2F2F2",
+        "strokeWidth": 3.0,
+        "inline": {
+          "asset": "square",
+          "width": 9,
+          "height": 9,
+          "colors": {
+            "fill": "#F2F2F2"
+          }
+        }
+      }
+    ]
+  }
+}

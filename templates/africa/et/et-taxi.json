@@ -1,0 +1,239 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "et-taxi",
+  "names": {
+    "en": "Ethiopia · Taxi, 2002 to 2026",
+    "zh": "埃塞俄比亚 · 出租车，2002 至 2026 年"
+  },
+  "country": "ET",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2002-2026",
+  "serial": {
+    "pattern": "",
+    "sample": "1 አአ 12345 AA",
+    "hint": {
+      "en": "Class number + 5 digits; the region stands beside them in both scripts",
+      "zh": "类别数字 + 5 位数字；两侧以两种文字标注地区"
+    },
+    "segments": [
+      {
+        "layer": "type",
+        "pattern": "",
+        "sample": "1",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "region-geez-1",
+        "pattern": "",
+        "sample": "አ",
+        "label": {
+          "en": "Region (Ge’ez) 1",
+          "zh": "地区（吉兹字母）1"
+        }
+      },
+      {
+        "layer": "region-geez-2",
+        "pattern": "",
+        "sample": "አ",
+        "label": {
+          "en": "Region (Ge’ez) 2",
+          "zh": "地区（吉兹字母）2"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region-1",
+        "pattern": "",
+        "sample": "A",
+        "label": {
+          "en": "Region 1",
+          "zh": "地区 1"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "",
+        "sample": "A",
+        "label": {
+          "en": "Region 2",
+          "zh": "地区 2"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ethiopia",
+    "https://www.matriculasdelmundo.com/en/ethiopia.html",
+    "https://commons.wikimedia.org/wiki/File:Plaque_d'immatriculation_ethiopie_taxi.png"
+  ],
+  "notes": "Red on white with the code 1 for taxis, after a photograph from Addis Ababa (AA, አአ). Noto Sans Ethiopic stands in for the Ge’ez letters. The size is not published in the sources; 440 x 120 mm is estimated from pictures. The code pattern is decorative. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 432,
+        "height": 112,
+        "radius": 9,
+        "stroke": "#C22F35",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "ring",
+        "role": "serial-2",
+        "type": "ellipse",
+        "visible": true,
+        "x": 14,
+        "y": 40,
+        "width": 40,
+        "height": 40,
+        "stroke": "#C22F35",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "type",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 49,
+        "width": 32,
+        "size": 22,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C22F35"
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 112,
+        "y": 50,
+        "width": 20,
+        "height": 20.0,
+        "viewBox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "markup": "<path d=\"M5 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1z\" fill=\"#C22F35\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#C22F35\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#C22F35\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#C22F35\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#C22F35\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#C22F35\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#C22F35\"/>"
+      },
+      {
+        "id": "region-geez-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 22,
+        "width": 40,
+        "size": 30,
+        "text": "አ",
+        "font": "noto-sans-ethiopic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C22F35"
+      },
+      {
+        "id": "region-geez-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 68,
+        "width": 40,
+        "size": 30,
+        "text": "አ",
+        "font": "noto-sans-ethiopic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#C22F35"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 21.6,
+        "width": 236,
+        "size": 76.8,
+        "text": "12345",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#C22F35",
+        "stroke": "#C22F35",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 382,
+        "y": 16,
+        "width": 44,
+        "size": 40,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C22F35"
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 382,
+        "y": 64,
+        "width": 44,
+        "size": 40,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C22F35"
+      }
+    ]
+  }
+}

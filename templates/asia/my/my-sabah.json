@@ -1,0 +1,64 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-sabah",
+  "names": {
+    "en": "Malaysia · Sabah",
+    "zh": "马来西亚 · 沙巴"
+  },
+  "country": "MY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "SK NNNN L",
+    "sample": "SK 4827 F",
+    "letters": "ABCDEFGHJKLMNPRTUVWXY",
+    "hint": {
+      "en": "S + division letter + up to 1 series letter + up to 4 digits + sometimes a suffix letter. Division: A, J and Y Kota Kinabalu, B Beaufort, D and P Lahad Datu, K Kudat, M and S Sandakan, T and W Tawau, U Keningau",
+      "zh": "S + 地区字母 + 最多 1 位系列字母 + 最多 4 位数字 + 有时带后缀字母。地区：A、J 和 Y 亚庇，B 保佛，D 和 P 拿笃，K 古达，M 和 S 山打根，T 和 W 斗湖，U 根地咬"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the factory lettering, which is not standardised. Two Malaysian guides to the road transport department's rules give characters 70 mm tall and 40 mm wide with 10 mm strokes, 10 mm between characters and 20 mm between letters and digits. The plate size is not prescribed: 520 x 110 mm is a common frame size and an assumption. Labuan uses the peninsular format with L.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#121212"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20.0,
+        "width": 480,
+        "size": 70,
+        "text": "SK 4827 F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

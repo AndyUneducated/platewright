@@ -9,23 +9,25 @@
   "country": "BN",
   "category": "government",
   "fidelity": "likeness",
+  "verified": "2026-12-27",
   "serial": {
-    "pattern": "LL NNNN",
+    "pattern": "BG NNNN",
     "sample": "BG 4827",
     "hint": {
-      "en": "Letters beginning with B or K + up to 4 digits",
-      "zh": "B 或 K 开头的字母 + 最多 4 位数字"
-    }
+      "en": "BG + up to 4 digits",
+      "zh": "BG + 最多 4 位数字"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brunei"
   ],
-  "notes": "The prefix BG is reserved for government vehicles. Overpass stands in for the lettering. No size is published in the source: 520 x 110 mm and 72 mm characters are estimated from photographs.",
+  "notes": "The prefix BG is reserved for government vehicles. Overpass stands in for the lettering; the typeface is not prescribed. Wikipedia, citing the road traffic regulations, gives 21 x 6 inches (or 13.5 x 8.5 inches) and characters 3.5 x 2.5 inches with strokes of 5/8 inch. Seven full-width characters do not fit that plate, so they are narrowed; the strokes are thinner than prescribed. Bolts and corners follow a photograph.",
   "design": {
     "plate": {
-      "width": 520,
-      "height": 110,
-      "cornerRadius": 10
+      "width": 533.4,
+      "height": 152.4,
+      "cornerRadius": 12
     },
     "layers": [
       {
@@ -35,8 +37,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 110,
+        "width": 533.4,
+        "height": 152.4,
         "fill": "#101010"
       },
       {
@@ -44,24 +46,26 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 28,
-        "y": 19.0,
-        "width": 464,
-        "size": 72,
+        "x": 16,
+        "y": 31.7,
+        "width": 501.4,
+        "size": 89,
         "text": "BG 4827",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 10
+        "letterSpacing": 8,
+        "wordSpacing": -8,
+        "scaleX": 1.05
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 146.5,
-        "y": 6,
+        "x": 160,
+        "y": 10,
         "width": 7,
         "height": 7,
         "asset": "bolt"
@@ -71,8 +75,8 @@
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 366.5,
-        "y": 6,
+        "x": 366,
+        "y": 10,
         "width": 7,
         "height": 7,
         "asset": "bolt"

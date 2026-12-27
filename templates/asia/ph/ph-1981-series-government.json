@@ -1,0 +1,126 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ph-1981-series-government",
+  "names": {
+    "en": "Philippines · Government, 1981 series",
+    "zh": "菲律宾 · 政府 1981 年版"
+  },
+  "country": "PH",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1981-2003",
+  "serial": {
+    "pattern": "SLL￼NNN",
+    "sample": "SBC￼482",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "S + 2 letters + 3 digits",
+      "zh": "S + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Philippines",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Philippines",
+    "https://olavsplates.com/philippines_slow.html"
+  ],
+  "notes": "Overpass stands in for the special typeface, a wide face based on Charles Wright. No size was found; 390 x 140 mm, the size of the later plates, is assumed because it fits photographs. Layout and colours are measured from photographs and illustrations. The year stickers are left out.",
+  "design": {
+    "plate": {
+      "width": 390,
+      "height": 140,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 140,
+        "fill": "#F6F5F3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 382,
+        "height": 132,
+        "radius": 10,
+        "stroke": "#CC2A26",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 24,
+        "width": 362,
+        "size": 72,
+        "text": "SBC￼482",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CC2A26",
+        "letterSpacing": 6,
+        "scaleX": 1.02,
+        "stroke": "#CC2A26",
+        "strokeWidth": 1.5,
+        "inline": {
+          "asset": "diamond",
+          "width": 11,
+          "height": 17,
+          "colors": {
+            "fill": "#CC2A26"
+          }
+        }
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 85,
+        "y": 108,
+        "width": 220,
+        "size": 13.5,
+        "text": "PILIPINAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CC2A26",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 93.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 289.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "eg-motorcycle",
+  "names": {
+    "en": "Egypt · Motorcycle",
+    "zh": "埃及 · 摩托车"
+  },
+  "country": "EG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "L L L NNNN",
+    "sample": "أ ب ج ١٢٣٤",
+    "letters": "أبجدرسصطعفقلمنهوى",
+    "hint": {
+      "en": "Up to 3 letters above up to 4 digits",
+      "zh": "上行最多 3 位字母，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "L L L",
+        "sample": "أ ب ج",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "١٢٣٤",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Egypt",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ägypten)",
+    "https://commons.wikimedia.org/wiki/File:Egypt_-_License_Plate_-_Motorcycle.png",
+    "https://commons.wikimedia.org/wiki/File:Egypte_particulier_voertuig_motor_01.jpg"
+  ],
+  "notes": "Private motorcycle, light blue band, with the letters above the digits. The proportions follow a drawing and a photograph; the size is not published in the sources and 170 x 200 mm is an estimate. The grey strip at the right carries no lettering here. Noto Sans Arabic and Noto Sans stand in for the official lettering.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 52,
+        "fill": "#58B3E6"
+      },
+      {
+        "id": "egypt-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 28,
+        "width": 54,
+        "size": 15,
+        "text": "EGYPT",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.6,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "egypt-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 25,
+        "width": 60,
+        "size": 17,
+        "text": "مصر",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 158,
+        "y": 52,
+        "width": 9,
+        "height": 145,
+        "fill": "#B9BDC1"
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 51,
+        "width": 164,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 164,
+        "height": 194,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 71,
+        "width": 140,
+        "size": 38,
+        "text": "أ ب ج",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 135,
+        "width": 140,
+        "size": 45,
+        "text": "١٢٣٤",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 12,
+        "y": 9,
+        "width": 14,
+        "height": 14,
+        "fill": "#C9CDD1",
+        "stroke": "#7E858B",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 144,
+        "y": 9,
+        "width": 14,
+        "height": 14,
+        "fill": "#C9CDD1",
+        "stroke": "#7E858B",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

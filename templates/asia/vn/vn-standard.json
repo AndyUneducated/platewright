@@ -10,18 +10,23 @@
   "category": "passenger",
   "fidelity": "faithful",
   "era": "2020-present",
+  "verified": "2026-12-27",
   "serial": {
     "pattern": "NNL-NNN.NN",
     "sample": "30F-256.58",
     "hint": {
-      "en": "2-digit province + letter + 5 digits",
-      "zh": "2 位省份代码 + 字母 + 5 位数字"
-    }
+      "en": "2-digit region + letter + 5 digits. Region codes: 11 to 99, for example 29 to 33 and 40 Hanoi, 41 and 50 to 59 Ho Chi Minh City, 43 Da Nang, 15 and 16 Hai Phong, 65 Can Tho, 75 Hue, 80 national bodies",
+      "zh": "2 位地区代码 + 字母 + 5 位数字。地区代码 11 至 99，例如 29 至 33 和 40 河内，41 和 50 至 59 胡志明市，43 岘港，15 和 16 海防，65 芹苴，75 顺化，80 中央机关"
+    },
+    "letters": "ABCDEFGHKLMNPSTUVXYZ"
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+    "https://lsvn.vn/quy-dinh-ve-bien-so-xe-tu-ngay-01-01-2025-a150959.html",
+    "https://hoatieu.vn/phap-luat/bieu-mau-thong-tu-58-2020-bca-202550",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Vietnam"
   ],
-  "notes": "Barlow Semi Condensed stands in for the police typeface. Sizes are those drawn in the 2020 template on Wikipedia; heights and positions are measured from it. The police stamp is a plain ring. ",
+  "notes": "Barlow Semi Condensed stands in for the police typeface. The plate size of 520 x 110 mm follows Circular 79/2024 as summarised by the Vietnam Lawyer Journal. The annex to Circular 58/2020 gives characters 63 mm tall and 38 mm wide with 10 mm strokes and 10 mm gaps, a 14 x 10 mm dash, a 10 mm dot and the place of the police stamp; dash and dot are those of the font here. The stamp is a plain ring. Since 15 August 2023 the number belongs to the owner (identification plate) and stays with them; the look did not change.",
   "design": {
     "plate": {
       "width": 520,
@@ -59,9 +64,9 @@
         "type": "text",
         "visible": true,
         "x": 30,
-        "y": 21.0,
+        "y": 23.5,
         "width": 460,
-        "size": 68,
+        "size": 63,
         "text": "30F-256.58",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -74,8 +79,8 @@
         "role": "sticker",
         "type": "svg",
         "visible": true,
-        "x": 205,
-        "y": 15,
+        "x": 202.5,
+        "y": 23.5,
         "width": 14,
         "height": 14,
         "viewBox": [

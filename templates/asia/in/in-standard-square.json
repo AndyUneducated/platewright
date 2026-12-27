@@ -8,29 +8,48 @@
   },
   "country": "IN",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2019-present",
+  "verified": "2026-12-27",
   "serial": {
-    "pattern": "LL NN LL NNNN",
+    "pattern": "M\\H NN LL NNNN",
     "sample": "MH 12 AB 0123",
     "hint": {
-      "en": "Series letters + 4 digits; state and district are on the first row",
-      "zh": "系列字母 + 4 位数字；邦和地区代码在第一行"
+      "en": "State code + 2-digit RTO number + 1 to 3 series letters + 4 digits. State codes: AN AP AR AS BR CG CH DD DL GA GJ HP HR JH JK KA KL LA LD MH ML MN MP MZ NL OD PB PY RJ SK TG TN TR UK UP WB",
+      "zh": "邦代码 + 2 位交通局编号 + 1 至 3 位系列字母 + 4 位数字。邦代码：AN AP AR AS BR CG CH DD DL GA GJ HP HR JH JK KA KL LA LD MH ML MN MP MZ NL OD PB PY RJ SK TG TN TR UK UP WB"
     },
     "segments": [
       {
         "layer": "state",
-        "pattern": "LL NN",
-        "sample": "MH 12",
+        "pattern": "M\\H",
+        "sample": "MH",
         "label": {
-          "en": "Region",
-          "zh": "地区代码"
+          "en": "State",
+          "zh": "邦"
+        }
+      },
+      {
+        "layer": "rto",
+        "pattern": "NN",
+        "sample": "12",
+        "label": {
+          "en": "RTO number",
+          "zh": "交通局编号"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
         }
       },
       {
         "layer": "serial",
-        "pattern": "LL NNNN",
-        "sample": "AB 0123",
+        "pattern": "NNNN",
+        "sample": "0123",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -40,14 +59,15 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
     "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
   ],
-  "notes": "Barlow Condensed stands in for the embossed lettering of the rule. Size from Wikipedia; the 65 mm character height, the 20 mm hologram and all positions are measured from photographs. The Ashoka Chakra hologram is an original drawing, the laser number a dummy, and the pattern of the hot-stamped film is left out. The 340 x 200 mm size is listed for heavier vehicles and is also used on cars with a two-row space; the arrangement is estimated.",
+  "notes": "Barlow Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules give the plate size, the 65 mm character height, 10 mm strokes and gaps, the embossed border, the rounding of about 10 mm, a 20 mm chakra hologram at the top left, IND at a quarter of the character height at the left centre and a 5 mm laser number at the bottom left; exact positions are measured from photographs. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out. The state code stays fixed under Random because only certain codes exist. Rule 50 allows 340 x 200 mm for cars and prescribes it for trucks and buses; the state and RTO codes form the first row.",
   "design": {
     "plate": {
       "width": 340,
       "height": 200,
-      "cornerRadius": 11
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -79,37 +99,40 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 18,
-        "y": 34,
+        "x": 20,
+        "y": 30,
         "width": 20,
         "height": 20,
-        "asset": "in-chakra"
+        "asset": "in-chakra",
+        "colors": {
+          "line": "#2F5FA8"
+        }
       },
       {
         "id": "ind",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 9,
-        "y": 64.0,
-        "width": 48,
-        "size": 14,
+        "x": 8,
+        "y": 66,
+        "width": 50,
+        "size": 16,
         "text": "IND",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#2B3FA8",
-        "letterSpacing": 1.5
+        "letterSpacing": 1
       },
       {
         "id": "laser-number",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 11,
-        "y": 88.0,
-        "width": 44,
-        "size": 4.6,
+        "x": 12,
+        "y": 180,
+        "width": 54,
+        "size": 5,
         "text": "AA 000000000",
         "font": "barlow-condensed",
         "align": "middle",
@@ -121,11 +144,11 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 70,
+        "x": 74,
         "y": 28.0,
-        "width": 240,
+        "width": 112,
         "size": 65,
-        "text": "MH 12",
+        "text": "MH",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
@@ -133,15 +156,47 @@
         "letterSpacing": 9
       },
       {
+        "id": "rto",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 28.0,
+        "width": 88,
+        "size": 65,
+        "text": "12",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 110.0,
+        "width": 120,
+        "size": 65,
+        "text": "AB",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 26,
+        "x": 152,
         "y": 110.0,
-        "width": 288,
+        "width": 166,
         "size": 65,
-        "text": "AB 0123",
+        "text": "0123",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",

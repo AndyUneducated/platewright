@@ -1,0 +1,95 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tn-motorcycle",
+  "names": {
+    "en": "Tunisia · Motorcycle",
+    "zh": "突尼斯 · 摩托车"
+  },
+  "country": "TN",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1234",
+    "hint": {
+      "en": "Up to 4 digits or more above د ن",
+      "zh": "上行号码，下行 د ن"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tunisia",
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_tunisienne",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tunesien)",
+    "https://commons.wikimedia.org/wiki/File:Tunisian_Motorcycle_license_plate.jpg"
+  ],
+  "notes": "Rear plate, 170 x 120 mm as prescribed; no front plate is needed. White on black with د ن below the number, after a photograph. The internal proportions are estimated. Gidole with a stroke and Noto Sans Arabic stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 120,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 164,
+        "height": 114,
+        "radius": 5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 15.1,
+        "width": 142,
+        "size": 41.8,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "type-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 70,
+        "width": 110,
+        "size": 32,
+        "text": "د ن",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

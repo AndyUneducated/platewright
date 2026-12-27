@@ -1,0 +1,141 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ph-2014-series",
+  "names": {
+    "en": "Philippines · Private, 2014 series",
+    "zh": "菲律宾 · 私家车 2014 年版"
+  },
+  "country": "PH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2014-2018",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "AAB 4827",
+    "hint": {
+      "en": "3 letters + 4 digits; the region is at the bottom",
+      "zh": "3 位字母 + 4 位数字；地区印在底部"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Philippines",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Philippines"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. Wikipedia gives 390 x 140 mm for the plates in use; that the 2014 plate has the same size is an assumption. Layout is measured from the illustrations there. The bar code is a dummy pattern. NCR is the National Capital Region.",
+  "design": {
+    "plate": {
+      "width": 390,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 140,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 384,
+        "height": 134,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "bar-code",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 24,
+        "y": 8,
+        "width": 46,
+        "height": 9,
+        "viewBox": [
+          0,
+          0,
+          46,
+          9
+        ],
+        "markup": "<path d=\"M0.0 0h0.6v9h-0.6zM1.6 0h0.6v9h-0.6zM3.6 0h0.9v9h-0.9zM5.5 0h0.6v9h-0.6zM6.7 0h0.6v9h-0.6zM7.9 0h0.9v9h-0.9zM10.2 0h0.9v9h-0.9zM11.7 0h0.6v9h-0.6zM13.7 0h1.3v9h-1.3zM16.0 0h0.9v9h-0.9zM17.5 0h0.6v9h-0.6zM19.1 0h0.6v9h-0.6zM20.3 0h1.3v9h-1.3zM22.6 0h0.9v9h-0.9zM24.1 0h0.6v9h-0.6zM25.7 0h0.9v9h-0.9zM28.0 0h1.3v9h-1.3zM30.3 0h0.6v9h-0.6zM32.3 0h0.9v9h-0.9zM34.6 0h0.9v9h-0.9zM36.9 0h0.6v9h-0.6zM38.1 0h0.6v9h-0.6zM39.7 0h0.9v9h-0.9zM41.2 0h1.3v9h-1.3zM43.5 0h0.6v9h-0.6z\" fill=\"#8A8F96\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 30,
+        "width": 354,
+        "size": 72,
+        "text": "AAB 4827",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8,
+        "scaleX": 1.05,
+        "stroke": "#141414",
+        "strokeWidth": 1
+      },
+      {
+        "id": "region",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 111,
+        "width": 230,
+        "size": 14,
+        "text": "NCR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 84,
+        "y": 12,
+        "width": 14,
+        "height": 5.6,
+        "colors": {
+          "rim": "#8A8F96",
+          "hole": "#EDEFF1"
+        }
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 293,
+        "y": 12,
+        "width": 14,
+        "height": 5.6,
+        "colors": {
+          "rim": "#8A8F96",
+          "hole": "#EDEFF1"
+        }
+      }
+    ]
+  }
+}

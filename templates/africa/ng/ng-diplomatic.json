@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ng-diplomatic",
+  "names": {
+    "en": "Nigeria · Diplomatic",
+    "zh": "尼日利亚 · 外交"
+  },
+  "country": "NG",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "NNN CD NN",
+    "sample": "122 CD 34",
+    "hint": {
+      "en": "Country code + CD + number; 122 is Spain",
+      "zh": "国家代码 + CD + 号码；122 为西班牙"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nigeria",
+    "https://www.matriculasdelmundo.com/en/nigeria.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nigeria)",
+    "https://nigerianfinder.com/types-of-plate-numbers-in-nigeria",
+    "https://www.zikoko.com/citizen/different-types-of-nigerian-plate-numbers/"
+  ],
+  "notes": "White on purple with CORPS DIPLOMATIQUE instead of the state name, as described by Wikipedia and nigerianfinder.com; German Wikipedia describes a red plate. No photograph was found, so the layout and the shade are assumed and the background drawing is left out. Consular vehicles carry CORPS CONSULAIRE. 300 x 152 mm according to Wikipedia. Barlow Condensed stands in for the plate dies.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 152,
+        "fill": "#6A2C91"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 146,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 10,
+        "width": 38,
+        "height": 25.33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"20\" fill=\"#008751\"/><rect x=\"10\" y=\"0\" width=\"10\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"0\" width=\"10\" height=\"20\" fill=\"#008751\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 16,
+        "width": 228,
+        "size": 12,
+        "text": "CORPS DIPLOMATIQUE",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "letterSpacing": 1.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.15
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 46,
+        "width": 280,
+        "size": 66,
+        "text": "122 CD 34",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "federal",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 137.5,
+        "width": 196,
+        "size": 5.6,
+        "text": "FEDERAL REPUBLIC OF NIGERIA",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0.8,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

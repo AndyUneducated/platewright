@@ -10,18 +10,21 @@
   "category": "diplomatic",
   "fidelity": "likeness",
   "era": "2022-present",
+  "verified": "2026-12-27",
   "serial": {
-    "pattern": "LL NN NN",
-    "sample": "CD 19 13",
+    "pattern": "CD NNN NNN",
+    "sample": "CD 123 456",
     "hint": {
-      "en": "CD or CC + country code + number",
-      "zh": "CD 或 CC + 国家代码 + 编号"
+      "en": "CD (diplomatic) or CC (consular) + 3-digit country code + number",
+      "zh": "CD（外交）或 CC（领事）+ 3 位国家代码 + 编号"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia",
+    "https://k3i.korlantas.polri.go.id/api/web/uploads/regulation_doc/PERPOL%20NOMOR%207%20TAHUN%202021%20TENTANG%20REGISTRASI%20DAN%20IDENTIFIKASI%20KENDARAAN%20BERMOTOR.pdf",
+    "https://matriculasdelmundo.com/indonesia.html"
   ],
-  "notes": "Share Tech with a stroke stands in for FE-Schrift. Size from Wikipedia; heights and positions are measured from the 2023 illustration there. The Traffic Corps emblem is an original simplified shield. Wikipedia says the black strip below the number was dropped in June 2022; the plate is drawn like the private one on that basis. The arrangement of the groups on the new version is assumed.",
+  "notes": "Gidole with a stroke stands in for the narrow lettering, which is not FE-Schrift here. Police Regulation 7/2021 sets the colours; the technical decree with the measurements is not public, so the size of 460 x 135 mm comes from Wikipedia and matriculasdelmundo.com. Layout and the black strip with the expiry date follow the 2023 illustration on Wikipedia. The Traffic Corps emblem is an original simplified shield.",
   "design": {
     "plate": {
       "width": 460,
@@ -41,6 +44,17 @@
         "fill": "#FCFCFB"
       },
       {
+        "id": "strip",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 91,
+        "width": 460,
+        "height": 44,
+        "fill": "#0E0E0E"
+      },
+      {
         "id": "border",
         "role": "border",
         "type": "rect",
@@ -58,38 +72,37 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 17.7,
-        "width": 436,
-        "size": 59.6,
-        "scaleX": 1.08,
-        "text": "CD 19 13",
-        "font": "share-tech",
+        "x": 18,
+        "y": 16,
+        "width": 424,
+        "size": 62,
+        "text": "CD 123 456",
+        "font": "gidole",
         "align": "middle",
-        "letterSpacing": 2.6,
         "fit": "squeeze",
         "fill": "#141414",
+        "letterSpacing": 3,
         "stroke": "#141414",
-        "strokeWidth": 3.4
+        "strokeWidth": 3,
+        "wordSpacing": 44
       },
       {
         "id": "expiry",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 170,
-        "y": 99.9,
-        "width": 120,
-        "size": 20.2,
-        "scaleX": 1.08,
+        "x": 150,
+        "y": 101,
+        "width": 160,
+        "size": 20,
         "text": "08·28",
-        "font": "share-tech",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#141414",
-        "letterSpacing": 1.9,
-        "stroke": "#141414",
-        "strokeWidth": 1.8
+        "fill": "#FFFFFF",
+        "letterSpacing": 4,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.6
       },
       {
         "id": "police-mark",
@@ -102,8 +115,8 @@
         "height": 19.27,
         "asset": "id-police-mark",
         "colors": {
-          "fill": "#8A8F96",
-          "gap": "#FCFCFB"
+          "fill": "#5A5D61",
+          "gap": "#0E0E0E"
         },
         "opacity": 0.6
       }

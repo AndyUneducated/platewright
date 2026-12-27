@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "my-motorcycle",
+  "names": {
+    "en": "Malaysia · Motorcycle",
+    "zh": "马来西亚 · 摩托车"
+  },
+  "country": "MY",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "VLL NNNN",
+    "sample": "VKL 4827",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXY",
+    "hint": {
+      "en": "Letters above + up to 4 digits below. First letter: A Perak, B Selangor, C Pahang, D Kelantan, F Putrajaya, J Johor, K Kedah, KV Langkawi, L Labuan, M Malacca, N Negeri Sembilan, P Penang, R Perlis, T Terengganu, V and W Kuala Lumpur",
+      "zh": "上行字母 + 下行最多 4 位数字。首字母：A 霹雳，B 雪兰莪，C 彭亨，D 吉兰丹，F 布城，J 柔佛，K 吉打，KV 浮罗交怡，L 纳闽，M 马六甲，N 森美兰，P 槟城，R 玻璃市，T 登嘉楼，V 和 W 吉隆坡"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "VLL",
+        "sample": "VKL",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the factory lettering. A Malaysian guide to the rules gives motorcycle characters 40 mm tall and 30 mm wide with 7 mm strokes, 10 mm between characters and 10 mm between rows. The plate size is not prescribed; 200 x 120 mm is an assumption.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 120,
+        "fill": "#121212"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 15,
+        "width": 170,
+        "size": 40,
+        "text": "VKL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 65,
+        "width": 180,
+        "size": 40,
+        "text": "4827",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

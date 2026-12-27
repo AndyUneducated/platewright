@@ -10,17 +10,41 @@
   "category": "commercial",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "LLL NNNN",
+    "pattern": "\\HWL NNNN",
     "sample": "HWD 3786",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXY",
     "hint": {
-      "en": "Up to 3 letters + up to 4 digits",
-      "zh": "最多 3 位字母 + 最多 4 位数字"
-    }
+      "en": "H + state letter + series letter + up to 4 digits. Second letter: A Perak, B Selangor, C Pahang, D Kelantan, J Johor, K Kedah, L Labuan, M Malacca, N Negeri Sembilan, P Penang, Q Sarawak, R Perlis, S Sabah, T Terengganu, W Kuala Lumpur",
+      "zh": "H + 州属字母 + 系列字母 + 最多 4 位数字。第二个字母：A 霹雳，B 雪兰莪，C 彭亨，D 吉兰丹，J 柔佛，K 吉打，L 纳闽，M 马六甲，N 森美兰，P 槟城，Q 砂拉越，R 玻璃市，S 沙巴，T 登嘉楼，W 吉隆坡"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "\\HWL",
+        "sample": "HWD",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3786",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
   ],
-  "notes": "Overpass stands in for the factory lettering, which is not standardised. Plate size varies in practice; 520 x 110 mm is a common frame size and an assumption, and so is the 70 mm character height. ",
+  "notes": "Barlow Semi Condensed stands in for the factory lettering, which is not standardised. Two Malaysian guides to the road transport department's rules give characters 70 mm tall and 40 mm wide with 10 mm strokes, 10 mm between characters and 20 mm between letters and digits. The plate size is not prescribed: 520 x 110 mm is a common frame size and an assumption. Black on white, not reflective.",
   "design": {
     "plate": {
       "width": 520,
@@ -40,33 +64,36 @@
         "fill": "#F3F4F2"
       },
       {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 513.0,
-        "height": 103.0,
-        "radius": 7,
-        "stroke": "#141414",
-        "strokeWidth": 1.6
+        "x": 20,
+        "y": 20,
+        "width": 214,
+        "size": 70,
+        "text": "HWD",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 32,
-        "y": 20.0,
-        "width": 456,
+        "x": 254,
+        "y": 20,
+        "width": 246,
         "size": 70,
-        "text": "HWD 3786",
-        "font": "overpass",
-        "align": "middle",
+        "text": "3786",
+        "font": "barlow-semi-condensed",
+        "align": "start",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 9
+        "letterSpacing": 6
       }
     ]
   }

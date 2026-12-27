@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gh-motorcycle",
+  "names": {
+    "en": "Ghana · Motorcycle",
+    "zh": "加纳 · 摩托车"
+  },
+  "country": "GH",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "M-NN-LL NNNN",
+    "sample": "M-26-GR 1234",
+    "hint": {
+      "en": "M + year + region above up to 4 digits",
+      "zh": "上行 M + 年份 + 地区代码，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "M-NN-LL",
+        "sample": "M-26-GR",
+        "label": {
+          "en": "Year and region",
+          "zh": "年份和地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ghana",
+    "https://www.matriculasdelmundo.com/en/ghana.html",
+    "https://commons.wikimedia.org/wiki/File:A_motorcycle_number_plate.jpg"
+  ],
+  "notes": "White on blue in two rows, with a round seal on the left and the flag and GH on the right, after photographs; GR is Greater Accra. The size is not published in the sources: 300 x 200 mm is estimated from a photograph. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 200,
+        "fill": "#1F55B8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 194,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 23.5,
+        "width": 268,
+        "size": 67,
+        "text": "M-26-GR",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 16,
+        "y": 122,
+        "width": 34,
+        "height": 34,
+        "stroke": "#D5DEEE",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 109.5,
+        "width": 184,
+        "size": 67,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "flag",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 252,
+        "y": 112,
+        "width": 34,
+        "height": 22.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"6.67\" fill=\"#CE1126\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#FCD116\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#006B3F\"/><polygon points=\"15.00,6.60 15.81,9.09 18.42,9.09 16.31,10.62 17.12,13.11 15.00,11.58 12.88,13.11 13.69,10.62 11.58,9.09 14.19,9.09\" fill=\"#000000\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 142,
+        "width": 34,
+        "size": 20,
+        "text": "GH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

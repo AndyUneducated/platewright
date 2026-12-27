@@ -9,41 +9,42 @@
   "country": "SG",
   "category": "passenger",
   "fidelity": "likeness",
+  "verified": "2026-12-27",
   "serial": {
-    "pattern": "SLL NNNNL",
-    "sample": "SNA 4827J",
+    "pattern": "SLL NNNN L",
+    "sample": "SNB 4827 D",
+    "letters": "BCDGHJKLMNPRTXYZ",
     "hint": {
-      "en": "4 digits + check letter; the prefix is on the first row",
-      "zh": "4 位数字 + 校验字母；字头在第一行"
+      "en": "Prefix beginning with S + up to 4 digits + check letter. Check letter: last two prefix letters as A=1 to Z=26 (one letter: 0 first) and the number as 4 digits, times 9 4 5 4 3 2; add up, divide by 19; the remainder 0 to 18 picks from AZYXUTSRPMLKJHGEDCB.",
+      "zh": "S 开头的字头 + 最多 4 位数字 + 校验字母。校验字母：取字头最后两个字母（A=1 至 Z=26，只有一个字母时前面补 0）和补足 4 位的数字，依次乘以 9 4 5 4 3 2，相加后除以 19，余数 0 至 18 对应 AZYXUTSRPMLKJHGEDCB。"
     },
     "segments": [
       {
         "layer": "prefix",
         "pattern": "SLL",
-        "sample": "SNA",
+        "sample": "SNB",
         "label": {
           "en": "Prefix",
-          "zh": "前缀"
+          "zh": "字头"
         }
       },
       {
         "layer": "serial",
-        "pattern": "NNNNL",
-        "sample": "4827J",
+        "pattern": "NNNN L",
+        "sample": "4827 D",
         "label": {
           "en": "Number",
           "zh": "号码"
-        },
-        "letters": "ABCDEGHJKLMPRSTUXYZ"
+        }
       }
     ]
   },
   "sources": [
+    "https://onemotoring.lta.gov.sg/content/onemotoring/home/buying/vehicle-types-and-registrations/car/standard_registration.html",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Singapore",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Singapore",
-    "https://www.motorist.sg/ask-motorists/813/what-are-the-measurements-for-our-car-licence-plates"
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Singapore"
   ],
-  "notes": "Overpass stands in for the Charles Wright style lettering. Characters are 70 mm tall; their nominal width of 50 mm is only approached. The check letter of the sample is computed. The 160 mm plate cannot hold two rows of 70 mm characters with the published 10 mm margins, so they are 62 mm here.",
+  "notes": "Overpass stands in for the Charles Wright style lettering; LTA prescribes no typeface. LTA gives characters 70 mm tall and 50 mm wide with 10 mm strokes, 10 mm between characters, 20 mm between letters and digits, and margins of 10 mm above and below and 20 mm at the sides. The 325 x 160 mm plate given by Wikipedia cannot hold two rows of 70 mm characters with the prescribed margins, so they are 62 mm here. The app cannot compute the check letter, so Random usually gives a wrong one; the sample is correct. The rule: turn the last two prefix letters into numbers (A = 1 to Z = 26, with a 0 first when there is only one), add the number padded to four digits, multiply the six values by 9, 4, 5, 4, 3 and 2, add the products and divide by 19; the remainder 0 to 18 picks a letter from AZYXUTSRPMLKJHGEDCB.",
   "design": {
     "plate": {
       "width": 325,
@@ -84,7 +85,7 @@
         "y": 13.0,
         "width": 225,
         "size": 62,
-        "text": "SNA",
+        "text": "SNB",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
@@ -100,12 +101,12 @@
         "y": 85.0,
         "width": 285,
         "size": 62,
-        "text": "4827J",
+        "text": "4827 D",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 7
+        "letterSpacing": 5
       }
     ]
   }

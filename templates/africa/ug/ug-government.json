@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ug-government",
+  "names": {
+    "en": "Uganda · Government",
+    "zh": "乌干达 · 政府"
+  },
+  "country": "UG",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "UG NN NNNNN",
+    "sample": "UG 12 34567",
+    "hint": {
+      "en": "UG + 2-digit ministry code + 5 digits",
+      "zh": "UG + 2 位部门代码 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uganda",
+    "https://nymynet.com/uganda-digital-number-plates-explained-what-ug-lg-cd-ua-uma-and-numbers-mean/"
+  ],
+  "notes": "Ministry, department or agency, red on white; 12 is the Ministry of Agriculture. The format comes from the 2024 regulations as listed by Wikipedia. The field on the left is taken over from the ordinary plate and is not confirmed for this class. The size is assumed. The code pattern is decorative. Share Tech with a stroke stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#C4252B",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 38,
+        "height": 25.33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"3.33\" fill=\"#000000\"/><rect x=\"0\" y=\"3.33\" width=\"30\" height=\"3.33\" fill=\"#FCDC04\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"3.33\" fill=\"#D90000\"/><rect x=\"0\" y=\"10.00\" width=\"30\" height=\"3.33\" fill=\"#000000\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"3.33\" fill=\"#FCDC04\"/><rect x=\"0\" y=\"16.67\" width=\"30\" height=\"3.33\" fill=\"#D90000\"/><circle cx=\"15\" cy=\"10\" r=\"3.4\" fill=\"#FFFFFF\"/><path d=\"M14 12.6 L14.6 10 L13.8 8.6 L15.2 7.6 L16.4 9.4 L15.8 11 L16 12.6 Z\" fill=\"#6B6B6B\"/>"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 44,
+        "width": 42,
+        "size": 7,
+        "text": "UGANDA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 56,
+        "width": 34,
+        "size": 8,
+        "text": "EAU",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qr",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 72,
+        "width": 24,
+        "height": 24.0,
+        "viewBox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "markup": "<path d=\"M5 0h1v1h-1zM9 0h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM5 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1z\" fill=\"#111111\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 60,
+        "y": 3,
+        "width": 3,
+        "height": 104,
+        "fill": "#B9BDC1"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 19.55,
+        "width": 436,
+        "size": 70.9,
+        "scaleX": 0.9,
+        "text": "UG 12 34567",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#C4252B",
+        "stroke": "#C4252B",
+        "strokeWidth": 3.1
+      }
+    ]
+  }
+}

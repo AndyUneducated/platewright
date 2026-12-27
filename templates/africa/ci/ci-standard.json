@@ -9,20 +9,41 @@
   "country": "CI",
   "category": "passenger",
   "fidelity": "likeness",
+  "verified": "2026-12-27",
   "era": "2023-present",
   "serial": {
-    "pattern": "LL-NNN-LL",
-    "sample": "AB-123-CD",
+    "pattern": "",
+    "sample": "AB-123-CD 01",
     "hint": {
       "en": "2 letters + 3 digits + 2 letters",
       "zh": "2 位字母 + 3 位数字 + 2 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LL-NNN-LL",
+        "sample": "AB-123-CD",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ivory_Coast",
     "https://www.matriculasdelmundo.com/en/ivory-coast.html"
   ],
-  "notes": "White front and rear plate used since June 2023, with CI above the region code on the right. The layout of the right-hand field and the lettering are estimated from a description, and the security seal is left out. Barlow Semi Condensed stands in for the French-style dies.",
+  "notes": "White plate used since June 2023: a black field with a pale green security seal on the left, and CI above the region code on the right (01 is Abidjan). The layout follows a drawing. The seal, its elephant and the code pattern are simplified original drawings and not a readable code. Barlow Semi Condensed stands in for the French-style dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -42,26 +63,98 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "border",
-        "role": "border",
+        "id": "band",
+        "role": "band-left",
         "type": "rect",
         "visible": true,
         "x": 3,
         "y": 3,
-        "width": 514,
+        "width": 48,
         "height": 104,
-        "radius": 6,
-        "stroke": "#111111",
-        "strokeWidth": 2.2
+        "fill": "#1A1A1A"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 10,
+        "y": 14,
+        "width": 34,
+        "height": 82,
+        "fill": "#C9EADF",
+        "radius": 2
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 30,
+        "width": 26,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "markup": "<path d=\"M8 0h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1z\" fill=\"#111111\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "elephant",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 64,
+        "width": 26,
+        "height": 20.0,
+        "viewBox": [
+          0,
+          0,
+          26,
+          20
+        ],
+        "markup": "<path d=\"M2 19 V10 Q2 3 9 3 H16 Q23 3 23 9 V16 Q23 18 25 18 V20 H21 V12 L19 13 V19 H15 V14 H9 V19 Z\" fill=\"#7F8C88\"/>"
+      },
+      {
+        "id": "code-field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 468,
+        "y": 3,
+        "width": 49,
+        "height": 44,
+        "fill": "#1A1A1A"
+      },
+      {
+        "id": "map-edge",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 468,
+        "y": 47,
+        "width": 49,
+        "height": 14.0,
+        "viewBox": [
+          0,
+          0,
+          49,
+          14
+        ],
+        "markup": "<path d=\"M0 0 H49 L45 3 L43 2 L41 6 L37 5 L35 9 L31 8 L28 12 L25 10 L22 13 L19 9 L15 9 L13 5 L9 6 L6 2 L3 3 Z\" fill=\"#1A1A1A\"/>"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
+        "x": 60,
         "y": 18,
-        "width": 420,
+        "width": 400,
         "size": 75,
         "text": "AB-123-CD",
         "font": "barlow-semi-condensed",
@@ -75,7 +168,7 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 450,
+        "x": 466.4,
         "y": 4,
         "width": 1.8,
         "height": 102,
@@ -86,30 +179,45 @@
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 456,
-        "y": 20,
-        "width": 56,
-        "size": 26,
+        "x": 470,
+        "y": 14,
+        "width": 45,
+        "size": 24,
         "text": "CI",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 472,
+        "y": 69,
+        "width": 41,
+        "size": 28,
+        "text": "01",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
         "fill": "#111111"
       },
       {
-        "id": "region",
-        "role": "band-right",
-        "type": "text",
+        "id": "border",
+        "role": "border",
+        "type": "rect",
         "visible": true,
-        "x": 456,
-        "y": 62,
-        "width": 56,
-        "size": 26,
-        "text": "01",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111"
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
       }
     ]
   }

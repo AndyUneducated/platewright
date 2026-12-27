@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ke-government",
+  "names": {
+    "en": "Kenya · Government",
+    "zh": "肯尼亚 · 政府"
+  },
+  "country": "KE",
+  "category": "government",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "GKL NNNL",
+    "sample": "GKB 123C",
+    "hint": {
+      "en": "GK + letter + 3 digits + letter",
+      "zh": "GK + 字母 + 3 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kenya",
+    "https://www.matriculasdelmundo.com/en/kenya.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Kenia)"
+  ],
+  "notes": "Vehicle of the national government with the prefix GK, black on white; the front plate is shown. The layout follows a drawing of the series before 2022, and it is not confirmed how the current one looks. 520 x 110 mm as for ordinary plates. Overpass stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 18,
+        "width": 480,
+        "size": 74,
+        "text": "GKB 123C",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "vn-motorcycle",
+  "names": {
+    "en": "Vietnam · Motorcycle",
+    "zh": "越南 · 摩托车"
+  },
+  "country": "VN",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2023-present",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "NN-LL NNN.NN",
+    "sample": "29-AB 226.58",
+    "letters": "ABCDEFGHKLMNPSTUVXYZ",
+    "hint": {
+      "en": "Region + 2 letters above, 5 digits below. Region codes: 11 to 99, for example 29 to 33 and 40 Hanoi, 41 and 50 to 59 Ho Chi Minh City, 43 Da Nang, 15 and 16 Hai Phong, 65 Can Tho, 75 Hue, 80 national bodies",
+      "zh": "上行为地区代码 + 2 位字母，下行为 5 位数字。地区代码 11 至 99，例如 29 至 33 和 40 河内，41 和 50 至 59 胡志明市，43 岘港，15 和 16 海防，65 芹苴，75 顺化，80 中央机关"
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "NN-LL",
+        "sample": "29-AB",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN.NN",
+        "sample": "226.58",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://lsvn.vn/quy-dinh-ve-bien-so-xe-tu-ngay-01-01-2025-a150959.html",
+    "https://hoatieu.vn/phap-luat/bieu-mau-thong-tu-58-2020-bca-202550",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Vietnam"
+  ],
+  "notes": "Barlow Condensed stands in for the police typeface. The plate size of 190 x 140 mm follows Circular 79/2024 as summarised by the Vietnam Lawyer Journal. The annex to Circular 58/2020 gives characters 55 mm tall and 22 mm wide with 7 mm strokes, gaps of 5 mm above and 10 mm below, and the police stamp above the dash, 5 mm from the edge. The font is slightly wider, and the stamp is a plain ring. Two letters have been used since August 2023; before that it was a letter and a digit.",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 140,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 184,
+        "height": 134,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 11,
+        "width": 166,
+        "size": 55,
+        "text": "29-AB",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 74,
+        "width": 170,
+        "size": 55,
+        "text": "226.58",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 88.5,
+        "y": 5.5,
+        "width": 13,
+        "height": 13,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#8A8F96\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#8A8F96\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#8A8F96\" stroke-width=\"1.2\"/>",
+        "opacity": 0.7
+      }
+    ]
+  }
+}

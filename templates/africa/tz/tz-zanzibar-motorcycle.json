@@ -1,0 +1,180 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tz-zanzibar-motorcycle",
+  "names": {
+    "en": "Tanzania · Zanzibar motorcycle",
+    "zh": "坦桑尼亚 · 桑给巴尔摩托车"
+  },
+  "country": "TZ",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "Z NNN LL",
+    "sample": "Z 123 AB",
+    "hint": {
+      "en": "Z + 3 digits above 2 letters",
+      "zh": "上行 Z + 3 位数字，下行 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "Z NNN",
+        "sample": "Z 123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tanzania",
+    "https://www.matriculasdelmundo.com/en/tanzania.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tansania)",
+    "https://blog.europlate.org.uk/category/zanzibar/"
+  ],
+  "notes": "Rear plate of two- and three-wheelers, black on white, with the flag, the arms and EAZ on the left and a hologram on the right, after a photograph. The size is not published in the sources: 200 x 200 mm is estimated. The flag and arms are simplified original drawings. Saira Semi Condensed stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 200,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 194,
+        "height": 194,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 18,
+        "width": 158,
+        "size": 70,
+        "text": "Z 123",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 100,
+        "width": 40,
+        "height": 26.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<path d=\"M0 0 H30 V6.7 H0 Z\" fill=\"#2A7DE1\"/><path d=\"M0 6.7 H30 V13.3 H0 Z\" fill=\"#111111\"/><path d=\"M0 13.3 H30 V20 H0 Z\" fill=\"#1EA04B\"/><path d=\"M0 0 H12 L0 7 Z\" fill=\"#1EB53A\"/><path d=\"M12 0 V1 L2 8 H0 V7 L10 0 Z\" fill=\"#111111\"/><path d=\"M12 1 V8 H2 Z\" fill=\"#00A3DD\"/>"
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 21,
+        "y": 130,
+        "width": 26,
+        "height": 28.17,
+        "viewBox": [
+          0,
+          0,
+          24,
+          26
+        ],
+        "markup": "<path d=\"M12 2 L18 5 V13 Q18 19 12 22 Q6 19 6 13 V5 Z\" fill=\"#F4F4F4\" stroke=\"#B23A34\" stroke-width=\"1.6\"/><path d=\"M8 9 H16 M8 13 H16\" stroke=\"#B23A34\" stroke-width=\"1.6\"/><path d=\"M4 19 Q12 27 20 19\" stroke=\"#8C6A2A\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 166,
+        "width": 40,
+        "size": 16,
+        "text": "EAZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 104,
+        "width": 92,
+        "size": 70,
+        "text": "AB",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 160,
+        "y": 130,
+        "width": 22,
+        "height": 22,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9.4\" fill=\"#D3D8DD\" stroke=\"#A4ADB5\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"none\" stroke=\"#F2F4F6\" stroke-width=\"1.2\"/><path d=\"M4 13 L13 4 M7 16 L16 7\" stroke=\"#EEF1F4\" stroke-width=\"1\"/>"
+      }
+    ]
+  }
+}

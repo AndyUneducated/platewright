@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-free-state-classic",
+  "names": {
+    "en": "South Africa · Orange Free State, 1975 to 1994",
+    "zh": "南非 · 奥兰治自由邦省，1975 至 1994 年"
+  },
+  "country": "ZA",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "c. 1975-1994",
+  "serial": {
+    "pattern": "OB NNNNN",
+    "sample": "OB 12345",
+    "hint": {
+      "en": "O + town code + up to 6 digits; OB is Bloemfontein",
+      "zh": "O + 城镇代码 + 最多 6 位数字；OB 为布隆方丹"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Südafrika)"
+  ],
+  "notes": "Black on yellow, with a town code that begins with O; OB is Bloemfontein. No photograph was found; the colours and the format come from the description. The size is assumed to be that of the present plates. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "OB 12345",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

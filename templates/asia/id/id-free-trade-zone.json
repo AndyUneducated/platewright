@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "id-free-trade-zone",
+  "names": {
+    "en": "Indonesia · Free trade zone",
+    "zh": "印度尼西亚 · 自由贸易区"
+  },
+  "country": "ID",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2022-present",
+  "verified": "2026-12-27",
+  "serial": {
+    "pattern": "BP NNNN LL",
+    "sample": "BP 1384 ZN",
+    "letters": "ABDEFGHKLMNPRSTWZ",
+    "hint": {
+      "en": "Area letters (BP Riau Islands) + up to 4 digits + up to 3 letters",
+      "zh": "地区字母（BP 廖内群岛）+ 最多 4 位数字 + 最多 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia",
+    "https://k3i.korlantas.polri.go.id/api/web/uploads/regulation_doc/PERPOL%20NOMOR%207%20TAHUN%202021%20TENTANG%20REGISTRASI%20DAN%20IDENTIFIKASI%20KENDARAAN%20BERMOTOR.pdf",
+    "https://matriculasdelmundo.com/indonesia.html"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Police Regulation 7/2021 sets the colours; the technical decree with the measurements is not public, so the size of 460 x 135 mm comes from Wikipedia and matriculasdelmundo.com. Heights and positions are measured from the scale illustration on Wikipedia. The Traffic Corps emblem is an original simplified shield.Black on green is for vehicles that may only be used in a free trade zone such as Batam; the green is matched to the illustration.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 135,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 135,
+        "fill": "#4BA35A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 454,
+        "height": 129,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 17.7,
+        "width": 436,
+        "size": 59.6,
+        "scaleX": 1.08,
+        "text": "BP 1384 ZN",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 2.6,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 99.9,
+        "width": 120,
+        "size": 20.2,
+        "scaleX": 1.08,
+        "text": "08·28",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1.9,
+        "stroke": "#141414",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "police-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 19,
+        "y": 99,
+        "width": 17,
+        "height": 19.27,
+        "asset": "id-police-mark",
+        "colors": {
+          "fill": "#2C6E39",
+          "gap": "#4BA35A"
+        },
+        "opacity": 0.6
+      }
+    ]
+  }
+}

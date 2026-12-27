@@ -9,6 +9,7 @@
   "country": "TZ",
   "category": "passenger",
   "fidelity": "likeness",
+  "era": "2008-present",
   "serial": {
     "pattern": "Z NNN LL",
     "sample": "Z 123 AB",
@@ -20,9 +21,11 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tanzania",
     "https://www.matriculasdelmundo.com/en/tanzania.html",
-    "https://www.matriculasdelmundo.com/en/africa.php"
+    "https://www.matriculasdelmundo.com/en/africa.php",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tansania)",
+    "https://blog.europlate.org.uk/category/zanzibar/"
   ],
-  "notes": "Zanzibar uses its own series with the letter Z; private cars carry white or yellow plates. The size is assumed. Saira Semi Condensed stands in for the FE-Schrift dies.",
+  "notes": "Zanzibar uses its own series with the letter Z. Private cars carry white plates and lorries dark yellow ones; buses and taxis are white on red. The flag, the arms and EAZ on the left are taken from a photographed motorcycle plate and from German Wikipedia, so their exact place on the long plate is estimated; the drawings are simplified originals. The size is assumed. Saira Semi Condensed stands in for the FE-Schrift dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -55,13 +58,63 @@
         "strokeWidth": 2.2
       },
       {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 13,
+        "y": 12,
+        "width": 42,
+        "height": 28.0,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<path d=\"M0 0 H30 V6.7 H0 Z\" fill=\"#2A7DE1\"/><path d=\"M0 6.7 H30 V13.3 H0 Z\" fill=\"#111111\"/><path d=\"M0 13.3 H30 V20 H0 Z\" fill=\"#1EA04B\"/><path d=\"M0 0 H12 L0 7 Z\" fill=\"#1EB53A\"/><path d=\"M12 0 V1 L2 8 H0 V7 L10 0 Z\" fill=\"#111111\"/><path d=\"M12 1 V8 H2 Z\" fill=\"#00A3DD\"/>"
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 42,
+        "width": 28,
+        "height": 30.33,
+        "viewBox": [
+          0,
+          0,
+          24,
+          26
+        ],
+        "markup": "<path d=\"M12 2 L18 5 V13 Q18 19 12 22 Q6 19 6 13 V5 Z\" fill=\"#F4F4F4\" stroke=\"#B23A34\" stroke-width=\"1.6\"/><path d=\"M8 9 H16 M8 13 H16\" stroke=\"#B23A34\" stroke-width=\"1.6\"/><path d=\"M4 19 Q12 27 20 19\" stroke=\"#8C6A2A\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 80,
+        "width": 42,
+        "size": 17,
+        "text": "EAZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
+        "x": 68,
         "y": 18.5,
-        "width": 488,
+        "width": 440,
         "size": 74,
         "text": "Z 123 AB",
         "font": "saira-semi-condensed",

@@ -10,16 +10,17 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "LLL NNNN",
+    "pattern": "VLL NNNN",
     "sample": "VKL 4827",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXY",
     "hint": {
-      "en": "Up to 4 digits; the letters are on the first row",
-      "zh": "最多 4 位数字；字母在第一行"
+      "en": "Letters above + up to 4 digits below. First letter: A Perak, B Selangor, C Pahang, D Kelantan, F Putrajaya, J Johor, K Kedah, KV Langkawi, L Labuan, M Malacca, N Negeri Sembilan, P Penang, R Perlis, T Terengganu, V and W Kuala Lumpur",
+      "zh": "上行字母 + 下行最多 4 位数字。首字母：A 霹雳，B 雪兰莪，C 彭亨，D 吉兰丹，F 布城，J 柔佛，K 吉打，KV 浮罗交怡，L 纳闽，M 马六甲，N 森美兰，P 槟城，R 玻璃市，T 登嘉楼，V 和 W 吉隆坡"
     },
     "segments": [
       {
         "layer": "letters",
-        "pattern": "LLL",
+        "pattern": "VLL",
         "sample": "VKL",
         "label": {
           "en": "Letters",
@@ -38,9 +39,12 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia",
+    "https://www.platehaus.my/guides/legal-number-plate-specs-in-malaysia-and-what-counts-as-fancy",
+    "https://cj.my/97960/think-twice-before-you-get-a-cool-number-plate/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Malaysia"
   ],
-  "notes": "Overpass stands in for the factory lettering, which is not standardised. The size is an assumption.",
+  "notes": "Barlow Semi Condensed stands in for the factory lettering, which is not standardised. Two Malaysian guides to the road transport department's rules give characters 70 mm tall and 40 mm wide with 10 mm strokes, 10 mm between characters and 20 mm between letters and digits. The plate size is not prescribed: 340 x 200 mm is an assumption. The rows are 10 mm apart, as prescribed.",
   "design": {
     "plate": {
       "width": 340,
@@ -60,33 +64,20 @@
         "fill": "#121212"
       },
       {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 333.0,
-        "height": 193.0,
-        "radius": 9,
-        "stroke": "#F5F5F5",
-        "strokeWidth": 1.6
-      },
-      {
         "id": "letters",
         "role": "serial-2",
         "type": "text",
         "visible": true,
         "x": 40,
-        "y": 20.0,
+        "y": 25,
         "width": 260,
         "size": 70,
         "text": "VKL",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 10
+        "letterSpacing": 6
       },
       {
         "id": "serial",
@@ -94,15 +85,15 @@
         "type": "text",
         "visible": true,
         "x": 30,
-        "y": 110.0,
+        "y": 105,
         "width": 280,
         "size": 70,
         "text": "4827",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 10
+        "letterSpacing": 6
       }
     ]
   }

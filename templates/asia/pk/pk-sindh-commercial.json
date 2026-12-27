@@ -1,0 +1,162 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pk-sindh-commercial",
+  "names": {
+    "en": "Pakistan · Sindh, commercial",
+    "zh": "巴基斯坦 · 信德省营运车辆"
+  },
+  "country": "PK",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "ABC 4827",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
+    "hint": {
+      "en": "3 letters + 3 or 4 digits",
+      "zh": "3 位字母 + 3 或 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.geo.tv/amp/631523-sindh-extends-deadline-for-ajrak-themed-number-plate-until-dec-31",
+    "https://www.dawn.com/news/1879567",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Pakistan"
+  ],
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Layout, heights and colours are measured from the specimen shown by Geo News; the size is the national 12 x 6 inches given by Wikipedia, which fits its proportions. The Ajrak band and the mausoleum in the green square are original, much simplified drawings. The faint wavy lines and the bar code are left out. Dawn describes the commercial plate as yellow with the same design; its shade is a guess.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F6C62F"
+      },
+      {
+        "id": "ajrak",
+        "role": "art",
+        "type": "asset",
+        "asset": "pk-ajrak",
+        "visible": true,
+        "x": 7,
+        "y": 7,
+        "width": 291,
+        "height": 31
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 298.0,
+        "height": 145.0,
+        "radius": 9,
+        "stroke": "#1C1C1C",
+        "strokeWidth": 7
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 47,
+        "width": 110,
+        "size": 70,
+        "text": "ABC",
+        "font": "share-tech",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1C1C1C",
+        "letterSpacing": 4,
+        "scaleX": 1.02,
+        "stroke": "#1C1C1C",
+        "strokeWidth": 5
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "pk-mausoleum",
+        "visible": true,
+        "x": 127,
+        "y": 71,
+        "width": 24,
+        "height": 24,
+        "colors": {
+          "field": "#F6C62F"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 154,
+        "y": 47,
+        "width": 139,
+        "size": 70,
+        "text": "4827",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1C1C1C",
+        "letterSpacing": 4,
+        "scaleX": 1.0,
+        "stroke": "#1C1C1C",
+        "strokeWidth": 5
+      },
+      {
+        "id": "province",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 129,
+        "width": 62,
+        "size": 13.5,
+        "text": "SINDH",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C1C1C",
+        "letterSpacing": 1.5,
+        "stroke": "#1C1C1C",
+        "strokeWidth": 1.8
+      }
+    ]
+  }
+}

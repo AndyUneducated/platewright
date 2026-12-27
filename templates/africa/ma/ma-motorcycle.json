@@ -1,0 +1,222 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ma-motorcycle",
+  "names": {
+    "en": "Morocco · Motorcycle",
+    "zh": "摩洛哥 · 摩托车"
+  },
+  "country": "MA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "verified": "2026-12-27",
+  "era": "2026-present",
+  "serial": {
+    "pattern": "",
+    "sample": "ب B 26 12345",
+    "hint": {
+      "en": "Series letter and prefecture code above MA and 1 to 5 digits",
+      "zh": "上行序列字母和省代码，下行 MA 和 1 至 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter-ar",
+        "pattern": "",
+        "sample": "ب",
+        "label": {
+          "en": "Arabic letters",
+          "zh": "阿拉伯文字母"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "",
+        "sample": "B",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "26",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
+    "https://www.matriculasdelmundo.com/en/morocco.html"
+  ],
+  "notes": "180 x 120 mm, with the series letter in both scripts and the prefecture code above MA and the number; 26 is Marrakech. The layout follows a drawing. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
+  "design": {
+    "plate": {
+      "width": 180,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 174,
+        "height": 114,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "letter-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 9,
+        "width": 56,
+        "size": 17,
+        "text": "ب",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letter-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 32,
+        "width": 87,
+        "height": 1.6,
+        "fill": "#111111"
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 37,
+        "width": 56,
+        "size": 17,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 90,
+        "y": 3,
+        "width": 1.8,
+        "height": 55,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 9,
+        "width": 72,
+        "size": 44,
+        "text": "26",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "row-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 58,
+        "width": 174,
+        "height": 1.8,
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 79,
+        "width": 20,
+        "size": 17,
+        "text": "MA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 28,
+        "y": 59,
+        "width": 1.8,
+        "height": 58,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 65,
+        "width": 136,
+        "size": 46,
+        "text": "12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}
