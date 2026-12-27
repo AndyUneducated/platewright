@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fi-no-band",
+  "names": {
+    "en": "Finland · Without Euro field",
+    "zh": "芬兰 · 无欧盟标识"
+  },
+  "country": "FI",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1972-present",
+  "serial": {
+    "pattern": "LLL￼NNN",
+    "sample": "NBB￼520",
+    "hint": {
+      "en": "2 or 3 letters + up to 3 digits",
+      "zh": "2-3 位字母 + 最多 3 位数字"
+    }
+  },
+  "sources": [
+    "https://technical-regulation-information-system.ec.europa.eu/pl/notification/26194/text/F/EN",
+    "https://www.traficom.fi/sites/default/files/media/publication/5396-Trafi_Kilpijuliste_70x100_2015.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Finnland)"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the Finnish plate lettering, whose 1 has no flag. Plate size, characters 72 mm high with an 11 mm stroke, the 12.5 x 13.5 mm dash and the 45 x 100 mm Euro field follow Traficom regulation 65798/2024. The Euro field is optional in Finland; this 397 mm plate is the form without it, in use since 1972. The shades and the place of the holes are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 397,
+      "height": 118,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 397,
+        "height": 118,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.3,
+        "y": 4.3,
+        "width": 388.4,
+        "height": 109.4,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 24.7,
+        "width": 365,
+        "size": 68.63,
+        "scaleX": 1.02,
+        "text": "NBB￼520",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.93,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "fi-dash",
+          "width": 27,
+          "height": 12.5,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.37
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 11.5,
+        "y": 55.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#C9CDD1",
+        "stroke": "#8E9297",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 383.5,
+        "y": 55.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#C9CDD1",
+        "stroke": "#8E9297",
+        "strokeWidth": 0.4
+      }
+    ]
+  }
+}

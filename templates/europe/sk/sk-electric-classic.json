@@ -1,0 +1,173 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sk-electric-classic",
+  "names": {
+    "en": "Slovakia · Electric vehicle, green background (until 2022)",
+    "zh": "斯洛伐克 · 电动汽车（绿底，2022 年前）"
+  },
+  "country": "SK",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "until 2022",
+  "serial": {
+    "pattern": "LL NNNLL",
+    "sample": "BT 123AB",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVXYZ",
+    "hint": {
+      "en": "District + 3 digits + 2 letters",
+      "zh": "地区代码 + 3 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "LL",
+        "sample": "BT",
+        "label": {
+          "en": "First letters",
+          "zh": "前两位字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNLL",
+        "sample": "123AB",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字和字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowakei)"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the Slovak plate lettering. The size is as published; character height (72 mm), spacing, band and arms are measured from a photograph, because the sources give no drawing. Black on green, issued on request; the first letters stand for the district (BT is Bratislava). The arms are an original, simplified drawing. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#14A07A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.4,
+        "y": 14.4,
+        "width": 41.25,
+        "height": 41.25,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 68,
+        "width": 44,
+        "size": 21,
+        "text": "SK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 19.3,
+        "width": 111,
+        "size": 71.45,
+        "scaleX": 1.02,
+        "text": "BT",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -4.32,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.55
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 181,
+        "y": 30,
+        "width": 38,
+        "height": 43.7,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#D8202F\"/><path d=\"M4 30 C7 25.6 11 26 13 28.4 C15 23.6 25 23.6 27 28.4 C29 26 33 25.6 36 30 C33.6 36.6 28 40.6 20 44 C12 40.6 6.4 36.6 4 30 Z\" fill=\"#1D4F9E\"/><path d=\"M18 26 V20.4 H10.4 V16.6 H18 V12.6 H13 V9 H18 V5.6 H22 V9 H27 V12.6 H22 V16.6 H29.6 V20.4 H22 V26 Z\" fill=\"#FFFFFF\"/><path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 215,
+        "y": 19.3,
+        "width": 268,
+        "size": 71.35,
+        "scaleX": 1,
+        "text": "123AB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -3.86,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.65
+      }
+    ]
+  }
+}

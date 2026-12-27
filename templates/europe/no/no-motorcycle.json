@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "no-motorcycle",
+  "names": {
+    "en": "Norway · Motorcycle",
+    "zh": "挪威 · 摩托车"
+  },
+  "country": "NO",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "FW 2666",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters above, 4 digits below",
+      "zh": "上行 2 位字母，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL",
+        "sample": "FW",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2666",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering introduced in 2006, which resembles Myriad. The size, 220 x 152 mm, is the small high plate of section 2-13 of the Norwegian regulation on the use of vehicles; character height, positions and the band are measured from a photograph. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 38,
+        "height": 68,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 8,
+        "y": 13.8,
+        "width": 28,
+        "height": 20.4,
+        "viewBox": [
+          0,
+          0,
+          22,
+          16
+        ],
+        "markup": "<rect width=\"22\" height=\"16\" fill=\"#C8102E\"/><path d=\"M6 0h4v16h-4z M0 6h22v4H0z\" fill=\"#FFFFFF\"/><path d=\"M7 0h2v16h-2z M0 7h22v2H0z\" fill=\"#00205B\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 49,
+        "width": 36,
+        "size": 15,
+        "text": "N",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 215,
+        "height": 147,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 15,
+        "width": 130,
+        "size": 54,
+        "scaleX": 1,
+        "text": "FW",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.37,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 84,
+        "width": 158,
+        "size": 54,
+        "scaleX": 0.94,
+        "text": "2666",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.77,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

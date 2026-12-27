@@ -11,18 +11,21 @@
   "fidelity": "faithful",
   "era": "2001-present",
   "serial": {
-    "pattern": "LLL-NNN",
-    "sample": "ABC-123",
+    "pattern": "LLL￼NNN",
+    "sample": "MMG￼418",
     "hint": {
-      "en": "3 letters + 3 digits",
-      "zh": "3 位字母 + 3 位数字"
+      "en": "2 or 3 letters + up to 3 digits",
+      "zh": "2-3 位字母 + 最多 3 位数字"
     }
   },
   "sources": [
+    "https://technical-regulation-information-system.ec.europa.eu/pl/notification/26194/text/F/EN",
+    "https://www.traficom.fi/sites/default/files/media/publication/5396-Trafi_Kilpijuliste_70x100_2015.pdf",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Finnland)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Finnish typeface. Size (442 x 118 mm) is as published. The character height is not given in the sources and is estimated. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Gidole, widened and with a stroke, stands in for the Finnish plate lettering, whose 1 has no flag. Plate size, characters 72 mm high with an 11 mm stroke, the 12.5 x 13.5 mm dash and the 45 x 100 mm Euro field follow Traficom regulation 65798/2024. The regulation in force dates from 2024; the plate itself was introduced in 2001. The shades and the place of the holes are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 442,
@@ -46,10 +49,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 42,
-        "height": 118,
+        "x": 6,
+        "y": 9,
+        "width": 45,
+        "height": 100,
         "fill": "#003399"
       },
       {
@@ -57,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 7,
+        "x": 11,
         "y": 14,
-        "width": 30,
-        "height": 30,
+        "width": 35,
+        "height": 35,
         "asset": "eu-stars"
       },
       {
@@ -68,10 +71,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 80,
-        "width": 34,
-        "size": 17,
+        "x": 7,
+        "y": 66,
+        "width": 43,
+        "size": 20,
         "text": "FIN",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -83,29 +86,66 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 436,
-        "height": 112,
-        "radius": 7.5,
+        "x": 4.3,
+        "y": 4.3,
+        "width": 433.4,
+        "height": 109.4,
+        "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 2.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 50,
-        "y": 20,
-        "width": 378,
-        "size": 78,
-        "text": "ABC-123",
-        "font": "barlow-semi-condensed",
+        "x": 62,
+        "y": 24.7,
+        "width": 364,
+        "size": 68.63,
+        "scaleX": 1.02,
+        "text": "MMG￼418",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.93,
         "fit": "squeeze",
+        "inline": {
+          "asset": "fi-dash",
+          "width": 27,
+          "height": 12.5,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 2
+        "stroke": "#111111",
+        "strokeWidth": 3.37
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 54.5,
+        "y": 55.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#C9CDD1",
+        "stroke": "#8E9297",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 428.5,
+        "y": 55.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#C9CDD1",
+        "stroke": "#8E9297",
+        "strokeWidth": 0.4
       }
     ]
   }

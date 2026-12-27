@@ -1,0 +1,223 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-three-digit-region",
+  "names": {
+    "en": "Russia · Three-digit region",
+    "zh": "俄罗斯 · 三位地区代码"
+  },
+  "country": "RU",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "L NNN LL NNN",
+    "sample": "A 482 MP 177",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "Letter + 3 digits + 2 letters, then a three-digit region code",
+      "zh": "1 位字母 + 3 位数字 + 2 位字母，另加三位地区代码"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "MP",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NNN",
+        "sample": "177",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://legalacts.ru/doc/gost-r-50577-2018-natsionalnyi-standart-rossiiskoi-federatsii-znaki-gosudarstvennye/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. The standard gives 76 mm for the large and 58 mm for the small characters, 20 mm for RUS, stroke widths of 11, 9 and 3 mm and a 3 mm frame; the text version read here has no drawings, so the positions are measured from published pictures of the plate. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. Type 1 with a three-digit region code, used where the two-digit codes ran out; 177 is Moscow. The shades are estimates; the two fixing holes and the security marks are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 23,
+        "y": 38.2,
+        "width": 52,
+        "size": 55.54,
+        "scaleX": 1.14,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.56,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.46
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 85,
+        "y": 20.8,
+        "width": 156,
+        "size": 72.47,
+        "scaleX": 0.87,
+        "text": "482",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.54,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.53
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 245,
+        "y": 38.2,
+        "width": 102,
+        "size": 55.54,
+        "scaleX": 1.14,
+        "text": "MP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.56,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.46
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 383,
+        "y": 5,
+        "width": 3,
+        "height": 102,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 384,
+        "y": 13.7,
+        "width": 132,
+        "size": 54.59,
+        "scaleX": 0.86,
+        "text": "177",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.49,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.41
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 396,
+        "y": 79.3,
+        "width": 58,
+        "size": 19.42,
+        "scaleX": 1.26,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.67,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.58
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 460,
+        "y": 79,
+        "width": 33,
+        "height": 21,
+        "viewBox": [
+          0,
+          0,
+          33,
+          21
+        ],
+        "markup": "<g transform=\"scale(1.1 1.05)\"><rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#1C57A7\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D52B1E\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"19.4\" fill=\"none\" stroke=\"#555555\" stroke-width=\"0.6\"/></g>"
+      }
+    ]
+  }
+}

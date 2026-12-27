@@ -11,18 +11,40 @@
   "fidelity": "likeness",
   "era": "2011-present",
   "serial": {
-    "pattern": "LL  NNN LL",
-    "sample": "AB  123 CD",
+    "pattern": "LL NNN LL",
+    "sample": "AB 123 FG",
+    "letters": "ABCDEFGHJKLMNPRSTUVXYZ",
     "hint": {
       "en": "2 letters + 3 digits + 2 letters",
       "zh": "2 位字母 + 3 位数字 + 2 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "First letters",
+          "zh": "前两位字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN LL",
+        "sample": "123 FG",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字和字母"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Albania",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Albanien)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Albanian typeface. The character height is not given in the sources and is estimated. The eagle and the hologram are simplified original drawings. The right band is blank, as on most real plates; year and region code were planned but are rarely shown.",
+  "notes": "Gidole with a stroke stands in for the typeface, which Albania alone uses according to the article. The size is as published; character height, spacing and layout are measured from published pictures. The eagle and the hologram are simplified original drawings; the ring at the right marks the field for a sticker.  The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -46,10 +68,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -57,10 +79,10 @@
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 7.8,
-        "y": 16,
-        "width": 34.5,
-        "height": 38,
+        "x": 9,
+        "y": 10,
+        "width": 36,
+        "height": 39.7,
         "viewBox": [
           0,
           0,
@@ -75,62 +97,79 @@
         "type": "text",
         "visible": true,
         "x": 6,
-        "y": 72,
-        "width": 37,
-        "size": 20,
+        "y": 69,
+        "width": 42,
+        "size": 23,
         "text": "AL",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.6
       },
       {
         "id": "right",
         "role": "band-right",
         "type": "rect",
         "visible": true,
-        "x": 475,
-        "y": 0,
+        "x": 471,
+        "y": 4,
         "width": 45,
-        "height": 110,
+        "height": 102,
         "fill": "#003399"
+      },
+      {
+        "id": "right-ring",
+        "role": "band-right",
+        "type": "ellipse",
+        "visible": true,
+        "x": 479,
+        "y": 71,
+        "width": 30,
+        "height": 30,
+        "stroke": "#DDE6F2",
+        "strokeWidth": 1.2
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
+        "x": 2.9,
+        "y": 2.9,
+        "width": 514.2,
+        "height": 104.2,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3.4
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "letters",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 17,
-        "width": 412,
-        "size": 76,
-        "text": "AB  123 CD",
-        "font": "barlow-semi-condensed",
+        "x": 71,
+        "y": 19.8,
+        "width": 106,
+        "size": 70.44,
+        "scaleX": 0.92,
+        "text": "AB",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0.25,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2
+        "stroke": "#111111",
+        "strokeWidth": 3.56
       },
       {
         "id": "hologram",
         "role": "sticker",
         "type": "svg",
         "visible": true,
-        "x": 174.7,
-        "y": 45.5,
+        "x": 184,
+        "y": 45,
         "width": 19,
         "height": 19,
         "viewBox": [
@@ -140,6 +179,26 @@
           20
         ],
         "markup": "<circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#D5DADF\" stroke=\"#A9B1B9\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"5.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M4 14 L14 4 M6 16 L16 6\" stroke=\"#F4F7F9\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 207,
+        "y": 19.8,
+        "width": 264,
+        "size": 70.34,
+        "scaleX": 0.89,
+        "text": "123 FG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.7,
+        "wordSpacing": -9.89,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.66
       }
     ]
   }

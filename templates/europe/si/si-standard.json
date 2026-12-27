@@ -9,18 +9,19 @@
   "country": "SI",
   "category": "passenger",
   "fidelity": "likeness",
-  "era": "2009-present",
+  "era": "2008-present",
   "serial": {
-    "pattern": "",
-    "sample": "LJ AB-482",
+    "pattern": "LL NNN￼LL",
+    "sample": "LJ 898￼KP",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVZ",
     "hint": {
-      "en": "Region code, then letters and digits",
-      "zh": "地区代码，后接字母和数字"
+      "en": "Region + town arms + 3 digits and 2 letters, in several orders",
+      "zh": "地区代码 + 城市徽章 + 3 位数字和 2 位字母（顺序多样）"
     },
     "segments": [
       {
-        "layer": "region",
-        "pattern": "",
+        "layer": "serial-left",
+        "pattern": "LL",
         "sample": "LJ",
         "label": {
           "en": "Region",
@@ -29,8 +30,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "LL-NNN",
-        "sample": "AB-482",
+        "pattern": "NNN￼LL",
+        "sample": "898￼KP",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -40,10 +41,10 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowenien)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowenien)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The coat of arms shows the town; this one is an original, simplified drawing of the castle and dragon of Ljubljana. The shade of the green border is estimated. English Wikipedia dates the return of the green border to 2008, German Wikipedia to 2009.",
+  "notes": "Gidole with a stroke stands in for the lettering. The size, 520 x 120 mm, is as published; character height and layout are measured from a photograph. The green border returned in 2008 and the band dates from 2004. The arms of Ljubljana are an original, simplified drawing; every region shows the arms of its town. Digits and letters appear in several orders, for example AB-123 and 12-ABC. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -67,10 +68,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 120,
+        "x": 7,
+        "y": 8,
+        "width": 46,
+        "height": 104,
         "fill": "#003399"
       },
       {
@@ -78,10 +79,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 7.0,
-        "y": 15.600000000000001,
-        "width": 32,
-        "height": 32,
+        "x": 8.1,
+        "y": 16.1,
+        "width": 43.75,
+        "height": 43.75,
         "asset": "eu-stars"
       },
       {
@@ -89,10 +90,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5,
-        "y": 75.6,
-        "width": 37,
-        "size": 19,
+        "x": 8,
+        "y": 79,
+        "width": 44,
+        "size": 20,
         "text": "SLO",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -104,39 +105,42 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 512,
-        "height": 112,
-        "radius": 8,
-        "stroke": "#1E8A45",
-        "strokeWidth": 3
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.5,
+        "height": 113.5,
+        "radius": 9,
+        "stroke": "#4DBB3A",
+        "strokeWidth": 4.5
       },
       {
-        "id": "region",
+        "id": "serial-left",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 58,
-        "y": 22.0,
-        "width": 104,
-        "size": 76,
+        "x": 69,
+        "y": 22.2,
+        "width": 102,
+        "size": 75.56,
+        "scaleX": 0.81,
         "text": "LJ",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0.73,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 3
+        "stroke": "#111111",
+        "strokeWidth": 2.44
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 171,
-        "y": 36,
-        "width": 42,
-        "height": 48.3,
+        "x": 175,
+        "y": 37,
+        "width": 45,
+        "height": 51.7,
         "viewBox": [
           0,
           0,
@@ -150,16 +154,27 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 222,
-        "y": 22.0,
+        "x": 226,
+        "y": 22.2,
         "width": 282,
-        "size": 76,
-        "text": "AB-482",
-        "font": "barlow-semi-condensed",
+        "size": 75.56,
+        "scaleX": 0.81,
+        "text": "898￼KP",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.27,
         "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 34,
+          "height": 8,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 3
+        "stroke": "#111111",
+        "strokeWidth": 2.44
       }
     ]
   }

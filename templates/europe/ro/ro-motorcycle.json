@@ -1,0 +1,156 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ro-motorcycle",
+  "names": {
+    "en": "Romania · Motorcycle",
+    "zh": "罗马尼亚 · 摩托车"
+  },
+  "country": "RO",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "LL NN LLL",
+    "sample": "CJ 27 UJM",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "County code and digits above, 3 letters below",
+      "zh": "上行为县代码和数字，下行为 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL NN",
+        "sample": "CJ 27",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "UJM",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Romania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Rumänien)"
+  ],
+  "notes": "Gidole with a stroke stands in for DIN 1451 Mittelschrift, which the article names. The size, 240 x 130 mm (type C), is as published. No picture was found, so the character height and the division into two rows are estimates.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 34,
+        "height": 122,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4.1,
+        "y": 17.1,
+        "width": 33.75,
+        "height": 33.75,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 82,
+        "width": 32,
+        "size": 18,
+        "text": "RO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 235,
+        "height": 125,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 13.9,
+        "width": 190,
+        "size": 46.29,
+        "scaleX": 1.07,
+        "text": "CJ 27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.73,
+        "wordSpacing": -8.95,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.71
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 69.8,
+        "width": 190,
+        "size": 46.5,
+        "scaleX": 1.14,
+        "text": "UJM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.37,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      }
+    ]
+  }
+}

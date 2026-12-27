@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cz-previous",
+  "names": {
+    "en": "Czechia · Without Euro band (2001–2004)",
+    "zh": "捷克 · 无欧盟标识（2001–2004）"
+  },
+  "country": "CZ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2001-2004",
+  "serial": {
+    "pattern": "NLN NNNN",
+    "sample": "2H2 7149",
+    "letters": "ABCDEFGHIJKLMNPRSTUVXYZ",
+    "hint": {
+      "en": "Digit + region letter + digit, then 4 digits",
+      "zh": "1 位数字 + 地区字母 + 1 位数字，后接 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "NLN",
+        "sample": "2H2",
+        "letters": "ABCEHJKLMPSTUZ",
+        "label": {
+          "en": "District and series",
+          "zh": "地区和序列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7149",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_293_PZZ.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tschechien)"
+  ],
+  "notes": "Gidole, widened and with a heavy stroke, stands in for the Czech plate lettering. Plate size, 4 mm edge, characters 75 x 40 mm with an 11.5 mm stroke set 50 mm apart, the Euro band and the two sticker positions follow annexes 16, 25 and 26 of decree 343/2014 as amended in 2026. The first plates of the present system had no Euro band. The present decree is used for the dimensions; the look follows a photograph. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 69,
+        "y": 19.7,
+        "width": 152,
+        "size": 70.61,
+        "scaleX": 0.83,
+        "text": "2H2",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.39
+      },
+      {
+        "id": "sticker-top",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 234,
+        "y": 16.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#C62034\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      },
+      {
+        "id": "sticker-bottom",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 234,
+        "y": 61.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#1E8A4C\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 279,
+        "y": 19.7,
+        "width": 202,
+        "size": 70.61,
+        "scaleX": 0.83,
+        "text": "7149",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.39
+      }
+    ]
+  }
+}

@@ -8,11 +8,12 @@
   },
   "country": "EE",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "2004-present",
   "serial": {
     "pattern": "NNN LLL",
-    "sample": "123 ABC",
+    "sample": "307 RTB",
+    "letters": "ABDEFGHIJKLMNOPRSTUVXYZ",
     "hint": {
       "en": "3 digits + 3 letters",
       "zh": "3 位数字 + 3 位字母"
@@ -20,13 +21,15 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Estonia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Estland)"
   ],
-  "notes": "Gidole with a stroke stands in for the Estonian typeface. The character height is not given in the sources and is estimated. One source gives the plate height as 113 mm; 110 mm is used. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering. The plate is 520 x 113 mm according to two of the articles (520 x 110 mm in the summary box of one); character height, spacing and band are measured from a published drawing of the plate.  The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
-      "height": 110,
+      "height": 113,
       "cornerRadius": 10
     },
     "layers": [
@@ -38,7 +41,7 @@
         "x": 0,
         "y": 0,
         "width": 520,
-        "height": 110,
+        "height": 113,
         "fill": "#FFFFFF"
       },
       {
@@ -46,10 +49,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 47,
+        "height": 105,
         "fill": "#003399"
       },
       {
@@ -57,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 6.9,
+        "y": 13.4,
+        "width": 41.25,
+        "height": 41.25,
         "asset": "eu-stars"
       },
       {
@@ -68,10 +71,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 17,
+        "x": 5,
+        "y": 69,
+        "width": 45,
+        "size": 19,
         "text": "EST",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -83,31 +86,33 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 106.6,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 4
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 19.5,
-        "width": 452,
-        "size": 71,
-        "text": "123 ABC",
+        "x": 60,
+        "y": 20.8,
+        "width": 448,
+        "size": 71.45,
+        "scaleX": 1.02,
+        "text": "307 RTB",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": -2.32,
+        "wordSpacing": 23.96,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 7,
         "stroke": "#111111",
-        "strokeWidth": 5
+        "strokeWidth": 1.55
       }
     ]
   }

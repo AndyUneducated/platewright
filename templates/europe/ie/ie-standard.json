@@ -11,18 +11,21 @@
   "fidelity": "faithful",
   "era": "2013-present",
   "serial": {
-    "pattern": "NNN-L-NNNNN",
-    "sample": "241-D-12345",
+    "pattern": "NNN￼L￼NNNNN",
+    "sample": "131￼W￼12345",
     "letters": "CDGLTW",
     "hint": {
-      "en": "Year and half-year + county + number",
-      "zh": "年份与半年 + 郡代码 + 编号"
+      "en": "Year and half-year + county + number. Counties: C Cork, CE Clare, CN Cavan, CW Carlow, D Dublin, DL Donegal, G Galway, KE Kildare, KK Kilkenny, KY Kerry, L Limerick, LD Longford, LH Louth, LM Leitrim, LS Laois, MH Meath, MN Monaghan, MO Mayo, OY Offaly, RN Roscommon, SO Sligo, T Tipperary, W Waterford, WH Westmeath, WW Wicklow, WX Wexford",
+      "zh": "年份和半年 + 郡代码 + 序号。郡代码：C 科克，CE 克莱尔，CN 卡文，CW 卡洛，D 都柏林，DL 多尼戈尔，G 戈尔韦，KE 基尔代尔，KK 基尔肯尼，KY 凯里，L 利默里克，LD 朗福德，LH 劳斯，LM 利特里姆，LS 莱伊什，MH 米斯，MN 莫纳汉，MO 梅奥，OY 奥法利，RN 罗斯康芒，SO 斯莱戈，T 蒂珀雷里，W 沃特福德，WH 韦斯特米斯，WW 威克洛，WX 韦克斯福德"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Irland)",
+    "https://commons.wikimedia.org/wiki/File:Irish_plate_specification.png"
   ],
-  "notes": "Barlow Semi Condensed stands in for the usual condensed sans serif; no typeface is prescribed. Characters are 70 mm high, the permitted maximum. The place name is Dublin in Irish; its size is approximated.",
+  "notes": "Barlow Condensed stands in for the usual condensed sans serif; no typeface is prescribed. The regulations as summarised in the article allow characters up to 70 mm high and 36 mm wide with a 10 mm stroke, and hyphens 13 to 22 mm long and 10 mm high; the layout follows the specification drawing shown there. The third digit is 1 for the first half of the year and 2 for the second. Waterford is shown. The name of the county in Irish has to be changed together with its code. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -46,10 +49,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 40,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -57,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 6.5,
+        "y": 12.5,
+        "width": 35,
+        "height": 35,
         "asset": "eu-stars"
       },
       {
@@ -68,10 +71,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 17,
+        "x": 5,
+        "y": 66,
+        "width": 38,
+        "size": 19,
         "text": "IRL",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -79,36 +82,58 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "serial",
-        "role": "serial",
-        "type": "text",
+        "id": "border",
+        "role": "border",
+        "type": "rect",
         "visible": true,
-        "x": 54,
-        "y": 32,
-        "width": 452,
-        "size": 70,
-        "text": "241-D-12345",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 1
+        "x": 2.8,
+        "y": 2.8,
+        "width": 514.4,
+        "height": 104.4,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.6
       },
       {
         "id": "county",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 150,
-        "y": 14,
-        "width": 260,
-        "size": 10,
-        "text": "BAILE ÁTHA CLIATH",
-        "font": "barlow-semi-condensed",
+        "x": 130,
+        "y": 10,
+        "width": 322,
+        "size": 11,
+        "text": "PORT LÁIRGE",
+        "font": "noto-sans",
         "align": "middle",
+        "letterSpacing": 0.2,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 1.4
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 28,
+        "width": 462,
+        "size": 70,
+        "scaleX": 0.92,
+        "text": "131￼W￼12345",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.97,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 32,
+          "height": 8,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111"
       }
     ]
   }

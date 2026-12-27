@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pl-temporary",
+  "names": {
+    "en": "Poland · Temporary, red",
+    "zh": "波兰 · 临时牌照（红字）"
+  },
+  "country": "PL",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "LN NNNN",
+    "sample": "D6 5889",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Province letter + digit, then 4 characters",
+      "zh": "省份字母 + 数字，后接 4 位字符"
+    },
+    "segments": [
+      {
+        "layer": "area",
+        "pattern": "LN",
+        "sample": "D6",
+        "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5889",
+        "letters": "ACEFGHJKLMNPRSTUVWXY",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://api.sejm.gov.pl/eli/acts/DU/2022/1847/text.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Polen)"
+  ],
+  "notes": "Gidole with a stroke stands in for the Polish plate lettering. Plate size, 10 mm corner radius, characters 80 mm high, letters 47 mm and digits 43 mm wide, their gaps, the Euro field and the 18 x 30 mm field for the validation sticker follow the drawings in annex 12 of the regulation of 31 August 2022 (Journal of Laws 2022, item 1847). Red on white, for temporary registration and export; the round field shows the end of validity and is simplified. The shades are estimates; the eagle outline is simplified and the certificate marks are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 114,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 114,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 43.5,
+        "height": 107,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 70,
+        "width": 32,
+        "size": 20,
+        "text": "PL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.5,
+        "height": 107.5,
+        "radius": 9,
+        "stroke": "#C9252B",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 17.2,
+        "width": 120,
+        "size": 79.59,
+        "scaleX": 0.96,
+        "text": "D6",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.87,
+        "fit": "squeeze",
+        "fill": "#C9252B",
+        "stroke": "#C9252B",
+        "strokeWidth": 0.41
+      },
+      {
+        "id": "validity",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 201,
+        "y": 35,
+        "width": 44,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          44,
+          44
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#C9252B\"><circle cx=\"22\" cy=\"22\" r=\"19\" stroke-width=\"3\" stroke-dasharray=\"2 1.4\"/><circle cx=\"22\" cy=\"22\" r=\"12.5\" stroke-width=\"3\" stroke-dasharray=\"2.4 1.6\"/><circle cx=\"22\" cy=\"22\" r=\"5.5\" stroke-width=\"2\" stroke-dasharray=\"1.6 1.4\"/></g>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 268,
+        "y": 17.7,
+        "width": 221,
+        "size": 78.59,
+        "scaleX": 0.87,
+        "text": "5889",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.44,
+        "fit": "squeeze",
+        "fill": "#C9252B",
+        "stroke": "#C9252B",
+        "strokeWidth": 1.41
+      }
+    ]
+  }
+}

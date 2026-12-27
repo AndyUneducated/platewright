@@ -8,21 +8,24 @@
   },
   "country": "LV",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "2004-present",
   "serial": {
-    "pattern": "LL-NNNN",
-    "sample": "AB-1234",
+    "pattern": "LL￼NNNN",
+    "sample": "FM￼4763",
+    "letters": "ABCDEFGHJKLMNOPRSTUVXZ",
     "hint": {
-      "en": "2 letters + 1 to 4 digits",
-      "zh": "2 位字母 + 1 至 4 位数字"
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)",
+    "https://lv.wikipedia.org/wiki/Latvijas_transportlīdzekļu_numura_zīmes"
   ],
-  "notes": "Gidole with a stroke stands in for the Austrian-style typeface. The character height is not given in the sources and is estimated. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Gidole with a stroke stands in for the typeface of Latvian plates, named \"Austria\" in the article and close to DIN 1451. The size of type A, 520 x 110 mm, is as published; character height, spacing and band are measured from published drawings of the plate. Numbers have one to four digits. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -46,10 +49,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 47,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -57,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 6.9,
+        "y": 12.4,
+        "width": 41.25,
+        "height": 41.25,
         "asset": "eu-stars"
       },
       {
@@ -68,10 +71,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 21,
+        "x": 5,
+        "y": 68,
+        "width": 45,
+        "size": 20,
         "text": "LV",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -87,27 +90,36 @@
         "y": 3,
         "width": 514,
         "height": 104,
-        "radius": 7.5,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 19.5,
-        "width": 452,
-        "size": 71,
-        "text": "AB-1234",
+        "x": 62,
+        "y": 20.8,
+        "width": 442,
+        "size": 68.47,
+        "scaleX": 1.11,
+        "text": "FM￼4763",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.96,
         "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 36,
+          "height": 9,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 6,
         "stroke": "#111111",
-        "strokeWidth": 5
+        "strokeWidth": 1.53
       }
     ]
   }

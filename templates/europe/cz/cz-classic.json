@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cz-classic",
+  "names": {
+    "en": "Czechia · Old series (until 2001)",
+    "zh": "捷克 · 旧式牌照（2001 年前）"
+  },
+  "country": "CZ",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1994-2001",
+  "serial": {
+    "pattern": "LLL NN-NN",
+    "sample": "ALA 40-11",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVXYZ",
+    "hint": {
+      "en": "2-3 letters for the district and series + 4 digits",
+      "zh": "2-3 位地区和序列字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "LLL",
+        "sample": "ALA",
+        "label": {
+          "en": "District and series",
+          "zh": "地区和序列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "40-11",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tschechien)"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. This is the system of 1960 in its last form, on a reflective plate of the present size; the size, the character height and the layout are taken from a photograph. A stands for Prague.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F2F3F3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 17.3,
+        "width": 181,
+        "size": 74.48,
+        "scaleX": 1.07,
+        "text": "ALA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -3.6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.52
+      },
+      {
+        "id": "sticker-top",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 222,
+        "y": 16.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#C62034\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      },
+      {
+        "id": "sticker-bottom",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 222,
+        "y": 61.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#1E8A4C\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 17.6,
+        "width": 248,
+        "size": 73.74,
+        "scaleX": 0.91,
+        "text": "40-11",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -3.45,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.26
+      }
+    ]
+  }
+}

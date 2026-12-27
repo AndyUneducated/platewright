@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-temporary",
+  "names": {
+    "en": "Austria · Temporary, blue and red",
+    "zh": "奥地利 · 临时牌照（蓝底红边）"
+  },
+  "country": "AT",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1990-present",
+  "serial": {
+    "pattern": "\\R\\E NN LL",
+    "sample": "RE 98 DR",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District + state arms + 2 digits + 2 letters",
+      "zh": "地区代码 + 州徽 + 2 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\R\\E",
+        "sample": "RE",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN LL",
+        "sample": "98 DR",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Plate size, corner radius, red edge stripes (2.8 mm), Euro field (42 x 98 mm), characters 72 mm high and 38 mm wide with a 10 mm stroke, and the spacing of the fields follow Annex 5e of the KDV 1967. German Wikipedia gives the character height as 67 mm. The arms are an original, simplified drawing. The red field, 70 mm wide, gives the year in which the registration ends (sample IV of the annex). Such plates carry no Euro field. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#4FA3D8"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 45.5,
+        "y": 25.5,
+        "width": 97,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "RE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 148.5,
+        "y": 22,
+        "width": 52,
+        "height": 76,
+        "fill": "#ECEEF0",
+        "radius": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 149.5,
+        "y": 28.5,
+        "width": 50,
+        "height": 55,
+        "asset": "at-tyrol"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 146.5,
+        "y": 93,
+        "width": 56,
+        "size": 5,
+        "text": "TIROL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 206.5,
+        "y": 25.5,
+        "width": 208,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "98 DR",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "year-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 450,
+        "y": 0,
+        "width": 70,
+        "height": 120,
+        "fill": "#C4202B"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 457,
+        "y": 40.6,
+        "width": 56,
+        "size": 38.74,
+        "scaleX": 0.75,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.73,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.26
+      }
+    ]
+  }
+}

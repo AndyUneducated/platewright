@@ -3,31 +3,54 @@
   "version": 1,
   "id": "at-classic",
   "names": {
-    "en": "Austria · Without EU band",
-    "zh": "奥地利 · 无欧盟标识"
+    "en": "Austria · Without Euro field (1990–2002)",
+    "zh": "奥地利 · 无欧盟标识（1990–2002）"
   },
   "country": "AT",
-  "category": "historic",
-  "fidelity": "faithful",
+  "category": "passenger",
+  "fidelity": "likeness",
   "era": "1990-2002",
   "serial": {
-    "pattern": "L  NNNNN L",
-    "sample": "W  23456 B",
+    "pattern": "\\S\\Z N LLL",
+    "sample": "SZ 2 BSP",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
     "hint": {
-      "en": "District code + state arms + digits + letters",
-      "zh": "地区代码 + 州徽 + 数字 + 字母"
-    }
+      "en": "District + state arms + digits and letters",
+      "zh": "地区代码 + 州徽 + 数字和字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\S\\Z",
+        "sample": "SZ",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LLL",
+        "sample": "2 BSP",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)"
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
   ],
-  "notes": "The 1990 to 2002 plate, without the EU band. Gidole with a stroke stands in for the Austrian typeface. The arms are those of Vienna, drawn from simple shapes; the stripe width is approximated.",
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Plate size, corner radius, red edge stripes (2.8 mm), Euro field (42 x 98 mm), characters 72 mm high and 38 mm wide with a 10 mm stroke, and the spacing of the fields follow Annex 5e of the KDV 1967. German Wikipedia gives the character height as 67 mm. The arms are an original, simplified drawing. The Euro field was added in November 2002; the earlier version of the annex could not be opened, so the present dimensions are used and the look is taken from a photograph. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
       "height": 120,
-      "cornerRadius": 10
+      "cornerRadius": 7
     },
     "layers": [
       {
@@ -47,10 +70,10 @@
         "type": "rect",
         "visible": true,
         "x": 0,
-        "y": 3,
+        "y": 1.8,
         "width": 520,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "stripe-top-2",
@@ -58,10 +81,10 @@
         "type": "rect",
         "visible": true,
         "x": 0,
-        "y": 8,
+        "y": 7.4,
         "width": 520,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "stripe-bottom-1",
@@ -69,10 +92,10 @@
         "type": "rect",
         "visible": true,
         "x": 0,
-        "y": 109.5,
+        "y": 109.8,
         "width": 520,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "stripe-bottom-2",
@@ -80,61 +103,76 @@
         "type": "rect",
         "visible": true,
         "x": 0,
-        "y": 114.5,
+        "y": 115.4,
         "width": 520,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "district",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 28.5,
-        "width": 488,
-        "size": 63,
-        "text": "W  23456 B",
+        "x": 75.5,
+        "y": 25.5,
+        "width": 97,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "SZ",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": 1.14,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4,
         "stroke": "#111111",
-        "strokeWidth": 4
+        "strokeWidth": 3.04
       },
       {
         "id": "arms",
         "role": "emblem",
-        "type": "svg",
+        "type": "asset",
         "visible": true,
-        "x": 100.1,
-        "y": 32,
-        "width": 35,
-        "height": 42,
-        "viewBox": [
-          0,
-          0,
-          40,
-          48
-        ],
-        "markup": "<path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"#D8262C\"/><path d=\"M15.6 2 H24.4 V18 H38 V26.8 H24.4 V44.2 L20 46 L15.6 44.2 V26.8 H2 V18 H15.6 Z\" fill=\"#FFFFFF\"/><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.4\"/>"
+        "x": 179.5,
+        "y": 28.5,
+        "width": 50,
+        "height": 55,
+        "asset": "at-tyrol"
       },
       {
         "id": "state",
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 97.6,
-        "y": 79,
-        "width": 40,
-        "size": 7.5,
-        "text": "WIEN",
+        "x": 176.5,
+        "y": 93,
+        "width": 56,
+        "size": 5,
+        "text": "TIROL",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 236.5,
+        "y": 25.5,
+        "width": 208,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "2 BSP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 0.6
+        "stroke": "#111111",
+        "strokeWidth": 3.04
       }
     ]
   }

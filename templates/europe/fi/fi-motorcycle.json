@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fi-motorcycle",
+  "names": {
+    "en": "Finland · Motorcycle",
+    "zh": "芬兰 · 摩托车"
+  },
+  "country": "FI",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "LL NNN",
+    "sample": "KM 560",
+    "hint": {
+      "en": "2 letters above, 3 digits below",
+      "zh": "上行 2 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL",
+        "sample": "KM",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "560",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://technical-regulation-information-system.ec.europa.eu/pl/notification/26194/text/F/EN",
+    "https://www.traficom.fi/sites/default/files/media/publication/5396-Trafi_Kilpijuliste_70x100_2015.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Finnland)"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the Finnish plate lettering, whose 1 has no flag. Plate size (165 x 200 mm), characters 70 mm high and up to 40 mm wide with a 9 mm stroke, and the 45 x 85 mm Euro field follow Traficom regulation 65798/2024. A newer series has 2 digits above 3 letters. The shades and the exact positions are estimates; the holes are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 165,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 165,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 45,
+        "height": 85,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 11,
+        "y": 12,
+        "width": 35,
+        "height": 35,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 58,
+        "width": 43,
+        "size": 20,
+        "text": "FIN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.3,
+        "y": 4.3,
+        "width": 156.4,
+        "height": 191.4,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 18.9,
+        "width": 106,
+        "size": 68.21,
+        "scaleX": 0.92,
+        "text": "KM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.13,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.79
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 112.9,
+        "width": 149,
+        "size": 68.21,
+        "scaleX": 0.92,
+        "text": "560",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.13,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.79
+      }
+    ]
+  }
+}

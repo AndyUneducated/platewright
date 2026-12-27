@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cz-historic",
+  "names": {
+    "en": "Czechia · Historic vehicle, green",
+    "zh": "捷克 · 历史车辆（绿字）"
+  },
+  "country": "CZ",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN\\V NNNN",
+    "sample": "01V 1234",
+    "letters": "ABCDEFGHIJKLMNPRSTUVXYZ",
+    "hint": {
+      "en": "Region number + V + 4 characters",
+      "zh": "地区编号 + V + 4 位字符"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "NN\\V",
+        "sample": "01V",
+        "label": {
+          "en": "District and series",
+          "zh": "地区和序列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_293_PZZ.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tschechien)"
+  ],
+  "notes": "Gidole, widened and with a heavy stroke, stands in for the Czech plate lettering. Plate size, 4 mm edge, characters 75 x 40 mm with an 11.5 mm stroke set 50 mm apart, the Euro band and the two sticker positions follow annexes 16, 25 and 26 of decree 343/2014 as amended in 2026. Numbers of historic vehicles begin with two digits for the region (01 is Prague) and V. The article describes green characters on white; no picture was found, so the shade and the edge are assumed. The shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 50,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 13,
+        "width": 40,
+        "height": 40,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 72,
+        "width": 48,
+        "size": 21,
+        "text": "CZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 9,
+        "stroke": "#14884A",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 69,
+        "y": 19.7,
+        "width": 152,
+        "size": 70.61,
+        "scaleX": 0.83,
+        "text": "01V",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#14884A",
+        "stroke": "#14884A",
+        "strokeWidth": 4.39
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 279,
+        "y": 19.7,
+        "width": 202,
+        "size": 70.61,
+        "scaleX": 0.83,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#14884A",
+        "stroke": "#14884A",
+        "strokeWidth": 4.39
+      }
+    ]
+  }
+}

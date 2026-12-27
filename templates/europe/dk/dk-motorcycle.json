@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-motorcycle",
+  "names": {
+    "en": "Denmark · Motorcycle",
+    "zh": "丹麦 · 摩托车"
+  },
+  "country": "DK",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LL NN NNN",
+    "sample": "AB 12 345",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters above, 5 digits below",
+      "zh": "上行 2 位字母，下行 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN NNN",
+        "sample": "12 345",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)",
+    "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The pages read say that motorcycles have the same number format (formerly 10 000 to 18 999) but give neither a size nor a picture, so the size and the whole layout are estimates.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 185,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 185,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.7,
+        "y": 3.7,
+        "width": 232.6,
+        "height": 177.6,
+        "radius": 10,
+        "stroke": "#D4202E",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 24,
+        "width": 140,
+        "size": 62,
+        "scaleX": 1,
+        "text": "AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 6.36,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 100,
+        "width": 216,
+        "size": 62,
+        "scaleX": 0.85,
+        "text": "12 345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.57,
+        "wordSpacing": -6.56,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

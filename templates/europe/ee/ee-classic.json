@@ -1,0 +1,108 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ee-classic",
+  "names": {
+    "en": "Estonia · Without Euro band (1991–2004)",
+    "zh": "爱沙尼亚 · 无欧盟标识（1991–2004）"
+  },
+  "country": "EE",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1991-2004",
+  "serial": {
+    "pattern": "NNN LLL",
+    "sample": "882 JAG",
+    "letters": "ABDEFGHIJKLMNOPRSTUVXYZ",
+    "hint": {
+      "en": "3 digits + 3 letters, the first for the region",
+      "zh": "3 位数字 + 3 位字母（首字母代表地区）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Estonia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Estland)"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering. The plate is 520 x 113 mm according to two of the articles (520 x 110 mm in the summary box of one); character height, spacing and band are measured from a published drawing of the plate. The size of the older plate is not stated; the sticker for the yearly inspection is simplified. The shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 106.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 233,
+        "y": 20,
+        "width": 34,
+        "height": 74,
+        "fill": "#E8602C",
+        "radius": 2
+      },
+      {
+        "id": "sticker-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 235,
+        "y": 48,
+        "width": 30,
+        "size": 18,
+        "text": "00",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20.8,
+        "width": 488,
+        "size": 71.45,
+        "scaleX": 1.02,
+        "text": "882 JAG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.32,
+        "wordSpacing": 73.96,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.55
+      }
+    ]
+  }
+}

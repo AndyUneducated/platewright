@@ -3,26 +3,28 @@
   "version": 1,
   "id": "lv-classic",
   "names": {
-    "en": "Latvia · Flag plate",
-    "zh": "拉脱维亚 · 国旗标识(旧式)"
+    "en": "Latvia · Flag (1994–2004)",
+    "zh": "拉脱维亚 · 国旗标识（1994–2004）"
   },
   "country": "LV",
-  "category": "historic",
+  "category": "passenger",
   "fidelity": "likeness",
   "era": "1994-2004",
   "serial": {
-    "pattern": "LL-NNNN",
-    "sample": "CD-2345",
+    "pattern": "LL￼NNNN",
+    "sample": "CD￼2345",
+    "letters": "ABCDEFGHJKLMNOPRSTUVXZ",
     "hint": {
-      "en": "2 letters + 1 to 4 digits",
-      "zh": "2 位字母 + 1 至 4 位数字"
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)",
+    "https://lv.wikipedia.org/wiki/Latvijas_transportlīdzekļu_numura_zīmes"
   ],
-  "notes": "The small national flag with LV stands on the plain white plate; its exact size is approximated. Gidole with a stroke stands in for the Austrian-style typeface. The character height is not given in the sources and is estimated. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Gidole with a stroke stands in for the typeface of Latvian plates, named \"Austria\" in the article and close to DIN 1451. The size of type A, 520 x 110 mm, is as published; character height, spacing and band are measured from published drawings of the plate. The flag and the code LV stand without a blue band; no photograph was found, so their place is estimated. The shades are estimates.",
   "design": {
     "plate": {
       "width": 520,
@@ -42,30 +44,30 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "band-flag",
+        "id": "flag",
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 10.8,
-        "y": 24.5,
-        "width": 28.5,
-        "height": 19,
+        "x": 16,
+        "y": 18,
+        "width": 36,
+        "height": 24,
         "viewBox": [
           0,
           0,
-          30,
-          20
+          36,
+          24
         ],
-        "markup": "<rect width=\"30\" height=\"20\" fill=\"#9E3039\"/><rect y=\"8\" width=\"30\" height=\"4\" fill=\"#FFFFFF\"/>"
+        "markup": "<rect width=\"36\" height=\"24\" fill=\"#9D2235\"/><rect y=\"9.6\" width=\"36\" height=\"4.8\" fill=\"#FFFFFF\"/>"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 7,
-        "y": 72,
-        "width": 36,
+        "x": 12,
+        "y": 66,
+        "width": 44,
         "size": 20,
         "text": "LV",
         "font": "barlow-semi-condensed",
@@ -82,27 +84,36 @@
         "y": 3,
         "width": 514,
         "height": 104,
-        "radius": 7.5,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 19.5,
-        "width": 452,
-        "size": 71,
-        "text": "CD-2345",
+        "x": 62,
+        "y": 20.8,
+        "width": 442,
+        "size": 68.47,
+        "scaleX": 1.11,
+        "text": "CD￼2345",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.96,
         "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 36,
+          "height": 9,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 6,
         "stroke": "#111111",
-        "strokeWidth": 5
+        "strokeWidth": 1.53
       }
     ]
   }

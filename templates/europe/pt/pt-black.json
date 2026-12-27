@@ -1,0 +1,87 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pt-black",
+  "names": {
+    "en": "Portugal · Black plate (1937–1992)",
+    "zh": "葡萄牙 · 黑底白字（1937–1992）"
+  },
+  "country": "PT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1937-1992",
+  "serial": {
+    "pattern": "LL￼NN￼NN",
+    "sample": "DL￼84￼15",
+    "letters": "ABCDEFGHIJLMNOPQRSTUVXZ",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Portugal)"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. The pages give no size, so it is estimated, as are the character height and the edge; the look follows a photograph.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#1A1C1F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 112,
+        "radius": 10,
+        "stroke": "#E9EAEA",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 23.6,
+        "width": 472,
+        "size": 72.89,
+        "scaleX": 0.96,
+        "text": "DL￼84￼15",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.27,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 44,
+          "height": 11,
+          "colors": {
+            "fill": "#F2F2F0"
+          }
+        },
+        "fill": "#F2F2F0",
+        "stroke": "#F2F2F0",
+        "strokeWidth": 3.11
+      }
+    ]
+  }
+}

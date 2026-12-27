@@ -11,6 +11,12 @@ Updated at the end of every milestone and whenever work stops. Read this first w
 | M4 Rest of Asia, Oceania | done | Deployed. Pitcairn and Tokelau issue no plates (marked in the plan). |
 | M5 Rest of the Americas, Africa | done | Deployed. |
 | M6 Fictional, polish | done | 27 fictional templates. Polish pass applied everywhere: inline separators, serial.segments, serial.letters, Ethiopic inscriptions, FE-Schrift-like face. |
+| M7 Review fixes and speed | done | Build-time thumbnails, PNG limits, damaged-storage recovery, word spacing, end-to-end tests in Chromium, Firefox and WebKit. |
+| M8 Accuracy, Tier 1 | done | See the accuracy table in docs/COVERAGE.md. Unverified plates say why in `notes`. |
+| M9 Depth, Tier 1 | done | Motorcycle, commercial, diplomatic, temporary and earlier series. |
+| M10 Accuracy, Tier 2 and 3 | done | One pass. Countries without a published size stay unverified. |
+| M11 Depth, Tier 2 | partly | Done for the countries named in the briefs; the coverage plan does not yet require the new classes. |
+| M12 Finish | partly | Done: linked serials (`mirror`), `serial.digits`, check letters. Open: sRGB profile in PDF, offline use, rename `mx-qr`, `mirror` for Morocco and Ethiopia, pentagonal plates. |
 
 ## Log
 
@@ -41,3 +47,4 @@ Phase 2 in docs/ROADMAP.md: M7 (review fixes and speed), then M8 (accuracy pass,
 - 2026-12-27 01:40: Resumed after the usage limit reset. 450 templates deployed (CI green). In progress and uncommitted: Africa, M4 batches, fictional batch, and the src/ change (text features: scaleX, skew, arc, OpenType features, inline separator assets, multi-layer serials, narrow spaces, serial letter sets; more fonts; HarfBuzz shaping; fix for notches in stroked text). To push while authors are still writing: check out HEAD in a separate worktree, run `npm run coverage` there, and commit that docs/COVERAGE.md.
 - 2026-12-27 02:00: 791 templates deployed, all 369 required plates done, CI green. The HarfBuzz text engine and the new text features are deployed. Remaining: finish and review the polish pass (serial.segments, serial.letters, Ethiopic inscriptions, FE-Schrift-like font) for Asia, Europe, Africa and South America, then run the full suite, push, and check the live site.
 - 2026-12-27 02:05: All milestones done. 791 templates, 369 of 369 required plates. Open follow-ups, none blocking: verify letter sets and `likeness` plates against photos or official sources; a word-spacing option for text; rename the shared `mx-qr` asset to a neutral name; Korean digit font; computed check letters (Singapore); Safari, Firefox and real-device testing; an sRGB profile in PDF; decide on a LICENSE file.
+- 2026-12-27: Phase 2 pass finished and pushed: 1236 templates. Every country folder was checked against its sources by an author agent and reviewed on contact sheets. Next: add the classes the authors proposed to templates/_coverage/plan.json so coverage tracks them; second accuracy pass on templates still without `verified`.

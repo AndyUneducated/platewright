@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "se-motorcycle",
+  "names": {
+    "en": "Sweden · Motorcycle",
+    "zh": "瑞典 · 摩托车"
+  },
+  "country": "SE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNL",
+    "sample": "BKC 48D",
+    "letters": "ABCDEFGHJKLMNPRSTUWXYZ",
+    "hint": {
+      "en": "3 letters above, 2 digits + digit or letter below",
+      "zh": "上行 3 位字母，下行 2 位数字 + 1 位数字或字母"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LLL",
+        "sample": "BKC",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNL",
+        "sample": "48D",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.transportstyrelsen.se/TSFS/TSFS%202015_63k.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sweden",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Schweden)"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swedish plate lettering. The plate size (170 x 150 mm), the two rows, the colours and the edge follow regulation TSFS 2015:63. It gives no character height, and no photograph was found, so lettering and positions are estimates.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 32,
+        "height": 68,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 9,
+        "width": 26,
+        "height": 26,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 46,
+        "width": 26,
+        "size": 16,
+        "text": "S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 162.8,
+        "height": 142.8,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 17.5,
+        "width": 124,
+        "size": 49,
+        "scaleX": 1.04,
+        "text": "BKC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.67,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 84.5,
+        "width": 124,
+        "size": 49,
+        "scaleX": 1.04,
+        "text": "48D",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.67,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1
+      }
+    ]
+  }
+}

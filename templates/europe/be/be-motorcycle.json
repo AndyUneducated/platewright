@@ -1,0 +1,229 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-motorcycle",
+  "names": {
+    "en": "Belgium · Motorcycle",
+    "zh": "比利时 · 摩托车"
+  },
+  "country": "BE",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "\\M￼LLL NNN",
+    "sample": "M￼AXJ 464",
+    "hint": {
+      "en": "M + 3 letters above, 3 digits below",
+      "zh": "上行为 M + 3 位字母，下行为 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "\\M￼LLL",
+        "sample": "M￼AXJ",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "464",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.code-de-la-route.be/fr/reglementation/download/2001014154~8uoz2qh7si",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Belgien,_seit_2010)"
+  ],
+  "notes": "Barlow Semi Condensed, widened, stands in for the Belgian lettering, whose B and D have small spurs. Plate size, 5 mm edge, characters 50 mm high and 30 mm wide set 39.2 mm apart, the 31 x 62 mm Euro field and the oval seal follow the ministerial decree of 23 July 2001 in its current form. The shades follow the RAL numbers named in the text as closely as a screen allows. The security marks are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 7,
+        "y": 71,
+        "width": 31,
+        "height": 62,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 74,
+        "width": 26,
+        "height": 26,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 109,
+        "width": 27,
+        "size": 17,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 203.8,
+        "height": 133.8,
+        "radius": 9,
+        "stroke": "#8D1D2C",
+        "strokeWidth": 5
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 6.5,
+        "y": 6.5,
+        "width": 5,
+        "height": 5,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 198.5,
+        "y": 6.5,
+        "width": 5,
+        "height": 5,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 6.5,
+        "y": 128.5,
+        "width": 5,
+        "height": 5,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 198.5,
+        "y": 128.5,
+        "width": 5,
+        "height": 5,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 14,
+        "width": 190,
+        "size": 50,
+        "scaleX": 0.98,
+        "text": "M￼AXJ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3.17,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 30,
+          "height": 7.5,
+          "colors": {
+            "fill": "#8D1D2C"
+          }
+        },
+        "fill": "#8D1D2C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 75,
+        "y": 76,
+        "width": 125,
+        "size": 50,
+        "scaleX": 0.98,
+        "text": "464",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "letterSpacing": 3.17,
+        "fit": "squeeze",
+        "fill": "#8D1D2C"
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 58,
+        "y": 12,
+        "width": 10.26,
+        "height": 16.34,
+        "viewBox": [
+          0,
+          0,
+          27,
+          43
+        ],
+        "markup": "<ellipse cx=\"13.5\" cy=\"21.5\" rx=\"12\" ry=\"20\" fill=\"none\" stroke=\"#8D1D2C\" stroke-width=\"2.2\"/><path d=\"M20 13 A8 8 0 1 0 19 24 M7 15 L13 32 L20 15\" fill=\"none\" stroke=\"#8D1D2C\" stroke-width=\"2.2\"/>"
+      }
+    ]
+  }
+}

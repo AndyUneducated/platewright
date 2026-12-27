@@ -12,16 +12,18 @@
   "era": "2021-present",
   "serial": {
     "pattern": "\\G NNNN L",
-    "sample": "G 1234 A",
+    "sample": "G 6442 F",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
-      "en": "G + 4 digits + series letter",
-      "zh": "G + 4 位数字 + 系列字母"
+      "en": "G + 4 digits + letter",
+      "zh": "G + 4 位数字 + 1 位字母"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Gibraltar"
   ],
-  "notes": "Overpass stands in for Charles Wright, which Gibraltar shares with the UK; the 79 mm character height is taken from the UK rules and is not stated for Gibraltar. The band has carried no stars since 2021; its place on the left and its size are assumed.",
+  "notes": "Overpass stands in for Charles Wright, which Gibraltar shares with the United Kingdom. The size is as published; the characters are 79 mm high as under the British rules, which fits a photograph, and spacing, band and thin edge are measured from it. The band has carried no stars since 2021. Yellow rear plate. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -38,28 +40,28 @@
         "y": 0,
         "width": 520,
         "height": 111,
-        "fill": "#F9C80E"
+        "fill": "#F8C200"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 111,
-        "fill": "#003399"
+        "x": 2,
+        "y": 2,
+        "width": 48,
+        "height": 107,
+        "fill": "#1440B4"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 47,
-        "width": 37,
-        "size": 17,
+        "x": 5,
+        "y": 72,
+        "width": 42,
+        "size": 21,
         "text": "GBZ",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -67,20 +69,35 @@
         "fill": "#FFFFFF"
       },
       {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.7,
+        "y": 1.7,
+        "width": 516.6,
+        "height": 107.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 1.4
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
+        "x": 62,
         "y": 16,
-        "width": 452,
+        "width": 444,
         "size": 79,
-        "text": "G 1234 A",
+        "scaleX": 0.83,
+        "text": "G 6442 F",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": 0.1,
+        "wordSpacing": -4.52,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#111111"
       }
     ]
   }

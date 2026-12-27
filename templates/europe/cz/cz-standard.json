@@ -11,19 +11,42 @@
   "fidelity": "faithful",
   "era": "2004-present",
   "serial": {
-    "pattern": "NLN  NNNN",
-    "sample": "1A2  3456",
-    "letters": "ABCEHJKLMPSTUZ",
+    "pattern": "NLN NNNN",
+    "sample": "4A2 3000",
+    "letters": "ABCDEFGHIJKLMNPRSTUVXYZ",
     "hint": {
-      "en": "Digit + region letter + digit, 4 digits",
-      "zh": "数字 + 地区字母 + 数字 + 4 位数字"
-    }
+      "en": "Digit + region letter + digit, then 4 digits",
+      "zh": "1 位数字 + 地区字母 + 1 位数字，后接 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "NLN",
+        "sample": "4A2",
+        "letters": "ABCEHJKLMPSTUZ",
+        "label": {
+          "en": "District and series",
+          "zh": "地区和序列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3000",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
+    "https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_293_PZZ.pdf",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Czech_Republic",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Tschechien)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Czech typeface. The character height is not given in the sources and is estimated. The two inspection stickers of the rear plate are original drawings without text; hide them for a front plate. A is the letter of Prague. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Gidole, widened and with a heavy stroke, stands in for the Czech plate lettering. Plate size, 4 mm edge, characters 75 x 40 mm with an 11.5 mm stroke set 50 mm apart, the Euro band and the two sticker positions follow annexes 16, 25 and 26 of decree 343/2014 as amended in 2026. The letter stands for the region (A is Prague). Prague now puts a second letter in the third place and a letter at the start of the last group. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -47,10 +70,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 5,
+        "y": 5,
+        "width": 50,
+        "height": 100,
         "fill": "#003399"
       },
       {
@@ -58,10 +81,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 10,
+        "y": 13,
+        "width": 40,
+        "height": 40,
         "asset": "eu-stars"
       },
       {
@@ -69,9 +92,9 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
+        "x": 6,
         "y": 72,
-        "width": 37,
+        "width": 48,
         "size": 21,
         "text": "CZ",
         "font": "barlow-semi-condensed",
@@ -84,46 +107,85 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 69,
+        "y": 19.7,
+        "width": 152,
+        "size": 70.61,
+        "scaleX": 0.83,
+        "text": "4A2",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.39
+      },
+      {
+        "id": "sticker-top",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 234,
+        "y": 16.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#C62034\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      },
+      {
+        "id": "sticker-bottom",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 234,
+        "y": 61.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#1E8A4C\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 17,
-        "width": 452,
-        "size": 76,
-        "text": "1A2  3456",
-        "font": "barlow-semi-condensed",
+        "x": 279,
+        "y": 19.7,
+        "width": 202,
+        "size": 70.61,
+        "scaleX": 0.83,
+        "text": "3000",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 3.29,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2
-      },
-      {
-        "id": "stickers",
-        "role": "sticker",
-        "type": "svg",
-        "visible": true,
-        "x": 231.9,
-        "y": 24,
-        "width": 26.6,
-        "height": 62,
-        "viewBox": [
-          0,
-          0,
-          24,
-          56
-        ],
-        "markup": "<circle cx=\"12\" cy=\"13\" r=\"11.4\" fill=\"#2E9E57\"/><circle cx=\"12\" cy=\"13\" r=\"7\" fill=\"#FFFFFF\"/><path d=\"M12 13 V7.6 M12 13 L15.6 15\" stroke=\"#1C6B39\" stroke-width=\"1.4\"/><circle cx=\"12\" cy=\"43\" r=\"11.4\" fill=\"#C9D0D6\"/><circle cx=\"12\" cy=\"43\" r=\"8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/><path d=\"M8 39 H16 V44 C16 47 14 48.4 12 49 C10 48.4 8 47 8 44 Z\" fill=\"#7F8A94\"/>"
+        "stroke": "#111111",
+        "strokeWidth": 4.39
       }
     ]
   }

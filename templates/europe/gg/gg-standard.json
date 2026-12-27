@@ -11,17 +11,17 @@
   "fidelity": "likeness",
   "serial": {
     "pattern": "NNNNN",
-    "sample": "12345",
+    "sample": "48373",
     "hint": {
-      "en": "Up to 5 digits, no letters",
-      "zh": "最多 5 位数字,无字母"
+      "en": "Up to 5 digits",
+      "zh": "最多 5 位数字"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guernsey",
-    "https://olavsplates.com/guernsey.html"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guernsey"
   ],
-  "notes": "Overpass stands in for the UK-style digits. Silver on black is one of several permitted colour schemes. The GBG oval appears on only some plates; hide the left band to remove it. The character height is not given in the sources and is estimated. The border is an assumption.",
+  "notes": "Overpass stands in for the British-style digits. The size is as published; character height, spacing and layout are measured from published pictures. Silver on black is one of several permitted colour schemes, and the strip with name, flag and GBG is optional; hide the left band to remove it. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -38,64 +38,71 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#141414"
+        "fill": "#151617"
       },
       {
-        "id": "oval",
-        "role": "band-left",
-        "type": "ellipse",
-        "visible": true,
-        "x": 18,
-        "y": 39,
-        "width": 48,
-        "height": 32,
-        "fill": "#FFFFFF",
-        "stroke": "#111111",
-        "strokeWidth": 1.6
-      },
-      {
-        "id": "oval-text",
+        "id": "band-name",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 24,
-        "y": 48,
-        "width": 36,
-        "size": 14,
+        "x": 7,
+        "y": 13,
+        "width": 60,
+        "size": 10,
+        "text": "GUERNSEY",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9A56A"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 31,
+        "width": 50,
+        "height": 33.3,
+        "viewBox": [
+          0,
+          0,
+          48,
+          32
+        ],
+        "markup": "<rect width=\"48\" height=\"32\" fill=\"#FFFFFF\"/><path d=\"M20 0h8v32h-8z M0 12h48v8H0z\" fill=\"#E8112D\"/><path d=\"M22.5 7h3v7.5H36v3H25.5V25h-3v-7.5H12v-3h10.5z\" fill=\"#F9DD16\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 76,
+        "width": 46,
+        "size": 21,
         "text": "GBG",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
-      },
-      {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
-        "stroke": "#D9DDE0",
-        "strokeWidth": 2
+        "fill": "#C9A56A"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 76,
-        "y": 17,
-        "width": 424,
-        "size": 76,
-        "text": "12345",
+        "x": 96,
+        "y": 20,
+        "width": 348,
+        "size": 70,
+        "scaleX": 1.01,
+        "text": "48373",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": 3.21,
         "fit": "squeeze",
-        "fill": "#D9DDE0",
-        "letterSpacing": 10
+        "fill": "#D9DDE0"
       }
     ]
   }

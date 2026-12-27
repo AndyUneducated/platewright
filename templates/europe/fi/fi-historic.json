@@ -3,25 +3,28 @@
   "version": 1,
   "id": "fi-historic",
   "names": {
-    "en": "Finland · Museum vehicle",
-    "zh": "芬兰 · 博物馆车辆"
+    "en": "Finland · Museum vehicle, black",
+    "zh": "芬兰 · 博物馆车辆（黑底）"
   },
   "country": "FI",
   "category": "historic",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "serial": {
-    "pattern": "LLL-NNN",
-    "sample": "MAA-123",
+    "pattern": "LL￼NNN",
+    "sample": "MA￼126",
     "hint": {
-      "en": "2-3 letters + up to 3 digits",
+      "en": "2 or 3 letters + up to 3 digits",
       "zh": "2-3 位字母 + 最多 3 位数字"
     }
   },
   "sources": [
+    "https://technical-regulation-information-system.ec.europa.eu/pl/notification/26194/text/F/EN",
+    "https://www.traficom.fi/sites/default/files/media/publication/5396-Trafi_Kilpijuliste_70x100_2015.pdf",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Finland",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Finnland)"
   ],
-  "notes": "Barlow Condensed stands in for the Finnish typeface. Size (338 x 118 mm) is as published. The character height is not given in the sources and is estimated. The white border is an assumption.",
+  "notes": "Gidole, widened and with a stroke, stands in for the Finnish plate lettering, whose 1 has no flag. Plate size, characters 72 mm high with an 11 mm stroke, the 12.5 x 13.5 mm dash and the 45 x 100 mm Euro field follow Traficom regulation 65798/2024. White on black for museum-registered vehicles, 338 or 397 mm wide. The shades and the place of the holes are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 338,
@@ -38,20 +41,20 @@
         "y": 0,
         "width": 338,
         "height": 118,
-        "fill": "#141414"
+        "fill": "#151515"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 332,
-        "height": 112,
-        "radius": 7.5,
-        "stroke": "#FFFFFF",
-        "strokeWidth": 2
+        "x": 4.3,
+        "y": 4.3,
+        "width": 329.4,
+        "height": 109.4,
+        "radius": 8,
+        "stroke": "#F5F5F3",
+        "strokeWidth": 2.6
       },
       {
         "id": "serial",
@@ -59,15 +62,52 @@
         "type": "text",
         "visible": true,
         "x": 16,
-        "y": 22,
-        "width": 308,
-        "size": 74,
-        "text": "MAA-123",
-        "font": "barlow-condensed",
+        "y": 24.7,
+        "width": 306,
+        "size": 68.63,
+        "scaleX": 1.02,
+        "text": "MA￼126",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.93,
         "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 2
+        "inline": {
+          "asset": "fi-dash",
+          "width": 27,
+          "height": 12.5,
+          "colors": {
+            "fill": "#F5F5F3"
+          }
+        },
+        "fill": "#F5F5F3",
+        "stroke": "#F5F5F3",
+        "strokeWidth": 3.37
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 11.5,
+        "y": 55.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#C9CDD1",
+        "stroke": "#8E9297",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 324.5,
+        "y": 55.5,
+        "width": 7,
+        "height": 7,
+        "fill": "#C9CDD1",
+        "stroke": "#8E9297",
+        "strokeWidth": 0.4
       }
     ]
   }

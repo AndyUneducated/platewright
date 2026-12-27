@@ -12,17 +12,19 @@
   "era": "2007-present",
   "serial": {
     "pattern": "LL NN LLL",
-    "sample": "CJ 48 BKC",
+    "sample": "CJ 27 UJM",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
     "hint": {
-      "en": "County code + 2 digits + 3 letters",
-      "zh": "县代码 + 2 位数字 + 3 位字母"
+      "en": "County code + 2-3 digits + 3 letters",
+      "zh": "县代码 + 2-3 位数字 + 3 位字母"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Romania",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Rumänien)"
   ],
-  "notes": "Gidole with a stroke stands in for DIN 1451. The sources give no character height, so it is estimated. Bucharest uses B and two or three digits. The inspection label and the codes and holograms added in September 2024 are left out.",
+  "notes": "Gidole with a stroke stands in for DIN 1451 Mittelschrift, which the article names. The size (type A) is as published; the character height, about 75 mm, the spacing and the band are measured from photographs. CJ is Cluj; Bucharest has the single letter B with two or three digits. New security marks were added in 2024 and are left out. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -46,10 +48,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 38,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -57,10 +59,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 7.0,
-        "y": 14.3,
-        "width": 32,
-        "height": 32,
+        "x": 4.9,
+        "y": 13.9,
+        "width": 36.25,
+        "height": 36.25,
         "asset": "eu-stars"
       },
       {
@@ -69,9 +71,9 @@
         "type": "text",
         "visible": true,
         "x": 5,
-        "y": 69.3,
-        "width": 37,
-        "size": 22,
+        "y": 67,
+        "width": 36,
+        "size": 19,
         "text": "RO",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -83,31 +85,33 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 8,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 56,
-        "y": 19.25,
-        "width": 450,
-        "size": 71.5,
-        "text": "CJ 48 BKC",
+        "x": 48,
+        "y": 18.5,
+        "width": 462,
+        "size": 73,
+        "scaleX": 0.99,
+        "text": "CJ 27 UJM",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": -3.22,
+        "wordSpacing": -9.33,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 5,
         "stroke": "#111111",
-        "strokeWidth": 4.5
+        "strokeWidth": 2
       }
     ]
   }

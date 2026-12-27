@@ -1,0 +1,202 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hu-motorcycle",
+  "names": {
+    "en": "Hungary · Motorcycle",
+    "zh": "匈牙利 · 摩托车"
+  },
+  "country": "HU",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2022-present",
+  "serial": {
+    "pattern": "LL LL NNN",
+    "sample": "AA AA 123",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "2 + 2 letters above, 3 digits below",
+      "zh": "上行 2 + 2 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "First letters",
+          "zh": "前两位字母"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Second letters",
+          "zh": "后两位字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://njt.jog.gov.hu/jogszabaly/2011-326-20-22",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hungary",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ungarn)"
+  ],
+  "notes": "Share Tech, widened and with a stroke, stands in for the tamper-resistant lettering of 2022. Plate size (240 x 130 mm), 4 mm edge, characters 49 mm high, their fields and gaps, the Euro band and the place of the arms follow the drawing for type B in the annex to government decree 326/2011. The stroke is an estimate. The arms are an original, simplified drawing. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 50,
+        "height": 122,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10.2,
+        "y": 26.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 76,
+        "width": 40,
+        "size": 26,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 235.6,
+        "height": 125.6,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 13.4,
+        "width": 76,
+        "size": 47.3,
+        "scaleX": 1.13,
+        "text": "AA",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.56,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.7
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 132.4,
+        "y": 15.4,
+        "width": 25.1,
+        "height": 39,
+        "viewBox": [
+          0,
+          0,
+          40,
+          62
+        ],
+        "markup": "<clipPath id=\"c\"><path d=\"M4 18 H36 V42 C36 52 28 57 20 60 C12 57 4 52 4 42 Z\"/></clipPath><g clip-path=\"url(#c)\"><rect width=\"40\" height=\"62\" fill=\"#CE2939\"/><path d=\"M4 26 H20 M4 36 H20 M4 46 H20 M4 56 H20\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><path d=\"M20 60 V52 C22 47 25 50 28 46 C31 50 34 47 38 52 V62 H20 Z\" fill=\"#477050\"/><path d=\"M28 23 V47 M24 28.6 H32 M22.6 34.6 H33.4\" stroke=\"#FFFFFF\" stroke-width=\"2.4\"/></g><path d=\"M4 18 H36 V42 C36 52 28 57 20 60 C12 57 4 52 4 42 Z\" fill=\"none\" stroke=\"#5A4310\" stroke-width=\"1.2\"/><path d=\"M8 16.6 V11 C8 6 13 3.6 20 3.6 C27 3.6 32 6 32 11 V16.6 Z\" fill=\"#E3B341\" stroke=\"#5A4310\" stroke-width=\"0.9\"/><path d=\"M8 12.6 H32 M20 3.6 V12.6\" stroke=\"#5A4310\" stroke-width=\"0.9\"/><path d=\"M20 3.6 L21.8 0.4 M20.2 1 L23 2.4\" stroke=\"#5A4310\" stroke-width=\"1.1\"/>"
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 156,
+        "y": 13.4,
+        "width": 76,
+        "size": 47.3,
+        "scaleX": 1.13,
+        "text": "AA",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.56,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 69.6,
+        "width": 101.5,
+        "size": 46.8,
+        "scaleX": 0.97,
+        "text": "123",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 1.49,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      }
+    ]
+  }
+}

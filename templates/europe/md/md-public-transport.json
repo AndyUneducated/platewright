@@ -3,15 +3,17 @@
   "version": 1,
   "id": "md-public-transport",
   "names": {
-    "en": "Moldova · Public transport",
-    "zh": "摩尔多瓦 · 公共客运"
+    "en": "Moldova · Public transport, yellow",
+    "zh": "摩尔多瓦 · 公共交通（黄底）"
   },
   "country": "MD",
   "category": "commercial",
   "fidelity": "likeness",
+  "era": "2015-present",
   "serial": {
     "pattern": "LLL NNN",
-    "sample": "BKC 482",
+    "sample": "ABC 012",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -20,7 +22,7 @@
       {
         "layer": "letters",
         "pattern": "LLL",
-        "sample": "BKC",
+        "sample": "ABC",
         "label": {
           "en": "Letters",
           "zh": "字母"
@@ -29,7 +31,7 @@
       {
         "layer": "serial",
         "pattern": "NNN",
-        "sample": "482",
+        "sample": "012",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -40,10 +42,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Moldova",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Republik_Moldau)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
-    "https://logos-pres.md/en/news/yellow-license-plates-will-be-abolished/"
+    "https://www.asp.gov.md/sites/default/files/documents/agentia/legislatie/acte-institutionale/%5Basp%5Dordin-nr.607-din-21092018.pdf"
   ],
-  "notes": "Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for FE-Schrift. Yellow plates were compulsory for licensed passenger carriers from 2014; in 2025 a draft decree proposed to abolish them. The sources give no character height, so it is estimated. The sources give 110 and 112 mm for the height; 112 is used. The band is wider than an EU band, but its width is estimated, and the arms on the flag are reduced to an eagle outline. The embossed fields for hologram and sticker are plain circles in estimated positions. The letters and the digits are separate parts because of the stickers between them.",
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift, which the article names. The size, 520 x 112 mm, is confirmed by an order of the Public Services Agency of 2018; character height, spacing, band and the two round fields are measured from a published drawing. The arms on the flag are reduced to an eagle outline. The order lists the same plate with a yellow background; the shade and its look are not shown in the pages read. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -60,17 +62,17 @@
         "y": 0,
         "width": 520,
         "height": 112,
-        "fill": "#FFD100"
+        "fill": "#F9C80E"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 50,
-        "height": 112,
+        "x": 4,
+        "y": 4,
+        "width": 47,
+        "height": 104,
         "fill": "#003399"
       },
       {
@@ -78,8 +80,8 @@
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 4.5,
-        "y": 16,
+        "x": 7,
+        "y": 17,
         "width": 41,
         "height": 26,
         "viewBox": [
@@ -95,10 +97,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5,
-        "y": 70.56,
-        "width": 42,
-        "size": 23,
+        "x": 6,
+        "y": 68,
+        "width": 43,
+        "size": 24,
         "text": "MD",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -110,75 +112,76 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 106,
-        "radius": 8,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 105.6,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
-      },
-      {
-        "id": "hologram",
-        "role": "sticker",
-        "type": "ellipse",
-        "visible": true,
-        "x": 261,
-        "y": 24,
-        "width": 24,
-        "height": 24,
-        "fill": "#C9CED3",
-        "stroke": "#9AA1A8",
-        "strokeWidth": 0.8
-      },
-      {
-        "id": "sticker-field",
-        "role": "sticker",
-        "type": "ellipse",
-        "visible": true,
-        "x": 261,
-        "y": 62,
-        "width": 24,
-        "height": 24,
-        "stroke": "#9AA1A8",
-        "strokeWidth": 0.8
+        "strokeWidth": 4
       },
       {
         "id": "letters",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 73.3,
-        "y": 19.7,
-        "width": 179.9,
-        "size": 72.6,
-        "text": "BKC",
+        "x": 80,
+        "y": 19.3,
+        "width": 173,
+        "size": 73.39,
+        "scaleX": 1.23,
+        "text": "ABC",
         "font": "share-tech-mono",
         "align": "middle",
+        "letterSpacing": -12.42,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4,
         "stroke": "#111111",
-        "strokeWidth": 3.4
+        "strokeWidth": 1.61
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 272,
+        "y": 21,
+        "width": 22,
+        "height": 22,
+        "fill": "#C9CED3",
+        "stroke": "#9AA2A9",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "sticker-field",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 263,
+        "y": 54,
+        "width": 40,
+        "height": 40,
+        "stroke": "#7F878E",
+        "strokeWidth": 0.7
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 313.0,
-        "y": 19.7,
-        "width": 179.9,
-        "size": 72.6,
-        "scaleX": 1.08,
-        "text": "482",
+        "x": 316,
+        "y": 19.4,
+        "width": 167,
+        "size": 73.28,
+        "scaleX": 1.2,
+        "text": "012",
         "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -5.17,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 7.2,
         "stroke": "#111111",
-        "strokeWidth": 3.4
+        "strokeWidth": 1.72
       }
     ]
   }

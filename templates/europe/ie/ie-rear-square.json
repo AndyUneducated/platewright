@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ie-rear-square",
+  "names": {
+    "en": "Ireland · Two rows",
+    "zh": "爱尔兰 · 双行牌照"
+  },
+  "country": "IE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "NNN￼L NNNNN",
+    "sample": "131￼D 12345",
+    "letters": "CDGLTW",
+    "hint": {
+      "en": "Year, half-year and county above, number below",
+      "zh": "上行为年份、半年和郡代码，下行为序号"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "NNN￼L",
+        "sample": "131￼D",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Irland)",
+    "https://commons.wikimedia.org/wiki/File:Irish_plate_specification.png"
+  ],
+  "notes": "Barlow Condensed stands in for the usual condensed sans serif; no typeface is prescribed. The plate of 340 x 220 mm with 70 mm characters follows the specification drawing shown in the article. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 220,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 220,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 45,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.8,
+        "y": 13.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 68,
+        "width": 43,
+        "size": 20,
+        "text": "IRL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 334.4,
+        "height": 214.4,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "county",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 17,
+        "width": 250,
+        "size": 13,
+        "text": "BAILE ÁTHA CLIATH",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 46,
+        "width": 250,
+        "size": 70,
+        "scaleX": 0.96,
+        "text": "131￼D",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1.19,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 36,
+          "height": 9,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 134,
+        "width": 270,
+        "size": 70,
+        "scaleX": 0.96,
+        "text": "12345",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 4.19,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

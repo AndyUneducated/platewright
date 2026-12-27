@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-export",
+  "names": {
+    "en": "Austria · Transfer and export, green",
+    "zh": "奥地利 · 过境/出口牌照（绿底）"
+  },
+  "country": "AT",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1990-present",
+  "serial": {
+    "pattern": "\\G\\F N LLL",
+    "sample": "GF 1 DSP",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District + state arms + digit + 3 letters",
+      "zh": "地区代码 + 州徽 + 1 位数字 + 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\G\\F",
+        "sample": "GF",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LLL",
+        "sample": "1 DSP",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Plate size, corner radius, red edge stripes (2.8 mm), Euro field (42 x 98 mm), characters 72 mm high and 38 mm wide with a 10 mm stroke, and the spacing of the fields follow Annex 5e of the KDV 1967. German Wikipedia gives the character height as 67 mm. The arms are an original, simplified drawing. For transfer drives (Überstellungskennzeichen, sample IV). The 50 x 61 mm sticker with the day of expiry is simplified and unpunched. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#12915F"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 25.5,
+        "width": 97,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "GF",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 157,
+        "y": 22,
+        "width": 48,
+        "height": 76,
+        "fill": "#ECEEF0",
+        "radius": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 161.6,
+        "y": 25,
+        "width": 38.75,
+        "height": 62,
+        "asset": "at-lower-austria"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 155,
+        "y": 93,
+        "width": 52,
+        "size": 4,
+        "text": "NIEDERÖSTERREICH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 211,
+        "y": 25.5,
+        "width": 195,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "1 DSP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "valid-top",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 17,
+        "width": 56,
+        "size": 6.5,
+        "text": "gültig bis",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "vignette",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 455,
+        "y": 29,
+        "width": 50,
+        "height": 61,
+        "fill": "#E9ECEC",
+        "radius": 2
+      },
+      {
+        "id": "vignette-print",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 458,
+        "y": 36,
+        "width": 44,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          44,
+          44
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#B23A48\"><circle cx=\"22\" cy=\"22\" r=\"20\" stroke-width=\"3\" stroke-dasharray=\"2 1.2\"/><circle cx=\"22\" cy=\"22\" r=\"13.6\" stroke-width=\"3\" stroke-dasharray=\"3 2\"/><path d=\"M22 22 V11 M22 22 L31.5 27.5 M22 22 L12.5 27.5\" stroke-width=\".8\"/></g>"
+      },
+      {
+        "id": "valid-bottom",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 97,
+        "width": 56,
+        "size": 6.5,
+        "text": "valid until",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

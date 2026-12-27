@@ -3,8 +3,8 @@
   "version": 1,
   "id": "ua-public-transport",
   "names": {
-    "en": "Ukraine · Public transport",
-    "zh": "乌克兰 · 公共客运"
+    "en": "Ukraine · Public transport, yellow",
+    "zh": "乌克兰 · 公共交通（黄底）"
   },
   "country": "UA",
   "category": "commercial",
@@ -12,7 +12,7 @@
   "era": "2015-present",
   "serial": {
     "pattern": "LL NNNN LL",
-    "sample": "KA 4827 AA",
+    "sample": "AK 9265 AK",
     "letters": "ABCEHIKMOPTX",
     "hint": {
       "en": "Region code + 4 digits + 2 letters",
@@ -21,11 +21,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ukraine)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
-    "https://unn.ua/en/news/ukrainian-vehicle-license-plates-what-types-there-are-and-what-the-letters-and-numbers-mean"
+    "https://dnaop.com/html/61544/doc-%D0%94%D0%A1%D0%A2%D0%A3_4278_2004",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ukraine)"
   ],
-  "notes": "Gidole with a stroke stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. Only A, B, E, I, K, M, H, O, P, C, T and X are used on ordinary plates, the Cyrillic letters that look like Latin ones. The sources describe the band as blue with the flag above UA, one also mentions the coat of arms: the trident is a hidden part, drawn by us. Used by taxis and buses. The shade of yellow is estimated.",
+  "notes": "Gidole with a stroke stands in for the plate lettering. The size, 520 x 112 mm, is given in the article and in the national standard DSTU 4278; character height (76 mm), spacing and band are measured from published pictures. Black on yellow for buses, minibuses and taxis with a licence. Only letters that look alike in Cyrillic and Latin are used. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -42,17 +42,17 @@
         "y": 0,
         "width": 520,
         "height": 112,
-        "fill": "#FFD200"
+        "fill": "#FBE514"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 46,
-        "height": 112,
+        "x": 4,
+        "y": 4,
+        "width": 43,
+        "height": 104,
         "fill": "#003399"
       },
       {
@@ -60,27 +60,27 @@
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 6,
-        "y": 14,
-        "width": 34,
-        "height": 24,
+        "x": 9,
+        "y": 16,
+        "width": 33,
+        "height": 23.3,
         "viewBox": [
           0,
           0,
           34,
           24
         ],
-        "markup": "<rect width=\"34\" height=\"12\" fill=\"#1F63C7\"/><rect y=\"12\" width=\"34\" height=\"12\" fill=\"#FFD500\"/><rect x=\"0.4\" y=\"0.4\" width=\"33.2\" height=\"23.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\"/>"
+        "markup": "<rect width=\"34\" height=\"12\" fill=\"#3FA0E8\"/><rect y=\"12\" width=\"34\" height=\"12\" fill=\"#FFD500\"/>"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5,
-        "y": 77.0,
-        "width": 38,
-        "size": 23,
+        "x": 6,
+        "y": 72,
+        "width": 39,
+        "size": 21,
         "text": "UA",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -88,52 +88,37 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "band-trident",
-        "role": "band-left",
-        "type": "svg",
-        "visible": false,
-        "x": 16,
-        "y": 44,
-        "width": 14,
-        "height": 19.6,
-        "viewBox": [
-          0,
-          0,
-          20,
-          28
-        ],
-        "markup": "<path d=\"M10 1 C8.4 5 9 9 8.6 13 C8.4 15.4 6.4 16 5.4 14.4 C4.8 11 4.6 6 1 3 V21 H6.4 C7 23.6 8.4 25 10 27 C11.6 25 13 23.6 13.6 21 H19 V3 C15.4 6 15.2 11 14.6 14.4 C13.6 16 11.6 15.4 11.4 13 C11 9 11.6 5 10 1 Z\" fill=\"#FFD500\"/>"
-      },
-      {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 106,
-        "radius": 8,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 106.6,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 56,
-        "y": 20.25,
-        "width": 450,
-        "size": 71.5,
-        "text": "KA 4827 AA",
+        "x": 52,
+        "y": 18.9,
+        "width": 460,
+        "size": 74.12,
+        "scaleX": 0.86,
+        "text": "AK 9265 AK",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.32,
+        "wordSpacing": -10.4,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4,
         "stroke": "#111111",
-        "strokeWidth": 4.5
+        "strokeWidth": 1.88
       }
     ]
   }

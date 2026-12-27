@@ -3,27 +3,29 @@
   "version": 1,
   "id": "no-no-band",
   "names": {
-    "en": "Norway · Without flag band",
-    "zh": "挪威 · 无国旗条"
+    "en": "Norway · Without band (2002–2006)",
+    "zh": "挪威 · 无国旗标识（2002–2006）"
   },
   "country": "NO",
-  "category": "historic",
+  "category": "passenger",
   "fidelity": "likeness",
   "era": "2002-2006",
   "serial": {
     "pattern": "LL NNNNN",
-    "sample": "SV 48271",
+    "sample": "UN 27231",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
       "en": "2 letters + 5 digits",
       "zh": "2 位字母 + 5 位数字"
     }
   },
   "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. Plates in the European size had no blue band before November 2006. The 2002 typeface with characters of equal width is not reproduced.",
+  "notes": "Barlow Semi Condensed, widened, stands in for the lettering used from 2002 to 2006. Plate size, colours and number format follow section 2-13 and the sections around it in the Norwegian regulation on the use of vehicles; character height (72 mm), spacing and the band are measured from photographs. This lettering was replaced in 2006 because some letters were hard to tell apart. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -47,10 +49,10 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
         "radius": 8,
         "stroke": "#111111",
         "strokeWidth": 2
@@ -60,16 +62,18 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 24,
-        "y": 17.0,
-        "width": 472,
-        "size": 76,
-        "text": "SV 48271",
+        "x": 18,
+        "y": 19,
+        "width": 484,
+        "size": 72,
+        "scaleX": 1.09,
+        "text": "UN 27231",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.35,
+        "wordSpacing": 25.17,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 6
+        "fill": "#111111"
       }
     ]
   }

@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-motorcycle",
+  "names": {
+    "en": "Russia · Motorcycle",
+    "zh": "俄罗斯 · 摩托车"
+  },
+  "country": "RU",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "NNNN LL NN",
+    "sample": "1133 AA 77",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "4 digits; below 2 letters and the region code",
+      "zh": "上行 4 位数字，下行 2 位字母和地区代码"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1133",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://legalacts.ru/doc/gost-r-50577-2018-natsionalnyi-standart-rossiiskoi-federatsii-znaki-gosudarstvennye/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 4 in the smaller form of 190 x 145 mm introduced with the 2018 edition of the standard; the larger one is 245 x 185 mm. The standard lists characters of 45 mm with a 7 mm stroke, which fits published pictures of this plate; the positions are measured from such a picture. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The fixing holes are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 145,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 145,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 182,
+        "height": 137,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 15.1,
+        "width": 150,
+        "size": 42.78,
+        "scaleX": 1.03,
+        "text": "1133",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.13,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.22
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 66.2,
+        "width": 46,
+        "size": 12.61,
+        "scaleX": 1.31,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.36,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.39
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 139,
+        "y": 64.5,
+        "width": 24,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#1C57A7\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D52B1E\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"19.4\" fill=\"none\" stroke=\"#555555\" stroke-width=\"0.6\"/>"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 86.4,
+        "width": 84,
+        "size": 43.2,
+        "scaleX": 1.18,
+        "text": "AA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.93,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 96,
+        "y": 86,
+        "width": 3,
+        "height": 54,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 86.7,
+        "width": 80,
+        "size": 42.67,
+        "scaleX": 0.99,
+        "text": "77",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.32,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.33
+      }
+    ]
+  }
+}

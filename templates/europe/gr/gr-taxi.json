@@ -3,27 +3,29 @@
   "version": 1,
   "id": "gr-taxi",
   "names": {
-    "en": "Greece · Taxi",
-    "zh": "希腊 · 出租车"
+    "en": "Greece · Taxi, yellow",
+    "zh": "希腊 · 出租车（黄底）"
   },
   "country": "GR",
   "category": "commercial",
   "fidelity": "faithful",
   "era": "2004-present",
   "serial": {
-    "pattern": "\\T\\AL-NNNN",
-    "sample": "TAB-1234",
+    "pattern": "\\T\\AL￼NNNN",
+    "sample": "TAZ￼4559",
     "letters": "ABEZHIKMNOPTYX",
     "hint": {
-      "en": "TA + letter + 4 digits",
-      "zh": "TA + 1 位字母 + 4 位数字"
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
     }
   },
   "sources": [
+    "https://www.dsanet.gr/Epikairothta/Nomothesia/yaoik4700-330_04.htm",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Greece",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Griechenland)"
   ],
-  "notes": "Gidole with a stroke stands in for the Greek typeface. The character height is not given in the sources and is estimated. Only letters that look the same in Greek and Latin are issued. The seal above the hyphen is a simplified original drawing without its Greek lettering, and its position is approximated. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Gidole with a stroke stands in for DIN 1451, which the Greek decision of 2004 prescribes (narrow letters, medium digits). The 45 mm Euro field, the 4 mm edge set in by 1 mm and characters 77 mm high and 44 mm wide with an 11 mm stroke follow ministerial decision 4700/330/2004. Vehicles for public use have a yellow plate; numbers of taxis begin with TA. Only the 14 letters that look the same in Greek and Latin are used. The seal above the dash is a simplified original drawing. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -40,17 +42,17 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#F9C80E"
+        "fill": "#FFE100"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
+        "x": 5,
+        "y": 5,
         "width": 45,
-        "height": 110,
+        "height": 100,
         "fill": "#003399"
       },
       {
@@ -58,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 8.8,
+        "y": 13.2,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -69,10 +71,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 21,
+        "x": 6,
+        "y": 70,
+        "width": 43,
+        "size": 20,
         "text": "GR",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -88,9 +90,9 @@
         "y": 3,
         "width": 514,
         "height": 104,
-        "radius": 7.5,
+        "radius": 10,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 4
       },
       {
         "id": "serial",
@@ -98,34 +100,43 @@
         "type": "text",
         "visible": true,
         "x": 54,
-        "y": 20,
-        "width": 452,
-        "size": 70,
-        "text": "TAB-1234",
+        "y": 18.2,
+        "width": 458,
+        "size": 73.64,
+        "scaleX": 0.88,
+        "text": "TAZ￼4559",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 44,
+          "height": 11,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 3,
         "stroke": "#111111",
-        "strokeWidth": 5
+        "strokeWidth": 3.36
       },
       {
         "id": "seal",
-        "role": "sticker",
+        "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 247.9,
-        "y": 21.5,
-        "width": 17,
-        "height": 17,
+        "x": 237,
+        "y": 8,
+        "width": 30,
+        "height": 30,
         "viewBox": [
           0,
           0,
-          20,
-          20
+          30,
+          30
         ],
-        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9.2\" fill=\"#DDE2E6\" stroke=\"#8D979F\" stroke-width=\"0.9\"/><circle cx=\"10\" cy=\"10\" r=\"6.4\" fill=\"none\" stroke=\"#8D979F\" stroke-width=\"0.7\"/><path d=\"M8.4 6 H11.6 V8.4 H14 V11.6 H11.6 V14 H8.4 V11.6 H6 V8.4 H8.4 Z\" fill=\"#8D979F\"/>"
+        "markup": "<circle cx=\"15\" cy=\"15\" r=\"14\" fill=\"#F3F4F4\" stroke=\"#5B6066\" stroke-width=\"1.6\"/><circle cx=\"15\" cy=\"15\" r=\"11.2\" fill=\"none\" stroke=\"#5B6066\" stroke-width=\"2.4\" stroke-dasharray=\"1.5 1.1\"/><path d=\"M10 9 H20 V16 Q19.5 20.6 15 22.4 Q10.5 20.6 10 16Z\" fill=\"none\" stroke=\"#5B6066\" stroke-width=\"1.3\"/><path d=\"M15 9 V22 M10 14.4 H20\" stroke=\"#5B6066\" stroke-width=\"1.5\"/>"
       }
     ]
   }

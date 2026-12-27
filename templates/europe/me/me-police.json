@@ -4,33 +4,34 @@
   "id": "me-police",
   "names": {
     "en": "Montenegro · Police",
-    "zh": "黑山 · 警察"
+    "zh": "黑山 · 警车"
   },
   "country": "ME",
   "category": "police",
   "fidelity": "likeness",
   "era": "2008-present",
   "serial": {
-    "pattern": "LL LL NNN",
-    "sample": "PG PA 482",
+    "pattern": "\\P LL NNN",
+    "sample": "P PG 003",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVZ",
     "hint": {
-      "en": "Municipality code, then letters and digits",
-      "zh": "城市代码，后接字母和数字"
+      "en": "P + arms + municipality + 3 digits",
+      "zh": "P + 国徽 + 市镇代码 + 3 位数字"
     },
     "segments": [
       {
         "layer": "municipality",
-        "pattern": "LL",
-        "sample": "PG",
+        "pattern": "\\P",
+        "sample": "P",
         "label": {
-          "en": "Municipality",
-          "zh": "市镇"
+          "en": "Police",
+          "zh": "警车标志"
         }
       },
       {
         "layer": "serial",
         "pattern": "LL NNN",
-        "sample": "PA 482",
+        "sample": "PG 003",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -42,7 +43,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Montenegro",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Montenegro)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The coat of arms is an original, simplified drawing. The other municipality codes follow the same layout. Police plates have blue characters in the civilian format; the letters of the sample are only an example.",
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The arms and the outline of the country below them are original, simplified drawings. Blue characters: P for the police, then the municipality and three digits, as on a photograph. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -66,20 +68,20 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
-        "fill": "#003399"
+        "x": 4,
+        "y": 4,
+        "width": 48,
+        "height": 102,
+        "fill": "#14287A"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5,
-        "y": 78.0,
-        "width": 37,
+        "x": 6,
+        "y": 78,
+        "width": 44,
         "size": 19,
         "text": "MNE",
         "font": "barlow-semi-condensed",
@@ -92,39 +94,55 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 8,
-        "stroke": "#111111",
-        "strokeWidth": 2
+        "x": 2.2,
+        "y": 2.2,
+        "width": 515.6,
+        "height": 105.6,
+        "radius": 9,
+        "stroke": "#1B4AA0",
+        "strokeWidth": 1.6
       },
       {
         "id": "municipality",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 56,
-        "y": 17.0,
+        "x": 62,
+        "y": 18.5,
         "width": 116,
-        "size": 76,
-        "text": "PG",
-        "font": "barlow-semi-condensed",
+        "size": 72.04,
+        "scaleX": 1.02,
+        "text": "P",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -2.08,
         "fit": "squeeze",
         "fill": "#1B4AA0",
-        "letterSpacing": 3
+        "stroke": "#1B4AA0",
+        "strokeWidth": 0.96
+      },
+      {
+        "id": "arms-disc",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 184,
+        "y": 18,
+        "width": 42,
+        "height": 42,
+        "fill": "#D8202B",
+        "stroke": "#E3B53A",
+        "strokeWidth": 1.2
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 180,
-        "y": 31,
-        "width": 45,
-        "height": 47.25,
+        "x": 190,
+        "y": 24,
+        "width": 30,
+        "height": 31.5,
         "viewBox": [
           0,
           0,
@@ -134,20 +152,41 @@
         "markup": "<path d=\"M16.5 0.8 L18.4 2.6 L20 0.4 L21.6 2.6 L23.5 0.8 L23 5 H17 Z\" fill=\"#D9A21B\"/><path d=\"M20 11 C19 7 16 4 12.5 5 L9 7 L12.4 8.6 C14 9.4 14.4 11 14 13 C10 10 6 10 2.5 12 C3 19 5 25 10 28 L12 26 L12.6 30 L15 28 L15.4 34 L18 32 L18.6 38 L20 42 Z\" fill=\"#D9A21B\"/><g transform=\"translate(40 0) scale(-1 1)\"><path d=\"M20 11 C19 7 16 4 12.5 5 L9 7 L12.4 8.6 C14 9.4 14.4 11 14 13 C10 10 6 10 2.5 12 C3 19 5 25 10 28 L12 26 L12.6 30 L15 28 L15.4 34 L18 32 L18.6 38 L20 42 Z\" fill=\"#D9A21B\"/></g><path d=\"M14.6 16 H25.4 V25 C25.4 29 22.6 31 20 32.4 C17.4 31 14.6 29 14.6 25 Z\" fill=\"#B5162B\"/><path d=\"M16 26 H24 C23.4 28.4 21.8 29.8 20 30.8 C18.2 29.8 16.6 28.4 16 26 Z\" fill=\"#2F8A45\"/><path d=\"M16.4 22 C18 19.6 21 19.4 23.6 20.6 L23 22 L23.4 24.6 H22 L21.6 22.8 H18.8 L18 24.6 H16.8 Z\" fill=\"#F0C64A\"/>"
       },
       {
+        "id": "outline",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 188,
+        "y": 64,
+        "width": 34,
+        "height": 30,
+        "viewBox": [
+          0,
+          0,
+          34,
+          30
+        ],
+        "markup": "<path d=\"M12 2 L20 5 L27 12 L31 14 L27 19 L21 22 L20 28 L13 22 L5 16 L4 10 L9 8Z\" fill=\"none\" stroke=\"#9AA2A9\" stroke-width=\"1\"/>"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 233,
-        "y": 17.0,
-        "width": 272,
-        "size": 76,
-        "text": "PA 482",
-        "font": "barlow-semi-condensed",
+        "x": 232,
+        "y": 18.6,
+        "width": 274,
+        "size": 71.72,
+        "scaleX": 0.95,
+        "text": "PG 003",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.23,
+        "wordSpacing": -15.76,
         "fit": "squeeze",
         "fill": "#1B4AA0",
-        "letterSpacing": 3
+        "stroke": "#1B4AA0",
+        "strokeWidth": 1.28
       }
     ]
   }

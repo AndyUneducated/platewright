@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1980",
+  "names": {
+    "en": "Soviet Union · 1980 series",
+    "zh": "苏联 · 1980 年式"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1980-1994",
+  "serial": {
+    "pattern": "L NNNN LL",
+    "sample": "с 0223 КК",
+    "letters": "абвгдежзиклмнопрстухчшэюяКАБВ",
+    "hint": {
+      "en": "Letter + 4 digits + 2 letters for the region",
+      "zh": "1 位字母 + 4 位数字 + 2 位地区字母"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "с",
+        "letters": "абвгдежзиклмнопрстухчшэюя",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0223",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "КК",
+        "letters": "АБВГДЕЖИКЛМНОПРСТУФХЦЧШЭЮЯ",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. White plate of the standard developed in 1977 and introduced in 1980. The pages read give no measurements, so the size and the characters are taken over from the present plate, and the layout from a published picture. The first letter is a small Cyrillic letter, enlarged; the last two stand for the region (КК is Krasnodar).",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 15.6,
+        "width": 56,
+        "size": 78.74,
+        "scaleX": 1.01,
+        "text": "с",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -5.94,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 87,
+        "y": 20.8,
+        "width": 242,
+        "size": 72.47,
+        "scaleX": 0.87,
+        "text": "0223",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8.54,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.53
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 352,
+        "y": 20.1,
+        "width": 152,
+        "size": 73.74,
+        "scaleX": 1.15,
+        "text": "КК",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.13,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      }
+    ]
+  }
+}

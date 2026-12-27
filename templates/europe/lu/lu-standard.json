@@ -8,11 +8,12 @@
   },
   "country": "LU",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "2003-present",
   "serial": {
     "pattern": "LL NNNN",
-    "sample": "XY 3456",
+    "sample": "QV 8043",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "2 letters + 4 digits",
       "zh": "2 位字母 + 4 位数字"
@@ -22,7 +23,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Luxembourg",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Luxemburg)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the real typeface. The character height is not given in the sources and is estimated. The shade of yellow is approximated.",
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and band are measured from a photograph and a published drawing. The security code of eight characters that the maker adds is left out. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -39,17 +41,17 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#F9C80E"
+        "fill": "#FBB80F"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -57,10 +59,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 7.6,
+        "y": 13.6,
+        "width": 38.75,
+        "height": 38.75,
         "asset": "eu-stars"
       },
       {
@@ -68,10 +70,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 21,
+        "x": 5,
+        "y": 68,
+        "width": 44,
+        "size": 20,
         "text": "L",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -79,20 +81,37 @@
         "fill": "#FFFFFF"
       },
       {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 17,
-        "width": 452,
-        "size": 76,
-        "text": "XY 3456",
-        "font": "barlow-semi-condensed",
+        "x": 58,
+        "y": 19.8,
+        "width": 448,
+        "size": 70.44,
+        "scaleX": 0.92,
+        "text": "QV 8043",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 5.25,
+        "wordSpacing": -8.19,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 6
+        "stroke": "#111111",
+        "strokeWidth": 3.56
       }
     ]
   }

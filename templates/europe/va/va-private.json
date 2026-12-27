@@ -4,23 +4,23 @@
   "id": "va-private",
   "names": {
     "en": "Vatican City · Private",
-    "zh": "梵蒂冈 · 私人车辆"
+    "zh": "梵蒂冈 · 私家车"
   },
   "country": "VA",
   "category": "passenger",
-  "fidelity": "likeness",
-  "era": "1988-present",
+  "fidelity": "faithful",
+  "era": "2011-present",
   "serial": {
-    "pattern": "",
-    "sample": "CV 01482",
+    "pattern": "\\C\\V NNNNN",
+    "sample": "CV 03566",
     "hint": {
-      "en": "CV, then 5 digits",
-      "zh": "CV，后接 5 位数字"
+      "en": "CV + 5 digits",
+      "zh": "CV + 5 位数字"
     },
     "segments": [
       {
         "layer": "code",
-        "pattern": "",
+        "pattern": "\\C\\V",
         "sample": "CV",
         "label": {
           "en": "Code",
@@ -30,7 +30,7 @@
       {
         "layer": "serial",
         "pattern": "NNNNN",
-        "sample": "01482",
+        "sample": "03566",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -40,11 +40,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vatican_City",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Vatikanstadt)",
-    "https://matriculasdelmundo.com/en/vatican.html",
-    "https://www.targheitaliane.it/vatican/vatican.html?noframe"
+    "https://it.wikipedia.org/wiki/Targhe_d'immatricolazione_della_Città_del_Vaticano",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Vatikanstadt)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The size is 486 x 109 mm as given by two collector sites; Wikipedia lists 520 x 110 mm. The sources describe no coat of arms on the face of current plates. CV marks private vehicles of residents.",
+  "notes": "Gidole with a stroke stands in for the lettering. The rear plate of 486 x 109 mm with characters 80 mm high, 40 mm wide and 10 mm thick is described in the Italian article; the English one lists 520 x 110 mm. The spacing is measured from photographs. The lead seal and the two holes of its wire are left out. CV is for vehicles of citizens and residents. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 486,
@@ -61,39 +61,58 @@
         "y": 0,
         "width": 486,
         "height": 109,
-        "fill": "#FFFFFF"
+        "fill": "#F5F6F6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 482.8,
+        "height": 105.8,
+        "radius": 8,
+        "stroke": "#C3C8CC",
+        "strokeWidth": 0.8
       },
       {
         "id": "code",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 22,
-        "y": 18.0,
-        "width": 124,
-        "size": 72,
+        "x": 36,
+        "y": 15.6,
+        "width": 102,
+        "size": 77.79,
+        "scaleX": 0.82,
         "text": "CV",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 1.11,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4
+        "stroke": "#111111",
+        "strokeWidth": 2.21
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 176,
-        "y": 18.0,
-        "width": 286,
-        "size": 72,
-        "text": "01482",
-        "font": "barlow-semi-condensed",
+        "x": 192,
+        "y": 15.7,
+        "width": 252,
+        "size": 77.68,
+        "scaleX": 0.79,
+        "text": "03566",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0.06,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 6
+        "stroke": "#111111",
+        "strokeWidth": 2.32
       }
     ]
   }

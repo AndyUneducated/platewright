@@ -12,17 +12,19 @@
   "serial": {
     "pattern": "Z\\N NNNNN",
     "sample": "ZN 48271",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
       "en": "ZN + 5 digits",
       "zh": "ZN + 5 位数字"
     }
   },
   "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)",
-    "https://snl.no/bilkjennetegn"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. Svalbard uses the Norwegian plate for vehicles that are not taxed for public roads: yellow on black, with the letters ZN. The sources do not say whether it has the flag band, so the band is a hidden part that can be switched on.",
+  "notes": "Barlow Semi Condensed stands in for the lettering. The Norwegian regulation prescribes pale yellow characters on black for vehicles registered for use on Svalbard; the size is that of the ordinary plate. Whether plates for Svalbard carry the Norwegian band is not known, so none is shown. The shades and the thin edge are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -39,79 +41,38 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#151515"
-      },
-      {
-        "id": "band",
-        "role": "band-left",
-        "type": "rect",
-        "visible": false,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
-        "fill": "#003399"
-      },
-      {
-        "id": "band-flag",
-        "role": "band-left",
-        "type": "svg",
-        "visible": false,
-        "x": 5,
-        "y": 16,
-        "width": 36,
-        "height": 26.2,
-        "viewBox": [
-          0,
-          0,
-          22,
-          16
-        ],
-        "markup": "<rect width=\"22\" height=\"16\" fill=\"#BA0C2F\"/><path d=\"M6 0 H10 V16 H6 Z M0 6 H22 V10 H0 Z\" fill=\"#FFFFFF\"/><path d=\"M7 0 H9 V16 H7 Z M0 7 H22 V9 H0 Z\" fill=\"#00205B\"/>"
-      },
-      {
-        "id": "band-text",
-        "role": "band-left",
-        "type": "text",
-        "visible": false,
-        "x": 5,
-        "y": 69.3,
-        "width": 37,
-        "size": 24,
-        "text": "N",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#111111"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
+        "x": 3.8,
+        "y": 3.8,
+        "width": 512.4,
+        "height": 102.4,
         "radius": 8,
-        "stroke": "#F2C500",
-        "strokeWidth": 2
+        "stroke": "#F0DB73",
+        "strokeWidth": 1.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 56,
-        "y": 17.0,
-        "width": 450,
-        "size": 76,
+        "x": 18,
+        "y": 19,
+        "width": 484,
+        "size": 72,
+        "scaleX": 1.05,
         "text": "ZN 48271",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 2.76,
+        "wordSpacing": 7.7,
         "fit": "squeeze",
-        "fill": "#F2C500",
-        "letterSpacing": 4
+        "fill": "#F0DB73"
       }
     ]
   }

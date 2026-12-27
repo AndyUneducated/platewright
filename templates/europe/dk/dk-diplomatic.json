@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-diplomatic",
+  "names": {
+    "en": "Denmark · Diplomatic",
+    "zh": "丹麦 · 外交牌照"
+  },
+  "country": "DK",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1976-present",
+  "serial": {
+    "pattern": "LL \\7\\6 NNN",
+    "sample": "AS 76 843",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 76 or 77 + 3 digits",
+      "zh": "2 位字母 + 76 或 77 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)",
+    "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The size, 504 x 120 mm, is the one named in the overview of European plates; Danish Wikipedia calls a typical plate 502 x 120 mm. Character height, spacing and band are measured from photographs and published pictures. White on blue. The digits always begin with 76 or 77. New plates also have the Euro band; the form without it is shown. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 504,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 504,
+        "height": 120,
+        "fill": "#1F6FB8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.8,
+        "y": 3.8,
+        "width": 496.4,
+        "height": 112.4,
+        "radius": 10,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 23,
+        "width": 468,
+        "size": 74,
+        "scaleX": 0.93,
+        "text": "AS 76 843",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3.56,
+        "wordSpacing": -7.23,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

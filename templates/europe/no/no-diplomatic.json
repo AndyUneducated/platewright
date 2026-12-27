@@ -1,0 +1,79 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "no-diplomatic",
+  "names": {
+    "en": "Norway · Diplomatic",
+    "zh": "挪威 · 外交牌照"
+  },
+  "country": "NO",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "\\C\\D NNNNN",
+    "sample": "CD 53094",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "CD + 5 digits, the first two for the country",
+      "zh": "CD + 5 位数字，前两位代表国家"
+    }
+  },
+  "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering introduced in 2006, which resembles Myriad. Plate size, colours and number format follow section 2-13 and the sections around it in the Norwegian regulation on the use of vehicles; character height (72 mm), spacing and the band are measured from photographs. Yellow on blue. This plate carries no country band. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#2C8FDC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 19,
+        "width": 472,
+        "size": 72,
+        "scaleX": 0.98,
+        "text": "CD 53094",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 4.36,
+        "wordSpacing": 2.5,
+        "fit": "squeeze",
+        "fill": "#FFF04A"
+      }
+    ]
+  }
+}

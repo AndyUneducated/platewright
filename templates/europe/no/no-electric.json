@@ -3,27 +3,29 @@
   "version": 1,
   "id": "no-electric",
   "names": {
-    "en": "Norway · Electric",
-    "zh": "挪威 · 电动车"
+    "en": "Norway · Electric vehicle (EL)",
+    "zh": "挪威 · 电动汽车（EL）"
   },
   "country": "NO",
   "category": "electric",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2006-present",
   "serial": {
     "pattern": "\\E\\L NNNNN",
-    "sample": "EL 48271",
+    "sample": "EL 14325",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
-      "en": "EL + 5 digits; later series use EK, EV and others",
-      "zh": "EL + 5 位数字；后续使用 EK、EV 等"
+      "en": "EL + 5 digits",
+      "zh": "EL + 5 位数字"
     }
   },
   "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. Electric cars differ from other cars only in the letters.",
+  "notes": "Barlow Semi Condensed stands in for the lettering introduced in 2006, which resembles Myriad. Plate size, colours and number format follow section 2-13 and the sections around it in the Norwegian regulation on the use of vehicles; character height (72 mm), spacing and the band are measured from photographs. Prefixes beginning with E mark electric vehicles; EK, EV and others follow the same layout. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -47,10 +49,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 3,
+        "y": 3,
+        "width": 50,
+        "height": 104,
         "fill": "#003399"
       },
       {
@@ -58,27 +60,27 @@
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 5,
-        "y": 16,
+        "x": 10,
+        "y": 19,
         "width": 36,
-        "height": 26.2,
+        "height": 26,
         "viewBox": [
           0,
           0,
           22,
           16
         ],
-        "markup": "<rect width=\"22\" height=\"16\" fill=\"#BA0C2F\"/><path d=\"M6 0 H10 V16 H6 Z M0 6 H22 V10 H0 Z\" fill=\"#FFFFFF\"/><path d=\"M7 0 H9 V16 H7 Z M0 7 H22 V9 H0 Z\" fill=\"#00205B\"/>"
+        "markup": "<rect width=\"22\" height=\"16\" fill=\"#C8102E\"/><path d=\"M6 0h4v16h-4z M0 6h22v4H0z\" fill=\"#FFFFFF\"/><path d=\"M7 0h2v16h-2z M0 7h22v2H0z\" fill=\"#00205B\"/>"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5,
-        "y": 69.3,
-        "width": 37,
-        "size": 24,
+        "x": 4,
+        "y": 68,
+        "width": 48,
+        "size": 21,
         "text": "N",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -90,10 +92,10 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
         "radius": 8,
         "stroke": "#111111",
         "strokeWidth": 2
@@ -104,15 +106,17 @@
         "type": "text",
         "visible": true,
         "x": 56,
-        "y": 17.0,
-        "width": 450,
-        "size": 76,
-        "text": "EL 48271",
+        "y": 19,
+        "width": 456,
+        "size": 72,
+        "scaleX": 0.98,
+        "text": "EL 14325",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 4.36,
+        "wordSpacing": 2.5,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#111111"
       }
     ]
   }

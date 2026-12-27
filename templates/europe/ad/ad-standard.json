@@ -12,9 +12,9 @@
   "era": "2011-present",
   "serial": {
     "pattern": "L NNNN",
-    "sample": "R 2468",
+    "sample": "L 3705",
     "hint": {
-      "en": "1 letter + 4 digits",
+      "en": "Letter + 4 digits",
       "zh": "1 位字母 + 4 位数字"
     }
   },
@@ -22,7 +22,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Andorra",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Andorra)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the real dies. The character height is not given in the sources and is estimated. The coat of arms is a simplified original drawing, and the exact placement of arms, code and motto is approximated.",
+  "notes": "Gidole with a stroke stands in for the lettering and Overpass for the legends. The size is as published; character height, spacing and layout are measured from published pictures. The arms are a simplified original drawing without their scroll frame, and the pale mountains printed in the background are left out. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 340,
@@ -39,33 +40,30 @@
         "y": 0,
         "width": 340,
         "height": 120,
-        "fill": "#FFFFFF"
+        "fill": "#F4F5F5"
       },
       {
-        "id": "serial",
-        "role": "serial",
-        "type": "text",
+        "id": "border",
+        "role": "border",
+        "type": "rect",
         "visible": true,
-        "x": 62,
-        "y": 15,
-        "width": 268,
-        "size": 68,
-        "text": "R 2468",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 2
+        "x": 2.8,
+        "y": 2.8,
+        "width": 334.4,
+        "height": 114.4,
+        "radius": 9,
+        "stroke": "#C3C8CC",
+        "strokeWidth": 0.8
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 12.1,
-        "y": 14,
-        "width": 41.7,
-        "height": 50,
+        "x": 34,
+        "y": 8,
+        "width": 56,
+        "height": 67.1,
         "viewBox": [
           0,
           0,
@@ -76,34 +74,54 @@
       },
       {
         "id": "code",
-        "role": "emblem",
+        "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 69,
-        "width": 42,
-        "size": 14,
+        "x": 31,
+        "y": 86,
+        "width": 62,
+        "size": 17,
         "text": "AND",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#2355A8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 15.5,
+        "width": 218,
+        "size": 60.92,
+        "scaleX": 0.91,
+        "text": "L 3705",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.5,
+        "wordSpacing": -13.67,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.08
       },
       {
         "id": "motto",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 30,
-        "y": 97,
-        "width": 280,
-        "size": 12,
+        "x": 116,
+        "y": 91,
+        "width": 198,
+        "size": 11,
         "text": "PRINCIPAT D'ANDORRA",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
+        "letterSpacing": 0.6,
         "fit": "squeeze",
-        "fill": "#1B4FA0",
-        "letterSpacing": 2
+        "fill": "#2355A8"
       }
     ]
   }

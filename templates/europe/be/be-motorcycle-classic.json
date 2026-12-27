@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-motorcycle-classic",
+  "names": {
+    "en": "Belgium · Motorcycle, yellow (until 2010)",
+    "zh": "比利时 · 摩托车（黄底，2010 年前）"
+  },
+  "country": "BE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1973-2010",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "WKS 690",
+    "hint": {
+      "en": "3 letters starting with M or W above 3 digits",
+      "zh": "上行为 M 或 W 开头的 3 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LLL",
+        "sample": "WKS",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "690",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Belgien,_seit_2010)"
+  ],
+  "notes": "Barlow Semi Condensed, widened, stands in for the Belgian lettering, whose B and D have small spurs. Black on yellow, with a letter group that begins with M or W. The pages give no dimensions; the size is estimated from the proportions in a photograph.",
+  "design": {
+    "plate": {
+      "width": 180,
+      "height": 230,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 230,
+        "fill": "#F0A81C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 7.5,
+        "y": 7.5,
+        "width": 165,
+        "height": 215,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 38,
+        "width": 144,
+        "size": 64,
+        "scaleX": 0.97,
+        "text": "WKS",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2.36,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 132,
+        "width": 144,
+        "size": 64,
+        "scaleX": 0.97,
+        "text": "690",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2.36,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "se-dealer",
+  "names": {
+    "en": "Sweden · Dealer, green",
+    "zh": "瑞典 · 经销商牌照（绿底）"
+  },
+  "country": "SE",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "MLB 206",
+    "letters": "ABCDEFGHJKLMNPRSTUWXYZ",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://www.transportstyrelsen.se/TSFS/TSFS%202015_63k.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sweden",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Schweden)"
+  ],
+  "notes": "Gidole with a stroke stands in for the Swedish plate lettering. The plate size, the colours, the black edge and the layout of the number follow regulation TSFS 2015:63; the characters are 72 mm high here, measured from photographs, because the regulation gives no height. Black on green; the plate belongs to the dealer, not to a vehicle. The sticker that shows its validity is left out. The manufacturer code and the vehicle number printed on new plates are left out. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#12A06A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 43,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 13,
+        "width": 33,
+        "height": 33,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 68,
+        "width": 37,
+        "size": 20,
+        "text": "S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.7,
+        "y": 3.7,
+        "width": 512.6,
+        "height": 102.6,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 19.5,
+        "width": 456,
+        "size": 70.97,
+        "scaleX": 1.04,
+        "text": "MLB 206",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1,
+        "wordSpacing": 0.28,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.03
+      }
+    ]
+  }
+}

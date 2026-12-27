@@ -11,16 +11,17 @@
   "fidelity": "likeness",
   "serial": {
     "pattern": "\\JNNNNNN",
-    "sample": "J123456",
+    "sample": "J181148",
     "hint": {
-      "en": "J + 1 to 6 digits",
-      "zh": "J + 1 至 6 位数字"
+      "en": "J + up to 6 digits",
+      "zh": "J + 最多 6 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jersey"
   ],
-  "notes": "Overpass stands in for the prescribed British Standard typeface. The character height is not given in the sources and is estimated. The coat of arms with its three lions is a simplified original drawing, and the sizes in the white strip are approximated.",
+  "notes": "Overpass stands in for the prescribed British Standard typeface. The size is as published; character height, spacing and layout are measured from published pictures. The arms with three lions are a simplified original drawing; the strip with name, arms and GBJ is optional. Yellow rear plate. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -37,7 +38,7 @@
         "y": 0,
         "width": 520,
         "height": 111,
-        "fill": "#F9C80E"
+        "fill": "#F8C200"
       },
       {
         "id": "band",
@@ -46,21 +47,21 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 52,
+        "width": 66,
         "height": 111,
-        "fill": "#FFFFFF"
+        "fill": "#F2F3F4"
       },
       {
         "id": "band-name",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 6,
-        "y": 14,
-        "width": 42,
-        "size": 9.5,
+        "x": 8,
+        "y": 10,
+        "width": 50,
+        "size": 10.5,
         "text": "JERSEY",
-        "font": "barlow-semi-condensed",
+        "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111"
@@ -70,10 +71,10 @@
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 7.9,
-        "y": 30,
-        "width": 38.3,
-        "height": 46,
+        "x": 12,
+        "y": 25,
+        "width": 42,
+        "height": 50.4,
         "viewBox": [
           0,
           0,
@@ -87,31 +88,45 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 8,
-        "y": 82,
-        "width": 38,
-        "size": 15,
+        "x": 10,
+        "y": 84,
+        "width": 46,
+        "size": 17,
         "text": "GBJ",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 516.8,
+        "height": 107.8,
+        "radius": 9,
+        "stroke": "#2A2C2F",
+        "strokeWidth": 1.2
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 60,
+        "x": 74,
         "y": 16,
-        "width": 446,
+        "width": 438,
         "size": 79,
-        "text": "J123456",
+        "scaleX": 0.85,
+        "text": "J181148",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": -0.12,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#111111"
       }
     ]
   }

@@ -3,28 +3,29 @@
   "version": 1,
   "id": "sk-electric",
   "names": {
-    "en": "Slovakia · Electric",
-    "zh": "斯洛伐克 · 电动车"
+    "en": "Slovakia · Electric vehicle, green",
+    "zh": "斯洛伐克 · 电动汽车（绿字）"
   },
   "country": "SK",
   "category": "electric",
   "fidelity": "likeness",
   "era": "2023-present",
   "serial": {
-    "pattern": "",
+    "pattern": "\\E\\L NNNLL",
     "sample": "EL 482CD",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVXYZ",
     "hint": {
-      "en": "EL or EV, then 3 digits + 2 letters",
-      "zh": "EL 或 EV，后接 3 位数字 + 2 位字母"
+      "en": "EL or EV + 3 digits + 2 letters",
+      "zh": "EL 或 EV + 3 位数字 + 2 位字母"
     },
     "segments": [
       {
-        "layer": "prefix",
-        "pattern": "",
+        "layer": "serial-left",
+        "pattern": "\\E\\L",
         "sample": "EL",
         "label": {
-          "en": "Prefix",
-          "zh": "前缀"
+          "en": "First letters",
+          "zh": "前两位字母"
         }
       },
       {
@@ -32,18 +33,17 @@
         "pattern": "NNNLL",
         "sample": "482CD",
         "label": {
-          "en": "Number",
-          "zh": "号码"
+          "en": "Number and letters",
+          "zh": "数字和字母"
         }
       }
     ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowakei)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowakei)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The coat of arms is an original, simplified drawing; its size is estimated. The shade of green and the green border are estimated.",
+  "notes": "Gidole, widened and with a stroke, stands in for the Slovak plate lettering. The size is as published; character height (72 mm), spacing, band and arms are measured from a photograph, because the sources give no drawing. Since 2023 the numbers of electric cars begin with EL or EV, in green on white; before, such cars could have a green background. No picture of the present form was found, so the shade and the colour of the edge are estimates. The arms are an original, simplified drawing. The shades are estimates.",
   "design": {
     "plate": {
       "width": 520,
@@ -67,10 +67,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -78,10 +78,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 7.0,
-        "y": 14.3,
-        "width": 32,
-        "height": 32,
+        "x": 6.4,
+        "y": 14.4,
+        "width": 41.25,
+        "height": 41.25,
         "asset": "eu-stars"
       },
       {
@@ -90,9 +90,9 @@
         "type": "text",
         "visible": true,
         "x": 5,
-        "y": 69.3,
-        "width": 37,
-        "size": 22,
+        "y": 68,
+        "width": 44,
+        "size": 21,
         "text": "SK",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -104,39 +104,42 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 8,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
         "stroke": "#0F8A43",
-        "strokeWidth": 2
+        "strokeWidth": 3
       },
       {
-        "id": "prefix",
+        "id": "serial-left",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 56,
-        "y": 17.0,
-        "width": 124,
-        "size": 76,
+        "x": 66,
+        "y": 19.3,
+        "width": 111,
+        "size": 71.45,
+        "scaleX": 1.02,
         "text": "EL",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -4.32,
         "fit": "squeeze",
         "fill": "#0F8A43",
-        "letterSpacing": 4
+        "stroke": "#0F8A43",
+        "strokeWidth": 0.55
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 192.0,
-        "y": 37.75,
-        "width": 30,
-        "height": 34.5,
+        "x": 185,
+        "y": 38,
+        "width": 26,
+        "height": 29.9,
         "viewBox": [
           0,
           0,
@@ -150,16 +153,19 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 232,
-        "y": 17.0,
-        "width": 272,
-        "size": 76,
+        "x": 215,
+        "y": 19.3,
+        "width": 268,
+        "size": 71.35,
+        "scaleX": 1,
         "text": "482CD",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -3.86,
         "fit": "squeeze",
         "fill": "#0F8A43",
-        "letterSpacing": 4
+        "stroke": "#0F8A43",
+        "strokeWidth": 0.65
       }
     ]
   }

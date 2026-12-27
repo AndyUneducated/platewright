@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-2004",
+  "names": {
+    "en": "Ukraine · 2004 series",
+    "zh": "乌克兰 · 2004 年式"
+  },
+  "country": "UA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2004-2015",
+  "serial": {
+    "pattern": "LL NNNN LL",
+    "sample": "AK 9265 AK",
+    "letters": "ABCEHIKMOPTX",
+    "hint": {
+      "en": "Region code + 4 digits + 2 letters",
+      "zh": "地区代码 + 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine",
+    "https://dnaop.com/html/61544/doc-%D0%94%D0%A1%D0%A2%D0%A3_4278_2004",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ukraine)"
+  ],
+  "notes": "Gidole with a stroke stands in for the plate lettering. The size, 520 x 112 mm, is given in the article and in the national standard DSTU 4278; character height (76 mm), spacing and band are measured from published pictures. The number format has been the same since 2004. The older plate had the flag and UA without the blue band; its picture could not be opened, so the field on the left is an estimate. Only letters that look alike in Cyrillic and Latin are used. The shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 20,
+        "width": 36,
+        "height": 25.4,
+        "viewBox": [
+          0,
+          0,
+          34,
+          24
+        ],
+        "markup": "<rect width=\"34\" height=\"12\" fill=\"#3FA0E8\"/><rect y=\"12\" width=\"34\" height=\"12\" fill=\"#FFD500\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 66,
+        "width": 40,
+        "size": 20,
+        "text": "UA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 54,
+        "y": 4,
+        "width": 2,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 106.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18.9,
+        "width": 450,
+        "size": 74.12,
+        "scaleX": 0.86,
+        "text": "AK 9265 AK",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.32,
+        "wordSpacing": -10.4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.88
+      }
+    ]
+  }
+}

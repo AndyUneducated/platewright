@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "no-dealer",
+  "names": {
+    "en": "Norway · Dealer, red",
+    "zh": "挪威 · 经销商牌照（红底）"
+  },
+  "country": "NO",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "LL NN",
+    "sample": "EH 15",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + number",
+      "zh": "2 位字母 + 数字"
+    }
+  },
+  "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering introduced in 2006, which resembles Myriad. Plate size, colours and number format follow section 2-13 and the sections around it in the Norwegian regulation on the use of vehicles; character height (72 mm), spacing and the band are measured from photographs. White on red, valid for a year and used by dealers and workshops for trial runs. The slots near the upper corners follow a photograph. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#C6202B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 26,
+        "y": 26,
+        "width": 50,
+        "height": 7,
+        "fill": "#F4E3E4",
+        "radius": 3
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 444,
+        "y": 26,
+        "width": 50,
+        "height": 7,
+        "fill": "#F4E3E4",
+        "radius": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 19,
+        "width": 400,
+        "size": 72,
+        "scaleX": 0.98,
+        "text": "EH 15",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 4.36,
+        "wordSpacing": 32.5,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

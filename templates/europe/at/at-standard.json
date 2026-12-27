@@ -11,23 +11,46 @@
   "fidelity": "faithful",
   "era": "2002-present",
   "serial": {
-    "pattern": "L  NNNNN L",
-    "sample": "W  12345 A",
+    "pattern": "\\W NNNNN L",
+    "sample": "W 12345 A",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
     "hint": {
-      "en": "District code + state arms + digits + letters",
-      "zh": "地区代码 + 州徽 + 数字 + 字母"
-    }
+      "en": "District + state arms + digits and letters",
+      "zh": "地区代码 + 州徽 + 数字和字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\W",
+        "sample": "W",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN L",
+        "sample": "12345 A",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)"
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
   ],
-  "notes": "Gidole with a stroke stands in for the Austrian typeface. Size (520 x 120 mm) and character height (67 mm) are as published. The arms are those of Vienna, drawn from simple shapes; other states have other arms and names. The width of the red stripes is approximated.",
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Plate size, corner radius, red edge stripes (2.8 mm), Euro field (42 x 98 mm), characters 72 mm high and 38 mm wide with a 10 mm stroke, and the spacing of the fields follow Annex 5e of the KDV 1967. German Wikipedia gives the character height as 67 mm. The arms are an original, simplified drawing. Vienna is shown; there is one template per state. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
       "height": 120,
-      "cornerRadius": 10
+      "cornerRadius": 7
     },
     "layers": [
       {
@@ -46,54 +69,54 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 45,
-        "y": 3,
-        "width": 475,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "x": 0,
+        "y": 1.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "stripe-top-2",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 45,
-        "y": 8,
-        "width": 475,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "x": 0,
+        "y": 7.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "stripe-bottom-1",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 45,
-        "y": 109.5,
-        "width": 475,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "x": 0,
+        "y": 109.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "stripe-bottom-2",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 45,
-        "y": 114.5,
-        "width": 475,
-        "height": 2.5,
-        "fill": "#D8262C"
+        "x": 0,
+        "y": 115.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 120,
+        "x": 13,
+        "y": 11,
+        "width": 42,
+        "height": 98,
         "fill": "#003399"
       },
       {
@@ -101,10 +124,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 17,
+        "y": 25,
+        "width": 34,
+        "height": 34,
         "asset": "eu-stars"
       },
       {
@@ -112,10 +135,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 82,
-        "width": 37,
-        "size": 21,
+        "x": 15,
+        "y": 72,
+        "width": 38,
+        "size": 20,
         "text": "A",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -123,55 +146,70 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "district",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 28.5,
-        "width": 452,
-        "size": 63,
-        "text": "W  12345 A",
+        "x": 73,
+        "y": 25.5,
+        "width": 63,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "W",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": 1.14,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4,
         "stroke": "#111111",
-        "strokeWidth": 4
+        "strokeWidth": 3.04
       },
       {
         "id": "arms",
         "role": "emblem",
-        "type": "svg",
+        "type": "asset",
         "visible": true,
-        "x": 130.9,
-        "y": 32,
-        "width": 35,
-        "height": 42,
-        "viewBox": [
-          0,
-          0,
-          40,
-          48
-        ],
-        "markup": "<path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"#D8262C\"/><path d=\"M15.6 2 H24.4 V18 H38 V26.8 H24.4 V44.2 L20 46 L15.6 44.2 V26.8 H2 V18 H15.6 Z\" fill=\"#FFFFFF\"/><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.4\"/>"
+        "x": 144,
+        "y": 27.4,
+        "width": 44,
+        "height": 57.2,
+        "asset": "at-vienna"
       },
       {
         "id": "state",
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 128.4,
-        "y": 79,
-        "width": 40,
-        "size": 7.5,
+        "x": 140,
+        "y": 93,
+        "width": 52,
+        "size": 5,
         "text": "WIEN",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 25.5,
+        "width": 298,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "12345 A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 0.6
+        "stroke": "#111111",
+        "strokeWidth": 3.04
       }
     ]
   }

@@ -3,16 +3,16 @@
   "version": 1,
   "id": "be-classic",
   "names": {
-    "en": "Belgium · 1997-2008",
-    "zh": "比利时 · 旧式(1997-2008)"
+    "en": "Belgium · Red on white (1973–2008)",
+    "zh": "比利时 · 红字白底（1973–2008）"
   },
   "country": "BE",
   "category": "historic",
   "fidelity": "likeness",
-  "era": "1997-2008",
+  "era": "1973-2008",
   "serial": {
-    "pattern": "LLL-NNN",
-    "sample": "ABC-123",
+    "pattern": "LLL￼NNN",
+    "sample": "ABC￼123",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -20,9 +20,9 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belgium",
-    "https://belgianlicenceplates.blogspot.com/2009/07/plate-styles.html"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Belgien,_seit_2010)"
   ],
-  "notes": "Sources give 340 x 110 mm and 325 x 105 mm for this plate; the first is used. Barlow Semi Condensed stands in for the Belgian typeface. The character height is not given in the sources and is estimated. The exact red is approximated; seals and hologram are left out. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Barlow Semi Condensed, widened, stands in for the Belgian lettering, whose B and D have small spurs. English Wikipedia gives 325 x 105 mm in one place and 340 x 110 mm in another; the larger is used. Character height, spacing and the brighter red are estimated from photographs. A dot of the same height stood in place of the dash on older plates.",
   "design": {
     "plate": {
       "width": 340,
@@ -39,36 +39,97 @@
         "y": 0,
         "width": 340,
         "height": 110,
-        "fill": "#FFFFFF"
+        "fill": "#F4F2F0"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 334,
-        "height": 104,
-        "radius": 7.5,
-        "stroke": "#C8102E",
-        "strokeWidth": 2
+        "x": 3.3,
+        "y": 3.3,
+        "width": 333.4,
+        "height": 103.4,
+        "radius": 8,
+        "stroke": "#C4202B",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 6,
+        "height": 6,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 326,
+        "y": 8,
+        "width": 6,
+        "height": 6,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 8,
+        "y": 96,
+        "width": 6,
+        "height": 6,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 326,
+        "y": 96,
+        "width": 6,
+        "height": 6,
+        "fill": "#D8DADC",
+        "stroke": "#9A9EA3",
+        "strokeWidth": 0.4
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 18,
-        "width": 310,
-        "size": 74,
-        "text": "ABC-123",
+        "x": 14,
+        "y": 19,
+        "width": 312,
+        "size": 72,
+        "scaleX": 0.87,
+        "text": "ABC￼123",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": -0.64,
         "fit": "squeeze",
-        "fill": "#C8102E",
-        "letterSpacing": 2
+        "inline": {
+          "asset": "be-dash",
+          "width": 24,
+          "height": 6,
+          "colors": {
+            "fill": "#C4202B"
+          }
+        },
+        "fill": "#C4202B"
       }
     ]
   }

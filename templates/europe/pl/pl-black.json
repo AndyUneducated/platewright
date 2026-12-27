@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pl-black",
+  "names": {
+    "en": "Poland · Black plate (1976–2000)",
+    "zh": "波兰 · 黑底白字（1976–2000）"
+  },
+  "country": "PL",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1976-2000",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "ZEI 8449",
+    "letters": "ABCDEFGHIJKLMNOPRSTUWXYZ",
+    "hint": {
+      "en": "2 letters for the province + letter + 4 digits",
+      "zh": "2 位省份字母 + 1 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "area",
+        "pattern": "LLL",
+        "sample": "ZEI",
+        "label": {
+          "en": "Province and series",
+          "zh": "省份和序列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8449",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Polen)"
+  ],
+  "notes": "Gidole with a stroke stands in for the Polish plate lettering. The pages read give no dimensions, so the size, the character height and the spacing are estimated from a photograph. The first two letters stand for one of the 49 provinces of 1975 to 1998 (ZE is Zielona Góra). These plates remain valid until the car changes hands.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#17191B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 511,
+        "height": 111,
+        "radius": 8,
+        "stroke": "#3A3D40",
+        "strokeWidth": 1
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20.3,
+        "width": 186,
+        "size": 79.49,
+        "scaleX": 0.94,
+        "text": "ZEI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.32,
+        "fit": "squeeze",
+        "fill": "#F3F3EF",
+        "stroke": "#F3F3EF",
+        "strokeWidth": 0.51
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 262,
+        "y": 20.4,
+        "width": 240,
+        "size": 79.28,
+        "scaleX": 0.89,
+        "text": "8449",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.23,
+        "fit": "squeeze",
+        "fill": "#F3F3EF",
+        "stroke": "#F3F3EF",
+        "strokeWidth": 0.72
+      }
+    ]
+  }
+}

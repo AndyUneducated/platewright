@@ -1,0 +1,173 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ie-motorcycle",
+  "names": {
+    "en": "Ireland · Motorcycle",
+    "zh": "爱尔兰 · 摩托车"
+  },
+  "country": "IE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "NNN￼L NNNNN",
+    "sample": "131￼D 12345",
+    "letters": "CDGLTW",
+    "hint": {
+      "en": "Year, half-year and county above, number below",
+      "zh": "上行为年份、半年和郡代码，下行为序号"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "NNN￼L",
+        "sample": "131￼D",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland"
+  ],
+  "notes": "Barlow Condensed stands in for the usual condensed sans serif; no typeface is prescribed. The page read says nothing about motorcycle plates. This is the two-row layout for cars at a reduced size; the size and all positions are estimates.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 170,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 34,
+        "height": 78,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6,
+        "y": 12,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 55,
+        "width": 32,
+        "size": 15,
+        "text": "IRL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 235,
+        "height": 165,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "county",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 12,
+        "width": 184,
+        "size": 9,
+        "text": "BAILE ÁTHA CLIATH",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 32,
+        "width": 186,
+        "size": 54,
+        "scaleX": 0.93,
+        "text": "131￼D",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.89,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 28,
+          "height": 7,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 102,
+        "width": 206,
+        "size": 54,
+        "scaleX": 0.93,
+        "text": "12345",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 3.89,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

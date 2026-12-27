@@ -1,0 +1,82 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "no-classic",
+  "names": {
+    "en": "Norway · 1971–2002",
+    "zh": "挪威 · 1971–2002 年式"
+  },
+  "country": "NO",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1971-2002",
+  "serial": {
+    "pattern": "LL NNNNN",
+    "sample": "SP 52042",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering used until 2002. Plate size, colours and number format follow section 2-13 and the sections around it in the Norwegian regulation on the use of vehicles; character height (72 mm), spacing and the band are measured from photographs. The number format has been the same since 1971. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 19.5,
+        "width": 484,
+        "size": 71.02,
+        "scaleX": 1.18,
+        "text": "SP 52042",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -5.93,
+        "wordSpacing": 2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.98
+      }
+    ]
+  }
+}

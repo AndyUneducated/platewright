@@ -12,10 +12,10 @@
   "era": "2019-present",
   "serial": {
     "pattern": "",
-    "sample": "SK 4827-AB",
+    "sample": "SK 8546 AR",
     "hint": {
-      "en": "Town code, then 4 digits + 2 letters",
-      "zh": "城市代码，后接 4 位数字 + 2 位字母"
+      "en": "Town + 4 digits + 2 letters",
+      "zh": "城市代码 + 4 位数字 + 2 位字母"
     },
     "segments": [
       {
@@ -23,14 +23,14 @@
         "pattern": "",
         "sample": "SK",
         "label": {
-          "en": "Region",
-          "zh": "地区代码"
+          "en": "Town",
+          "zh": "城市代码"
         }
       },
       {
         "layer": "serial",
-        "pattern": "NNNN-AB",
-        "sample": "4827-AB",
+        "pattern": "NNNN \\A\\R",
+        "sample": "8546 AR",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -40,10 +40,9 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The badge repeats the town code and the series letters in Cyrillic, so change it together with the serial. The sources call it red and yellow without describing it further; its drawing and place are estimated. Plates of the same design showed MK until 2019. For the same reason the Random button changes only the digits.",
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The red field repeats the town code and the series letters in Cyrillic, so change it together with the serial; Random therefore changes only the digits. The yellow background is described in the article; no picture was found, so the layout is that of the ordinary plate. The shades are estimates.",
   "design": {
     "plate": {
       "width": 520,
@@ -60,18 +59,18 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#FFD200"
+        "fill": "#FFD100"
       },
       {
         "id": "band",
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
-        "fill": "#003399"
+        "x": 4,
+        "y": 4,
+        "width": 44,
+        "height": 102,
+        "fill": "#1631B8"
       },
       {
         "id": "band-text",
@@ -79,9 +78,9 @@
         "type": "text",
         "visible": true,
         "x": 5,
-        "y": 78.0,
-        "width": 37,
-        "size": 19,
+        "y": 77,
+        "width": 42,
+        "size": 18,
         "text": "NMK",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -97,85 +96,89 @@
         "y": 3,
         "width": 514,
         "height": 104,
-        "radius": 8,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3.6
       },
       {
         "id": "town",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 17.0,
-        "width": 102,
-        "size": 76,
+        "x": 53,
+        "y": 17,
+        "width": 96,
+        "size": 75.08,
+        "scaleX": 0.83,
         "text": "SK",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -0.95,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2
+        "stroke": "#111111",
+        "strokeWidth": 1.92
       },
       {
         "id": "badge",
         "role": "emblem",
         "type": "rect",
         "visible": true,
-        "x": 163,
-        "y": 28,
-        "width": 34,
-        "height": 54,
-        "radius": 4,
-        "fill": "#D01C2A",
-        "stroke": "#F7C600",
-        "strokeWidth": 1.6
+        "x": 155,
+        "y": 33,
+        "width": 38,
+        "height": 46,
+        "fill": "#E0262C"
       },
       {
         "id": "badge-town",
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 166,
-        "y": 35.0,
-        "width": 28,
-        "size": 17,
+        "x": 157,
+        "y": 37.5,
+        "width": 34,
+        "size": 16,
         "text": "СК",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#F7D100"
+        "fill": "#F7D21E"
       },
       {
         "id": "badge-series",
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 166,
-        "y": 58.0,
-        "width": 28,
-        "size": 17,
-        "text": "АБ",
+        "x": 157,
+        "y": 58.5,
+        "width": 34,
+        "size": 16,
+        "text": "АР",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#F7D100"
+        "fill": "#F7D21E"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 203,
-        "y": 17.0,
-        "width": 304,
-        "size": 76,
-        "text": "4827-AB",
-        "font": "barlow-semi-condensed",
+        "x": 198,
+        "y": 16.9,
+        "width": 314,
+        "size": 75.18,
+        "scaleX": 0.85,
+        "text": "8546 AR",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.4,
+        "wordSpacing": -10.36,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 1
+        "stroke": "#111111",
+        "strokeWidth": 1.82
       }
     ]
   }

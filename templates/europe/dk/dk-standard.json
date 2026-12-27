@@ -8,11 +8,12 @@
   },
   "country": "DK",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "2009-present",
   "serial": {
     "pattern": "LL NN NNN",
-    "sample": "AB 12 345",
+    "sample": "AF 54 539",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
       "en": "2 letters + 5 digits",
       "zh": "2 位字母 + 5 位数字"
@@ -20,13 +21,16 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)",
+    "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Danish typeface. The character height is not given in the sources and is estimated. The silver security strip at the right edge is approximated.",
+  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The size, 504 x 120 mm, is the one named in the overview of European plates; Danish Wikipedia calls a typical plate 502 x 120 mm. Character height, spacing and band are measured from photographs and published pictures. The strip beside the Euro band stands for the hologram. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
-      "width": 520,
-      "height": 110,
+      "width": 504,
+      "height": 120,
       "cornerRadius": 10
     },
     "layers": [
@@ -37,8 +41,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 110,
+        "width": 504,
+        "height": 120,
         "fill": "#FFFFFF"
       },
       {
@@ -46,10 +50,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 43,
+        "height": 112,
         "fill": "#003399"
       },
       {
@@ -57,10 +61,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 8,
+        "y": 15,
+        "width": 35,
+        "height": 35,
         "asset": "eu-stars"
       },
       {
@@ -68,10 +72,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
+        "x": 6,
         "y": 72,
-        "width": 37,
-        "size": 21,
+        "width": 39,
+        "size": 20,
         "text": "DK",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -79,44 +83,46 @@
         "fill": "#FFFFFF"
       },
       {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 47,
+        "y": 4,
+        "width": 9,
+        "height": 112,
+        "fill": "#D5DADF"
+      },
+      {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
-        "stroke": "#D01C27",
-        "strokeWidth": 2.6
+        "x": 3.8,
+        "y": 3.8,
+        "width": 496.4,
+        "height": 112.4,
+        "radius": 10,
+        "stroke": "#D4202E",
+        "strokeWidth": 3.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 18,
-        "width": 447,
+        "x": 60,
+        "y": 23,
+        "width": 434,
         "size": 74,
-        "text": "AB 12 345",
+        "scaleX": 0.93,
+        "text": "AF 54 539",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.56,
+        "wordSpacing": -5.23,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 2
-      },
-      {
-        "id": "security-strip",
-        "role": "sticker",
-        "type": "rect",
-        "visible": true,
-        "x": 505,
-        "y": 14,
-        "width": 4,
-        "height": 82,
-        "fill": "#C9CED3"
+        "fill": "#111111"
       }
     ]
   }

@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-black",
+  "names": {
+    "en": "Austria · Black plate (1947–1990)",
+    "zh": "奥地利 · 黑底白字（1947–1990）"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1947-1990",
+  "serial": {
+    "pattern": "L NNN.NNN",
+    "sample": "W 509.722",
+    "letters": "BGKLNOSTVW",
+    "hint": {
+      "en": "State letter + up to 6 digits, with a dot at the thousands",
+      "zh": "州代码 + 最多 6 位数字，千位处加点"
+    }
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. The sources give no dimensions, so the size, the character height and the thin raised edge are estimated from photographs. State letters are B, G (Graz), K, L (Linz), N, O, S, St (Styria), T, V and W; from 1972 a letter could take the place of the hundreds digit. The dot sits higher on many plates. Plates issued before 1990 remain valid.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 130,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 130,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.6,
+        "y": 5.6,
+        "width": 448.8,
+        "height": 118.8,
+        "radius": 9,
+        "stroke": "#3A3C40",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 31.1,
+        "width": 432,
+        "size": 67.89,
+        "scaleX": 0.84,
+        "text": "W 509.722",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.77,
+        "wordSpacing": -15.06,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 2.11
+      }
+    ]
+  }
+}

@@ -3,25 +3,28 @@
   "version": 1,
   "id": "lv-electric",
   "names": {
-    "en": "Latvia · Electric vehicle",
-    "zh": "拉脱维亚 · 电动车"
+    "en": "Latvia · Electric vehicle, blue",
+    "zh": "拉脱维亚 · 电动汽车（蓝字）"
   },
   "country": "LV",
   "category": "electric",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "LL-NNNN",
-    "sample": "EV-1234",
+    "pattern": "\\EL￼NNNN",
+    "sample": "EX￼1234",
+    "letters": "ABCDEFGHJKLMNOPRSTUVXZ",
     "hint": {
-      "en": "2 letters + 1 to 4 digits",
-      "zh": "2 位字母 + 1 至 4 位数字"
+      "en": "E + letter + digits",
+      "zh": "E + 1 位字母 + 数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)",
+    "https://lv.wikipedia.org/wiki/Latvijas_transportlīdzekļu_numura_zīmes"
   ],
-  "notes": "Light blue characters; the shade and the black border are approximated. Gidole with a stroke stands in for the Austrian-style typeface. The character height is not given in the sources and is estimated.",
+  "notes": "Gidole with a stroke stands in for the typeface of Latvian plates, named \"Austria\" in the article and close to DIN 1451. The size of type A, 520 x 110 mm, is as published; character height, spacing and band are measured from published drawings of the plate. Blue characters and edge. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -45,10 +48,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4,
+        "y": 4,
+        "width": 47,
+        "height": 102,
         "fill": "#003399"
       },
       {
@@ -56,10 +59,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 6.9,
+        "y": 12.4,
+        "width": 41.25,
+        "height": 41.25,
         "asset": "eu-stars"
       },
       {
@@ -67,10 +70,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 21,
+        "x": 5,
+        "y": 68,
+        "width": 45,
+        "size": 20,
         "text": "LV",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -86,27 +89,36 @@
         "y": 3,
         "width": 514,
         "height": 104,
-        "radius": 7.5,
-        "stroke": "#111111",
-        "strokeWidth": 2
+        "radius": 9,
+        "stroke": "#3A4DB0",
+        "strokeWidth": 3.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 19.5,
-        "width": 452,
-        "size": 71,
-        "text": "EV-1234",
+        "x": 62,
+        "y": 20.8,
+        "width": 442,
+        "size": 68.47,
+        "scaleX": 1.11,
+        "text": "EX￼1234",
         "font": "gidole",
         "align": "middle",
+        "letterSpacing": -1.96,
         "fit": "squeeze",
-        "fill": "#2A7FD0",
-        "letterSpacing": 6,
-        "stroke": "#2A7FD0",
-        "strokeWidth": 5
+        "inline": {
+          "asset": "be-dash",
+          "width": 36,
+          "height": 9,
+          "colors": {
+            "fill": "#189BE0"
+          }
+        },
+        "fill": "#189BE0",
+        "stroke": "#189BE0",
+        "strokeWidth": 1.53
       }
     ]
   }

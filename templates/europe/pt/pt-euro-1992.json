@@ -1,0 +1,126 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pt-euro-1992",
+  "names": {
+    "en": "Portugal · Euro band, no date (1992–1997)",
+    "zh": "葡萄牙 · 欧盟标识，无日期（1992–1997）"
+  },
+  "country": "PT",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1992-1997",
+  "serial": {
+    "pattern": "NN￼NN￼LL",
+    "sample": "72￼93￼FQ",
+    "letters": "ABCDEFGHIJLMNOPQRSTUVXZ",
+    "hint": {
+      "en": "4 digits + 2 letters",
+      "zh": "4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Portugal)",
+    "https://pt.wikipedia.org/wiki/Matrículas_de_automóveis_em_Portugal"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and band are measured from photographs. The first plate with the Euro band. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#1F4FA8"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.8,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 71,
+        "width": 43,
+        "size": 20,
+        "text": "P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.3,
+        "y": 2.3,
+        "width": 515.4,
+        "height": 105.4,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 19.1,
+        "width": 458,
+        "size": 71.72,
+        "scaleX": 0.95,
+        "text": "72￼93￼FQ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.73,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "fi-dash",
+          "width": 24,
+          "height": 11,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.28
+      }
+    ]
+  }
+}

@@ -3,26 +3,29 @@
   "version": 1,
   "id": "hu-classic",
   "names": {
-    "en": "Hungary · 2004-2022",
-    "zh": "匈牙利 · 旧式(2004-2022)"
+    "en": "Hungary · Three letters, Euro band (2004–2022)",
+    "zh": "匈牙利 · 三字母，带欧盟标识（2004–2022）"
   },
   "country": "HU",
-  "category": "historic",
+  "category": "passenger",
   "fidelity": "faithful",
   "era": "2004-2022",
   "serial": {
-    "pattern": "LLL-NNN",
-    "sample": "ABC-123",
+    "pattern": "LLL￼NNN",
+    "sample": "ABC￼123",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
     }
   },
   "sources": [
+    "https://njt.jog.gov.hu/jogszabaly/2011-326-20-22",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hungary",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ungarn)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Hungarian typeface. The character height is not given in the sources and is estimated. The size, 520 x 110 mm, is taken from the current plate.",
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering. Plate size, 4.5 mm edge, characters 77 mm high, fields 55 mm wide for letters and 44 mm for digits, and the 50 mm Euro band follow the older drawings in government decree 326/2011. These plates remain valid. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -46,10 +49,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 50,
+        "height": 101,
         "fill": "#003399"
       },
       {
@@ -57,10 +60,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 14,
-        "width": 30,
-        "height": 30,
+        "x": 10.8,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -68,12 +71,12 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 21,
+        "x": 10,
+        "y": 65,
+        "width": 39,
+        "size": 26,
         "text": "H",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF"
@@ -83,29 +86,40 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 514.9,
+        "height": 104.9,
+        "radius": 10,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 4.3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 17,
-        "width": 452,
-        "size": 76,
-        "text": "ABC-123",
-        "font": "barlow-semi-condensed",
+        "x": 74,
+        "y": 17.3,
+        "width": 422,
+        "size": 75.5,
+        "scaleX": 1.04,
+        "text": "ABC￼123",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -0.46,
         "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 44,
+          "height": 11,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 6
+        "stroke": "#111111",
+        "strokeWidth": 1.5
       }
     ]
   }

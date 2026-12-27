@@ -3,8 +3,8 @@
   "version": 1,
   "id": "fo-classic",
   "names": {
-    "en": "Faroe Islands · Before 1996",
-    "zh": "法罗群岛 · 旧式(1996 年前)"
+    "en": "Faroe Islands · Until 1996",
+    "zh": "法罗群岛 · 1996 年以前"
   },
   "country": "FO",
   "category": "historic",
@@ -12,21 +12,21 @@
   "era": "until 1996",
   "serial": {
     "pattern": "\\F NN NNN",
-    "sample": "F 12 345",
+    "sample": "F 11 130",
     "hint": {
       "en": "F + up to 5 digits",
       "zh": "F + 最多 5 位数字"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Faroe_Islands",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Färöer)"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
   ],
-  "notes": "Black Danish-style lettering with a black edge. The sources do not give the size, so 520 x 110 mm is assumed. Barlow Semi Condensed stands in for the real typeface. The character height is not given in the sources and is estimated.",
+  "notes": "Barlow Semi Condensed stands in for the lettering. The plate was in the Danish style with a black edge, so the Danish size of 504 x 120 mm is assumed; the layout follows a small photograph.",
   "design": {
     "plate": {
-      "width": 520,
-      "height": 110,
+      "width": 504,
+      "height": 120,
       "cornerRadius": 10
     },
     "layers": [
@@ -37,38 +37,40 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 110,
-        "fill": "#FFFFFF"
+        "width": 504,
+        "height": 120,
+        "fill": "#F4F5F5"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7.5,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 495,
+        "height": 111,
+        "radius": 10,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 18,
-        "width": 490,
+        "x": 20,
+        "y": 23,
+        "width": 464,
         "size": 74,
-        "text": "F 12 345",
+        "scaleX": 0.93,
+        "text": "F 11 130",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 3.56,
+        "wordSpacing": -1.23,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 6
+        "fill": "#111111"
       }
     ]
   }

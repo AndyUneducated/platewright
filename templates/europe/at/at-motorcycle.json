@@ -1,0 +1,217 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-motorcycle",
+  "names": {
+    "en": "Austria · Motorcycle",
+    "zh": "奥地利 · 摩托车"
+  },
+  "country": "AT",
+  "subdivision": "AT-3",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2005-present",
+  "serial": {
+    "pattern": "\\P\\L N LLL",
+    "sample": "PL 1 YEX",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: district; lower row: digit + 3 letters",
+      "zh": "上行为地区代码，下行为 1 位数字 + 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\P\\L",
+        "sample": "PL",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LLL",
+        "sample": "1 YEX",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Austria"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Sample VIII of Annex 5e of the KDV 1967: 210 x 170 mm, corner radius 7 mm, characters 58 mm high and 26 mm wide with a 7.5 mm stroke, Euro field 32 x 70 mm. This smaller plate replaced one of 250 x 200 mm in April 2005. The arms are an original, simplified drawing. Lower Austria is shown. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 170,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 210,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 210,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 159.8,
+        "width": 210,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 165.4,
+        "width": 210,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 11.4,
+        "width": 32,
+        "height": 70,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 14.6,
+        "y": 18,
+        "width": 26.8,
+        "height": 26.8,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 54.5,
+        "width": 28,
+        "size": 16,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 21.1,
+        "width": 72,
+        "size": 55.71,
+        "scaleX": 0.7,
+        "text": "PL",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.89,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.29
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 137,
+        "y": 13,
+        "width": 40,
+        "height": 64,
+        "asset": "at-lower-austria"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 78,
+        "width": 50,
+        "size": 4,
+        "text": "NIEDERÖSTERREICH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 91.1,
+        "width": 186,
+        "size": 55.71,
+        "scaleX": 0.7,
+        "text": "1 YEX",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.89,
+        "wordSpacing": -11.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.29
+      }
+    ]
+  }
+}

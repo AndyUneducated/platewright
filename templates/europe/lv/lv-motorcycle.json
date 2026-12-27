@@ -1,0 +1,156 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lv-motorcycle",
+  "names": {
+    "en": "Latvia · Motorcycle",
+    "zh": "拉脱维亚 · 摩托车"
+  },
+  "country": "LV",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "\\TL NNNN",
+    "sample": "TC 7924",
+    "letters": "ABCDEFGHJKLMNOPRSTUVZ",
+    "hint": {
+      "en": "T + letter above, digits below",
+      "zh": "上行 T + 1 位字母，下行数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "\\TL",
+        "sample": "TC",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7924",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of Latvian plates, named \"Austria\" in the article and close to DIN 1451. The size of type C, 240 x 130 mm, is as published; character height and layout are measured from a published picture. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 48,
+        "height": 123,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 5,
+        "y": 17.5,
+        "width": 45,
+        "height": 45,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4.5,
+        "y": 82,
+        "width": 46,
+        "size": 20,
+        "text": "LV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 235,
+        "height": 125,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 14.6,
+        "width": 89,
+        "size": 46.77,
+        "scaleX": 1.04,
+        "text": "TC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.95,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.23
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 71.7,
+        "width": 159,
+        "size": 46.66,
+        "scaleX": 1.01,
+        "text": "7924",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.34
+      }
+    ]
+  }
+}

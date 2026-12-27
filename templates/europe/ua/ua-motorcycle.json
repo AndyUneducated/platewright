@@ -1,0 +1,191 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-motorcycle",
+  "names": {
+    "en": "Ukraine · Motorcycle",
+    "zh": "乌克兰 · 摩托车"
+  },
+  "country": "UA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "LL NNNN LL",
+    "sample": "AK 2015 CE",
+    "letters": "ABCEHIKMOPTX",
+    "hint": {
+      "en": "Three rows: region, 4 digits, 2 letters",
+      "zh": "三行：地区代码、4 位数字、2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "LL",
+        "sample": "AK",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2015",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "LL",
+        "sample": "CE",
+        "label": {
+          "en": "Series",
+          "zh": "序列"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine",
+    "https://dnaop.com/html/61544/doc-%D0%94%D0%A1%D0%A2%D0%A3_4278_2004",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ukraine)"
+  ],
+  "notes": "Gidole with a stroke stands in for the plate lettering. The size, 220 x 174 mm, is given in the article and in the national standard DSTU 4278; character height and layout are measured from a published picture. Only letters that look alike in Cyrillic and Latin are used. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 174,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 174,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 43,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 9,
+        "y": 26,
+        "width": 33,
+        "height": 23.3,
+        "viewBox": [
+          0,
+          0,
+          34,
+          24
+        ],
+        "markup": "<rect width=\"34\" height=\"12\" fill=\"#3FA0E8\"/><rect y=\"12\" width=\"34\" height=\"12\" fill=\"#FFD500\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 68,
+        "width": 37,
+        "size": 21,
+        "text": "UA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.9,
+        "y": 2.9,
+        "width": 214.2,
+        "height": 168.2,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 14.2,
+        "width": 140,
+        "size": 41.55,
+        "scaleX": 1.2,
+        "text": "AK",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.08,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.45
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 67.4,
+        "width": 170,
+        "size": 41.23,
+        "scaleX": 1.08,
+        "text": "2015",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.72,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.77
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 119.2,
+        "width": 140,
+        "size": 41.55,
+        "scaleX": 1.2,
+        "text": "CE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.08,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.45
+      }
+    ]
+  }
+}

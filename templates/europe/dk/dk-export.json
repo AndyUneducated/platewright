@@ -1,0 +1,154 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-export",
+  "names": {
+    "en": "Denmark · Temporary export",
+    "zh": "丹麦 · 临时出口牌照"
+  },
+  "country": "DK",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN NNN",
+    "sample": "14 880",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "5 digits",
+      "zh": "5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)",
+    "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The size, 504 x 120 mm, is the one named in the overview of European plates; Danish Wikipedia calls a typical plate 502 x 120 mm. Character height, spacing and band are measured from photographs and published pictures. The red field shows the year in which the plate expires. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 504,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 504,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 43,
+        "height": 112,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 15,
+        "width": 35,
+        "height": 35,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 72,
+        "width": 39,
+        "size": 20,
+        "text": "DK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 47,
+        "y": 4,
+        "width": 9,
+        "height": 112,
+        "fill": "#D5DADF"
+      },
+      {
+        "id": "year-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 66,
+        "y": 38,
+        "width": 64,
+        "height": 42,
+        "fill": "#D4202E"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 45,
+        "width": 60,
+        "size": 28,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.8,
+        "y": 3.8,
+        "width": 496.4,
+        "height": 112.4,
+        "radius": 10,
+        "stroke": "#D4202E",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 23,
+        "width": 334,
+        "size": 74,
+        "scaleX": 0.93,
+        "text": "14 880",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.56,
+        "wordSpacing": -7.23,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

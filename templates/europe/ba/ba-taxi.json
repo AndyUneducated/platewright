@@ -3,15 +3,16 @@
   "version": 1,
   "id": "ba-taxi",
   "names": {
-    "en": "Bosnia & Herzegovina · Taxi",
+    "en": "Bosnia and Herzegovina · Taxi",
     "zh": "波斯尼亚和黑塞哥维那 · 出租车"
   },
   "country": "BA",
   "category": "commercial",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "\\T\\A-NNNNNN",
-    "sample": "TA-123456",
+    "pattern": "\\T\\A￼NNNNNN",
+    "sample": "TA￼123456",
+    "letters": "AEJKMOT",
     "hint": {
       "en": "TA + 6 digits",
       "zh": "TA + 6 位数字"
@@ -21,7 +22,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bosnia_and_Herzegovina",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Bosnien_und_Herzegowina)"
   ],
-  "notes": "Gidole with a stroke stands in for the real typeface. The character height is not given in the sources and is estimated. The sources describe the serial only; colours and band are taken from the standard plate. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Share Tech, widened and with a stroke, stands in for FE-Schrift, which the German article names. The size is as published; character height, spacing and layout are measured from published pictures. The band is light blue, without stars. Only letters common to Latin and Cyrillic are issued (A, E, J, K, M, O, T). Numbers of taxis begin with TA. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -45,21 +47,21 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 45,
-        "height": 110,
-        "fill": "#003399"
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
+        "fill": "#1193D4"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5.5,
-        "y": 72,
-        "width": 37,
-        "size": 17,
+        "x": 6,
+        "y": 74,
+        "width": 42,
+        "size": 22,
         "text": "BIH",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -75,9 +77,9 @@
         "y": 3,
         "width": 514,
         "height": 104,
-        "radius": 7.5,
+        "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3.6
       },
       {
         "id": "serial",
@@ -85,17 +87,26 @@
         "type": "text",
         "visible": true,
         "x": 54,
-        "y": 19.5,
-        "width": 452,
-        "size": 71,
-        "text": "TA-123456",
-        "font": "gidole",
+        "y": 20.2,
+        "width": 458,
+        "size": 69.65,
+        "scaleX": 1.16,
+        "text": "TA￼123456",
+        "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -3.12,
         "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 32,
+          "height": 8,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
         "fill": "#111111",
-        "letterSpacing": 3,
         "stroke": "#111111",
-        "strokeWidth": 5
+        "strokeWidth": 2.35
       }
     ]
   }

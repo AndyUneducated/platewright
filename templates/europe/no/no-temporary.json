@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "no-temporary",
+  "names": {
+    "en": "Norway · Temporary and export",
+    "zh": "挪威 · 临时/出口牌照"
+  },
+  "country": "NO",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "50486",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "5 digits without letters",
+      "zh": "5 位数字，无字母"
+    }
+  },
+  "sources": [
+    "https://lovdata.no/dokument/SF/forskrift/1990-01-25-92",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norway",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Norwegen)"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering introduced in 2006, which resembles Myriad. Plate size, colours and number format follow section 2-13 and the sections around it in the Norwegian regulation on the use of vehicles; character height (72 mm), spacing and the band are measured from photographs. For vehicles registered for temporary use or export. The red fields, 45 mm wide, show the month (left) and the year (right) of expiry. The shades are estimates.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "field-1",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 45,
+        "height": 105,
+        "fill": "#E0333C"
+      },
+      {
+        "id": "field-1-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": -7.5,
+        "y": 41,
+        "width": 65,
+        "size": 28,
+        "text": "08",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": -90
+      },
+      {
+        "id": "field-2",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 472.5,
+        "y": 2.5,
+        "width": 45,
+        "height": 105,
+        "fill": "#E0333C"
+      },
+      {
+        "id": "field-2-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 462.5,
+        "y": 41,
+        "width": 65,
+        "size": 28,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": -90
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 19,
+        "width": 408,
+        "size": 72,
+        "scaleX": 0.98,
+        "text": "50486",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.36,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

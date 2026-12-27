@@ -3,8 +3,8 @@
   "version": 1,
   "id": "mc-standard",
   "names": {
-    "en": "Monaco",
-    "zh": "摩纳哥"
+    "en": "Monaco · Rear",
+    "zh": "摩纳哥 · 后牌"
   },
   "country": "MC",
   "category": "passenger",
@@ -12,23 +12,24 @@
   "era": "2013-present",
   "serial": {
     "pattern": "NNNN",
-    "sample": "4827",
+    "sample": "7756",
     "hint": {
-      "en": "4 digits, or 1 letter and 3 digits",
+      "en": "4 digits, or letter + 3 digits",
       "zh": "4 位数字，或 1 位字母 + 3 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Monaco",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Monaco)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_monégasque",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Monaco)"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The light blue, the character height and the positions are estimated. The shield is an original, simplified drawing of the red and white lozenges. This is the larger rear plate, with the year and the name of the principality.",
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The field at the left shows the red lozenges of the princely arms, the year and MC; it is an original, simplified drawing. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 340,
       "height": 110,
-      "cornerRadius": 8
+      "cornerRadius": 7
     },
     "layers": [
       {
@@ -40,87 +41,133 @@
         "y": 0,
         "width": 340,
         "height": 110,
-        "fill": "#FFFFFF"
+        "fill": "#F6F7F7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.1,
+        "y": 4.1,
+        "width": 331.8,
+        "height": 101.8,
+        "radius": 7,
+        "stroke": "#1668BE",
+        "strokeWidth": 3
+      },
+      {
+        "id": "arms-field",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 15,
+        "y": 9,
+        "width": 52,
+        "height": 88,
+        "fill": "#FFFFFF",
+        "radius": 4,
+        "stroke": "#1668BE",
+        "strokeWidth": 1.4
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 14,
-        "y": 11,
-        "width": 38,
-        "height": 43.7,
+        "x": 18,
+        "y": 12,
+        "width": 46,
+        "height": 48,
         "viewBox": [
           0,
           0,
-          40,
-          46
+          46,
+          48
         ],
-        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#FFFFFF\"/><path d=\"M6.4 3.0 L9.8 7.0 L6.4 11.0 L3.0 7.0 Z M13.2 3.0 L16.6 7.0 L13.2 11.0 L9.8 7.0 Z M20.0 3.0 L23.4 7.0 L20.0 11.0 L16.6 7.0 Z M26.8 3.0 L30.2 7.0 L26.8 11.0 L23.4 7.0 Z M33.6 3.0 L37.0 7.0 L33.6 11.0 L30.2 7.0 Z M6.4 11.0 L9.8 15.0 L6.4 19.0 L3.0 15.0 Z M13.2 11.0 L16.6 15.0 L13.2 19.0 L9.8 15.0 Z M20.0 11.0 L23.4 15.0 L20.0 19.0 L16.6 15.0 Z M26.8 11.0 L30.2 15.0 L26.8 19.0 L23.4 15.0 Z M33.6 11.0 L37.0 15.0 L33.6 19.0 L30.2 15.0 Z M6.4 19.0 L9.8 23.0 L6.4 27.0 L3.0 23.0 Z M13.2 19.0 L16.6 23.0 L13.2 27.0 L9.8 23.0 Z M20.0 19.0 L23.4 23.0 L20.0 27.0 L16.6 23.0 Z M26.8 19.0 L30.2 23.0 L26.8 27.0 L23.4 23.0 Z M33.6 19.0 L37.0 23.0 L33.6 27.0 L30.2 23.0 Z M13.2 27.0 L16.6 31.0 L13.2 35.0 L9.8 31.0 Z M20.0 27.0 L23.4 31.0 L20.0 35.0 L16.6 31.0 Z M26.8 27.0 L30.2 31.0 L26.8 35.0 L23.4 31.0 Z M20.0 35.0 L23.4 39.0 L20.0 43.0 L16.6 39.0 Z\" fill=\"#D2142F\"/><path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"none\" stroke=\"#B08A2E\" stroke-width=\"1.6\"/>"
+        "markup": "<path d=\"M5.4 0 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M14.2 0 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M23 0 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M31.8 0 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M40.6 0 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M5.4 12 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M14.2 12 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M23 12 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M31.8 12 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M40.6 12 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M5.4 24 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M14.2 24 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M23 24 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M31.8 24 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M40.6 24 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M5.4 36 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M14.2 36 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M23 36 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M31.8 36 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/><path d=\"M40.6 36 l4.4 6 l-4.4 6 l-4.4 -6Z\" fill=\"#E0262C\"/>"
       },
       {
         "id": "year",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 60.0,
+        "x": 22,
+        "y": 63,
         "width": 38,
-        "size": 13,
-        "text": "26",
+        "size": 8,
+        "text": "2027",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#3E7CC2"
+        "fill": "#1B3E8C"
+      },
+      {
+        "id": "shield",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 73,
+        "width": 50,
+        "height": 23,
+        "viewBox": [
+          0,
+          0,
+          50,
+          23
+        ],
+        "markup": "<path d=\"M0 0 H16 Q22 0 25 4 Q28 0 34 0 H50 V20 Q50 23 47 23 H3 Q0 23 0 20Z\" fill=\"#1B3FA0\"/>"
       },
       {
         "id": "code",
-        "role": "legend-bottom",
+        "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 82.0,
-        "width": 38,
-        "size": 16,
+        "x": 20,
+        "y": 78,
+        "width": 42,
+        "size": 14,
         "text": "MC",
-        "font": "barlow-semi-condensed",
+        "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#3E7CC2",
-        "letterSpacing": 1
+        "fill": "#FFFFFF"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 64,
-        "y": 13.0,
-        "width": 262,
-        "size": 66,
-        "text": "4827",
-        "font": "barlow-semi-condensed",
+        "x": 86,
+        "y": 10.9,
+        "width": 240,
+        "size": 66.13,
+        "scaleX": 1.09,
+        "text": "7756",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 1.11,
         "fit": "squeeze",
-        "fill": "#3E7CC2",
-        "letterSpacing": 9
+        "fill": "#1668BE",
+        "stroke": "#1668BE",
+        "strokeWidth": 1.87
       },
       {
         "id": "legend",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 64,
-        "y": 89.0,
-        "width": 262,
-        "size": 9,
-        "text": "PRINCIPAUTÉ DE MONACO",
-        "font": "barlow-semi-condensed",
+        "x": 92,
+        "y": 86,
+        "width": 228,
+        "size": 10,
+        "text": "PRINCIPAUTE DE MONACO",
+        "font": "overpass",
         "align": "middle",
+        "letterSpacing": 0.8,
         "fit": "squeeze",
-        "fill": "#3E7CC2",
-        "letterSpacing": 2
+        "fill": "#1668BE"
       }
     ]
   }

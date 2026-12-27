@@ -8,20 +8,42 @@
   },
   "country": "LI",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "era": "1987-present",
   "serial": {
-    "pattern": "\\F\\L  NNNNN",
-    "sample": "FL  12345",
+    "pattern": "\\F\\L NNNNN",
+    "sample": "FL 40001",
     "hint": {
-      "en": "FL + up to 5 digits",
-      "zh": "FL + 最多 5 位数字"
-    }
+      "en": "FL + arms + up to 5 digits",
+      "zh": "FL + 盾徽 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\F\\L",
+        "sample": "FL",
+        "label": {
+          "en": "Country",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "40001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Liechtenstein"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Liechtenstein",
+    "https://de.wikipedia.org/wiki/Kontrollschild_(Liechtenstein)"
   ],
-  "notes": "The long rear plate, 500 x 110 mm. Barlow Semi Condensed stands in for the Swiss-style typeface. The character height is not given in the sources and is estimated. The small arms, gold over red, are drawn from simple shapes.",
+  "notes": "Gidole with a stroke stands in for the lettering, which is the same as in Switzerland. The long rear plate, 500 x 110 mm. The corner radius of 10 mm is as published; character height, spacing and arms are measured from photographs. The princely arms, gold over red below a crown, are a simplified original drawing. The shades are estimates.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 500,
@@ -38,40 +60,62 @@
         "y": 0,
         "width": 500,
         "height": 110,
-        "fill": "#141414"
+        "fill": "#131415"
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "code",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 18,
-        "width": 470,
-        "size": 74,
-        "text": "FL  12345",
-        "font": "barlow-semi-condensed",
+        "x": 44,
+        "y": 18.9,
+        "width": 94,
+        "size": 72.26,
+        "scaleX": 0.82,
+        "text": "FL",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": -0.56,
         "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 5
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 1.74
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 155.2,
-        "y": 34,
-        "width": 35,
-        "height": 42,
+        "x": 166,
+        "y": 28.8,
+        "width": 33,
+        "height": 52.41,
         "viewBox": [
           0,
           0,
-          40,
-          48
+          34,
+          54
         ],
-        "markup": "<clipPath id=\"c\"><path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\"/></clipPath><g clip-path=\"url(#c)\"><rect width=\"40\" height=\"23\" fill=\"#E8B923\"/><rect y=\"23\" width=\"40\" height=\"25\" fill=\"#C8102E\"/></g>"
+        "markup": "<path d=\"M3 17 H31 V38 Q30 46 17 52 Q4 46 3 38Z\" fill=\"#F6D21F\"/><path d=\"M3 34 H31 V38 Q30 46 17 52 Q4 46 3 38Z\" fill=\"#E2231A\"/><path d=\"M5 15 Q3 5 10 4 Q13 2 17 2 Q21 2 24 4 Q31 5 29 15Z\" fill=\"#C4202B\"/><path d=\"M4 16 Q17 12.6 30 16 V12.6 Q17 9.4 4 12.6Z\" fill=\"#F2F2F0\"/><path d=\"M8 12 Q9 6 17 3 Q25 6 26 12 M17 3 V11\" fill=\"none\" stroke=\"#F0C52A\" stroke-width=\"1.6\"/><circle cx=\"17\" cy=\"2.4\" r=\"1.6\" fill=\"#F0C52A\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 222,
+        "y": 18.9,
+        "width": 234,
+        "size": 72.26,
+        "scaleX": 0.82,
+        "text": "40001",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.56,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 1.74
       }
     ]
   }
