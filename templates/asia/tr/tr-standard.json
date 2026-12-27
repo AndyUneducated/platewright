@@ -11,19 +11,41 @@
   "fidelity": "faithful",
   "era": "1996-present",
   "serial": {
-    "pattern": "NN LLL NNN",
+    "pattern": "",
     "sample": "34 BKC 482",
     "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
     "hint": {
-      "en": "Province number + 1-3 letters + 2-5 digits",
-      "zh": "省份编号 + 1-3 位字母 + 2-5 位数字"
-    }
+      "en": "Province number (01 to 81) + 1-3 letters + 2-5 digits",
+      "zh": "省份编号（01 至 81）+ 1-3 位字母 + 2-5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "34",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL NNN",
+        "sample": "BKC 482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(T%C3%BCrkei)"
+    "https://olavsplates.com/turkey.html",
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
   ],
-  "notes": "Gidole with a stroke stands in for DIN 1451. Characters are 76.8 mm high as in the typeface that becomes compulsory in 2027. The blue stripe is 40 mm wide as specified. ",
+  "notes": "Characters are 77 mm high and about 36 mm wide with 10 mm between them, as the technical rules quoted by the first source prescribe; Gidole with a stroke stands in for DIN 1451, the model of the typeface compulsory from 2027. The blue stripe is 40 x 100 mm.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -88,20 +110,40 @@
         "strokeWidth": 2
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "province",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 52,
-        "y": 18.85,
-        "width": 454,
-        "size": 72.3,
-        "text": "34 BKC 482",
+        "x": 58,
+        "y": 18.75,
+        "width": 90,
+        "size": 72.5,
+        "text": "34",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 5,
+        "letterSpacing": 6,
+        "scaleX": 0.88,
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 18.75,
+        "width": 334,
+        "size": 72.5,
+        "text": "BKC 482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "scaleX": 0.88,
         "stroke": "#111111",
         "strokeWidth": 4.5
       }

@@ -1,0 +1,119 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-consular",
+  "names": {
+    "en": "Türkiye · Consular",
+    "zh": "土耳其 · 领事"
+  },
+  "country": "TR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "34 CC 482",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
+    "hint": {
+      "en": "Province number + CC + 3-4 digits",
+      "zh": "省份编号 + CC + 3-4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "34",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\C\\C NNN",
+        "sample": "CC 482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://olavsplates.com/turkey.html",
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
+  ],
+  "notes": "Consular corps, white on green, pictured without the TR stripe. The shade of green is estimated; another source calls it turquoise. Characters are 77 mm high and about 36 mm wide with 10 mm between them, as the technical rules quoted by the first source prescribe; Gidole with a stroke stands in for DIN 1451, the model of the typeface compulsory from 2027.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#2E9E57"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 18.75,
+        "width": 90,
+        "size": 72.5,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6,
+        "scaleX": 0.88,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 18.75,
+        "width": 356,
+        "size": 72.5,
+        "text": "CC 482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6,
+        "scaleX": 0.88,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4.5
+      }
+    ]
+  }
+}

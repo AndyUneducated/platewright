@@ -1,0 +1,130 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-du-motorcycle",
+  "names": {
+    "en": "Dubai · Motorcycle",
+    "zh": "迪拜 · 摩托车"
+  },
+  "country": "AE",
+  "subdivision": "AE-DU",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "N NNNNN",
+    "sample": "2 48275",
+    "hint": {
+      "en": "Code + up to 5 digits",
+      "zh": "代码 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48275",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://olavsplates.com/united_arab_emirates2.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates"
+  ],
+  "notes": "The bilingual DUBAI wordmark is a protected logo; plain Oswald lettering stands in for it. Share Tech with a stroke stands in for the official dies. Layout after photographs of 2018/19-style plates; no source gives the size, and 220 x 124 mm only follows their proportions.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 124,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 124,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 214,
+        "height": 118,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "emirate",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 15.0,
+        "width": 80,
+        "size": 26,
+        "text": "DUBAI",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 16.5,
+        "width": 38,
+        "size": 25,
+        "text": "2",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 56.2,
+        "width": 180,
+        "size": 45.6,
+        "text": "48275",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 4.4
+      }
+    ]
+  }
+}

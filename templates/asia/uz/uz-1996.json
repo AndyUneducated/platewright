@@ -1,0 +1,126 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uz-1996",
+  "names": {
+    "en": "Uzbekistan · 1996-2008 series",
+    "zh": "乌兹别克斯坦 · 1996-2008 年版"
+  },
+  "country": "UZ",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1996-2008",
+  "serial": {
+    "pattern": "NN L NNNN",
+    "sample": "10 F 4827",
+    "hint": {
+      "en": "Letter + 4 digits; the region code (10 Tashkent) is a separate field",
+      "zh": "1 位字母 + 4 位数字；地区代码（10 为塔什干市）为单独字段"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "10",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNNN",
+        "sample": "F 4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Uzbekistan"
+  ],
+  "notes": "Region code in blue, letter and digits in black, after drawings and a photograph on Wikimedia Commons. 520 x 110 mm is assumed. Gidole with a stroke stands in for the DIN-style dies. Character heights and the shade of blue are estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 128,
+        "y": 3,
+        "width": 2.4,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 19.3,
+        "width": 104,
+        "size": 71.4,
+        "text": "10",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A8FD6",
+        "letterSpacing": 4,
+        "stroke": "#3A8FD6",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 19.3,
+        "width": 362,
+        "size": 71.4,
+        "text": "F 4827",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      }
+    ]
+  }
+}

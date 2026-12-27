@@ -1,0 +1,127 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sa-motorcycle",
+  "names": {
+    "en": "Saudi Arabia · Motorcycle",
+    "zh": "沙特阿拉伯 · 摩托车"
+  },
+  "country": "SA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1996-2020",
+  "serial": {
+    "pattern": "NNN L L",
+    "sample": "٢٤٧ د ب",
+    "letters": "ابحدرسصطعقكلمنهوى",
+    "hint": {
+      "en": "Up to 3 digits + 2 letters, Arabic only",
+      "zh": "最多 3 位数字 + 2 位字母，仅阿拉伯文"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "٢٤٧",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "L L",
+        "sample": "د ب",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saudi_Arabia",
+    "https://olavsplates.com/saudi_arabia.html",
+    "https://www.matriculasdelmundo.com/en/saudi-arabia.html"
+  ],
+  "notes": "The style issued from 1996 to about 2020 and still valid, after a photograph: country name on top, digits on the left, letters on the right, Arabic only. No source gives the size; 240 x 140 mm is estimated from the proportions in the photograph. Noto Sans Arabic stands in for the official lettering.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 140,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 232,
+        "height": 132,
+        "radius": 12,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 20.0,
+        "width": 120,
+        "size": 17,
+        "text": "السعودية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 68.0,
+        "width": 108,
+        "size": 46,
+        "text": "٢٤٧",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 134,
+        "y": 68.0,
+        "width": 88,
+        "size": 38,
+        "text": "د ب",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

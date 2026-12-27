@@ -11,8 +11,8 @@
   "fidelity": "faithful",
   "era": "2017-present",
   "serial": {
-    "pattern": "NNN-NN-NNN",
-    "sample": "123-45-678",
+    "pattern": "NNN￼NN￼NNN",
+    "sample": "123￼45￼678",
     "hint": {
       "en": "3 digits - 2 digits - 3 digits",
       "zh": "3 位数字 - 2 位数字 - 3 位数字"
@@ -22,6 +22,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
   ],
   "notes": "Barlow Condensed stands in for the official dies. The standards mark is simplified; character heights and shades are estimated.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -135,12 +136,20 @@
         "y": 17.0,
         "width": 444,
         "size": 76,
-        "text": "123-45-678",
+        "text": "123￼45￼678",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 7
+        "letterSpacing": 7,
+        "inline": {
+          "asset": "dash",
+          "width": 13,
+          "height": 7,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
       },
       {
         "id": "standards-mark",
@@ -148,10 +157,10 @@
         "type": "asset",
         "asset": "il-stamp",
         "visible": true,
-        "x": 200,
-        "y": 80,
-        "width": 16,
-        "height": 14.4
+        "x": 201.5,
+        "y": 81.5,
+        "width": 13,
+        "height": 11.7
       }
     ]
   }

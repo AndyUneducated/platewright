@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kz-1994",
+  "names": {
+    "en": "Kazakhstan · 1994-2012 series",
+    "zh": "哈萨克斯坦 · 1994-2012 年版"
+  },
+  "country": "KZ",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1994-2012",
+  "serial": {
+    "pattern": "L NNN LLL",
+    "sample": "A 482 BKM",
+    "hint": {
+      "en": "Region letter + 3 digits + 3 letters",
+      "zh": "地区字母 + 3 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kazakhstan",
+    "https://olavsplates.com/kazakhstan.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Kazakhstan"
+  ],
+  "notes": "Black on white without flag or country code; A is Almaty. Companies had two final letters. Gidole with a stroke stands in for the DIN-style dies. All characters have the same height. 520 x 112 mm, the later size, is assumed; heights are estimated from photographs.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 106,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 20.0,
+        "width": 484,
+        "size": 72,
+        "text": "A 482 BKM",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

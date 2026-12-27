@@ -10,18 +10,41 @@
   "category": "police",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NN AAA NNN",
+    "pattern": "",
     "sample": "34 AAA 482",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
     "hint": {
       "en": "Province number + letters + digits",
       "zh": "省份编号 + 字母 + 数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "34",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\A\\A\\A NNN",
+        "sample": "AAA 482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(T%C3%BCrkei)"
+    "https://olavsplates.com/turkey.html",
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
   ],
-  "notes": "Gidole with a stroke stands in for DIN 1451. Characters are 76.8 mm high as in the typeface that becomes compulsory in 2027. The blue stripe is 40 mm wide as specified. White on blue. The shade of blue and the white border are assumed.",
+  "notes": "White on blue, pictured without the TR stripe. The shade of blue is estimated from the picture. Characters are 77 mm high and about 36 mm wide with 10 mm between them, as the technical rules quoted by the first source prescribe; Gidole with a stroke stands in for DIN 1451, the model of the typeface compulsory from 2027.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -38,39 +61,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#1F5FB5"
-      },
-      {
-        "id": "band",
-        "role": "band-left",
-        "type": "svg",
-        "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 40,
-        "height": 102,
-        "viewBox": [
-          0,
-          0,
-          40,
-          102
-        ],
-        "markup": "<path d=\"M40 0 H7 A7 7 0 0 0 0 7 V95 A7 7 0 0 0 7 102 H40 Z\" fill=\"#003399\"/>"
-      },
-      {
-        "id": "band-text",
-        "role": "band-left",
-        "type": "text",
-        "visible": true,
-        "x": 8,
-        "y": 75.0,
-        "width": 32,
-        "size": 21,
-        "text": "TR",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#17368F"
       },
       {
         "id": "border",
@@ -86,20 +77,40 @@
         "strokeWidth": 2
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "province",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 52,
-        "y": 18.85,
-        "width": 454,
-        "size": 72.3,
-        "text": "34 AAA 482",
+        "x": 28,
+        "y": 18.75,
+        "width": 90,
+        "size": 72.5,
+        "text": "34",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 5,
+        "letterSpacing": 6,
+        "scaleX": 0.88,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 18.75,
+        "width": 356,
+        "size": 72.5,
+        "text": "AAA 482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6,
+        "scaleX": 0.88,
         "stroke": "#FFFFFF",
         "strokeWidth": 4.5
       }

@@ -1,0 +1,203 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "il-motorcycle",
+  "names": {
+    "en": "Israel · Motorcycle",
+    "zh": "以色列 · 摩托车"
+  },
+  "country": "IL",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "NNN￼NN NNN",
+    "sample": "123￼45 678",
+    "hint": {
+      "en": "3 digits - 2 digits, then 3 digits below",
+      "zh": "上排 3 位 - 2 位数字，下排 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NNN￼NN",
+        "sample": "123￼45",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "678",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+  ],
+  "notes": "165 x 175 mm, two lines. Barlow Condensed stands in for the official dies. The standards mark is simplified; character heights and shades are estimated from a drawing.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 165,
+      "height": 175,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 165,
+        "height": 175,
+        "fill": "#F7C933"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 159,
+        "height": 169,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 20.0,
+        "width": 141,
+        "size": 56,
+        "text": "123￼45",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "inline": {
+          "asset": "dash",
+          "width": 8,
+          "height": 5,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 88,
+        "width": 42,
+        "height": 62,
+        "viewBox": [
+          0,
+          0,
+          42,
+          62
+        ],
+        "markup": "<rect width=\"42\" height=\"62\" fill=\"#1F5BA8\"/>"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "il-flag",
+        "visible": true,
+        "x": 17,
+        "y": 92,
+        "width": 32,
+        "height": 23.3
+      },
+      {
+        "id": "il",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 119.0,
+        "width": 30,
+        "size": 13,
+        "text": "IL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-he",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 135.0,
+        "width": 34,
+        "size": 5,
+        "text": "ישראל",
+        "font": "noto-sans-hebrew",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 143.0,
+        "width": 34,
+        "size": 4.5,
+        "text": "إسرائيل",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 92.0,
+        "width": 90,
+        "size": 54,
+        "text": "678",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "standards-mark",
+        "role": "sticker",
+        "type": "asset",
+        "asset": "il-stamp",
+        "visible": true,
+        "x": 128,
+        "y": 152,
+        "width": 14,
+        "height": 12.6
+      }
+    ]
+  }
+}

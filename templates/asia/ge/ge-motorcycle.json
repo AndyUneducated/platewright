@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ge-motorcycle",
+  "names": {
+    "en": "Georgia · Motorcycle",
+    "zh": "格鲁吉亚 · 摩托车"
+  },
+  "country": "GE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "BK 0482",
+    "hint": {
+      "en": "2 letters over 4 digits",
+      "zh": "2 位字母，下排 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Georgia_(country)"
+  ],
+  "notes": "240 x 135 mm as stated in the article, although the plate in its photograph looks taller. Blue field with flag and GE at the upper left. Gidole with a stroke stands in for the DIN-style dies. The hologram is a plain disc; the data matrix code is left out; heights are estimated.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 135,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 135,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 52,
+        "height": 62,
+        "viewBox": [
+          0,
+          0,
+          52,
+          62
+        ],
+        "markup": "<path d=\"M52 0 H8 A8 8 0 0 0 0 8 V62 H52 Z\" fill=\"#003399\"/>"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 9,
+        "width": 38,
+        "height": 25.3,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><path d=\"M13 0 H17 V20 H13 Z M0 8 H30 V12 H0 Z\" fill=\"#E4002B\"/><path d=\"M5.8 1.7999999999999998 H7.2 V3.3 H8.7 V4.7 H7.2 V6.2 H5.8 V4.7 H4.3 V3.3 H5.8 Z\" fill=\"#E4002B\"/><path d=\"M22.8 1.7999999999999998 H24.2 V3.3 H25.7 V4.7 H24.2 V6.2 H22.8 V4.7 H21.3 V3.3 H22.8 Z\" fill=\"#E4002B\"/><path d=\"M5.8 13.8 H7.2 V15.3 H8.7 V16.7 H7.2 V18.2 H5.8 V16.7 H4.3 V15.3 H5.8 Z\" fill=\"#E4002B\"/><path d=\"M22.8 13.8 H24.2 V15.3 H25.7 V16.7 H24.2 V18.2 H22.8 V16.7 H21.3 V15.3 H22.8 Z\" fill=\"#E4002B\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 40.0,
+        "width": 34,
+        "size": 18,
+        "text": "GE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 234,
+        "height": 129,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 14.8,
+        "width": 110,
+        "size": 46.4,
+        "text": "BK",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7,
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 74.8,
+        "width": 200,
+        "size": 46.4,
+        "text": "0482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7,
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 196,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "fill": "#CBD0D5",
+        "stroke": "#9AA1A8",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

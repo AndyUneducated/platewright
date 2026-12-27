@@ -1,0 +1,192 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uz-motorcycle",
+  "names": {
+    "en": "Uzbekistan · Motorcycle",
+    "zh": "乌兹别克斯坦 · 摩托车"
+  },
+  "country": "UZ",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "NN NNN LL",
+    "sample": "01 482 AB",
+    "hint": {
+      "en": "3 digits over 2 letters; region code at the upper right",
+      "zh": "3 位数字，下排 2 位字母；地区代码在右上角"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan",
+    "https://www.lex.uz/docs/1225449",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Uzbekistan"
+  ],
+  "notes": "Type XI of the government resolution: region code at the upper right, flag and UZ below it. The drawings are published without sizes; 240 x 195 mm follows the proportions of a photograph. Share Tech with a stroke stands in for the official lettering. The flag is simplified.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 195,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 195,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 232,
+        "height": 187,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 160,
+        "y": 4,
+        "width": 3,
+        "height": 187,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 160,
+        "y": 78,
+        "width": 76,
+        "height": 3,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 23.2,
+        "width": 138,
+        "size": 65.6,
+        "text": "482",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 6.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 109.2,
+        "width": 122,
+        "size": 61.6,
+        "text": "AB",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 6.4
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 20.3,
+        "width": 60,
+        "size": 41.4,
+        "text": "01",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 4.6
+      },
+      {
+        "id": "flag",
+        "role": "band-right",
+        "type": "asset",
+        "asset": "uz-flag",
+        "visible": true,
+        "x": 173,
+        "y": 95,
+        "width": 52,
+        "height": 28.6
+      },
+      {
+        "id": "country",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 173,
+        "y": 138.0,
+        "width": 52,
+        "size": 30,
+        "text": "UZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C9AB7",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

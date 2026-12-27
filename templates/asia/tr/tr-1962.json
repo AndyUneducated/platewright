@@ -1,0 +1,119 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-1962",
+  "names": {
+    "en": "Türkiye · 1962-1996 series",
+    "zh": "土耳其 · 1962-1996 年版"
+  },
+  "country": "TR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1962-1996",
+  "serial": {
+    "pattern": "",
+    "sample": "34 S 4827",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
+    "hint": {
+      "en": "Province number + letters + digits",
+      "zh": "省份编号 + 字母 + 数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "34",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNNN",
+        "sample": "S 4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://olavsplates.com/turkey.html",
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
+  ],
+  "notes": "Before the blue stripe. The original typeface was heavier and more rounded; the 1985 dies are not reproduced. Characters are 77 mm high and about 36 mm wide with 10 mm between them, as the technical rules quoted by the first source prescribe; Gidole with a stroke stands in for DIN 1451, the model of the typeface compulsory from 2027. The size is assumed to be the usual 520 x 110 mm.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 18.75,
+        "width": 90,
+        "size": 72.5,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "scaleX": 0.88,
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 18.75,
+        "width": 356,
+        "size": 72.5,
+        "text": "S 4827",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "scaleX": 0.88,
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "il-collector",
+  "names": {
+    "en": "Israel · Collector vehicle",
+    "zh": "以色列 · 收藏车"
+  },
+  "country": "IL",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNN￼NNN",
+    "sample": "482￼615",
+    "hint": {
+      "en": "5 or 6 digits, dash before the last 3",
+      "zh": "5 或 6 位数字，最后 3 位前有短横"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+  ],
+  "notes": "For vehicles over 30 years old; the words mean collector vehicle. The drawing in the source has the proportions of the 300 x 150 mm plate, which is assumed. Barlow Condensed stands in for the official dies; character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#F7C933"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 18.0,
+        "width": 272,
+        "size": 70,
+        "text": "482￼615",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "inline": {
+          "asset": "dash",
+          "width": 12,
+          "height": 6,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 102.0,
+        "width": 240,
+        "size": 26,
+        "text": "רכב אספנות",
+        "font": "noto-sans-hebrew",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

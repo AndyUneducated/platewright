@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sa-export",
+  "names": {
+    "en": "Saudi Arabia · Export",
+    "zh": "沙特阿拉伯 · 出口"
+  },
+  "country": "SA",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNN L L L",
+    "sample": "٤٨٢ د ر ب",
+    "letters": "ابحدرسصطعقكلمنهوى",
+    "hint": {
+      "en": "3 digits + 3 letters, Arabic only",
+      "zh": "3 位数字 + 3 位字母，仅阿拉伯文"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "٤٨٢",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "L L L",
+        "sample": "د ر ب",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/saoediarabie.htm"
+  ],
+  "notes": "White on reflective black with \"Saudi Arabia, export\" at the top, after one photograph. The size is not given; 335 x 155 mm, the usual Saudi size, is assumed. No source dates the series or shows whether it was redesigned. Noto Sans Arabic stands in for the official lettering.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#1B1C1F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 325,
+        "height": 145,
+        "radius": 10,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 20.0,
+        "width": 275,
+        "size": 24,
+        "text": "السعودية تصدير",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 78.0,
+        "width": 140,
+        "size": 50,
+        "text": "٤٨٢",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 78.0,
+        "width": 136,
+        "size": 42,
+        "text": "د ر ب",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

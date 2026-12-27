@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "az-1993",
+  "names": {
+    "en": "Azerbaijan · 1993-2011 series",
+    "zh": "阿塞拜疆 · 1993-2011 年版"
+  },
+  "country": "AZ",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1993-2011",
+  "serial": {
+    "pattern": "NN-LL-NNN",
+    "sample": "10-BK-482",
+    "hint": {
+      "en": "Region number + 2 letters + 3 digits",
+      "zh": "地区编号 + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Azerbaijan",
+    "https://olavsplates.com/azerbaijan.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Azerbaijan_featuring_the_National_flag_of_Azerbaijan",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Aserbaidschan)"
+  ],
+  "notes": "Like the current plate but with a waving flag, here an original simplified drawing. Gidole with a stroke stands in for the DIN-style dies. 520 x 110 mm is assumed for the older series; heights are estimated from photographs.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 10,
+        "width": 46,
+        "height": 42.2,
+        "viewBox": [
+          0,
+          0,
+          30,
+          27.5
+        ],
+        "markup": "<g transform=\"skewY(-9)\"><path d=\"M2 5 Q9 2 16 6 T30 6 V12.5 Q23 16 16 12.5 T2 11.5 Z\" fill=\"#00A3DD\"/><path d=\"M2 11 Q9 8 16 12 T30 12 V18.5 Q23 22 16 18.5 T2 17.5 Z\" fill=\"#E4002B\"/><path d=\"M2 17 Q9 14 16 18 T30 18 V24.5 Q23 28 16 24.5 T2 23.5 Z\" fill=\"#00AF66\"/></g><circle cx=\"15.3\" cy=\"12.4\" r=\"2.5\" fill=\"#FFFFFF\"/><circle cx=\"16.1\" cy=\"12.3\" r=\"2\" fill=\"#E4002B\"/>"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 65.1,
+        "width": 46,
+        "size": 19.8,
+        "text": "AZ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 18.9,
+        "width": 434,
+        "size": 72.2,
+        "text": "10-BK-482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3,
+        "stroke": "#111111",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

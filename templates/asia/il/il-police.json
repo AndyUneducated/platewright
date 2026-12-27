@@ -11,7 +11,7 @@
   "fidelity": "likeness",
   "serial": {
     "pattern": "",
-    "sample": "12-345 מ",
+    "sample": "12￼345 מ",
     "hint": {
       "en": "Number, then a Hebrew letter as a separate field",
       "zh": "数字，希伯来字母为单独字段"
@@ -19,8 +19,8 @@
     "segments": [
       {
         "layer": "serial",
-        "pattern": "NN-NNN",
-        "sample": "12-345",
+        "pattern": "NN￼NNN",
+        "sample": "12￼345",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -41,6 +41,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
   ],
   "notes": "520 x 110 mm. Barlow Semi Condensed stands in for the official dies. Noto Sans Hebrew stands in for the Hebrew letter. Character heights are estimated.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 520,
@@ -154,27 +155,34 @@
         "y": 17.0,
         "width": 300,
         "size": 76,
-        "text": "12-345",
+        "text": "12￼345",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 4
+        "letterSpacing": 4,
+        "inline": {
+          "asset": "dash",
+          "width": 13,
+          "height": 7,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        }
       },
       {
         "id": "dash",
         "role": "serial-2",
-        "type": "text",
+        "type": "asset",
+        "asset": "dash",
         "visible": true,
-        "x": 366,
-        "y": 17.0,
-        "width": 34,
-        "size": 76,
-        "text": "-",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "x": 374,
+        "y": 51.5,
+        "width": 15,
+        "height": 7,
+        "colors": {
+          "fill": "#FFFFFF"
+        }
       },
       {
         "id": "letter",

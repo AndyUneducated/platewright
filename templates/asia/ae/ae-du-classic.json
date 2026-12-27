@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-du-classic",
+  "names": {
+    "en": "Dubai · Classic vehicle",
+    "zh": "迪拜 · 经典车"
+  },
+  "country": "AE",
+  "subdivision": "AE-DU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "48275",
+    "hint": {
+      "en": "Up to 5 digits",
+      "zh": "最多 5 位数字"
+    }
+  },
+  "sources": [
+    "https://mediaoffice.ae/en/news/2020/september/05-09/rta-introduces-new-design-for-classic-vehicle-license-plates",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Dubai",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates"
+  ],
+  "notes": "Design announced in 2020: yellow field with Dubai and Classic in Arabic and English, number on white. The Arabic word for classic is too small to read in the photographs; كلاسيكية is supplied. Share Tech with a stroke stands in for the official dies. The field width follows a photograph and the shade is estimated; 335 x 155 mm is the usual short size.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 130,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          130,
+          149
+        ],
+        "markup": "<path d=\"M130 0 H8 A8 8 0 0 0 0 8 V141 A8 8 0 0 0 8 149 H130 Z\" fill=\"#F5C32C\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 132,
+        "y": 3,
+        "width": 2.4,
+        "height": 149,
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 13.0,
+        "width": 96,
+        "size": 26,
+        "text": "دبي",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "emirate",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 70.0,
+        "width": 108,
+        "size": 28,
+        "text": "DUBAI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 107.0,
+        "width": 88,
+        "size": 10,
+        "text": "كلاسيكية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "class",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 128.0,
+        "width": 88,
+        "size": 12,
+        "text": "CLASSIC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 45.5,
+        "width": 182,
+        "size": 63,
+        "text": "48275",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

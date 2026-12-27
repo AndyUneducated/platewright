@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uz-electric",
+  "names": {
+    "en": "Uzbekistan · Electric and hybrid",
+    "zh": "乌兹别克斯坦 · 电动与混合动力"
+  },
+  "country": "UZ",
+  "category": "electric",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN L NNN LL",
+    "sample": "01 A 123 BC",
+    "hint": {
+      "en": "Letter, 3 digits, 2 letters; the region code (01 Tashkent) is a separate field",
+      "zh": "1 位字母 + 3 位数字 + 2 位字母；地区代码（01 为塔什干市）为单独字段"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNN LL",
+        "sample": "A 123 BC",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan",
+    "https://www.lex.uz/docs/1225449",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Uzbekistan"
+  ],
+  "notes": "Type IIIE of the government resolution: the ordinary plate of a private owner with the region code on green. The shade is estimated from a photograph. Share Tech with a stroke stands in for the official lettering. The flag is simplified. Character heights are estimated.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "region-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 110,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          110,
+          104
+        ],
+        "markup": "<path d=\"M110 0 H8 A8 8 0 0 0 0 8 V96 A8 8 0 0 0 8 104 H110 Z\" fill=\"#8CC63F\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 112,
+        "y": 3,
+        "width": 3,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 26.5,
+        "width": 86,
+        "size": 57,
+        "text": "01",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 124,
+        "y": 26.5,
+        "width": 320,
+        "size": 57,
+        "text": "A 123 BC",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "flag",
+        "role": "band-right",
+        "type": "asset",
+        "asset": "uz-flag",
+        "visible": true,
+        "x": 454,
+        "y": 24,
+        "width": 48,
+        "height": 26.4
+      },
+      {
+        "id": "country",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 454,
+        "y": 62.0,
+        "width": 48,
+        "size": 26,
+        "text": "UZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C9AB7",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

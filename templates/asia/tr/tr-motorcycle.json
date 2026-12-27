@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-motorcycle",
+  "names": {
+    "en": "Türkiye · Motorcycle",
+    "zh": "土耳其 · 摩托车"
+  },
+  "country": "TR",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "",
+    "sample": "34 BK 482",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
+    "hint": {
+      "en": "Province number + letters, digits below",
+      "zh": "省份编号 + 字母，下排数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "34",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://olavsplates.com/turkey.html",
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
+  ],
+  "notes": "Size 240 x 150 mm from the regulation. Layout after photographs: province and letters above, number below beside the blue TR field. Gidole with a stroke stands in for the DIN-style dies. Character height (51 mm) is borrowed from the 300 x 150 mm plate and the gaps are estimated. Random keeps the province.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 82,
+        "width": 36,
+        "height": 64,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 121.0,
+        "width": 30,
+        "size": 18,
+        "text": "TR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 234,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 19.0,
+        "width": 80,
+        "size": 50,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 19.0,
+        "width": 108,
+        "size": 50,
+        "text": "BK",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 83.0,
+        "width": 178,
+        "size": 50,
+        "text": "482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

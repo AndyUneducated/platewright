@@ -1,0 +1,141 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ir-temporary",
+  "names": {
+    "en": "Iran · Temporary passage",
+    "zh": "伊朗 · 临时通行"
+  },
+  "country": "IR",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "۱۲۳۴",
+    "hint": {
+      "en": "4 digits; month and year on the left",
+      "zh": "4 位数字；左侧为月份和年份"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iran",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Iran"
+  ],
+  "notes": "گذر موقت means temporary passage. Layout after a drawing: two small numbers, taken here for month 5 and year 92 of the Persian calendar, stand on the left. The size is not given; 300 x 150 mm is assumed from the proportions. Newly built cars carry another temporary plate with the letter گ. Noto Sans Arabic stands in for the official Persian lettering.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 292,
+        "height": 142,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 78,
+        "y": 4,
+        "width": 2.6,
+        "height": 142,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 74,
+        "width": 75,
+        "height": 2.6,
+        "fill": "#111111"
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 24.0,
+        "width": 46,
+        "size": 32,
+        "text": "۵",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 94.0,
+        "width": 54,
+        "size": 32,
+        "text": "۹۲",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 20.0,
+        "width": 194,
+        "size": 22,
+        "text": "گذر موقت",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 76.0,
+        "width": 198,
+        "size": 52,
+        "text": "۱۲۳۴",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

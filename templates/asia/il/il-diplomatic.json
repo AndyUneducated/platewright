@@ -11,7 +11,7 @@
   "fidelity": "likeness",
   "serial": {
     "pattern": "",
-    "sample": "CD 12-345-21",
+    "sample": "CD 12￼345￼21",
     "hint": {
       "en": "7 digits, ending in 21 or 22; CD diplomatic, CC consular",
       "zh": "7 位数字，以 21 或 22 结尾；CD 外交，CC 领事"
@@ -28,8 +28,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NN-NNN-NN",
-        "sample": "12-345-21",
+        "pattern": "NN￼NNN￼NN",
+        "sample": "12￼345￼21",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -97,12 +97,20 @@
         "y": 17.0,
         "width": 390,
         "size": 76,
-        "text": "12-345-21",
+        "text": "12￼345￼21",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4
+        "letterSpacing": 4,
+        "inline": {
+          "asset": "dash",
+          "width": 13,
+          "height": 7,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
       }
     ]
   }

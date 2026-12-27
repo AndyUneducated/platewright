@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kz-motorcycle",
+  "names": {
+    "en": "Kazakhstan · Motorcycle",
+    "zh": "哈萨克斯坦 · 摩托车"
+  },
+  "country": "KZ",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "NN LL NN",
+    "sample": "48 AB 02",
+    "hint": {
+      "en": "2 digits + 2 letters; region code in its own box",
+      "zh": "2 位数字 + 2 位字母；地区代码在单独的框内"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "48",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "02",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://olavsplates.com/kazakhstan.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Kazakhstan",
+    "https://www.matriculasdelmundo.com/en/kazakhstan.html"
+  ],
+  "notes": "Two digits above two letters, the region code (02 Almaty) in a box at the lower left, as in the drawings. No source gives the size: 240 x 202 mm follows the proportions of a drawing. Gidole with a stroke stands in for the DIN-style dies. The flag is simplified.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 202,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 202,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 232,
+        "height": 194,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "kz-flag",
+        "visible": true,
+        "x": 22,
+        "y": 22,
+        "width": 66,
+        "height": 39.6
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 71.2,
+        "width": 66,
+        "size": 21.6,
+        "text": "KZ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "box-top",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 104,
+        "width": 100,
+        "height": 3,
+        "fill": "#111111"
+      },
+      {
+        "id": "box-side",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 101,
+        "y": 104,
+        "width": 3,
+        "height": 94,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 26.0,
+        "width": 116,
+        "size": 68,
+        "text": "48",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 119.0,
+        "width": 82,
+        "size": 64,
+        "text": "02",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 122.9,
+        "width": 114,
+        "size": 58.2,
+        "text": "AB",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7,
+        "stroke": "#111111",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

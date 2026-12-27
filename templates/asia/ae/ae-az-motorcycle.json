@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-az-motorcycle",
+  "names": {
+    "en": "Abu Dhabi · Motorcycle",
+    "zh": "阿布扎比 · 摩托车"
+  },
+  "country": "AE",
+  "subdivision": "AE-AZ",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "",
+    "sample": "4 48275",
+    "hint": {
+      "en": "Code 4 + up to 5 digits",
+      "zh": "代码 4 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "",
+        "sample": "4",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48275",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://olavsplates.com/united_arab_emirates.html"
+  ],
+  "notes": "Layout after photographs: red field with the emirate in both scripts and the code, number below. No source gives the size; 220 x 124 mm only follows the proportions in the photographs. Share Tech with a stroke stands in for the official dies. ",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 124,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 124,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 214,
+        "height": 48,
+        "viewBox": [
+          0,
+          0,
+          214,
+          48
+        ],
+        "markup": "<path d=\"M8 0 H206 A8 8 0 0 1 214 8 V48 H0 V8 A8 8 0 0 1 8 0 Z\" fill=\"#D8261C\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 214,
+        "height": 118,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "emirate-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 9.0,
+        "width": 60,
+        "size": 12,
+        "text": "أبوظبي",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "emirate",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 33.0,
+        "width": 90,
+        "size": 12,
+        "text": "Abu Dhabi",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 168,
+        "y": 13.7,
+        "width": 36,
+        "size": 28.6,
+        "text": "4",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 61.2,
+        "width": 180,
+        "size": 43.6,
+        "text": "48275",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 4.4
+      }
+    ]
+  }
+}

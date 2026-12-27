@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "am-motorcycle",
+  "names": {
+    "en": "Armenia · Motorcycle",
+    "zh": "亚美尼亚 · 摩托车"
+  },
+  "country": "AM",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LL NNN",
+    "sample": "BK 482",
+    "hint": {
+      "en": "2 letters over 3 digits",
+      "zh": "2 位字母，下排 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://olavsplates.com/armenia.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Armenia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Armenia"
+  ],
+  "notes": "Layout after a photograph on Wikimedia Commons: flag, AM and silver strip on the left, two letters over three digits. No source gives the size; 240 x 190 mm follows its proportions. Share Tech with a stroke stands in for FE-Schrift. Hologram and Data Matrix code are left out.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 190,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 190,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 232,
+        "height": 182,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 54,
+        "width": 52,
+        "height": 34.7,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"6.7\" fill=\"#D90012\"/><rect y=\"6.67\" width=\"30\" height=\"6.7\" fill=\"#0033A0\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#F2A800\"/>"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 108.0,
+        "width": 56,
+        "size": 30,
+        "text": "AM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "silver-band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 78,
+        "y": 54,
+        "width": 12,
+        "height": 84,
+        "fill": "#C3C8CD"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 21.0,
+        "width": 122,
+        "size": 64,
+        "text": "BK",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 105.0,
+        "width": 128,
+        "size": 64,
+        "text": "482",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 6
+      }
+    ]
+  }
+}
