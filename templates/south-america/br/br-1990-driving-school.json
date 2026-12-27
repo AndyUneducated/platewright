@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "br-1990-driving-school",
+  "names": {
+    "en": "Brazil · 1990 driving school",
+    "zh": "巴西 · 1990 年驾校车牌"
+  },
+  "country": "BR",
+  "category": "other",
+  "fidelity": "faithful",
+  "era": "1990-2020",
+  "serial": {
+    "pattern": "LLL·NNNN",
+    "sample": "MKD·5091",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://www.legisweb.com.br/legislacao/?id=106667",
+    "https://www.legisweb.com.br/legislacao/?id=106657",
+    "https://pt.wikipedia.org/wiki/Placas_de_identifica%C3%A7%C3%A3o_de_ve%C3%ADculos_no_Brasil",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://commons.wikimedia.org/wiki/File:Placas_de_ve%C3%ADculos_no_Brasil_2009.jpg",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Brazil_02.jpg"
+  ],
+  "notes": "Size (400 x 130 mm), 63 mm characters with 10 mm strokes and 14 mm lettering on the tag follow CONTRAN Resolutions 231 and 241 of 2007. The tag names the state and the municipality; its outline and the positions are read from photographs. Barlow Semi Condensed, widened and thickened, stands in for the Mandatory typeface. The seal is a simplified drawing; the maker code and the bar code are left out. Red on white was for driving schools.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#F7F8F8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.8,
+        "y": 3.8,
+        "width": 392.4,
+        "height": 122.4,
+        "radius": 9,
+        "stroke": "#D3202B",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "tag",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 42,
+        "y": 17,
+        "width": 316,
+        "height": 20,
+        "radius": 2,
+        "stroke": "#D3202B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "city",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 20,
+        "width": 276,
+        "size": 14,
+        "text": "SC - JOINVILLE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#D3202B",
+        "stroke": "#D3202B",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 25,
+        "y": 17,
+        "width": 17,
+        "height": 17,
+        "asset": "bolt",
+        "colors": {
+          "rim": "#1F3F7A",
+          "face": "#2F5BA8",
+          "head": "#274F96",
+          "light": "#4C78C4"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 46,
+        "width": 376,
+        "size": 63,
+        "scaleX": 1.12,
+        "text": "MKD·5091",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": -1.64,
+        "fit": "squeeze",
+        "fill": "#D3202B"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 6,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 276,
+        "y": 6,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 118,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 276,
+        "y": 118,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

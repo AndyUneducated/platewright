@@ -1,0 +1,154 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pr-cargo",
+  "names": {
+    "en": "Puerto Rico · Truck",
+    "zh": "波多黎各 · 卡车"
+  },
+  "country": "PR",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "1973-2010",
+  "serial": {
+    "pattern": "L-NNNNN",
+    "sample": "H-54356",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "Letter + 5 digits",
+      "zh": "1 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Puerto_Rico",
+    "http://www.worldlicenseplates.com/world/CA_PRIC.html"
+  ],
+  "notes": "Black on white with CARGA, for trucks over one ton. The North American size is documented as 300 x 152 mm, the usual rounding of 12 x 6 inches. Character height and positions are read from photographs. Barlow Condensed stands in for the dies.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F4F6F5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 13,
+        "width": 161,
+        "size": 15,
+        "text": "CARGA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.6,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 38,
+        "width": 281,
+        "size": 72,
+        "scaleX": 0.86,
+        "text": "H-54356",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.26,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 124,
+        "width": 161,
+        "size": 14,
+        "text": "PUERTO RICO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.6,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54,
+        "y": 6,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235,
+        "y": 6,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54,
+        "y": 140,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235,
+        "y": 140,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

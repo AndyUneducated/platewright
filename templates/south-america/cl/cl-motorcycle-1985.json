@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cl-motorcycle-1985",
+  "names": {
+    "en": "Chile · 1985 motorcycle",
+    "zh": "智利 · 1985 年摩托车"
+  },
+  "country": "CL",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1985-2014",
+  "serial": {
+    "pattern": "LL·NNN",
+    "sample": "LG·215",
+    "letters": "ABCDEFGHKLNPRSTUVXYZ",
+    "hint": {
+      "en": "2 letters + 3 digits",
+      "zh": "2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Chile",
+    "http://www.worldlicenseplates.com/world/SA_CHIL.html"
+  ],
+  "notes": "Format, colours and layout follow the sources. The size is uncertain: one source gives 105 x 120 mm, but photographs show a plate almost twice as wide as high, so 200 x 105 mm is an estimate from its proportions. Barlow Semi Condensed stands in for Helvetica Medium Condensed.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 105,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 105,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 193.8,
+        "height": 98.8,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 13.7,
+        "width": 120,
+        "size": 12.6,
+        "text": "CHILE",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 3.5,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 36,
+        "width": 186,
+        "size": 58,
+        "scaleX": 0.76,
+        "text": "LG·215",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.57,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

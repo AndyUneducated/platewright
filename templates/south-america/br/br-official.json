@@ -13,23 +13,26 @@
   "serial": {
     "pattern": "LLLNLNN",
     "sample": "SGV7C35",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
       "en": "3 letters + digit + letter + 2 digits",
-      "zh": "3 位字母 + 数字 + 字母 + 2 位数字"
+      "zh": "3 位字母 + 1 位数字 + 1 位字母 + 2 位数字"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Mercosur",
+    "https://www.detran.pr.gov.br/sites/default/arquivos_restritos/files/documento/2022-07/resolucao_969_2022-contran.pdf",
     "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Brazil"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://commons.wikimedia.org/wiki/File:Placas_Mercosul_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Brazil_01.jpg"
   ],
-  "notes": "Share Tech with a stroke stands in for FE-Schrift. The emblem and flag are simplified original drawings. The code is a decorative mark, not a readable QR code. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated and the security background is left out. Blue is for vehicles owned by public bodies.",
+  "notes": "Positions and sizes follow the dimensioned drawings in Annex I of CONTRAN Resolution 969/2022: border 7 mm, emblem 32 mm, flag 28 x 20 mm, BR 20 x 20 mm, BRASIL 59 mm wide, characters 65 mm high. Share Tech, widened and thickened, stands in for FE Engschrift; Barlow Semi Condensed stands in for Gill Sans. The emblem and the flag are simplified original drawings, the code is a decorative mark that does not scan, and the small repeated words on the letters and the watermark are left out. Blue (Pantone 286 C) is for public bodies.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 400,
       "height": 130,
-      "cornerRadius": 10
+      "cornerRadius": 13
     },
     "layers": [
       {
@@ -48,54 +51,68 @@
         "role": "legend-top",
         "type": "rect",
         "visible": true,
-        "x": 4.5,
-        "y": 4.5,
-        "width": 391,
-        "height": 31.5,
-        "fill": "#0033A0"
+        "x": 3,
+        "y": 3,
+        "width": 394,
+        "height": 34.5,
+        "fill": "#0B4EA2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 393,
+        "height": 123,
+        "radius": 9.5,
+        "stroke": "#0032A0",
+        "strokeWidth": 7
       },
       {
         "id": "mercosur",
         "role": "legend-top",
         "type": "asset",
         "visible": true,
-        "x": 15,
-        "y": 7.5,
+        "x": 23,
+        "y": 10,
         "width": 32,
         "height": 15,
-        "asset": "br-mercosur-emblem"
+        "asset": "br-mercosur-mark"
       },
       {
         "id": "mercosur-text",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 25,
-        "width": 34,
-        "size": 4.6,
+        "x": 23,
+        "y": 27,
+        "width": 32,
+        "size": 4.8,
         "text": "MERCOSUL",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 0.4
+        "fill": "#FFFFFF"
       },
       {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 70,
-        "y": 14.5,
-        "width": 260,
-        "size": 12,
+        "x": 165,
+        "y": 15.5,
+        "width": 70,
+        "size": 13,
         "text": "BRASIL",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.6,
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 1.5
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.8
       },
       {
         "id": "flag",
@@ -103,33 +120,20 @@
         "type": "asset",
         "visible": true,
         "x": 361,
-        "y": 10,
+        "y": 11,
         "width": 28,
         "height": 20,
         "asset": "br-flag"
-      },
-      {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 2.5,
-        "y": 2.5,
-        "width": 395,
-        "height": 125,
-        "radius": 8,
-        "stroke": "#0033A0",
-        "strokeWidth": 5
       },
       {
         "id": "code",
         "role": "sticker",
         "type": "asset",
         "visible": true,
-        "x": 11,
-        "y": 41,
-        "width": 17,
-        "height": 17,
+        "x": 14,
+        "y": 45.5,
+        "width": 18,
+        "height": 18,
         "asset": "br-code"
       },
       {
@@ -138,33 +142,79 @@
         "type": "text",
         "visible": true,
         "x": 10,
-        "y": 102,
-        "width": 23,
-        "size": 16,
+        "y": 100,
+        "width": 21,
+        "size": 20,
         "text": "BR",
-        "font": "barlow-semi-condensed",
+        "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 38,
-        "y": 48.7,
-        "width": 350,
-        "size": 61.6,
-        "scaleX": 1.08,
+        "x": 36,
+        "y": 48.8,
+        "width": 320,
+        "size": 63.46,
+        "scaleX": 1.15,
         "text": "SGV7C35",
         "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -5.09,
         "fit": "squeeze",
-        "fill": "#0033A0",
-        "letterSpacing": 4.2,
-        "stroke": "#0033A0",
-        "strokeWidth": 3.4
+        "fill": "#0032A0",
+        "stroke": "#0032A0",
+        "strokeWidth": 1.54
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 8.7,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 276,
+        "y": 8.7,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 115,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 276,
+        "y": 115,
+        "width": 18,
+        "height": 6,
+        "asset": "slot"
       }
     ]
   }

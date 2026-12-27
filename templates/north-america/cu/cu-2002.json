@@ -13,6 +13,7 @@
   "serial": {
     "pattern": "LLLNNN",
     "sample": "HGA844",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -20,9 +21,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cuba",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Cuba"
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Cuba",
+    "http://www.worldlicenseplates.com/world/CA_CUBA.html"
   ],
-  "notes": "H is Havana and G in second place a private vehicle; the small digit is the type of vehicle. Size, colour and format are documented; the character height is measured from a photograph. Barlow Condensed stands in for the dies.",
+  "notes": "Colour, format and the North American size are documented; character height and shades are read from photographs. Barlow Condensed, thickened, stands in for the dies. The first letter is the province, here Havana. The small digit is the type of vehicle. Yellow with E, F, G or H in second place is a private vehicle; the paint weathers from yellow to orange.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 305,
@@ -39,52 +42,53 @@
         "y": 0,
         "width": 305,
         "height": 152,
-        "fill": "#F2B90F"
+        "fill": "#F0A81C"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.8,
-        "y": 3.8,
-        "width": 297.4,
-        "height": 144.4,
+        "x": 3.9,
+        "y": 3.9,
+        "width": 297.2,
+        "height": 144.2,
         "radius": 9,
         "stroke": "#111111",
-        "strokeWidth": 2.6
+        "strokeWidth": 2.8
       },
       {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 108,
-        "y": 16,
-        "width": 89,
+        "x": 100,
+        "y": 14,
+        "width": 105,
         "size": 20,
         "text": "CUBA",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": 3,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 3
+        "fill": "#111111"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 44,
-        "width": 273,
-        "size": 72,
+        "x": 12,
+        "y": 43,
+        "width": 281,
+        "size": 76,
+        "scaleX": 0.93,
         "text": "HGA844",
         "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": -0.19,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 5
+        "fill": "#111111"
       },
       {
         "id": "vehicle-type",
@@ -94,7 +98,7 @@
         "x": 142,
         "y": 126,
         "width": 21,
-        "size": 13,
+        "size": 12,
         "text": "3",
         "font": "overpass",
         "align": "middle",
@@ -106,10 +110,10 @@
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 55.5,
-        "y": 6.2,
+        "x": 56,
+        "y": 6,
         "width": 16,
-        "height": 6.4,
+        "height": 6,
         "asset": "slot"
       },
       {
@@ -117,10 +121,10 @@
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 233.5,
-        "y": 6.2,
+        "x": 233,
+        "y": 6,
         "width": 16,
-        "height": 6.4,
+        "height": 6,
         "asset": "slot"
       },
       {
@@ -128,10 +132,10 @@
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 55.5,
-        "y": 139.4,
+        "x": 56,
+        "y": 140,
         "width": 16,
-        "height": 6.4,
+        "height": 6,
         "asset": "slot"
       },
       {
@@ -139,10 +143,10 @@
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 233.5,
-        "y": 139.4,
+        "x": 233,
+        "y": 140,
         "width": 16,
-        "height": 6.4,
+        "height": 6,
         "asset": "slot"
       }
     ]

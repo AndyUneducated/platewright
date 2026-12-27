@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pg-flag",
+  "names": {
+    "en": "Papua New Guinea · flag style",
+    "zh": "巴布亚新几内亚 · 国旗款"
+  },
+  "country": "PG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "LLL￼NNN",
+    "sample": "LCB￼725",
+    "letters": "ABCDEFGHIJKLMNORSTUVW",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Papua_New_Guinea",
+    "http://www.worldlicenseplates.com/world/PA_PNGX.html"
+  ],
+  "notes": "A lower plate with the national flag, PNG and the colours of the province at the left, issued mostly in Morobe and Madang since 2004. No source gives the size; 372 x 94 mm is estimated from a photograph in which it is as wide as the ordinary plate. Share Tech, widened and thickened, stands in for FE-Schrift; the flags are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 94,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 94,
+        "fill": "#F2F3F3"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 11,
+        "y": 11,
+        "width": 32,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          32,
+          24
+        ],
+        "markup": "<path d=\"M0 0H32V24Z\" fill=\"#CE1126\"/><path d=\"M0 0L32 24H0Z\" fill=\"#111111\"/><path d=\"M17 5C20 2 24 3 26 5C24 6 24 8 27 11C22 11 19 9 17 5Z\" fill=\"#FCD116\"/><g fill=\"#FFFFFF\"><circle cx=\"8\" cy=\"11\" r=\"1.200\"/><circle cx=\"5\" cy=\"15\" r=\"1.200\"/><circle cx=\"11\" cy=\"15\" r=\"1.200\"/><circle cx=\"8\" cy=\"20\" r=\"1.400\"/></g>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 41,
+        "width": 34,
+        "size": 11,
+        "text": "PNG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "province-1",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 11,
+        "y": 58,
+        "width": 32,
+        "height": 8,
+        "fill": "#3F8F3A"
+      },
+      {
+        "id": "province-2",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 11,
+        "y": 66,
+        "width": 32,
+        "height": 8,
+        "fill": "#F2D21F"
+      },
+      {
+        "id": "province-3",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 11,
+        "y": 74,
+        "width": 32,
+        "height": 8,
+        "fill": "#2E6FC0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.9,
+        "y": 2.9,
+        "width": 366.2,
+        "height": 88.2,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 14.5,
+        "width": 314,
+        "size": 65.08,
+        "scaleX": 1.16,
+        "text": "LCB￼725",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -7.06,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "square",
+          "width": 8,
+          "height": 8,
+          "colors": {
+            "fill": "#141414"
+          }
+        },
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 0.92
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 93,
+        "y": 6,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 274,
+        "y": 6,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      }
+    ]
+  }
+}

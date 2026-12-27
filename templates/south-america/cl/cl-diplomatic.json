@@ -9,20 +9,23 @@
   "country": "CL",
   "category": "diplomatic",
   "fidelity": "faithful",
+  "era": "1985-present",
   "serial": {
-    "pattern": "CD   NNNN",
-    "sample": "CD   2401",
+    "pattern": "CD ￼ NNNN",
+    "sample": "CD ￼ 2401",
+    "letters": "BCDFGHJKLPRSTVWXYZ",
     "hint": {
-      "en": "Prefix + 4 digits",
-      "zh": "前缀 + 4 位数字"
+      "en": "CD + 4 digits",
+      "zh": "CD + 4 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
-    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014.png",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Chile"
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Chile",
+    "http://www.worldlicenseplates.com/world/SA_CHIL.html"
   ],
-  "notes": "Barlow Semi Condensed stands in for Helvetica Condensed. CD is the diplomatic corps, CC the consular corps, OI an international organisation. The first two digits are the country. The size is documented; character height and shades are read from drawings. Three spaces in the serial make room for the star.",
+  "notes": "The size of 360 x 130 mm is documented; character height, positions and shades are read from photographs. Barlow Semi Condensed stands in for Helvetica Medium Condensed. CD is the diplomatic corps, CC the consular corps, OI an international organisation. The first two digits are the country, 24 is the United States.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 360,
@@ -39,7 +42,7 @@
         "y": 0,
         "width": 360,
         "height": 130,
-        "fill": "#74B9DA"
+        "fill": "#3E93D3"
       },
       {
         "id": "border",
@@ -55,36 +58,6 @@
         "strokeWidth": 3
       },
       {
-        "id": "serial",
-        "role": "serial",
-        "type": "text",
-        "visible": true,
-        "x": 16,
-        "y": 13,
-        "width": 328,
-        "size": 72,
-        "text": "CD   2401",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 2
-      },
-      {
-        "id": "seal",
-        "role": "emblem",
-        "type": "asset",
-        "visible": true,
-        "x": 135,
-        "y": 40,
-        "width": 18,
-        "height": 18,
-        "asset": "star",
-        "colors": {
-          "fill": "#FFFFFF"
-        }
-      },
-      {
         "id": "country",
         "role": "legend-bottom",
         "type": "text",
@@ -96,9 +69,35 @@
         "text": "CHILE",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": 11,
         "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 11
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 14,
+        "width": 334,
+        "size": 72,
+        "scaleX": 0.82,
+        "text": "CD ￼ 2401",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.77,
+        "wordSpacing": -9.63,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "star",
+          "width": 18,
+          "height": 18,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        },
+        "fill": "#FFFFFF"
       }
     ]
   }

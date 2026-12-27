@@ -8,47 +8,46 @@
   },
   "country": "AR",
   "category": "motorcycle",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2016-present",
   "serial": {
-    "pattern": "L NNN LLL",
-    "sample": "A 048 KDT",
+    "pattern": "LNN NLLL",
+    "sample": "A04 8KDT",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
-      "en": "Letter + 3 digits above 3 letters",
-      "zh": "上排字母 + 3 位数字,下排 3 位字母"
+      "en": "Letter + 2 digits / digit + 3 letters",
+      "zh": "1 位字母 + 2 位数字 / 1 位数字 + 3 位字母"
     },
     "segments": [
       {
         "layer": "serial-top",
-        "pattern": "L NNN",
-        "sample": "A 048",
+        "pattern": "LNN",
+        "sample": "A04",
         "label": {
-          "en": "Upper row",
+          "en": "Top row",
           "zh": "上行"
         }
       },
       {
         "layer": "serial",
-        "pattern": "LLL",
-        "sample": "KDT",
-        "label": {
-          "en": "Lower row",
-          "zh": "下行"
-        }
+        "pattern": "NLLL",
+        "sample": "8KDT"
       }
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
     "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Argentina"
+    "https://www.argentina.gob.ar/normativa/nacional/norma-252063/texto",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+    "http://www.worldlicenseplates.com/world/SA_ARGE.html"
   ],
-  "notes": "Share Tech with a stroke stands in for FE-Schrift. The emblem and flag are simplified original drawings. Plate size, 53 mm characters, band, emblem and flag size follow Mercosur Resolution 33/2014. The serial of one letter, three digits and three letters is not confirmed by the listed sources, and the arrangement in two rows is estimated.",
+  "notes": "Size (200 x 170 mm), 53 mm characters, the 30 mm band, the 25 mm emblem and the 23 x 16 mm flag follow Mercosur Resolution 33/2014. Share Tech, widened and thickened, stands in for FE Engschrift. The emblem and the flag are simplified original drawings. The registration A 048 KDT is broken after the second digit, as on photographed plates. Border and spacing are read from photographs.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 200,
       "height": 170,
-      "cornerRadius": 10
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -70,62 +69,8 @@
         "x": 2,
         "y": 2,
         "width": 196,
-        "height": 30,
-        "fill": "#0033A0"
-      },
-      {
-        "id": "mercosur",
-        "role": "legend-top",
-        "type": "asset",
-        "visible": true,
-        "x": 9,
-        "y": 6,
-        "width": 25,
-        "height": 11.72,
-        "asset": "br-mercosur-emblem"
-      },
-      {
-        "id": "mercosur-text",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 8,
-        "y": 20.5,
-        "width": 27,
-        "size": 3.8,
-        "text": "MERCOSUR",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 0.3
-      },
-      {
-        "id": "country",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 42,
-        "y": 11.5,
-        "width": 116,
-        "size": 10,
-        "text": "REP. ARGENTINA",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 1
-      },
-      {
-        "id": "flag",
-        "role": "legend-top",
-        "type": "asset",
-        "visible": true,
-        "x": 169,
-        "y": 8,
-        "width": 23.8,
-        "height": 17,
-        "asset": "ar-flag"
+        "height": 31.5,
+        "fill": "#0B3D9E"
       },
       {
         "id": "border",
@@ -136,47 +81,124 @@
         "y": 2,
         "width": 196,
         "height": 166,
-        "radius": 8,
+        "radius": 7,
         "stroke": "#111111",
         "strokeWidth": 4
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 9,
+        "width": 25,
+        "height": 11.7,
+        "asset": "br-mercosur-mark"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 23,
+        "width": 25,
+        "size": 3.8,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 51,
+        "y": 14,
+        "width": 98,
+        "size": 10,
+        "text": "REPÚBLICA ARGENTINA",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.5,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 168,
+        "y": 9,
+        "width": 22.4,
+        "height": 16,
+        "asset": "ar-flag"
       },
       {
         "id": "serial-top",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 20,
-        "y": 42.5,
-        "width": 160,
-        "size": 50,
-        "scaleX": 1.08,
-        "text": "A 048",
+        "x": 14,
+        "y": 40.3,
+        "width": 172,
+        "size": 52.31,
+        "scaleX": 1.3,
+        "text": "A04",
         "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -4.31,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 3.7,
         "stroke": "#111111",
-        "strokeWidth": 3
+        "strokeWidth": 0.69
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 20,
-        "y": 105.5,
-        "width": 160,
-        "size": 50,
-        "scaleX": 1.08,
-        "text": "KDT",
+        "x": 14,
+        "y": 102.3,
+        "width": 172,
+        "size": 52.31,
+        "scaleX": 1.3,
+        "text": "8KDT",
         "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -4.31,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 3.7,
         "stroke": "#111111",
-        "strokeWidth": 3
+        "strokeWidth": 0.69
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 42,
+        "y": 6,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 142,
+        "y": 6,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
       }
     ]
   }

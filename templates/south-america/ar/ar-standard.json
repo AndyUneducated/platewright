@@ -13,17 +13,20 @@
   "serial": {
     "pattern": "LL NNN LL",
     "sample": "AG 482 KD",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
       "en": "2 letters + 3 digits + 2 letters",
       "zh": "2 位字母 + 3 位数字 + 2 位字母"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
     "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Argentina"
+    "https://www.argentina.gob.ar/normativa/nacional/norma-252063/texto",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+    "http://www.worldlicenseplates.com/world/SA_ARGE.html"
   ],
-  "notes": "Share Tech with a stroke stands in for FE-Schrift. The emblem and flag are simplified original drawings. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated. The security background with its map is left out.",
+  "notes": "Size (400 x 130 mm), 65 mm characters, the 30 mm band, the 32 mm emblem and the 28 x 20 mm flag follow Mercosur Resolution 33/2014. The height of the country name, the 5 mm border and the spacing are read from photographs. Share Tech, widened and thickened, stands in for FE Engschrift and Barlow Semi Condensed for the country name. The emblem and the flag are simplified original drawings; the small repeated words on the letters are left out. The map in the background is left out.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 400,
@@ -47,65 +50,11 @@
         "role": "legend-top",
         "type": "rect",
         "visible": true,
-        "x": 4.5,
-        "y": 4.5,
-        "width": 391,
-        "height": 31.5,
-        "fill": "#0033A0"
-      },
-      {
-        "id": "mercosur",
-        "role": "legend-top",
-        "type": "asset",
-        "visible": true,
-        "x": 15,
-        "y": 7.5,
-        "width": 32,
-        "height": 15,
-        "asset": "br-mercosur-emblem"
-      },
-      {
-        "id": "mercosur-text",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 14,
-        "y": 25,
-        "width": 34,
-        "size": 4.6,
-        "text": "MERCOSUR",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 0.4
-      },
-      {
-        "id": "country",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 70,
-        "y": 14.5,
-        "width": 260,
-        "size": 12,
-        "text": "REPÚBLICA ARGENTINA",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 1.5
-      },
-      {
-        "id": "flag",
-        "role": "legend-top",
-        "type": "asset",
-        "visible": true,
-        "x": 361,
-        "y": 10,
-        "width": 28,
-        "height": 20,
-        "asset": "ar-flag"
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 32.5,
+        "fill": "#0B3D9E"
       },
       {
         "id": "border",
@@ -121,23 +70,123 @@
         "strokeWidth": 5
       },
       {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 8.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-mark"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 25.5,
+        "width": 32,
+        "size": 4.6,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 14.8,
+        "width": 160,
+        "size": 11.5,
+        "text": "REPÚBLICA ARGENTINA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 362,
+        "y": 10,
+        "width": 28,
+        "height": 20,
+        "asset": "ar-flag"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 48.7,
-        "width": 368,
-        "size": 61.6,
-        "scaleX": 1.08,
+        "x": 18,
+        "y": 47.8,
+        "width": 364,
+        "size": 63.46,
+        "scaleX": 1.15,
         "text": "AG 482 KD",
         "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -5.49,
+        "wordSpacing": -1.7,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4.2,
         "stroke": "#111111",
-        "strokeWidth": 3.4
+        "strokeWidth": 1.54
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
       }
     ]
   }

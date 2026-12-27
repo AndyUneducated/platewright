@@ -11,8 +11,8 @@
   "fidelity": "faithful",
   "era": "2007-2014",
   "serial": {
-    "pattern": "LL·LL   NN",
-    "sample": "CG·HR   78",
+    "pattern": "LL·LL ￼ NN",
+    "sample": "CG·HR ￼ 78",
     "letters": "BCDFGHJKLPRSTVWXYZ",
     "hint": {
       "en": "4 letters + 2 digits",
@@ -21,10 +21,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
-    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014.png",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Chile"
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Chile",
+    "http://www.worldlicenseplates.com/world/SA_CHIL.html"
   ],
-  "notes": "Barlow Semi Condensed stands in for Helvetica Medium Condensed. The coat of arms is a simplified original drawing. The size is documented; the character height is measured from drawings. Three spaces in the serial make room for the emblem.",
+  "notes": "The size of 360 x 130 mm is documented; character height, positions and shades are read from photographs. Barlow Semi Condensed stands in for Helvetica Medium Condensed. The coat of arms is a simplified original drawing. First series with four letters; vowels and M, N, Q are not used.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 360,
@@ -57,37 +58,6 @@
         "strokeWidth": 3
       },
       {
-        "id": "serial",
-        "role": "serial",
-        "type": "text",
-        "visible": true,
-        "x": 16,
-        "y": 13,
-        "width": 328,
-        "size": 72,
-        "text": "CG·HR   78",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 2
-      },
-      {
-        "id": "seal",
-        "role": "emblem",
-        "type": "asset",
-        "visible": true,
-        "x": 229,
-        "y": 38,
-        "width": 22,
-        "height": 22,
-        "asset": "cl-seal",
-        "colors": {
-          "fill": "#111111",
-          "gap": "#FFFFFF"
-        }
-      },
-      {
         "id": "country",
         "role": "legend-bottom",
         "type": "text",
@@ -99,9 +69,36 @@
         "text": "CHILE",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": 11,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 11
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 14,
+        "width": 334,
+        "size": 72,
+        "scaleX": 0.82,
+        "text": "CG·HR ￼ 78",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.77,
+        "wordSpacing": -9.63,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "cl-seal",
+          "width": 20,
+          "height": 20,
+          "colors": {
+            "fill": "#111111",
+            "gap": "#FFFFFF"
+          }
+        },
+        "fill": "#111111"
       }
     ]
   }

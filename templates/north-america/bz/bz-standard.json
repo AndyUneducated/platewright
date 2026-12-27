@@ -8,10 +8,10 @@
   },
   "country": "BZ",
   "category": "passenger",
-  "fidelity": "faithful",
+  "fidelity": "likeness",
   "serial": {
-    "pattern": "L·NNNNN",
-    "sample": "C·41982",
+    "pattern": "\\C-NNNNN",
+    "sample": "C-41982",
     "hint": {
       "en": "C + 4 or 5 digits",
       "zh": "C + 4-5 位数字"
@@ -19,9 +19,10 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belize",
-    "https://commons.wikimedia.org/wiki/File:Belize_license_plate_graphic.png"
+    "http://www.worldlicenseplates.com/world/CE_BELI.html"
   ],
-  "notes": "BZ stands for the Belize district; other districts and towns have their own codes at the left. Barlow Condensed stands in for the dies; the character height is measured from a drawing.",
+  "notes": "C with five digits is a private car. The code at the left names the place, here BC for Belize City; its plates carry the name again at the bottom. The North American size is documented as 300 x 152 mm, the usual rounding of 12 x 6 inches. Towns use different decorated plates; this is the plain one. Barlow Condensed stands in for the dies, Noto Sans for the town name; heights are read from photographs.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 305,
@@ -93,7 +94,7 @@
         "y": 83,
         "width": 26,
         "size": 27,
-        "text": "Z",
+        "text": "C",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
@@ -104,16 +105,33 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 50,
-        "y": 45,
-        "width": 240,
+        "x": 46,
+        "y": 42,
+        "width": 248,
         "size": 70,
-        "text": "C·41982",
+        "scaleX": 0.8,
+        "text": "C-41982",
         "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": 0.33,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#111111"
+      },
+      {
+        "id": "town",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 121,
+        "width": 125,
+        "size": 13,
+        "text": "BELIZE CITY",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.6,
+        "fit": "squeeze",
+        "fill": "#1B7F86"
       },
       {
         "id": "hole-1",

@@ -8,11 +8,12 @@
   },
   "country": "CR",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2013-present",
   "serial": {
     "pattern": "LLL-NNN",
     "sample": "BKD-482",
+    "letters": "BCDFGHJKLMNPQRSTVWXYZ",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -20,14 +21,15 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Costa_Rica",
-    "https://commons.wikimedia.org/wiki/File:Costa_Rica_Private_Vehicle_2013.png"
+    "http://www.worldlicenseplates.com/world/CE_COST.html"
   ],
-  "notes": "The drawing shows blue lettering while the text of the source says black; the drawing is followed. The hologram strip at the left is a plain grey field and the security strip is left out. Overpass stands in for the plate typeface.",
+  "notes": "Dark blue on white is for private cars. The North American size is documented as 300 x 152 mm, the usual rounding of 12 x 6 inches. Character height and positions are read from photographs. Barlow Condensed stands in for the original dies. The hologram and the security strip are left out. One source says black, but photographs show blue.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 305,
       "height": 152,
-      "cornerRadius": 10
+      "cornerRadius": 11
     },
     "layers": [
       {
@@ -39,57 +41,48 @@
         "y": 0,
         "width": 305,
         "height": 152,
-        "fill": "#FFFFFF"
-      },
-      {
-        "id": "hologram",
-        "role": "sticker",
-        "type": "rect",
-        "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 13,
-        "height": 144,
-        "fill": "#A9AEB6"
+        "fill": "#F6F8FA"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2,
-        "y": 2,
-        "width": 301,
-        "height": 148,
-        "radius": 5,
-        "stroke": "#1D2A8C",
-        "strokeWidth": 4
+        "x": 3.1,
+        "y": 3.1,
+        "width": 298.8,
+        "height": 145.8,
+        "radius": 7,
+        "stroke": "#1D2F9E",
+        "strokeWidth": 3
       },
       {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 92,
-        "y": 10,
-        "width": 121,
-        "size": 13,
+        "x": 88,
+        "y": 11,
+        "width": 129,
+        "size": 14,
         "text": "COSTA RICA",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.4,
         "fit": "squeeze",
-        "fill": "#1D2A8C",
-        "letterSpacing": 1
+        "fill": "#1D2F9E",
+        "stroke": "#1D2F9E",
+        "strokeWidth": 0.3
       },
       {
         "id": "flag",
         "role": "legend-top",
         "type": "svg",
         "visible": true,
-        "x": 264,
-        "y": 8,
-        "width": 33,
-        "height": 20,
+        "x": 262,
+        "y": 10,
+        "width": 30,
+        "height": 18.18,
         "viewBox": [
           0,
           0,
@@ -103,32 +96,79 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 26,
-        "y": 48,
-        "width": 266,
-        "size": 56,
+        "x": 12,
+        "y": 38,
+        "width": 281,
+        "size": 72,
+        "scaleX": 0.88,
         "text": "BKD-482",
-        "font": "overpass",
+        "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": 0.57,
         "fit": "squeeze",
-        "fill": "#1D2A8C",
-        "letterSpacing": 2
+        "fill": "#1D2F9E"
       },
       {
         "id": "region",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 85,
-        "y": 127,
-        "width": 135,
+        "x": 82,
+        "y": 124,
+        "width": 141,
         "size": 13,
-        "text": "CENTROAMÉRICA",
-        "font": "overpass",
+        "text": "CENTROAMERICA",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.2,
         "fit": "squeeze",
-        "fill": "#1D2A8C",
-        "letterSpacing": 1
+        "fill": "#1D2F9E",
+        "stroke": "#1D2F9E",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56,
+        "y": 6,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234,
+        "y": 6,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56,
+        "y": 140.5,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234,
+        "y": 140.5,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
       }
     ]
   }

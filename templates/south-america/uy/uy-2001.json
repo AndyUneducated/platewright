@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uy-2001",
+  "names": {
+    "en": "Uruguay · 2001 series, Colonia",
+    "zh": "乌拉圭 · 2001 年式（科洛尼亚省）"
+  },
+  "country": "UY",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2001-2015",
+  "serial": {
+    "pattern": "LLL￼NNNN",
+    "sample": "LAA￼2821",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "Department letter + 2 letters + 4 digits",
+      "zh": "省份字母 + 2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uruguay",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Uruguay",
+    "http://www.worldlicenseplates.com/world/SA_URUG.html",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Uruguay_2007_Colonia_LAA_2821.jpg"
+  ],
+  "notes": "The first letter is the department: S is Montevideo, A Canelones, B Maldonado, L Colonia and so on. The coat of arms of Colonia between letters and numbers and the shield of the department at the lower right are simplified original drawings; every department had its own. The plates use FE-Schrift; Share Tech, widened and thickened, stands in for it. No source gives the size; 400 x 130 mm fits the proportions of a photograph, from which heights and positions are measured. The departments adopted the series from 2001 on.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#F3F1E6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 392,
+        "height": 122,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.2,
+        "width": 372,
+        "size": 62.66,
+        "scaleX": 1.13,
+        "text": "LAA￼2821",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -3.19,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "uy-colonia-shield",
+          "width": 25,
+          "height": 30
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.34
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 128,
+        "y": 93,
+        "width": 144,
+        "size": 18,
+        "text": "URUGUAY",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "shield",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 356,
+        "y": 90,
+        "width": 24,
+        "height": 28.8,
+        "asset": "uy-colonia-shield"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 9,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 9,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 113,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 113,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      }
+    ]
+  }
+}

@@ -13,17 +13,20 @@
   "serial": {
     "pattern": "LLLL NNN",
     "sample": "AABK 482",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
       "en": "4 letters + 3 digits",
       "zh": "4 位字母 + 3 位数字"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Paraguay",
     "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
-    "https://commons.wikimedia.org/wiki/File:Chapamercosurpy.jpg"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Paraguay",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Paraguay",
+    "http://www.worldlicenseplates.com/world/SA_PARA.html"
   ],
-  "notes": "Share Tech with a stroke stands in for FE-Schrift. The emblem and flag are simplified original drawings. Plate size, 65 mm characters, band and flag size follow Mercosur Resolution 33/2014; the height of the country name is estimated. The security code at the right edge is left out.",
+  "notes": "Size (400 x 130 mm), 65 mm characters, the 30 mm band, the 32 mm emblem and the 28 x 20 mm flag follow Mercosur Resolution 33/2014. The height of the country name, the 5 mm border and the spacing are read from photographs. Share Tech, widened and thickened, stands in for FE Engschrift and Barlow Semi Condensed for the country name. The emblem and the flag are simplified original drawings; the small repeated words on the letters are left out. The security label at the lower right is a decorative mark that does not scan.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 400,
@@ -47,71 +50,11 @@
         "role": "legend-top",
         "type": "rect",
         "visible": true,
-        "x": 4.5,
-        "y": 4.5,
-        "width": 391,
-        "height": 31.5,
-        "fill": "#0033A0"
-      },
-      {
-        "id": "mercosur",
-        "role": "legend-top",
-        "type": "asset",
-        "visible": true,
-        "x": 15,
-        "y": 7.5,
-        "width": 32,
-        "height": 15,
-        "asset": "br-mercosur-emblem"
-      },
-      {
-        "id": "mercosur-text",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 14,
-        "y": 25,
-        "width": 34,
-        "size": 4.6,
-        "text": "MERCOSUR",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 0.4
-      },
-      {
-        "id": "country",
-        "role": "legend-top",
-        "type": "text",
-        "visible": true,
-        "x": 70,
-        "y": 14.5,
-        "width": 260,
-        "size": 12,
-        "text": "PARAGUAY",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 1.5
-      },
-      {
-        "id": "flag",
-        "role": "legend-top",
-        "type": "svg",
-        "visible": true,
-        "x": 361,
-        "y": 10,
-        "width": 28,
-        "height": 20,
-        "viewBox": [
-          0,
-          0,
-          28,
-          20
-        ],
-        "markup": "<rect x=\"0\" y=\"0\" width=\"28\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"1\" y=\"1\" width=\"26\" height=\"6\" fill=\"#D52B1E\"/><rect x=\"1\" y=\"13\" width=\"26\" height=\"6\" fill=\"#0038A8\"/><circle cx=\"14\" cy=\"10\" r=\"2.3\" fill=\"#FFFFFF\" stroke=\"#2E7D32\" stroke-width=\".8\"/><polygon points=\"14.0,8.8 14.3,9.6 15.1,9.6 14.5,10.1 14.7,11.0 14.0,10.5 13.3,11.0 13.5,10.1 12.9,9.6 13.7,9.6\" fill=\"#E0A800\"/>"
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 32.5,
+        "fill": "#0B3D9E"
       },
       {
         "id": "border",
@@ -127,23 +70,152 @@
         "strokeWidth": 5
       },
       {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 8.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-mark"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 25.5,
+        "width": 32,
+        "size": 4.6,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 125,
+        "y": 13.2,
+        "width": 150,
+        "size": 14.5,
+        "text": "PARAGUAY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 362,
+        "y": 10,
+        "width": 28,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          28,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"28\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"1\" y=\"1\" width=\"26\" height=\"6\" fill=\"#D52B1E\"/><rect x=\"1\" y=\"13\" width=\"26\" height=\"6\" fill=\"#0038A8\"/><circle cx=\"14\" cy=\"10\" r=\"2.3\" fill=\"#FFFFFF\" stroke=\"#2E7D32\" stroke-width=\".8\"/><polygon points=\"14.0,8.8 14.3,9.6 15.1,9.6 14.5,10.1 14.7,11.0 14.0,10.5 13.3,11.0 13.5,10.1 12.9,9.6 13.7,9.6\" fill=\"#E0A800\"/>"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 16,
-        "y": 48.7,
-        "width": 368,
-        "size": 61.6,
-        "scaleX": 1.08,
+        "x": 14,
+        "y": 47.9,
+        "width": 336,
+        "size": 63.25,
+        "scaleX": 1.1,
         "text": "AABK 482",
         "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -5.61,
+        "wordSpacing": -4.29,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 4.2,
         "stroke": "#111111",
-        "strokeWidth": 3.4
+        "strokeWidth": 1.75
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 354,
+        "y": 78,
+        "width": 34,
+        "height": 22,
+        "fill": "#DDE6E8",
+        "radius": 1
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 356.5,
+        "y": 81,
+        "width": 16,
+        "height": 16,
+        "asset": "br-code"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
       }
     ]
   }

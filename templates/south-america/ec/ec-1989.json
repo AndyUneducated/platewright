@@ -9,25 +9,27 @@
   "country": "EC",
   "category": "historic",
   "fidelity": "likeness",
-  "era": "1989-2014",
+  "era": "1989-2012",
   "serial": {
-    "pattern": "LLL-NNNN",
-    "sample": "PBK-0482",
+    "pattern": "LLL-NNN",
+    "sample": "PBK-482",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
-      "en": "3 letters + 3 or 4 digits",
-      "zh": "3 位字母 + 3-4 位数字"
+      "en": "Province letter + 2 letters + 3 digits",
+      "zh": "省份字母 + 2 位字母 + 3 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ecuador",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Ecuador"
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Ecuador",
+    "http://www.worldlicenseplates.com/world/SA_ECUA.html"
   ],
-  "notes": "Older plate, being replaced. The layout follows a drawing and a photograph. The size of 404 x 154 mm is that of the current plate and is not confirmed for this series; the character height is estimated. Barlow Semi Condensed stands in for the original dies.",
+  "notes": "The first letter is the province: P Pichincha, G Guayas, A Azuay, M Manabí, T Tungurahua and so on. The plate has the North American format in photographs, so 305 x 152 mm is assumed; character height and positions are read from them. Barlow Condensed, thickened, stands in for the original dies. White or silver is for private vehicles. A fourth digit was added in 2007 on a longer plate.",
   "design": {
     "plate": {
-      "width": 404,
-      "height": 154,
-      "cornerRadius": 10
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
     },
     "layers": [
       {
@@ -37,54 +39,99 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 404,
-        "height": 154,
-        "fill": "#E6E8E7"
+        "width": 305,
+        "height": 152,
+        "fill": "#E3E5E3"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.4,
-        "y": 3.4,
-        "width": 397.2,
-        "height": 147.2,
-        "radius": 8,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 144.8,
+        "radius": 9,
         "stroke": "#111111",
         "strokeWidth": 2.4
       },
       {
-        "id": "country",
+        "id": "legend",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 122,
-        "y": 14,
-        "width": 160,
-        "size": 28,
+        "x": 40,
+        "y": 15,
+        "width": 225,
+        "size": 21,
         "text": "ECUADOR",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 2,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 2
+        "fill": "#111111"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 57,
-        "width": 368,
+        "x": 13,
+        "y": 48,
+        "width": 279,
         "size": 78,
-        "text": "PBK-0482",
-        "font": "barlow-semi-condensed",
+        "scaleX": 0.89,
+        "text": "PBK-482",
+        "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": -0.5,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 3
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56,
+        "y": 6.4,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 6.4,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56,
+        "y": 139.6,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 139.6,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
       }
     ]
   }

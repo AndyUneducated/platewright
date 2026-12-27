@@ -11,39 +11,35 @@
   "fidelity": "faithful",
   "era": "2010-present",
   "serial": {
-    "pattern": "",
+    "pattern": "E CD-NNN",
     "sample": "E CD-123",
     "hint": {
-      "en": "Small E + CD + 3 digits",
-      "zh": "小写位 E + CD + 3 位数字"
+      "en": "Small E + 2 letters + 3 digits",
+      "zh": "小号 E + 2 位字母 + 3 位数字"
     },
     "segments": [
       {
         "layer": "special",
-        "pattern": "",
+        "pattern": "\\E",
         "sample": "E",
         "label": {
-          "en": "Special mark",
-          "zh": "特殊标记"
+          "en": "Special series",
+          "zh": "特种标志"
         }
       },
       {
         "layer": "serial",
         "pattern": "CD-NNN",
-        "sample": "CD-123",
-        "label": {
-          "en": "Number",
-          "zh": "号码"
-        }
+        "sample": "CD-123"
       }
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",
-    "https://commons.wikimedia.org/wiki/File:Peru_license_plate_dimensions_2010.png",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Peru"
+    "https://aap.org.pe/storage/extranet/tecnico-legal/compendio-normativo/2605-12-replacas-ds-017-2008-mtc-vc.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface. The size of 300 x 150 mm and the elements are documented; the character height is estimated from the dimension drawing. The holographic label is a plain grey field and the wave pattern is left out. The small E marks the special series.",
+  "notes": "Sizes follow Annex IV of the plate regulation (DS 017-2008-MTC, consolidated text): 300 x 150 mm, characters 80 x 35 mm with 10 mm strokes, PERU 25 mm high, flag 40 x 25 mm, coloured strip 35 mm, border 4 mm. Colours are named, not specified. Barlow Condensed, widened and thickened, stands in for the plate typeface, which the regulation does not name. Exact positions are read from the drawings in Annex I. The holographic label is a plain field and the watermark is left out. The small E marks the special series. CD is the diplomatic corps, CC the consular corps, MI an international mission and TA technical staff.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 300,
@@ -67,23 +63,23 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.6,
-        "y": 3.6,
-        "width": 292.8,
-        "height": 142.8,
+        "x": 4,
+        "y": 4,
+        "width": 292,
+        "height": 142,
         "radius": 10,
-        "stroke": "#D3222A",
-        "strokeWidth": 2.6
+        "stroke": "#D8232A",
+        "strokeWidth": 4
       },
       {
         "id": "flag",
         "role": "legend-top",
         "type": "asset",
         "visible": true,
-        "x": 13,
-        "y": 13,
-        "width": 39,
-        "height": 26,
+        "x": 12,
+        "y": 10,
+        "width": 40,
+        "height": 25,
         "asset": "pe-flag"
       },
       {
@@ -92,27 +88,29 @@
         "type": "text",
         "visible": true,
         "x": 100,
-        "y": 15,
+        "y": 9.5,
         "width": 100,
-        "size": 20,
+        "size": 25,
         "text": "PERU",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 2.2,
         "fit": "squeeze",
-        "fill": "#D3222A",
-        "letterSpacing": 6
+        "fill": "#D8232A",
+        "stroke": "#D8232A",
+        "strokeWidth": 0.4
       },
       {
         "id": "label",
         "role": "sticker",
         "type": "rect",
         "visible": true,
-        "x": 248,
-        "y": 14,
-        "width": 39,
-        "height": 23,
-        "radius": 2,
+        "x": 257,
+        "y": 12,
+        "width": 30,
+        "height": 20,
         "fill": "#DDE1E4",
+        "radius": 1.5,
         "stroke": "#A9AEB3",
         "strokeWidth": 0.5
       },
@@ -121,48 +119,49 @@
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 250,
-        "y": 22.5,
-        "width": 35,
-        "size": 6,
+        "x": 259,
+        "y": 19.5,
+        "width": 26,
+        "size": 5,
         "text": "ECD-123",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#7D8288"
+        "fill": "#6E7379"
       },
       {
         "id": "special",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 76,
-        "width": 24,
-        "size": 38,
+        "x": 13,
+        "y": 82,
+        "width": 26,
+        "size": 46,
+        "scaleX": 0.97,
         "text": "E",
-        "font": "overpass",
+        "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": 1.46,
         "fit": "squeeze",
-        "fill": "#D3222A"
+        "fill": "#D8232A"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 44,
-        "y": 54.8,
-        "width": 243,
-        "size": 64.4,
+        "x": 43,
+        "y": 48,
+        "width": 246,
+        "size": 80,
+        "scaleX": 0.82,
         "text": "CD-123",
-        "font": "barlow-semi-condensed",
+        "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": 0.88,
         "fit": "squeeze",
-        "fill": "#D3222A",
-        "letterSpacing": 3,
-        "stroke": "#D3222A",
-        "strokeWidth": 1.6
+        "fill": "#D8232A"
       },
       {
         "id": "control-number",
@@ -170,14 +169,14 @@
         "type": "text",
         "visible": true,
         "x": 14,
-        "y": 132,
-        "width": 45,
-        "size": 6,
+        "y": 133.5,
+        "width": 46,
+        "size": 6.5,
         "text": "1234567",
         "font": "noto-sans",
         "align": "start",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#D8232A"
       },
       {
         "id": "bolt-1",
@@ -185,9 +184,9 @@
         "type": "asset",
         "visible": true,
         "x": 66,
-        "y": 8,
+        "y": 7,
         "width": 16,
-        "height": 6.4,
+        "height": 5,
         "asset": "slot"
       },
       {
@@ -196,9 +195,31 @@
         "type": "asset",
         "visible": true,
         "x": 218,
-        "y": 8,
+        "y": 7,
         "width": 16,
-        "height": 6.4,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 138,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 218,
+        "y": 138,
+        "width": 16,
+        "height": 5,
         "asset": "slot"
       }
     ]

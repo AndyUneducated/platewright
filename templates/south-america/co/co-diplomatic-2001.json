@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "co-diplomatic-2001",
+  "names": {
+    "en": "Colombia · 2001 diplomatic",
+    "zh": "哥伦比亚 · 2001 年外交车牌"
+  },
+  "country": "CO",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2001-2015",
+  "serial": {
+    "pattern": "CD ￼ NNNN",
+    "sample": "CD ￼ 0599",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "CD + 4 digits",
+      "zh": "CD + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418532",
+    "http://www.worldlicenseplates.com/world/SA_COLO.html"
+  ],
+  "notes": "The size of 330 x 160 mm and the layout are documented; character height and shades are read from photographs. Barlow Condensed, thickened, stands in for the original dies. The round mark of the ministry between letters and digits is a simplified drawing that moves with the text. White on blue: CD is the diplomatic corps, CC the consular corps, OI an international organisation and AT administrative and technical staff. The size is taken from the other plates of the series.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 160,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 160,
+        "fill": "#1F4FB4"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 322,
+        "height": 152,
+        "radius": 10,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 30,
+        "width": 306,
+        "size": 82,
+        "scaleX": 0.84,
+        "text": "CD ￼ 0599",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "wordSpacing": -15.73,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "co-ministry-mark",
+          "width": 16,
+          "height": 16,
+          "colors": {
+            "stroke": "#FFFFFF"
+          }
+        },
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "city",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 55,
+        "y": 125,
+        "width": 220,
+        "size": 17,
+        "text": "COLOMBIA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 48,
+        "y": 8,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 266,
+        "y": 8,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 48,
+        "y": 146,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 266,
+        "y": 146,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

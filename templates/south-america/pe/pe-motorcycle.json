@@ -11,19 +11,19 @@
   "fidelity": "faithful",
   "era": "2010-present",
   "serial": {
-    "pattern": "LL-NNNN",
-    "sample": "AB-4821",
+    "pattern": "NNNN-XL",
+    "sample": "4821-KA",
     "hint": {
-      "en": "2 letters + 4 digits",
-      "zh": "2 位字母 + 4 位数字"
+      "en": "4 digits + letter or digit + zone letter",
+      "zh": "4 位数字 + 1 位字母或数字 + 1 位地区字母"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",
-    "https://commons.wikimedia.org/wiki/File:Peru_license_plate_dimensions_2010.png",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Peru"
+    "https://aap.org.pe/storage/extranet/tecnico-legal/compendio-normativo/2605-12-replacas-ds-017-2008-mtc-vc.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface. The size of 190 x 110 mm is documented; the layout and the light blue follow a drawing, and the character height is estimated. Numbers from 0000 to 5999 are for small motorcycles. The holographic label is a plain grey field.",
+  "notes": "Sizes follow Annex IV of the plate regulation (DS 017-2008-MTC): 190 x 110 mm, characters 50 x 20 mm, PERU 20 mm high, flag 30 x 19 mm, border 3 mm. The strokes are 6 mm instead of the prescribed 5 mm because the stand-in, Barlow Condensed, is already bolder. The regulation only says light blue; the shade is read from its drawing. The holographic label is a plain field. The last letter is the registry zone, here Lima. A white 200 x 170 mm plate with two rows was approved in 2026.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 190,
@@ -40,30 +40,30 @@
         "y": 0,
         "width": 190,
         "height": 110,
-        "fill": "#5BC2F5"
+        "fill": "#6FD3F2"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.8,
-        "y": 2.8,
-        "width": 184.4,
-        "height": 104.4,
+        "x": 3,
+        "y": 3,
+        "width": 184,
+        "height": 104,
         "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 3
       },
       {
         "id": "flag",
         "role": "legend-top",
         "type": "asset",
         "visible": true,
-        "x": 10,
-        "y": 10,
-        "width": 27,
-        "height": 18,
+        "x": 8,
+        "y": 7,
+        "width": 30,
+        "height": 19,
         "asset": "pe-flag"
       },
       {
@@ -71,28 +71,28 @@
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 62,
-        "y": 11,
-        "width": 66,
-        "size": 14,
+        "x": 56,
+        "y": 6.5,
+        "width": 78,
+        "size": 20,
         "text": "PERU",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 1.6,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#111111"
       },
       {
         "id": "label",
         "role": "sticker",
         "type": "rect",
         "visible": true,
-        "x": 155,
-        "y": 11,
-        "width": 25,
-        "height": 15,
-        "radius": 1.5,
+        "x": 150,
+        "y": 8.5,
+        "width": 30,
+        "height": 16,
         "fill": "#DDE1E4",
+        "radius": 1.2,
         "stroke": "#A9AEB3",
         "strokeWidth": 0.4
       },
@@ -101,18 +101,17 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 10,
-        "y": 41.5,
-        "width": 170,
-        "size": 43,
-        "text": "AB-4821",
-        "font": "barlow-semi-condensed",
+        "x": 8,
+        "y": 38,
+        "width": 174,
+        "size": 50,
+        "scaleX": 0.75,
+        "text": "4821-KA",
+        "font": "barlow-condensed",
         "align": "middle",
+        "letterSpacing": 2.72,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 1.5,
-        "stroke": "#111111",
-        "strokeWidth": 1
+        "fill": "#111111"
       },
       {
         "id": "control-number",
@@ -120,14 +119,58 @@
         "type": "text",
         "visible": true,
         "x": 10,
-        "y": 95,
-        "width": 36,
+        "y": 95.5,
+        "width": 34,
         "size": 5,
         "text": "1234567",
         "font": "noto-sans",
         "align": "start",
         "fit": "squeeze",
         "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 44,
+        "y": 5,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 135,
+        "y": 5,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 44,
+        "y": 101,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 135,
+        "y": 101,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
       }
     ]
   }

@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ve-motorcycle",
+  "names": {
+    "en": "Venezuela · Motorcycle",
+    "zh": "委内瑞拉 · 摩托车"
+  },
+  "country": "VE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "LLNLNNL",
+    "sample": "AG7D31G",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + digit + letter + 2 digits + state letter",
+      "zh": "2 位字母 + 数字 + 字母 + 2 位数字 + 州字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Venezuela",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Venezuela",
+    "http://www.worldlicenseplates.com/world/SA_VENE.html"
+  ],
+  "notes": "The last letter is the state: A Capital District, G Carabobo, V Zulia and so on. Format and layout follow the sources. No source gives the size: 200 x 150 mm is estimated from the proportions of a photograph, as is the character height. Barlow Condensed stands in for the plate typeface, and the waving flag is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag-background",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 150,
+        "viewBox": [
+          50,
+          0,
+          203.3,
+          152
+        ],
+        "markup": "<path d=\"M0 0 H305 V60 C230 34 190 76 120 62 C70 52 40 46 0 62 Z\" fill=\"#F8E17E\"/><path d=\"M0 62 C40 46 70 52 120 62 C190 76 230 34 305 60 V104 C240 82 190 120 120 106 C70 96 40 92 0 106 Z\" fill=\"#9DBBE3\"/><path d=\"M0 106 C40 92 70 96 120 106 C190 120 240 82 305 104 V152 H0 Z\" fill=\"#E9A9A6\"/><polygon points=\"95.0,80.0 95.9,82.7 98.8,82.8 96.5,84.5 97.4,87.2 95.0,85.6 92.6,87.2 93.5,84.5 91.2,82.8 94.1,82.7\" fill=\"#FFFFFF\"/><polygon points=\"112.0,74.0 112.9,76.7 115.8,76.8 113.5,78.5 114.4,81.2 112.0,79.6 109.6,81.2 110.5,78.5 108.2,76.8 111.1,76.7\" fill=\"#FFFFFF\"/><polygon points=\"130.0,72.0 130.9,74.7 133.8,74.8 131.5,76.5 132.4,79.2 130.0,77.6 127.6,79.2 128.5,76.5 126.2,74.8 129.1,74.7\" fill=\"#FFFFFF\"/><polygon points=\"148.0,72.0 148.9,74.7 151.8,74.8 149.5,76.5 150.4,79.2 148.0,77.6 145.6,79.2 146.5,76.5 144.2,74.8 147.1,74.7\" fill=\"#FFFFFF\"/><polygon points=\"166.0,72.0 166.9,74.7 169.8,74.8 167.5,76.5 168.4,79.2 166.0,77.6 163.6,79.2 164.5,76.5 162.2,74.8 165.1,74.7\" fill=\"#FFFFFF\"/><polygon points=\"184.0,71.0 184.9,73.7 187.8,73.8 185.5,75.5 186.4,78.2 184.0,76.6 181.6,78.2 182.5,75.5 180.2,73.8 183.1,73.7\" fill=\"#FFFFFF\"/><polygon points=\"201.0,69.0 201.9,71.7 204.8,71.8 202.5,73.5 203.4,76.2 201.0,74.6 198.6,76.2 199.5,73.5 197.2,71.8 200.1,71.7\" fill=\"#FFFFFF\"/><polygon points=\"217.0,71.0 217.9,73.7 220.8,73.8 218.5,75.5 219.4,78.2 217.0,76.6 214.6,78.2 215.5,75.5 213.2,73.8 216.1,73.7\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 193,
+        "height": 143,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 16,
+        "width": 164,
+        "size": 8.5,
+        "text": "REPÚBLICA BOLIVARIANA DE VENEZUELA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#1F7FC4"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 40,
+        "width": 186,
+        "size": 68,
+        "scaleX": 0.62,
+        "text": "AG7D31G",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": -0.26,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 121,
+        "width": 120,
+        "size": 12,
+        "text": "CARABOBO",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 1.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 36,
+        "y": 6,
+        "width": 13,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 151,
+        "y": 6,
+        "width": 13,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 36,
+        "y": 139,
+        "width": 13,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 151,
+        "y": 139,
+        "width": 13,
+        "height": 5,
+        "asset": "slot"
+      }
+    ]
+  }
+}

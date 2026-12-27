@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ec-motorcycle",
+  "names": {
+    "en": "Ecuador · Motorcycle",
+    "zh": "厄瓜多尔 · 摩托车"
+  },
+  "country": "EC",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "HC 3027",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL",
+        "sample": "HC",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3027"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ecuador",
+    "http://www.worldlicenseplates.com/world/SA_ECUA.html"
+  ],
+  "notes": "Two rows on an upright plate, after photographs of plates of the 2014 series; newer ones replace the last digit by a letter. No source gives the size: 170 x 200 mm is estimated from the proportions. Barlow Condensed stands in for the dies. The mark of the transit agency is a simplified original drawing. One source describes an older black on yellow type with one letter.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 200,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 200,
+        "fill": "#F1F2F1"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 163.2,
+        "height": 193.2,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 13,
+        "width": 110,
+        "size": 17,
+        "text": "ECUADOR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.6,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 48,
+        "width": 154,
+        "size": 58,
+        "scaleX": 0.97,
+        "text": "HC",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1.33,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 117,
+        "width": 154,
+        "size": 58,
+        "scaleX": 0.97,
+        "text": "3027",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1.33,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "agency-mark",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 30,
+        "width": 15,
+        "height": 15,
+        "asset": "ec-ant"
+      },
+      {
+        "id": "agency",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 47,
+        "width": 19,
+        "size": 4,
+        "text": "ANT",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

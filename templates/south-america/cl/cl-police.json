@@ -9,20 +9,23 @@
   "country": "CL",
   "category": "police",
   "fidelity": "faithful",
+  "era": "1985-present",
   "serial": {
-    "pattern": "RP   NNNN",
-    "sample": "RP   2560",
+    "pattern": "RP ￼ NNNN",
+    "sample": "RP ￼ 2560",
+    "letters": "BCDFGHJKLPRSTVWXYZ",
     "hint": {
-      "en": "Prefix + 4 digits",
-      "zh": "前缀 + 4 位数字"
+      "en": "RP + 4 digits",
+      "zh": "RP + 4 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
-    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014.png",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Chile"
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Chile",
+    "http://www.worldlicenseplates.com/world/SA_CHIL.html"
   ],
-  "notes": "Barlow Semi Condensed stands in for Helvetica Condensed. RP is a radio patrol car; other letters stand for other vehicles of the force. The size is documented; character height and shades are read from drawings. Three spaces in the serial make room for the star.",
+  "notes": "The size of 360 x 130 mm is documented; character height, positions and shades are read from photographs. Barlow Semi Condensed stands in for Helvetica Medium Condensed. RP is a radio patrol car; other letters stand for other vehicles of the force.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 360,
@@ -55,50 +58,46 @@
         "strokeWidth": 3
       },
       {
-        "id": "serial",
-        "role": "serial",
-        "type": "text",
-        "visible": true,
-        "x": 16,
-        "y": 36,
-        "width": 328,
-        "size": 72,
-        "text": "RP   2560",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 2
-      },
-      {
-        "id": "seal",
-        "role": "emblem",
-        "type": "asset",
-        "visible": true,
-        "x": 135,
-        "y": 63,
-        "width": 18,
-        "height": 18,
-        "asset": "star",
-        "colors": {
-          "fill": "#FFFFFF"
-        }
-      },
-      {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 90,
-        "y": 12,
-        "width": 180,
+        "x": 65,
+        "y": 10,
+        "width": 230,
         "size": 13,
         "text": "CARABINEROS DE CHILE",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": 1.2,
         "fit": "squeeze",
-        "fill": "#FFFFFF",
-        "letterSpacing": 2
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 32,
+        "width": 334,
+        "size": 72,
+        "scaleX": 0.82,
+        "text": "RP ￼ 2560",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.77,
+        "wordSpacing": -9.63,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "star",
+          "width": 18,
+          "height": 18,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        },
+        "fill": "#FFFFFF"
       }
     ]
   }

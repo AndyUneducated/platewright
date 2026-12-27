@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "uy-diplomatic",
+  "names": {
+    "en": "Uruguay · Diplomatic",
+    "zh": "乌拉圭 · 外交车辆"
+  },
+  "country": "UY",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "SCD NNNN",
+    "sample": "SCD 1042",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "Department letter + 2 letters + 4 digits",
+      "zh": "省份字母 + 2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uruguay",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Uruguay",
+    "http://www.worldlicenseplates.com/world/SA_URUG.html"
+  ],
+  "notes": "Size (400 x 130 mm), 65 mm characters, the 30 mm band, the 32 mm emblem and the 28 x 20 mm flag follow Mercosur Resolution 33/2014. The height of the country name, the 5 mm border and the spacing are read from photographs. Share Tech, widened and thickened, stands in for FE Engschrift and Barlow Semi Condensed for the country name. The emblem and the flag are simplified original drawings; the small repeated words on the letters are left out. The first letter is the department: S is Montevideo, A Canelones, B Maldonado, L Colonia and so on. Gold letters and frame are for diplomats: CD is the diplomatic corps, CC the consular corps and OI international organisations. No photograph of this class was found; the colour is that of the Mercosur resolution.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 32.5,
+        "fill": "#0B3D9E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 125,
+        "radius": 8,
+        "stroke": "#F2A900",
+        "strokeWidth": 5
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 8.5,
+        "width": 32,
+        "height": 15,
+        "asset": "br-mercosur-mark"
+      },
+      {
+        "id": "mercosur-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 25.5,
+        "width": 32,
+        "size": 4.6,
+        "text": "MERCOSUR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 144,
+        "y": 12.8,
+        "width": 112,
+        "size": 15.5,
+        "text": "URUGUAY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 362,
+        "y": 10,
+        "width": 28,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          28,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"28\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"1\" y=\"3\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"7\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"11\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"15\" width=\"26\" height=\"2\" fill=\"#0038A8\"/><rect x=\"1\" y=\"1\" width=\"10\" height=\"10\" fill=\"#FFFFFF\"/><polygon points=\"6.0,2.2 6.8,4.1 8.7,3.3 7.9,5.2 9.8,6.0 7.9,6.8 8.7,8.7 6.8,7.9 6.0,9.8 5.2,7.9 3.3,8.7 4.1,6.8 2.2,6.0 4.1,5.2 3.3,3.3 5.2,4.1\" fill=\"#FCD116\"/><circle cx=\"6\" cy=\"6\" r=\"1.8\" fill=\"#FCD116\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 47.8,
+        "width": 364,
+        "size": 63.46,
+        "scaleX": 1.15,
+        "text": "SCD 1042",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.49,
+        "wordSpacing": -1.7,
+        "fit": "squeeze",
+        "fill": "#F2A900",
+        "stroke": "#F2A900",
+        "strokeWidth": 1.54
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

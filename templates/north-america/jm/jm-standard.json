@@ -13,6 +13,7 @@
   "serial": {
     "pattern": "NNNN LL",
     "sample": "4821 GR",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
       "en": "4 digits + 2 letters",
       "zh": "4 位数字 + 2 位字母"
@@ -20,9 +21,10 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jamaica",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Jamaica"
+    "http://www.worldlicenseplates.com/world/CA_JAMA.html"
   ],
-  "notes": "Plain blue on white without any legend. Saira Condensed stands in for the squarish dies; the character height is measured from photographs.",
+  "notes": "Plain blue on white without any legend for private vehicles. The North American size is documented as 300 x 152 mm, the usual rounding of 12 x 6 inches. Character height and positions are read from photographs. Saira Condensed, thickened, stands in for the squarish dies.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 305,
@@ -39,58 +41,60 @@
         "y": 0,
         "width": 305,
         "height": 152,
-        "fill": "#FDFDFD"
+        "fill": "#F4F6FA"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.6,
-        "y": 3.6,
-        "width": 297.8,
-        "height": 144.8,
+        "x": 3.7,
+        "y": 3.7,
+        "width": 297.6,
+        "height": 144.6,
         "radius": 9,
-        "stroke": "#12309C",
-        "strokeWidth": 2.4
+        "stroke": "#1F45B8",
+        "strokeWidth": 2.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 38,
-        "width": 269,
-        "size": 74,
+        "x": 12,
+        "y": 39,
+        "width": 281,
+        "size": 78,
+        "scaleX": 0.86,
         "text": "4821 GR",
         "font": "saira-condensed",
         "align": "middle",
+        "letterSpacing": -0.83,
+        "wordSpacing": -0.32,
         "fit": "squeeze",
-        "fill": "#12309C",
-        "letterSpacing": 5
+        "fill": "#1F45B8"
       },
       {
-        "id": "hole-1",
+        "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
         "x": 50,
-        "y": 13,
-        "width": 7,
-        "height": 7,
-        "asset": "hole"
+        "y": 10,
+        "width": 14,
+        "height": 5.5,
+        "asset": "slot"
       },
       {
-        "id": "hole-2",
+        "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 248,
-        "y": 13,
-        "width": 7,
-        "height": 7,
-        "asset": "hole"
+        "x": 241,
+        "y": 10,
+        "width": 14,
+        "height": 5.5,
+        "asset": "slot"
       }
     ]
   }

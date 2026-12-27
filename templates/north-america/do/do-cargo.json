@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "do-cargo",
+  "names": {
+    "en": "Dominican Republic · Goods vehicle",
+    "zh": "多米尼加共和国 · 货车"
+  },
+  "country": "DO",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "\\LNNNNNN",
+    "sample": "L306024",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "L + 6 digits",
+      "zh": "L + 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Dominican_Republic",
+    "http://www.worldlicenseplates.com/world/CA_DOMR.html"
+  ],
+  "notes": "L is a light goods vehicle, on a background that fades from blue to white. The North American size is documented as 300 x 152 mm, the usual rounding of 12 x 6 inches. Character height and positions are read from photographs. The view of a ruined fortress is a simplified original drawing. Barlow Condensed stands in for the dies.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#2F7FD0"
+            },
+            {
+              "offset": 0.45,
+              "color": "#DCEBF6"
+            },
+            {
+              "offset": 1,
+              "color": "#F1F4F7"
+            }
+          ]
+        }
+      },
+      {
+        "id": "monument",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 21,
+        "y": 24,
+        "width": 52,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          52,
+          28
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"52\" height=\"28\" fill=\"#E9C9A0\"/><path d=\"M0 28 V9 H8 V4 H22 V9 H27 V28 Z\" fill=\"#A8643C\"/><rect x=\"5\" y=\"14\" width=\"5\" height=\"8\" fill=\"#5F3520\"/><rect x=\"16\" y=\"12\" width=\"5\" height=\"10\" fill=\"#5F3520\"/><path d=\"M36 28 V22 H46 V28 Z\" fill=\"#6B4A35\"/><path d=\"M39 22 V12 C39 9 43 9 43 12 V22 Z\" fill=\"#3F2E25\"/><circle cx=\"41\" cy=\"8\" r=\"1.9\" fill=\"#3F2E25\"/><path d=\"M42.6 12 L48 8.6\" fill=\"none\" stroke=\"#3F2E25\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.8,
+        "y": 3.8,
+        "width": 297.4,
+        "height": 144.4,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 14,
+        "width": 141,
+        "size": 12,
+        "text": "REP. DOMINICANA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.6,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 54,
+        "width": 281,
+        "size": 74,
+        "scaleX": 0.83,
+        "text": "L306024",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": -0.24,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 6,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237,
+        "y": 6,
+        "width": 16,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

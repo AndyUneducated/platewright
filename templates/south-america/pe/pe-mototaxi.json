@@ -1,0 +1,188 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pe-mototaxi",
+  "names": {
+    "en": "Peru · Three-wheeler",
+    "zh": "秘鲁 · 三轮摩托车"
+  },
+  "country": "PE",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NNNN-XL",
+    "sample": "6137-DB",
+    "hint": {
+      "en": "4 digits + letter or digit + zone letter",
+      "zh": "4 位数字 + 1 位字母或数字 + 1 位地区字母"
+    }
+  },
+  "sources": [
+    "https://aap.org.pe/storage/extranet/tecnico-legal/compendio-normativo/2605-12-replacas-ds-017-2008-mtc-vc.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru"
+  ],
+  "notes": "Sizes follow Annex IV of the plate regulation (DS 017-2008-MTC): 190 x 110 mm, characters 50 x 20 mm, PERU 20 mm high, flag 30 x 19 mm, border 3 mm. The strokes are 6 mm instead of the prescribed 5 mm because the stand-in, Barlow Condensed, is already bolder. The regulation only says light blue; the shade is read from its drawing. The holographic label is a plain field. The last letter is the registry zone, here Lima. The yellow strip marks class L5, the three-wheeled mototaxi.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 110,
+        "fill": "#6FD3F2"
+      },
+      {
+        "id": "strip",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 27,
+        "fill": "#FFE82E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 184,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 7,
+        "width": 30,
+        "height": 19,
+        "asset": "pe-flag"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 6.5,
+        "width": 78,
+        "size": 20,
+        "text": "PERU",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.6,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 150,
+        "y": 8.5,
+        "width": 30,
+        "height": 16,
+        "fill": "#DDE1E4",
+        "radius": 1.2,
+        "stroke": "#A9AEB3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 38,
+        "width": 174,
+        "size": 50,
+        "scaleX": 0.75,
+        "text": "6137-DB",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2.72,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "control-number",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 95.5,
+        "width": 34,
+        "size": 5,
+        "text": "1234567",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 44,
+        "y": 5,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 135,
+        "y": 5,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 44,
+        "y": 101,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 135,
+        "y": 101,
+        "width": 11,
+        "height": 4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

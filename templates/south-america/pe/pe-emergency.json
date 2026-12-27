@@ -1,0 +1,227 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pe-emergency",
+  "names": {
+    "en": "Peru · Emergency services",
+    "zh": "秘鲁 · 应急车辆"
+  },
+  "country": "PE",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "E UL-NNN",
+    "sample": "E UA-123",
+    "hint": {
+      "en": "Small E + 2 letters + 3 digits",
+      "zh": "小号 E + 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "special",
+        "pattern": "\\E",
+        "sample": "E",
+        "label": {
+          "en": "Special series",
+          "zh": "特种标志"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "UL-NNN",
+        "sample": "UA-123"
+      }
+    ]
+  },
+  "sources": [
+    "https://aap.org.pe/storage/extranet/tecnico-legal/compendio-normativo/2605-12-replacas-ds-017-2008-mtc-vc.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru"
+  ],
+  "notes": "Sizes follow Annex IV of the plate regulation (DS 017-2008-MTC, consolidated text): 300 x 150 mm, characters 80 x 35 mm with 10 mm strokes, PERU 25 mm high, flag 40 x 25 mm, coloured strip 35 mm, border 4 mm. Colours are named, not specified. Barlow Condensed, widened and thickened, stands in for the plate typeface, which the regulation does not name. Exact positions are read from the drawings in Annex I. The holographic label is a plain field and the watermark is left out. The small E marks the special series and U the emergency services.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#D23A2C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 292,
+        "height": 142,
+        "radius": 10,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "asset",
+        "visible": true,
+        "x": 12,
+        "y": 10,
+        "width": 40,
+        "height": 25,
+        "asset": "pe-flag"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 9.5,
+        "width": 100,
+        "size": 25,
+        "text": "PERU",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 257,
+        "y": 12,
+        "width": 30,
+        "height": 20,
+        "fill": "#DDE1E4",
+        "radius": 1.5,
+        "stroke": "#A9AEB3",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "label-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 259,
+        "y": 19.5,
+        "width": 26,
+        "size": 5,
+        "text": "EUA-123",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E7379"
+      },
+      {
+        "id": "special",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 82,
+        "width": 26,
+        "size": 46,
+        "scaleX": 0.97,
+        "text": "E",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1.46,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 43,
+        "y": 48,
+        "width": 246,
+        "size": 80,
+        "scaleX": 0.82,
+        "text": "UA-123",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.88,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "control-number",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 133.5,
+        "width": 46,
+        "size": 6.5,
+        "text": "1234567",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 7,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 218,
+        "y": 7,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 138,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 218,
+        "y": 138,
+        "width": 16,
+        "height": 5,
+        "asset": "slot"
+      }
+    ]
+  }
+}

@@ -11,18 +11,37 @@
   "fidelity": "faithful",
   "era": "2013-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "28588",
+    "pattern": "L NNNNN",
+    "sample": "P 28588",
+    "letters": "ABCDEFGHJKLMNPRTUVXY",
     "hint": {
-      "en": "Letter above 5 digits",
-      "zh": "上排字母,下排 5 位数字"
-    }
+      "en": "Letter + 5 digits",
+      "zh": "1 位字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "L",
+        "sample": "P",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "28588"
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cuba",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Cuba"
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Cuba",
+    "http://www.worldlicenseplates.com/world/CA_CUBA.html"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The size of 200 x 140 mm and the format are documented; positions and character height are measured from a photograph.",
+  "notes": "The size of 200 x 140 mm, the letters and the band are documented; character height and spacing are read from photographs. Share Tech, widened and thickened, stands in for FE-Schrift. The laser marks at the top right are left out. P is a private motorcycle; state-owned ones have the blue band and other letters.",
+  "verified": "2026-12-27",
   "design": {
     "plate": {
       "width": 200,
@@ -48,8 +67,8 @@
         "visible": true,
         "x": 9,
         "y": 9,
-        "width": 32,
-        "height": 54,
+        "width": 30,
+        "height": 52,
         "radius": 2,
         "stroke": "#9AA0A6",
         "strokeWidth": 0.8
@@ -61,13 +80,13 @@
         "visible": true,
         "x": 12,
         "y": 13,
-        "width": 26,
-        "size": 8.5,
+        "width": 24,
+        "size": 8.2,
         "text": "C",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#333333"
+        "fill": "#4A4F55"
       },
       {
         "id": "country-2",
@@ -75,14 +94,14 @@
         "type": "text",
         "visible": true,
         "x": 12,
-        "y": 25.4,
-        "width": 26,
-        "size": 8.5,
+        "y": 24.8,
+        "width": 24,
+        "size": 8.2,
         "text": "U",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#333333"
+        "fill": "#4A4F55"
       },
       {
         "id": "country-3",
@@ -90,14 +109,14 @@
         "type": "text",
         "visible": true,
         "x": 12,
-        "y": 37.8,
-        "width": 26,
-        "size": 8.5,
+        "y": 36.6,
+        "width": 24,
+        "size": 8.2,
         "text": "B",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#333333"
+        "fill": "#4A4F55"
       },
       {
         "id": "country-4",
@@ -105,14 +124,14 @@
         "type": "text",
         "visible": true,
         "x": 12,
-        "y": 50.2,
-        "width": 26,
-        "size": 8.5,
+        "y": 48.4,
+        "width": 24,
+        "size": 8.2,
         "text": "A",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#333333"
+        "fill": "#4A4F55"
       },
       {
         "id": "border",
@@ -132,35 +151,38 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 72,
-        "y": 15.5,
-        "width": 56,
-        "size": 45,
+        "x": 62,
+        "y": 13.7,
+        "width": 76,
+        "size": 48.67,
+        "scaleX": 1.24,
         "text": "P",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -3.25,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 3
+        "strokeWidth": 1.33
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 75.5,
-        "width": 176,
-        "size": 47,
+        "x": 11,
+        "y": 75.8,
+        "width": 178,
+        "size": 48.39,
+        "scaleX": 1.15,
         "text": "28588",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
+        "letterSpacing": -2.58,
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 1,
         "stroke": "#111111",
-        "strokeWidth": 3
+        "strokeWidth": 1.61
       }
     ]
   }
