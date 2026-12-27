@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Virginia",
     "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
   ],
-  "notes": "Source Serif stands in for the flared state name, Overpass for the slogan and Barlow Condensed for the dies. The heart replaces the V of LOVERS as on the plate, so the slogan is split into two text layers.",
+  "notes": "Source Serif stands in for the flared state name, Overpass for the slogan and Barlow Condensed for the dies. The heart that replaces the V of LOVERS is part of the slogan text.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -88,53 +88,25 @@
         "letterSpacing": 5
       },
       {
-        "id": "slogan-1",
+        "id": "slogan",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 72,
+        "x": 66,
         "y": 122.5,
-        "width": 125,
+        "width": 172.8,
         "size": 8.6,
-        "text": "VIRGINIA IS FOR LO",
+        "text": "VIRGINIA IS FOR LO\uFFFCERS",
         "font": "overpass",
-        "align": "end",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#16171A",
-        "letterSpacing": 0.4
-      },
-      {
-        "id": "heart",
-        "role": "legend-bottom",
-        "type": "svg",
-        "visible": true,
-        "x": 198,
-        "y": 122,
-        "width": 10,
-        "height": 9.6,
-        "viewBox": [
-          198,
-          122,
-          10,
-          9.6
-        ],
-        "markup": "<path d=\"M203 131.4 C198.6 128 198 126.4 198.2 124.8 C198.6 122.4 201.6 121.6 203 124 C204.4 121.6 207.4 122.4 207.8 124.8 C208 126.4 207.4 128 203 131.4 Z\" fill=\"#D2232E\"/>"
-      },
-      {
-        "id": "slogan-2",
-        "role": "legend-bottom",
-        "type": "text",
-        "visible": true,
-        "x": 208.8,
-        "y": 122.5,
-        "width": 26,
-        "size": 8.6,
-        "text": "ERS",
-        "font": "overpass",
-        "align": "start",
-        "fit": "squeeze",
-        "fill": "#16171A",
-        "letterSpacing": 0.4
+        "letterSpacing": 0.4,
+        "inline": {
+          "asset": "us-va-heart",
+          "width": 9.8,
+          "height": 9.6
+        }
       },
       {
         "id": "month",

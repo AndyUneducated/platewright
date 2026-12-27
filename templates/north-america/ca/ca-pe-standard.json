@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2022-present",
   "serial": {
-    "pattern": "NNN   LLL",
-    "sample": "274   LKR",
+    "pattern": "NNN\uFFFCLLL",
+    "sample": "274\uFFFCLKR",
     "hint": {
       "en": "3 digits + 3 letters",
       "zh": "3 位数字 + 3 位字母"
@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Prince_Edward_Island",
     "https://en.wikipedia.org/wiki/File:Prince_Edward_Island_sample_license_plate_(English_version),_post-2022_series.png"
   ],
-  "notes": "Plate size is the North American 12 x 6 inch standard. English version; a French one reads \"ÎLE-DU-PRINCE-ÉDOUARD\". The shield of arms (lion, oak and saplings) and the flag are original simplified drawings. Barlow stands in for the lettering. Three spaces keep the gap open for the shield.",
+  "notes": "Plate size is the North American 12 x 6 inch standard. English version; a French one reads \"ÎLE-DU-PRINCE-ÉDOUARD\". The shield of arms (lion, oak and saplings) and the flag are original simplified drawings. Barlow stands in for the lettering. The shield moves with the serial.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -92,29 +92,18 @@
         "y": 42.5,
         "width": 284.8,
         "size": 64,
-        "text": "274   LKR",
+        "text": "274\uFFFCLKR",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#3A7F46",
-        "letterSpacing": 5
-      },
-      {
-        "id": "shield",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 125.2,
-        "y": 46,
-        "width": 42,
-        "height": 54,
-        "viewBox": [
-          0,
-          0,
-          42,
-          54
-        ],
-        "markup": "<defs><clipPath id=\"c\"><path d=\"M1 1 H41 V30 C41 42 32 49 21 53 C10 49 1 42 1 30 Z\"/></clipPath></defs><g clip-path=\"url(#c)\"><rect width=\"42\" height=\"54\" fill=\"#FFFFFF\"/><rect width=\"42\" height=\"16\" fill=\"#D23A2E\"/><path d=\"M6 12 L8 8 C12 6 18 7 23 6 C25 3 29 2 32 4 L34 6 32 8.500 29 9 28 13 H26 L25.500 10 C21 11 17 11 13 10.500 L11 13.500 H9 L10 10 8.500 13 Z M8 8 C5 7 4 5 6 3\" fill=\"#F2B632\" stroke=\"#F2B632\" stroke-width=\"0.8\"/><path d=\"M4 38 C12 33 32 33 38 38 C32 43 12 43 4 38 Z\" fill=\"#3E9C5B\"/><path d=\"M3 42 q4 -2 8 0 t8 0 t8 0 t8 0 M9 46 q4 -2 8 0 t8 0 t8 0\" stroke=\"#3C78B8\" stroke-width=\"0.900\" fill=\"none\"/><g transform=\"translate(27 29) scale(1.25)\"><rect x=\"-1\" y=\"0\" width=\"2\" height=\"8\" fill=\"#7A4A25\"/><circle cx=\"0\" cy=\"-3\" r=\"5\" fill=\"#2F8A4C\"/><circle cx=\"-3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/><circle cx=\"3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/></g><g transform=\"translate(9 32) scale(0.55)\"><rect x=\"-1\" y=\"0\" width=\"2\" height=\"8\" fill=\"#7A4A25\"/><circle cx=\"0\" cy=\"-3\" r=\"5\" fill=\"#2F8A4C\"/><circle cx=\"-3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/><circle cx=\"3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/></g><g transform=\"translate(14 33) scale(0.55)\"><rect x=\"-1\" y=\"0\" width=\"2\" height=\"8\" fill=\"#7A4A25\"/><circle cx=\"0\" cy=\"-3\" r=\"5\" fill=\"#2F8A4C\"/><circle cx=\"-3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/><circle cx=\"3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/></g><g transform=\"translate(11.5 36) scale(0.45)\"><rect x=\"-1\" y=\"0\" width=\"2\" height=\"8\" fill=\"#7A4A25\"/><circle cx=\"0\" cy=\"-3\" r=\"5\" fill=\"#2F8A4C\"/><circle cx=\"-3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/><circle cx=\"3\" cy=\"0\" r=\"3\" fill=\"#2F8A4C\"/></g></g><path d=\"M1 1 H41 V30 C41 42 32 49 21 53 C10 49 1 42 1 30 Z\" fill=\"none\" stroke=\"#2B2F33\" stroke-width=\"1.200\"/>"
+        "letterSpacing": 4.4,
+        "inline": {
+          "asset": "ca-pe-sep",
+          "width": 45,
+          "height": 54
+        },
+        "scaleX": 0.88
       },
       {
         "id": "canada-flag",

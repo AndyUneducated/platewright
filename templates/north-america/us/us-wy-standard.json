@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2024-present",
   "serial": {
-    "pattern": "N\\A    NNNN",
-    "sample": "2A    4817",
+    "pattern": "N\\A\uFFFCNNNN",
+    "sample": "2A\uFFFC4817",
     "hint": {
       "en": "County number, type letter + 4 digits",
       "zh": "县编号、车种字母 + 4 位数字"
@@ -24,7 +24,7 @@
     "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats",
     "https://buckrail.com/new-license-plates-coming-to-wyo-in-2025/"
   ],
-  "notes": "The bucking horse and rider, bison and state seal are original simplified drawings, not the registered Bucking Horse and Rider mark. Source Serif with a stroke stands in for the western slab lettering, Kaushan Script for the tourism logo, Barlow Condensed for the serial. Counties 10 to 23 stack their two digits, which is not reproduced.",
+  "notes": "The bucking horse and rider, bison and state seal are original simplified drawings, not the registered Bucking Horse and Rider mark. Alfa Slab One stands in for the western slab lettering, Kaushan Script for the tourism logo, Barlow Condensed for the serial. Counties 10 to 23 stack their two digits, which is not reproduced.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -120,13 +120,13 @@
         "width": 156.8,
         "size": 19,
         "text": "WYOMING",
-        "font": "source-serif",
+        "font": "alfa-slab-one",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F7F7F5",
-        "letterSpacing": 2.4,
+        "letterSpacing": 1.6,
         "stroke": "#F7F7F5",
-        "strokeWidth": 5.4
+        "strokeWidth": 4
       },
       {
         "id": "state-fill",
@@ -138,13 +138,11 @@
         "width": 156.8,
         "size": 19,
         "text": "WYOMING",
-        "font": "source-serif",
+        "font": "alfa-slab-one",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#1E1C3C",
-        "letterSpacing": 2.4,
-        "stroke": "#1E1C3C",
-        "strokeWidth": 1.6
+        "letterSpacing": 1.6
       },
       {
         "id": "serial",
@@ -155,29 +153,18 @@
         "y": 42,
         "width": 268.8,
         "size": 62,
-        "text": "2A    4817",
+        "text": "2A\uFFFC4817",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F7F7F5",
-        "letterSpacing": 5
-      },
-      {
-        "id": "horse",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 91.7,
-        "y": 34,
-        "width": 67,
-        "height": 92,
-        "viewBox": [
-          91.7,
-          34,
-          67,
-          92
-        ],
-        "markup": "<g transform=\"translate(95.7 37) scale(.94)\" fill=\"#F7F7F5\"><path d=\"M9 33 C10 27 16 25 23 28 C30 31 37 32 43 37 C49 42 54 49 57 57 L61 66 C62 70 58 73 55 71 L50 63 L46 58 C44 60 40 61 36 60 C29 58 24 52 19 49 C12 47 7 41 9 33 Z\"/><path d=\"M43 36 L50 38 L49 41 L55 44 L53 47 L59 51 L57 54 L62 59 L56 60 Z\"/><path d=\"M11 30 C8 22 0 22 -1 31 C-2 38 2 42 -1 49 C5 46 6 40 5 35 C5 31 8 31 10 34 Z\"/><g fill=\"none\" stroke=\"#F7F7F5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 42 L11 52 M19 45 L20 55\" stroke-width=\"7\"/><path d=\"M11 52 L18 61 L15 70 M20 55 L28 63 L27 72\" stroke-width=\"3.6\"/><path d=\"M42 55 L43 66 M36 55 L35 64\" stroke-width=\"6\"/><path d=\"M43 66 L42 77 L44 85 M35 64 L41 71 L38 78\" stroke-width=\"3.4\"/><path d=\"M30 31 L38 36 L36 47\" stroke-width=\"5\"/><path d=\"M36 47 L40 49\" stroke-width=\"3.4\"/><path d=\"M29 30 L25 17\" stroke-width=\"7\"/><path d=\"M26 17 L36 24 L42 34\" stroke-width=\"3\"/><path d=\"M23 16 L15 11 L13 2\" stroke-width=\"3\"/></g><circle cx=\"27\" cy=\"8.4\" r=\"3.6\"/><path d=\"M19.6 6.4 C24 7.4 30 6.4 34.6 3.6 L34 5.8 C30 9 24 9.4 19.8 8.4 Z M23 7 L23.4 1.6 C25.4 2.4 27.4 1.8 29 .4 L31.4 5.4 Z\"/><path d=\"M15 70 L12 73.4 H16.6 Z M27 72 L24.4 76 H29 Z M44 85 L42.6 88.6 H47.6 Z M38 78 L36 81.6 H41 Z\"/></g>"
+        "letterSpacing": 4.2,
+        "inline": {
+          "asset": "us-wy-sep",
+          "width": 62,
+          "height": 95
+        },
+        "scaleX": 0.84
       },
       {
         "id": "web",

@@ -12,18 +12,18 @@
   "fidelity": "faithful",
   "era": "2008-present",
   "serial": {
-    "pattern": "NN LL",
-    "sample": "48 RT",
+    "pattern": "L\uFFFCNN LL",
+    "sample": "K\uFFFC48 RT",
     "hint": {
-      "en": "Prefix letter (separate) + 2 digits + 2 letters",
-      "zh": "前缀字母（可单独修改）+ 2 位数字 + 2 位字母"
+      "en": "1 letter + 2 digits + 2 letters",
+      "zh": "1 位字母 + 2 位数字 + 2 位字母"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tasmania",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia"
   ],
-  "notes": "Barlow Semi Condensed stands in for the standard Australian dies and Kaushan Script for the handwritten slogan. Heights and positions are measured from a photograph. The thylacine logo is a simplified original drawing. The prefix letter is its own text layer because the logo sits in the wide gap after it.",
+  "notes": "Barlow Semi Condensed stands in for the standard Australian dies and Kaushan Script for the handwritten slogan. Heights and positions are measured from a photograph. The thylacine logo is a simplified original drawing. The logo after the first letter is part of the serial and moves with it.",
   "design": {
     "plate": {
       "width": 372,
@@ -56,52 +56,26 @@
         "strokeWidth": 3.6
       },
       {
-        "id": "prefix",
-        "role": "serial-2",
-        "type": "text",
-        "visible": true,
-        "x": 18,
-        "y": 23,
-        "width": 46,
-        "size": 75,
-        "text": "K",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#1F4FA0"
-      },
-      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 140,
+        "x": 18,
         "y": 23,
-        "width": 214,
+        "width": 336,
         "size": 75,
-        "text": "48 RT",
+        "text": "K\uFFFC48 RT",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#1F4FA0",
-        "letterSpacing": 2
-      },
-      {
-        "id": "logo",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 66,
-        "y": 24,
-        "width": 70,
-        "height": 72,
-        "viewBox": [
-          0,
-          0,
-          70,
-          72
-        ],
-        "markup": "<path d=\"M2 52C6 40 5 30 1 20C10 26 14 32 16 38C16 28 14 18 11 9C20 18 26 30 27 44L28 60C18 62 8 58 2 52Z\" fill=\"#D8BE57\"/><path d=\"M68 52C64 40 65 30 69 20C60 26 56 32 54 38C54 28 56 18 59 9C50 18 44 30 43 44L42 60C52 62 62 58 68 52Z\" fill=\"#D8BE57\"/><path d=\"M22 22C24 14 29 16 31 22C34 20.6 36 20.6 39 22C41 16 46 14 48 22C50 34 46 50 41 58C38 62 32 62 29 58C24 50 20 34 22 22Z\" fill=\"#FFFFFF\"/><path d=\"M24 9C30 3 40 3 46 9C40 7 30 7 24 9ZM26 15C31 10.500 39 10.500 44 15C39 13.500 31 13.500 26 15Z\" fill=\"#2B2B2B\"/><path d=\"M26 34L33 37.500L31 39.500C28.500 39 26.800 37 26 34ZM44 34L37 37.500L39 39.500C41.500 39 43.200 37 44 34ZM31.500 53H38.500L35 57.500Z\" fill=\"#2B2B2B\"/><path d=\"M0 60C14 70 26 60 38 61C50 62 60 66 70 56C62 72 48 70 38 67C26 64 12 74 0 60Z\" fill=\"#5E86C1\"/>"
+        "letterSpacing": 1.7,
+        "inline": {
+          "asset": "au-tas-sep",
+          "width": 70,
+          "height": 72
+        },
+        "scaleX": 0.85
       },
       {
         "id": "legend-state",

@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2024-present",
   "serial": {
-    "pattern": "LLL  NNN",
-    "sample": "VRT  361",
+    "pattern": "LLL\uFFFCNNN",
+    "sample": "VRT\uFFFC361",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oklahoma",
     "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
   ],
-  "notes": "The silhouettes along the bottom (bison, wind turbine, bridge, oil derrick, statue and others) and the burst before the slogan are original simplified drawings. Overpass stands in for the state name, Barlow Semi Condensed for the serial.",
+  "notes": "The silhouettes along the bottom (bison, wind turbine, bridge, oil derrick, statue and others) and the burst before the slogan are original simplified drawings. The star and its number 46 are one drawing that moves with the serial. Overpass stands in for the state name, Barlow Semi Condensed for the serial.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -112,44 +112,18 @@
         "y": 44,
         "width": 276.8,
         "size": 60,
-        "text": "VRT  361",
+        "text": "VRT\uFFFC361",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 5
-      },
-      {
-        "id": "separator",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 139,
-        "y": 52,
-        "width": 52,
-        "height": 48,
-        "viewBox": [
-          139,
-          52,
-          52,
-          48
-        ],
-        "markup": "<polygon points=\"165,53.5 170.8,70.1 188.3,70.4 174.3,81 179.4,97.8 165,87.8 150.6,97.8 155.7,81 141.7,70.4 159.2,70.1\" fill=\"#1F2856\"/><polygon points=\"165,58 169.7,71.5 184,71.8 172.6,80.5 176.8,94.2 165,86 153.2,94.2 157.4,80.5 146,71.8 160.3,71.5\" fill=\"#FFFFFF\"/>"
-      },
-      {
-        "id": "star-number",
-        "role": "emblem",
-        "type": "text",
-        "visible": true,
-        "x": 157,
-        "y": 75,
-        "width": 16,
-        "size": 8,
-        "text": "46",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#1F2856"
+        "letterSpacing": 4.1,
+        "inline": {
+          "asset": "us-ok-sep",
+          "width": 46.8,
+          "height": 44.5
+        },
+        "scaleX": 0.83
       },
       {
         "id": "burst",

@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2017-present",
   "serial": {
-    "pattern": "LL   NNNN",
-    "sample": "JW   4829",
+    "pattern": "LL\uFFFCNNNN",
+    "sample": "JW\uFFFC4829",
     "hint": {
       "en": "2 letters + 4 digits",
       "zh": "2 位字母 + 4 位数字"
@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington,_D.C.",
     "https://www.licenseplates.cc/DC"
   ],
-  "notes": "Barlow Condensed stands in for the state's serial dies. Extra spaces in the serial make room for the stars and bars of the District flag. Expiry stickers are on the windscreen, so the corners only say so. Colours are read from photographs.",
+  "notes": "Barlow Condensed stands in for the state's serial dies. The stars and bars of the District flag move with the serial. Expiry stickers are on the windscreen, so the corners only say so. Colours are read from photographs.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -97,29 +97,18 @@
         "y": 43,
         "width": 268.8,
         "size": 64,
-        "text": "JW   4829",
+        "text": "JW\uFFFC4829",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#1D3E96",
-        "letterSpacing": 5
-      },
-      {
-        "id": "flag",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 304.8,
-        "height": 152.4,
-        "viewBox": [
-          0,
-          0,
-          304.8,
-          152.4
-        ],
-        "markup": "<g transform=\"translate(8.5 0)\"><path d=\"M105 55.1L105.8 57.4L108.2 57.4L106.2 58.9L107 61.3L105 59.8L103 61.3L103.8 58.9L101.8 57.4L104.2 57.4Z\" fill=\"#D3232F\"/><path d=\"M115.5 55.1L116.3 57.4L118.7 57.4L116.7 58.9L117.5 61.3L115.5 59.8L113.5 61.3L114.3 58.9L112.3 57.4L114.7 57.4Z\" fill=\"#D3232F\"/><path d=\"M126 55.1L126.8 57.4L129.2 57.4L127.2 58.9L128 61.3L126 59.8L124 61.3L124.8 58.9L122.8 57.4L125.2 57.4Z\" fill=\"#D3232F\"/><rect x=\"98\" y=\"68\" width=\"35\" height=\"6.6\" fill=\"#D3232F\"/><rect x=\"98\" y=\"83\" width=\"35\" height=\"6.6\" fill=\"#D3232F\"/></g>"
+        "letterSpacing": 3.9,
+        "inline": {
+          "asset": "us-dc-sep",
+          "width": 43,
+          "height": 35.5
+        },
+        "scaleX": 0.77
       },
       {
         "id": "motto",

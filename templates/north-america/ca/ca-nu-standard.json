@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2025-present",
   "serial": {
-    "pattern": "NNN   NNN",
-    "sample": "017   362",
+    "pattern": "NNN\uFFFCNNN",
+    "sample": "017\uFFFC362",
     "hint": {
       "en": "3 digits + 3 digits",
       "zh": "3 位数字 + 3 位数字"
@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nunavut",
     "https://en.wikipedia.org/wiki/File:Nunavut-licence-plate.webp"
   ],
-  "notes": "Bear-shaped plate issued since August 2025. The outline, inuksuk and star are original drawings on a transparent base; the enclosing size of 12 x 6 inches is an assumption. No bundled font has Inuktitut syllabics, so the name in syllabics is drawn as artwork and cannot be edited as text. Source Serif and Barlow Condensed stand in for the lettering.",
+  "notes": "Bear-shaped plate issued since August 2025. The outline, inuksuk and star are original drawings on a transparent base; the enclosing size of 12 x 6 inches is an assumption. The inuksuk moves with the serial. Noto Sans Canadian Aboriginal, Source Serif and Barlow Condensed stand in for the lettering.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -62,19 +62,17 @@
       {
         "id": "syllabics",
         "role": "legend-top",
-        "type": "svg",
+        "type": "text",
         "visible": true,
-        "x": 157,
-        "y": 18,
-        "width": 36,
-        "height": 13,
-        "viewBox": [
-          0,
-          0,
-          36,
-          13
-        ],
-        "markup": "<g fill=\"none\" stroke=\"#2C6FB5\" stroke-width=\"1.500\"><path d=\"M0.500 11.500 H7 C2.500 10 3.500 4.500 7.500 4.500 C11.500 4.500 12.500 10 9 11.500 H6\"/><path d=\"M22 11.500 H15.500 C20 10 19 4.500 15 4.500 C11 4.500 10.500 10 13.500 11.500 H17\" transform=\"translate(1.200 0)\"/><path d=\"M27.500 2.500 C26 0.500 23.200 1.500 23.300 4 C23.400 6.800 27.800 7 28 4 C28 2.800 27.700 1.900 26 1.300 L32.500 6 23.800 11.800\"/><path d=\"M36 1.300 H35 C32.700 1.300 32.700 6.300 35 6.300 H36\"/></g>"
+        "x": 140,
+        "y": 17.6,
+        "width": 70,
+        "size": 10.5,
+        "text": "ᓄᓇᕗᑦ",
+        "font": "noto-sans-syllabics",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C6FB5"
       },
       {
         "id": "territory",
@@ -114,29 +112,17 @@
         "y": 56,
         "width": 196,
         "size": 38,
-        "text": "017   362",
+        "text": "017\uFFFC362",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#22408F",
-        "letterSpacing": 3
-      },
-      {
-        "id": "inuksuk",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 162.9,
-        "y": 51,
-        "width": 22,
-        "height": 47,
-        "viewBox": [
-          0,
-          0,
-          22,
-          47
-        ],
-        "markup": "<g fill=\"#C6322C\" stroke=\"#7E1C19\" stroke-width=\"0.6\" stroke-linejoin=\"round\"><path d=\"M8 1 C10 -0.2 13 0 14 2 L14.500 7.500 C12 8.500 9 8.500 7.500 7.500 Z\"/><path d=\"M6.500 8.500 L15.500 8.500 16 13 6 13 Z\"/><path d=\"M0.500 14 C6 12.500 16 12.500 21.500 14 L21 19 C15 20 7 20 1 19 Z\"/><path d=\"M6 20.500 L16 20.500 16.500 28 5.500 28 Z\"/><path d=\"M5 29 H17 L17.500 35 H4.500 Z\"/><path d=\"M4 36 H10 L10 46 H3 Z M12 36 H18 L19 46 H12 Z\"/></g>"
+        "letterSpacing": 3,
+        "inline": {
+          "asset": "ca-nu-sep",
+          "width": 25,
+          "height": 47
+        }
       },
       {
         "id": "sticker-1",

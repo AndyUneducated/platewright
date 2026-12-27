@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2017-present",
   "serial": {
-    "pattern": "LLL   NNN",
-    "sample": "UTK   284",
+    "pattern": "LLL\uFFFCNNN",
+    "sample": "UTK\uFFFC284",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -22,7 +22,7 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Minnesota"
   ],
-  "notes": "The serial is written ABC-123; the state outline is the separator and extra spaces make room for it. Barlow Condensed stands in for the state's serial dies. Lake, canoe, trees and state outline are original simplified drawings; colours are read from photographs.",
+  "notes": "The serial is written ABC-123; the state outline is the separator and moves with the serial. Barlow Condensed stands in for the state's serial dies. Lake, canoe, trees and state outline are original simplified drawings; colours are read from photographs.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -66,7 +66,7 @@
         "x": 1.7,
         "y": 1.7,
         "width": 301.4,
-        "height": 149.0,
+        "height": 149,
         "radius": 10.3,
         "stroke": "#FFFFFF",
         "strokeWidth": 3.4
@@ -127,29 +127,18 @@
         "y": 50,
         "width": 268.8,
         "size": 64,
-        "text": "UTK   284",
+        "text": "UTK\uFFFC284",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#101010",
-        "letterSpacing": 5
-      },
-      {
-        "id": "state-shape",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 304.8,
-        "height": 152.4,
-        "viewBox": [
-          0,
-          0,
-          304.8,
-          152.4
-        ],
-        "markup": "<path d=\"M137.5 66.4L146.4 66.4L146.4 64L147.9 64.5L148.8 68L152.2 69.2L154.3 68.7L156 68.8L159.9 70.8L162.5 72.2L165 71.4L170.6 72.7L166.3 75.2L162 78.3L159.5 80.5L158.6 84.6L156.3 87.8L156.7 93.1L160.3 96L163.2 101L140.8 101L140.8 89.7L139.1 87.8L140.4 85.3L139.3 79.6L137.8 72.7Z\" fill=\"#1B3A75\"/>"
+        "letterSpacing": 4.1,
+        "inline": {
+          "asset": "us-mn-sep",
+          "width": 38.2,
+          "height": 37
+        },
+        "scaleX": 0.82
       },
       {
         "id": "motto",
@@ -187,9 +176,9 @@
         "type": "text",
         "visible": true,
         "x": 14.5,
-        "y": 126.0,
+        "y": 126,
         "width": 30,
-        "size": 10.0,
+        "size": 10,
         "text": "NOV",
         "font": "barlow-semi-condensed",
         "align": "middle",

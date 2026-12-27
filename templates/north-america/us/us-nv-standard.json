@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2016-present",
   "serial": {
-    "pattern": "NNN NLN",
-    "sample": "482 1D6",
+    "pattern": "NNN\uFFFCNLN",
+    "sample": "482\uFFFC1D6",
     "hint": {
       "en": "3 digits + digit, letter, digit",
       "zh": "3 位数字 + 数字、字母、数字"
@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nevada",
     "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
   ],
-  "notes": "The low-polygon mountains are an original generated drawing, so individual facets differ from the plate. Source Serif with a stroke stands in for the spurred western lettering of the state name, Barlow Semi Condensed for the dies. The 123 4A5 format dates from March 2024.",
+  "notes": "The low-polygon mountains are an original generated drawing, so individual facets differ from the plate. Source Serif, widened and with a stroke, stands in for the spurred western lettering of the state name, Barlow Semi Condensed for the dies. The 123 4A5 format dates from March 2024.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -99,9 +99,10 @@
         "align": "middle",
         "fit": "squeeze",
         "fill": "#15171C",
-        "letterSpacing": 2.5,
+        "letterSpacing": 0.8,
         "stroke": "#15171C",
-        "strokeWidth": 1.4
+        "strokeWidth": 1.4,
+        "scaleX": 1.2
       },
       {
         "id": "serial",
@@ -112,29 +113,18 @@
         "y": 50,
         "width": 272.8,
         "size": 62,
-        "text": "482 1D6",
+        "text": "482\uFFFC1D6",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#15171C",
-        "letterSpacing": 9
-      },
-      {
-        "id": "separator",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 151.3,
-        "y": 71,
-        "width": 14,
-        "height": 20,
-        "viewBox": [
-          151.3,
-          71,
-          14,
-          20
-        ],
-        "markup": "<path d=\"M151.59 71 L165.01 71 L165.01 87.57 L164.76 88.06 L163.52 87.86 L163.68 91 L151.59 79.57 Z\" fill=\"#15171C\"/>"
+        "letterSpacing": 7.4,
+        "inline": {
+          "asset": "us-nv-sep",
+          "width": 21.6,
+          "height": 20
+        },
+        "scaleX": 0.82
       },
       {
         "id": "slogan",

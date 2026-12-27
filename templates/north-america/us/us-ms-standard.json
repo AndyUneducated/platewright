@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "2024-present",
   "serial": {
-    "pattern": "LLL    NNN",
-    "sample": "PKD    284",
+    "pattern": "LLL\uFFFCNNN",
+    "sample": "PKD\uFFFC284",
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
@@ -22,7 +22,7 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mississippi"
   ],
-  "notes": "Barlow Condensed stands in for the state's serial dies. Extra spaces in the serial make room for the magnolia. Source Serif with a drawn flourish stands in for the ornamental state name. The magnolia is an original drawing; colours are read from photographs. The lower line holds the county name.",
+  "notes": "Barlow Condensed stands in for the state's serial dies. Cinzel with a drawn flourish stands in for the ornamental state name. The magnolia is an original drawing that moves with the serial; colours are read from photographs. The lower line holds the county name.",
   "design": {
     "plate": {
       "width": 304.8,
@@ -81,11 +81,13 @@
         "width": 128,
         "size": 15,
         "text": "MISSISSIPPI",
-        "font": "source-serif",
+        "font": "cinzel",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#22305F",
-        "letterSpacing": 1.6
+        "letterSpacing": 0.4,
+        "stroke": "#22305F",
+        "strokeWidth": 0.7
       },
       {
         "id": "serial",
@@ -96,29 +98,18 @@
         "y": 44,
         "width": 278.8,
         "size": 64,
-        "text": "PKD    284",
+        "text": "PKD\uFFFC284",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#22305F",
-        "letterSpacing": 4
-      },
-      {
-        "id": "magnolia",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 304.8,
-        "height": 152.4,
-        "viewBox": [
-          0,
-          0,
-          304.8,
-          152.4
-        ],
-        "markup": "<circle cx=\"152.4\" cy=\"76\" r=\"30\" fill=\"#22305F\"/><g transform=\"translate(152.4 76) rotate(30)\"><path d=\"M0 0C-11.5 -8.8 -11.5 -21.2 0 -25C11.5 -21.2 11.5 -8.8 0 0Z\" fill=\"#F1F2F6\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(90)\"><path d=\"M0 0C-11.5 -8.8 -11.5 -21.2 0 -25C11.5 -21.2 11.5 -8.8 0 0Z\" fill=\"#F1F2F6\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(150)\"><path d=\"M0 0C-11.5 -8.8 -11.5 -21.2 0 -25C11.5 -21.2 11.5 -8.8 0 0Z\" fill=\"#F1F2F6\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(210)\"><path d=\"M0 0C-11.5 -8.8 -11.5 -21.2 0 -25C11.5 -21.2 11.5 -8.8 0 0Z\" fill=\"#F1F2F6\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(270)\"><path d=\"M0 0C-11.5 -8.8 -11.5 -21.2 0 -25C11.5 -21.2 11.5 -8.8 0 0Z\" fill=\"#F1F2F6\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(330)\"><path d=\"M0 0C-11.5 -8.8 -11.5 -21.2 0 -25C11.5 -21.2 11.5 -8.8 0 0Z\" fill=\"#F1F2F6\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(0)\"><path d=\"M0 0C-8.5 -5.9 -8.5 -14.4 0 -17C8.5 -14.4 8.5 -5.9 0 0Z\" fill=\"#FFFFFF\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(72)\"><path d=\"M0 0C-8.5 -5.9 -8.5 -14.4 0 -17C8.5 -14.4 8.5 -5.9 0 0Z\" fill=\"#FFFFFF\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(144)\"><path d=\"M0 0C-8.5 -5.9 -8.5 -14.4 0 -17C8.5 -14.4 8.5 -5.9 0 0Z\" fill=\"#FFFFFF\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(216)\"><path d=\"M0 0C-8.5 -5.9 -8.5 -14.4 0 -17C8.5 -14.4 8.5 -5.9 0 0Z\" fill=\"#FFFFFF\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><g transform=\"translate(152.4 76) rotate(288)\"><path d=\"M0 0C-8.5 -5.9 -8.5 -14.4 0 -17C8.5 -14.4 8.5 -5.9 0 0Z\" fill=\"#FFFFFF\" stroke=\"#8E9AB8\" stroke-width=\"0.6\"/></g><circle cx=\"152.4\" cy=\"76\" r=\"4.4\" fill=\"#D9862F\"/><circle cx=\"152.4\" cy=\"74.4\" r=\"2.2\" fill=\"#F1C45A\"/>"
+        "letterSpacing": 3.2,
+        "inline": {
+          "asset": "us-ms-sep",
+          "width": 61,
+          "height": 60
+        },
+        "scaleX": 0.79
       },
       {
         "id": "county",
@@ -156,7 +147,7 @@
         "type": "text",
         "visible": true,
         "x": 255.5,
-        "y": 122.0,
+        "y": 122,
         "width": 34,
         "size": 9,
         "text": "01-27",

@@ -12,8 +12,8 @@
   "fidelity": "faithful",
   "era": "1997-present",
   "serial": {
-    "pattern": "1LLL NNN",
-    "sample": "1HKT 482",
+    "pattern": "1LLL\uFFFCNNN",
+    "sample": "1HKT\uFFFC482",
     "hint": {
       "en": "The digit 1 + 3 letters + 3 digits",
       "zh": "数字 1 + 3 位字母 + 3 位数字"
@@ -23,7 +23,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Western_Australia",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia"
   ],
-  "notes": "Barlow Condensed stands in for the standard Australian dies. Character heights and positions are measured from photographs. The separator is an original drawing at a fixed position, so type a space in its place; it sits off centre when the letters are wide or narrow, and can touch a letter in extreme cases such as WM. The skyline and desert-sun motif is a simplified original drawing.",
+  "notes": "Barlow Condensed stands in for the standard Australian dies. Character heights and positions are measured from photographs. The diamond separator is part of the serial and moves with it. The skyline and desert-sun motif is a simplified original drawing.",
   "design": {
     "plate": {
       "width": 372,
@@ -81,12 +81,20 @@
         "y": 48,
         "width": 340,
         "size": 70,
-        "text": "1HKT 482",
+        "text": "1HKT\uFFFC482",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#1F3FA6",
-        "letterSpacing": 5
+        "letterSpacing": 5,
+        "inline": {
+          "asset": "diamond",
+          "width": 9,
+          "height": 12,
+          "colors": {
+            "fill": "#1F3FA6"
+          }
+        }
       },
       {
         "id": "sun",
@@ -136,23 +144,6 @@
         "fit": "squeeze",
         "fill": "#FFFFFF",
         "letterSpacing": 3
-      },
-      {
-        "id": "separator-1",
-        "role": "emblem",
-        "type": "svg",
-        "visible": true,
-        "x": 199.5,
-        "y": 77.0,
-        "width": 9,
-        "height": 12,
-        "viewBox": [
-          0,
-          0,
-          9,
-          12
-        ],
-        "markup": "<path d=\"M4.5 0L9 6L4.5 12L0 6Z\" fill=\"#1F3FA6\"/>"
       },
       {
         "id": "hole-1",
