@@ -1,0 +1,151 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nf-standard",
+  "names": {
+    "en": "Norfolk Island",
+    "zh": "诺福克岛"
+  },
+  "country": "NF",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1961-present",
+  "serial": {
+    "pattern": "N\ufffcNNN",
+    "sample": "7\ufffc482",
+    "hint": {
+      "en": "1 digit + 3 digits; low numbers have no diamond",
+      "zh": "1 位数字 + 3 位数字；小号码没有菱形点"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norfolk_Island",
+    "http://www.worldlicenseplates.com/world/PA_NORF.html"
+  ],
+  "notes": "Wikipedia only says that the plates are shorter than 372 x 134 mm; 305 x 160 mm is estimated from photographs. Barlow Condensed stands in for the Australian dies. Overpass stands in for the wide N and I. The shade of yellow varies between photographs.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 160,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 160,
+        "fill": "#F6D21F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.6,
+        "y": 4.6,
+        "width": 295.8,
+        "height": 150.8,
+        "radius": 9,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 14,
+        "width": 109,
+        "size": 16,
+        "text": "N\ufffcI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "inline": {
+          "asset": "dot",
+          "width": 4,
+          "height": 4,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 45,
+        "width": 273,
+        "size": 86,
+        "text": "7\ufffc482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9,
+        "inline": {
+          "asset": "diamond",
+          "width": 11,
+          "height": 12.649999999999999,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 69.0,
+        "y": 10.0,
+        "width": 22,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 214.0,
+        "y": 10.0,
+        "width": 22,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 69.0,
+        "y": 144.0,
+        "width": 22,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 214.0,
+        "y": 144.0,
+        "width": 22,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

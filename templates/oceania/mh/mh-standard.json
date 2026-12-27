@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mh-standard",
+  "names": {
+    "en": "Marshall Islands",
+    "zh": "马绍尔群岛"
+  },
+  "country": "MH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "\\R\\M\\INNNN",
+    "sample": "RMI4826",
+    "hint": {
+      "en": "RMI + 4 digits",
+      "zh": "RMI + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Marshall_Islands",
+    "http://www.worldlicenseplates.com/world/PA_MARS.html"
+  ],
+  "notes": "Drawn after a photograph of a 2025 plate; Wikipedia only shows an older white on green one. The real background is a photograph of the lagoon, replaced here by an original drawing, and the state seal is reduced to its main shapes. Barlow Semi Condensed, Source Serif and Gidole are stand-ins. YOKWE is the Marshallese greeting.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#A9CBE6"
+      },
+      {
+        "id": "lagoon",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "viewBox": [
+          0,
+          0,
+          305,
+          152
+        ],
+        "markup": "<rect width=\"305\" height=\"74\" fill=\"#A9CBE6\"/><path d=\"M0 14 C30 6 60 18 96 10 C130 4 160 16 200 10 C240 4 270 14 305 8 V30 C260 36 210 28 160 34 C110 38 50 28 0 34 Z\" fill=\"#D3E5F2\"/><path d=\"M0 46 C40 40 80 48 130 43 C190 38 240 47 305 42 V60 H0 Z\" fill=\"#C2DAEC\"/><rect y=\"72\" width=\"305\" height=\"80\" fill=\"#2C6FB4\"/><path d=\"M0 72 C10 66 22 69 34 65 C46 67 60 63 76 67 C92 64 108 68 124 66 C140 68 156 64 172 67 C190 65 206 69 222 66 C240 68 256 64 272 67 C284 65 296 68 305 66 V74 H0 Z\" fill=\"#23573A\"/><path d=\"M0 74 H305 V76 H0 Z\" fill=\"#E6D9A8\"/><path d=\"M0 84 H305 V92 C240 88 180 95 120 90 C70 87 30 94 0 90 Z\" fill=\"#3B82C4\"/><path d=\"M0 108 C50 103 90 111 150 107 C210 103 260 111 305 107 V116 C250 120 200 112 150 117 C90 121 40 113 0 117 Z\" fill=\"#2563A6\"/><path d=\"M0 134 C50 129 110 138 170 133 C220 129 270 137 305 133 V152 H0 Z\" fill=\"#1F5796\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 17,
+        "width": 225,
+        "size": 9,
+        "text": "REPUBLIC OF THE MARSHALL ISLANDS",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2B4A",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 97,
+        "width": 44,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          60,
+          60
+        ],
+        "markup": "<circle cx=\"30\" cy=\"30\" r=\"29\" fill=\"#EEF1F3\" stroke=\"#4B5A66\" stroke-width=\"1.4\"/><circle cx=\"30\" cy=\"30\" r=\"23\" fill=\"none\" stroke=\"#4B5A66\" stroke-width=\"1\"/><path d=\"M10 42 C20 38 40 38 50 42 M13 47 C24 43 36 43 47 47\" stroke=\"#4B5A66\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M30 18 C32 21 32 34 31 41 H29 C28 34 28 21 30 18 Z M30 24 L12 21 L27 28 Z M30 24 L48 21 L33 28 Z\" fill=\"#4B5A66\"/><circle cx=\"30\" cy=\"13\" r=\"3\" fill=\"#4B5A66\"/><path d=\"M38 40 V31 L46 40 Z M14 40 C15 35 15 33 17 31 M17 31 L12 32 M17 31 L21 33\" stroke=\"#4B5A66\" stroke-width=\"1.1\" fill=\"none\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 37,
+        "width": 275,
+        "size": 58,
+        "text": "RMI4826",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7E23C",
+        "letterSpacing": 3,
+        "stroke": "#23456E",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "greeting",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 109,
+        "width": 136,
+        "size": 21,
+        "text": "Yokwe",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7E23C",
+        "letterSpacing": 2.5,
+        "stroke": "#F7E23C",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "sticker-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 226,
+        "y": 102,
+        "width": 66,
+        "height": 36,
+        "fill": "#FFFFFF00",
+        "stroke": "#F7E23C",
+        "strokeWidth": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 65.0,
+        "y": 6.8,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 226.0,
+        "y": 6.8,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

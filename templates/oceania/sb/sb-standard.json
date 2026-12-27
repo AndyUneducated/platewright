@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sb-standard",
+  "names": {
+    "en": "Solomon Islands",
+    "zh": "所罗门群岛"
+  },
+  "country": "SB",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "\\ML\ufffcNNNN",
+    "sample": "MC\ufffc4826",
+    "hint": {
+      "en": "M + series letter + 4 digits",
+      "zh": "M + 系列字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Solomon_Islands",
+    "http://www.worldlicenseplates.com/world/PA_SOLO.html"
+  ],
+  "notes": "Barlow Condensed stands in for the Australian dies. Character heights and positions are measured from photographs. Early plates of this series read THE HAPI ISLES; the shorter form is on the latest photographed plate. Wikipedia names both 372 x 134 mm and 305 x 152 mm; the photographs have the proportions of the first.",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#F5B324"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 365.6,
+        "height": 127.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 18,
+        "width": 346,
+        "size": 76,
+        "text": "MC\ufffc4826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "inline": {
+          "asset": "diamond",
+          "width": 9,
+          "height": 10.35,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 104,
+        "width": 316,
+        "size": 13,
+        "text": "SOLOMON ISLANDS · HAPI ISLES",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2.2
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "wf-standard",
+  "names": {
+    "en": "Wallis and Futuna",
+    "zh": "瓦利斯和富图纳"
+  },
+  "country": "WF",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1977-present",
+  "serial": {
+    "pattern": "NNNN \\W\\F",
+    "sample": "1826 WF",
+    "hint": {
+      "en": "4 digits + WF",
+      "zh": "4 位数字 + WF"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Wallis_and_Futuna",
+    "http://www.worldlicenseplates.com/world/PA_WALL.html"
+  ],
+  "notes": "Local plates are silver or white on black. French plates of the 2009 type with the code 986 are also photographed. Barlow Condensed stands in for the French dies, and the character height is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#121212"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 514.8,
+        "height": 104.8,
+        "radius": 8,
+        "stroke": "#C9CCCE",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 17.5,
+        "width": 420,
+        "size": 75,
+        "text": "1826 WF",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#ECEDEE",
+        "letterSpacing": 13
+      }
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cx-standard",
+  "names": {
+    "en": "Christmas Island",
+    "zh": "圣诞岛"
+  },
+  "country": "CX",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "\\C\\I NNNN",
+    "sample": "CI 2486",
+    "hint": {
+      "en": "CI + 4 digits",
+      "zh": "CI + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\I",
+        "sample": "CI",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2486"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Christmas_Island",
+    "http://www.worldlicenseplates.com/world/IN_XMAS.html"
+  ],
+  "notes": "Barlow Condensed stands in for the Australian dies. Character heights and positions are measured from photographs. The emblem with red crab, fish, seabird and sun is an original simplified drawing. Cinzel stands in for the flared legend type. The shade of yellow varies between photographs.",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#EBCB33"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 365.6,
+        "height": 127.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "island",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 10.5,
+        "width": 180,
+        "size": 13,
+        "text": "CHRISTMAS ISLAND",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 117,
+        "y": 31,
+        "width": 74,
+        "height": 70,
+        "viewBox": [
+          0,
+          0,
+          76,
+          71.9
+        ],
+        "markup": "<circle cx=\"36\" cy=\"30\" r=\"24\" fill=\"#4E9CC9\"/><path d=\"M14 24 A24 24 0 0 1 58 24 C50 30 24 30 14 24 Z\" fill=\"#8EC9E4\"/><circle cx=\"36\" cy=\"24\" r=\"8\" fill=\"#F6C945\"/><path d=\"M20 58 C24 42 46 34 64 42 C68 38 72 38 74 36 C74 44 73 50 74 58 C71 55 68 54 64 53 C56 64 36 68 20 58 Z\" fill=\"#2B58A6\"/><path d=\"M28 56 C36 46 50 42 62 46 C54 48 48 60 34 62 Z\" fill=\"#7FB0DD\"/><circle cx=\"28\" cy=\"54\" r=\"1.8\" fill=\"#FFFFFF\"/><path d=\"M60 4 C56 12 50 16 44 18 C50 20 56 20 60 16 C62 12 62 8 60 4 Z M44 18 C38 14 34 14 30 16 C36 18 40 20 46 21 Z\" fill=\"#FFFFFF\" stroke=\"#1B2B4A\" stroke-width=\".8\"/><path d=\"M46 20 L64 22 L60 28 L48 27 Z\" fill=\"#1B1B1B\"/><ellipse cx=\"22\" cy=\"36\" rx=\"13\" ry=\"8.5\" fill=\"#CF3A2B\"/><path d=\"M12 30 C6 26 4 20 8 15 C9 19 12 20 14 18 C15 23 14 27 15 30 Z M31 30 C35 26 38 25 40 21 C43 26 40 31 34 34 Z\" fill=\"#CF3A2B\"/><path d=\"M11 39 L3 44 M13 42 L6 50 M18 44 L14 52 M31 40 L36 46 M27 43 L30 50\" stroke=\"#CF3A2B\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M19 29 V25 M25 29 V25\" stroke=\"#1B1B1B\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 33,
+        "width": 90,
+        "size": 74,
+        "text": "CI",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 12
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 194,
+        "y": 33,
+        "width": 164,
+        "size": 74,
+        "text": "2486",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
+      },
+      {
+        "id": "territory",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 112.5,
+        "width": 268,
+        "size": 12.5,
+        "text": "INDIAN OCEAN AUSTRALIA",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 76.0,
+        "y": 8.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 288.0,
+        "y": 8.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

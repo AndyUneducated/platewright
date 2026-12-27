@@ -1,0 +1,175 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-orbital-ring",
+  "names": {
+    "en": "Halcyon Ring Station",
+    "zh": "翠鸟环轨道站"
+  },
+  "country": "XF",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\H\\R·N·NNN",
+    "sample": "HR·7·204",
+    "hint": {
+      "en": "HR + deck digit + 3 digits",
+      "zh": "HR + 甲板号 + 3 位数字"
+    }
+  },
+  "sources": [],
+  "notes": "Clean ceramic white and signal orange for a wheel-shaped station; the orbits spread out behind the number.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 130,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 130,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F9FBFC"
+            },
+            {
+              "offset": 1.0,
+              "color": "#DCE5EC"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-lines",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          440,
+          130
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#B9C8D6\" stroke-width=\"1\"><circle cx=\"70\" cy=\"65\" r=\"80\"/><circle cx=\"70\" cy=\"65\" r=\"110\"/><circle cx=\"70\" cy=\"65\" r=\"140\"/><circle cx=\"70\" cy=\"65\" r=\"170\"/><circle cx=\"70\" cy=\"65\" r=\"200\"/></g><circle cx=\"207.6\" cy=\"38\" r=\"3\" fill=\"#EE6C2B\"/>"
+      },
+      {
+        "id": "accent",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 8,
+        "height": 130,
+        "fill": "#EE6C2B"
+      },
+      {
+        "id": "station",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 20,
+        "width": 120,
+        "height": 90,
+        "viewBox": [
+          0,
+          0,
+          120,
+          90
+        ],
+        "markup": "<g transform=\"rotate(-18 60 45)\"><ellipse cx=\"60\" cy=\"45\" rx=\"54\" ry=\"19\" fill=\"none\" stroke=\"#1D3A5F\" stroke-width=\"9\"/><ellipse cx=\"60\" cy=\"45\" rx=\"54\" ry=\"19\" fill=\"none\" stroke=\"#F4F7FA\" stroke-width=\"5.4\"/><ellipse cx=\"60\" cy=\"45\" rx=\"54\" ry=\"19\" fill=\"none\" stroke=\"#1D3A5F\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><path d=\"M7 45 H113 M60 26 V64 M22 31 L98 59 M98 31 L22 59\" stroke=\"#1D3A5F\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"45\" r=\"9\" fill=\"#EE6C2B\" stroke=\"#1D3A5F\" stroke-width=\"2\"/><path d=\"M60 36 V14 M54 14 H66\" stroke=\"#1D3A5F\" stroke-width=\"2\"/></g>"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 148,
+        "y": 14,
+        "width": 272,
+        "size": 10.5,
+        "text": "HALCYON RING STATION",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D3A5F",
+        "letterSpacing": 4.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 148,
+        "y": 34,
+        "width": 276,
+        "size": 60,
+        "text": "HR·7·204",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D3A5F",
+        "letterSpacing": 4
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 148,
+        "y": 103,
+        "width": 272,
+        "height": 1,
+        "fill": "#1D3A5F"
+      },
+      {
+        "id": "deck",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 148,
+        "y": 109,
+        "width": 136,
+        "size": 8,
+        "text": "DECK 07 · SPOKE C",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#EE6C2B",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 284,
+        "y": 109,
+        "width": 136,
+        "size": 8,
+        "text": "CIVIL TENDER",
+        "font": "saira-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1D3A5F",
+        "letterSpacing": 1.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fj-standard",
+  "names": {
+    "en": "Fiji",
+    "zh": "斐济"
+  },
+  "country": "FJ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "LL\ufffcNNN",
+    "sample": "KD\ufffc482",
+    "hint": {
+      "en": "2 letters + 3 digits",
+      "zh": "2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Fiji",
+    "http://www.worldlicenseplates.com/world/PA_FIJI.html"
+  ],
+  "notes": "Barlow Condensed stands in for the Australian dies. Character heights and positions are measured from photographs. The stickers on the left, with the arms of Fiji and P for private, are simplified original drawings and can be switched off.",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#F7F7F5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 365.6,
+        "height": 127.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 9.5,
+        "width": 112,
+        "size": 13.5,
+        "text": "FIJI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 5
+      },
+      {
+        "id": "label-arms",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 26,
+        "width": 38,
+        "height": 45.6,
+        "viewBox": [
+          0,
+          0,
+          40,
+          48
+        ],
+        "markup": "<rect width=\"40\" height=\"48\" rx=\"1\" fill=\"#F2F2F0\"/><path d=\"M12 11 H28 V24 C28 30 24 32 20 34 C16 32 12 30 12 24 Z\" fill=\"none\" stroke=\"#141414\" stroke-width=\"1.6\"/><path d=\"M12 16 H28 M20 16 V34 M12 24 H28\" stroke=\"#141414\" stroke-width=\"1.4\"/><path d=\"M14 9 L17 5 H25 L22 9 Z\" fill=\"#141414\"/><path d=\"M7 33 V20 C7 17 10 17 10 20 V33 M30 33 V20 C30 17 33 17 33 20 V33\" stroke=\"#141414\" stroke-width=\"2.4\" fill=\"none\"/><circle cx=\"8.5\" cy=\"14\" r=\"2.3\" fill=\"#141414\"/><circle cx=\"31.5\" cy=\"14\" r=\"2.3\" fill=\"#141414\"/><path d=\"M4 38 C12 42 28 42 36 38 V42 C28 46 12 46 4 42 Z\" fill=\"#141414\"/>"
+      },
+      {
+        "id": "label-line",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 20,
+        "y": 73,
+        "width": 38,
+        "height": 13,
+        "fill": "#141414"
+      },
+      {
+        "id": "label-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 77,
+        "width": 34,
+        "size": 5,
+        "text": "PRIVATE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "label-class",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 20,
+        "y": 88,
+        "width": 38,
+        "height": 26,
+        "fill": "#141414"
+      },
+      {
+        "id": "label-letter",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 92,
+        "width": 34,
+        "size": 18,
+        "text": "P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 34,
+        "width": 288,
+        "size": 77,
+        "text": "KD\ufffc482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 7,
+        "inline": {
+          "asset": "diamond",
+          "width": 9,
+          "height": 10.35,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

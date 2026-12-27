@@ -1,0 +1,93 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "to-standard",
+  "names": {
+    "en": "Tonga",
+    "zh": "汤加"
+  },
+  "country": "TO",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "\\CNNNNN",
+    "sample": "C24806",
+    "hint": {
+      "en": "Class letter (C = private car) + 1 to 5 digits",
+      "zh": "车辆类别字母（C = 私家车）+ 1 至 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tonga",
+    "http://www.worldlicenseplates.com/world/PA_TONG.html"
+  ],
+  "notes": "Wikipedia describes the older white on black plates of 372 x 134 mm. This is the black on white series since 2018, after a photograph; its size is estimated from the proportions, which match New Zealand blanks. Share Tech Mono with a stroke stands in for the dies with a slashed zero.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 127,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 127,
+        "fill": "#F8F8F8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 354.4,
+        "height": 121.4,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18.6,
+        "width": 328,
+        "size": 74,
+        "text": "C24806",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3,
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 102,
+        "width": 140,
+        "size": 14,
+        "text": "TONGA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 1.5
+      }
+    ]
+  }
+}

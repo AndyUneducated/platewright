@@ -1,0 +1,91 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-minimal-mono",
+  "names": {
+    "en": "Monos",
+    "zh": "极简黑白"
+  },
+  "country": "XF",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "0482",
+    "hint": {
+      "en": "4 digits",
+      "zh": "4 位数字"
+    }
+  },
+  "sources": [],
+  "notes": "As little as possible: one square, one circle, one line and four quiet digits.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "half",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 110,
+        "height": 110,
+        "fill": "#0A0A0A"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 35,
+        "y": 35,
+        "width": 40,
+        "height": 40,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 40,
+        "width": 300,
+        "size": 30,
+        "text": "0482",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#0A0A0A",
+        "letterSpacing": 26
+      },
+      {
+        "id": "line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 490,
+        "y": 20,
+        "width": 1,
+        "height": 70,
+        "fill": "#0A0A0A"
+      }
+    ]
+  }
+}

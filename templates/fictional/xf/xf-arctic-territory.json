@@ -1,0 +1,180 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-arctic-territory",
+  "names": {
+    "en": "Nordlys Research Territory",
+    "zh": "北极光科考领地"
+  },
+  "country": "XF",
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\N\\R\\T NNN",
+    "sample": "NRT 482",
+    "hint": {
+      "en": "NRT + 3 digits",
+      "zh": "NRT + 3 位数字"
+    }
+  },
+  "sources": [],
+  "notes": "Aurora over the ice, a polar bear on watch and a high-visibility band so that the plate is found in a whiteout.",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#0A1230"
+            },
+            {
+              "offset": 1.0,
+              "color": "#123055"
+            }
+          ]
+        }
+      },
+      {
+        "id": "aurora",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "viewBox": [
+          0,
+          0,
+          372,
+          134
+        ],
+        "markup": "<g fill=\"#FFFFFF\" fill-opacity=\"0.85\"><circle cx=\"10.4\" cy=\"22.4\" r=\"0.39\"/><circle cx=\"257.6\" cy=\"76.5\" r=\"0.50\"/><circle cx=\"348.6\" cy=\"79.0\" r=\"0.78\"/><circle cx=\"135.6\" cy=\"17.6\" r=\"0.37\"/><circle cx=\"73.2\" cy=\"16.3\" r=\"0.59\"/><circle cx=\"334.9\" cy=\"67.2\" r=\"0.51\"/><circle cx=\"242.9\" cy=\"64.0\" r=\"0.30\"/><circle cx=\"245.7\" cy=\"72.8\" r=\"0.68\"/><circle cx=\"279.1\" cy=\"38.2\" r=\"0.35\"/><circle cx=\"293.6\" cy=\"26.6\" r=\"0.69\"/><circle cx=\"361.5\" cy=\"31.7\" r=\"0.47\"/><circle cx=\"352.2\" cy=\"58.0\" r=\"0.34\"/><circle cx=\"47.3\" cy=\"12.1\" r=\"0.75\"/><circle cx=\"300.0\" cy=\"11.7\" r=\"0.70\"/><circle cx=\"364.7\" cy=\"52.6\" r=\"0.44\"/><circle cx=\"204.1\" cy=\"10.5\" r=\"0.26\"/><circle cx=\"361.2\" cy=\"52.0\" r=\"0.54\"/><circle cx=\"347.3\" cy=\"34.7\" r=\"0.73\"/><circle cx=\"307.3\" cy=\"16.9\" r=\"0.39\"/><circle cx=\"109.0\" cy=\"19.2\" r=\"0.57\"/><circle cx=\"96.5\" cy=\"33.5\" r=\"0.32\"/><circle cx=\"338.5\" cy=\"28.3\" r=\"0.50\"/><circle cx=\"217.0\" cy=\"72.3\" r=\"0.48\"/><circle cx=\"341.4\" cy=\"40.1\" r=\"0.54\"/><circle cx=\"194.7\" cy=\"1.5\" r=\"0.49\"/><circle cx=\"68.1\" cy=\"0.3\" r=\"0.69\"/><circle cx=\"64.1\" cy=\"37.9\" r=\"0.65\"/><circle cx=\"207.0\" cy=\"26.1\" r=\"0.54\"/><circle cx=\"206.6\" cy=\"62.7\" r=\"0.31\"/><circle cx=\"208.4\" cy=\"19.9\" r=\"0.40\"/><circle cx=\"287.3\" cy=\"40.6\" r=\"0.56\"/><circle cx=\"282.7\" cy=\"73.0\" r=\"0.49\"/><circle cx=\"227.9\" cy=\"40.4\" r=\"0.53\"/><circle cx=\"257.7\" cy=\"36.2\" r=\"0.54\"/><circle cx=\"177.8\" cy=\"75.3\" r=\"0.63\"/><circle cx=\"326.1\" cy=\"75.4\" r=\"0.39\"/><circle cx=\"208.1\" cy=\"75.5\" r=\"0.71\"/><circle cx=\"51.0\" cy=\"9.7\" r=\"0.49\"/><circle cx=\"27.0\" cy=\"19.3\" r=\"0.29\"/><circle cx=\"249.0\" cy=\"62.7\" r=\"0.74\"/><circle cx=\"57.5\" cy=\"57.3\" r=\"0.61\"/><circle cx=\"53.2\" cy=\"70.6\" r=\"0.78\"/><circle cx=\"81.7\" cy=\"76.2\" r=\"0.47\"/><circle cx=\"181.3\" cy=\"79.2\" r=\"0.71\"/><circle cx=\"60.1\" cy=\"34.5\" r=\"0.53\"/></g><defs><linearGradient id=\"au\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#4DF0B0\" stop-opacity=\".9\"/><stop offset=\".55\" stop-color=\"#35B8C9\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#8B5BE0\" stop-opacity=\"0\"/></linearGradient></defs><path d=\"M-6 70 C50 40 90 78 150 56 C210 34 260 74 378 40 V-6 C300 10 250 14 200 -6 H-6 Z\" fill=\"url(#au)\"/><path d=\"M-6 92 C60 66 120 96 190 76 C260 56 310 86 378 66 V20 C310 40 250 12 180 36 C110 56 60 30 -6 52 Z\" fill=\"url(#au)\" fill-opacity=\".7\"/><path d=\"M0 112 C40 102 90 110 140 106 C200 101 260 111 372 103 V134 H0 Z\" fill=\"#DCEBF5\"/><path d=\"M0 122 C80 114 150 124 230 118 C290 114 330 121 372 117 V134 H0 Z\" fill=\"#B8D3E6\"/>"
+      },
+      {
+        "id": "hi-vis",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 338,
+        "y": 0,
+        "width": 34,
+        "height": 134,
+        "fill": "#FF6A1F"
+      },
+      {
+        "id": "chevrons",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 338,
+        "y": 0,
+        "width": 34,
+        "height": 134,
+        "viewBox": [
+          0,
+          0,
+          34,
+          134
+        ],
+        "markup": "<path d=\"M0 3 L17 -14 L34 3 V13 L17 -4 L0 13 Z\" fill=\"#FFE1CF\"/><path d=\"M0 33 L17 16 L34 33 V43 L17 26 L0 43 Z\" fill=\"#FFE1CF\"/><path d=\"M0 63 L17 46 L34 63 V73 L17 56 L0 73 Z\" fill=\"#FFE1CF\"/><path d=\"M0 93 L17 76 L34 93 V103 L17 86 L0 103 Z\" fill=\"#FFE1CF\"/><path d=\"M0 123 L17 106 L34 123 V133 L17 116 L0 133 Z\" fill=\"#FFE1CF\"/>"
+      },
+      {
+        "id": "bear",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 71,
+        "width": 68,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          74,
+          45.7
+        ],
+        "markup": "<path d=\"M2 20 C6 10 16 7 28 9 C36 10 42 6 50 7 C52 4 55 4 56 7 C62 8 66 12 71 14 C72 17 69 19 65 19 C60 20 57 22 54 26 L56 41 H48 L45 29 C39 32 31 32 26 30 L27 41 H19 L17 30 C15 34 14 38 15 41 H7 C5 34 2 28 2 20 Z\" fill=\"#F2F8FC\"/><circle cx=\"60.5\" cy=\"12.5\" r=\"1.1\" fill=\"#0C1C33\"/><path d=\"M69 13.6 L72 14.4 L70 16.4 Z\" fill=\"#0C1C33\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 364.8,
+        "height": 126.8,
+        "radius": 8,
+        "stroke": "#E8F4FA",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 13,
+        "width": 312,
+        "size": 11,
+        "text": "NORDLYS RESEARCH TERRITORY",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#E8F4FA",
+        "letterSpacing": 2.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 36,
+        "width": 238,
+        "size": 62,
+        "text": "NRT 482",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3,
+        "stroke": "#0A1A36",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 116.5,
+        "width": 230,
+        "size": 8,
+        "text": "82° N · EXPEDITION VEHICLE",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#173A5E",
+        "letterSpacing": 2.2
+      }
+    ]
+  }
+}

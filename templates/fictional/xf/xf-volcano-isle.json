@@ -1,0 +1,156 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-volcano-isle",
+  "names": {
+    "en": "Isle of Emberoa",
+    "zh": "烬火岛"
+  },
+  "country": "XF",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\E\\M·NNN",
+    "sample": "EM·482",
+    "hint": {
+      "en": "EM + 3 digits",
+      "zh": "EM + 3 位数字"
+    }
+  },
+  "sources": [],
+  "notes": "An erupting cone lights the night sky, and the figures glow like cooling lava.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#2A1A2E"
+            },
+            {
+              "offset": 0.6,
+              "color": "#5A2430"
+            },
+            {
+              "offset": 1.0,
+              "color": "#8C2F2A"
+            }
+          ]
+        }
+      },
+      {
+        "id": "eruption",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "viewBox": [
+          0,
+          0,
+          305,
+          152
+        ],
+        "markup": "<defs><linearGradient id=\"lv\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFE27A\"/><stop offset=\".4\" stop-color=\"#FF8A2B\"/><stop offset=\"1\" stop-color=\"#D4261C\"/></linearGradient><radialGradient id=\"gl\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#FF8A2B\" stop-opacity=\".75\"/><stop offset=\"1\" stop-color=\"#FF8A2B\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"238\" cy=\"46\" r=\"62\" fill=\"url(#gl)\"/><g fill=\"#4B3540\"><circle cx=\"232\" cy=\"24\" r=\"13\"/><circle cx=\"246\" cy=\"14\" r=\"15\"/><circle cx=\"264\" cy=\"18\" r=\"12\"/><circle cx=\"280\" cy=\"10\" r=\"12\"/><circle cx=\"222\" cy=\"12\" r=\"9\"/></g><path d=\"M120 152 C160 128 196 84 218 48 H258 C274 84 290 110 312 126 V152 Z\" fill=\"#241419\"/><path d=\"M218 48 L226 53 L234 49 L242 54 L250 49 L258 48 C254 45 222 45 218 48 Z\" fill=\"#FFE27A\"/><path d=\"M230 50 C234 66 222 78 228 92 C234 106 214 116 210 136 L206 152 H222 C222 138 236 124 238 106 C240 92 234 80 240 66 L242 52 Z\" fill=\"url(#lv)\"/><path d=\"M250 50 C252 68 262 78 260 92 C258 104 272 112 276 130 L282 152 H290 C288 134 280 116 270 104 C268 90 262 66 256 49 Z\" fill=\"url(#lv)\"/><circle cx=\"212\" cy=\"32\" r=\"1.8\" fill=\"#FFC34D\"/><circle cx=\"204\" cy=\"42\" r=\"1.2\" fill=\"#FFC34D\"/><circle cx=\"268\" cy=\"36\" r=\"1.6\" fill=\"#FFC34D\"/><circle cx=\"276\" cy=\"46\" r=\"1.1\" fill=\"#FFC34D\"/><circle cx=\"226\" cy=\"34\" r=\"1.2\" fill=\"#FFC34D\"/><circle cx=\"254\" cy=\"32\" r=\"1.4\" fill=\"#FFC34D\"/><circle cx=\"198\" cy=\"28\" r=\"1\" fill=\"#FFC34D\"/><path d=\"M0 152 V138 C40 132 80 142 130 136 C190 130 250 144 305 136 V152 Z\" fill=\"#7A1C1A\"/><path d=\"M0 138 C40 132 80 142 130 136 C190 130 250 144 305 136\" stroke=\"#FF8A2B\" stroke-width=\"1.8\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 144,
+        "radius": 9,
+        "stroke": "#FFB45A",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 170,
+        "size": 14,
+        "text": "ISLE OF EMBEROA",
+        "font": "oswald",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFD9A0",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 50,
+        "width": 192,
+        "size": 56,
+        "text": "EM·482",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFF4D2"
+            },
+            {
+              "offset": 0.55,
+              "color": "#FFD27A"
+            },
+            {
+              "offset": 1.0,
+              "color": "#FF9A3C"
+            }
+          ]
+        },
+        "letterSpacing": 5,
+        "stroke": "#2A1218",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 122,
+        "width": 170,
+        "size": 8.5,
+        "text": "BORN OF FIRE",
+        "font": "oswald",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFD9A0",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

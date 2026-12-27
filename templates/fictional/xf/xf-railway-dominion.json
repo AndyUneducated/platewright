@@ -1,0 +1,214 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-railway-dominion",
+  "names": {
+    "en": "Ironvale Railway Dominion",
+    "zh": "铁谷铁道自治领"
+  },
+  "country": "XF",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\No NNNN",
+    "sample": "No 4826",
+    "hint": {
+      "en": "No + 4 digits",
+      "zh": "No + 4 位数字"
+    }
+  },
+  "sources": [],
+  "notes": "A brass-rimmed works plate in locomotive green, with engine, cogs and rivets.",
+  "design": {
+    "plate": {
+      "width": 380,
+      "height": 150,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#1F5A40"
+            },
+            {
+              "offset": 1.0,
+              "color": "#143828"
+            }
+          ]
+        }
+      },
+      {
+        "id": "brass-rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 372,
+        "height": 142,
+        "radius": 6,
+        "stroke": "#D1A54C",
+        "strokeWidth": 6
+      },
+      {
+        "id": "inner-rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 13,
+        "width": 354,
+        "height": 124,
+        "radius": 3,
+        "stroke": "#D1A54C",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "steam",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 16,
+        "width": 130,
+        "height": 60,
+        "viewBox": [
+          0,
+          0,
+          130,
+          60
+        ],
+        "markup": "<g fill=\"#DDE7DF\" fill-opacity=\".22\"><circle cx=\"112\" cy=\"40\" r=\"8\"/><circle cx=\"100\" cy=\"28\" r=\"11\"/><circle cx=\"80\" cy=\"20\" r=\"13\"/><circle cx=\"56\" cy=\"16\" r=\"12\"/><circle cx=\"34\" cy=\"14\" r=\"9\"/></g>"
+      },
+      {
+        "id": "engine",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 22,
+        "y": 58,
+        "width": 124,
+        "height": 58,
+        "viewBox": [
+          0,
+          0,
+          124,
+          58
+        ],
+        "markup": "<g fill=\"#E3BE68\"><path d=\"M8 34 H20 V14 H16 V9 H44 V14 H40 V22 H78 V13 C78 10 86 10 86 13 V22 H96 V9 L92 4 H108 L104 9 V22 H110 C114 26 114 38 110 42 H8 Z\"/><path d=\"M110 42 L124 52 H108 V42 Z\"/><path d=\"M4 42 H112 V46 H4 Z\"/></g><path d=\"M24 17 H36 V28 H24 Z\" fill=\"#143828\"/><path d=\"M52 22 V42 M66 22 V42 M90 22 V42\" stroke=\"#143828\" stroke-width=\"1.4\"/><circle cx=\"26\" cy=\"48\" r=\"10\" fill=\"#143828\" stroke=\"#E3BE68\" stroke-width=\"2.6\"/><circle cx=\"26\" cy=\"48\" r=\"2\" fill=\"#E3BE68\"/><path d=\"M16 48H36M26 38V58\" stroke=\"#E3BE68\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"48\" r=\"10\" fill=\"#143828\" stroke=\"#E3BE68\" stroke-width=\"2.6\"/><circle cx=\"50\" cy=\"48\" r=\"2\" fill=\"#E3BE68\"/><path d=\"M40 48H60M50 38V58\" stroke=\"#E3BE68\" stroke-width=\"1\"/><circle cx=\"74\" cy=\"48\" r=\"10\" fill=\"#143828\" stroke=\"#E3BE68\" stroke-width=\"2.6\"/><circle cx=\"74\" cy=\"48\" r=\"2\" fill=\"#E3BE68\"/><path d=\"M64 48H84M74 38V58\" stroke=\"#E3BE68\" stroke-width=\"1\"/><circle cx=\"97\" cy=\"51.5\" r=\"6.5\" fill=\"#143828\" stroke=\"#E3BE68\" stroke-width=\"2.6\"/><circle cx=\"97\" cy=\"51.5\" r=\"2\" fill=\"#E3BE68\"/><path d=\"M90.5 51.5H103.5M97 45.0V58\" stroke=\"#E3BE68\" stroke-width=\"1\"/><path d=\"M26 50 H74\" stroke=\"#F6E3A6\" stroke-width=\"2.6\"/>"
+      },
+      {
+        "id": "cogs",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 328,
+        "y": 22,
+        "width": 30,
+        "height": 30,
+        "viewBox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "markup": "<path fill-rule=\"evenodd\" d=\"M20.9 15.5L22.9 15.9L22.9 18.1L20.9 18.5L20.5 20.1L22.0 21.5L20.9 23.5L19.0 22.7L17.7 24.0L18.5 25.9L16.5 27.0L15.1 25.5L13.5 25.9L13.1 27.9L10.9 27.9L10.5 25.9L8.9 25.5L7.5 27.0L5.5 25.9L6.3 24.0L5.0 22.7L3.1 23.5L2.0 21.5L3.5 20.1L3.1 18.5L1.1 18.1L1.1 15.9L3.1 15.5L3.5 13.9L2.0 12.5L3.1 10.5L5.0 11.3L6.3 10.0L5.5 8.1L7.5 7.0L8.9 8.5L10.5 8.1L10.9 6.1L13.1 6.1L13.5 8.1L15.1 8.5L16.5 7.0L18.5 8.1L17.7 10.0L19.0 11.3L20.9 10.5L22.0 12.5L20.5 13.9Z M8.2 17a3.8 3.8 0 1 0 7.7 0a3.8 3.8 0 1 0 -7.7 0Z\" fill=\"#D1A54C\"/><path fill-rule=\"evenodd\" d=\"M28.9 5.9L30.0 6.1L30.0 7.9L28.9 8.1L28.5 9.3L29.0 10.3L27.8 11.5L26.8 11.0L25.6 11.4L25.4 12.5L23.6 12.5L23.4 11.4L22.2 11.0L21.2 11.5L20.0 10.3L20.5 9.3L20.1 8.1L19.0 7.9L19.0 6.1L20.1 5.9L20.5 4.7L20.0 3.7L21.2 2.5L22.2 3.0L23.4 2.6L23.6 1.5L25.4 1.5L25.6 2.6L26.8 3.0L27.8 2.5L29.0 3.7L28.5 4.7Z M22.5 7a2.0 2.0 0 1 0 3.9 0a2.0 2.0 0 1 0 -3.9 0Z\" fill=\"#D1A54C\"/>"
+      },
+      {
+        "id": "rivets",
+        "role": "bolt",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          380,
+          150
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"3.2\" fill=\"#C79B45\"/><circle cx=\"19.2\" cy=\"19.1\" r=\"1.3\" fill=\"#F7E6AE\"/><circle cx=\"360\" cy=\"20\" r=\"3.2\" fill=\"#C79B45\"/><circle cx=\"359.2\" cy=\"19.1\" r=\"1.3\" fill=\"#F7E6AE\"/><circle cx=\"20\" cy=\"130\" r=\"3.2\" fill=\"#C79B45\"/><circle cx=\"19.2\" cy=\"129.1\" r=\"1.3\" fill=\"#F7E6AE\"/><circle cx=\"360\" cy=\"130\" r=\"3.2\" fill=\"#C79B45\"/><circle cx=\"359.2\" cy=\"129.1\" r=\"1.3\" fill=\"#F7E6AE\"/>"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 24,
+        "width": 172,
+        "size": 12,
+        "text": "IRONVALE RAILWAY",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0D58C",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 56,
+        "width": 206,
+        "size": 42,
+        "text": "No 4826",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F3D98C"
+            },
+            {
+              "offset": 0.5,
+              "color": "#B98A34"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E9CB78"
+            }
+          ]
+        },
+        "letterSpacing": 1
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 121,
+        "width": 300,
+        "size": 8.5,
+        "text": "BY STEAM AND TIMETABLE · DOMINION WORKS",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0D58C",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

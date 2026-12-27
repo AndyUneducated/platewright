@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nc-standard",
+  "names": {
+    "en": "New Caledonia",
+    "zh": "新喀里多尼亚"
+  },
+  "country": "NC",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "NNN NNN \\N\\C",
+    "sample": "448 260 NC",
+    "hint": {
+      "en": "Up to 6 digits + NC",
+      "zh": "最多 6 位数字 + NC"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Caledonia",
+    "http://www.worldlicenseplates.com/world/PA_CALE.html"
+  ],
+  "notes": "New Caledonia keeps its own numbering, not the French AB-123-CD one. Wikipedia calls the plates white on black; photographs show that high numbers are black on white, which is used here. Barlow Condensed stands in for the French dies, and the character height is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F7F7F5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 514.8,
+        "height": 104.8,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 17.5,
+        "width": 460,
+        "size": 75,
+        "text": "448 260 NC",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 7
+      }
+    ]
+  }
+}

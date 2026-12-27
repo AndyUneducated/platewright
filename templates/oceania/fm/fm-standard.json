@@ -1,0 +1,250 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fm-standard",
+  "names": {
+    "en": "Micronesia · Pohnpei",
+    "zh": "密克罗尼西亚 · 波纳佩州"
+  },
+  "country": "FM",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "P NNNN",
+    "sample": "P 2486",
+    "hint": {
+      "en": "P + 4 digits",
+      "zh": "P + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "\\P",
+        "sample": "P",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2486"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Federated_States_of_Micronesia",
+    "http://www.worldlicenseplates.com/world/PA_MICR.html",
+    "http://www.worldlicenseplates.com/world/PA_MPHN.html"
+  ],
+  "notes": "Each of the four states issues its own plates; this is Pohnpei, the seat of the federal capital, after a small photograph of a 2013 plate. The scene (basalt rock, palms and lagoon) is an original simplified drawing. PV stands for private vehicle. Barlow Condensed stands in for the dies, Overpass for the legends.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F8FAFD"
+            },
+            {
+              "offset": 0.7,
+              "color": "#E9F2FA"
+            },
+            {
+              "offset": 1,
+              "color": "#CFE4F3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 8,
+        "y": 42,
+        "width": 69,
+        "height": 74.3,
+        "viewBox": [
+          0,
+          0,
+          78,
+          84
+        ],
+        "markup": "<path d=\"M0 78 C12 74 22 76 34 72 C48 68 60 72 78 74 V84 H0 Z\" fill=\"#A9CDE8\"/><path d=\"M8 74 C10 58 8 44 14 34 C18 28 24 30 26 38 C29 50 32 62 40 72 Z\" fill=\"#5C86C4\"/><path d=\"M14 34 C12 46 16 60 20 73 M20 34 C22 48 26 60 32 72\" stroke=\"#24408F\" stroke-width=\"1\" fill=\"none\"/><path d=\"M46 74 C47 58 45 46 50 34 M58 75 C58 62 60 54 64 46\" stroke=\"#24408F\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M50 34 C45 27 38 29 35 35 C41 32 46 33 50 34 C45 35 41 40 41 46 C45 39 48 37 50 34 C50 27 56 22 62 25 C57 27 53 30 50 34 C56 31 62 34 63 41 C59 36 55 35 50 34 Z M64 46 C60 41 55 42 53 47 C57 45 61 45 64 46 C60 47 58 51 58 55 C61 50 63 48 64 46 C65 41 70 38 75 41 C70 42 67 43 64 46 C69 45 73 48 73 53 C70 49 67 47 64 46 Z\" fill=\"#24408F\"/><path d=\"M0 80 C14 77 30 81 44 78 C58 76 68 80 78 78\" stroke=\"#FFFFFF\" stroke-width=\"1.4\" fill=\"none\"/>"
+      },
+      {
+        "id": "strip",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 116,
+        "width": 305,
+        "height": 36,
+        "fill": "#7DBFDD"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 297,
+        "height": 144,
+        "radius": 9,
+        "stroke": "#24408F",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "greeting",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 14,
+        "width": 137,
+        "size": 14,
+        "text": "KASELEHLIE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24408F",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 52,
+        "width": 20,
+        "size": 40,
+        "text": "P",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24408F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 38,
+        "width": 184,
+        "size": 72,
+        "text": "2486",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24408F",
+        "letterSpacing": 7
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 123.5,
+        "width": 158,
+        "size": 13.5,
+        "text": "STATE OF POHNPEI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F8FAFD",
+        "letterSpacing": 0.6,
+        "stroke": "#24408F",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "class-code",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 240,
+        "y": 124,
+        "width": 46,
+        "size": 13,
+        "text": "PV",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24408F"
+      },
+      {
+        "id": "year-label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 16,
+        "y": 121,
+        "width": 42,
+        "height": 19,
+        "fill": "#8E2B22",
+        "radius": 1.5
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 125.5,
+        "width": 38,
+        "size": 10,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 65.0,
+        "y": 6.8,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 226.0,
+        "y": 6.8,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}
