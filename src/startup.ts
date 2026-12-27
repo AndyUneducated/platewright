@@ -45,7 +45,13 @@ async function replaceDamagedDraft(draft: unknown) {
   toast(t("app.draftDamaged"), { kind: "error" });
 }
 
+/** Opens the draft, or the default plate, and then checks everything that is stored. */
 export async function openStored() {
+  await openAndCheck();
+  performance.mark("storage-checked"); // lets the end-to-end tests know, without guessing a time
+}
+
+async function openAndCheck() {
   const [draft] = await Promise.all([loadDraft().catch(() => undefined), useLibrary.getState().load().catch(() => {})]);
   autosave();
   const stored = (draft as { design?: unknown } | null | undefined)?.design;

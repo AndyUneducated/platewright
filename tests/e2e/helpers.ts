@@ -112,3 +112,10 @@ export async function importFile(page: Page, file: string | { name: string; cont
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByRole("button", { name: "Import a file" }).click()]);
   await chooser.setFiles(typeof file === "string" ? file : { name: file.name, mimeType: "application/octet-stream", buffer: Buffer.from(file.content) });
 }
+
+/** The text of the plate's main layer in the stored draft: tells when the autosave has caught up. */
+export const draftText = async (page: Page) =>
+  ((await store(page, "draft")) as { design: Design } | undefined)?.design.layers.flatMap((l) => (l.role === "serial" && l.type === "text" ? [l.text] : []))[0];
+
+/** Waits until the app has checked everything in storage, see src/startup.ts. */
+export const storageChecked = (page: Page) => page.waitForFunction(() => performance.getEntriesByName("storage-checked").length > 0);

@@ -3,7 +3,7 @@ import { inflateSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import type { Design } from "../../src/model/types";
-import { choose, drag, exported, isPhone, open, panel, save, serial, view } from "./helpers";
+import { choose, drag, draftText, exported, isPhone, open, panel, save, serial, store, view } from "./helpers";
 
 test("loads, uses a template and edits its text", async ({ page }) => {
   const problems = await open(page);
@@ -80,7 +80,7 @@ test("saves, survives a reload and shows up in Saved", async ({ page }) => {
   await serial(page).evaluate(() => {}); // the field is still mounted
   await panel(page, "Text");
   await serial(page).fill("DRAFT");
-  await page.waitForTimeout(500);
+  await expect.poll(() => draftText(page)).toBe("DRAFT");
   await page.reload();
   await panel(page, "Text");
   await expect(serial(page)).toHaveValue("DRAFT");
@@ -152,7 +152,8 @@ test("an exported file opens again as the same design, also on a clean device", 
   await serial(page).fill("ABC1D23");
   await panel(page, "Export");
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-button").click()]);
-  expect(file.suggestedFilename()).toBe("Brazil Mercosur.plate.svg");
+  // WebKit on Linux turns the space of the name it is given into an underscore.
+  expect(file.suggestedFilename()).toMatch(/^Brazil[ _]Mercosur\.plate\.svg$/);
   const text = await readFile(await file.path(), "utf8");
   const original = JSON.parse(extractDesignJson(text) as string) as Design;
 
@@ -238,7 +239,7 @@ test("switches theme and language and remembers both", async ({ page }) => {
   await expect(html).toHaveAttribute("data-theme", "blue");
   await page.getByRole("button", { name: "Switch language" }).click();
   await expect(page.getByRole("link", { name: "模板" })).toBeVisible();
-  await page.waitForTimeout(200);
+  await expect.poll(() => store(page, "settings")).toEqual({ theme: "blue", language: "zh" });
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "blue");
   await expect(html).toHaveAttribute("lang", "zh-CN");
@@ -278,6 +279,12 @@ test("nothing overflows sideways", async ({ page }) => {
     await view(page, name);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
+  // Letters as wide as those of common Linux systems, on a narrow phone, with a number next to "Saved".
+  await view(page, "Design");
+  await save(page);
+  await page.addStyleTag({ content: ":root { --font: Verdana, 'DejaVu Sans', sans-serif !important; }" });
+  if (isPhone(page)) await page.setViewportSize({ width: 360, height: 640 });
+  expect(await page.locator(".top").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test.describe("computer only", () => {

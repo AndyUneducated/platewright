@@ -110,7 +110,7 @@ One function, `renderDesign(design, options) => SVG string`, in `src/render/`. I
 
 **Thumbnails of built-in templates are drawn at build time**, by the same function running in Node, as `thumbs/<template id>.svg` (`templateThumbs` in `vite-plugins.ts`, `scripts/lib/thumbs.ts`). A tile shows that file as an ordinary lazy image, so the browser of 800 templates needs no template file, no font and no text engine. The development server draws the same paths on request. A template that cannot be drawn gets a build warning and no file; validation, which CI runs before the build, is the gate. When a picture is missing, and for personal templates and saved designs, the page draws the thumbnail itself.
 
-Tiles and country sections use `content-visibility: auto`, so what is outside the window costs no layout or paint. WebKit is left out: there it can freeze the page for seconds while the list is first laid out.
+Tiles and country sections use `content-visibility: auto`, so what is outside the window costs no layout or paint. Only Chromium and Firefox get it: in WebKit, on Linux as well as on Apple systems, it can freeze the page for seconds while the list is first laid out.
 
 ## 5. Text and fonts
 
@@ -229,7 +229,7 @@ Other
 Testing is continuous, not a final step. A milestone is not done until all of this passes.
 - **Unit (Vitest)**: model operations and undo; render output for fixed designs; text shaping; sanitiser (hostile markup is stripped); export SVG is well-formed and round-trips through import with an identical design; PNG has the right pixel size and `pHYs`; collection export and import; serial pattern sampling; i18n key parity.
 - **Templates**: `npm run validate` over every file, run as a test too. Every template renders without error.
-- **End to end (Playwright)**, in Chromium (computer and phone), Firefox (computer) and WebKit (computer and iPhone): load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language; recover from damaged storage; refuse files and pictures that are too large; open a sample of 64 templates from every continent. The tests lower the canvas limit through the global `__platewrightMaxCanvasArea`, which nothing in the interface sets.
+- **End to end (Playwright)**, in Chromium (computer and phone), Firefox (computer) and WebKit (computer and iPhone): load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language; recover from damaged storage; refuse files and pictures that are too large; open a sample of 64 templates from every continent. The tests lower the canvas limit through the global `__platewrightMaxCanvasArea`, which nothing in the interface sets, and wait for the performance mark `storage-checked`, which says that the check of what is stored is over.
 - **CI**: typecheck, lint, unit, validate, build and end-to-end run on every push. The browsers share the end-to-end tests in parallel jobs, each testing the one build that is then deployed. Deployment happens only when they pass.
 - After each deploy, the live site is opened and checked.
 

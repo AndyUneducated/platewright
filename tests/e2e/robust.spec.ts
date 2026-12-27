@@ -1,13 +1,13 @@
 /** Slow networks, damaged storage, odd files, small devices, and scripts other than Latin. */
 
 import { readFileSync } from "node:fs";
-import { open as openFile, readFile } from "node:fs/promises";
+import { open as openFile, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import { matchesPattern } from "../../src/model/serial";
 import type { Design, Template } from "../../src/model/types";
-import { choose, exported, importFile, isPhone, open, panel, save, serial, standIns, store, storedKeys, view } from "./helpers";
+import { choose, draftText, exported, importFile, isPhone, open, panel, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
 
 const ARABIC = /\p{Script=Arabic}/u;
 /** What the plate of a first visit says. */
@@ -17,10 +17,10 @@ async function defaultText(page: Page) {
 }
 const readTemplate = (file: string) => JSON.parse(readFileSync(path.join(import.meta.dirname, "../../templates", file), "utf8")) as Template;
 
-/** Replaces what is stored and reloads. Waits first, so that the app's own autosave is over. */
-async function reloadWith(page: Page, key: string, value: unknown) {
-  await page.waitForTimeout(500);
-  await store(page, key, value);
+/** Replaces the draft and reloads. Waits until `text` is saved, so that no autosave can follow. */
+async function reloadWithDraft(page: Page, text: string, design: unknown) {
+  await expect.poll(() => draftText(page)).toBe(text);
+  await store(page, "draft", { design });
   await page.reload();
 }
 
@@ -46,23 +46,30 @@ test.describe("thumbnails", () => {
   });
 });
 
+test("off-screen tiles are skipped, but not in WebKit, which freezes on that", async ({ page, browserName }) => {
+  await open(page);
+  const tile = page.locator(".tile-wrap").first();
+  expect(await tile.evaluate((e) => getComputedStyle(e).getPropertyValue("content-visibility"))).toBe(browserName === "webkit" ? "visible" : "auto");
+});
+
 test("the last template chosen wins, even when an earlier one arrives later", async ({ page }) => {
   await open(page);
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
-  let delivered = false;
+  let file = "";
   await page.route(/\/assets\/es-standard-[^/]+\.js/, async (route) => {
     await held;
     await route.continue();
-    delivered = true;
+    file = route.request().url();
   });
   await choose(page, "es-standard");
   await choose(page, "nl-standard");
   const chosen = page.getByTestId("template-nl-standard");
   await expect(chosen).toHaveClass(/\bon\b/);
   release();
-  await expect.poll(() => delivered).toBe(true);
-  await page.waitForTimeout(400);
+  await expect.poll(() => file).toBeTruthy();
+  // The same module as the app's own import, so when this one is there, the app has it too.
+  await page.evaluate((url) => import(url).then(() => new Promise(requestAnimationFrame)), file);
   await expect(chosen).toHaveClass(/\bon\b/);
   await expect(page.getByTestId("template-es-standard")).not.toHaveClass(/\bon\b/);
 });
@@ -77,18 +84,18 @@ test.describe("damaged storage", () => {
       const text = await defaultText(page);
       await serial(page).fill("BROKEN");
       const design = damage(await exported(page));
-      await reloadWith(page, "draft", { design });
+      await reloadWithDraft(page, "BROKEN", design);
       await expect(page.getByText("is damaged and could not be opened")).toBeVisible();
       await panel(page, "Text");
       await expect(serial(page)).toHaveValue(text);
       const key = (await storedKeys(page)).find((k) => k.startsWith("damaged-draft:"));
       expect(await store(page, key as string)).toEqual({ design });
       // The next visit is an ordinary one.
-      await page.waitForTimeout(500);
+      await expect.poll(() => draftText(page)).toBe(text);
       await page.reload();
       await panel(page, "Text");
       await expect(serial(page)).toHaveValue(text);
-      await page.waitForTimeout(1000);
+      await storageChecked(page);
       await expect(page.getByText("is damaged and could not be opened")).toHaveCount(0);
     });
   }
@@ -104,12 +111,10 @@ test.describe("damaged storage", () => {
     });
     await page.goto("./");
     const text = await defaultText(page);
-    // The first plate is not an edit, so nothing is stored until there is one.
-    await serial(page).fill("EDITED");
-    await expect.poll(() => store(page, "draft")).toBeTruthy();
+    await expect.poll(() => draftText(page)).toBe(text);
     const { design } = (await store(page, "draft")) as { design: Design };
     const crash = { ...design, layers: design.layers.map((l) => (l.role === "serial" ? { ...l, text: "CRASH" } : l)) };
-    await reloadWith(page, "draft", { design: crash });
+    await reloadWithDraft(page, text, crash);
     await expect(page.getByText("Something went wrong")).toBeVisible();
     await page.getByRole("button", { name: "Reload" }).click();
     await expect(page.getByText("Something went wrong")).toBeVisible();
@@ -123,7 +128,8 @@ test.describe("damaged storage", () => {
     await open(page);
     await save(page);
     await store(page, "design:broken", { format: "platewright-design", version: 1, id: "broken" });
-    await reloadWith(page, "template:broken", "nonsense");
+    await store(page, "template:broken", "nonsense");
+    await page.reload();
     await expect(page.getByText("2 saved items are damaged")).toBeVisible();
     await view(page, "Saved");
     await expect(page.getByTestId("saved-card")).toHaveCount(1);
@@ -147,9 +153,13 @@ test.describe("importing", () => {
     const handle = await openFile(file, "w");
     await handle.truncate(201e6); // takes no room on disk
     await handle.close();
-    await open(page);
-    await importFile(page, file);
-    await expect(page.getByText("too large to import: 201 MB. The limit is 200 MB.")).toBeVisible();
+    try {
+      await open(page);
+      await importFile(page, file);
+      await expect(page.getByText("too large to import: 201 MB. The limit is 200 MB.")).toBeVisible();
+    } finally {
+      await rm(file); // CI uploads this folder when a test fails
+    }
   });
 });
 
@@ -259,6 +269,7 @@ test("a plain SVG holds only the drawing, an editable one opens again", async ({
   await panel(page, "Text");
   await serial(page).fill("OTHER");
   await importFile(page, { name: editable.name, content: editable.text });
+  await expect(page.getByText(/^Opened /)).toBeVisible();
   await panel(page, "Text");
   await expect(serial(page)).toHaveValue("ROUND 1");
   await panel(page, "Export");

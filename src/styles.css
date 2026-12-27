@@ -69,10 +69,11 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
  */
 .tile-wrap, .country { --halo: 4px; padding: var(--halo); margin: calc(-1 * var(--halo)); }
 /*
- * Not in WebKit (the only engine with this font keyword): there, measuring anything while hundreds
- * of such boxes are first laid out can block the page for seconds. Seen in WebKit 27.2.
+ * Only in Firefox and Chromium, named by a property that each has alone. In WebKit, on every
+ * system, measuring anything while hundreds of such boxes are first laid out can block the page
+ * for seconds. Seen in WebKit 27.2. An engine that is not named here merely does more work.
  */
-@supports not (font: -apple-system-body) {
+@supports (-moz-orient: inline) or (-webkit-app-region: drag) {
   .tile-wrap, .country { content-visibility: auto; }
 }
 .tile-wrap { position: relative; min-width: 0; contain-intrinsic-size: auto 134px auto 109px; }
@@ -273,7 +274,9 @@ dialog input { width: 100%; padding: 9px 11px; }
   .top { gap: 6px; padding: 0 9px; }
   .logo span, .top > .ghost, .top-export, .top > .themes, .crumb, .zoom, .tool-only-d, .tool-text, .dim.h, .font-note { display: none; }
   .logo { min-height: 44px; padding: 0 3px; }
-  .top nav a { padding: 3px 9px 0; }
+  /* The links share what the text leaves of the row, so a wider system font does not push the buttons out. */
+  .top nav { flex: 0 1 236px; }
+  .top nav a { flex: 1 1 auto; justify-content: center; padding: 3px 2px 0; }
   .theme-menu { display: block; }
   .icon { min-width: 44px; height: 44px; border-color: transparent; }
   .pop button { width: 44px; height: 44px; }
@@ -339,7 +342,7 @@ dialog input { width: 100%; padding: 9px 11px; }
   .toasts { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
-  .top nav a { padding: 3px 6px 0; font-size: 13px; }
+  .top nav a { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
