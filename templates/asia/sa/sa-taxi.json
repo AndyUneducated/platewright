@@ -11,16 +11,17 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "",
-    "sample": "7653 TNJ ٧٦٥٣ ح ن ط",
+    "pattern": "NNNN LLL",
+    "sample": "7653 TNJ",
+    "letters": "ABDEGHJKLNRSTUVXZ",
     "hint": {
-      "en": "4 digits; the 3 letters and the Arabic lines are separate fields",
-      "zh": "4 位数字；3 个字母和阿拉伯文各为单独字段"
+      "en": "4 digits + 3 letters, repeated in Arabic",
+      "zh": "4 位数字 + 3 位字母，并以阿拉伯文重复"
     },
     "segments": [
       {
         "layer": "serial",
-        "pattern": "",
+        "pattern": "NNNN",
         "sample": "7653",
         "label": {
           "en": "Number",
@@ -29,7 +30,7 @@
       },
       {
         "layer": "letters",
-        "pattern": "",
+        "pattern": "LLL",
         "sample": "TNJ",
         "label": {
           "en": "Letters",
@@ -40,6 +41,10 @@
         "layer": "digits-ar",
         "pattern": "",
         "sample": "٧٦٥٣",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab"
+        },
         "label": {
           "en": "Arabic digits",
           "zh": "阿拉伯文数字"
@@ -49,6 +54,30 @@
         "layer": "letters-ar",
         "pattern": "",
         "sample": "ح ن ط",
+        "mirror": {
+          "of": "letters",
+          "letters": {
+            "A": "ا",
+            "B": "ب",
+            "J": "ح",
+            "D": "د",
+            "R": "ر",
+            "S": "س",
+            "X": "ص",
+            "T": "ط",
+            "E": "ع",
+            "G": "ق",
+            "K": "ك",
+            "L": "ل",
+            "Z": "م",
+            "N": "ن",
+            "H": "هـ",
+            "U": "و",
+            "V": "ى"
+          },
+          "reverse": true,
+          "separator": " "
+        },
         "label": {
           "en": "Arabic letters",
           "zh": "阿拉伯文字母"
@@ -61,7 +90,7 @@
     "https://olavsplates.com/saudi_arabia.html",
     "https://www.matriculasdelmundo.com/en/saudi-arabia.html"
   ],
-  "notes": "Standard Saudi size, 335 x 155 mm; another source gives 305 x 153. The strip colour and the symbol at its foot show the vehicle class. The Arabic letters stand above their Latin equivalents and read from right to left. Gidole with a stroke stands in for the DIN-style dies. Proportions follow photographs: the Latin letters are lower than the digits. Noto Sans Arabic stands in for the Arabic lettering, whose zero is a lozenge. The palm and swords are an original simplified drawing, the hologram is a plain grey block, and shades are estimated. The number is written in two scripts, so there is no Random button: change both by hand.",
+  "notes": "Standard Saudi size, 335 x 155 mm; another source gives 305 x 153. The strip colour and the symbol at its foot show the vehicle class. The Arabic letters stand above their Latin equivalents and read from right to left. Gidole with a stroke stands in for the DIN-style dies. Proportions follow photographs: the Latin letters are lower than the digits. Noto Sans Arabic stands in for the Arabic lettering, whose zero is a lozenge. The palm and swords are an original simplified drawing, the hologram is a plain grey block, and shades are estimated. The Arabic lines follow the Latin ones, by the letter table of the first source.",
   "verified": "2026-12-27",
   "design": {
     "plate": {

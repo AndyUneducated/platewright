@@ -2,13 +2,14 @@
 
 import { useT } from "../i18n";
 import { FONT_IDS, FONTS } from "../fonts/registry";
-import { duplicateLayer, removeLayer, reorderLayer, updateLayer, type LayerPatch } from "../model/ops";
+import { duplicateLayer, editText, removeLayer, reorderLayer, updateLayer, type LayerPatch } from "../model/ops";
 import type { Design, InlineSymbol, Layer, TextLayer } from "../model/types";
 import { assets } from "../services";
 import { useEditor } from "../state/editor";
 import { ColorField, HexInput, NumberField, PaintField, Row, Section, Segmented, SWATCHES, Toggle } from "./fields";
 import { layerLabel } from "./labels";
 import { FeaturesField, LayerTextInput, SymbolHint } from "./TextInput";
+import { useTemplateMeta } from "./useTemplate";
 
 export function deleteSelected() {
   const { selectedId, apply, history } = useEditor.getState();
@@ -43,6 +44,8 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
   const index = design.layers.findIndex((l) => l.id === layer.id);
   const isBase = layer.role === "base";
   const set = (patch: LayerPatch, key?: string) => apply((d) => updateLayer(d, layer.id, patch), key && `${layer.id}:${key}`);
+  const serial = useTemplateMeta(design)?.serial;
+  const setContent = (text: string) => apply((d) => editText(d, layer.id, text, serial), `${layer.id}:text`);
   const reorder = (to: number) => apply((d) => reorderLayer(d, layer.id, to));
   // The base stays at the bottom, so nothing goes below it.
   const lowest = design.layers[0]?.role === "base" ? 1 : 0;
@@ -56,8 +59,8 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
 
       {layer.type === "text" ? (
         <Section tab="layer" title={t("layer.content")}>
-          <LayerTextInput id="layer-text" className="big" label={t("layer.content")} maxLength={500} layer={layer} onChange={(text) => set({ text }, "text")} />
-          <SymbolHint layer={layer} onChange={(text) => set({ text }, "text")} />
+          <LayerTextInput id="layer-text" className="big" label={t("layer.content")} maxLength={500} layer={layer} onChange={setContent} />
+          <SymbolHint layer={layer} onChange={setContent} />
           <Row label={t("layer.font")}><FontSelect value={layer.font} onChange={(font) => set({ font })} /></Row>
           <Row label={t("layer.align")}>
             <Segmented

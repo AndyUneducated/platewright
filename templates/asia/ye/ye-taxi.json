@@ -10,8 +10,8 @@
   "category": "commercial",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "",
-    "sample": "1 12345 ١ ١٢٣٤٥",
+    "pattern": "N NNNNN",
+    "sample": "1 12345",
     "hint": {
       "en": "1 to 6 digits; the governorate code is a separate field",
       "zh": "1 至 6 位数字；省份代码为单独字段"
@@ -19,8 +19,9 @@
     "segments": [
       {
         "layer": "governorate",
-        "pattern": "",
+        "pattern": "N",
         "sample": "1",
+        "digits": "123456789",
         "label": {
           "en": "Code",
           "zh": "代码"
@@ -28,7 +29,7 @@
       },
       {
         "layer": "serial",
-        "pattern": "",
+        "pattern": "NNNNN",
         "sample": "12345",
         "label": {
           "en": "Number",
@@ -39,6 +40,10 @@
         "layer": "governorate-ar",
         "pattern": "",
         "sample": "١",
+        "mirror": {
+          "of": "governorate",
+          "numerals": "arab"
+        },
         "label": {
           "en": "Arabic code",
           "zh": "阿拉伯文代码"
@@ -48,6 +53,10 @@
         "layer": "digits-ar",
         "pattern": "",
         "sample": "١٢٣٤٥",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab"
+        },
         "label": {
           "en": "Arabic digits",
           "zh": "阿拉伯文数字"
@@ -59,7 +68,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Yemen",
     "https://matriculasdelmundo.com/en/yemen.html"
   ],
-  "notes": "National design: class at the top, governorate code on the left, number on the right in both numeral systems. The size is not documented: 335 x 170 mm, the size of the two-line Aden plate, is assumed. Overpass and Noto Sans Arabic stand in for FE-Schrift and the square Kufic lettering. The number is written in two scripts, so there is no Random button: change both by hand.",
+  "notes": "National design: class at the top, governorate code on the left, number on the right in both numeral systems. The size is not documented: 335 x 170 mm, the size of the two-line Aden plate, is assumed. Overpass and Noto Sans Arabic stand in for FE-Schrift and the square Kufic lettering. The Arabic digits follow the Western ones. Governorate codes run from 1 to 22; Random uses 1 to 9.",
   "design": {
     "plate": {
       "width": 335,

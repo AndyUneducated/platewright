@@ -39,6 +39,10 @@ describe("the quick check of stored documents", () => {
     const template = templateFromDesign(sampleDesign(), "Mine");
     expect(looksLikeTemplate({ ...template, country: "nowhere" })).toBe(false);
     expect(looksLikeTemplate({ ...template, serial: undefined })).toBe(false);
+    const withSerial = (serial: object) => looksLikeTemplate({ ...template, serial: { ...template.serial, ...serial } });
+    const mirrored = (mirror: unknown) => withSerial({ segments: [{ layer: "a", pattern: "", sample: "", mirror }] });
+    expect(withSerial({ digits: "123", check: "sg" }) && mirrored({ of: "b", numerals: "arab", letters: { A: "ا" }, separator: " ", run: 1 })).toBe(true);
+    expect([withSerial({ digits: 1 }), withSerial({ check: "toString" }), mirrored(null), mirrored({}), mirrored({ of: "b", numerals: "x" }), mirrored({ of: "b", letters: { A: 1 } })]).not.toContain(true);
   });
 });
 

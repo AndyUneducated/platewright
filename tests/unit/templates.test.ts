@@ -63,6 +63,37 @@ describe("the validator", () => {
     ["segments without the serial layer", (t) => void t.serial.segments!.pop(), /role "serial"/],
     ["a total that differs", (t) => Object.assign(t.serial, { sample: "X AB 123" }), /samples of all segments/],
   ])("rejects segments with %s", async (_, change, message) => expect(await problemsOf((t) => (split(t), change(t)))).toMatch(message));
+  const twice = (t: Template) => {
+    split(t);
+    const s = serial(t) as TextLayer;
+    t.design.layers.push({ ...s, id: "city-2", role: "serial-2", text: "ب" }, { ...s, id: "digits-2", role: "serial-2", text: "١٢٣" });
+    t.serial.letters = "MAB";
+    t.serial.segments!.push(
+      { layer: "city-2", pattern: "", sample: "ب", mirror: { of: "city", letters: { M: "ب", A: "ا", B: "ح" } } },
+      { layer: "digits-2", pattern: "", sample: "١٢٣", mirror: { of: s.id, numerals: "arab", run: 2 } },
+    );
+  };
+  it("accepts mirrored segments", async () => expect(await problemsOf(twice)).toBe(""));
+  it.each<[string, (t: Template) => void, RegExp]>([
+    ["an unknown source", (t) => Object.assign(t.serial.segments![2]!.mirror!, { of: "nope" }), /names no segment/],
+    ["another mirror as its source", (t) => Object.assign(t.serial.segments![2]!.mirror!, { of: "digits-2" }), /not a mirror itself/],
+    ["a pattern of its own", (t) => Object.assign(t.serial.segments![2]!, { pattern: "L" }), /empty pattern/],
+    ["a map with gaps", (t) => void delete t.serial.segments![2]!.mirror!.letters!.B, /lacks B/],
+    ["a text it would not write", (t) => Object.assign(t.serial.segments![3]!.mirror!, { numerals: "arabext" }), /must be what the mirror/],
+    ["an unknown numeral system", (t) => Object.assign(t.serial.segments![3]!.mirror!, { numerals: "roman" }), /schema/],
+  ])("rejects a mirror with %s", async (_, change, message) => expect(await problemsOf((t) => (twice(t), change(t)))).toMatch(message));
+  const checked = (t: Template) => {
+    Object.assign(serial(t), { text: "SBS 9889 U" });
+    t.serial = { ...t.serial, pattern: "SLL NNNN L", sample: "SBS 9889 U", letters: "BS", check: "sg" };
+    delete t.serial.segments;
+  };
+  it("accepts a check letter", async () => expect(await problemsOf(checked)).toBe(""));
+  it("rejects a wrong check letter, forbidden digits and a rule that does not fit", async () => {
+    expect(await problemsOf((t) => (checked(t), Object.assign(serial(t), { text: "SBS 9889 A" }), Object.assign(t.serial, { sample: "SBS 9889 A" })))).toMatch(/should be U/);
+    expect(await problemsOf((t) => (checked(t), Object.assign(t.serial, { digits: "1234567" })))).toMatch(/with the digits 1234567/);
+    expect(await problemsOf((t) => (checked(t), Object.assign(serial(t), { text: "12 U" }), Object.assign(t.serial, { pattern: "NN L", sample: "12 U" })))).toMatch(/does not apply/);
+    expect(await problemsOf((t) => (checked(t), Object.assign(serial(t), { text: "SBS 12" }), Object.assign(t.serial, { pattern: "SLL NN", sample: "SBS 12" })))).toMatch(/ends in L/);
+  });
   it("checks inline symbols and bent text", async () => {
     const inline = { asset: "star", width: 5, height: 5 };
     expect(await problemsOf((t) => Object.assign(serial(t), { inline }))).toMatch(/no U\+FFFC/);

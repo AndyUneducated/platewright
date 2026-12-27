@@ -57,7 +57,7 @@ const Tile = memo(function Tile({ meta, current, onChosen, removable }: { meta: 
         className={current ? "tile on" : "tile"}
         data-testid={`template-${meta.id}`}
         aria-label={t("templates.use", { name })}
-        title={meta.notes ? `${name}\n${meta.notes}` : name}
+        title={name}
         onClick={() => void chooseTemplate(meta).then((opened) => opened && onChosen?.())}
       >
         <span className="tile-plate">

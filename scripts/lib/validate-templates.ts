@@ -3,8 +3,10 @@
 import { isFontId } from "../../src/fonts/registry";
 import { layerBox, rotatedBounds } from "../../src/model/geometry";
 import { validateTemplate } from "../../src/model/schema";
-import { matchesPattern, PLACEHOLDER, segmentsOf } from "../../src/model/serial";
-import type { Layer, Template } from "../../src/model/types";
+import { wrongCheck } from "../../src/model/ops";
+import { matchesPattern, LETTERS as DEFAULT_LETTERS, mirrorText, PLACEHOLDER, sampleSerial, segmentsOf, type SerialPart } from "../../src/model/serial";
+import { CHECKS, type CheckId } from "../../src/model/check";
+import type { Design, Layer, Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, shaper, type TemplateFile } from "./node";
@@ -68,7 +70,7 @@ function checkMetadata(t: Template, add: Add) {
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");
   if (t.notes?.startsWith("TODO")) add("notes still hold the scaffold's TODO text");
   if (!/\p{Script=Han}/u.test(t.names.zh)) add("names.zh has no Chinese characters", "warning");
-  if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample, t.serial.letters)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"${t.serial.letters ? ` with the letters ${t.serial.letters}` : ""}`);
+  if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample, t.serial)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"${t.serial.letters ? ` with the letters ${t.serial.letters}` : ""}${t.serial.digits ? ` with the digits ${t.serial.digits}` : ""}`);
 }
 
 function checkVerified(t: Template, now: Date, add: Add) {
@@ -121,6 +123,19 @@ function checkLayers(t: Template, add: Add) {
   if (serials.length !== 1 || serial?.type !== "text") add(`exactly one text layer must have the role "serial"`);
   else if (t.serial.segments) checkSegments(t, add);
   else if (serial.text !== t.serial.sample) add(`the serial layer must show serial.sample ("${t.serial.sample}")`);
+  if (t.serial.check) checkLetter(t, add);
+}
+
+/** Random replaces the last letter, so there must be one, and the sample must show the right one. */
+function checkLetter(t: Template, add: Add) {
+  const { check, pattern, sample, digits } = t.serial;
+  const last = t.serial.segments ? segmentsOf(t.serial).find((s) => s.check)?.pattern : pattern;
+  if (!last?.endsWith("L")) add(`check "${check}" needs a pattern that ends in L`);
+  const right = wrongCheck(t.design as Design, t.serial);
+  if (right) add(`the check letter of "${sample}" should be ${right}`);
+  // Any other last letter must be seen as wrong; otherwise the rule does not know this kind of registration.
+  const readable = CHECKS[check as CheckId](sampleSerial(pattern, sample, () => 0, "A", digits).replace(/\s/g, ""));
+  if (readable === null) add(`the rule "${check}" does not apply to registrations of the pattern "${pattern}"`);
 }
 
 function checkAsset({ asset: name, colors }: { asset: string; colors?: Record<string, string> }, label: string, add: Add) {
@@ -146,11 +161,28 @@ function checkSegments(t: Template, add: Add) {
     const layer = t.design.layers.find((l) => l.id === s.layer);
     if (layer?.type !== "text") add(`${label}: there is no text layer with this id`);
     else if (layer.text !== s.sample) add(`${label}: the layer must show the segment's sample ("${s.sample}")`);
-    if (s.pattern && !matchesPattern(s.pattern, s.sample, s.letters)) add(`${label}: sample "${s.sample}" does not match the pattern "${s.pattern}"`);
+    if (s.pattern && !matchesPattern(s.pattern, s.sample, s)) add(`${label}: sample "${s.sample}" does not match the pattern "${s.pattern}"`);
+    if (s.mirror) checkMirror(s, segments, label, add);
   }
   if (new Set(segments.map((s) => s.layer)).size !== segments.length) add("two serial segments name the same layer");
   if (!segments.some((s) => t.design.layers.some((l) => l.id === s.layer && l.role === "serial"))) add(`one serial segment must be the layer with the role "serial"`);
-  if (bare(segments.map((s) => s.sample).join("")) !== bare(t.serial.sample)) add(`serial.sample must be the samples of all segments in order; only spaces may differ`);
+  if (bare(segments.filter((s) => !s.mirror).map((s) => s.sample).join("")) !== bare(t.serial.sample)) add(`serial.sample must be the samples of all segments in order, without mirrors; only spaces may differ`);
+}
+
+/** A segment that repeats another one shows exactly what the app would write there. */
+function checkMirror({ pattern, sample, mirror }: SerialPart, segments: SerialPart[], label: string, add: Add) {
+  if (!mirror) return;
+  if (pattern) add(`${label}: a mirror needs an empty pattern, its text comes from "${mirror.of}"`);
+  const source = segments.find((s) => s.layer === mirror.of);
+  if (!source) return add(`${label}: mirror.of names no segment ("${mirror.of}")`);
+  if (source.mirror) return add(`${label}: mirror.of must name a segment that is not a mirror itself`);
+  const derived = mirrorText(mirror, source.sample);
+  if (derived !== sample) add(`${label}: the sample must be what the mirror makes of "${source.sample}": "${derived}"`);
+  if (!mirror.letters) return;
+  const known = new Set(Object.keys(mirror.letters));
+  const possible = /[LX]/.test(source.pattern.replace(/\\./gu, "")) ? [...(source.letters ?? DEFAULT_LETTERS)] : [];
+  const missing = possible.filter((c) => !known.has(c));
+  if (missing.length > 0) add(`${label}: mirror.letters lacks ${missing.join("")}, which "${source.layer}" can contain`);
 }
 
 async function checkText(t: Template, add: Add) {

@@ -8,7 +8,8 @@ export type Group = "blank" | "asia" | "europe" | "north-america" | "south-ameri
 /** Display order of the groups and filter chips. */
 export const GROUPS: Group[] = ["blank", "asia", "europe", "north-america", "south-america", "africa", "oceania", "fictional"];
 
-export type TemplateMeta = Omit<Template, "design" | "format" | "version"> & { continent: Group; path: string; plate: Plate };
+/** What the index holds. Notes and sources are long and stay in the template files. */
+export type TemplateMeta = Omit<Template, "design" | "format" | "version" | "sources" | "notes"> & { continent: Group; path: string; plate: Plate };
 
 const files = import.meta.glob<Template>("/templates/*/*/*.json", { import: "default" });
 const loaded = new Map<string, Promise<Template>>();
@@ -18,7 +19,7 @@ export const builtIn: TemplateMeta[] = [...templateIndex].sort((a, b) => GROUPS.
 export { subdivisionNames };
 
 export function personalMeta(template: Template): TemplateMeta {
-  const { design, format: _format, version: _version, ...meta } = template;
+  const { design, format: _format, version: _version, sources: _sources, notes: _notes, ...meta } = template;
   return { ...meta, continent: "mine", path: "", plate: design.plate };
 }
 

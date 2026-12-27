@@ -155,6 +155,12 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .segments + .ghost { align-self: end; }
 .serial + .hint + .hint, .serial ~ .ghost.wide { margin-top: 6px; }
 .hint { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.about { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.about summary { cursor: pointer; font-size: 13px; }
+.about p, .about h3, .about ul { margin: 8px 0 0; }
+.about h3 { font-size: 12px; font-weight: 600; }
+.about ul { padding: 0; list-style: none; display: grid; gap: 4px; }
+.about a { color: inherit; }
 .others { margin-top: 14px; display: grid; gap: 7px; }
 .others h3 { font-size: 12px; font-weight: 600; color: var(--muted); }
 .others label { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 13px; }
@@ -320,6 +326,8 @@ dialog input { width: 100%; padding: 9px 11px; }
   .add button, .exp button, .wide { min-height: 48px; }
   .btns button { min-height: 44px; }
   .own button, .fold { min-height: 44px; }
+  .about summary { line-height: 44px; }
+  .about li a { display: block; padding: 8px 0; }
   .mini { width: 38px; height: 44px; }
   .layer .name { min-height: 44px; }
   .others label { grid-template-columns: 118px minmax(0, 1fr); }

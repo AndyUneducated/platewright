@@ -90,8 +90,8 @@ export function templateThumbs(): Plugin {
 const INDEX_ID = "virtual:template-index";
 
 /**
- * Collects the metadata of every template, without the layers, into one small module. The
- * layers are loaded one template at a time, so the library can grow without slowing the start.
+ * Collects the metadata of every template, without layers, notes and sources, into one small module.
+ * The rest is loaded one template at a time, so the library can grow without slowing the start.
  */
 export function templateIndex(): Plugin {
   const dir = path.join(ROOT, "templates");
@@ -105,7 +105,7 @@ export function templateIndex(): Plugin {
         const folder = path.join(dir, continent, country);
         if (!statSync(folder).isDirectory()) continue;
         for (const file of readdirSync(folder).filter((f) => f.endsWith(".json")).sort()) {
-          const { design, format: _f, version: _v, ...meta } = JSON.parse(readFileSync(path.join(folder, file), "utf8"));
+          const { design, format: _f, version: _v, sources: _s, notes: _n, ...meta } = JSON.parse(readFileSync(path.join(folder, file), "utf8"));
           entries.push({ ...meta, continent, path: `${continent}/${country}/${file}`, plate: design.plate });
         }
       }

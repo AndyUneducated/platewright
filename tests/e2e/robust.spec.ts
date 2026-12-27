@@ -5,7 +5,7 @@ import { open as openFile, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
-import { matchesPattern } from "../../src/model/serial";
+import { matchesPattern, mirrorText } from "../../src/model/serial";
 import type { Design, Template } from "../../src/model/types";
 import { choose, draftText, exported, importFile, isPhone, open, panel, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
 
@@ -243,8 +243,62 @@ test("Random fills every part of a registration", async ({ page }) => {
   await expect.poll(values).not.toEqual(format.segments!.map((s) => s.sample));
   (await values()).forEach((value, i) => {
     const s = format.segments![i]!;
-    if (s.pattern) expect(matchesPattern(s.pattern, value, s.letters ?? format.letters), `${s.layer}: ${value}`).toBe(true);
+    if (s.pattern) expect(matchesPattern(s.pattern, value, { letters: s.letters ?? format.letters }), `${s.layer}: ${value}`).toBe(true);
   });
+});
+
+test("the second script of a plate follows the first", async ({ page }) => {
+  await open(page);
+  await choose(page, "sa-standard");
+  await panel(page, "Text");
+  const field = (layer: string) => page.getByTestId(`segment-${layer}`);
+  const lettersAr = field("letters-ar");
+  await expect(lettersAr).toHaveValue("ح ن ط");
+  await field("letters").fill("HAB");
+  await expect(lettersAr).toHaveValue("ب ا هـ");
+  await field("serial").fill("1205");
+  await expect(field("digits-ar")).toHaveValue("١٢٠٥");
+  // One undo step takes back both scripts.
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(field("serial")).toHaveValue("7653");
+  await expect(field("digits-ar")).toHaveValue("٧٦٥٣");
+  // The second script can be changed alone.
+  await lettersAr.fill("ن");
+  await expect(field("letters")).toHaveValue("HAB");
+  await page.getByRole("button", { name: "Random" }).click();
+  await expect(field("serial")).not.toHaveValue("7653");
+  const { segments } = readTemplate("asia/sa/sa-standard.json").serial;
+  const mirrorOf = (layer: string) => segments!.find((s) => s.layer === layer)!.mirror!;
+  await expect(lettersAr).toHaveValue(mirrorText(mirrorOf("letters-ar"), await field("letters").inputValue()));
+  await expect(field("digits-ar")).toHaveValue(mirrorText(mirrorOf("digits-ar"), await field("serial").inputValue()));
+});
+
+test("Singapore plates get a check letter, and a wrong one is only mentioned", async ({ page }) => {
+  await open(page);
+  await choose(page, "sg-standard");
+  await panel(page, "Text");
+  await expect(serial(page)).toHaveValue(readTemplate("asia/sg/sg-standard.json").serial.sample);
+  const note = page.getByTestId("check-letter");
+  await expect(note).toHaveCount(0);
+  await serial(page).fill("SBS 9889 A");
+  await expect(note).toContainText("ends in U");
+  await expect(serial(page)).toHaveValue("SBS 9889 A");
+  await page.getByRole("button", { name: "Random" }).click();
+  await expect(serial(page)).not.toHaveValue("SBS 9889 A");
+  await expect(note).toHaveCount(0);
+});
+
+test("notes and sources of the open template are shown in the editor", async ({ page }) => {
+  const { notes, sources } = readTemplate("asia/sa/sa-standard.json");
+  await open(page);
+  await choose(page, "sa-standard");
+  await panel(page, "Text");
+  const about = page.getByTestId("about-template");
+  await expect(about).toContainText(notes!); // not those of the previous template
+  await about.getByText("Notes and sources").click();
+  await expect(about.getByText(notes!)).toBeVisible();
+  await expect(about.getByRole("link")).toHaveCount(sources.length);
+  await expect(about.getByRole("link").first()).toHaveAttribute("href", sources[0]!);
 });
 
 test("a plain SVG holds only the drawing, an editable one opens again", async ({ page }) => {

@@ -10,16 +10,16 @@
   "category": "commercial",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "",
-    "sample": "12346 T ١٢٣٤٦ ت",
+    "pattern": "NNNNN T ت",
+    "sample": "12346 T ت",
     "hint": {
-      "en": "1 to 5 digits, repeated in Persian digits above; KBL is Kabul",
-      "zh": "1 至 5 位数字，上方重复波斯数字；KBL 为喀布尔"
+      "en": "1 to 5 digits, repeated above in Eastern Arabic digits; KBL is Kabul",
+      "zh": "1 至 5 位数字，上方以东阿拉伯数字重复；KBL 为喀布尔"
     },
     "segments": [
       {
         "layer": "serial",
-        "pattern": "",
+        "pattern": "NNNNN",
         "sample": "12346",
         "label": {
           "en": "Number",
@@ -39,6 +39,10 @@
         "layer": "digits-ar",
         "pattern": "",
         "sample": "١٢٣٤٦",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab"
+        },
         "label": {
           "en": "Arabic digits",
           "zh": "阿拉伯文数字"
@@ -58,7 +62,7 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Afghanistan"
   ],
-  "notes": "About 420 x 175 mm. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The building in the province emblem is a simplified original drawing. Newer Kabul plates add a sixth digit, not shown. Character heights and shades are estimated. The number is written in two scripts, so there is no Random button: change both by hand.",
+  "notes": "About 420 x 175 mm. Barlow Semi Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. The building in the province emblem is a simplified original drawing. Newer Kabul plates add a sixth digit, not shown. Character heights and shades are estimated. The digits above follow those below; the class code is changed by hand in both scripts.",
   "verified": "2026-12-27",
   "design": {
     "plate": {

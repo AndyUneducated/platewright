@@ -11,8 +11,8 @@
   "fidelity": "likeness",
   "era": "c. 1990-present",
   "serial": {
-    "pattern": "",
-    "sample": "234D56 ٢٣٤ ج ٥٦",
+    "pattern": "NNNDNN",
+    "sample": "234D56",
     "hint": {
       "en": "3 digits + D + 2 digits, repeated in Arabic",
       "zh": "3 位数字 + D + 2 位数字，并以阿拉伯文重复"
@@ -20,7 +20,7 @@
     "segments": [
       {
         "layer": "serial",
-        "pattern": "",
+        "pattern": "NNNDNN",
         "sample": "234D56",
         "label": {
           "en": "Number",
@@ -31,6 +31,11 @@
         "layer": "digits-ar",
         "pattern": "",
         "sample": "٢٣٤",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab",
+          "run": 1
+        },
         "label": {
           "en": "Arabic digits",
           "zh": "阿拉伯文数字"
@@ -40,6 +45,13 @@
         "layer": "letter-ar",
         "pattern": "",
         "sample": "ج",
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "D": "ج"
+          },
+          "run": 2
+        },
         "label": {
           "en": "Arabic letters",
           "zh": "阿拉伯文字母"
@@ -49,6 +61,11 @@
         "layer": "digits-ar-end",
         "pattern": "",
         "sample": "٥٦",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab",
+          "run": 3
+        },
         "label": {
           "en": "Arabic digits",
           "zh": "阿拉伯文数字"
@@ -62,7 +79,7 @@
     "https://www.matriculasdelmundo.com/en/africa.php",
     "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_djiboutienne"
   ],
-  "notes": "White on black with the number in Latin and Arabic characters, as shown and described by French Wikipedia and drawn by matriculasdelmundo.com. English Wikipedia reports black on white plates since 2023; no picture of them was found, so they are not shown. Noto Sans Arabic stands in for the square lettering and Share Tech with a stroke for the FE-Schrift dies. The same number is written in two scripts, so there is no Random button: change both by hand.",
+  "notes": "White on black with the number in Latin and Arabic characters, as shown and described by French Wikipedia and drawn by matriculasdelmundo.com. English Wikipedia reports black on white plates since 2023; no picture of them was found, so they are not shown. Noto Sans Arabic stands in for the square lettering and Share Tech with a stroke for the FE-Schrift dies. The Arabic side follows the Latin one. Only the pair D and ج is documented; another letter has to be typed in both scripts.",
   "design": {
     "plate": {
       "width": 520,

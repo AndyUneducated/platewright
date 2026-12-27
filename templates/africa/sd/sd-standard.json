@@ -12,8 +12,8 @@
   "verified": "2026-12-27",
   "era": "2009-present",
   "serial": {
-    "pattern": "",
-    "sample": "7KH 12345 خ ٧ ١٢٣٤٥",
+    "pattern": "NK\\H NNNNN",
+    "sample": "7KH 12345",
     "hint": {
       "en": "Series digit and state code + up to 5 digits, in Latin and Arabic",
       "zh": "序号数字和州代码 + 最多 5 位数字，拉丁文与阿拉伯文对照"
@@ -21,8 +21,9 @@
     "segments": [
       {
         "layer": "state",
-        "pattern": "",
+        "pattern": "NK\\H",
         "sample": "7KH",
+        "digits": "123456789",
         "label": {
           "en": "Code",
           "zh": "代码"
@@ -30,7 +31,7 @@
       },
       {
         "layer": "serial",
-        "pattern": "",
+        "pattern": "NNNNN",
         "sample": "12345",
         "label": {
           "en": "Number",
@@ -41,6 +42,15 @@
         "layer": "state-ar",
         "pattern": "",
         "sample": "خ ٧",
+        "mirror": {
+          "of": "state",
+          "numerals": "arab",
+          "letters": {
+            "KH": "خ"
+          },
+          "reverse": true,
+          "separator": " "
+        },
         "label": {
           "en": "Arabic code",
           "zh": "阿拉伯文代码"
@@ -50,6 +60,10 @@
         "layer": "digits-ar",
         "pattern": "",
         "sample": "١٢٣٤٥",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab"
+        },
         "label": {
           "en": "Arabic digits",
           "zh": "阿拉伯文数字"
@@ -62,7 +76,7 @@
     "https://www.matriculasdelmundo.com/en/sudan.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "Private vehicle, black on white. 320 x 160 mm; خ / KH is Khartoum, preceded by a series digit. The vertical inscription reads Republic of the Sudan. The internal proportions follow a drawing. Noto Sans and Noto Sans Arabic stand in for the lettering. The same number is written in two scripts, so there is no Random button: change both by hand.",
+  "notes": "Private vehicle, black on white. 320 x 160 mm; خ / KH is Khartoum, preceded by a series digit. The vertical inscription reads Republic of the Sudan. The internal proportions follow a drawing. Noto Sans and Noto Sans Arabic stand in for the lettering. The Arabic line follows the Latin one. The sources give only the code KH; other state codes have to be typed in both scripts. Random uses series digits from 1 to 9; whether 0 occurs is not known.",
   "design": {
     "plate": {
       "width": 320,

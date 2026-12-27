@@ -4,6 +4,8 @@
  * document that passes can be shown at once. The full check follows later, see src/startup.ts.
  */
 
+import { isCheckId } from "./check";
+import { NUMERALS } from "./serial";
 import type { Design, Template } from "./types";
 
 type Fields = Record<string, unknown>;
@@ -43,6 +45,14 @@ const isDrawable = (v: Fields) =>
 
 const isNames = (v: unknown) => isObject(v) && isText(v.en) && isText(v.zh);
 
+const isMirror = (v: unknown) =>
+  isObject(v) && isText(v.of) && optional(v.numerals, (n) => isText(n) && Object.hasOwn(NUMERALS, n)) && optional(v.letters, isColors) &&
+  optional(v.separator, isText) && optional(v.run, isNumber);
+
+const isSegment = (v: unknown) =>
+  isObject(v) && [v.layer, v.pattern, v.sample].every(isText) && [v.letters, v.digits].every((s) => optional(s, isText)) &&
+  optional(v.label, isNames) && optional(v.mirror, isMirror);
+
 export function looksLikeDesign(v: unknown): v is Design {
   return isObject(v) && v.format === "platewright-design" && v.version === 1 && [v.id, v.name, v.createdAt, v.updatedAt].every(isText) && isDrawable(v);
 }
@@ -54,7 +64,7 @@ export function looksLikeTemplate(v: unknown): v is Template {
     // Intl.DisplayNames throws on anything that is not shaped like a country code.
     isText(v.country) && /^[A-Z]{2}$/.test(v.country) && optional(v.subdivision, isText) &&
     isObject(v.serial) && isText(v.serial.pattern) && isText(v.serial.sample) && isNames(v.serial.hint) && optional(v.serial.letters, isText) &&
-    optional(v.serial.segments, (s) => Array.isArray(s) && s.every((x) => isObject(x) && isText(x.layer) && isText(x.pattern) && isText(x.sample) && optional(x.label, isNames))) &&
+    optional(v.serial.digits, isText) && optional(v.serial.check, isCheckId) && optional(v.serial.segments, (s) => Array.isArray(s) && s.every(isSegment)) &&
     Array.isArray(v.sources) && isObject(v.design) && isDrawable(v.design)
   );
 }

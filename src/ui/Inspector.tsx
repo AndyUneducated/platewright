@@ -5,20 +5,18 @@ import { pickImage, runExport, saveAsTemplate, saveCurrent } from "../actions";
 import { DPIS, type ExportFormat } from "../export";
 import { pixelSize } from "../export/png";
 import { useT } from "../i18n";
-import { addLayer, findLayer, resizePlate, setText, updateRole } from "../model/ops";
+import { addLayer, editText, findLayer, randomSerial, resizePlate, serialParts, updateRole, wrongCheck } from "../model/ops";
 import { defaultPart, togglePart, TOGGLE_ROLES } from "../model/parts";
-import { randomText, segmentsOf } from "../model/serial";
-import type { Design, Layer, Paint, SerialSegment, TextLayer } from "../model/types";
+import type { Design, Layer, Paint, TextLayer } from "../model/types";
 import { useEditor } from "../state/editor";
-import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
-import { builtIn } from "../templates/library";
 import { addShape, addText } from "./Canvas";
 import { ColorField, NumberField, Row, Section, Segmented, Toggle } from "./fields";
 import { FontSelect, LayerPanel } from "./LayerPanel";
 import { LayerList } from "./LayerList";
 import { layerLabel, sizeLabel } from "./labels";
 import { LayerTextInput, SymbolHint } from "./TextInput";
+import { useFullTemplate, useTemplateMeta } from "./useTemplate";
 
 const BACKGROUNDS = ["#1849A9", "#F9C80E", "#FFFFFF", "#111111", "#2FB765"];
 const INKS = ["#FFFFFF", "#111111", "#C8102E", "#1D2C6B"];
@@ -43,6 +41,7 @@ export function Inspector({ design }: { design: Design }) {
       <PartsSection design={design} />
       <OwnElements design={design} />
       <ExportSection design={design} />
+      <AboutSection design={design} />
       <LayerList design={design} />
     </>
   );
@@ -51,37 +50,31 @@ export function Inspector({ design }: { design: Design }) {
 function TextSection({ design }: { design: Design }) {
   const { t, language } = useT();
   const { apply } = useEditor.getState();
-  const personal = useLibrary((s) => s.templates);
-  const template = builtIn.find((m) => m.id === design.templateId) ?? personal.find((x) => x.id === design.templateId);
+  const format = useTemplateMeta(design)?.serial;
   const texts = design.layers.filter((l): l is TextLayer => l.type === "text" && l.role !== undefined && l.visible);
   const serial = design.layers.find((l): l is TextLayer => l.type === "text" && l.role === "serial");
-  const segments = (template ? segmentsOf(template.serial) : []).flatMap((segment) => {
-    const layer = design.layers.find((l): l is TextLayer => l.type === "text" && l.id === segment.layer);
-    return layer ? [{ segment, layer }] : [];
-  });
+  const parts = format ? serialParts(design, format) : [];
+  const segments = format?.segments?.some((s) => parts.some(({ layer }) => layer.id === s.layer)) ? parts : [];
   const others = texts.filter((l) => l !== serial && !segments.some((s) => s.layer === l));
-  const pattern = template?.serial.pattern;
-  const edit = (layer: TextLayer, text: string) => apply((d) => setText(d, layer.id, text), `${layer.id}:text`);
-  const randomise = (parts: { layer: TextLayer; format: Pick<SerialSegment, "pattern" | "sample" | "letters"> }[]) =>
-    apply((d) => parts.reduce((x, { layer, format }) => (format.pattern ? setText(x, layer.id, randomText(format, layer.text)) : x), d), "random");
-  const segmentLabel = (segment: SerialSegment, layer: TextLayer) =>
-    segment.label?.[language] ?? layer.name ?? (layer.role ? t(`role.${layer.role}`) : t("type.text"));
-  const random = (parts: Parameters<typeof randomise>[0]) =>
-    parts.some((p) => p.format.pattern) ? <button type="button" className="ghost" onClick={() => randomise(parts)}>{t("text.random")}</button> : null;
+  const edit = (layer: TextLayer, text: string) => apply((d) => editText(d, layer.id, text, format), `${layer.id}:text`);
+  const random = format && parts.some(({ part }) => part.pattern)
+    ? <button type="button" className="ghost" onClick={() => apply((d) => randomSerial(d, format), "random")}>{t("text.random")}</button>
+    : null;
+  const checkLetter = format && wrongCheck(design, format);
   return (
-    <Section tab="text" title={t("text.title")} aside={template?.serial.hint[language]}>
+    <Section tab="text" title={t("text.title")} aside={format?.hint[language]}>
       {segments.length > 0 ? (
         <>
           <div className="serial">
             <div className="segments" role="group" aria-label={t("text.title")}>
-              {segments.map(({ segment, layer }) => (
-                <label key={layer.id} style={{ flexGrow: Math.max(2, [...segment.sample].length) }}>
-                  <span>{segmentLabel(segment, layer)}</span>
+              {segments.map(({ part, layer }) => (
+                <label key={layer.id} style={{ flexGrow: Math.max(2, [...part.sample].length) }}>
+                  <span>{part.label?.[language] ?? layer.name ?? (layer.role ? t(`role.${layer.role}`) : t("type.text"))}</span>
                   <LayerTextInput capitals className="big" testId={`segment-${layer.id}`} layer={layer} onChange={(text) => edit(layer, text)} />
                 </label>
               ))}
             </div>
-            {random(segments.map(({ segment, layer }) => ({ layer, format: segment })))}
+            {random}
           </div>
           {segments.map(({ layer }) => <SymbolHint key={layer.id} layer={layer} onChange={(text) => edit(layer, text)} />)}
         </>
@@ -89,7 +82,7 @@ function TextSection({ design }: { design: Design }) {
         <>
           <div className="serial">
             <LayerTextInput capitals className="big" testId="serial-input" label={t("text.title")} layer={serial} onChange={(text) => edit(serial, text)} />
-            {pattern ? random([{ layer: serial, format: template.serial }]) : null}
+            {random}
           </div>
           <SymbolHint layer={serial} onChange={(text) => edit(serial, text)} />
         </>
@@ -99,6 +92,8 @@ function TextSection({ design }: { design: Design }) {
           <button type="button" className="ghost wide" onClick={() => apply((d) => defaultPart(d, "serial").reduce((x, l) => addLayer(x, l), d))}>{t("text.addSerial")}</button>
         </>
       )}
+      {checkLetter ? <p className="hint" data-testid="check-letter">{t("text.check", { letter: checkLetter })}</p> : null}
+      {segments.some(({ part }) => part.mirror) ? <p className="hint">{t("text.mirror")}</p> : null}
       <p className="hint">{t("text.hint")}</p>
       {others.length > 0 ? (
         <div className="others">
@@ -111,6 +106,29 @@ function TextSection({ design }: { design: Design }) {
           ))}
         </div>
       ) : null}
+    </Section>
+  );
+}
+
+/** What the template's author wrote down: what is approximated, and the pages it was checked against. */
+function AboutSection({ design }: { design: Design }) {
+  const { t } = useT();
+  const template = useFullTemplate(design.templateId);
+  // Stored templates are shown before the schema has checked them, so links are looked at here too.
+  const sources = template?.sources.filter((s) => /^https?:\/\//.test(s)) ?? [];
+  if (!template?.notes && sources.length === 0) return null;
+  return (
+    <Section tab="text" title={t("about.title")}>
+      <details className="about" data-testid="about-template">
+        <summary>{t("about.show")}</summary>
+        {template?.notes ? <p>{template.notes}</p> : null}
+        {sources.length > 0 ? (
+          <>
+            <h3>{t("about.sources")}</h3>
+            <ul>{sources.map((s) => <li key={s}><a href={s} target="_blank" rel="noreferrer">{s.replace(/^https?:\/\/(www\.)?/, "")}</a></li>)}</ul>
+          </>
+        ) : null}
+      </details>
     </Section>
   );
 }

@@ -161,6 +161,29 @@
                 "minLength": 1,
                 "maxLength": 200,
                 "pattern": "^\\S+$"
+              },
+              "digits": {
+                "type": "string",
+                "pattern": "^[0-9]{1,10}$"
+              },
+              "mirror": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["of"],
+                "properties": {
+                  "of": { "type": "string", "minLength": 1, "maxLength": 100 },
+                  "numerals": { "enum": ["latn", "arab", "arabext"] },
+                  "letters": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "maxProperties": 200,
+                    "propertyNames": { "minLength": 1, "maxLength": 10 },
+                    "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 20 }
+                  },
+                  "reverse": { "type": "boolean" },
+                  "separator": { "type": "string", "maxLength": 5 },
+                  "run": { "type": "integer", "minimum": 1, "maximum": 12 }
+                }
               }
             }
           }
@@ -170,6 +193,13 @@
           "minLength": 1,
           "maxLength": 200,
           "pattern": "^\\S+$"
+        },
+        "digits": {
+          "type": "string",
+          "pattern": "^[0-9]{1,10}$"
+        },
+        "check": {
+          "enum": ["sg"]
         }
       }
     },

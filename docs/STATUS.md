@@ -25,11 +25,11 @@ Phase 2 in docs/ROADMAP.md: M7 (review fixes and speed), then M8 (accuracy pass,
 
 - **Accuracy.** Most templates are not `verified` yet; docs/COVERAGE.md has the current figures. Many plates are still marked `likeness`, and their `notes` say what is uncertain. Letter sets in particular are often unconfirmed.
 - **Lettering.** Official plate typefaces are proprietary. Every template uses an open lookalike, and there is no close match for Korean plate digits.
-- **Serials.** Random fills each part of a registration on its own, so plates that show one number in two scripts have no Random button, or get two different numbers. Check letters (Singapore, for example) are not computed.
+- **Serials.** Plates that show one number in two scripts keep both in step only where the template links them with `mirror`; so far Saudi Arabia, Afghanistan, Yemen, Oman, Sudan and Djibouti. Check letters are computed for Singapore only.
 - **PDF.** Colours carry no embedded sRGB profile (docs/DESIGN.md section 6).
 - **PNG.** The largest picture depends on the device. By Safari's documented limit, a 520 x 110 mm plate at 600 DPI is refused with a message on iPhones and iPads.
 - **Backups** above 200 MB cannot be imported again.
-- **First visit.** The interface, with the metadata of every template including sources and notes, is one file of about 210 kB compressed. It is now most of what the template browser waits for on a slow connection.
+- **First visit.** The interface, with the metadata of every template, is one file of about 213 kB compressed (311 kB if sources and notes were still in it). It is now most of what the template browser waits for on a slow connection.
 - **Testing.** Firefox and WebKit are tested in Playwright's builds, not in the shipped Safari and Firefox, and nothing has been tested on a real phone.
 - **Offline.** There is no service worker; the site needs a connection for templates and fonts it has not loaded yet.
 - **Licence.** The repository has no LICENSE file yet.

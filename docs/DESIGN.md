@@ -170,19 +170,33 @@ interface Template {
   serial: {
     pattern: string; sample: string; hint: { en: string; zh: string };
     letters?: string;                // what L and X stand for; default: Latin without I, O, Q
-    segments?: { layer: string; pattern: string; sample: string; letters?: string; label?: { en: string; zh: string } }[];
+    digits?: string;                 // what N and X stand for, in Western form; default: 0123456789
+    check?: "sg";                    // rule for the last letter, see src/model/check.ts
+    segments?: { layer: string; pattern: string; sample: string; letters?: string; digits?: string; mirror?: SerialMirror;
+                 label?: { en: string; zh: string } }[];
   };
   sources: string[];                 // URLs consulted
   notes?: string;                    // what is approximated and why
   verified?: string;                 // YYYY-MM-DD: when every property was compared with the sources
   design: { plate: Design["plate"]; layers: Layer[] };
 }
+
+interface SerialMirror {             // this segment repeats another one in a second script
+  of: string;                        // layer id of that segment
+  numerals?: "latn" | "arab" | "arabext";
+  letters?: Record<string, string>;  // character or whole code to its counterpart
+  reverse?: boolean;                 // opposite order
+  separator?: string;                // between the characters
+  run?: number;                      // only the nth run of digits or letters
+}
 ```
 
 - `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; a backslash makes the next character literal, and anything else is literal already. Random digits, of `N` and `X` alike, use the numerals of `sample`; a sample that matches has all its digits in one set of numerals. It produces random samples and the input hint. It is never enforced.
 - `serial.segments` is for a registration spread over several text layers. It lists all of them in reading order, by layer id; the layer with the role `serial` is one of them. Random fills every segment, and the Plate text panel shows one input per segment. `pattern` and `sample` then describe the whole registration. Without `segments` they describe the `serial` layer.
+- **Mirrors.** A segment with `mirror` shows what another segment says, transliterated. `editText` in `src/model/ops.ts` changes a text and its mirrors in one step, so one undo takes back both; Random fills the source and derives the mirror. The mirror's own field stays editable and never writes back; the next edit of the source overwrites it. Mirrors are not part of `pattern` and `sample` of the whole registration. The link lives in the template, not in the design: a design whose template is gone keeps its text but no longer links it.
+- **Check letters.** `check` names a rule in `src/model/check.ts`. Random writes the right last letter. A wrong one gets a quiet note in the Plate text panel and is never corrected.
 - Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. When several are chosen quickly, only the last one opens. The step can be undone, so the previous design is never lost.
-- The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches the layers of one template at a time.
+- The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches one template file at a time. Layers, `sources` and `notes` are only in the files: the editor shows notes and sources of the open template under "About this template".
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
 - Blank templates cover the common physical sizes and a few layouts (single row, two rows, with band).
 
@@ -205,7 +219,7 @@ Views
 Editor, computer (three columns)
 - Left: template search, filter chips, tiles.
 - Centre: canvas with the plate, width and height dimension lines, zoom and fit, and a small toolbar (select, add text, add shape, add image, undo, redo).
-- Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export. With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A collapsible layer list sits at the bottom.
+- Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export, notes and sources of the template (folded). With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A collapsible layer list sits at the bottom.
 - 100% zoom means the plate fits the canvas. Pinching on a trackpad, or Ctrl/Cmd with the wheel, zooms.
 - A dragged layer snaps to the centre lines of the plate; Alt turns that off, Shift keeps the drag straight.
 - Direct manipulation: click to select, drag to move, handles to resize, arrow keys nudge 1 mm (Shift 10 mm, Alt 0.1 mm), Delete removes, Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z, Cmd/Ctrl+D duplicates. Pointer events, so the same code serves touch.
@@ -227,7 +241,7 @@ Other
 ## 9. Testing
 
 Testing is continuous, not a final step. A milestone is not done until all of this passes.
-- **Unit (Vitest)**: model operations and undo; render output for fixed designs; text shaping; sanitiser (hostile markup is stripped); export SVG is well-formed and round-trips through import with an identical design; PNG has the right pixel size and `pHYs`; collection export and import; serial pattern sampling; i18n key parity.
+- **Unit (Vitest)**: model operations and undo; render output for fixed designs; text shaping; sanitiser (hostile markup is stripped); export SVG is well-formed and round-trips through import with an identical design; PNG has the right pixel size and `pHYs`; collection export and import; serial pattern sampling, mirrored segments and check letters; i18n key parity.
 - **Templates**: `npm run validate` over every file, run as a test too. Every template renders without error.
 - **End to end (Playwright)**, in Chromium (computer and phone), Firefox (computer) and WebKit (computer and iPhone): load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language; recover from damaged storage; refuse files and pictures that are too large; open a sample of 64 templates from every continent. The tests lower the canvas limit through the global `__platewrightMaxCanvasArea`, which nothing in the interface sets, and wait for the performance mark `storage-checked`, which says that the check of what is stored is over.
 - **CI**: typecheck, lint, unit, validate, build and end-to-end run on every push. The browsers share the end-to-end tests in parallel jobs, each testing the one build that is then deployed. Deployment happens only when they pass.

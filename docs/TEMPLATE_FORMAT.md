@@ -17,6 +17,8 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `serial.pattern` | `L` letter, `N` digit, `X` either (letters and digits alike as `L` and `N`), `H` Chinese province character. `\` makes the next character literal, the rest is literal. Empty when the format cannot be expressed; the Random button is then hidden |
 | `serial.sample` | The text on the plate. Must match the pattern and the `serial` layer |
 | `serial.letters` | Optional. The letters that `L` and `X` stand for, as one string: `"АВЕКМНОРСТУХ"`. The default is the Latin alphabet without I, O and Q. Letters without capitals, such as hangul or Arabic, are fine here |
+| `serial.digits` | Optional. The digits that `N` and `X` stand for, in Western form whatever the numerals of the sample: `"123456789"` for plates without a zero |
+| `serial.check` | Optional. The rule that computes the last letter from the rest; see [below](#check-letters) |
 | `serial.segments` | Optional, for a registration spread over several layers. See [below](#serial-numbers-on-several-layers) |
 | `serial.hint` | Short description in `en` and `zh` |
 | `sources` | URLs you consulted. At least one for a real plate |
@@ -74,9 +76,53 @@ When parts of the registration have layers of their own, for example a province 
 - `layer` is the id of a text layer. One segment must be the layer with the role `serial`; give the others `serial-2`.
 - `sample` is exactly the text of that layer, and matches `pattern`. An empty `pattern` means Random leaves the layer alone.
 - `label` is shown above the input. Without it the layer's name or role is used.
-- `letters` overrides `serial.letters` for one segment.
-- The `pattern` and `sample` of `serial` itself describe the whole registration: the samples of the segments joined in order. Only spaces may differ.
-- Random fills each segment on its own. It cannot repeat the same number in two scripts.
+- `letters` and `digits` override `serial.letters` and `serial.digits` for one segment.
+- The `pattern` and `sample` of `serial` itself describe the whole registration: the samples of the segments joined in order, without mirrors. Only spaces may differ.
+- Random fills each segment on its own, and then the mirrors.
+
+### The same registration in two scripts
+
+A segment with a `mirror` repeats another segment. It follows when the user types there or presses Random. It can still be edited, which changes nothing else.
+
+```json
+"serial": {
+  "pattern": "NNNN LLL",
+  "sample": "7653 TNJ",
+  "letters": "HJNT",
+  "hint": { "en": "4 digits + 3 letters, repeated in Arabic", "zh": "4 位数字 + 3 位字母，并以阿拉伯文重复" },
+  "segments": [
+    { "layer": "serial", "pattern": "NNNN", "sample": "7653" },
+    { "layer": "letters", "pattern": "LLL", "sample": "TNJ" },
+    { "layer": "digits-ar", "pattern": "", "sample": "٧٦٥٣", "mirror": { "of": "serial", "numerals": "arab" } },
+    { "layer": "letters-ar", "pattern": "", "sample": "ح ن ط",
+      "mirror": { "of": "letters", "letters": { "H": "هـ", "J": "ح", "N": "ن", "T": "ط" }, "reverse": true, "separator": " " } }
+  ]
+}
+```
+
+| Property of `mirror` | Meaning |
+|---|---|
+| `of` | Layer id of the segment it repeats. That segment must not be a mirror itself |
+| `numerals` | Digits to write: `latn` 0123, `arab` ٠١٢٣ (Arabic countries), `arabext` ۰۱۲۳ (Persian and Urdu forms). Without it digits stay as they are |
+| `letters` | What stands for each letter. A key may also be a whole code, `{ "KH": "خ" }`; the longest key wins. Capitals and small letters count as the same. Characters without an entry are copied |
+| `reverse` | `true` turns the order round. Needed when the Arabic letters stand above their Latin partners, because Arabic runs the other way (Saudi Arabia). Leave it out when each script keeps its own reading order (Oman) |
+| `separator` | Text between the characters, instead of the spaces of the source. `" "` keeps Arabic letters from joining |
+| `run` | Repeats only one run of digits or letters, counted from 1: in `234D56` run 2 is `D`. For a source that is one layer while its copy is spread over several (Djibouti) |
+
+- A number counts as one unit: `reverse` and `separator` never take its digits apart.
+- `pattern` of a mirror is empty and `sample` is exactly what the mirror makes of the source's sample.
+- `letters` must cover every letter that the pattern of the source can produce. If the sources give only some pairs, restrict `letters` of the source to those and say so in `notes`.
+- The inline symbol of the source is not copied.
+
+## Check letters
+
+`"check": "sg"` says that the last letter is computed. Random then writes the right one, and the Plate text panel mentions a wrong one without blocking it. The pattern, or that of the last segment that is not a mirror, must end in `L`; this letter may lie outside `serial.letters`.
+
+| Rule | Computes |
+|---|---|
+| `sg` | Singapore: last two prefix letters as A = 1 to Z = 26 (0 first when there is only one) and the number padded to four digits, times 9 4 5 4 3 2; the sum modulo 19 picks from `AZYXUTSRPMLKJHGEDCB` |
+
+The rules are in `src/model/check.ts`. A new one is a function in `CHECKS` plus its name in `template.schema.json`, with real plates as tests.
 
 ## Roles
 
@@ -97,6 +143,6 @@ The Parts panel switches all layers of a role together, so give related layers t
 
 ## What the validator checks
 
-Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), sources and notes, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
+Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
 
 Warnings: stretched artwork, text squeezed below 70 percent, a Chinese name without Chinese characters.

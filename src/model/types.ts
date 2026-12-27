@@ -1,6 +1,8 @@
 /** The document model. See docs/DESIGN.md section 3. All lengths are millimetres. */
 
 import type { FontId } from "../fonts/registry";
+import type { CheckId } from "./check";
+import type { NUMERALS } from "./serial";
 
 export type { FontId };
 
@@ -170,6 +172,22 @@ export interface LocalText {
   zh: string;
 }
 
+/** How a segment repeats another one in a second script. */
+export interface SerialMirror {
+  /** Layer id of the segment it repeats. */
+  of: string;
+  /** Numeral system for the digits. Without it digits stay as they are. */
+  numerals?: keyof typeof NUMERALS;
+  /** Characters or whole codes of the source, and what stands for them here. */
+  letters?: Record<string, string>;
+  /** Writes the units in the opposite order, for two scripts whose characters stand above each other. */
+  reverse?: boolean;
+  /** Put between the units instead of the spaces of the source, for example to keep Arabic letters apart. */
+  separator?: string;
+  /** Repeats only one run of digits or letters: 1 is the first. */
+  run?: number;
+}
+
 /** A part of the registration that has a text layer of its own. */
 export interface SerialSegment {
   /** Id of the text layer. */
@@ -179,6 +197,10 @@ export interface SerialSegment {
   sample: string;
   /** Overrides the letters of the whole registration. */
   letters?: string;
+  /** Overrides the digits of the whole registration. */
+  digits?: string;
+  /** Set when this layer repeats another segment. Its pattern is then empty. */
+  mirror?: SerialMirror;
   /** Shown next to the input. Defaults to the name of the layer. */
   label?: LocalText;
 }
@@ -189,9 +211,14 @@ export interface SerialFormat {
   hint: LocalText;
   /** The letters that L and X stand for, when it is not the Latin alphabet without I, O and Q. */
   letters?: string;
+  /** The digits that N and X stand for, in Western form whatever the numerals of the sample. */
+  digits?: string;
+  /** The rule for the last character, when it is computed from the others. */
+  check?: CheckId;
   /**
    * For a registration spread over several layers: every layer that is part of it, in reading
-   * order. `pattern` and `sample` then describe the whole registration. Without it they describe
+   * order. `pattern` and `sample` then describe the whole registration, without the segments that
+   * only repeat another one. Without `segments` they describe
    * the layer with the role "serial".
    */
   segments?: SerialSegment[];

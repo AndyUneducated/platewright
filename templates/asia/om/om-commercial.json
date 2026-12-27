@@ -11,8 +11,9 @@
   "fidelity": "faithful",
   "era": "2001-present",
   "serial": {
-    "pattern": "",
-    "sample": "1255 K K ك ك",
+    "pattern": "NNNN L L",
+    "sample": "1255 K K",
+    "letters": "ABDHKMWY",
     "hint": {
       "en": "1 to 5 digits; 1 or 2 letters in a separate field",
       "zh": "1 至 5 位数字；1 或 2 个字母为单独字段"
@@ -29,7 +30,7 @@
       },
       {
         "layer": "letters",
-        "pattern": "",
+        "pattern": "L L",
         "sample": "K K",
         "label": {
           "en": "Letters",
@@ -40,6 +41,20 @@
         "layer": "letters-ar",
         "pattern": "",
         "sample": "ك ك",
+        "mirror": {
+          "of": "letters",
+          "letters": {
+            "A": "ا",
+            "B": "ب",
+            "D": "د",
+            "H": "ح",
+            "K": "ك",
+            "M": "م",
+            "W": "و",
+            "Y": "ي"
+          },
+          "separator": " "
+        },
         "label": {
           "en": "Arabic letters",
           "zh": "阿拉伯文字母"
@@ -50,9 +65,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oman",
     "https://matriculasdelmundo.com/en/oman.html",
-    "https://olavsplates.com/oman.html"
+    "https://olavsplates.com/oman.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Oman"
   ],
-  "notes": "Number, code letters in both scripts, and the country name in Arabic. Barlow Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Plates with one letter and up to five digits are common too. Character heights and shades are estimated. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
+  "notes": "Number, code letters in both scripts, and the country name in Arabic. Barlow Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Plates with one letter and up to five digits are common too. Character heights and shades are estimated. The Arabic letters follow the Latin ones, each script in its own reading direction. No source lists the letter pairs; the eight used by Random (A, B, D, H, K, M, W, Y) were read from photographs. Other letters have to be typed in both scripts.",
   "verified": "2026-12-27",
   "design": {
     "plate": {
