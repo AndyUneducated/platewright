@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-rear",
+  "names": {
+    "en": "United Kingdom · Rear",
+    "zh": "英国 · 后牌"
+  },
+  "country": "GB",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "LLNN LLL",
+    "sample": "AB12 CDE",
+    "hint": {
+      "en": "2 letters + 2 digits + 3 letters",
+      "zh": "2 位字母 + 2 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht",
+    "https://www.gov.uk/displaying-number-plates/rules-number-plates"
+  ],
+  "notes": "Overpass Bold stands in for Charles Wright 2001. Height (79 mm) follows the regulations; widths are close to the prescribed 50 mm but not fixed. The optional UK identifier is included as a hidden left band.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": false,
+        "x": 8,
+        "y": 28,
+        "width": 30,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          60,
+          36
+        ],
+        "markup": "<clipPath id=\"f\"><rect width=\"60\" height=\"36\"/></clipPath><g clip-path=\"url(#f)\"><rect width=\"60\" height=\"36\" fill=\"#012169\"/><path d=\"M0 0 L60 36 M60 0 L0 36\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\"/><path d=\"M0 0 L60 36 M60 0 L0 36\" stroke=\"#C8102E\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M30 0 V36 M0 18 H60\" stroke=\"#FFFFFF\" stroke-width=\"12\" fill=\"none\"/><path d=\"M30 0 V36 M0 18 H60\" stroke=\"#C8102E\" stroke-width=\"7\" fill=\"none\"/></g>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": false,
+        "x": 6,
+        "y": 56,
+        "width": 34,
+        "size": 17,
+        "text": "UK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B2A8C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": false,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 103,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 15,
+        "width": 440,
+        "size": 79,
+        "text": "AB12 CDE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 101.5,
+        "width": 180,
+        "size": 3.6,
+        "text": "PLATEWRIGHT MOTORS  AB1 2CD",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.4
+      }
+    ]
+  }
+}

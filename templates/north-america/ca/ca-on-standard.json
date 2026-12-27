@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-on-standard",
+  "names": {
+    "en": "Ontario",
+    "zh": "安大略省"
+  },
+  "country": "CA",
+  "subdivision": "CA-ON",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1997-present",
+  "serial": {
+    "pattern": "LLLL NNN",
+    "sample": "CKWT 482",
+    "hint": {
+      "en": "4 letters + 3 digits",
+      "zh": "4 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ontario"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the Ontario dies. The crown is an original drawing. It has a fixed position, so move it when a serial of a different length leaves the gap elsewhere.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 298,
+        "height": 145,
+        "radius": 9,
+        "stroke": "#1A3E8C",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 16,
+        "width": 165,
+        "size": 19,
+        "text": "ONTARIO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A3E8C",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 46,
+        "width": 281,
+        "size": 66,
+        "text": "CKWT 482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A3E8C",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "crown",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 173.8,
+        "y": 73,
+        "width": 14,
+        "height": 11.9,
+        "asset": "crown",
+        "colors": {
+          "fill": "#1A3E8C"
+        }
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 128,
+        "width": 185,
+        "size": 10,
+        "text": "YOURS TO DISCOVER",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A3E8C",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55,
+        "y": 5.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234,
+        "y": 5.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55,
+        "y": 139.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234,
+        "y": 139.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

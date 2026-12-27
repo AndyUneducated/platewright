@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-gp-standard",
+  "names": {
+    "en": "South Africa · Gauteng",
+    "zh": "南非 · 豪登省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-GP",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "LL NN LL",
+    "sample": "BX 47 KL",
+    "hint": {
+      "en": "2 letters + 2 digits + 2 letters",
+      "zh": "2 位字母 + 2 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the plate typeface. A plain original shield replaces the provincial coat of arms, and its position is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#12307A",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 19,
+        "width": 336,
+        "size": 75,
+        "text": "BX 47 KL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12307A",
+        "letterSpacing": 4
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 368,
+        "y": 31,
+        "width": 40,
+        "height": 46,
+        "asset": "shield",
+        "colors": {
+          "field": "#1E7A46"
+        }
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 420,
+        "y": 19,
+        "width": 84,
+        "size": 75,
+        "text": "GP",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12307A",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

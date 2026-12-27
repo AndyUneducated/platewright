@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "eg-private",
+  "names": {
+    "en": "Egypt · Private",
+    "zh": "埃及 · 私家车"
+  },
+  "country": "EG",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "١٢٣٤",
+    "hint": {
+      "en": "3 or 4 Arabic digits; the letters are a second field",
+      "zh": "3 或 4 位阿拉伯数字；字母在第二栏"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Egypt"
+  ],
+  "notes": "Noto Sans Arabic stands in for the official lettering, which is a square Kufic since 2022. The exact blue of the band and the character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 350,
+      "height": 170,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 50,
+        "fill": "#58B3E6"
+      },
+      {
+        "id": "egypt-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 14,
+        "width": 140,
+        "size": 24,
+        "text": "EGYPT",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "egypt-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 11,
+        "width": 140,
+        "size": 25,
+        "text": "مصر",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 49,
+        "width": 342,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 173.8,
+        "y": 50,
+        "width": 2.4,
+        "height": 116,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 342,
+        "height": 162,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 80,
+        "width": 150,
+        "size": 58,
+        "text": "١٢٣٤",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 186,
+        "y": 82,
+        "width": 150,
+        "size": 46,
+        "text": "أ ب ج",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

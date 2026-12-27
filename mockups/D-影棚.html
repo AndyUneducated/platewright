@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 D · 影棚</title>
+<style>
+  body { --bg:#e9ebee; --top:#f6f7f8; --floor:#cfd3d9; --card:#fff; --ink:#111418; --muted:#69717c; --line:#d5d9df; --accent:#2457ff; --on:#fff; }
+  body[data-theme="dusk"] { --bg:#f3dccb; --top:#f9ebdf; --floor:#e2a98a; --card:#fff8f2; --ink:#2a1610; --muted:#8a6455; --line:#e6c4b0; --accent:#b3261e; --on:#fff; }
+  body[data-theme="dark"] { --bg:#1a1c20; --top:#2a2d33; --floor:#0f1012; --card:#24272c; --ink:#f2f3f5; --muted:#9aa1ab; --line:#383c44; --accent:#5ee0c0; --on:#08231c; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.5 "PingFang SC","Helvetica Neue",sans-serif; display:grid; grid-template-rows:64px 1fr 178px; min-width:1100px; }
+  button,input { font:inherit; color:inherit; }
+  button { cursor:pointer; background:none; border:0; white-space:nowrap; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .plate-svg { display:block; width:100%; height:auto; }
+
+  header { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 22px; }
+  .logo { font-weight:800; font-size:18px; }
+  .seg { display:flex; background:var(--card); border-radius:99px; padding:4px; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .seg button { padding:6px 20px; border-radius:99px; font-weight:600; color:var(--muted); }
+  .seg button.on { background:var(--ink); color:var(--bg); }
+  .hr { justify-self:end; display:flex; gap:10px; }
+  .pill { padding:8px 18px; border-radius:99px; font-weight:700; background:var(--card); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .pill.go { background:var(--accent); color:var(--on); }
+
+  .stage { position:relative; display:grid; place-items:center; min-height:0;
+    background:linear-gradient(var(--top) 0 62%, var(--floor) 62% 100%); margin:0 22px; border-radius:22px; overflow:hidden; }
+  .stage::after { content:""; position:absolute; left:0; right:0; top:62%; height:60px; background:linear-gradient(rgba(0,0,0,.12),transparent); pointer-events:none; }
+  .rig { position:relative; z-index:1; width:min(560px,52%); margin-top:-4%; }
+  .rig [data-stage] { filter:drop-shadow(0 26px 22px rgba(0,0,0,.3)); }
+  .mirror { transform:scaleY(-1); opacity:.16; margin-top:10px; -webkit-mask-image:linear-gradient(transparent 35%,#000); mask-image:linear-gradient(transparent 35%,#000); height:70px; overflow:hidden; display:flex; align-items:flex-end; }
+  .cap { position:absolute; z-index:2; left:28px; top:24px; }
+  .cap h1 { font-size:22px; font-weight:800; }
+  .cap p { color:var(--muted); }
+  .views { position:absolute; z-index:2; right:24px; top:24px; display:flex; flex-direction:column; gap:8px; }
+  .views button { padding:7px 14px; border-radius:10px; background:var(--card); font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12); text-align:left; }
+  .views button.on { box-shadow:0 0 0 2px var(--accent); }
+
+  .bar { position:absolute; z-index:3; left:50%; bottom:22px; transform:translateX(-50%); display:flex; align-items:center; gap:6px; padding:7px; background:var(--card); border-radius:16px; box-shadow:0 12px 32px rgba(0,0,0,.18); }
+  .bar input { width:230px; padding:9px 14px; border-radius:10px; border:1.5px solid var(--line); background:transparent; font:700 20px/1.1 "DIN Alternate","PingFang SC",sans-serif; letter-spacing:2px; }
+  .bar button { padding:9px 14px; border-radius:10px; font-weight:600; display:flex; align-items:center; gap:7px; }
+  .bar button:hover { background:var(--bg); }
+  .bar i { width:16px; height:16px; border-radius:50%; outline:1px solid var(--line); }
+  .bar hr { width:1px; height:26px; border:0; background:var(--line); }
+
+  .pop { position:absolute; z-index:3; right:24px; bottom:22px; width:232px; background:var(--card); border-radius:16px; padding:15px; box-shadow:0 12px 32px rgba(0,0,0,.18); }
+  .pop h2 { font-size:14px; margin-bottom:9px; }
+  .pop .f { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+  .pop .f button { padding:7px 0; border-radius:9px; border:1.5px solid var(--line); font-weight:700; }
+  .pop .f button.on { border-color:var(--accent); color:var(--accent); }
+  .pop p { font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+  .pop p b { color:var(--ink); font-weight:600; }
+
+  .film { padding:12px 22px 14px; min-width:0; display:flex; flex-direction:column; gap:10px; }
+  .chips { display:flex; gap:6px; align-items:center; }
+  .chip { padding:4px 13px; border-radius:99px; color:var(--muted); font-weight:600; }
+  .chip.on { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .strip { display:flex; gap:12px; overflow-x:auto; padding:2px 2px 8px; }
+  .tile { flex:none; width:150px; padding:10px 10px 8px; background:var(--card); border-radius:14px; text-align:left; display:flex; flex-direction:column; gap:5px; }
+  .tile.on { box-shadow:0 0 0 2.5px var(--accent); }
+  .tile-plate { height:50px; display:flex; align-items:center; justify-content:center; }
+  .tile-plate .plate-svg { max-height:50px; width:auto; max-width:100%; }
+  .tile-name { font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tile-sub { display:none; }
+
+  .themes { position:fixed; left:50px; bottom:200px; z-index:9; display:flex; align-items:center; gap:7px; padding:6px 10px; background:#fff; color:#111; border-radius:99px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-size:12px; }
+  .themes button { width:22px; height:22px; border-radius:50%; border:2px solid #fff; outline:1px solid #999; }
+  .themes button.on { outline:2px solid #111; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Plate Studio 车牌影棚</div>
+  <div class="seg"><button class="on">设计</button><button>全部模板</button><button>收藏 12</button></div>
+  <div class="hr"><button class="pill">☆ 收藏</button><button class="pill go">导出</button></div>
+</header>
+
+<section class="stage">
+  <div class="cap"><h1 data-info="name"></h1><p><span data-info="size"></span>　<span data-info="fmt"></span></p></div>
+  <div class="views"><button class="on">◼ 棚拍</button><button>🚗 装到车上</button><button>▦ 平面图</button></div>
+  <div class="rig">
+    <div data-stage></div>
+    <div class="mirror"><div data-stage style="width:100%"></div></div>
+  </div>
+  <div class="bar">
+    <input data-text spellcheck="false" aria-label="号牌字符">
+    <hr>
+    <button><i style="background:#1b4db3"></i>底色</button>
+    <button><i style="background:#fff"></i>字色</button>
+    <button>Aa 字体</button>
+    <button>▤ 部件</button>
+    <hr>
+    <button>＋ 文字</button><button>＋ 形状</button><button>＋ 图片</button>
+  </div>
+  <div class="pop">
+    <h2>导出为真实尺寸</h2>
+    <div class="f"><button class="on">SVG</button><button>PNG</button><button>PDF</button></div>
+    <p>实际尺寸 <b data-info="size"></b></p>
+    <p>300 DPI <b data-info="px"></b></p>
+  </div>
+</section>
+
+<div class="film">
+  <div class="chips" data-filters></div>
+  <div class="strip" data-gallery></div>
+</div>
+
+<div class="themes">配色
+  <button class="on" data-theme-set="day" style="background:linear-gradient(135deg,#e9ebee 50%,#2457ff 50%)" title="日光棚 + 钴蓝"></button>
+  <button data-theme-set="dusk" style="background:linear-gradient(135deg,#f3dccb 50%,#b3261e 50%)" title="黄昏 + 砖红"></button>
+  <button data-theme-set="dark" style="background:linear-gradient(135deg,#1a1c20 50%,#5ee0c0 50%)" title="暗棚 + 薄荷"></button>
+</div>
+<script src="plates.js"></script>
+</body>
+</html>

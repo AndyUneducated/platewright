@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-standard",
+  "names": {
+    "en": "Germany",
+    "zh": "德国"
+  },
+  "country": "DE",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "L LL NNNN",
+    "sample": "B MW 1234",
+    "hint": {
+      "en": "District (1-3 letters) + 1-2 letters + 1-4 digits",
+      "zh": "地区代码 1-3 位字母 + 1-2 位字母 + 1-4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Characters are 75 mm high as specified. The inspection and registration seals between district and letters are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 14,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 69,
+        "width": 39,
+        "size": 24,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513,
+        "height": 103,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 19.2,
+        "width": 448,
+        "size": 71.6,
+        "text": "B MW 1234",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

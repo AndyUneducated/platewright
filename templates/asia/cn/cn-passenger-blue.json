@@ -1,0 +1,119 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-passenger-blue",
+  "names": {
+    "en": "China · Small vehicle",
+    "zh": "中国 · 小型汽车（蓝牌）"
+  },
+  "country": "CN",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "HL·XXXXX",
+    "sample": "京A·88D62",
+    "hint": {
+      "en": "Province + letter + 5 characters",
+      "zh": "省份简称 + 字母 + 5 位"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",
+    "https://www.chinesestandard.net/PDF.aspx/GA36-2018"
+  ],
+  "notes": "The official typeface (GA 36) is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the province character. Character height (90 mm) and plate size are the official ones; the exact shade of blue is approximated.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#1849A9"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 430,
+        "height": 130,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 25,
+        "width": 404,
+        "size": 90,
+        "text": "京A·88D62",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 102,
+        "y": 9.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 322,
+        "y": 9.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 102,
+        "y": 123.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 322,
+        "y": 123.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

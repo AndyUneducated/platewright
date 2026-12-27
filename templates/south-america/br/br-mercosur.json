@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "br-mercosur",
+  "names": {
+    "en": "Brazil · Mercosur",
+    "zh": "巴西 · 南方共同市场"
+  },
+  "country": "BR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "LLLNLNN",
+    "sample": "BRA2E19",
+    "hint": {
+      "en": "3 letters + digit + letter + 2 digits",
+      "zh": "3 位字母 + 数字 + 字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brazil",
+    "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao7292018n.pdf",
+    "https://legismap.com.br/phocadownload/anexos/anexo_contran_780-19.pdf"
+  ],
+  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. The Mercosur emblem is a simplified original drawing and the QR code is decorative: it does not scan. The height of the band and of the characters is estimated.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 30,
+        "fill": "#0033A0"
+      },
+      {
+        "id": "mercosur",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 5,
+        "width": 36,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          36,
+          20
+        ],
+        "markup": "<path d=\"M2 15 C9 9 21 9 34 15\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M5 19 C12 14 22 14 31 19\" stroke=\"#FFFFFF\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M18 1 L19 4.6 L22.6 3.6 L20 6.2 L22.6 8.8 L19 7.9 L18 11.4 L17 7.9 L13.4 8.8 L16 6.2 L13.4 3.6 L17 4.6 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 8.5,
+        "width": 160,
+        "size": 14,
+        "text": "BRASIL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "flag",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 368,
+        "y": 4,
+        "width": 28,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          28,
+          20
+        ],
+        "markup": "<rect width=\"28\" height=\"20\" fill=\"#009739\"/><path d=\"M14 2 L26 10 L14 18 L2 10 Z\" fill=\"#FEDD00\"/><circle cx=\"14\" cy=\"10\" r=\"4.6\" fill=\"#012169\"/><path d=\"M9.7 8.6 C13 8 16.5 9.2 18.4 11.6\" stroke=\"#FFFFFF\" stroke-width=\"0.9\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 394,
+        "height": 124,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 38,
+        "width": 24,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          21,
+          21
+        ],
+        "markup": "<path d=\"M9 0h1v1h-1zM11 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM14 20h1v1h-1zM0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3z\" fill=\"#111111\" fill-rule=\"evenodd\"/>"
+      },
+      {
+        "id": "br",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 108,
+        "width": 24,
+        "size": 12,
+        "text": "BR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 43,
+        "width": 340,
+        "size": 68,
+        "text": "BRA2E19",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

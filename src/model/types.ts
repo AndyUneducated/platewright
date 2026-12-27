@@ -1,0 +1,177 @@
+/** The document model. See docs/DESIGN.md section 3. All lengths are millimetres. */
+
+import type { FontId } from "../fonts/registry";
+
+export type { FontId };
+
+export interface LinearGradient {
+  type: "linear";
+  /** Degrees. 0 runs left to right, 90 runs top to bottom. */
+  angle: number;
+  stops: { offset: number; color: string }[];
+}
+
+/** "#RRGGBB", "#RRGGBBAA" or a linear gradient. */
+export type Paint = string | LinearGradient;
+
+export const ROLES = [
+  "base",
+  "border",
+  "art",
+  "band-left",
+  "band-right",
+  "legend-top",
+  "legend-bottom",
+  "serial",
+  "serial-2",
+  "emblem",
+  "sticker",
+  "bolt",
+] as const;
+export type Role = (typeof ROLES)[number];
+
+export interface LayerBase {
+  id: string;
+  /** Set on template parts, absent on free elements. */
+  role?: Role;
+  name?: string;
+  visible: boolean;
+  locked?: boolean;
+  x: number;
+  y: number;
+  /** Degrees, about the centre of the layer's box. */
+  rotation?: number;
+  opacity?: number;
+}
+
+export interface RectLayer extends LayerBase {
+  type: "rect";
+  width: number;
+  height: number;
+  radius?: number;
+  fill?: Paint;
+  stroke?: string;
+  strokeWidth?: number;
+}
+
+export interface EllipseLayer extends LayerBase {
+  type: "ellipse";
+  width: number;
+  height: number;
+  fill?: Paint;
+  stroke?: string;
+  strokeWidth?: number;
+}
+
+export interface TextLayer extends LayerBase {
+  type: "text";
+  text: string;
+  font: FontId;
+  /** Height of capital letters and digits in mm. This is also the height of the layer's box. */
+  size: number;
+  /** Width of the box the text is aligned inside. */
+  width: number;
+  align: "start" | "middle" | "end";
+  letterSpacing?: number;
+  /** "squeeze" scales the text horizontally when it is wider than the box. */
+  fit?: "none" | "squeeze";
+  fill: Paint;
+  stroke?: string;
+  strokeWidth?: number;
+}
+
+export interface SvgLayer extends LayerBase {
+  type: "svg";
+  width: number;
+  height: number;
+  viewBox: [number, number, number, number];
+  /** Restricted inline SVG, without the outer <svg> element. */
+  markup: string;
+}
+
+export interface AssetLayer extends LayerBase {
+  type: "asset";
+  asset: string;
+  width: number;
+  height: number;
+  colors?: Record<string, string>;
+}
+
+export interface ImageLayer extends LayerBase {
+  type: "image";
+  width: number;
+  height: number;
+  /** PNG or JPEG data: URL. */
+  href: string;
+}
+
+export type Layer = RectLayer | EllipseLayer | TextLayer | SvgLayer | AssetLayer | ImageLayer;
+export type LayerType = Layer["type"];
+
+export interface Plate {
+  width: number;
+  height: number;
+  cornerRadius: number;
+}
+
+export interface Design {
+  format: "platewright-design";
+  version: 1;
+  id: string;
+  name: string;
+  templateId?: string;
+  plate: Plate;
+  /** Bottom to top. */
+  layers: Layer[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const CATEGORIES = [
+  "passenger",
+  "commercial",
+  "motorcycle",
+  "electric",
+  "government",
+  "diplomatic",
+  "police",
+  "military",
+  "temporary",
+  "historic",
+  "other",
+] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export const FIDELITIES = ["faithful", "likeness", "fictional", "blank"] as const;
+export type Fidelity = (typeof FIDELITIES)[number];
+
+export interface LocalText {
+  en: string;
+  zh: string;
+}
+
+export interface Template {
+  format: "platewright-template";
+  version: 1;
+  id: string;
+  names: LocalText;
+  /** ISO 3166-1 alpha-2; "XF" fictional, "XB" blank. */
+  country: string;
+  /** ISO 3166-2, for example "US-CA". */
+  subdivision?: string;
+  category: Category;
+  fidelity: Fidelity;
+  era?: string;
+  serial: { pattern: string; sample: string; hint: LocalText };
+  sources: string[];
+  notes?: string;
+  design: { plate: Plate; layers: Layer[] };
+}
+
+export interface Collection {
+  format: "platewright-collection";
+  version: 1;
+  exportedAt: string;
+  designs: Design[];
+  templates: Template[];
+}

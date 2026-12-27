@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-mars-colony",
+  "names": {
+    "en": "Mars Colony",
+    "zh": "火星殖民地"
+  },
+  "country": "XF",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "",
+    "sample": "OLY-2099",
+    "hint": {
+      "en": "Anything goes",
+      "zh": "随意填写"
+    }
+  },
+  "sources": [],
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#7E2A17"
+            },
+            {
+              "offset": 0.5,
+              "color": "#B5462A"
+            },
+            {
+              "offset": 1,
+              "color": "#D2693F"
+            }
+          ]
+        }
+      },
+      {
+        "id": "planet",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 17,
+        "width": 76,
+        "height": 76,
+        "viewBox": [
+          0,
+          0,
+          76,
+          76
+        ],
+        "markup": "<circle cx=\"38\" cy=\"38\" r=\"36\" fill=\"#E98A52\"/><path d=\"M4 26 C20 34 40 20 73 30 A36 36 0 0 0 66 15 C46 22 26 10 12 13 A36 36 0 0 0 4 26 Z\" fill=\"#D9743F\"/><circle cx=\"25\" cy=\"46\" r=\"8\" fill=\"#C96A3B\"/><circle cx=\"50\" cy=\"56\" r=\"10\" fill=\"#C96A3B\"/><circle cx=\"54\" cy=\"36\" r=\"4.5\" fill=\"#C96A3B\"/><path d=\"M12 13 A36 36 0 0 0 60 66 A40 40 0 0 1 12 13 Z\" fill=\"#5A1B0E\" fill-opacity=\"0.35\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#FFE9D6",
+        "strokeWidth": 2
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 13,
+        "width": 390,
+        "size": 10,
+        "text": "MARS COLONY · OLYMPUS MONS",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE9D6",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 32,
+        "width": 390,
+        "size": 64,
+        "text": "OLY-2099",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE9D6",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

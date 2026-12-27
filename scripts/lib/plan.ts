@@ -1,0 +1,70 @@
+/** The coverage plan: which plates the library must have. */
+
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { Category, LocalText, Template } from "../../src/model/types";
+import { TEMPLATES_DIR } from "./node";
+
+export const CONTINENTS = ["africa", "asia", "europe", "north-america", "oceania", "south-america"] as const;
+export type Continent = (typeof CONTINENTS)[number];
+
+export interface PlanCountry {
+  code: string;
+  names: LocalText;
+  /** Null only for territories that issue no plates. */
+  continent: Continent | null;
+  tier: 1 | 2 | 3;
+  /** Milestone that fills this country in, see docs/ROADMAP.md. */
+  milestone: string;
+  /** False for territories without vehicle registration of their own; they need no template. */
+  required: boolean;
+  /** Every one of these needs at least one template. */
+  subdivisions?: { code: string; names: LocalText }[];
+  /** Vehicle classes that each need a template: the template's id is `<country>-<class id>`. */
+  classes?: { id: string; names: LocalText; category: Category }[];
+  note?: string;
+}
+
+export interface Plan {
+  version: 1;
+  countries: PlanCountry[];
+}
+
+export function readPlan(): Plan {
+  return JSON.parse(readFileSync(path.join(TEMPLATES_DIR, "_coverage/plan.json"), "utf8")) as Plan;
+}
+
+/** Folder a template belongs in, relative to templates/. */
+export function folderFor(country: string, plan: Plan): string | null {
+  if (country === "XF") return "fictional/xf";
+  if (country === "XB") return "blank/xb";
+  const entry = plan.countries.find((c) => c.code === country);
+  return entry?.continent ? `${entry.continent}/${country.toLowerCase()}` : null;
+}
+
+export interface CountryCoverage {
+  country: PlanCountry;
+  count: number;
+  required: number;
+  done: number;
+  missing: string[];
+}
+
+export function coverageOf(country: PlanCountry, templates: Template[]): CountryCoverage {
+  const own = templates.filter((t) => t.country === country.code);
+  const missing: string[] = [];
+  let required = 0;
+  for (const s of country.subdivisions ?? []) {
+    required++;
+    if (!own.some((t) => t.subdivision === s.code)) missing.push(`${s.names.en} (${s.code})`);
+  }
+  for (const c of country.classes ?? []) {
+    required++;
+    if (!own.some((t) => t.id === `${country.code.toLowerCase()}-${c.id}`)) missing.push(`${c.names.en} (${country.code.toLowerCase()}-${c.id})`);
+  }
+  if (required === 0 && country.required) {
+    required = 1;
+    if (own.length === 0) missing.push("one plate");
+  }
+  return { country, count: own.length, required, done: required - missing.length, missing };
+}

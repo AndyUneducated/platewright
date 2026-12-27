@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ca-standard",
+  "names": {
+    "en": "California",
+    "zh": "加利福尼亚州"
+  },
+  "country": "US",
+  "subdivision": "US-CA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "NNNLLLN",
+    "sample": "482KTR1",
+    "hint": {
+      "en": "3 digits + 3 letters + 1 digit (1ABC123 until 2026)",
+      "zh": "3 位数字 + 3 位字母 + 1 位数字（2026 年前为 1ABC123）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_California",
+    "https://www.dmv.ca.gov/portal/vehicle-registration/license-plates/",
+    "https://www.ktvu.com/news/california-retires-46-year-license-plate-format-debuts-mirrored-sequence"
+  ],
+  "notes": "Yellowtail stands in for the custom script of the state name and Barlow Semi Condensed for the California dies. Colours and sticker positions are approximated.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 298,
+        "height": 145,
+        "radius": 9,
+        "stroke": "#C9CDD3",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 11,
+        "width": 153,
+        "size": 25,
+        "text": "California",
+        "font": "yellowtail",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8202F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 48,
+        "width": 277,
+        "size": 68,
+        "text": "482KTR1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2C6B",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "web",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 130,
+        "width": 125,
+        "size": 8.5,
+        "text": "dmv.ca.gov",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2C6B",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 11,
+        "width": 36,
+        "height": 22,
+        "radius": 1.5,
+        "fill": "#F4F5F7",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 17,
+        "width": 30,
+        "size": 10,
+        "text": "DEC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 255,
+        "y": 11,
+        "width": 36,
+        "height": 22,
+        "radius": 1.5,
+        "fill": "#F28C28"
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 16.5,
+        "width": 30,
+        "size": 11,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55,
+        "y": 5.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234,
+        "y": 5.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55,
+        "y": 139.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234,
+        "y": 139.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

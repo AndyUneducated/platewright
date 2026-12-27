@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 A · 工作台</title>
+<style>
+  body { --bg:#cfd3d8; --panel:#eceef1; --card:#f8f9fa; --ink:#14171b; --muted:#5d6670; --line:#b4bac2; --accent:#1b4db3; --on:#fff; --stage:#dfe2e6; --dot:#aab1ba; }
+  body[data-theme="asphalt"] { --bg:#22262b; --panel:#2c3138; --card:#363c45; --ink:#f1f2f3; --muted:#a2abb5; --line:#4a525d; --accent:#f2c200; --on:#16181b; --stage:#1b1e22; --dot:#3d444d; }
+  body[data-theme="nev"] { --bg:#dfeadd; --panel:#f1f7ef; --card:#fff; --ink:#122117; --muted:#55695b; --line:#b3c9b6; --accent:#178a3c; --on:#fff; --stage:#e6f0e3; --dot:#b0c8b3; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.45 "PingFang SC","Helvetica Neue",sans-serif; display:grid; grid-template-rows:52px 1fr; min-width:1180px; }
+  button,input { font:inherit; color:inherit; }
+  button { cursor:pointer; background:none; border:0; white-space:nowrap; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .plate-svg { display:block; width:100%; height:auto; }
+
+  header { display:flex; align-items:center; gap:28px; padding:0 18px; background:var(--panel); border-bottom:1px solid var(--line); }
+  .logo { font-weight:800; font-size:17px; letter-spacing:.5px; display:flex; align-items:center; gap:9px; }
+  .logo i { width:34px; height:18px; border-radius:3px; background:var(--accent); box-shadow:inset 0 0 0 1.5px var(--on); outline:1.5px solid var(--accent); }
+  nav { display:flex; gap:4px; height:100%; }
+  nav button { padding:0 14px; color:var(--muted); border-bottom:3px solid transparent; font-weight:600; }
+  nav button.on { color:var(--ink); border-color:var(--accent); }
+  .sp { flex:1; }
+  .ghost { padding:7px 14px; border:1px solid var(--line); border-radius:6px; font-weight:600; }
+  .primary { padding:8px 18px; background:var(--accent); color:var(--on); border-radius:6px; font-weight:700; }
+
+  main { display:grid; grid-template-columns:292px 1fr 316px; min-height:0; }
+  aside { background:var(--panel); overflow:auto; }
+  .left { border-right:1px solid var(--line); padding:14px; }
+  .right { border-left:1px solid var(--line); }
+  .search { width:100%; padding:8px 11px; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 14px; }
+  .chip { padding:3px 10px; border-radius:99px; border:1px solid var(--line); color:var(--muted); font-size:13px; }
+  .chip.on { background:var(--ink); color:var(--panel); border-color:var(--ink); }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tile { display:flex; flex-direction:column; gap:5px; padding:9px 8px 7px; background:var(--card); border:1px solid var(--line); border-radius:7px; text-align:left; }
+  .tile.on { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+  .tile-plate { height:46px; display:flex; align-items:center; justify-content:center; }
+  .tile-plate .plate-svg { max-height:46px; width:auto; max-width:100%; }
+  .tile-name { font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tile-sub { font-size:11px; color:var(--muted); }
+
+  .canvas { position:relative; background:var(--stage); background-image:radial-gradient(var(--dot) 1px, transparent 1.2px); background-size:22px 22px; display:grid; place-items:center; min-width:0; }
+  .rig { position:relative; width:min(600px,72%); }
+  .rig [data-stage] { filter:drop-shadow(0 14px 18px rgba(0,0,0,.28)); }
+  .dim { position:absolute; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  .dim.w { left:0; right:0; top:-34px; text-align:center; border-bottom:1px solid var(--muted); padding-bottom:3px; }
+  .dim.w::before,.dim.w::after { content:""; position:absolute; bottom:-6px; width:1px; height:11px; background:var(--muted); }
+  .dim.w::before { left:0; } .dim.w::after { right:0; }
+  .dim.h { top:0; bottom:0; left:-78px; width:64px; display:flex; align-items:center; justify-content:flex-end; padding-right:8px; border-right:1px solid var(--muted); }
+  .handle { position:absolute; width:9px; height:9px; background:var(--card); border:1.5px solid var(--accent); }
+  .tools { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); display:flex; gap:2px; background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:5px; box-shadow:0 6px 18px rgba(0,0,0,.16); }
+  .tools button { padding:7px 13px; border-radius:6px; font-weight:600; }
+  .tools button:hover { background:var(--card); }
+  .tools hr { width:1px; border:0; background:var(--line); margin:4px 5px; }
+  .crumb { position:absolute; top:16px; left:18px; color:var(--muted); }
+  .crumb b { color:var(--ink); }
+  .zoom { position:absolute; top:14px; right:16px; display:flex; border:1px solid var(--line); border-radius:6px; background:var(--panel); }
+  .zoom button { padding:4px 11px; }
+
+  .sec { padding:15px 16px 17px; border-bottom:1px solid var(--line); }
+  .sec h2 { font-size:13px; font-weight:700; margin-bottom:10px; display:flex; justify-content:space-between; }
+  .sec h2 small { font-weight:400; color:var(--muted); }
+  .big { width:100%; padding:9px 11px; font:700 22px/1.1 "DIN Alternate","PingFang SC",sans-serif; letter-spacing:2px; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+  .hint { margin-top:6px; font-size:12px; color:var(--muted); }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:6px 0; }
+  .sw { display:flex; gap:7px; }
+  .sw i { width:24px; height:24px; border-radius:50%; border:2px solid var(--panel); outline:1px solid var(--line); }
+  .sw i.on { outline:2px solid var(--accent); }
+  .tog { width:34px; height:20px; border-radius:99px; background:var(--line); position:relative; }
+  .tog::after { content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:var(--card); }
+  .tog.on { background:var(--accent); } .tog.on::after { left:16px; }
+  .add { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .add button { padding:9px 0; border:1px dashed var(--line); border-radius:6px; }
+  .exp { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:9px; }
+  .exp button { padding:8px 0; border:1px solid var(--line); border-radius:6px; font-weight:700; background:var(--card); }
+  .exp button.on { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+
+  .themes { position:fixed; left:14px; bottom:14px; z-index:9; display:flex; align-items:center; gap:7px; padding:6px 10px; background:#fff; color:#111; border-radius:99px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-size:12px; }
+  .themes button { width:22px; height:22px; border-radius:50%; border:2px solid #fff; outline:1px solid #999; }
+  .themes button.on { outline:2px solid #111; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i>车牌工坊</div>
+  <nav><button class="on">设计</button><button>模板库</button><button>我的收藏 <span style="color:var(--muted)">12</span></button></nav>
+  <div class="sp"></div>
+  <button class="ghost">☆ 收藏这块</button>
+  <button class="primary">导出</button>
+</header>
+<main>
+  <aside class="left">
+    <input class="search" placeholder="搜国家、州省或风格">
+    <div class="chips" data-filters></div>
+    <div class="tiles" data-gallery></div>
+  </aside>
+
+  <section class="canvas">
+    <div class="crumb"><span data-info="region"></span> / <b data-info="name"></b></div>
+    <div class="zoom"><button>−</button><button>100%</button><button>+</button></div>
+    <div class="rig">
+      <div class="dim w" data-info="w"></div>
+      <div class="dim h" data-info="h"></div>
+      <div data-stage></div>
+      <i class="handle" style="left:-5px;top:-5px"></i><i class="handle" style="right:-5px;top:-5px"></i>
+      <i class="handle" style="left:-5px;bottom:-5px"></i><i class="handle" style="right:-5px;bottom:-5px"></i>
+    </div>
+    <div class="tools">
+      <button>↖ 选择</button><button>T 文字</button><button>◻ 形状</button><button>⬒ 图片</button><hr><button>↶ 撤销</button><button>↷ 重做</button>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="sec">
+      <h2>号牌字符 <small data-info="fmt"></small></h2>
+      <input class="big" data-text spellcheck="false">
+      <p class="hint">按真实格式提示，不强制，想打什么都可以。</p>
+    </div>
+    <div class="sec">
+      <h2>底板</h2>
+      <div class="row"><span>底色</span><div class="sw"><i class="on" style="background:#1b4db3"></i><i style="background:#f2c200"></i><i style="background:#fff"></i><i style="background:#111"></i><i style="background:#34b352"></i><i style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></i></div></div>
+      <div class="row"><span>字色</span><div class="sw"><i class="on" style="background:#fff"></i><i style="background:#111"></i><i style="background:#c8102e"></i><i style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></i></div></div>
+      <div class="row"><span>字体</span><b>中国 GA36 近似体 ▾</b></div>
+      <div class="row"><span>尺寸</span><b data-info="size"></b></div>
+    </div>
+    <div class="sec">
+      <h2>部件 <small>可拖动微调</small></h2>
+      <div class="row"><span>边框线</span><i class="tog on"></i></div>
+      <div class="row"><span>左侧色带</span><i class="tog"></i></div>
+      <div class="row"><span>顶部文字</span><i class="tog"></i></div>
+      <div class="row"><span>底部文字</span><i class="tog"></i></div>
+      <div class="row"><span>徽标 / 贴纸</span><i class="tog"></i></div>
+      <div class="row"><span>螺丝孔</span><i class="tog on"></i></div>
+    </div>
+    <div class="sec">
+      <h2>自由元素</h2>
+      <div class="add"><button>＋ 文字</button><button>＋ 形状</button><button>＋ 图片</button></div>
+    </div>
+    <div class="sec" style="border:0">
+      <h2>导出 <small>真实尺寸</small></h2>
+      <div class="exp"><button class="on">SVG</button><button>PNG</button><button>PDF</button></div>
+      <div class="row"><span>300 DPI 像素</span><b data-info="px"></b></div>
+      <div class="row"><span>透明背景</span><i class="tog"></i></div>
+    </div>
+  </aside>
+</main>
+<div class="themes">配色
+  <button class="on" data-theme-set="alu" style="background:linear-gradient(135deg,#cfd3d8 50%,#1b4db3 50%)" title="铝板 + 蓝牌蓝"></button>
+  <button data-theme-set="asphalt" style="background:linear-gradient(135deg,#22262b 50%,#f2c200 50%)" title="沥青 + 标线黄"></button>
+  <button data-theme-set="nev" style="background:linear-gradient(135deg,#dfeadd 50%,#178a3c 50%)" title="浅绿 + 新能源绿"></button>
+</div>
+<script src="plates.js"></script>
+</body>
+</html>

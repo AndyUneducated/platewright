@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://andyuneducated.github.io/platewright/schemas/template.schema.json",
+  "title": "Platewright template",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "names",
+    "country",
+    "category",
+    "fidelity",
+    "serial",
+    "sources",
+    "design"
+  ],
+  "properties": {
+    "format": {
+      "const": "platewright-template"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "names": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "subdivision": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+    },
+    "category": {
+      "enum": [
+        "passenger",
+        "commercial",
+        "motorcycle",
+        "electric",
+        "government",
+        "diplomatic",
+        "police",
+        "military",
+        "temporary",
+        "historic",
+        "other"
+      ]
+    },
+    "fidelity": {
+      "enum": [
+        "faithful",
+        "likeness",
+        "fictional",
+        "blank"
+      ]
+    },
+    "era": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern",
+        "sample",
+        "hint"
+      ],
+      "properties": {
+        "pattern": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "en",
+            "zh"
+          ],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zh": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plate",
+        "layers"
+      ],
+      "properties": {
+        "plate": {
+          "$ref": "design.schema.json#/$defs/plate"
+        },
+        "layers": {
+          "$ref": "design.schema.json#/$defs/layers"
+        }
+      }
+    }
+  }
+}

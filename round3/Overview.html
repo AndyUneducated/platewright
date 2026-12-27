@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 3 overview: four themes on computer and phone</title>
+<style>
+  * { box-sizing:border-box; margin:0; }
+  body { background:#d9dadc; color:#1a1b1d; font:15px/1.5 "Helvetica Neue","Segoe UI",system-ui,sans-serif; padding:34px 40px 70px; min-width:1380px; }
+  h1 { font-size:26px; }
+  .lead { max-width:62em; margin:6px 0 30px; color:#4c4e52; }
+  section { margin-bottom:46px; }
+  h2 { font-size:20px; margin-bottom:3px; }
+  h2 + p { color:#4c4e52; margin-bottom:14px; max-width:70em; }
+  .row { display:flex; gap:22px; align-items:flex-start; }
+  figure { flex:none; }
+  figcaption { font-size:12.5px; color:#4c4e52; margin-top:7px; }
+  .frame { overflow:hidden; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.28); background:#000; }
+  .frame iframe { border:0; display:block; transform-origin:0 0; }
+  .desk { width:640px; height:400px; } .desk iframe { width:1280px; height:800px; transform:scale(.5); }
+  .phone { width:222px; height:445px; border-radius:26px; border:6px solid #111; } .phone iframe { width:390px; height:804px; transform:scale(.5385); }
+  a { color:#0b4fd6; }
+</style>
+</head>
+<body>
+<h1>Round 3: one workbench, four themes</h1>
+<p class="lead">Night is the dark mode. Blue, Cream and White are the three daylight themes. Every frame is live. Open <a href="Workbench.html">Workbench.html</a> for the full-size version: the four dots in the header switch the theme and the button next to them switches between English and Chinese.</p>
+
+<script>
+  const themes = [
+    ["night", "Night", "For a dark room: charcoal instead of black, warm off-white instead of white, and a dimmed amber accent, so nothing glares."],
+    ["blue", "Blue", "The whole surface in one solid cobalt blue with white lettering and a yellow accent."],
+    ["cream", "Cream", "Warm paper tones that stay comfortable over a long session."],
+    ["white", "White", "Plain and bright, with the same cobalt blue as the accent."],
+  ];
+  const f = (cls, t, tab, lang, cap) =>
+    `<figure><div class="frame ${cls}"><iframe loading="lazy" src="Workbench.html#theme=${t}&tab=${tab}&lang=${lang}" title="${cap}"></iframe></div><figcaption>${cap}</figcaption></figure>`;
+  document.write(themes.map(([t, name, text]) =>
+    `<section><h2>${name}</h2><p>${text}</p><div class="row">` +
+    f("desk", t, "templates", "en", "Computer") + f("phone", t, "templates", "en", "Phone: Templates") +
+    f("phone", t, "parts", "en", "Phone: Parts") + f("phone", t, "export", "zh", "Phone: Export, in Chinese") +
+    `</div></section>`).join(""));
+</script>
+</body>
+</html>

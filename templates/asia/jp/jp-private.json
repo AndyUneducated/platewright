@@ -1,0 +1,144 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-private",
+  "names": {
+    "en": "Japan · Private",
+    "zh": "日本 · 自家用普通车"
+  },
+  "country": "JP",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1971-present",
+  "serial": {
+    "pattern": "NN-NN",
+    "sample": "12-34",
+    "hint": {
+      "en": "4 digits; office, class and kana are separate",
+      "zh": "4 位数字；地名、分类号和假名可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
+    "https://www.mlit.go.jp/common/001461030.pdf"
+  ],
+  "notes": "M PLUS Rounded 1c stands in for the official rounded characters. Plate size and arrangement are official; the character heights are measured from photographs of plates described in the sources. Registrations below 1000 replace leading zeros with a centred dot.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 165,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 324,
+        "height": 159,
+        "radius": 8,
+        "stroke": "#D5D8D3",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 17,
+        "width": 92,
+        "size": 38,
+        "text": "品川",
+        "font": "mplus-rounded",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 1
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 17,
+        "width": 90,
+        "size": 38,
+        "text": "330",
+        "font": "mplus-rounded",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 2
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 92,
+        "width": 42,
+        "size": 38,
+        "text": "さ",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 69,
+        "width": 256,
+        "size": 80,
+        "text": "12-34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 34,
+        "y": 22,
+        "width": 16,
+        "height": 16,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 280,
+        "y": 22,
+        "width": 16,
+        "height": 16,
+        "asset": "bolt"
+      }
+    ]
+  }
+}
