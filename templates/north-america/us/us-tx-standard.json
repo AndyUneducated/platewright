@@ -1,0 +1,190 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-tx-standard",
+  "names": {
+    "en": "Texas · Classic",
+    "zh": "得克萨斯州 · Classic"
+  },
+  "country": "US",
+  "subdivision": "US-TX",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLL  NNNN",
+    "sample": "YXR  4826",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Texas",
+    "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
+  ],
+  "notes": "Overpass with a stroke stands in for the state name and slogan, Barlow Condensed for the screened serial. The separator is a simplified state outline; security threads and the barcode are left out. Registration is shown by a windshield sticker.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FDFDFC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.5,
+        "stroke": "#D9DADC",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 11,
+        "y": 11,
+        "width": 34,
+        "height": 32,
+        "viewBox": [
+          11,
+          11,
+          34,
+          32
+        ],
+        "markup": "<path d=\"M28 12 L31.9 22.7 L43.2 23.1 L34.3 30 L37.4 40.9 L28 34.6 L18.6 40.9 L21.7 30 L12.8 23.1 L24.1 22.7 Z\" fill=\"#FFFFFF\" stroke=\"#0F0F10\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M28 28 L28 12 L31.9 22.7 Z\" fill=\"#0F0F10\"/><path d=\"M28 28 L43.2 23.1 L34.3 30 Z\" fill=\"#0F0F10\"/><path d=\"M28 28 L37.4 40.9 L28 34.6 Z\" fill=\"#0F0F10\"/><path d=\"M28 28 L18.6 40.9 L21.7 30 Z\" fill=\"#0F0F10\"/><path d=\"M28 28 L12.8 23.1 L24.1 22.7 Z\" fill=\"#0F0F10\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 11,
+        "width": 144.8,
+        "size": 21,
+        "text": "TEXAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 1.2,
+        "stroke": "#0F0F10",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 48,
+        "width": 280.8,
+        "size": 66,
+        "text": "YXR  4826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 4
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 124.4,
+        "y": 68,
+        "width": 26,
+        "height": 26,
+        "viewBox": [
+          124.4,
+          68,
+          26,
+          26
+        ],
+        "markup": "<path d=\"M124.4 79.21 L131.45 79.21 L131.49 68.78 L137.55 68.78 L137.55 73.28 L139.14 73.88 L141.33 74.34 L143.13 74.92 L144.52 75.04 L146.51 74.81 L148.51 75.5 L149.42 75.73 L149.42 79.24 L150.4 81.07 L150.1 83.62 L149.8 84.55 L148.11 85.36 L145.72 87.1 L143.53 88.72 L142.73 90.35 L143.23 93.22 L141.14 93.02 L139.34 92.2 L138.55 89.65 L136.95 87.8 L136.15 85.94 L134.76 84.39 L132.97 84.13 L132.17 84.55 L131.27 86.22 L129.58 85.48 L128.58 84.66 L127.79 82.46 L125.6 80.61 Z\" fill=\"#0F0F10\"/>"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 131,
+        "width": 152.8,
+        "size": 9.5,
+        "text": "The Lone Star State",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 0.5,
+        "stroke": "#0F0F10",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.4,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.4,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 133.6,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 133.6,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

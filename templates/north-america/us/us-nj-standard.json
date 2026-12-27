@@ -1,0 +1,188 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nj-standard",
+  "names": {
+    "en": "New Jersey · Garden State",
+    "zh": "新泽西州 · 花园州"
+  },
+  "country": "US",
+  "subdivision": "US-NJ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LNN LLL",
+    "sample": "F32 YKM",
+    "hint": {
+      "en": "1 letter + 2 digits + 3 letters",
+      "zh": "1 位字母 + 2 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Jersey",
+    "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
+  ],
+  "notes": "Source Serif stands in for the state name, Overpass for the slogan and Barlow Semi Condensed for the screened serial. The state-shaped separator is a simplified outline; the woven security thread is left out.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F4EAA8"
+            },
+            {
+              "offset": 0.35,
+              "color": "#F7F1C6"
+            },
+            {
+              "offset": 1,
+              "color": "#DDB945"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 302.4,
+        "height": 150,
+        "radius": 11,
+        "stroke": "#F7F1C6",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 10,
+        "width": 156.8,
+        "size": 19,
+        "text": "New Jersey",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 42,
+        "width": 280.8,
+        "size": 65,
+        "text": "F32 YKM",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 133.9,
+        "y": 58,
+        "width": 18,
+        "height": 34,
+        "viewBox": [
+          133.9,
+          58,
+          18,
+          34
+        ],
+        "markup": "<path d=\"M143.27 58 L151.73 63.04 L150.44 67.23 L148.52 68.63 L147.98 70.31 L150.66 70.73 L150.87 73.53 L149.59 80.53 L146.38 86.12 L141.03 92 L141.03 88.64 L138.35 88.22 L134.07 84.02 L134.61 81.93 L135.68 79.83 L138.57 78.43 L142.95 74.93 L139.42 71.15 L137.82 67.93 L138.57 63.32 Z\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 126,
+        "width": 152.8,
+        "size": 13.5,
+        "text": "Garden State",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.3,
+        "stroke": "#111111",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 12.7,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.8,
+        "y": 12.7,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 132.9,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.8,
+        "y": 132.9,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

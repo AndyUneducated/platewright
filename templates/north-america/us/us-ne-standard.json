@@ -1,0 +1,203 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ne-standard",
+  "names": {
+    "en": "Nebraska",
+    "zh": "内布拉斯加州"
+  },
+  "country": "US",
+  "subdivision": "US-NE",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "BDK 472",
+    "hint": {
+      "en": "3 letters + 3 digits (largest counties); county-coded elsewhere",
+      "zh": "3 位字母 + 3 位数字（人口最多的县）；其他县用县代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nebraska",
+    "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats",
+    "https://panhandlepost.com/posts/66c02b95-2107-4218-8b93-901ab89609f9",
+    "https://kfab.iheart.com/content/2022-05-31-new-nebraska-license-plate-design-unveiled"
+  ],
+  "notes": "The pale background is an original, strongly simplified drawing of the mosaic's theme (a charioteer with a lightning bolt and star), not a copy of Hildreth Meiere's Genius of Creative Energy. The format shown is the one used in Douglas, Lancaster and Sarpy counties. Overpass and Barlow Semi Condensed stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F1F0F8"
+      },
+      {
+        "id": "mosaic",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<g fill=\"#DDDCEE\"><path d=\"M20 118 C46 92 62 98 78 82 C94 66 108 60 122 40 L128 44 C122 62 108 78 100 92 C88 108 58 112 40 134 L20 134 Z\"/><path d=\"M132 26 C137 21 146 23 147 31 C147.6 36 144 41 139 41 C147 45 156 46 166 42 L198 34 L200 38 L170 53 C162 57 156 58 151 58 C156 70 166 76 178 82 L190 104 L180 108 L166 90 C156 86 148 84 142 86 C136 98 122 106 108 108 L104 101 C116 97 124 90 126 80 C122 68 122 54 128 45 C130 41 131 40 131 36 C128 33 129 29 132 26 Z\"/><path d=\"M172 106 C182 92 196 86 212 88 C222 78 236 72 248 76 L262 88 C264 94 258 98 252 95 L242 93 C240 104 246 112 256 114 L268 126 L262 129 L248 121 C238 119 230 114 226 107 C216 111 206 110 199 113 L190 132 L182 132 L188 113 C182 112 178 112 175 119 L168 132 L161 132 Z\"/></g><path d=\"M12 44 L108 28 L88 36 L124 32 L40 60 L74 56 L12 78 Z\" fill=\"#CFCEE6\" opacity=\".55\"/><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"><path d=\"M190 36 C220 40 246 52 292 54 M188 42 C216 48 246 60 292 63 M184 48 C212 56 242 69 292 72 M180 54 C206 64 240 78 292 81\"/><path d=\"M14 126 C60 116 90 134 136 124 S226 134 292 122 M14 133 C60 123 92 141 138 131 S226 141 292 129\"/></g><path d=\"M270 38 L272.8 45.6 L281 45.9 L274.6 50.9 L276.8 58.7 L270 54.2 L263.2 58.7 L265.4 50.9 L259 45.9 L267.2 45.6 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M92 17.5 H20 Q13 17.5 13 24.5 V131 Q13 138 20 138 H284.8 Q291.8 138 291.8 131 V24.5 Q291.8 17.5 284.8 17.5 H212.8\" fill=\"none\" stroke=\"#27327F\" stroke-width=\"1.3\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 10.5,
+        "width": 114.8,
+        "size": 14.5,
+        "text": "NEBRASKA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#27327F",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 46,
+        "width": 260.8,
+        "size": 66,
+        "text": "BDK 472",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#27327F",
+        "letterSpacing": 4
+      },
+      {
+        "id": "year",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 128,
+        "width": 17,
+        "size": 5,
+        "text": "2023",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#27327F"
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 9,
+        "width": 28,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#2B50C8",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "sticker-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258.6,
+        "y": 14.2,
+        "width": 22.8,
+        "size": 9.6,
+        "text": "3",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 79,
+        "y": 10.5,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 219,
+        "y": 10.5,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 141.4,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.8,
+        "y": 141.4,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

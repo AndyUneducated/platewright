@@ -1,0 +1,182 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wi-standard",
+  "names": {
+    "en": "Wisconsin · America's Dairyland",
+    "zh": "威斯康星州 · 美国奶乡"
+  },
+  "country": "US",
+  "subdivision": "US-WI",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "LLL-NNNN",
+    "sample": "BDH-2746",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Wisconsin",
+    "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
+  ],
+  "notes": "The sunset with sail, geese and farm are original simplified drawings. The state name and slogan are italic on the real plate; Overpass and Barlow Semi Condensed upright stand in because no italic face is bundled. Barlow Condensed replaces the dies.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FCFCFC"
+      },
+      {
+        "id": "farm",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 170,
+        "y": 5,
+        "width": 134,
+        "height": 28,
+        "viewBox": [
+          170,
+          5,
+          134,
+          28
+        ],
+        "markup": "<circle cx=\"184\" cy=\"21\" r=\"11\" fill=\"#EE8A34\"/><path d=\"M190 12 V30 L183 30 Z\" fill=\"#FFFFFF\"/><path d=\"M196 16 C199 14 201 15 202 17.6 C202 14 203.4 11.6 205 10 C205.4 13 205 16 203.6 18.6 L208 19.6 L201.6 20 C199.6 19.6 198 18 196 16 Z M210 15 C213 13.4 216 14.4 217 15.6 C218.6 14 221 13.4 223 13.6 C221.6 15.4 219.6 16.6 217.6 17 L219.4 18.4 L215.6 18 C213.6 17.6 212 16 210 15 Z\" fill=\"#1B2A66\"/><path d=\"M216 32 V27 C216 22 220 20 224 21 C226 15 233 13 238 16 C242 11 252 11 260 12 C255 17 253 20 252 23 H256 V28 L300 28 V32 Z\" fill=\"#3FA56B\"/><path d=\"M222 29 C224 25 229 24 232 26 C235 22 241 22 244 25 C247 23 251 24 253 27 L256 30 H222 Z\" fill=\"#FFFFFF\"/><path d=\"M216 32 C230 28 250 31 264 29.4 C280 28 292 30 302 32 Z\" fill=\"#3FA56B\"/><path d=\"M254 28 L258 19 C261 14 264 12 268 10.6 C272 12 274 13 275 14 V10 H282 V28 Z\" fill=\"#BE2026\"/><path d=\"M274.6 10.4 A3.8 3.4 0 0 1 282.2 10.4 Z\" fill=\"#BE2026\"/><path d=\"M282 22 H291 V28 H282 Z\" fill=\"#BE2026\"/><path d=\"M281 22.4 L283 20 H291 L292.6 22.4 Z\" fill=\"#1B2A66\"/><path d=\"M260 28 V21 H272 V28 Z M265.6 17.6 V14.6 H269 V17.6 Z\" fill=\"#121214\"/><path d=\"M260 28 L262 21 M272 28 L270 21\" stroke=\"#BE2026\" stroke-width=\".9\"/><path d=\"M294 23 V28 M298 23 V28 M292.6 24.4 H300 M292.6 26.4 H300\" stroke=\"#1B2A66\" stroke-width=\".8\"/>"
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.4,
+        "y": 34.8,
+        "width": 300,
+        "height": 3,
+        "fill": "#1B2A66"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.4,
+        "y": 2.4,
+        "width": 300,
+        "height": 147.6,
+        "radius": 10,
+        "stroke": "#D5D9E0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 10,
+        "width": 158,
+        "size": 21,
+        "text": "WISCONSIN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#BE2026",
+        "stroke": "#BE2026",
+        "strokeWidth": 1.4,
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 44,
+        "width": 280.8,
+        "size": 70,
+        "text": "BDH-2746",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#121214",
+        "letterSpacing": 5
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 125,
+        "width": 160.8,
+        "size": 11.5,
+        "text": "America's Dairyland",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#BE2026",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 11.9,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.8,
+        "y": 11.9,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 133.5,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.8,
+        "y": 133.5,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

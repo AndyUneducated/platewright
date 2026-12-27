@@ -1,0 +1,259 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nh-standard",
+  "names": {
+    "en": "New Hampshire",
+    "zh": "新罕布什尔州"
+  },
+  "country": "US",
+  "subdivision": "US-NH",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "NNN NNNN",
+    "sample": "538 4162",
+    "hint": {
+      "en": "3 digits + 4 digits",
+      "zh": "3 位数字 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Hampshire",
+    "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
+  ],
+  "notes": "The Old Man of the Mountain and Cannon Mountain are an original simplified drawing. Kaushan Script and Source Serif stand in for the custom state name, Barlow Condensed for the dies. Background tints are approximated.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#D5E3EC"
+            },
+            {
+              "offset": 0.55,
+              "color": "#E9EFEA"
+            },
+            {
+              "offset": 1,
+              "color": "#D6E0D6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "old-man",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M0 152.4 V122 C40 112 72 120 104 108 L136 104 L164 100 V152.4 Z\" fill=\"#B9C9BE\"/><path d=\"M304.8 152.4 V96 C286 84 270 74 252 62 C240 50 226 40 206 35 L172 33 C164 32 158 36 153 39 L141 43 L139 47 L144 50 L140 55 L133 62 L136 66 L143 66 L141 71 L145 74 L141 78 L143 83 L139 88 L142 93 L152 95 L156 101 L152 110 L158 118 L154 130 L160 152.4 Z\" fill=\"#A6B8AC\"/><path d=\"M172 33 C164 32 158 36 153 39 L141 43 L139 47 L144 50 L152 49 L160 45 L176 44 L190 38 Z M140 55 L133 62 L136 66 L143 66 L150 62 L148 54 Z M145 74 L141 78 L143 83 L152 80 L158 74 Z M139 88 L142 93 L152 95 L164 90 L156 85 Z\" fill=\"#8FA597\"/><path d=\"M176 50 L190 62 L184 78 L196 92 L190 112 L202 134 M206 44 L220 60 L216 80 L230 98 L226 124 M238 62 L248 80 L246 104 L260 126 M164 104 L172 120 L170 140\" fill=\"none\" stroke=\"#94A99C\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 301.6,
+        "height": 149.2,
+        "radius": 10,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "motto",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 11.5,
+        "width": 160.8,
+        "size": 10,
+        "text": "LIVE FREE OR DIE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B5E45",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 32,
+        "width": 280.8,
+        "size": 66,
+        "text": "538 4162",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B5E45",
+        "letterSpacing": 5
+      },
+      {
+        "id": "state-new",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 114,
+        "y": 106.5,
+        "width": 74,
+        "size": 11,
+        "text": "New",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B5E45"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 122,
+        "width": 128.8,
+        "size": 17,
+        "text": "HAMPSHIRE",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B5E45",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 22,
+        "y": 116,
+        "width": 25,
+        "height": 24,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 24.6,
+        "y": 122.2,
+        "width": 19.8,
+        "size": 11.5,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 257,
+        "y": 116,
+        "width": 27,
+        "height": 24,
+        "radius": 1.2,
+        "fill": "#E8862A",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 259.6,
+        "y": 122.2,
+        "width": 21.8,
+        "size": 11.5,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.4,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.4,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 133.6,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 133.6,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}
