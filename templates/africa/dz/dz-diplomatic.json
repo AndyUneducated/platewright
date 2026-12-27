@@ -1,0 +1,60 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dz-diplomatic",
+  "names": {
+    "en": "Algeria · Diplomatic",
+    "zh": "阿尔及利亚 · 外交"
+  },
+  "country": "DZ",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNN-NN-NN",
+    "sample": "558-66-27",
+    "hint": {
+      "en": "Number + status + embassy code",
+      "zh": "编号 + 身份 + 使馆代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Algeria"
+  ],
+  "notes": "Black digits on light teal; 27 is Italy. The exact shade is estimated. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#5FB8B4"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 17.5,
+        "width": 472,
+        "size": 75,
+        "text": "558-66-27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

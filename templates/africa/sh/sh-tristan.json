@@ -1,0 +1,64 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sh-tristan",
+  "names": {
+    "en": "Tristan da Cunha",
+    "zh": "特里斯坦-达库尼亚"
+  },
+  "country": "SH",
+  "subdivision": "SH-TA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1969-present",
+  "serial": {
+    "pattern": "T.D.C. NNN",
+    "sample": "T.D.C. 123",
+    "hint": {
+      "en": "T.D.C. + up to 3 digits",
+      "zh": "T.D.C. + 最多 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories",
+    "https://www.matriculasdelmundo.com/en/saint-helena.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "White on black, unchanged since 1969 according to the source. Overpass stands in for the British lettering. The size is the usual British one.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 16,
+        "width": 484,
+        "size": 79,
+        "text": "T.D.C. 123",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mw-standard",
+  "names": {
+    "en": "Malawi",
+    "zh": "马拉维"
+  },
+  "country": "MW",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "BT 1234",
+    "hint": {
+      "en": "2 letters + 4 digits; the first letter is the region",
+      "zh": "2 位字母 + 4 位数字；第一位字母代表地区"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malawi",
+    "https://www.matriculasdelmundo.com/en/malawi.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Flag, MALAWI and a hologram left of a thin vertical line. The hologram is a plain grey seal, and 520 x 110 mm is assumed. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 42,
+        "height": 28.0,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"6.67\" fill=\"#000000\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#CE1126\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#339E35\"/><path d=\"M11 6.4 A4 4 0 0 1 19 6.4 Z\" fill=\"#CE1126\"/><path d=\"M15 1 V0.4 M10 3.5 L9.3 3 M20 3.5 L20.7 3 M12 1.8 L11.6 1.1 M18 1.8 L18.4 1.1\" stroke=\"#CE1126\" stroke-width=\"0.6\"/>"
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 47,
+        "width": 50,
+        "size": 8.5,
+        "text": "MALAWI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 25,
+        "y": 66,
+        "width": 20,
+        "height": 20.0,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9.4\" fill=\"#D3D8DD\" stroke=\"#A4ADB5\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"none\" stroke=\"#F2F4F6\" stroke-width=\"1.2\"/><path d=\"M4 13 L13 4 M7 16 L16 7\" stroke=\"#EEF1F4\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 66,
+        "y": 3,
+        "width": 1.4,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 19.55,
+        "width": 424,
+        "size": 70.9,
+        "text": "BT 1234",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      }
+    ]
+  }
+}

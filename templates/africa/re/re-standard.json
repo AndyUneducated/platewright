@@ -1,0 +1,142 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "re-standard",
+  "names": {
+    "en": "Réunion",
+    "zh": "留尼汪"
+  },
+  "country": "RE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL-NNN-LL",
+    "sample": "AB-123-CD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Réunion",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "French plate with department 974. The volcano on the right is an original drawing that stands in for the regional logo. France has no official typeface; Barlow Semi Condensed has the usual look.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.5,
+        "y": 14,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 69,
+        "width": 37,
+        "size": 24,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 475,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 480.5,
+        "y": 14,
+        "width": 34,
+        "height": 34.0,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<rect width=\"40\" height=\"40\" rx=\"3\" fill=\"#FFFFFF\"/><circle cx=\"29\" cy=\"12\" r=\"5\" fill=\"#F4B223\"/><path d=\"M3 31 L15 12 L20 19 L24 14 L37 31 Z\" fill=\"#1E5AA8\"/><path d=\"M15 12 L18 24 L22 31 H12 Z\" fill=\"#E2572B\"/><path d=\"M3 34 H37\" stroke=\"#1E5AA8\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 478,
+        "y": 69,
+        "width": 39,
+        "size": 22,
+        "text": "974",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 16.5,
+        "width": 408,
+        "size": 77,
+        "text": "AB-123-CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

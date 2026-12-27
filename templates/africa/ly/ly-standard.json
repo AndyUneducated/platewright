@@ -1,0 +1,91 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ly-standard",
+  "names": {
+    "en": "Libya",
+    "zh": "利比亚"
+  },
+  "country": "LY",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "N-NNNNNN",
+    "sample": "5-123456",
+    "hint": {
+      "en": "Municipality code + up to 6 digits, 7 in Tripoli",
+      "zh": "城市代码 + 最多 6 位数字（的黎波里 7 位）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Libya",
+    "https://www.matriculasdelmundo.com/en/libya.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Private vehicle, black on white, ليبيا (Libya) on the right. Code 5 is Tripoli. Noto Sans Arabic stands in for the Naskh lettering of the country name. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 18,
+        "width": 354,
+        "size": 75,
+        "text": "5-123456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 390,
+        "y": 34,
+        "width": 112,
+        "size": 34,
+        "text": "ليبيا",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

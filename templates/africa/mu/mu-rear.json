@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mu-rear",
+  "names": {
+    "en": "Mauritius · Rear",
+    "zh": "毛里求斯 · 后牌"
+  },
+  "country": "MU",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1992-present",
+  "serial": {
+    "pattern": "NNNN LL NN",
+    "sample": "1234 JN 25",
+    "hint": {
+      "en": "Number + month letters + year; JN is January",
+      "zh": "编号 + 月份字母 + 年份；JN 表示一月"
+    }
+  },
+  "sources": [
+    "https://www.matriculasdelmundo.com/en/mauritius.html",
+    "https://www.matriculasdelmundo.com/en/africa.php",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mauritius"
+  ],
+  "notes": "Rear plate; the front plate is white. The registration is a running number, two letters for the month and two digits for the year. The number has up to five digits. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 484,
+        "size": 75,
+        "text": "1234 JN 25",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

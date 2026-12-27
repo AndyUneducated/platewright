@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gw-standard",
+  "names": {
+    "en": "Guinea-Bissau",
+    "zh": "几内亚比绍"
+  },
+  "country": "GW",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "NNNN LL",
+    "sample": "1234 CA",
+    "hint": {
+      "en": "4 digits + 2 letters; the date is a separate field",
+      "zh": "4 位数字 + 2 位字母；日期是单独的文字"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Guinea-Bissau",
+    "https://www.matriculasdelmundo.com/en/guinea-bissau.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Flag and RGB on the left as on the plate shown on Wikimedia Commons; newer plates may carry a map instead. The pairs of digits on the right appear to be the registration date. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 18,
+        "width": 46,
+        "height": 30.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"20\" fill=\"#CE1126\"/><rect x=\"10\" y=\"0\" width=\"20\" height=\"10\" fill=\"#FCD116\"/><rect x=\"10\" y=\"10\" width=\"20\" height=\"10\" fill=\"#009E49\"/><polygon points=\"5.00,6.40 5.81,8.89 8.42,8.89 6.31,10.42 7.12,12.91 5.00,11.38 2.88,12.91 3.69,10.42 1.58,8.89 4.19,8.89\" fill=\"#000000\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 62,
+        "width": 52,
+        "size": 20,
+        "text": "RGB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 18,
+        "width": 370,
+        "size": 75,
+        "text": "1234 CA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 458,
+        "y": 3,
+        "width": 1.8,
+        "height": 104,
+        "fill": "#111111"
+      },
+      {
+        "id": "month",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 466,
+        "y": 18,
+        "width": 44,
+        "size": 28,
+        "text": "02",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "date-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 468,
+        "y": 54,
+        "width": 40,
+        "height": 1.8,
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 466,
+        "y": 64,
+        "width": 44,
+        "size": 28,
+        "text": "22",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

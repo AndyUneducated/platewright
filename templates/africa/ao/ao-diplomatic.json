@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ao-diplomatic",
+  "names": {
+    "en": "Angola · Diplomatic",
+    "zh": "安哥拉 · 外交"
+  },
+  "country": "AO",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "CD-NNN-NN",
+    "sample": "CD-123-45",
+    "hint": {
+      "en": "CD + 3-digit mission code + 2 digits",
+      "zh": "CD + 3 位使团代码 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Angola",
+    "https://www.matriculasdelmundo.com/en/angola.html"
+  ],
+  "notes": "Red on white; consular vehicles use CC instead of CD. The border and the shade of red are estimated. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#C4252B",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 19.5,
+        "width": 472,
+        "size": 72.0,
+        "text": "CD-123-45",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#C4252B",
+        "stroke": "#C4252B",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

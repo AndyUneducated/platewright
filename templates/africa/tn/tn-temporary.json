@@ -1,0 +1,90 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tn-temporary",
+  "names": {
+    "en": "Tunisia · Temporary",
+    "zh": "突尼斯 · 临时"
+  },
+  "country": "TN",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12345",
+    "hint": {
+      "en": "5 digits + ن ت",
+      "zh": "5 位数字 + ن ت"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tunisia"
+  ],
+  "notes": "Temporary registration, white on black. The spacing is estimated. Gidole with a stroke and Noto Sans Arabic stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 19.5,
+        "width": 310,
+        "size": 72.0,
+        "text": "12345",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.0
+      },
+      {
+        "id": "type-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 350,
+        "y": 28,
+        "width": 146,
+        "size": 46,
+        "text": "ن ت",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

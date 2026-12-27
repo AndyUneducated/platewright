@@ -1,0 +1,156 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sz-standard",
+  "names": {
+    "en": "Eswatini",
+    "zh": "斯威士兰"
+  },
+  "country": "SZ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "LSD NNN",
+    "sample": "JSD 123",
+    "hint": {
+      "en": "Letter + SD + 3 digits; the last two letters are a separate field",
+      "zh": "1 位字母 + SD + 3 位数字；末尾两位字母是单独的文字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Eswatini",
+    "https://www.matriculasdelmundo.com/en/eswatini.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Black lettering over hills, with two beehive huts against the setting sun before the last two letters; the last letter is the region. The landscape and huts are original drawings, simplified from descriptions. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "landscape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110.0,
+        "viewBox": [
+          0,
+          0,
+          520,
+          110
+        ],
+        "markup": "<rect width=\"520\" height=\"110\" fill=\"#EAF5EE\"/><rect width=\"520\" height=\"60\" fill=\"#FDF3D2\"/><circle cx=\"394\" cy=\"52\" r=\"27\" fill=\"#F6B13C\"/><circle cx=\"394\" cy=\"52\" r=\"37\" fill=\"#F6B13C\" fill-opacity=\"0.25\"/><path d=\"M0 62 Q60 34 130 56 T270 50 T400 60 T520 46 V110 H0 Z\" fill=\"#F2B27A\" fill-opacity=\"0.75\"/><path d=\"M0 78 Q90 56 190 74 T380 70 T520 72 V110 H0 Z\" fill=\"#9FD3A2\"/><path d=\"M0 94 Q130 78 260 92 T520 88 V110 H0 Z\" fill=\"#6CBF84\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 19.5,
+        "width": 334,
+        "size": 72.0,
+        "text": "JSD 123",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      },
+      {
+        "id": "huts",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 352,
+        "y": 48,
+        "width": 50,
+        "height": 28.0,
+        "viewBox": [
+          0,
+          0,
+          50,
+          28
+        ],
+        "markup": "<g transform=\"translate(17 0)\"><path d=\"M1 28 C1 10 9 3 17 3 C25 3 33 10 33 28 Z\" fill=\"#B5803F\" stroke=\"#6E4A1E\" stroke-width=\"1.2\"/><path d=\"M13 28 V20 A4 4 0 0 1 21 20 V28 Z\" fill=\"#4A3013\"/><path d=\"M4 18 Q17 12 30 18 M7 11 Q17 6 27 11\" stroke=\"#6E4A1E\" stroke-width=\"1\" fill=\"none\"/></g><g transform=\"translate(0 6) scale(0.78)\"><path d=\"M1 28 C1 10 9 3 17 3 C25 3 33 10 33 28 Z\" fill=\"#B5803F\" stroke=\"#6E4A1E\" stroke-width=\"1.2\"/><path d=\"M13 28 V20 A4 4 0 0 1 21 20 V28 Z\" fill=\"#4A3013\"/><path d=\"M4 18 Q17 12 30 18 M7 11 Q17 6 27 11\" stroke=\"#6E4A1E\" stroke-width=\"1\" fill=\"none\"/></g>"
+      },
+      {
+        "id": "year-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 364,
+        "y": 12,
+        "width": 28,
+        "height": 12,
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 366,
+        "y": 14.5,
+        "width": 24,
+        "size": 7,
+        "text": "2028",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 408,
+        "y": 19.5,
+        "width": 102,
+        "size": 72.0,
+        "text": "AM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

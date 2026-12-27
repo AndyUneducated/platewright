@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ao-standard",
+  "names": {
+    "en": "Angola",
+    "zh": "安哥拉"
+  },
+  "country": "AO",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "LLL-NN-NN-LL",
+    "sample": "LDA-28-62-AB",
+    "hint": {
+      "en": "3-letter province + 4 digits + 2 letters",
+      "zh": "3 位省代码 + 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Angola",
+    "https://www.matriculasdelmundo.com/en/angola.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "520 x 110 mm; flag, registration date and the code AO on the left. LDA is Luanda. The sources disagree on whether the characters are FE-Schrift or Portuguese dies and give 2019 or 2021 as the start; Barlow Semi Condensed is used because the serial is long.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 9,
+        "y": 10,
+        "width": 42,
+        "height": 28.0,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"10.00\" fill=\"#CC092F\"/><rect x=\"0\" y=\"10.00\" width=\"30\" height=\"10.00\" fill=\"#000000\"/><path d=\"M15.5 5.2 A5 5 0 1 1 11.4 13.2\" fill=\"none\" stroke=\"#FFCB00\" stroke-width=\"1.5\"/><path d=\"M11 9.4 L19.6 14.4\" stroke=\"#FFCB00\" stroke-width=\"1.2\"/><polygon points=\"14.60,6.40 15.03,7.71 16.41,7.71 15.29,8.52 15.72,9.84 14.60,9.03 13.48,9.84 13.91,8.52 12.79,7.71 14.17,7.71\" fill=\"#FFCB00\"/>"
+      },
+      {
+        "id": "date",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 45,
+        "width": 42,
+        "size": 9.5,
+        "text": "02.26",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 66,
+        "width": 42,
+        "size": 24,
+        "text": "AO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 56,
+        "y": 8,
+        "width": 4,
+        "height": 94,
+        "fill": "#B4B9BE"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 18,
+        "width": 444,
+        "size": 75,
+        "text": "LDA-28-62-AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

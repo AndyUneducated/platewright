@@ -1,0 +1,110 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gh-commercial",
+  "names": {
+    "en": "Ghana · Commercial",
+    "zh": "加纳 · 商用车"
+  },
+  "country": "GH",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL NNNN-NN",
+    "sample": "AS 1234-26",
+    "hint": {
+      "en": "2-letter region + up to 4 digits + year",
+      "zh": "2 位地区代码 + 最多 4 位数字 + 年份"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ghana",
+    "https://www.matriculasdelmundo.com/en/ghana.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Commercial vehicle, black on yellow; AS is Ashanti. The last two digits are the year of registration. The flag and GH are on the right. 520 x 110 mm is assumed. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 19.5,
+        "width": 434,
+        "size": 72.0,
+        "text": "AS 1234-26",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      },
+      {
+        "id": "flag",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 460,
+        "y": 20,
+        "width": 44,
+        "height": 29.33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"6.67\" fill=\"#CE1126\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#FCD116\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#006B3F\"/><polygon points=\"15.00,6.60 15.81,9.09 18.42,9.09 16.31,10.62 17.12,13.11 15.00,11.58 12.88,13.11 13.69,10.62 11.58,9.09 14.19,9.09\" fill=\"#000000\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 62,
+        "width": 48,
+        "size": 24,
+        "text": "GH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

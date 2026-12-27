@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "eg-diplomatic",
+  "names": {
+    "en": "Egypt · Diplomatic",
+    "zh": "埃及 · 外交"
+  },
+  "country": "EG",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "١٢٣",
+    "hint": {
+      "en": "3 digits + 2 digits",
+      "zh": "3 位数字 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Egypt",
+    "https://www.matriculasdelmundo.com/en/egypt.html"
+  ],
+  "notes": "Diplomatic vehicle, green band, with two groups of digits instead of letters. The band colour shows the vehicle class. Noto Sans Arabic and Noto Sans stand in for the official lettering, a square Kufic and Calibri since 2022. The shade of the band and the character heights are estimated.",
+  "design": {
+    "plate": {
+      "width": 350,
+      "height": 170,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 50,
+        "fill": "#3FA65A"
+      },
+      {
+        "id": "egypt-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 14,
+        "width": 140,
+        "size": 24,
+        "text": "EGYPT",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "egypt-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 12,
+        "width": 140,
+        "size": 23,
+        "text": "مصر",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 168,
+        "y": 50,
+        "width": 14,
+        "height": 117,
+        "fill": "#B9BDC1"
+      },
+      {
+        "id": "ministry",
+        "role": "border",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 105,
+        "width": 106,
+        "size": 6.5,
+        "text": "جمهورية مصر العربية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A4F55",
+        "rotation": 90
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 49,
+        "width": 342,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 342,
+        "height": 162,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 78,
+        "width": 140,
+        "size": 56,
+        "text": "١٢٣",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 188,
+        "y": 82,
+        "width": 150,
+        "size": 46,
+        "text": "٢٧",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

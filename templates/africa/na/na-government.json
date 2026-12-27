@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "na-government",
+  "names": {
+    "en": "Namibia · Government",
+    "zh": "纳米比亚 · 政府车辆"
+  },
+  "country": "NA",
+  "category": "government",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "GR\\N NNNN",
+    "sample": "GRN 1234",
+    "hint": {
+      "en": "GRN + number",
+      "zh": "GRN + 编号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Namibia",
+    "https://www.matriculasdelmundo.com/en/namibia.html"
+  ],
+  "notes": "White on dark green with the prefix GRN. The shade of green is estimated. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0F5B3A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 19.5,
+        "width": 484,
+        "size": 72.0,
+        "text": "GRN 1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ao-classic",
+  "names": {
+    "en": "Angola · 2004 to 2021",
+    "zh": "安哥拉 · 2004 至 2021"
+  },
+  "country": "AO",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "2004-2021",
+  "serial": {
+    "pattern": "LL-NN-NN-LL",
+    "sample": "LD-28-62-AB",
+    "hint": {
+      "en": "2-letter province + 4 digits + 2 letters",
+      "zh": "2 位省代码 + 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Angola",
+    "https://www.matriculasdelmundo.com/en/angola.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "White on black after the old Portuguese model; LD is Luanda. Wikipedia dates the format from 1996, matriculasdelmundo.com from 2004. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 19.5,
+        "width": 488,
+        "size": 72.0,
+        "text": "LD-28-62-AB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

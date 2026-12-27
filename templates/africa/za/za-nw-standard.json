@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-nw-standard",
+  "names": {
+    "en": "South Africa · North West",
+    "zh": "南非 · 西北省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-NW",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNN \\NW",
+    "sample": "BCD 123 NW",
+    "hint": {
+      "en": "3 letters without vowels + 3 digits + province",
+      "zh": "3 位字母（不用元音）+ 3 位数字 + 省代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
+  ],
+  "notes": "Black lettering over a maize cob, an elephant, a sunflower and mine headgear. All artwork is original and simplified; the slogan is read from an illustration. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113.0,
+        "viewBox": [
+          0,
+          0,
+          520,
+          113
+        ],
+        "markup": "<path d=\"M0 98 Q130 84 260 98 T520 94 V113 H0 Z\" fill=\"#9CCB74\"/><path d=\"M34 98 C16 80 24 40 62 22 C64 60 56 88 34 98 Z\" fill=\"#F4D35A\"/><path d=\"M30 100 C6 86 10 60 26 48 C22 70 26 86 40 100 Z M40 100 C62 92 70 70 68 54 C58 66 50 84 34 98 Z\" fill=\"#7DBB5A\"/><path d=\"M28 80 L58 38 M36 88 L62 50 M26 66 L48 34\" stroke=\"#D9AE33\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "elephant",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 170,
+        "y": 20,
+        "width": 92,
+        "height": 73.6,
+        "viewBox": [
+          0,
+          0,
+          80,
+          64
+        ],
+        "markup": "<path d=\"M8 52 V30 C8 16 20 8 36 8 C44 2 58 4 62 14 C66 22 66 30 64 40 C64 48 70 50 74 46 L76 50 C70 58 59 56 58 46 L57 36 L52 34 V60 H42 V44 H26 V60 H15 V40 Z\" fill=\"#E3CDA0\"/><path d=\"M46 10 C40 18 42 30 50 33 C54 26 54 16 50 10 Z\" fill=\"#D3BA86\"/><path d=\"M60 34 Q64 42 72 40 Q66 38 63 31 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "sunflower",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 346,
+        "y": 24,
+        "width": 50,
+        "height": 76.0,
+        "viewBox": [
+          0,
+          0,
+          50,
+          76
+        ],
+        "markup": "<path d=\"M25 28 V76 M25 56 Q36 46 44 52 Q36 60 25 58\" stroke=\"#6BB256\" stroke-width=\"3\" fill=\"#6BB256\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(0 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(36 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(72 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(108 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(144 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(180 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(216 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(252 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(288 25 24)\"/><ellipse cx=\"25\" cy=\"10\" rx=\"4\" ry=\"9\" fill=\"#F3C534\" transform=\"rotate(324 25 24)\"/><circle cx=\"25\" cy=\"24\" r=\"8\" fill=\"#9A6A34\"/>"
+      },
+      {
+        "id": "headgear",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 452,
+        "y": 18,
+        "width": 50,
+        "height": 80.0,
+        "viewBox": [
+          0,
+          0,
+          50,
+          80
+        ],
+        "markup": "<path d=\"M14 80 L22 14 H30 L40 80 M18 50 H36 M16 66 L36 50 M18 50 L33 34 M20 34 H33 M22 14 L48 80\" stroke=\"#E08A5A\" stroke-width=\"2.6\" fill=\"none\"/><circle cx=\"26\" cy=\"10\" r=\"8\" fill=\"none\" stroke=\"#E08A5A\" stroke-width=\"2.6\"/>"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 7,
+        "width": 200,
+        "size": 7.5,
+        "text": "THE PLATINUM PROVINCE",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.6,
+        "fit": "squeeze",
+        "fill": "#B8862E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 21.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "BCD 123 NW",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

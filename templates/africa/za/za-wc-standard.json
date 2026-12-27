@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-wc-standard",
+  "names": {
+    "en": "South Africa · Western Cape",
+    "zh": "南非 · 西开普省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-WC",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "CLL NNN-NNN",
+    "sample": "CAA 123-456",
+    "hint": {
+      "en": "Town code + up to 6 digits",
+      "zh": "城镇代码 + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
+  ],
+  "notes": "Black on white without artwork; CAA is Cape Town. The older black on yellow plates remain legal. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "CAA 123-456",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

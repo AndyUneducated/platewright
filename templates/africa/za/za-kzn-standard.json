@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-kzn-standard",
+  "names": {
+    "en": "South Africa · KwaZulu-Natal",
+    "zh": "南非 · 夸祖鲁-纳塔尔省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-KZN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "LL NN LL",
+    "sample": "BB 12 CD",
+    "hint": {
+      "en": "2 letters + 2 digits + 2 letters + ZN",
+      "zh": "2 位字母 + 2 位数字 + 2 位字母 + ZN"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
+  ],
+  "notes": "Province-wide series introduced in December 2023, blue on white. The coat of arms is a simplified original drawing. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#1C3FA8",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "province-name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 180,
+        "y": 7.5,
+        "width": 160,
+        "size": 8,
+        "text": "KWAZULU-NATAL",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.6,
+        "fit": "squeeze",
+        "fill": "#1C3FA8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 22.45,
+        "width": 348,
+        "size": 70.1,
+        "text": "BB 12 CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#1C3FA8",
+        "stroke": "#1C3FA8",
+        "strokeWidth": 2.9
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 370,
+        "y": 34,
+        "width": 48,
+        "height": 48.0,
+        "viewBox": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "markup": "<path d=\"M8 12 C3 16 3 26 6 34 L10 36 L12 20 Z M40 12 C45 16 45 26 42 34 L38 36 L36 20 Z\" fill=\"#C99A3B\" stroke=\"#6B4A16\" stroke-width=\"0.7\"/><path d=\"M12 12 H36 V28 C36 36 30 40 24 43 C18 40 12 36 12 28 Z\" fill=\"#2E8B4A\" stroke=\"#3A2A10\" stroke-width=\"0.9\"/><path d=\"M12.5 12.5 H35.5 V20 H12.5 Z\" fill=\"#F2F2F2\"/><path d=\"M15 34 L21 24 L24 28 L28 23 L33 33 Z\" fill=\"#FFFFFF\"/><path d=\"M15 9 L17 4 L20.5 7 L24 2 L27.5 7 L31 4 L33 9 Z\" fill=\"#E0B13C\" stroke=\"#6B4A16\" stroke-width=\"0.6\"/><path d=\"M5 40 Q24 50 43 40\" stroke=\"#C99A3B\" stroke-width=\"2.6\" fill=\"none\"/>"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 426,
+        "y": 22.45,
+        "width": 82,
+        "size": 70.1,
+        "text": "ZN",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#1C3FA8",
+        "stroke": "#1C3FA8",
+        "strokeWidth": 2.9
+      }
+    ]
+  }
+}

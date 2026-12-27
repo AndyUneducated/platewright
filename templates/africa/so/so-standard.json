@@ -1,0 +1,126 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "so-standard",
+  "names": {
+    "en": "Somalia",
+    "zh": "索马里"
+  },
+  "country": "SO",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "AC 1234",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Somalia",
+    "https://www.matriculasdelmundo.com/en/somalia.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Design used in the capital and nationwide since 2012; Somaliland, Puntland and other states issue their own plates. The coat of arms is a simplified original drawing. Gidole with a stroke and Noto Sans stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 292,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "code",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 17,
+        "width": 86,
+        "size": 32,
+        "text": "SOM",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 119,
+        "y": 10,
+        "width": 62,
+        "height": 43.4,
+        "viewBox": [
+          0,
+          0,
+          60,
+          42
+        ],
+        "markup": "<path d=\"M22 8 H38 V24 C38 31 34 35 30 37 C26 35 22 31 22 24 Z\" fill=\"#4189DD\" stroke=\"#D9A62E\" stroke-width=\"1.6\"/><polygon points=\"30.00,14.00 31.35,18.15 35.71,18.15 32.18,20.71 33.53,24.85 30.00,22.29 26.47,24.85 27.82,20.71 24.29,18.15 28.65,18.15\" fill=\"#FFFFFF\"/><path d=\"M21 6 L24 2 L27 5 L30 1 L33 5 L36 2 L39 6 Z\" fill=\"#D9A62E\"/><path d=\"M19 36 C14 35 13 29 14 24 C11 22 10 17 13 14 C14 11 18 11 19 14 L21 18 L18 20 L20 27 Z M41 36 C46 35 47 29 46 24 C49 22 50 17 47 14 C46 11 42 11 41 14 L39 18 L42 20 L40 27 Z\" fill=\"#C99A3B\" stroke=\"#6B4A16\" stroke-width=\"0.7\"/><path d=\"M14 40 Q30 34 46 40\" stroke=\"#3C8D4F\" stroke-width=\"2.6\" fill=\"none\"/>"
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 188,
+        "y": 16,
+        "width": 98,
+        "size": 26,
+        "text": "الصومال",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 65.4,
+        "width": 268,
+        "size": 67.2,
+        "text": "AC 1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

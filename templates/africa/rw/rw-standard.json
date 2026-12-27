@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rw-standard",
+  "names": {
+    "en": "Rwanda",
+    "zh": "卢旺达"
+  },
+  "country": "RW",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "RLL NNN L",
+    "sample": "RAB 123 C",
+    "hint": {
+      "en": "R + 2 letters + 3 digits + letter",
+      "zh": "R + 2 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Rwanda",
+    "https://www.matriculasdelmundo.com/en/rwanda.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Front plate; the rear plate is yellow. The round seal is a plain grey stand-in. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 19.5,
+        "width": 430,
+        "size": 72.0,
+        "text": "RAB 123 C",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 466,
+        "y": 36,
+        "width": 36,
+        "height": 36.0,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9.4\" fill=\"#D3D8DD\" stroke=\"#A4ADB5\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"none\" stroke=\"#F2F4F6\" stroke-width=\"1.2\"/><path d=\"M4 13 L13 4 M7 16 L16 7\" stroke=\"#EEF1F4\" stroke-width=\"1\"/>"
+      }
+    ]
+  }
+}

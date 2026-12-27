@@ -1,0 +1,62 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "eh-government",
+  "names": {
+    "en": "Western Sahara · Sahrawi government",
+    "zh": "西撒哈拉 · 撒哈拉政府车辆"
+  },
+  "country": "EH",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1976-present",
+  "serial": {
+    "pattern": "GS\\H NN NNNNN",
+    "sample": "GSH 40 12345",
+    "hint": {
+      "en": "GSH + 2-digit region + 5 digits",
+      "zh": "GSH + 2 位地区代码 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Sahrawi_Arab_Democratic_Republic",
+    "https://www.matriculasdelmundo.com/en/western-sahara.html"
+  ],
+  "notes": "Plate issued by the Sahrawi Arab Democratic Republic. The size is assumed to be 520 x 110 mm. Vehicles in the area under Moroccan administration carry Moroccan plates. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#00A693"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18,
+        "width": 488,
+        "size": 75,
+        "text": "GSH 40 12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

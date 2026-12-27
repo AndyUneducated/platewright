@@ -1,0 +1,95 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "zw-standard",
+  "names": {
+    "en": "Zimbabwe",
+    "zh": "津巴布韦"
+  },
+  "country": "ZW",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "LLL  NNNN",
+    "sample": "ABC  1234",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Zimbabwe",
+    "https://www.matriculasdelmundo.com/en/zimbabwe.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Rear plate, black on yellow; front plates may be white. Two spaces in the registration leave room for the national emblem, which is a simplified original drawing. The size is the British one. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 20.05,
+        "width": 496,
+        "size": 70.9,
+        "text": "ABC  1234",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 209,
+        "y": 26,
+        "width": 46,
+        "height": 57.5,
+        "viewBox": [
+          0,
+          0,
+          40,
+          50
+        ],
+        "markup": "<path d=\"M20 3 C23 3 24 5 23.6 7 L26 8.4 L23.4 9.6 C24 14 23 20 21.6 24 H18 C16 18 16.4 10 17.4 6 C17.8 4 18.6 3 20 3 Z\" fill=\"#D9A21B\" stroke=\"#7A5A0A\" stroke-width=\"0.7\"/><path d=\"M14 24 H26 V27 H14 Z\" fill=\"#7A5A0A\"/><path d=\"M11 28 H29 V38 C29 42 24 45 20 47 C16 45 11 42 11 38 Z\" fill=\"#2E8B4A\" stroke=\"#7A5A0A\" stroke-width=\"0.8\"/><path d=\"M11.6 33 H28.4\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><path d=\"M16 42 V38 H18 V36 H22 V38 H24 V42 Z\" fill=\"#8A8F94\"/><path d=\"M8 28 L6 46 M32 28 L34 46\" stroke=\"#8A5A2B\" stroke-width=\"2.4\"/>"
+      }
+    ]
+  }
+}

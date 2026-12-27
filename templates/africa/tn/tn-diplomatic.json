@@ -1,0 +1,108 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tn-diplomatic",
+  "names": {
+    "en": "Tunisia · Diplomatic",
+    "zh": "突尼斯 · 外交"
+  },
+  "country": "TN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN CD",
+    "sample": "12 CD",
+    "hint": {
+      "en": "Mission code + CD + س د + number",
+      "zh": "使团代码 + CD + س د + 编号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tunisia"
+  ],
+  "notes": "Black on white with CD and its Arabic equivalent. The spacing is estimated. Gidole with a stroke and Noto Sans Arabic stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 19.5,
+        "width": 232,
+        "size": 72.0,
+        "text": "12 CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      },
+      {
+        "id": "corps-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 28,
+        "width": 120,
+        "size": 46,
+        "text": "س د",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 390,
+        "y": 19.5,
+        "width": 112,
+        "size": 72.0,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

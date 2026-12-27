@@ -1,0 +1,139 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cd-standard",
+  "names": {
+    "en": "Congo - Kinshasa",
+    "zh": "刚果（金）"
+  },
+  "country": "CD",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "NNNNLL",
+    "sample": "1234AB",
+    "hint": {
+      "en": "4 digits + 2 letters; the province code is a separate field",
+      "zh": "4 位数字 + 2 位字母；省代码是单独的文字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Democratic_Republic_of_the_Congo",
+    "https://www.matriculasdelmundo.com/en/democratic-republic-congo.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "480 x 112 mm, flag and CGO on the left, province code after the vertical bar (19 is Nord-Kivu, 01 Kinshasa). Share Tech Mono with a stroke stands in for the FE-Schrift dies. The holographic foil on the characters is not reproduced.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 112,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 474,
+        "height": 106,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 16,
+        "width": 46,
+        "height": 30.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"20\" fill=\"#0095DA\"/><path d=\"M0 20 V14.5 L22 0 H30 V5.5 L8 20 Z\" fill=\"#F7D618\"/><path d=\"M0 20 V16 L24.2 0 H30 V4 L5.8 20 Z\" fill=\"#CE1021\"/><polygon points=\"5.00,1.20 5.85,3.83 8.61,3.83 6.38,5.45 7.23,8.07 5.00,6.45 2.77,8.07 3.62,5.45 1.39,3.83 4.15,3.83\" fill=\"#F7D618\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 62,
+        "width": 52,
+        "size": 20,
+        "text": "CGO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 20.55,
+        "width": 306,
+        "size": 70.9,
+        "text": "1234AB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 382,
+        "y": 4,
+        "width": 6,
+        "height": 104,
+        "fill": "#8D9196"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 394,
+        "y": 20.55,
+        "width": 78,
+        "size": 70.9,
+        "text": "19",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      }
+    ]
+  }
+}

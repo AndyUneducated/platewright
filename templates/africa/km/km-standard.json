@@ -1,0 +1,93 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "km-standard",
+  "names": {
+    "en": "Comoros",
+    "zh": "科摩罗"
+  },
+  "country": "KM",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1993-present",
+  "serial": {
+    "pattern": "NNN LL NN",
+    "sample": "123 AB 73",
+    "hint": {
+      "en": "3 digits + 2 letters + 2-digit region",
+      "zh": "3 位数字 + 2 位字母 + 2 位地区代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Comoros",
+    "https://www.matriculasdelmundo.com/en/comoro-islands.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "White on black; the crescent and stars are optional. The sources give one or two letters. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#D9DCDF",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "crescent",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 20,
+        "width": 48,
+        "height": 70.0,
+        "viewBox": [
+          0,
+          0,
+          48,
+          70
+        ],
+        "markup": "<path d=\"M34 4 A33 33 0 1 0 34 66 A27 32 0 0 1 34 4 Z\" fill=\"#E9ECEE\"/><polygon points=\"34.00,8.60 35.21,12.33 39.14,12.33 35.96,14.64 37.17,18.37 34.00,16.06 30.83,18.37 32.04,14.64 28.86,12.33 32.79,12.33\" fill=\"#E9ECEE\"/><polygon points=\"34.00,22.60 35.21,26.33 39.14,26.33 35.96,28.64 37.17,32.37 34.00,30.06 30.83,32.37 32.04,28.64 28.86,26.33 32.79,26.33\" fill=\"#E9ECEE\"/><polygon points=\"34.00,36.60 35.21,40.33 39.14,40.33 35.96,42.64 37.17,46.37 34.00,44.06 30.83,46.37 32.04,42.64 28.86,40.33 32.79,40.33\" fill=\"#E9ECEE\"/><polygon points=\"34.00,50.60 35.21,54.33 39.14,54.33 35.96,56.64 37.17,60.37 34.00,58.06 30.83,60.37 32.04,56.64 28.86,54.33 32.79,54.33\" fill=\"#E9ECEE\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 18,
+        "width": 420,
+        "size": 75,
+        "text": "123 AB 73",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#E9ECEE"
+      }
+    ]
+  }
+}

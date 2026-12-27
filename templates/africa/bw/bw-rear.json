@@ -1,0 +1,76 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bw-rear",
+  "names": {
+    "en": "Botswana · Rear",
+    "zh": "博茨瓦纳 · 后牌"
+  },
+  "country": "BW",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1995-present",
+  "serial": {
+    "pattern": "B NNN LLL",
+    "sample": "B 123 ABC",
+    "hint": {
+      "en": "B + 3 digits + 3 letters, without Q",
+      "zh": "B + 3 位数字 + 3 位字母（不用 Q）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Botswana",
+    "https://www.matriculasdelmundo.com/en/botswana.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Rear plate; the front plate is white. The plates are described as a little taller than European ones; 440 x 120 mm is an estimate from a picture. Overpass stands in for the British-style lettering.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433.0,
+        "height": 113.0,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 23,
+        "width": 404,
+        "size": 74,
+        "text": "B 123 ABC",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

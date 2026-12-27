@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ss-standard",
+  "names": {
+    "en": "South Sudan",
+    "zh": "南苏丹"
+  },
+  "country": "SS",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "NNN LL",
+    "sample": "123 AB",
+    "hint": {
+      "en": "SSD above 3 digits + 2 letters",
+      "zh": "上方为 SSD，下方为 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Sudan",
+    "https://www.matriculasdelmundo.com/en/south-sudan.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Three-part layout used since 2020: flag and a round badge with PR on the left, SSD above the registration. The size is described as that of Egyptian plates, so 350 x 170 mm is used. The rhinoceros badge is an original drawing. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 350,
+      "height": 170,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 342,
+        "height": 162,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 82,
+        "y": 4,
+        "width": 2.6,
+        "height": 162,
+        "fill": "#111111"
+      },
+      {
+        "id": "top-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 82,
+        "y": 62,
+        "width": 264,
+        "height": 2.6,
+        "fill": "#111111"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 13,
+        "y": 18,
+        "width": 62,
+        "height": 41.33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"6.00\" fill=\"#000000\"/><rect x=\"0\" y=\"6.00\" width=\"30\" height=\"1.00\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"7.00\" width=\"30\" height=\"6.00\" fill=\"#DA121A\"/><rect x=\"0\" y=\"13.00\" width=\"30\" height=\"1.00\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"14.00\" width=\"30\" height=\"6.00\" fill=\"#078930\"/><path d=\"M0 0 L15.5 10 L0 20 Z\" fill=\"#0F47AF\"/><polygon points=\"6.51,6.58 6.51,9.19 9.00,10.00 6.51,10.81 6.51,13.42 4.98,11.31 2.49,12.12 4.02,10.00 2.49,7.88 4.98,8.69\" fill=\"#FCDD09\"/>"
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 21,
+        "y": 78,
+        "width": 46,
+        "height": 46.0,
+        "viewBox": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "markup": "<circle cx=\"24\" cy=\"24\" r=\"22\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M8 25 C9 18 16 16 22 17 C27 14 32 16 34 19 L37 15 L38 20 L42 24 L38 27 L33 26 L32 33 H28 L27 28 H18 L17 33 H13 L12 28 Z\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "badge-text",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 21,
+        "y": 130,
+        "width": 46,
+        "size": 16,
+        "text": "PR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 14.85,
+        "width": 170,
+        "size": 38.3,
+        "text": "SSD",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 79.55,
+        "width": 246,
+        "size": 70.9,
+        "text": "123 AB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ke-classic",
+  "names": {
+    "en": "Kenya · 1989 to 2022",
+    "zh": "肯尼亚 · 1989 至 2022"
+  },
+  "country": "KE",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1989-2022",
+  "serial": {
+    "pattern": "KLL NNNL",
+    "sample": "KBT 123A",
+    "hint": {
+      "en": "K + 2 letters + 3 digits + letter",
+      "zh": "K + 2 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kenya",
+    "https://www.matriculasdelmundo.com/en/kenya.html"
+  ],
+  "notes": "Front plate, black on white in British style; the rear plate was yellow. Overpass stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 18,
+        "width": 480,
+        "size": 74,
+        "text": "KBT 123A",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

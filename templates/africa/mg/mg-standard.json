@@ -1,0 +1,62 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mg-standard",
+  "names": {
+    "en": "Madagascar",
+    "zh": "马达加斯加"
+  },
+  "country": "MG",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNNN LLL",
+    "sample": "1234 TAB",
+    "hint": {
+      "en": "4 digits + 2 or 3 letters; the first letter is the province",
+      "zh": "4 位数字 + 2 至 3 位字母；第一位字母代表省份"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Madagascar",
+    "https://www.matriculasdelmundo.com/en/madagascar.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "White on black, no emblem; T is Antananarivo. Size and lettering are not strictly regulated. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 18,
+        "width": 472,
+        "size": 75,
+        "text": "1234 TAB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#F2F3F4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ls-government",
+  "names": {
+    "en": "Lesotho · Government",
+    "zh": "莱索托 · 政府车辆"
+  },
+  "country": "LS",
+  "category": "government",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "L NNNN",
+    "sample": "A 1234",
+    "hint": {
+      "en": "Letter + 4 digits",
+      "zh": "1 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lesotho",
+    "https://www.matriculasdelmundo.com/en/lesotho.html",
+    "https://thereporter.co.ls/2021/08/30/new-number-plates-now-available"
+  ],
+  "notes": "Coloured lettering with a mokorotlo hat in the same colour; plates with the coat of arms were withdrawn in 2021. The hat is an original drawing and the 440 x 120 mm size is an estimate. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433.0,
+        "height": 113.0,
+        "radius": 8,
+        "stroke": "#C4252B",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "mokorotlo",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 36,
+        "width": 48,
+        "height": 50.0,
+        "viewBox": [
+          0,
+          0,
+          48,
+          50
+        ],
+        "markup": "<path d=\"M4 46 Q24 40 44 46 Q40 27 28 17 L26.5 10 Q24 6 21.5 10 L20 17 Q8 27 4 46 Z\" fill=\"#C4252B\"/><path d=\"M10 38 Q24 32 38 38 M15 29 Q24 24 33 29\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" fill=\"none\"/><circle cx=\"24\" cy=\"6.5\" r=\"3.4\" fill=\"none\" stroke=\"#C4252B\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 22,
+        "width": 340,
+        "size": 76,
+        "text": "A 1234",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#C4252B"
+      }
+    ]
+  }
+}

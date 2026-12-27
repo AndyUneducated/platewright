@@ -1,0 +1,142 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "yt-standard",
+  "names": {
+    "en": "Mayotte",
+    "zh": "马约特"
+  },
+  "country": "YT",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL-NNN-LL",
+    "sample": "AB-123-CD",
+    "hint": {
+      "en": "2 letters + 3 digits + 2 letters",
+      "zh": "2 位字母 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mayotte",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "French plate with department 976. The shield on the right is a simplified original drawing. France has no official typeface; Barlow Semi Condensed has the usual look.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.5,
+        "y": 14,
+        "width": 32,
+        "height": 32,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 69,
+        "width": 37,
+        "size": 24,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 475,
+        "y": 0,
+        "width": 45,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-emblem",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 480.5,
+        "y": 14,
+        "width": 34,
+        "height": 34.0,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<path d=\"M6 3 H34 V22 C34 31 27 35 20 38 C13 35 6 31 6 22 Z\" fill=\"#FFFFFF\"/><path d=\"M8 5 H32 V19 H8 Z\" fill=\"#1E5AA8\"/><path d=\"M8 19 H32 V22 C32 30 26 33 20 36 C14 33 8 30 8 22 Z\" fill=\"#C8242B\"/><path d=\"M16 7 A6 6 0 1 0 25 14 A7 7 0 0 1 16 7 Z\" fill=\"#FFFFFF\"/><circle cx=\"16\" cy=\"25\" r=\"2.6\" fill=\"#F4C623\"/><circle cx=\"24\" cy=\"25\" r=\"2.6\" fill=\"#F4C623\"/>"
+      },
+      {
+        "id": "right-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 478,
+        "y": 69,
+        "width": 39,
+        "size": 22,
+        "text": "976",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 16.5,
+        "width": 408,
+        "size": 77,
+        "text": "AB-123-CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

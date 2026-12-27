@@ -15,14 +15,15 @@
     "pattern": "LL NN LL",
     "sample": "BX 47 KL",
     "hint": {
-      "en": "2 letters + 2 digits + 2 letters",
-      "zh": "2 位字母 + 2 位数字 + 2 位字母"
+      "en": "2 letters + 2 digits + 2 letters + GP",
+      "zh": "2 位字母 + 2 位数字 + 2 位字母 + GP"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface. A plain original shield replaces the provincial coat of arms, and its position is estimated.",
+  "notes": "Blue on white with the provincial coat of arms, which is replaced by a simplified original drawing. Gidole with a stroke stands in for the lettering.",
   "design": {
     "plate": {
       "width": 520,
@@ -46,12 +47,12 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 512,
-        "height": 105,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
         "radius": 6,
-        "stroke": "#12307A",
+        "stroke": "#1C3FA8",
         "strokeWidth": 2.4
       },
       {
@@ -59,30 +60,50 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 19,
-        "width": 336,
-        "size": 75,
+        "x": 14,
+        "y": 20.5,
+        "width": 340,
+        "size": 72.0,
         "text": "BX 47 KL",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 2,
         "fit": "squeeze",
-        "fill": "#12307A",
-        "letterSpacing": 4
+        "fill": "#1C3FA8",
+        "stroke": "#1C3FA8",
+        "strokeWidth": 3.0
       },
       {
         "id": "arms",
         "role": "emblem",
-        "type": "asset",
+        "type": "svg",
         "visible": true,
-        "x": 368,
-        "y": 31,
-        "width": 40,
-        "height": 46,
-        "asset": "shield",
-        "colors": {
-          "field": "#1E7A46"
-        }
+        "x": 362,
+        "y": 16,
+        "width": 54,
+        "height": 54.0,
+        "viewBox": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "markup": "<path d=\"M8 12 C3 16 3 26 6 34 L10 36 L12 20 Z M40 12 C45 16 45 26 42 34 L38 36 L36 20 Z\" fill=\"#C99A3B\" stroke=\"#6B4A16\" stroke-width=\"0.7\"/><path d=\"M12 12 H36 V28 C36 36 30 40 24 43 C18 40 12 36 12 28 Z\" fill=\"#1C3FA8\" stroke=\"#3A2A10\" stroke-width=\"0.9\"/><path d=\"M12.5 12.5 H35.5 V20 H12.5 Z\" fill=\"#F2F2F2\"/><circle cx=\"24\" cy=\"29\" r=\"5\" fill=\"#F2B632\"/><path d=\"M15 9 L17 4 L20.5 7 L24 2 L27.5 7 L31 4 L33 9 Z\" fill=\"#E0B13C\" stroke=\"#6B4A16\" stroke-width=\"0.6\"/><path d=\"M5 40 Q24 50 43 40\" stroke=\"#C99A3B\" stroke-width=\"2.6\" fill=\"none\"/>"
+      },
+      {
+        "id": "province-name",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 358,
+        "y": 78,
+        "width": 62,
+        "size": 10,
+        "text": "GAUTENG",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C4252B"
       },
       {
         "id": "province",
@@ -90,15 +111,17 @@
         "type": "text",
         "visible": true,
         "x": 420,
-        "y": 19,
-        "width": 84,
-        "size": 75,
+        "y": 20.5,
+        "width": 90,
+        "size": 72.0,
         "text": "GP",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#12307A",
-        "letterSpacing": 3
+        "fill": "#1C3FA8",
+        "stroke": "#1C3FA8",
+        "strokeWidth": 3.0
       }
     ]
   }

@@ -1,0 +1,110 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bi-standard",
+  "names": {
+    "en": "Burundi",
+    "zh": "布隆迪"
+  },
+  "country": "BI",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LNNNNL",
+    "sample": "C1234A",
+    "hint": {
+      "en": "Letter + 4 digits + letter; ordinary cars start with C",
+      "zh": "1 位字母 + 4 位数字 + 1 位字母；普通车辆以 C 开头"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Burundi",
+    "https://www.matriculasdelmundo.com/en/burundi.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Front plate, white; the rear plate is yellow with the same layout. Share Tech Mono with a stroke stands in for the FE-Schrift dies. The position of the flag is estimated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 18,
+        "width": 46,
+        "height": 30.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect width=\"30\" height=\"20\" fill=\"#1EB53A\"/><path d=\"M0 0 H30 L15 10 Z M0 20 H30 L15 10 Z\" fill=\"#CE1126\"/><path d=\"M0 0 L30 20 M30 0 L0 20\" stroke=\"#FFFFFF\" stroke-width=\"3.4\"/><circle cx=\"15\" cy=\"10\" r=\"5.6\" fill=\"#FFFFFF\"/><polygon points=\"15.00,5.80 15.34,6.84 16.43,6.84 15.54,7.48 15.88,8.51 15.00,7.87 14.12,8.51 14.46,7.48 13.57,6.84 14.66,6.84\" fill=\"#CE1126\"/><polygon points=\"12.60,10.10 12.94,11.14 14.03,11.14 13.14,11.78 13.48,12.81 12.60,12.17 11.72,12.81 12.06,11.78 11.17,11.14 12.26,11.14\" fill=\"#CE1126\"/><polygon points=\"17.40,10.10 17.74,11.14 18.83,11.14 17.94,11.78 18.28,12.81 17.40,12.17 16.52,12.81 16.86,11.78 15.97,11.14 17.06,11.14\" fill=\"#CE1126\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 62,
+        "width": 52,
+        "size": 20,
+        "text": "BU",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 19.55,
+        "width": 432,
+        "size": 70.9,
+        "text": "C1234A",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-government",
+  "names": {
+    "en": "South Africa · Government",
+    "zh": "南非 · 政府车辆"
+  },
+  "country": "ZA",
+  "category": "government",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "GLL NNN G",
+    "sample": "GBC 123 G",
+    "hint": {
+      "en": "G + 2 letters + 3 digits + G",
+      "zh": "G + 2 位字母 + 3 位数字 + G"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa"
+  ],
+  "notes": "National and provincial government vehicle, black on yellow. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "GBC 123 G",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

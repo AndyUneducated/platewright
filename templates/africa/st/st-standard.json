@@ -1,0 +1,65 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "st-standard",
+  "names": {
+    "en": "São Tomé & Príncipe",
+    "zh": "圣多美和普林西比"
+  },
+  "country": "ST",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2001-present",
+  "serial": {
+    "pattern": "STP-NN-NNL",
+    "sample": "STP-12-34A",
+    "hint": {
+      "en": "STP + 4 digits + letter",
+      "zh": "STP + 4 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_São_Tomé_and_Príncipe",
+    "https://www.matriculasdelmundo.com/en/sao-tome.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "White on black after the old Portuguese model. Wikipedia gives one suffix letter in its text and two in its example; one is shown. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 19.5,
+        "width": 488,
+        "size": 72.0,
+        "text": "STP-12-34A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-nc-standard",
+  "names": {
+    "en": "South Africa · Northern Cape",
+    "zh": "南非 · 北开普省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-NC",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNN \\NC",
+    "sample": "BCD 123 NC",
+    "hint": {
+      "en": "3 letters without vowels + 3 digits + province",
+      "zh": "3 位字母（不用元音）+ 3 位数字 + 省代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
+  ],
+  "notes": "Green lettering over a gemsbok and sand dunes. The artwork is original and simplified. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "dunes",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113.0,
+        "viewBox": [
+          0,
+          0,
+          520,
+          113
+        ],
+        "markup": "<path d=\"M0 74 Q70 40 150 72 T330 66 Q420 34 520 68 V113 H0 Z\" fill=\"#EBC277\"/><path d=\"M0 94 Q130 74 260 92 T520 86 V113 H0 Z\" fill=\"#DDA956\"/><path d=\"M50 104 q3 -12 -2 -16 M50 104 q0 -10 5 -15 M50 104 q4 -8 11 -10\" stroke=\"#8FA85A\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M96 104 q3 -12 -2 -16 M96 104 q0 -10 5 -15 M96 104 q4 -8 11 -10\" stroke=\"#8FA85A\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M300 104 q3 -12 -2 -16 M300 104 q0 -10 5 -15 M300 104 q4 -8 11 -10\" stroke=\"#8FA85A\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M350 104 q3 -12 -2 -16 M350 104 q0 -10 5 -15 M350 104 q4 -8 11 -10\" stroke=\"#8FA85A\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M446 104 q3 -12 -2 -16 M446 104 q0 -10 5 -15 M446 104 q4 -8 11 -10\" stroke=\"#8FA85A\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M480 104 q3 -12 -2 -16 M480 104 q0 -10 5 -15 M480 104 q4 -8 11 -10\" stroke=\"#8FA85A\" stroke-width=\"1.4\" fill=\"none\"/>"
+      },
+      {
+        "id": "gemsbok",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 196,
+        "y": 14,
+        "width": 80,
+        "height": 73.14,
+        "viewBox": [
+          0,
+          0,
+          70,
+          64
+        ],
+        "markup": "<path d=\"M10 62 L12 42 C8 38 8 30 14 27 L40 24 C46 23 48 20 51 17 L56 14 L66 23 L64 27 L57 25 C53 30 52 38 48 43 L49 62 H45 L42 45 L20 46 L17 62 H14 L15 48 Z\" fill=\"#B0834E\" stroke=\"#3E2A14\" stroke-width=\"0.9\"/><path d=\"M15 43 Q32 47 47 41\" stroke=\"#1F160B\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M54 15 Q51 6 42 0 M56 14 Q55 5 48 -1\" stroke=\"#1F160B\" stroke-width=\"1.7\" fill=\"none\"/><path d=\"M50 17 L45 14 L49 20 Z\" fill=\"#B0834E\" stroke=\"#3E2A14\" stroke-width=\"0.8\"/><path d=\"M57 16 L60 22 L64 24\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M10 30 Q4 38 6 50\" stroke=\"#1F160B\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#2C9A4B",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 21.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "BCD 123 NC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#2C9A4B",
+        "stroke": "#2C9A4B",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

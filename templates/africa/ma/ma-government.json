@@ -1,0 +1,87 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ma-government",
+  "names": {
+    "en": "Morocco · Government",
+    "zh": "摩洛哥 · 政府车辆"
+  },
+  "country": "MA",
+  "category": "government",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "123456",
+    "hint": {
+      "en": "6 digits + المغرب",
+      "zh": "6 位数字 + المغرب（摩洛哥）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco"
+  ],
+  "notes": "State-owned civilian vehicle: white digits on black, then المغرب (Morocco) in red. The white field behind the red word is assumed from the related official plates. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0C0C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 316,
+        "size": 75,
+        "text": "123456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 350,
+        "y": 8,
+        "width": 162,
+        "height": 94,
+        "radius": 4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-ar",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 360,
+        "y": 30,
+        "width": 142,
+        "size": 42,
+        "text": "المغرب",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C4252B"
+      }
+    ]
+  }
+}

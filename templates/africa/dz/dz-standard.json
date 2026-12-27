@@ -1,0 +1,62 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dz-standard",
+  "names": {
+    "en": "Algeria",
+    "zh": "阿尔及利亚"
+  },
+  "country": "DZ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNNNN 1NN NN",
+    "sample": "12345 126 16",
+    "hint": {
+      "en": "5 digits + class and year + province",
+      "zh": "5 位数字 + 车辆类别和年份 + 省代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Algeria",
+    "https://www.matriculasdelmundo.com/en/algeria.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Front plate; the rear plate is yellow. 75 mm digits as regulated; the middle group is the vehicle class (1, private) and the year, 16 is Algiers. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 17.5,
+        "width": 488,
+        "size": 75,
+        "text": "12345 126 16",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

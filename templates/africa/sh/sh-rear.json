@@ -1,0 +1,63 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sh-rear",
+  "names": {
+    "en": "St. Helena · Rear",
+    "zh": "圣赫勒拿 · 后牌"
+  },
+  "country": "SH",
+  "subdivision": "SH-HL",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1234",
+    "hint": {
+      "en": "Up to 4 digits",
+      "zh": "最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories",
+    "https://www.matriculasdelmundo.com/en/saint-helena.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Rear plate; the front plate is white. Overpass stands in for the British lettering. The size is the usual British one.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 16,
+        "width": 400,
+        "size": 79,
+        "text": "1234",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

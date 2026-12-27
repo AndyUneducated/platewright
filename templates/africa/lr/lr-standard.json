@@ -1,0 +1,250 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lr-standard",
+  "names": {
+    "en": "Liberia",
+    "zh": "利比里亚"
+  },
+  "country": "LR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "LNNNNN",
+    "sample": "A12345",
+    "hint": {
+      "en": "Letter + 5 digits",
+      "zh": "1 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Liberia",
+    "https://www.matriculasdelmundo.com/en/liberia.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "North American size, white band with the flag, the code LB and a county flag on the left. The county flag is a generic original drawing, and the sticker positions are estimated. Barlow Semi Condensed stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 152,
+        "fill": "#EE7B2E"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 39,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 4,
+        "y": 8,
+        "width": 31,
+        "height": 20.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0.00\" width=\"30\" height=\"1.82\" fill=\"#BF0A30\"/><rect x=\"0\" y=\"1.82\" width=\"30\" height=\"1.82\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"3.64\" width=\"30\" height=\"1.82\" fill=\"#BF0A30\"/><rect x=\"0\" y=\"5.45\" width=\"30\" height=\"1.82\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"7.27\" width=\"30\" height=\"1.82\" fill=\"#BF0A30\"/><rect x=\"0\" y=\"9.09\" width=\"30\" height=\"1.82\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"10.91\" width=\"30\" height=\"1.82\" fill=\"#BF0A30\"/><rect x=\"0\" y=\"12.73\" width=\"30\" height=\"1.82\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"14.55\" width=\"30\" height=\"1.82\" fill=\"#BF0A30\"/><rect x=\"0\" y=\"16.36\" width=\"30\" height=\"1.82\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"18.18\" width=\"30\" height=\"1.82\" fill=\"#BF0A30\"/><rect x=\"0\" y=\"0\" width=\"9.09\" height=\"9.09\" fill=\"#002868\"/><polygon points=\"4.50,1.30 5.24,3.58 7.64,3.58 5.70,4.99 6.44,7.27 4.50,5.86 2.56,7.27 3.30,4.99 1.36,3.58 3.76,3.58\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "oval",
+        "role": "band-left",
+        "type": "ellipse",
+        "visible": true,
+        "x": 4,
+        "y": 59,
+        "width": 31,
+        "height": 31,
+        "fill": "#FFFFFF",
+        "stroke": "#111111",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 69,
+        "width": 25,
+        "size": 11,
+        "text": "LB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "county",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 4,
+        "y": 122,
+        "width": 31,
+        "height": 20.67,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#1D4E9E\"/><path d=\"M0 14 Q8 7 15 12 T30 10 V20 H0 Z\" fill=\"#2F9E44\"/><rect x=\"0\" y=\"0\" width=\"10\" height=\"7\" fill=\"#BF0A30\"/><polygon points=\"5.00,1.20 5.54,2.86 7.28,2.86 5.87,3.88 6.41,5.54 5.00,4.52 3.59,5.54 4.13,3.88 2.72,2.86 4.46,2.86\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 10,
+        "width": 150,
+        "size": 17,
+        "text": "LIBERIA",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "month-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 252,
+        "y": 8,
+        "width": 38,
+        "height": 20,
+        "radius": 1.5,
+        "fill": "#1F49B6"
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255,
+        "y": 13,
+        "width": 32,
+        "size": 10,
+        "text": "MAR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "year-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 252,
+        "y": 124,
+        "width": 38,
+        "height": 20,
+        "radius": 1.5,
+        "fill": "#1F49B6"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255,
+        "y": 129,
+        "width": 32,
+        "size": 10,
+        "text": "26",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 43,
+        "width": 248,
+        "size": 66,
+        "text": "A12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 52,
+        "y": 8,
+        "width": 8,
+        "height": 8,
+        "fill": "#2B2B2B"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 236,
+        "y": 8,
+        "width": 8,
+        "height": 8,
+        "fill": "#2B2B2B"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 52,
+        "y": 136,
+        "width": 8,
+        "height": 8,
+        "fill": "#2B2B2B"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "ellipse",
+        "visible": true,
+        "x": 236,
+        "y": 136,
+        "width": 8,
+        "height": 8,
+        "fill": "#2B2B2B"
+      }
+    ]
+  }
+}

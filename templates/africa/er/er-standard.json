@@ -1,0 +1,119 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "er-standard",
+  "names": {
+    "en": "Eritrea",
+    "zh": "厄立特里亚"
+  },
+  "country": "ER",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LNNNN",
+    "sample": "A1234",
+    "hint": {
+      "en": "Letter + 4 digits; the number in the band is the vehicle type",
+      "zh": "1 位字母 + 4 位数字；色带中的数字是车辆类型"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Eritrea",
+    "https://www.matriculasdelmundo.com/en/eritrea.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "The layout follows an illustration and a description: ER and the vehicle type (1 private, 3 commercial) in a coloured band. Band width and shade are estimated. Gidole with a stroke and Noto Sans stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 158,
+        "height": 110,
+        "fill": "#3E8FDC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 14,
+        "width": 68,
+        "size": 40,
+        "text": "ER",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "type",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 24,
+        "width": 62,
+        "size": 68,
+        "text": "1",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 19.5,
+        "width": 324,
+        "size": 72.0,
+        "text": "A1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

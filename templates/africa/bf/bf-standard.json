@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bf-standard",
+  "names": {
+    "en": "Burkina Faso",
+    "zh": "布基纳法索"
+  },
+  "country": "BF",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "NNNN L",
+    "sample": "1234 A",
+    "hint": {
+      "en": "4 digits + series letter; the small digit and the region code are separate fields",
+      "zh": "4 位数字 + 系列字母；小号数字和地区代码是单独的文字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Burkina_Faso",
+    "https://www.matriculasdelmundo.com/en/burkina-faso.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Layout used since 2019: yellow plate, map in the flag colours and BF on the left, region code at the end, QR code at the right. The size is assumed to be the usual 520 x 110 mm. The map is a simplified original outline and the code pattern is decorative, not a readable code. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "map",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 15,
+        "width": 44,
+        "height": 32.0,
+        "viewBox": [
+          0,
+          0,
+          44,
+          32
+        ],
+        "markup": "<defs><clipPath id=\"bfmap\"><path d=\"M1.0 26.6 L5.8 30.4 L15.4 31.0 L15.4 23.3 L29.7 22.8 L35.6 23.3 L43.0 18.4 L41.4 14.1 L35.6 11.9 L31.3 2.1 L26.5 1.0 L19.6 5.9 L14.3 8.7 L9.0 10.3 L7.4 15.7 L2.1 19.0 Z\"/></clipPath></defs><g clip-path=\"url(#bfmap)\"><rect x=\"0\" y=\"0\" width=\"44\" height=\"16\" fill=\"#EF2B2D\"/><rect x=\"0\" y=\"16\" width=\"44\" height=\"16\" fill=\"#009E49\"/><polygon points=\"22.00,11.00 23.23,14.80 27.23,14.80 24.00,17.15 25.23,20.95 22.00,18.60 18.77,20.95 20.00,17.15 16.77,14.80 20.77,14.80\" fill=\"#FCD116\"/></g>"
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 62,
+        "width": 44,
+        "size": 20,
+        "text": "BF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18,
+        "width": 270,
+        "size": 75,
+        "text": "1234 A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 334,
+        "y": 57,
+        "width": 26,
+        "size": 36,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 376,
+        "y": 18,
+        "width": 92,
+        "size": 75,
+        "text": "03",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "qr",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 476,
+        "y": 14,
+        "width": 26,
+        "height": 26.0,
+        "viewBox": [
+          0,
+          0,
+          15,
+          15
+        ],
+        "markup": "<path d=\"M5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1z\" fill=\"#111111\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#111111\"/>"
+      }
+    ]
+  }
+}

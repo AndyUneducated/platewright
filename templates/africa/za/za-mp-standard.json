@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-mp-standard",
+  "names": {
+    "en": "South Africa · Mpumalanga",
+    "zh": "南非 · 普马兰加省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-MP",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNN MP",
+    "sample": "BCD 123 MP",
+    "hint": {
+      "en": "3 letters without vowels + 3 digits + province",
+      "zh": "3 位字母（不用元音）+ 3 位数字 + 省代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
+  ],
+  "notes": "Black on white over a stylised rising sun, which is an original drawing. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "sun",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 180,
+        "y": 14,
+        "width": 150,
+        "height": 84.0,
+        "viewBox": [
+          0,
+          0,
+          150,
+          84
+        ],
+        "markup": "<path d=\"M50 50 A28 28 0 0 1 106 50 Z\" fill=\"#F5D21F\"/><path d=\"M78 16 V4 M56 24 L48 14 M100 24 L108 14 M44 40 L32 34 M112 40 L124 34\" stroke=\"#F5D21F\" stroke-width=\"5\"/><path d=\"M4 56 Q70 22 146 72\" stroke=\"#2A5BC4\" stroke-width=\"8\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 21.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "BCD 123 MP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}

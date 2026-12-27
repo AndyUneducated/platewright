@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ci-classic",
+  "names": {
+    "en": "Côte d’Ivoire · 1992 to 2023",
+    "zh": "科特迪瓦 · 1992 至 2023"
+  },
+  "country": "CI",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1992-2023",
+  "serial": {
+    "pattern": "NNNN LL NN",
+    "sample": "1234 CN 01",
+    "hint": {
+      "en": "4 digits + 2 letters + 2-digit region code",
+      "zh": "4 位数字 + 2 位字母 + 2 位地区代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ivory_Coast",
+    "https://www.matriculasdelmundo.com/en/ivory-coast.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "White on blue with an orange band on the right. The map is a simplified original outline; the shades are estimated. Barlow Semi Condensed stands in for the French-style dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#2F6FC4"
+      },
+      {
+        "id": "band",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 450,
+        "y": 0,
+        "width": 70,
+        "height": 110,
+        "fill": "#E8742C"
+      },
+      {
+        "id": "map",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 463,
+        "y": 10,
+        "width": 44,
+        "height": 44.0,
+        "viewBox": [
+          0,
+          0,
+          44,
+          44
+        ],
+        "markup": "<circle cx=\"22\" cy=\"22\" r=\"20\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><path d=\"M13.3 35.6 L32.4 32.5 L35.0 18.9 L33.7 12.4 L28.5 11.9 L22.0 9.3 L19.0 8.4 L11.2 10.2 L10.3 15.4 L9.9 22.0 L9.0 26.4 L13.8 30.8 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 460,
+        "y": 66,
+        "width": 50,
+        "size": 26,
+        "text": "CI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 420,
+        "size": 75,
+        "text": "1234 CN 01",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tz-diplomatic",
+  "names": {
+    "en": "Tanzania · Diplomatic",
+    "zh": "坦桑尼亚 · 外交"
+  },
+  "country": "TZ",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "T NNN CD NN",
+    "sample": "T 111 CD 23",
+    "hint": {
+      "en": "T + country code + CD + number",
+      "zh": "T + 国家代码 + CD + 编号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tanzania",
+    "https://www.matriculasdelmundo.com/en/tanzania.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Diplomatic mission, yellow on green; the first number is the country. International organisations use white on blue. Saira Semi Condensed stands in for the FE-Schrift dies.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#12703F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#F7D417",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18.5,
+        "width": 488,
+        "size": 74,
+        "text": "T 111 CD 23",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#F7D417"
+      }
+    ]
+  }
+}

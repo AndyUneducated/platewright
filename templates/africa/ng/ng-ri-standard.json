@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ng-ri-standard",
+  "names": {
+    "en": "Nigeria · Rivers",
+    "zh": "尼日利亚 · 河流州"
+  },
+  "country": "NG",
+  "subdivision": "NG-RI",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "LLL-NNNLL",
+    "sample": "PHC-123AB",
+    "hint": {
+      "en": "3-letter local government code + 3 digits + 2 letters",
+      "zh": "3 位地方政府代码 + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nigeria",
+    "https://www.matriculasdelmundo.com/en/nigeria.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "North American size. The background holds a green outline map of Nigeria and a strip of landscape; both are simplified original drawings. PHC (Port Harcourt) is a commonly seen code that the listed sources do not confirm. Barlow Condensed stands in for the plate dies, and the FRSC security marks are left out.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 152,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "map",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 84,
+        "y": 18,
+        "width": 140,
+        "height": 114.0,
+        "viewBox": [
+          0,
+          0,
+          140,
+          114
+        ],
+        "markup": "<path d=\"M2.8 87.9 L3.9 58.1 L13.0 36.4 L13.0 27.2 L18.6 6.6 L34.4 2.0 L60.4 8.9 L107.8 11.2 L125.9 4.3 L132.7 19.2 L137.2 29.5 L123.6 45.5 L110.1 70.8 L97.7 85.6 L76.2 86.8 L68.3 107.4 L40.1 112.0 L28.8 93.7 Z\" fill=\"#BDEBD3\" stroke=\"#7CC9A2\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "ground",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 118,
+        "width": 300,
+        "height": 34.0,
+        "viewBox": [
+          0,
+          0,
+          300,
+          34
+        ],
+        "markup": "<path d=\"M0 19 L18 13 L34 17 L52 7 L70 5 L84 15 L110 16 L150 17 L190 16 L202 16 L202 9 Q190 8 196 4 Q210 0 224 4 Q230 8 212 9 L212 16 L236 15 L262 9 L286 15 L300 13 V34 H0 Z\" fill=\"#1E7B45\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 146,
+        "radius": 8,
+        "stroke": "#1E7B45",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 10,
+        "width": 38,
+        "height": 25.33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          20
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"10\" height=\"20\" fill=\"#008751\"/><rect x=\"10\" y=\"0\" width=\"10\" height=\"20\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"0\" width=\"10\" height=\"20\" fill=\"#008751\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 9,
+        "width": 180,
+        "size": 17,
+        "text": "RIVERS",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 31,
+        "width": 180,
+        "size": 7,
+        "text": "TREASURE BASE OF THE NATION",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 52,
+        "width": 280,
+        "size": 56,
+        "text": "PHC-123AB",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#2443C4"
+      },
+      {
+        "id": "federal",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 138.5,
+        "width": 196,
+        "size": 6.5,
+        "text": "FEDERAL REPUBLIC OF NIGERIA",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0.6,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

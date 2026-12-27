@@ -1,0 +1,175 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sd-taxi",
+  "names": {
+    "en": "Sudan · Bus and taxi",
+    "zh": "苏丹 · 公交车和出租车"
+  },
+  "country": "SD",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "12345",
+    "hint": {
+      "en": "State code + 5 digits, in Arabic and Latin",
+      "zh": "州代码 + 5 位数字，阿拉伯文与拉丁文对照"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sudan",
+    "https://www.matriculasdelmundo.com/en/sudan.html",
+    "https://www.matriculasdelmundo.com/en/africa.php"
+  ],
+  "notes": "Bus or taxi, black on green; the shade is estimated. 320 x 160 mm; خ / KH is Khartoum. A one-digit prefix before the state code, mentioned by Wikipedia, is left out. The internal proportions are estimated and the grey bar carries no lettering here. Noto Sans and Noto Sans Arabic stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 160,
+        "fill": "#58B56B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 313.0,
+        "height": 153.0,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "top-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 46,
+        "width": 312,
+        "height": 2.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 15,
+        "width": 132,
+        "size": 21,
+        "text": "SUDAN",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 14,
+        "width": 108,
+        "size": 22,
+        "text": "السودان",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 108,
+        "y": 48,
+        "width": 12,
+        "height": 108,
+        "fill": "#B9BDC1"
+      },
+      {
+        "id": "state-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 58,
+        "width": 82,
+        "size": 30,
+        "text": "خ",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 108,
+        "width": 86,
+        "size": 38,
+        "text": "KH",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "digits-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 128,
+        "y": 60,
+        "width": 180,
+        "size": 46,
+        "text": "١٢٣٤٥",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 121,
+        "width": 176,
+        "size": 24,
+        "text": "12345",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

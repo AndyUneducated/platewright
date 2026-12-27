@@ -1,0 +1,143 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "za-ec-standard",
+  "names": {
+    "en": "South Africa · Eastern Cape",
+    "zh": "南非 · 东开普省"
+  },
+  "country": "ZA",
+  "subdivision": "ZA-EC",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLL NNN EC",
+    "sample": "BCD 123 EC",
+    "hint": {
+      "en": "3 letters without vowels + 3 digits + province",
+      "zh": "3 位字母（不用元音）+ 3 位数字 + 省代码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
+    "https://www.matriculasdelmundo.com/en/south-africa.html"
+  ],
+  "notes": "Black lettering over an elephant, an aloe and the coast. All artwork is original and simplified; the slogan is read from an illustration. Gidole with a stroke stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "landscape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113.0,
+        "viewBox": [
+          0,
+          0,
+          520,
+          113
+        ],
+        "markup": "<rect width=\"520\" height=\"113\" fill=\"#FBFAF2\"/><circle cx=\"356\" cy=\"48\" r=\"40\" fill=\"#BFE0F5\"/><circle cx=\"356\" cy=\"48\" r=\"26\" fill=\"#E2F2FB\"/><path d=\"M0 86 Q90 62 200 84 T420 78 L520 72 V113 H0 Z\" fill=\"#BFDDA9\"/><path d=\"M230 113 Q300 82 380 90 T520 88 V113 Z\" fill=\"#7FB9E6\"/><path d=\"M300 100 Q340 94 380 100 M400 98 Q440 92 480 98\" stroke=\"#FFFFFF\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "elephant",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 92,
+        "y": 18,
+        "width": 96,
+        "height": 76.8,
+        "viewBox": [
+          0,
+          0,
+          80,
+          64
+        ],
+        "markup": "<path d=\"M8 52 V30 C8 16 20 8 36 8 C44 2 58 4 62 14 C66 22 66 30 64 40 C64 48 70 50 74 46 L76 50 C70 58 59 56 58 46 L57 36 L52 34 V60 H42 V44 H26 V60 H15 V40 Z\" fill=\"#CDBB92\"/><path d=\"M46 10 C40 18 42 30 50 33 C54 26 54 16 50 10 Z\" fill=\"#BBA778\"/><path d=\"M60 34 Q64 42 72 40 Q66 38 63 31 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "aloe",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 446,
+        "y": 16,
+        "width": 54,
+        "height": 86.4,
+        "viewBox": [
+          0,
+          0,
+          40,
+          64
+        ],
+        "markup": "<path d=\"M18 62 V40 H22 V62 Z\" fill=\"#5E8C4A\"/><path d=\"M20 44 L2 32 L14 48 Z M20 44 L38 32 L26 48 Z M20 48 L4 48 L18 54 Z M20 48 L36 48 L22 54 Z M20 42 L10 24 L19 40 Z M20 42 L30 24 L21 40 Z\" fill=\"#3F9B4E\"/><path d=\"M20 38 L16 14 L20 2 L24 14 Z M12 30 L6 14 L8 6 L13 16 Z M28 30 L34 14 L32 6 L27 16 Z\" fill=\"#D8402E\"/>"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 7,
+        "width": 300,
+        "size": 6.5,
+        "text": "FRIENDLY PROVINCE OF THE EASTERN CAPE",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A98434"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 21.5,
+        "width": 492,
+        "size": 72.0,
+        "text": "BCD 123 EC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.0
+      }
+    ]
+  }
+}
