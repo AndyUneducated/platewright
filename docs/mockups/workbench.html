@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workbench mockup, round 3</title>
+<style>
+  /* ---------- Four themes: one for the night, three for daylight ---------- */
+  :root { --font:"Helvetica Neue","Segoe UI","PingFang SC",system-ui,sans-serif; --label:var(--font); --r:7px; --r-lg:12px; --ring:var(--accent); }
+  /* Night: low glare for a dark room. No pure black, no pure white, a dimmed amber accent. */
+  [data-theme="night"] { --bg:#161718; --panel:#1d1e20; --card:#252629; --ink:#d9d6cf; --muted:#8e8d88; --line:#333437; --soft:rgba(255,255,255,.07); --accent:#d4a11e; --on:#1a1500; --stage:#111213; --g1:rgba(255,255,255,.10); }
+  /* Blue: the whole surface in one solid blue, white legend, yellow accent. */
+  [data-theme="blue"]  { --bg:#1744c4; --panel:#1b4dd6; --card:#2a5ce4; --ink:#ffffff; --muted:#c3d2ff; --line:#5a80ee; --soft:rgba(255,255,255,.13); --accent:#ffd447; --on:#1b1500; --stage:#143cb0; --g1:rgba(255,255,255,.16); }
+  /* Cream: warm paper that is easy on the eyes over a long session. */
+  [data-theme="cream"] { --bg:#ece2cc; --panel:#f5eedd; --card:#fbf6ea; --ink:#3a3226; --muted:#7d715c; --line:#d6c8aa; --soft:rgba(58,50,38,.08); --accent:#8a5712; --on:#ffffff; --stage:#e6dbc2; --g1:rgba(58,50,38,.18); }
+  /* White: plain and bright. */
+  [data-theme="white"] { --bg:#f1f2f4; --panel:#ffffff; --card:#ffffff; --ink:#15171a; --muted:#666b73; --line:#dadde2; --soft:rgba(0,0,0,.05); --accent:#1744c4; --on:#ffffff; --stage:#eceef1; --g1:rgba(0,0,0,.14); }
+
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.45 var(--font); display:grid; grid-template-rows:52px minmax(0,1fr); overflow:hidden; }
+  button,input,select { font:inherit; color:inherit; }
+  button { cursor:pointer; background:none; border:0; white-space:nowrap; }
+  :focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+  .plate-svg { display:block; width:100%; height:auto; }
+  .lab { font-family:var(--label); }
+
+  /* ---------- Header ---------- */
+  header { display:flex; align-items:center; gap:22px; padding:0 16px; background:var(--panel); border-bottom:1.5px solid var(--line); min-width:0; }
+  .logo { font:700 17px/1 var(--label); letter-spacing:.5px; display:flex; align-items:center; gap:9px; }
+  .logo i { width:32px; height:17px; border:2px solid var(--ink); border-radius:3px; position:relative; }
+  .logo i::after { content:""; position:absolute; inset:3px 4px; background:var(--accent); }
+  header nav { display:flex; height:100%; }
+  header nav button { padding:0 13px; color:var(--muted); font-weight:600; border-bottom:3px solid transparent; }
+  header nav button.on { color:var(--ink); border-color:var(--accent); }
+  .sp { flex:1; }
+  .themes { display:flex; gap:7px; }
+  .themes button { width:24px; height:24px; border-radius:50%; border:2px solid var(--panel); outline:1px solid var(--line); }
+  .themes button.on { outline:2px solid var(--ink); }
+  .icon { min-width:34px; padding:0 8px; height:34px; font-weight:700; border:1px solid var(--line); border-radius:var(--r); font-size:13px; }
+  .ghost { padding:7px 13px; border:1px solid var(--line); border-radius:var(--r); font-weight:600; }
+  .primary { padding:8px 17px; background:var(--accent); color:var(--on); border-radius:var(--r); font-weight:700; }
+
+  /* ---------- Desktop: three columns ---------- */
+  main { display:grid; grid-template-columns:300px minmax(0,1fr) 322px; min-height:0; }
+  aside { background:var(--panel); overflow:auto; min-height:0; }
+  .left { border-right:1.5px solid var(--line); display:flex; flex-direction:column; }
+  .right { border-left:1.5px solid var(--line); }
+  .ltabs { display:flex; border-bottom:1px solid var(--line); }
+  .ltabs button { flex:1; padding:11px 0; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; }
+  .ltabs button.on { color:var(--ink); border-color:var(--accent); }
+  .lbody { padding:13px; overflow:auto; }
+  .search { width:100%; padding:8px 11px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin:11px 0 13px; }
+  .chip { padding:3px 10px; border-radius:calc(var(--r) * 3); border:1px solid var(--line); color:var(--muted); font-size:12.5px; }
+  .chip.on { background:var(--ink); color:var(--panel); border-color:var(--ink); }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tile { display:flex; flex-direction:column; gap:5px; padding:9px 8px 7px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); text-align:left; min-width:0; }
+  .tile.on { border-color:var(--ring); box-shadow:0 0 0 2px var(--ring); }
+  .tile-plate { height:44px; display:flex; align-items:center; justify-content:center; }
+  .tile-plate .plate-svg { max-height:44px; width:auto; max-width:100%; }
+  .tile-name { font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tile-sub { font:11px var(--label); color:var(--muted); }
+
+  /* ---------- Canvas ---------- */
+  .canvas { position:relative; background:var(--stage); background-image:radial-gradient(var(--g1) 1px,transparent 1.3px); background-size:22px 22px; display:grid; place-items:center; min-width:0; min-height:0; overflow:hidden; }
+  .rig { position:relative; width:min(580px,66%); }
+  .rig [data-stage] { filter:drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
+  .dim { position:absolute; color:var(--ink); font:12px var(--label); font-variant-numeric:tabular-nums; }
+  .dim.w { left:0; right:0; top:-36px; text-align:center; border-bottom:1px solid var(--ink); padding-bottom:3px; }
+  .dim.w::before,.dim.w::after { content:""; position:absolute; bottom:-18px; width:1px; height:24px; background:var(--ink); }
+  .dim.w::before { left:0; } .dim.w::after { right:0; }
+  .dim.h { top:0; bottom:0; left:-84px; width:68px; display:flex; align-items:center; justify-content:flex-end; padding-right:9px; border-right:1px solid var(--ink); }
+  .dim.h::before,.dim.h::after { content:""; position:absolute; right:-18px; width:24px; height:1px; background:var(--ink); }
+  .dim.h::before { top:0; } .dim.h::after { bottom:0; }
+  .handle { position:absolute; width:9px; height:9px; background:var(--card); border:1.5px solid var(--accent); }
+  .crumb { position:absolute; top:16px; left:20px; color:var(--muted); font-family:var(--label); }
+  .crumb b { color:var(--ink); } .crumb small { font-size:12px; }
+  .zoom { position:absolute; top:13px; right:16px; display:flex; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); }
+  .zoom button { padding:4px 11px; }
+  .tools { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); display:flex; gap:2px; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:5px; box-shadow:0 6px 18px rgba(0,0,0,.22); }
+  .tools button { padding:7px 12px; border-radius:var(--r); font-weight:600; }
+  .tools button.on,.tools button:hover { background:var(--soft); }
+  .tools hr { width:1px; border:0; background:var(--line); margin:4px 5px; }
+  .tools kbd { font:11px var(--label); color:var(--muted); margin-left:5px; }
+
+  /* ---------- Inspector ---------- */
+  .sec { padding:14px 16px 16px; border-bottom:1px solid var(--line); }
+  .sec h2 { font:700 13px var(--label); margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; }
+  .sec h2 { white-space:nowrap; }
+  .sec h2 small { font-weight:400; color:var(--muted); text-align:right; white-space:normal; }
+  .big { width:100%; padding:9px 11px; font:700 22px/1.1 "DIN Alternate","Bahnschrift","Arial Narrow",sans-serif; letter-spacing:2px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); }
+  .hint { margin-top:6px; font-size:12px; color:var(--muted); }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0; min-height:36px; }
+  .row b { font-weight:600; font-family:var(--label); font-size:13px; }
+  .sw { display:flex; gap:7px; }
+  .sw i { width:24px; height:24px; border-radius:50%; border:2px solid var(--panel); outline:1px solid var(--line); }
+  .sw i.on { outline:2px solid var(--ring); }
+  .tog { flex:none; width:36px; height:21px; border-radius:99px; background:var(--line); position:relative; }
+  .tog::after { content:""; position:absolute; top:2.5px; left:2.5px; width:16px; height:16px; border-radius:50%; background:var(--card); }
+  .tog.on { background:var(--accent); } .tog.on::after { left:17.5px; background:var(--on); }
+  .add { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .add button { padding:10px 0; border:1px dashed var(--line); border-radius:var(--r); }
+  .exp { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
+  .exp button { padding:9px 0; border:1px solid var(--line); border-radius:var(--r); font-weight:700; background:var(--card); }
+  .exp button.on { border-color:var(--ring); box-shadow:inset 0 0 0 1px var(--ring); }
+  .wide { width:100%; margin-top:10px; padding:11px; }
+  .layer { display:flex; align-items:center; gap:9px; padding:8px 6px; border-bottom:1px solid var(--soft); }
+  .layer span { flex:1; } .layer em { font:11px var(--label); color:var(--muted); font-style:normal; }
+
+  .tabs { display:none; }
+  .only-m { display:none; }
+
+  /* ---------- Phone and narrow tablet: plate on top, one panel at a time, tab bar at the thumb ---------- */
+  @media (max-width: 860px) {
+    body { grid-template-rows:48px minmax(0,1fr) calc(58px + env(safe-area-inset-bottom)); }
+    header { gap:9px; padding:0 11px; }
+    header nav, .ghost, .logo span, .crumb, .zoom, .tools, .dim.h { display:none; }
+    .only-m { display:revert; }
+    .logo { font-size:15px; }
+    main { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(150px,31vh) minmax(0,1fr); }
+    .canvas { grid-row:1; border-bottom:1.5px solid var(--line); }
+    .rig { width:min(78%,420px); margin-top:20px; }
+    .dim.w { top:-26px; font-size:11px; }
+    aside { grid-row:2; grid-column:1; border:0 !important; }
+    body[data-tab="templates"] .right, body:not([data-tab="templates"]) .left { display:none; }
+    body[data-tab="text"] .sec:not([data-tab="text"]), body[data-tab="style"] .sec:not([data-tab="style"]),
+    body[data-tab="parts"] .sec:not([data-tab="parts"]), body[data-tab="export"] .sec:not([data-tab="export"]) { display:none; }
+    .sec { border-bottom:0; padding:14px 14px 6px; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; margin:10px -13px 12px; padding:0 13px 2px; scrollbar-width:none; }
+    .chip { flex:none; padding:6px 13px; font-size:13px; }
+    .tiles { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+    .row { min-height:44px; }
+    .sw i { width:30px; height:30px; }
+    .add button, .exp button { padding:13px 0; }
+    .tabs { display:grid; grid-template-columns:repeat(5,1fr); background:var(--panel); border-top:1.5px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+    .tabs button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:11px; color:var(--muted); font-family:var(--label); }
+    .tabs button i { font-style:normal; font-size:18px; line-height:1; }
+    .tabs button.on { color:var(--ink); box-shadow:inset 0 3px 0 var(--accent); }
+  }
+</style>
+</head>
+<body data-tab="templates">
+<header>
+  <div class="logo"><i></i><span>Platewright</span></div>
+  <nav><button class="on">Design</button><button>Templates</button><button>Saved <span style="color:var(--muted)">12</span></button></nav>
+  <div class="sp"></div>
+  <div class="themes" role="group" aria-label="Theme">
+    <button data-theme-pick="night" style="background:#161718" title="Night"></button>
+    <button data-theme-pick="blue" style="background:#1744c4" title="Blue"></button>
+    <button data-theme-pick="cream" style="background:#ece2cc" title="Cream"></button>
+    <button data-theme-pick="white" style="background:#ffffff" title="White"></button>
+  </div>
+  <button class="icon" id="lang" aria-label="Switch language" title="English / 中文">中文</button>
+  <button class="ghost">☆ Save</button>
+  <button class="primary">Export</button>
+</header>
+
+<main>
+  <aside class="left">
+    <div class="lbody">
+      <input class="search" placeholder="Search a country, state or style">
+      <div class="chips" data-filters></div>
+      <div class="tiles" data-gallery></div>
+    </div>
+  </aside>
+
+  <section class="canvas">
+    <div class="crumb"><span>Your copy of</span> <b data-info="name"></b><br><small>The template itself never changes.</small></div>
+    <div class="zoom"><button>−</button><button>100%</button><button>+</button><button>Fit</button></div>
+    <div class="rig">
+      <div class="dim w" data-info="w"></div>
+      <div class="dim h" data-info="h"></div>
+      <div data-stage></div>
+    </div>
+    <div class="tools">
+      <button class="on">Select</button><button>Text</button><button>Shape</button><button>Image</button><hr>
+      <button>Undo</button><button>Redo</button>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="sec" data-tab="text">
+      <h2>Plate text <small data-info="fmt"></small></h2>
+      <input class="big" data-text spellcheck="false" autocapitalize="characters">
+      <p class="hint">The real format is a suggestion. Type anything you like.</p>
+    </div>
+    <div class="sec" data-tab="style">
+      <h2>Plate</h2>
+      <div class="row"><span>Background</span><div class="sw"><i class="on" style="background:#1b4db3"></i><i style="background:#f2c200"></i><i style="background:#fff"></i><i style="background:#111"></i><i style="background:#34b352"></i><i style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></i></div></div>
+      <div class="row"><span>Characters</span><div class="sw"><i class="on" style="background:#fff"></i><i style="background:#111"></i><i style="background:#c8102e"></i><i style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)"></i></div></div>
+      <div class="row"><span>Typeface</span><b>GA36 lookalike ▾</b></div>
+      <div class="row"><span>Size</span><b data-info="size"></b></div>
+    </div>
+    <div class="sec" data-tab="parts">
+      <h2>Parts <small>drag on the plate to nudge</small></h2>
+      <div class="row"><span>Border line</span><i class="tog on"></i></div>
+      <div class="row"><span>Side band</span><i class="tog"></i></div>
+      <div class="row"><span>Top legend</span><i class="tog"></i></div>
+      <div class="row"><span>Bottom legend</span><i class="tog"></i></div>
+      <div class="row"><span>Emblem or sticker</span><i class="tog"></i></div>
+      <div class="row"><span>Bolt holes</span><i class="tog on"></i></div>
+    </div>
+    <div class="sec" data-tab="parts">
+      <h2>Your own elements</h2>
+      <div class="add"><button>+ Text</button><button>+ Shape</button><button>+ Image</button></div>
+    </div>
+    <div class="sec" data-tab="export" style="border-bottom:0">
+      <h2>Export <small>at real-world size</small></h2>
+      <div class="exp"><button class="on">SVG</button><button>PNG</button><button>PDF</button></div>
+      <div class="row"><span>Physical size</span><b data-info="size"></b></div>
+      <div class="row"><span>Pixels at 300 DPI</span><b data-info="px"></b></div>
+      <div class="row"><span>Transparent background</span><i class="tog"></i></div>
+      <button class="primary wide only-m">Export SVG</button>
+      <button class="ghost wide only-m" style="display:none">☆ Save to my collection</button>
+    </div>
+  </aside>
+</main>
+
+<nav class="tabs" aria-label="Editor sections">
+  <button data-go="templates" class="on"><i>▦</i>Templates</button>
+  <button data-go="text"><i>Aa</i>Text</button>
+  <button data-go="style"><i>◑</i>Colours</button>
+  <button data-go="parts"><i>▤</i>Parts</button>
+  <button data-go="export"><i>⇩</i>Export</button>
+</nav>
+
+<script>
+
+(function () {
+  const F = "'DIN Alternate','Bahnschrift','DIN Condensed','Arial Narrow',sans-serif";
+  const H = "'PingFang SC','Heiti SC','Microsoft YaHei','Noto Sans SC',sans-serif";
+  const J = "'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif";
+  const K = "'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
+  const S = "'Snell Roundhand','Brush Script MT','Segoe Script',cursive";
+  const SERIF = "'Didot','Bodoni 72','Times New Roman',serif";
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const svg = (w, h, inner) =>
+    `<svg class="plate-svg" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
+  const T = (x, y, s, size, fill, o = {}) =>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${o.a || "middle"}" font-family="${o.f || F}" font-weight="${o.w || 700}" letter-spacing="${o.ls || 0}"${o.len ? ` textLength="${o.len}" lengthAdjust="spacingAndGlyphs"` : ""}${o.style ? ` style="${o.style}"` : ""}>${s}</text>`;
+  const fit = (t, per, max) => Math.round(Math.min(max, per * Math.max(1, [...t].length)));
+  const base = (w, h, bg, o = {}) => {
+    const r = o.r ?? 10, i = o.inset ?? 6;
+    return (
+      `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${r}" fill="${bg}" stroke="${o.edge || "rgba(0,0,0,.35)"}" stroke-width="2"/>` +
+      (o.line ? `<rect x="${i}" y="${i}" width="${w - 2 * i}" height="${h - 2 * i}" rx="${Math.max(2, r - i / 2)}" fill="none" stroke="${o.line}" stroke-width="${o.lw || 3}"/>` : "")
+    );
+  };
+  const holes = (pts, c = "rgba(0,0,0,.28)") => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`).join("");
+  const stars = (cx, cy, r, c = "#ffcc00") =>
+    Array.from({ length: 12 }, (_, k) => {
+      const a = (k / 12) * Math.PI * 2;
+      return `<circle cx="${(cx + r * Math.sin(a)).toFixed(1)}" cy="${(cy - r * Math.cos(a)).toFixed(1)}" r="1.9" fill="${c}"/>`;
+    }).join("");
+
+  
+  function eu(t, o) {
+    const w = o.w || 520, h = o.h || 110, bg = o.bg || "#fff", fg = o.fg || "#111";
+    const bw = o.cc ? 46 : 0, rw = o.right ? 46 : 0, bc = o.band || "#003399";
+    let s = base(w, h, bg, { line: o.line === undefined ? fg : o.line, lw: 3, r: 9 });
+    if (o.cc) {
+      s += `<rect x="5" y="5" width="${bw}" height="${h - 10}" rx="6" fill="${bc}"/><rect x="28" y="5" width="${bw - 23}" height="${h - 10}" fill="${bc}"/>`;
+      s += o.nostars ? "" : stars(28, 36, 13);
+      s += T(28, h - 16, o.cc, 24, "#fff", { f: F });
+    }
+    if (o.right) {
+      s += `<rect x="${w - 5 - rw}" y="5" width="${rw}" height="${h - 10}" rx="6" fill="${bc}"/><rect x="${w - 5 - rw}" y="5" width="${rw - 23}" height="${h - 10}" fill="${bc}"/>`;
+      s += T(w - 5 - rw / 2, h - 16, o.right, 22, "#fff");
+    }
+    const cx = (bw + 5 + w - rw - 5) / 2;
+    s += T(cx, h * 0.5 + 31, esc(t), 88, fg, { f: o.f || F, len: fit(t, 44, w - bw - rw - 56), ls: 2 });
+    if (o.foot) s += T(cx, h - 9, o.foot, 11, fg, { w: 600, ls: 1.5 });
+    return svg(w, h, s);
+  }
+
+  
+  function us(t, o) {
+    const w = o.w || 305, h = o.h || 152, fg = o.fg || "#111";
+    let s = base(w, h, o.bg || "#fff", { line: o.line || "rgba(0,0,0,.18)", lw: 2, r: 13, inset: 5 });
+    if (o.art) s += o.art(w, h);
+    s += holes([[24, 17], [w - 24, 17], [24, h - 17], [w - 24, h - 17]]);
+    if (o.top) s += T(w / 2, h * 0.235, o.top, o.topSize || h * 0.16, o.topFill || fg, { f: o.topFont || F, w: o.topW || 700, ls: o.topLs ?? 2 });
+    s += T(w / 2, h * 0.735, esc(t), h * 0.52, fg, { len: fit(t, w * 0.118, w - 44), ls: 1 });
+    if (o.bottom) s += T(w / 2, h * 0.925, o.bottom, h * 0.085, o.bottomFill || fg, { w: 600, ls: 1.5 });
+    return svg(w, h, s);
+  }
+
+  
+  function cn(t, o) {
+    const w = o.w || 440, h = 140, fg = o.fg || "#fff";
+    const chars = [...t];
+    let s = "";
+    if (o.grad) s += `<defs><linearGradient id="${o.grad}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbf2"/><stop offset="1" stop-color="#34b352"/></linearGradient></defs>`;
+    s += base(w, h, o.grad ? `url(#${o.grad})` : o.bg, { line: o.line || fg, lw: 3.5, r: 12, inset: 7 });
+    s += holes([[w * 0.2, 15], [w * 0.8, 15]], "rgba(255,255,255,.45)");
+    const body = `<tspan font-family="${H}" font-weight="900">${esc(chars[0] || "")}</tspan>${esc(chars.slice(1).join(""))}`;
+    s += T(w / 2, 106, body, 94, fg, { len: fit(t, 50, w - 56) });
+    return svg(w, h, s);
+  }
+
+  const L = [
+    { id: "blank-long", name: "Blank · Long", region: "Blank", size: [520, 110], fmt: "Anything goes", def: "YOUR TEXT", draw: (t) => eu(t, { line: "#111" }) },
+    { id: "blank-us", name: "Blank · Americas", region: "Blank", size: [305, 152], fmt: "Anything goes", def: "YOURS", draw: (t) => us(t, {}) },
+    { id: "blank-cn", name: "Blank · 440 × 140", region: "Blank", size: [440, 140], fmt: "Anything goes", def: "CUSTOM", draw: (t) => svg(440, 140, base(440, 140, "#fff", { line: "#111", lw: 3.5, r: 12, inset: 7 }) + T(220, 104, esc(t), 90, "#111", { len: fit(t, 50, 380) })) },
+    { id: "blank-tall", name: "Blank · Two rows", region: "Blank", size: [330, 165], fmt: "Anything goes", def: "AB 12", draw: (t) => svg(330, 165, base(330, 165, "#fff", { line: "#111", lw: 3, r: 10 }) + T(165, 60, "TOP ROW", 34, "#111", { ls: 3 }) + T(165, 142, esc(t), 86, "#111", { len: fit(t, 46, 270) })) },
+    { id: "cn-blue", name: "China · Passenger", region: "Asia", size: [440, 140], fmt: "Province + letter + 5 characters", def: "京A·88D62", draw: (t) => cn(t, { bg: "#1b4db3" }) },
+    { id: "cn-green", name: "China · New energy", region: "Asia", size: [480, 140], fmt: "Province + letter + 6 characters", def: "粤B·D12345", draw: (t) => cn(t, { w: 480, grad: "gcn" + Math.random().toString(36).slice(2, 7), fg: "#111", line: "#111" }) },
+    { id: "cn-yellow", name: "China · Heavy vehicle", region: "Asia", size: [440, 140], fmt: "Province + letter + 5 characters", def: "沪A·3K907", draw: (t) => cn(t, { bg: "#f2c200", fg: "#111", line: "#111" }) },
+    { id: "jp", name: "Japan · Private", region: "Asia", size: [330, 165], fmt: "Office + class / kana + 4 digits", def: "12-34",
+      draw: (t) => svg(330, 165, base(330, 165, "#fff", { line: "#0b5d3b", lw: 3, r: 10 }) + holes([[38, 30], [292, 30]], "#9aa") +
+        T(165, 58, "品川 330", 44, "#0b5d3b", { f: J, w: 800, ls: 2 }) + T(48, 132, "さ", 46, "#0b5d3b", { f: J, w: 800 }) +
+        T(198, 143, esc(t), 100, "#0b5d3b", { len: fit(t, 44, 230) })) },
+    { id: "kr", name: "South Korea · Passenger", region: "Asia", size: [520, 110], fmt: "3 digits + hangul + 4 digits", def: "123가 4568", draw: (t) => eu(t, { cc: "KOR", band: "#1d4fa3", nostars: true, f: K }) },
+    { id: "kp", name: "North Korea · State", region: "Asia", size: [520, 110], fmt: "City + 2 digits - 4 digits", def: "평양 12-3456", draw: (t) => eu(t, { bg: "#1c3f94", fg: "#fff", f: K }) },
+    { id: "in", name: "India · Private", region: "Asia", size: [500, 120], fmt: "State + district + letters + 4 digits", def: "MH 12 AB 1234", draw: (t) => eu(t, { w: 500, h: 120, cc: "IND", nostars: true }) },
+    { id: "de", name: "Germany", region: "Europe", size: [520, 110], fmt: "District + letters + digits", def: "B MW 1234", draw: (t) => eu(t, { cc: "D" }) },
+    { id: "uk", name: "United Kingdom · Rear", region: "Europe", size: [520, 111], fmt: "2 letters + age code + 3 letters", def: "AB12 CDE", draw: (t) => eu(t, { cc: "UK", bg: "#f6cf17", line: null, nostars: true }) },
+    { id: "fr", name: "France", region: "Europe", size: [520, 110], fmt: "AA-123-AA", def: "AB-123-CD", draw: (t) => eu(t, { cc: "F", right: "75" }) },
+    { id: "nl", name: "Netherlands", region: "Europe", size: [520, 110], fmt: "Three groups of digits and letters", def: "12-ABC-3", draw: (t) => eu(t, { cc: "NL", bg: "#f5c518" }) },
+    { id: "it", name: "Italy", region: "Europe", size: [520, 110], fmt: "AA 123 AA", def: "AB 123 CD", draw: (t) => eu(t, { cc: "I", right: "RM", line: null }) },
+    { id: "ch", name: "Switzerland", region: "Europe", size: [520, 110], fmt: "Canton + up to 6 digits", def: "ZH 123456",
+      draw: (t) => svg(520, 110, base(520, 110, "#fff", { r: 9 }) + `<rect x="20" y="33" width="44" height="44" rx="5" fill="#d52b1e"/><rect x="37" y="41" width="10" height="28" fill="#fff"/><rect x="28" y="50" width="28" height="10" fill="#fff"/>` +
+        T(290, 86, esc(t), 88, "#111", { len: fit(t, 44, 400), ls: 2 })) },
+    { id: "us-ca", name: "USA · California", region: "North America", size: [305, 152], fmt: "1ABC234", def: "7XYZ482", draw: (t) => us(t, { fg: "#14275c", top: "California", topFont: S, topFill: "#c8102e", topSize: 34, topLs: 0, bottom: "dmv.ca.gov", bottomFill: "#c8102e" }) },
+    { id: "us-ny", name: "USA · New York", region: "North America", size: [305, 152], fmt: "ABC-1234", def: "KLM-5521", draw: (t) => us(t, { bg: "#f2b01e", fg: "#11224d", top: "NEW YORK", bottom: "EMPIRE STATE" }) },
+    { id: "us-tx", name: "USA · Texas", region: "North America", size: [305, 152], fmt: "ABC-1234", def: "RDG-7741", draw: (t) => us(t, { top: "TEXAS", bottom: "THE LONE STAR STATE", art: (w) => `<path transform="translate(${w - 58} 13) scale(.9)" d="M12 0l3.5 8.2 8.9.8-6.7 5.9 2 8.7L12 19l-7.7 4.6 2-8.7L-.4 9l8.9-.8z" fill="#111"/>` }) },
+    { id: "us-co", name: "USA · Colorado", region: "North America", size: [305, 152], fmt: "ABC-123", def: "MTN-303", draw: (t) => us(t, { bg: "#0f6a43", fg: "#fff", line: "rgba(255,255,255,.5)", bottom: "COLORADO", art: (w, h) => `<path d="M6 ${h * 0.4} L52 18 L84 44 L128 10 L170 46 L214 16 L258 40 L${w - 6} 22 V7 H6z" fill="#fff"/>` }) },
+    { id: "ca-on", name: "Canada · Ontario", region: "North America", size: [305, 152], fmt: "ABCD 123", def: "CKWT 482", draw: (t) => us(t, { fg: "#123a8c", top: "ONTARIO", bottom: "YOURS TO DISCOVER" }) },
+    { id: "mx", name: "Mexico · Mexico City", region: "North America", size: [305, 152], fmt: "A12-BCD", def: "M48-KTR", draw: (t) => us(t, { top: "CDMX", topFill: "#d6006d", bottom: "MÉXICO · TRANSPORTE PRIVADO", art: (w, h) => `<rect x="6" y="${h - 30}" width="${w - 12}" height="5" fill="#d6006d"/>` }) },
+    { id: "br", name: "Brazil · Mercosur", region: "South America", size: [400, 130], fmt: "ABC1D23", def: "BRA2E19",
+      draw: (t) => svg(400, 130, base(400, 130, "#fff", { line: "#111", lw: 3, r: 10 }) + `<rect x="7" y="7" width="386" height="27" rx="6" fill="#0a3a99"/>` + T(200, 27, "BRASIL", 19, "#fff", { ls: 5 }) + T(26, 122, "BR", 13, "#111", { w: 800 }) +
+        T(208, 113, esc(t), 86, "#111", { len: fit(t, 46, 330), ls: 2 })) },
+    { id: "ar", name: "Argentina · Mercosur", region: "South America", size: [400, 130], fmt: "AB 123 CD", def: "AG 759 LT",
+      draw: (t) => svg(400, 130, base(400, 130, "#fff", { line: "#111", lw: 3, r: 10 }) + `<rect x="7" y="7" width="386" height="27" rx="6" fill="#0a3a99"/>` + T(200, 27, "REPÚBLICA ARGENTINA", 15, "#fff", { ls: 3 }) +
+        T(200, 113, esc(t), 86, "#111", { len: fit(t, 40, 340), ls: 2 })) },
+    { id: "eg", name: "Egypt · Private", region: "Africa", size: [350, 170], fmt: "Digits + Arabic letters", def: "١٢٣٤",
+      draw: (t) => svg(350, 170, base(350, 170, "#fff", { line: "#111", lw: 3, r: 10 }) + `<rect x="7" y="7" width="336" height="50" rx="6" fill="#58b3e6"/>` + T(96, 42, "EGYPT", 28, "#111", { ls: 3 }) + T(254, 44, "مصر", 34, "#111", { f: "'Geeza Pro','Arial',sans-serif" }) +
+        `<rect x="173.5" y="57" width="3" height="106" fill="#111"/>` + T(90, 138, esc(t), 70, "#111", { f: "'Geeza Pro','Arial',sans-serif", len: fit(t, 34, 150) }) + T(262, 134, "أ ب ج", 58, "#111", { f: "'Geeza Pro','Arial',sans-serif" })) },
+    { id: "za", name: "South Africa · Gauteng", region: "Africa", size: [520, 113], fmt: "AB 12 CD GP", def: "BX 47 KL GP", draw: (t) => eu(t, { h: 113, fg: "#0b2a6b", line: "#0b2a6b" }) },
+    { id: "ng", name: "Nigeria · Lagos", region: "Africa", size: [305, 152], fmt: "ABC-123DE", def: "LSD-482KJ", draw: (t) => us(t, { fg: "#0a3a8c", top: "LAGOS", topFill: "#0a7a3b", bottom: "CENTRE OF EXCELLENCE", bottomFill: "#0a7a3b" }) },
+    { id: "ke", name: "Kenya", region: "Africa", size: [520, 110], fmt: "KAA 123A", def: "KDG 482X", draw: (t) => eu(t, { bg: "#f6cf17", line: "#111" }) },
+    { id: "au-nsw", name: "Australia · New South Wales", region: "Oceania", size: [372, 134], fmt: "AB·12·CD", def: "CX·48·KT", draw: (t) => us(t, { w: 372, h: 134, bg: "#ffd21a", bottom: "NEW SOUTH WALES" }) },
+    { id: "au-vic", name: "Australia · Victoria", region: "Oceania", size: [372, 134], fmt: "1AB·2CD", def: "1KT·4XR", draw: (t) => us(t, { w: 372, h: 134, fg: "#123a8c", bottom: "VICTORIA – THE EDUCATION STATE" }) },
+    { id: "au-qld", name: "Australia · Queensland", region: "Oceania", size: [372, 134], fmt: "123·AB4", def: "482·KT7", draw: (t) => us(t, { w: 372, h: 134, fg: "#7a1230", bottom: "QUEENSLAND – SUNSHINE STATE" }) },
+    { id: "nz", name: "New Zealand", region: "Oceania", size: [360, 125], fmt: "ABC123", def: "KTR482", draw: (t) => eu(t, { w: 360, h: 125, bg: "#fff", line: "#111" }) },
+    { id: "x-neon", name: "Neon City", region: "Fictional", size: [520, 110], fmt: "Anything goes", def: "NE0N-77",
+      draw: (t) => svg(520, 110, base(520, 110, "#0c0718", { line: "#ff2bd6", lw: 2.5, r: 9, edge: "#000" }) + T(260, 26, "NIGHT CITY · SECTOR 7", 13, "#35e6ff", { ls: 6, w: 600 }) +
+        T(260, 92, esc(t), 76, "#fff", { len: fit(t, 52, 440), ls: 4, style: "filter:drop-shadow(0 0 5px #ff2bd6) drop-shadow(0 0 12px #ff2bd6)" })) },
+    { id: "x-sunset", name: "Sunset Highway", region: "Fictional", size: [305, 152], fmt: "Anything goes", def: "DSRT·77",
+      draw: (t) => us(t, { bg: "#f3e2bd", fg: "#4a2313", top: "SUNSET VALLEY", topFill: "#4a2313", bottom: "EST. 1977", art: (w, h) => `<rect x="6" y="${h * 0.3}" width="${w - 12}" height="9" fill="#e9a23b"/><rect x="6" y="${h * 0.3 + 9}" width="${w - 12}" height="9" fill="#d9632a"/><rect x="6" y="${h * 0.3 + 18}" width="${w - 12}" height="9" fill="#a8321f"/>` }) },
+    { id: "x-mars", name: "Mars Colony", region: "Fictional", size: [520, 110], fmt: "Anything goes", def: "OLY-2099",
+      draw: (t) => svg(520, 110, base(520, 110, "#b5462a", { line: "#ffe9d6", lw: 2.5, r: 9 }) + `<circle cx="60" cy="55" r="30" fill="#e98a52"/><circle cx="50" cy="46" r="7" fill="#c96a3b"/><circle cx="70" cy="64" r="10" fill="#c96a3b"/><circle cx="72" cy="40" r="4" fill="#c96a3b"/>` +
+        T(300, 28, "MARS COLONY · OLYMPUS", 13, "#ffe9d6", { ls: 5, w: 600 }) + T(300, 92, esc(t), 74, "#ffe9d6", { len: fit(t, 46, 370), ls: 3 })) },
+    { id: "x-mono", name: "Black Tie", region: "Fictional", size: [520, 110], fmt: "Anything goes", def: "ONE·0001",
+      draw: (t) => svg(520, 110, base(520, 110, "#16171a", { line: "#f2f2f2", lw: 1.2, r: 4, inset: 9, edge: "#000" }) + T(260, 82, esc(t), 70, "#f2f2f2", { f: SERIF, w: 400, len: fit(t, 50, 430), ls: 6 }) + T(260, 100, "PRIVATE", 8, "#f2f2f2", { w: 500, ls: 6 })) },
+    { id: "x-ocean", name: "Archipelago", region: "Fictional", size: [440, 140], fmt: "Anything goes", def: "ISL·4821",
+      draw: (t) => svg(440, 140, base(440, 140, "#0f7c8a", { line: "#fff", lw: 3, r: 12, inset: 7 }) + `<path d="M8 112 q18 -14 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 V132 H8z" fill="#0a5f6b"/>` +
+        T(220, 34, "ARCHIPELAGO FEDERATION", 14, "#d6f6f2", { ls: 5, w: 600 }) + T(220, 100, esc(t), 76, "#fff", { len: fit(t, 46, 380), ls: 3 })) },
+  ];
+
+  const byId = Object.fromEntries(L.map((p) => [p.id, p]));
+  const state = { id: "cn-blue", text: null, region: "All" };
+  const REGIONS = ["All", "Blank", "Asia", "Europe", "North America", "South America", "Africa", "Oceania", "Fictional"];
+  const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+
+  function tile(p) {
+    return `<button class="tile${p.id === state.id ? " on" : ""}" data-pick="${p.id}" title="${p.name}"><span class="tile-plate">${p.draw(p.def)}</span><span class="tile-name">${p.name}</span><span class="tile-sub">${p.size[0]} × ${p.size[1]} mm</span></button>`;
+  }
+  function paint() {
+    const p = byId[state.id], text = state.text ?? p.def;
+    $$("[data-stage]").forEach((e) => (e.innerHTML = p.draw(text || " ")));
+    const info = { name: p.name, region: p.region, fmt: p.fmt, w: p.size[0] + " mm", h: p.size[1] + " mm", size: `${p.size[0]} × ${p.size[1]} mm`, px: `${Math.round((p.size[0] / 25.4) * 300)} × ${Math.round((p.size[1] / 25.4) * 300)} px` };
+    $$("[data-info]").forEach((e) => (e.textContent = info[e.dataset.info] ?? ""));
+    $$("[data-text]").forEach((e) => { if (document.activeElement !== e) e.value = text; });
+    $$("[data-gallery]").forEach((g) => {
+      const lim = +g.dataset.limit || 999;
+      if (g.dataset.grouped !== undefined) {
+        g.innerHTML = REGIONS.slice(1).filter((r) => state.region === "All" || r === state.region)
+          .map((r) => `<section class="g-sec"><h3 class="g-head">${r}<span>${L.filter((p) => p.region === r).length} samples</span></h3><div class="g-row">${L.filter((p) => p.region === r).map(tile).join("")}</div></section>`).join("");
+      } else g.innerHTML = L.filter((p) => state.region === "All" || p.region === state.region).slice(0, lim).map(tile).join("");
+    });
+    $$("[data-filters]").forEach((f) => (f.innerHTML = REGIONS.map((r) => `<button class="chip${r === state.region ? " on" : ""}" data-filter="${r}">${r}</button>`).join("")));
+  }
+  document.addEventListener("click", (e) => {
+    const pick = e.target.closest("[data-pick]"), f = e.target.closest("[data-filter]"), th = e.target.closest("[data-theme-set]");
+    if (pick) { state.id = pick.dataset.pick; state.text = null; paint(); }
+    if (f) { state.region = f.dataset.filter; paint(); }
+    if (th) { document.body.dataset.theme = th.dataset.themeSet; $$("[data-theme-set]").forEach((b) => b.classList.toggle("on", b === th)); }
+  });
+  document.addEventListener("input", (e) => { if (e.target.matches("[data-text]")) { state.text = e.target.value; paint(); } });
+  document.addEventListener("DOMContentLoaded", paint);
+  window.Plates = { list: L, byId, state, paint };
+})();
+</script>
+<script>
+  // Mockup-only wiring: theme swatches, a rough English/Chinese switch, the phone tab bar, and #theme=…&tab=… for the overview page.
+  const root = document.documentElement, q = new URLSearchParams(location.hash.slice(1));
+  function theme(t) {
+    root.dataset.theme = t;
+    document.querySelectorAll("[data-theme-pick]").forEach((b) => b.classList.toggle("on", b.dataset.themePick === t));
+  }
+  theme(q.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "white"));
+  function go(tab) {
+    document.body.dataset.tab = tab;
+    document.querySelectorAll("[data-go]").forEach((b) => b.classList.toggle("on", b.dataset.go === tab));
+  }
+  if (q.get("tab")) go(q.get("tab"));
+
+  const ZH = { "Design":"设计", "Templates":"模板", "Saved":"收藏", "☆ Save":"☆ 收藏", "Export":"导出", "All":"全部", "Blank":"空白", "Asia":"亚洲", "Europe":"欧洲",
+    "North America":"北美", "South America":"南美", "Africa":"非洲", "Oceania":"大洋洲", "Fictional":"虚构", "Your copy of":"你的副本，来自", "The template itself never changes.":"模板本身不会被改动。",
+    "Fit":"适应", "Select":"选择", "Text":"文字", "Shape":"形状", "Image":"图片", "Undo":"撤销", "Redo":"重做", "Plate text":"号牌字符",
+    "The real format is a suggestion. Type anything you like.":"真实格式只是提示，想打什么都可以。", "Plate":"底板", "Background":"底色", "Characters":"字色", "Typeface":"字体",
+    "GA36 lookalike ▾":"GA36 近似体 ▾", "Size":"尺寸", "Parts":"部件", "drag on the plate to nudge":"在车牌上拖动微调", "Border line":"边框线", "Side band":"侧边色带", "Top legend":"顶部文字",
+    "Bottom legend":"底部文字", "Emblem or sticker":"徽标或贴纸", "Bolt holes":"螺丝孔", "Your own elements":"自由元素", "+ Text":"+ 文字", "+ Shape":"+ 形状", "+ Image":"+ 图片",
+    "at real-world size":"按真实尺寸", "Physical size":"实际尺寸", "Pixels at 300 DPI":"300 DPI 像素", "Transparent background":"透明背景", "Export SVG":"导出 SVG", "Colours":"颜色" };
+  const seen = new WeakMap();
+  let zh = q.get("lang") === "zh";
+  function translate() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode()); ) {
+      if (n.parentElement.closest("svg,script,style")) continue;
+      if (!seen.has(n)) seen.set(n, n.nodeValue);
+      const en = seen.get(n), key = en.trim();
+      n.nodeValue = zh && ZH[key] ? en.replace(key, ZH[key]) : en;
+    }
+    document.getElementById("lang").textContent = zh ? "EN" : "中文";
+    root.lang = zh ? "zh-CN" : "en";
+  }
+  document.getElementById("lang").onclick = () => { zh = !zh; translate(); };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]"), t = e.target.closest("[data-theme-pick]");
+    if (b) go(b.dataset.go);
+    if (t) theme(t.dataset.themePick);
+    setTimeout(translate);
+  });
+  document.addEventListener("DOMContentLoaded", () => setTimeout(translate));
+</script>
+</body>
+</html>

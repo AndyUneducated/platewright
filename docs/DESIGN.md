@@ -1,0 +1,202 @@
+# Platewright design
+
+Platewright is a static website for designing licence plates. You pick a template or a blank plate, edit it, save it to a local collection and export it at real-world size. It is hosted on GitHub Pages and has no server.
+
+This document is binding. Code and templates follow it. If something here turns out to be wrong, change this document in the same commit as the code.
+
+## 1. Goals, non-goals, anti-goals
+
+Goals
+- A fast, pleasant editor that works on a computer and on a phone.
+- A very large, systematically planned template library: every country, with priority countries covered in depth (every state or province, main vehicle classes).
+- Exports that are correct at physical size and identical to what is on screen.
+- Designs stay editable forever: saved locally, and portable between devices in a file.
+- Adding a template is a data-only change that an AI coding agent can do alone, check alone, and get right.
+
+Non-goals
+- Accounts, sync, sharing, printing. The user handles sharing and printing with the exported file.
+- Pixel-exact reproduction of official artwork. "Faithful" means correct size, layout, colours, typeface character and recognisable artwork redrawn by us.
+
+Anti-goals
+- A template that is silently altered by editing. Templates are read-only; edits happen on a copy.
+- An export that differs from the screen, or depends on fonts installed on the viewer's machine.
+- Template authoring that requires touching editor code.
+
+## 2. Stack
+
+- Vite, React 18, TypeScript (strict). Plain CSS with custom properties; no CSS framework.
+- State: a small store with an undo history (no heavy state library needed; `zustand` is acceptable).
+- Storage: IndexedDB through `idb-keyval`.
+- Text outlines: `opentype.js` behind a `TextShaper` interface (see 5).
+- PDF: `jspdf` + `svg2pdf.js`. PNG: canvas. Schema validation: `ajv`. Headless render for tooling: `@resvg/resvg-js`.
+- Tests: Vitest (+ Testing Library) and Playwright.
+- Deploy: GitHub Actions to GitHub Pages. Vite `base` is `/platewright/`. Routing is hash-based (`#/design`, `#/templates`, `#/saved`).
+- Everything in the repository is written in English. The interface ships in English and Simplified Chinese.
+
+## 3. Document model: layers
+
+A design is a plate plus an ordered list of layers, bottom first. Every length is in millimetres. The origin is the top-left corner of the plate.
+
+```ts
+interface Design {
+  format: "platewright-design";
+  version: 1;
+  id: string;                 // uuid
+  name: string;
+  templateId?: string;        // where it came from; informational only
+  plate: { width: number; height: number; cornerRadius: number };
+  layers: Layer[];            // bottom to top
+  createdAt: string;          // ISO 8601
+  updatedAt: string;
+}
+
+type Paint = string           // "#RRGGBB" or "#RRGGBBAA"
+  | { type: "linear"; angle: number; stops: { offset: number; color: string }[] };
+
+interface LayerBase {
+  id: string;
+  role?: Role;                // set on template parts, absent on free elements
+  name?: string;              // shown in the layer list; defaults from role or type
+  visible: boolean;
+  locked?: boolean;
+  x: number; y: number;       // top-left of the layer's box
+  rotation?: number;          // degrees, about the box centre
+  opacity?: number;           // 0..1
+}
+
+type Layer =
+  | LayerBase & { type: "rect"; width: number; height: number; radius?: number; fill?: Paint; stroke?: string; strokeWidth?: number }
+  | LayerBase & { type: "ellipse"; width: number; height: number; fill?: Paint; stroke?: string; strokeWidth?: number }
+  | LayerBase & { type: "text"; text: string; font: FontId; size: number;      // size = font size in mm
+                  width: number;                                               // box width; text is aligned inside it
+                  align: "start" | "middle" | "end"; letterSpacing?: number;   // mm
+                  fit?: "none" | "squeeze";                                    // squeeze: scale horizontally to stay within width
+                  fill: Paint; stroke?: string; strokeWidth?: number }
+  | LayerBase & { type: "svg"; width: number; height: number; viewBox: [number, number, number, number]; markup: string }
+  | LayerBase & { type: "asset"; asset: string; width: number; height: number; colors?: Record<string, string> }
+  | LayerBase & { type: "image"; width: number; height: number; href: string }; // data: URL only
+
+type Role = "base" | "border" | "art" | "band-left" | "band-right" | "legend-top" | "legend-bottom"
+          | "serial" | "serial-2" | "emblem" | "sticker" | "bolt";
+```
+
+Rules
+- Template parts and the user's free elements are the same thing: layers. A part is a layer with a `role`. This is why templates and fully custom designs share one editor.
+- `serial` is the main registration text. The "Plate text" field edits its `text`. `serial-2` is a second text group on two-row plates.
+- `svg` layers carry restricted inline SVG for artwork (state scenery, seals). The markup is sanitised on load, on import and by the validator: allowed elements are `g path rect circle ellipse line polyline polygon defs linearGradient radialGradient stop clipPath use`; no scripts, no event attributes, no `style` attributes with `url(`, no external references (`href` must start with `#`).
+- `asset` layers reference the shared library in `templates/_assets/<name>.svg` (EU stars, common emblems, bolt). `colors` remaps named colours inside the asset.
+- The base plate shape is always drawn first from `plate` and clips everything else. A `base` layer gives it its fill.
+
+Editing operations are pure functions over `Design` (`src/model/ops.ts`): add, remove, update, reorder, duplicate, move, resize, set text. Undo history stores designs, capped at 100 steps.
+
+## 4. Rendering
+
+One function, `renderDesign(design, options) => SVG string`, in `src/render/`. It is used for the canvas, thumbnails, every export and the command-line renderer. Nothing else draws plates. Output is plain SVG 1.1 with a `viewBox` in millimetres, so screen and export cannot diverge.
+
+## 5. Text and fonts
+
+- All text is drawn as outlines (SVG paths), on screen and in exports. No output depends on installed fonts.
+- `TextShaper.shape(text, fontId, size, letterSpacing) => { d: string; width: number }`. The first implementation uses `opentype.js`. Scripts that need complex shaping (Arabic, Thai, Indic) arrive in milestone M4 and may switch the implementation to `harfbuzzjs` without changing callers.
+- Fonts are bundled, loaded on demand and cached. Only open-licensed fonts (OFL, Apache 2.0) are allowed. Each is registered in `src/fonts/registry.ts` with id, family, licence, source and scripts covered, and listed in `docs/FONTS.md`.
+- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Thai or Devanagari font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives.
+- Official plate typefaces are proprietary. Templates use the closest open lookalike and say so in the template's `notes`.
+
+## 6. Files
+
+### Editable design file: `<name>.plate.svg`
+The portable, editable format, in the spirit of a PSD but openable anywhere.
+- A valid, self-contained SVG 1.1 file. `width` and `height` are in `mm`, text is outlined, so any viewer, browser, vector editor or print shop shows the plate correctly.
+- The editable source travels inside it: `<metadata>` holds a `<pw:design xmlns:pw="https://andyuneducated.github.io/platewright/ns/1">` element whose text is the `Design` JSON (CDATA).
+- Opening the file in Platewright reads the metadata and restores every layer. The drawing itself is ignored on import.
+
+### Plain exports
+- **SVG**: same drawing; "Keep editable" (on by default) decides whether the metadata is included.
+- **PNG**: rendered at a chosen DPI (300 by default; 150 and 600 offered). The file carries a `pHYs` chunk so its physical size is correct in print software. Optional transparent background outside the plate shape.
+- **PDF**: vector, one page exactly the size of the plate.
+- Colours are sRGB.
+
+### Collection backup: `platewright-collection-<date>.json`
+`{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item.
+
+Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. See `docs/FILE_FORMAT.md`.
+
+## 7. Templates
+
+A template is one JSON file: `templates/<continent>/<country>/<id>.json`. Continents are `africa asia europe north-america oceania south-america`, plus `fictional` and `blank`. `<country>` is the lowercase ISO 3166-1 alpha-2 code.
+
+```ts
+interface Template {
+  format: "platewright-template";
+  version: 1;
+  id: string;                        // kebab-case, globally unique, e.g. "us-ca-standard"
+  names: { en: string; zh: string };
+  country: string;                   // ISO 3166-1 alpha-2; "XF" fictional, "XB" blank
+  subdivision?: string;              // ISO 3166-2, e.g. "US-CA"
+  category: string;                  // passenger, commercial, motorcycle, electric, government, diplomatic, police, military, temporary, historic, other
+  fidelity: "faithful" | "likeness" | "fictional" | "blank";
+  era?: string;                      // e.g. "2011-present"
+  serial: { pattern: string; sample: string; hint: { en: string; zh: string } };
+  sources: string[];                 // URLs consulted
+  notes?: string;                    // what is approximated and why
+  design: { plate: Design["plate"]; layers: Layer[] };
+}
+```
+
+- `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; anything else is literal. It produces random samples and the input hint. It is never enforced.
+- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`.
+- The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
+- Blank templates cover the common physical sizes and a few layouts (single row, two rows, with band).
+
+### Tooling for people and AI agents
+- `npm run validate`: schema, sanitiser, unique ids, known fonts and assets, layers inside the plate, bilingual fields present.
+- `npm run render -- <id> [...]`: writes `out/render/<id>.png` so the author can look at the result. `--all` renders a contact sheet per country.
+- `npm run new-template -- <id>`: scaffolds a file in the right folder.
+- `npm run coverage`: regenerates `docs/COVERAGE.md` from `templates/_coverage/plan.json` (every country and required subdivision, with its tier) against the templates that exist.
+- `AGENTS.md` and `docs/ADDING_TEMPLATES.md` give the exact procedure, worked examples and a checklist.
+
+## 8. Interface
+
+The visual reference is `docs/mockups/workbench.html` (open it in a browser). Follow its layout, spacing, tokens and wording.
+
+Views
+- **Design**: the editor.
+- **Templates**: full-page browser. Continent, then country, then subdivision. Search by name, country or code. Filter by fidelity and category. The editor's left column is a compact version of the same list.
+- **Saved**: the collection. Open, rename, duplicate, delete, export, save as template. Import a file; export or import the whole collection.
+
+Editor, computer (three columns)
+- Left: template search, filter chips, tiles.
+- Centre: canvas with the plate, width and height dimension lines, zoom and fit, and a small toolbar (select, add text, add shape, add image, undo, redo).
+- Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export. With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A collapsible layer list sits at the bottom.
+- Direct manipulation: click to select, drag to move, handles to resize, arrow keys nudge 1 mm (Shift 10 mm, Alt 0.1 mm), Delete removes, Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z, Cmd/Ctrl+D duplicates. Pointer events, so the same code serves touch.
+
+Editor, phone (below 860 px)
+- Plate fixed at the top, one panel at a time below it, a five-item tab bar at the bottom: Templates, Text, Colours, Parts, Export. Touch targets at least 44 px. Selecting a layer on the plate opens its properties in the panel.
+
+Themes
+- Night (dark), Blue, Cream, White. Tokens are in the mockup. First visit follows `prefers-color-scheme` (dark gives Night, light gives White). The choice is remembered.
+
+Language
+- English and Simplified Chinese. First visit follows the browser language. A header button switches. All interface strings come from `src/i18n/en.ts` and `src/i18n/zh.ts`; a test fails when the keys differ.
+
+Other
+- A one-line notice in the footer of the Export panel: designs are illustrations and must not be used as real registration plates.
+- Keyboard focus is visible; controls have accessible names; reduced motion is respected.
+
+## 9. Testing
+
+Testing is continuous, not a final step. A milestone is not done until all of this passes.
+- **Unit (Vitest)**: model operations and undo; render output for fixed designs; text shaping; sanitiser (hostile markup is stripped); export SVG is well-formed and round-trips through import with an identical design; PNG has the right pixel size and `pHYs`; collection export and import; serial pattern sampling; i18n key parity.
+- **Templates**: `npm run validate` over every file, run as a test too. Every template renders without error.
+- **End to end (Playwright)**, on a computer viewport and a phone viewport: load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language.
+- **CI**: typecheck, lint, unit, validate, build and end-to-end run on every push. Deployment happens only when they pass.
+- After each deploy, the live site is opened and checked.
+
+## 10. Milestones
+
+See `docs/ROADMAP.md`. Progress is tracked in `docs/STATUS.md`, which is updated at the end of every milestone and whenever work stops.
+
+## Approaches considered
+
+- **Layered scene rendered to SVG (chosen).** One data model for templates and custom designs, exact vector export, small files, easy for an AI to write. Cost: text must be outlined ourselves.
+- **Canvas-based editor (for example Fabric.js or Konva).** Rich interaction for free, but export is raster-first, vector output is second-class, and a template would be library-specific state that is harder to author by hand or by AI.
+- **Fixed parametric templates only (as in the earlier world-atlas plate component).** Simplest, but cannot express free elements or fully custom plates, which are requirements.
