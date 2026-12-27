@@ -11,17 +11,37 @@
   "fidelity": "faithful",
   "era": "2020-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "0123",
+    "pattern": "B LL NNNN",
+    "sample": "B AB 0123",
     "hint": {
       "en": "4 digits; class and letters are on the first row",
       "zh": "4 位数字；类别和字母在第一行"
-    }
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "B LL",
+        "sample": "B AB",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nepal"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. Sizes from Wikipedia; heights and positions are measured from the illustrations there. The security mark is a plain ring on grey and the flag an original drawing.",
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Sizes from Wikipedia; heights and positions are measured from the illustrations there. The security mark is a plain ring on grey and the flag an original drawing.",
   "design": {
     "plate": {
       "width": 300,
@@ -136,12 +156,13 @@
         "y": 39.8,
         "width": 190,
         "size": 54.4,
+        "scaleX": 1.08,
         "text": "B AB",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 2,
+        "letterSpacing": 4.4,
         "stroke": "#141414",
         "strokeWidth": 3.6
       },
@@ -154,12 +175,13 @@
         "y": 111.8,
         "width": 190,
         "size": 54.4,
+        "scaleX": 1.08,
         "text": "0123",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 2,
+        "letterSpacing": 4.4,
         "stroke": "#141414",
         "strokeWidth": 3.6
       },

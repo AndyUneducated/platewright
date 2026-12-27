@@ -11,12 +11,41 @@
   "fidelity": "likeness",
   "era": "2007-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "23756",
+    "pattern": "H NN NNNNN",
+    "sample": "黑 04 23756",
     "hint": {
       "en": "5 digits below province and office number",
       "zh": "上行省份简称 + 2 位机关代号，下行 5 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "黑",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "NN",
+        "sample": "04",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "23756",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",

@@ -10,12 +10,32 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "4827",
+    "pattern": "LL NNNN",
+    "sample": "AB 4827",
     "hint": {
       "en": "2 letters + 4 digits",
       "zh": "2 位字母 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Pakistan",

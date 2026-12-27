@@ -11,18 +11,47 @@
   "fidelity": "faithful",
   "era": "2001-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "4517",
+    "pattern": "",
+    "sample": "4517 B M ب م",
     "hint": {
       "en": "1 to 5 digits; 1 or 2 letters in a separate field",
       "zh": "1 至 5 位数字；1 或 2 个字母为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4517",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "",
+        "sample": "B M",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "letters-ar",
+        "pattern": "",
+        "sample": "ب م",
+        "label": {
+          "en": "Arabic letters",
+          "zh": "阿拉伯文字母"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oman",
     "https://matriculasdelmundo.com/en/oman.html"
   ],
-  "notes": "Number, code letters in both scripts, and the country name in Arabic. Barlow Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Character heights and shades are estimated.",
+  "notes": "Number, code letters in both scripts, and the country name in Arabic. Barlow Condensed stands in for the official dies. Noto Sans Arabic stands in for the Arabic lettering. Character heights and shades are estimated. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
   "design": {
     "plate": {
       "width": 520,

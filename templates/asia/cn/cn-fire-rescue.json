@@ -11,12 +11,51 @@
   "fidelity": "faithful",
   "era": "2018-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "2357",
+    "pattern": "H L NNNN 应急",
+    "sample": "京 X 2357 应急",
+    "letters": "XS",
     "hint": {
       "en": "Province + team letter (X fire, S forest fire) + 4 digits + 应急",
       "zh": "省份简称 + 队伍代号（X 消防救援、S 森林消防）+ 4 位序号 + 应急"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "team",
+        "pattern": "L",
+        "sample": "X",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2357",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "emergency",
+        "pattern": "应急",
+        "sample": "应急",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
   },
   "sources": [
     "https://www.thepaper.cn/newsDetail_forward_2727806",

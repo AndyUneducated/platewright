@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2010-present",
   "serial": {
-    "pattern": "CD-NNN",
-    "sample": "CD-123",
+    "pattern": "",
+    "sample": "E CD-123",
     "hint": {
       "en": "Small E + CD + 3 digits",
       "zh": "小写位 E + CD + 3 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "special",
+        "pattern": "",
+        "sample": "E",
+        "label": {
+          "en": "Special mark",
+          "zh": "特殊标记"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "CD-NNN",
+        "sample": "CD-123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Peru",

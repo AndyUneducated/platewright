@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2016-present",
   "serial": {
-    "pattern": "NN-NNNN",
-    "sample": "12-0034",
+    "pattern": "",
+    "sample": "외 12-0034",
     "hint": {
       "en": "2 digits for the embassy + 4 digits",
       "zh": "2 位使馆代码 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "외",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNNN",
+        "sample": "12-0034",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",

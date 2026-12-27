@@ -10,12 +10,50 @@
   "category": "temporary",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NN-NN",
-    "sample": "12-34",
+    "pattern": "",
+    "sample": "横 浜 鎌倉 12-34",
     "hint": {
       "en": "4 digits; office and municipality are separate",
       "zh": "4 位数字；支局名和市町村名可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "office-1",
+        "pattern": "",
+        "sample": "横",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "office-2",
+        "pattern": "",
+        "sample": "浜",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "municipality",
+        "pattern": "",
+        "sample": "鎌倉",
+        "label": {
+          "en": "Municipality",
+          "zh": "市镇"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "12-34",
+        "label": {
+          "en": "Serial number",
+          "zh": "一连番号"
+        }
+      }
+    ]
   },
   "sources": [
     "https://ja.wikipedia.org/wiki/日本のナンバープレート",

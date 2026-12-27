@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2016-present",
   "serial": {
-    "pattern": "NN-NNNN",
-    "sample": "12-3456",
+    "pattern": "",
+    "sample": "외 12-3456",
     "hint": {
       "en": "Up to 6 digits with a hyphen",
       "zh": "最多 6 位数字，带连字符"
-    }
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "외",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNNN",
+        "sample": "12-3456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",

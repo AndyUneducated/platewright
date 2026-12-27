@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "1971-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "1234",
+    "pattern": "",
+    "sample": "外 1234",
     "hint": {
       "en": "3 to 5 digits: country code, then 2 digits for the vehicle",
       "zh": "3 至 5 位数字：国家代码 + 2 位车辆号"
-    }
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "外",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://ja.wikipedia.org/wiki/日本のナンバープレート",

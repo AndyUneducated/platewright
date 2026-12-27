@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2013-present",
   "serial": {
-    "pattern": "N-NNNNNN",
-    "sample": "5-123456",
+    "pattern": "",
+    "sample": "5-123456 ر",
     "hint": {
       "en": "Municipality code + up to 6 digits, 7 in Tripoli",
       "zh": "城市代码 + 最多 6 位数字（的黎波里 7 位）"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "N-NNNNNN",
+        "sample": "5-123456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "",
+        "sample": "ر",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Libya",

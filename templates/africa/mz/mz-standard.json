@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2011-present",
   "serial": {
-    "pattern": "LLL NNN",
-    "sample": "ABC 123",
+    "pattern": "",
+    "sample": "ABC 123 MC",
     "hint": {
       "en": "3 letters + 3 digits; the province code is a separate field",
       "zh": "3 位字母 + 3 位数字；省代码是单独的文字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLL NNN",
+        "sample": "ABC 123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "MC",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mozambique",

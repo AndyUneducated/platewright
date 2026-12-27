@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2023-present",
   "serial": {
-    "pattern": "NNNLL",
-    "sample": "482CD",
+    "pattern": "LL NNNLL",
+    "sample": "AB 482CD",
     "hint": {
       "en": "2 letters, then 3 digits + 2 letters",
       "zh": "2 位字母，后接 3 位数字 + 2 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNLL",
+        "sample": "482CD",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia",

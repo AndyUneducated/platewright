@@ -11,12 +11,42 @@
   "fidelity": "likeness",
   "era": "2000-2026",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "12345",
+    "pattern": "NNNNN L N",
+    "sample": "12345 أ 6",
+    "letters": "أبدهوطي",
     "hint": {
       "en": "1 to 5 digits | Arabic letter | prefecture code",
       "zh": "1 至 5 位数字 | 阿拉伯字母 | 省份代码"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter-ar",
+        "pattern": "L",
+        "sample": "أ",
+        "label": {
+          "en": "Arabic letters",
+          "zh": "阿拉伯文字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "N",
+        "sample": "6",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",

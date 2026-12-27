@@ -10,12 +10,32 @@
   "category": "police",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NN-NNN",
-    "sample": "12-345",
+    "pattern": "",
+    "sample": "12-345 מ",
     "hint": {
       "en": "Number, then a Hebrew letter as a separate field",
       "zh": "数字，希伯来字母为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "12-345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "",
+        "sample": "מ",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"

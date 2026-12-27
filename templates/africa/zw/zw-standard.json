@@ -16,14 +16,34 @@
     "hint": {
       "en": "3 letters + 4 digits",
       "zh": "3 位字母 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Zimbabwe",
     "https://www.matriculasdelmundo.com/en/zimbabwe.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "Rear plate, black on yellow; front plates may be white. Two spaces in the registration leave room for the national emblem, which is a simplified original drawing. The size is the British one. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "notes": "Rear plate, black on yellow; front plates may be white. The letters and the digits are separate parts because of the national emblem between them, which is a simplified original drawing. The size is the British one. Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for the FE-Schrift dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -56,18 +76,37 @@
         "strokeWidth": 2.2
       },
       {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14.3,
+        "y": 20.05,
+        "width": 164.0,
+        "size": 70.9,
+        "text": "ABC",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.1
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
+        "x": 287.3,
         "y": 20.05,
-        "width": 496,
+        "width": 218.6,
         "size": 70.9,
-        "text": "ABC  1234",
-        "font": "share-tech-mono",
+        "scaleX": 1.08,
+        "text": "1234",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.1,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",

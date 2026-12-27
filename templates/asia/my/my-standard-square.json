@@ -10,12 +10,32 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "4827",
+    "pattern": "LLL NNNN",
+    "sample": "VKL 4827",
     "hint": {
       "en": "Up to 4 digits; the letters are on the first row",
       "zh": "最多 4 位数字；字母在第一行"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "VKL",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malaysia"

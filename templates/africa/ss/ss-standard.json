@@ -11,19 +11,39 @@
   "fidelity": "likeness",
   "era": "2020-present",
   "serial": {
-    "pattern": "NNN LL",
-    "sample": "123 AB",
+    "pattern": "",
+    "sample": "SSD 123 AB",
     "hint": {
       "en": "SSD above 3 digits + 2 letters",
       "zh": "上方为 SSD，下方为 3 位数字 + 2 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "",
+        "sample": "SSD",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN LL",
+        "sample": "123 AB",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Sudan",
     "https://www.matriculasdelmundo.com/en/south-sudan.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "Three-part layout used since 2020: flag and a round badge with PR on the left, SSD above the registration. The size is described as that of Egyptian plates, so 350 x 170 mm is used. The rhinoceros badge is an original drawing. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "notes": "Three-part layout used since 2020: flag and a round badge with PR on the left, SSD above the registration. The size is described as that of Egyptian plates, so 350 x 170 mm is used. The rhinoceros badge is an original drawing. Share Tech with a stroke stands in for the FE-Schrift dies.",
   "design": {
     "plate": {
       "width": 350,
@@ -135,10 +155,11 @@
         "y": 14.85,
         "width": 170,
         "size": 38.3,
+        "scaleX": 1.08,
         "text": "SSD",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 6,
+        "letterSpacing": 7.7,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
@@ -153,10 +174,11 @@
         "y": 79.55,
         "width": 246,
         "size": 70.9,
+        "scaleX": 1.08,
         "text": "123 AB",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.1,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",

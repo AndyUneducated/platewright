@@ -10,19 +10,57 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNDNN",
-    "sample": "234D56",
+    "pattern": "",
+    "sample": "234D56 ٢٣٤ ج ٥٦",
     "hint": {
       "en": "3 digits + D + 2 digits, repeated in Arabic",
       "zh": "3 位数字 + D + 2 位数字，并以阿拉伯文重复"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "",
+        "sample": "234D56",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "digits-ar",
+        "pattern": "",
+        "sample": "٢٣٤",
+        "label": {
+          "en": "Arabic digits",
+          "zh": "阿拉伯文数字"
+        }
+      },
+      {
+        "layer": "letter-ar",
+        "pattern": "",
+        "sample": "ج",
+        "label": {
+          "en": "Arabic letters",
+          "zh": "阿拉伯文字母"
+        }
+      },
+      {
+        "layer": "digits-ar-end",
+        "pattern": "",
+        "sample": "٥٦",
+        "label": {
+          "en": "Arabic digits",
+          "zh": "阿拉伯文数字"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Djibouti",
     "https://www.matriculasdelmundo.com/en/djibouti.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "The sources contradict each other: Wikipedia gives white on black since 2023 in its table and black on white in its text, and matriculasdelmundo.com shows white on black. White on black is shown. Noto Sans Arabic stands in for the square Kufic lettering. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "notes": "The sources contradict each other: Wikipedia gives white on black since 2023 in its table and black on white in its text, and matriculasdelmundo.com shows white on black. White on black is shown. Noto Sans Arabic stands in for the square Kufic lettering. Share Tech with a stroke stands in for the FE-Schrift dies. The number is written in two scripts, so there is no Random button: change both by hand.",
   "design": {
     "plate": {
       "width": 520,
@@ -63,10 +101,11 @@
         "y": 21.45,
         "width": 240,
         "size": 67.1,
+        "scaleX": 1.08,
         "text": "234D56",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.0,
         "fit": "squeeze",
         "fill": "#FFFFFF",
         "stroke": "#FFFFFF",

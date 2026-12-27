@@ -11,18 +11,47 @@
   "fidelity": "faithful",
   "era": "1994-present",
   "serial": {
-    "pattern": "NNN",
-    "sample": "123",
+    "pattern": "LL LL NNN",
+    "sample": "KA PW 123",
     "hint": {
       "en": "1 to 4 digits after the district and the letters",
       "zh": "地区代码与字母之后的 1-4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "PW",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Germany",
     "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Plate size, 75 mm characters and their pitch, gaps between the groups, Euro field and the 35 mm and 45 mm sticker circles follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal and the inspection sticker are simplified original drawings without lettering or a real coat of arms. The district, the letters and the digits are separate parts because of the seals between them. The order of the two stickers beside the district follows the usual practice and is not taken from the ordinance.",
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for FE-Schrift. Plate size, 75 mm characters and their pitch, gaps between the groups, Euro field and the 35 mm and 45 mm sticker circles follow Annex 4 of the vehicle registration ordinance (FZV). The registration seal and the inspection sticker are simplified original drawings without lettering or a real coat of arms. The district, the letters and the digits are separate parts because of the seals between them. The order of the two stickers beside the district follows the usual practice and is not taken from the ordinance.",
   "design": {
     "plate": {
       "width": 340,
@@ -171,9 +200,11 @@
         "y": 109.7,
         "width": 165.9,
         "size": 71.6,
+        "scaleX": 1.08,
         "text": "123",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
+        "letterSpacing": 3.2,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",

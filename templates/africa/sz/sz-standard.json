@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2010-present",
   "serial": {
-    "pattern": "LSD NNN",
-    "sample": "JSD 123",
+    "pattern": "LSD NNN LL",
+    "sample": "JSD 123 AM",
     "hint": {
       "en": "Letter + SD + 3 digits; the last two letters are a separate field",
       "zh": "1 位字母 + SD + 3 位数字；末尾两位字母是单独的文字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LSD NNN",
+        "sample": "JSD 123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "AM",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Eswatini",

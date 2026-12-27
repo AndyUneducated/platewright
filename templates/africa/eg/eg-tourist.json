@@ -11,12 +11,33 @@
   "fidelity": "likeness",
   "era": "2008-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "١٢٣٤",
+    "pattern": "NNNN L L L",
+    "sample": "١٢٣٤ أ ب ج",
+    "letters": "أبجدرسصطعفقلمنهوى",
     "hint": {
       "en": "3 or 4 Arabic digits; the letters are a second field",
       "zh": "3 或 4 位阿拉伯数字；字母在第二栏"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "١٢٣٤",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "L L L",
+        "sample": "أ ب ج",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Egypt",
@@ -159,7 +180,7 @@
         "y": 82,
         "width": 150,
         "size": 46,
-        "text": "أ ب ج",
+        "text": "أ ب ج",
         "font": "noto-sans-arabic",
         "align": "middle",
         "fit": "squeeze",

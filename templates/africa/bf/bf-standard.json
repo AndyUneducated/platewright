@@ -11,12 +11,41 @@
   "fidelity": "likeness",
   "era": "2019-present",
   "serial": {
-    "pattern": "NNNN L",
-    "sample": "1234 A",
+    "pattern": "NNNN L N NN",
+    "sample": "1234 A 1 03",
     "hint": {
       "en": "4 digits + series letter; the small digit and the region code are separate fields",
       "zh": "4 位数字 + 系列字母；小号数字和地区代码是单独的文字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN L",
+        "sample": "1234 A",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "03",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Burkina_Faso",

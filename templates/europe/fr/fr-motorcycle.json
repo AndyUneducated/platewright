@@ -11,12 +11,33 @@
   "fidelity": "faithful",
   "era": "2015-present",
   "serial": {
-    "pattern": "NNN-LL",
-    "sample": "123-CD",
+    "pattern": "LL - NNN-LL",
+    "sample": "AB - 123-CD",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
     "hint": {
       "en": "Upper row: 2 letters; lower row: 3 digits + 2 letters",
       "zh": "上行 2 位字母，下行 3 位数字 + 2 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL -",
+        "sample": "AB -",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-LL",
+        "sample": "123-CD",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_France",

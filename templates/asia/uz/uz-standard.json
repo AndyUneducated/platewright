@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2008-present",
   "serial": {
-    "pattern": "L NNN LL",
-    "sample": "A 123 BC",
+    "pattern": "NN L NNN LL",
+    "sample": "01 A 123 BC",
     "hint": {
       "en": "Letter, 3 digits, 2 letters; the region code (01 Tashkent) is a separate field",
       "zh": "1 位字母 + 3 位数字 + 2 位字母；地区代码（01 为塔什干市）为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNN LL",
+        "sample": "A 123 BC",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan"

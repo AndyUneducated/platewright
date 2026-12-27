@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2008-present",
   "serial": {
-    "pattern": "NNN LLL",
-    "sample": "123 ABC",
+    "pattern": "NN NNN LLL",
+    "sample": "01 123 ABC",
     "hint": {
       "en": "3 digits, 3 letters; the region code is a separate field",
       "zh": "3 位数字 + 3 位字母；地区代码为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN LLL",
+        "sample": "123 ABC",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Uzbekistan"

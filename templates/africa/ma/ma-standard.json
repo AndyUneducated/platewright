@@ -11,18 +11,56 @@
   "fidelity": "faithful",
   "era": "2026-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "12345",
+    "pattern": "",
+    "sample": "12345 B ب 26",
     "hint": {
       "en": "1 to 5 digits | series letter | prefecture code",
       "zh": "1 至 5 位数字 | 系列字母 | 省份代码"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "",
+        "sample": "B",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "letter-ar",
+        "pattern": "",
+        "sample": "ب",
+        "label": {
+          "en": "Arabic letters",
+          "zh": "阿拉伯文字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "26",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
     "https://www.matriculasdelmundo.com/en/morocco.html"
   ],
-  "notes": "Design required since 3 August 2026: 520 x 110 mm with MA, the serial number, the Arabic letter above its Latin equivalent and the code of the prefecture (26 is Marrakech). Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "notes": "Design required since 3 August 2026: 520 x 110 mm with MA, the serial number, the Arabic letter above its Latin equivalent and the code of the prefecture (26 is Marrakech). Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
   "design": {
     "plate": {
       "width": 520,

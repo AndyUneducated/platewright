@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2025-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "34567",
+    "pattern": "",
+    "sample": "12 34567",
     "hint": {
       "en": "5 digits; the 2-digit class prefix is a separate field",
       "zh": "5 位数字；2 位类别前缀为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "",
+        "sample": "12",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "34567",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Syria"

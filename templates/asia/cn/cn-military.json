@@ -11,12 +11,33 @@
   "fidelity": "likeness",
   "era": "2013-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "02715",
+    "pattern": "LL NNNNN",
+    "sample": "KA 02715",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "5 digits after two red letters",
       "zh": "两位红色字头 + 5 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "02715",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",

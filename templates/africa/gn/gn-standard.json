@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2021-present",
   "serial": {
-    "pattern": "LL-NNNN",
-    "sample": "AB-0123",
+    "pattern": "LL-NNNN NN",
+    "sample": "AB-0123 02",
     "hint": {
       "en": "2 letters + 4 digits; the region code is a separate field",
       "zh": "2 位字母 + 4 位数字；地区代码是单独的文字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LL-NNNN",
+        "sample": "AB-0123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "02",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guinea",

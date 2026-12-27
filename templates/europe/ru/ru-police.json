@@ -10,18 +10,48 @@
   "category": "police",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "4827",
+    "pattern": "L NNNN NN",
+    "sample": "O 4827 77",
+    "letters": "ABEKMHOPCTYX",
     "hint": {
       "en": "Digits; letters and region code are separate",
       "zh": "数字；字母和地区代码可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "O",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)"
   ],
-  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones, so the letters are separate parts and the Random button changes only the digits. The sources do not say whether police plates have the flag, so it is a hidden part.",
+  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones. The letters are separate parts because they are lower than the digits. The sources do not say whether police plates have the flag, so it is a hidden part.",
   "design": {
     "plate": {
       "width": 520,

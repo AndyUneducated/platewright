@@ -11,18 +11,48 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "XXXXX",
-    "sample": "F0236",
+    "pattern": "H L XXXXX",
+    "sample": "冀 B F0236",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
       "en": "5 characters below province and letter",
       "zh": "上行省份简称 + 字母，下行 5 位"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "冀",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXXXX",
+        "sample": "F0236",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
   ],
-  "notes": "The official typeface is not freely licensed: Overpass stands in for the wide upper row, Barlow and Noto Sans SC for the rest. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the upper characters are official 80 mm wide and come out narrower here; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "notes": "The official typeface is not freely licensed: Overpass stands in for the wide upper row, Barlow and Noto Sans SC for the rest. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the upper characters are stretched towards the official width of 80 mm; colour shades are approximated, and laser marks and the reflective watermark are left out.",
   "design": {
     "plate": {
       "width": 440,
@@ -63,6 +93,7 @@
         "y": 15,
         "width": 80,
         "size": 60,
+        "scaleX": 1.28,
         "text": "冀",
         "font": "overpass",
         "align": "middle",
@@ -89,6 +120,7 @@
         "y": 15,
         "width": 80,
         "size": 60,
+        "scaleX": 1.4,
         "text": "B",
         "font": "overpass",
         "align": "middle",

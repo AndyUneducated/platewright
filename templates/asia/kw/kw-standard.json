@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2008-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "23456",
+    "pattern": "NN NNNNN",
+    "sample": "10 23456",
     "hint": {
       "en": "Up to 5 digits; the 1 or 2 digit series is a separate field",
       "zh": "最多 5 位数字；1 至 2 位系列号为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "NN",
+        "sample": "10",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "23456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kuwait"

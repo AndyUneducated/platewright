@@ -11,8 +11,9 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "HL·XXXXX",
-    "sample": "京A·88D62",
+    "pattern": "HL ￼ XXXXX",
+    "sample": "京A ￼ 88D62",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "Province + letter + 5 characters",
       "zh": "省份简称 + 字母 + 5 位"
@@ -22,7 +23,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is a font character, larger than the official 10 mm dot; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is the official 10 mm dot, placed in the text as a symbol; colour shades are approximated, and laser marks and the reflective watermark are left out.",
   "design": {
     "plate": {
       "width": 440,
@@ -63,12 +64,20 @@
         "y": 25,
         "width": 414.9,
         "size": 90,
-        "text": "京A·88D62",
+        "text": "京A ￼ 88D62",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": -0.6
+        "letterSpacing": 0,
+        "inline": {
+          "asset": "dot",
+          "width": 10,
+          "height": 10,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        }
       },
       {
         "id": "bolt-1",

@@ -11,12 +11,33 @@
   "fidelity": "likeness",
   "era": "2001-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "4827",
+    "pattern": "LL NNNN",
+    "sample": "ກຂ 4827",
+    "letters": "ກຂຄງຈສຊຍດຕຖທນບປຜຝພຟມຢລວຫອຮ",
     "hint": {
       "en": "4 digits; the Lao letters and the province are separate",
       "zh": "4 位数字；老挝文字母和省名可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ກຂ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Laos",

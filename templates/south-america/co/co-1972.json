@@ -11,12 +11,41 @@
   "fidelity": "likeness",
   "era": "1972-1990",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "7895",
+    "pattern": "L L NNNN",
+    "sample": "A K 7895",
     "hint": {
       "en": "2 stacked letters + 4 digits",
       "zh": "2 位竖排字母 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "letter-2",
+        "pattern": "L",
+        "sample": "K",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7895",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",

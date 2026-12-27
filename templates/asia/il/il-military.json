@@ -10,12 +10,32 @@
   "category": "military",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNNNN",
-    "sample": "123456",
+    "pattern": "",
+    "sample": "123456 צ",
     "hint": {
       "en": "Number, then a Hebrew letter as a separate field",
       "zh": "数字，希伯来字母为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNNN",
+        "sample": "123456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "",
+        "sample": "צ",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"

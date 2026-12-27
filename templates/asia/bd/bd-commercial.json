@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2012-present",
   "serial": {
-    "pattern": "NN-NNNN",
-    "sample": "১১-৪৮২৭",
+    "pattern": "",
+    "sample": "ঢাকা মেট্রো-প ১১-৪৮২৭",
     "hint": {
       "en": "2-digit series + 4 digits in Bengali numerals; city and class are separate",
       "zh": "2 位系列号 + 4 位数字（孟加拉数字）；城市和类别可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "city-class",
+        "pattern": "",
+        "sample": "ঢাকা মেট্রো-প",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNNN",
+        "sample": "১১-৪৮২৭",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bangladesh",

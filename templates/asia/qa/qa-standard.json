@@ -11,12 +11,33 @@
   "fidelity": "likeness",
   "era": "2025-present",
   "serial": {
-    "pattern": "NNNNNN",
-    "sample": "012345",
+    "pattern": "L NNNNNN",
+    "sample": "Q 012345",
+    "letters": "QTR",
     "hint": {
       "en": "6 digits; the letter Q, T or R is a separate field",
       "zh": "6 位数字；字母 Q、T 或 R 为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "L",
+        "sample": "Q",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNN",
+        "sample": "012345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://marhaba.qa/new-vehicle-licence-plates/",

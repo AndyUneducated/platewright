@@ -11,12 +11,42 @@
   "fidelity": "likeness",
   "era": "2013-2019",
   "serial": {
-    "pattern": "NNNNX",
-    "sample": "1235X",
+    "pattern": "WJ H NNNNX",
+    "sample": "WJ 沪 1235X",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "WJ + province + 4 digits + letter or digit",
       "zh": "WJ + 省份简称 + 4 位数字 + 1 位字母或数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "沪",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNX",
+        "sample": "1235X",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",

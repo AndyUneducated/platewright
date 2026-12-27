@@ -11,12 +11,33 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "LLL NNN",
-    "sample": "BCD 123",
+    "pattern": "",
+    "sample": "BCD 123 FS",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
     "hint": {
       "en": "3 letters without vowels + 3 digits + province",
       "zh": "3 位字母（不用元音）+ 3 位数字 + 省代码"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLL NNN",
+        "sample": "BCD 123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "FS",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",

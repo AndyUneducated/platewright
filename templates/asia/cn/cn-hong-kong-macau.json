@@ -11,8 +11,9 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "粤Z·XXXX港",
-    "sample": "粤Z·F023港",
+    "pattern": "粤Z ￼ XXXX港",
+    "sample": "粤Z ￼ F023港",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "粤Z + 4 characters + 港",
       "zh": "粤Z + 4 位 + 港"
@@ -22,7 +23,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
   ],
-  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is a font character, larger than the official 10 mm dot; colour shades are approximated, and laser marks and the reflective watermark are left out. The Macao version ends in 澳 (cn-macau-cross-border).",
+  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the separator is the official 10 mm dot, placed in the text as a symbol; colour shades are approximated, and laser marks and the reflective watermark are left out. The Macao version ends in 澳 (cn-macau-cross-border).",
   "design": {
     "plate": {
       "width": 440,
@@ -63,12 +64,20 @@
         "y": 25,
         "width": 413.6,
         "size": 90,
-        "text": "粤Z·F023港",
+        "text": "粤Z ￼ F023港",
         "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 1.8
+        "letterSpacing": 1.9,
+        "inline": {
+          "asset": "dot",
+          "width": 10,
+          "height": 10,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        }
       },
       {
         "id": "bolt-1",

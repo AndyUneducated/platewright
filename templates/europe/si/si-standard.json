@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2009-present",
   "serial": {
-    "pattern": "LL-NNN",
-    "sample": "AB-482",
+    "pattern": "",
+    "sample": "LJ AB-482",
     "hint": {
       "en": "Region code, then letters and digits",
       "zh": "地区代码，后接字母和数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "LJ",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL-NNN",
+        "sample": "AB-482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia",

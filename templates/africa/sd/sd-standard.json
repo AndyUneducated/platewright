@@ -11,19 +11,57 @@
   "fidelity": "likeness",
   "era": "2009-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "12345",
+    "pattern": "",
+    "sample": "KH 12345 خ ١٢٣٤٥",
     "hint": {
       "en": "State code + 5 digits, in Arabic and Latin",
       "zh": "州代码 + 5 位数字，阿拉伯文与拉丁文对照"
-    }
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "",
+        "sample": "KH",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "state-ar",
+        "pattern": "",
+        "sample": "خ",
+        "label": {
+          "en": "Arabic code",
+          "zh": "阿拉伯文代码"
+        }
+      },
+      {
+        "layer": "digits-ar",
+        "pattern": "",
+        "sample": "١٢٣٤٥",
+        "label": {
+          "en": "Arabic digits",
+          "zh": "阿拉伯文数字"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sudan",
     "https://www.matriculasdelmundo.com/en/sudan.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "Private vehicle, black on white. 320 x 160 mm; خ / KH is Khartoum. A one-digit prefix before the state code, mentioned by Wikipedia, is left out. The internal proportions are estimated and the grey bar carries no lettering here. Noto Sans and Noto Sans Arabic stand in for the lettering.",
+  "notes": "Private vehicle, black on white. 320 x 160 mm; خ / KH is Khartoum. A one-digit prefix before the state code, mentioned by Wikipedia, is left out. The internal proportions are estimated and the grey bar carries no lettering here. Noto Sans and Noto Sans Arabic stand in for the lettering. The number is written in two scripts, so there is no Random button: change both by hand.",
   "design": {
     "plate": {
       "width": 320,

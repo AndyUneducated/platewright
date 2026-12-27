@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2017-present",
   "serial": {
-    "pattern": "NNNNNN",
-    "sample": "123456",
+    "pattern": "",
+    "sample": "B 123456",
     "hint": {
       "en": "Up to 6 digits; the area letter is a separate field (B Beirut)",
       "zh": "最多 6 位数字；地区字母为单独字段（B 为贝鲁特）"
-    }
+    },
+    "segments": [
+      {
+        "layer": "area",
+        "pattern": "",
+        "sample": "B",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNN",
+        "sample": "123456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lebanon"

@@ -11,12 +11,41 @@
   "fidelity": "faithful",
   "era": "2012-present",
   "serial": {
-    "pattern": "NNN",
-    "sample": "573",
+    "pattern": "NNN LLL NN",
+    "sample": "573 ABX 02",
     "hint": {
       "en": "3 digits; the letters and the region code (02 Almaty) are separate fields",
       "zh": "3 位数字；字母和地区代码（02 为阿拉木图）为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "573",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "ABX",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "02",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kazakhstan",

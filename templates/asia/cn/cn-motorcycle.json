@@ -11,12 +11,42 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "XXXXX",
-    "sample": "A0062",
+    "pattern": "H L XXXXX",
+    "sample": "浙 A A0062",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "5 characters below province and letter",
       "zh": "上行省份简称 + 字母，下行 5 位"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "浙",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXXXX",
+        "sample": "A0062",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",

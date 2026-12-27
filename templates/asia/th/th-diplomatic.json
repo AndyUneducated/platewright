@@ -10,12 +10,41 @@
   "category": "diplomatic",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "1001",
+    "pattern": "",
+    "sample": "ก 15 1001",
     "hint": {
       "en": "Up to 4 digits; class letter and organisation code are separate",
       "zh": "最多 4 位数字；类别字母和机构代码可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "class-letter",
+        "pattern": "",
+        "sample": "ก",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "15",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand",

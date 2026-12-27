@@ -384,7 +384,10 @@ test.describe("computer only", () => {
     const names = () => list.locator(".name").allTextContents();
     const before = await names();
     await list.getByRole("button", { name: /^Bring Plate text/ }).click();
-    expect((await names()).indexOf("Plate text “京A·88D62”")).toBe(before.indexOf("Plate text “京A·88D62”") - 1);
+    // The start-up template's serial may hold separator symbols, so find the layer by its label prefix.
+    const at = (list: string[]) => list.findIndex((n) => n.startsWith("Plate text"));
+    expect(at(before)).toBeGreaterThan(0);
+    expect(at(await names())).toBe(at(before) - 1);
     await list.getByRole("button", { name: /^Hide Plate text/ }).click();
     await list.getByRole("button", { name: /^Lock Plate text/ }).click();
     const design = await exported(page);

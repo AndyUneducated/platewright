@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2024-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "34567",
+    "pattern": "NN L NNNNN",
+    "sample": "11 G 34567",
     "hint": {
       "en": "5 digits; the governorate code and letter are the upper row",
       "zh": "5 位数字；上排为省份代码和字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "NN L",
+        "sample": "11 G",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "34567",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iraq"

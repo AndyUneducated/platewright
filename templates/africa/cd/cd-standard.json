@@ -11,19 +11,39 @@
   "fidelity": "faithful",
   "era": "2009-present",
   "serial": {
-    "pattern": "NNNNLL",
-    "sample": "1234AB",
+    "pattern": "NNNNLL NN",
+    "sample": "1234AB 19",
     "hint": {
       "en": "4 digits + 2 letters; the province code is a separate field",
       "zh": "4 位数字 + 2 位字母；省代码是单独的文字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNLL",
+        "sample": "1234AB",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "NN",
+        "sample": "19",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Democratic_Republic_of_the_Congo",
     "https://www.matriculasdelmundo.com/en/democratic-republic-congo.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "480 x 112 mm, flag and CGO on the left, province code after the vertical bar (19 is Nord-Kivu, 01 Kinshasa). Share Tech Mono with a stroke stands in for the FE-Schrift dies. The holographic foil on the characters is not reproduced.",
+  "notes": "480 x 112 mm, flag and CGO on the left, province code after the vertical bar (19 is Nord-Kivu, 01 Kinshasa). Share Tech with a stroke stands in for the FE-Schrift dies. The holographic foil on the characters is not reproduced.",
   "design": {
     "plate": {
       "width": 480,
@@ -96,10 +116,11 @@
         "y": 20.55,
         "width": 306,
         "size": 70.9,
+        "scaleX": 1.08,
         "text": "1234AB",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.1,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
@@ -125,10 +146,11 @@
         "y": 20.55,
         "width": 78,
         "size": 70.9,
+        "scaleX": 1.08,
         "text": "19",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.1,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",

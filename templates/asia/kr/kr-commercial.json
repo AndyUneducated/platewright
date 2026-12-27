@@ -11,12 +11,42 @@
   "fidelity": "faithful",
   "era": "2006-present",
   "serial": {
-    "pattern": "NN바 NNNN",
-    "sample": "31바 1234",
+    "pattern": "",
+    "sample": "서 울 31바 1234",
+    "letters": "바사아자",
     "hint": {
       "en": "2 digits + hangul + 4 digits",
       "zh": "2 位数字 + 韩文 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "",
+        "sample": "서",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "",
+        "sample": "울",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "3NL NNNN",
+        "sample": "31바 1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",

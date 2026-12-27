@@ -11,18 +11,56 @@
   "fidelity": "likeness",
   "era": "2026-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "12345",
+    "pattern": "",
+    "sample": "12345 B ب 26",
     "hint": {
       "en": "MA and digits above the letter and prefecture code",
       "zh": "上排 MA 和数字，下排字母和省份代码"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "",
+        "sample": "B",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "letter-ar",
+        "pattern": "",
+        "sample": "ب",
+        "label": {
+          "en": "Arabic letters",
+          "zh": "阿拉伯文字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "26",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
     "https://www.matriculasdelmundo.com/en/morocco.html"
   ],
-  "notes": "Two-row version, 300 x 150 mm, for vehicles that cannot take a long plate. The row heights follow an illustration. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "notes": "Two-row version, 300 x 150 mm, for vehicles that cannot take a long plate. The row heights follow an illustration. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
   "design": {
     "plate": {
       "width": 300,

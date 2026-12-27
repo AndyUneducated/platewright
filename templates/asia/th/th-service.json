@@ -11,12 +11,33 @@
   "fidelity": "likeness",
   "era": "1997-present",
   "serial": {
-    "pattern": "NNN",
-    "sample": "426",
+    "pattern": "ฌL NNN",
+    "sample": "ฌข 426",
+    "letters": "กขคฆงจฉชฌญฎฐฒณตถทธนบปผพภมยรลวศษสหฬอฮ",
     "hint": {
       "en": "Up to 4 digits; the Thai letters and the province are separate",
       "zh": "最多 4 位数字；泰文字母和府名可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "ฌL",
+        "sample": "ฌข",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "426",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand",

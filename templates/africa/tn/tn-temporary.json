@@ -10,12 +10,32 @@
   "category": "temporary",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "12345",
+    "pattern": "",
+    "sample": "12345 ن ت",
     "hint": {
       "en": "5 digits + ن ت",
       "zh": "5 位数字 + ن ت"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "type-ar",
+        "pattern": "",
+        "sample": "ن ت",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tunisia"

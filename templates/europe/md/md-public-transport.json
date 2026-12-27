@@ -15,7 +15,27 @@
     "hint": {
       "en": "3 letters + 3 digits",
       "zh": "3 位字母 + 3 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "BKC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Moldova",
@@ -23,7 +43,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
     "https://logos-pres.md/en/news/yellow-license-plates-will-be-abolished/"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. Yellow plates were compulsory for licensed passenger carriers from 2014; in 2025 a draft decree proposed to abolish them. The sources give no character height, so it is estimated. The sources give 110 and 112 mm for the height; 112 is used. The band is wider than an EU band, but its width is estimated, and the arms on the flag are reduced to an eagle outline. The embossed fields for hologram and sticker are plain circles in estimated positions.",
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for FE-Schrift. Yellow plates were compulsory for licensed passenger carriers from 2014; in 2025 a draft decree proposed to abolish them. The sources give no character height, so it is estimated. The sources give 110 and 112 mm for the height; 112 is used. The band is wider than an EU band, but its width is estimated, and the arms on the flag are reduced to an eagle outline. The embossed fields for hologram and sticker are plain circles in estimated positions. The letters and the digits are separate parts because of the stickers between them.",
   "design": {
     "plate": {
       "width": 520,
@@ -124,20 +144,39 @@
         "strokeWidth": 0.8
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "letters",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 62,
+        "x": 73.3,
         "y": 19.7,
-        "width": 442,
+        "width": 179.9,
         "size": 72.6,
-        "text": "BKC 482",
+        "text": "BKC",
         "font": "share-tech-mono",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
         "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 313.0,
+        "y": 19.7,
+        "width": 179.9,
+        "size": 72.6,
+        "scaleX": 1.08,
+        "text": "482",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 7.2,
         "stroke": "#111111",
         "strokeWidth": 3.4
       }

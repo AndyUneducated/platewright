@@ -11,12 +11,51 @@
   "fidelity": "likeness",
   "era": "2006-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "1234",
+    "pattern": "",
+    "sample": "서울 31 바 1234",
+    "letters": "바사아자",
     "hint": {
       "en": "4 digits; region, class and hangul are separate",
       "zh": "4 位数字；地区、分类号和韩文可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "3N",
+        "sample": "31",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "바",
+        "label": {
+          "en": "Hangul letter",
+          "zh": "韩文字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",

@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2016-present",
   "serial": {
-    "pattern": "NN-NNNN",
-    "sample": "12-3456",
+    "pattern": "",
+    "sample": "평양 12-3456",
     "hint": {
       "en": "2 digits for the type or company + up to 4 digits",
       "zh": "2 位车种或单位代码 + 最多 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "평양",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNNN",
+        "sample": "12-3456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",

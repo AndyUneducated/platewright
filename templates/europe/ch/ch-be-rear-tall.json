@@ -12,12 +12,32 @@
   "fidelity": "faithful",
   "era": "1972-present",
   "serial": {
-    "pattern": "NNN NNN",
-    "sample": "769 188",
+    "pattern": "",
+    "sample": "BE 769 188",
     "hint": {
       "en": "Up to 6 digits below the canton",
       "zh": "州代码下方最多 6 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "BE",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NNN",
+        "sample": "769 188",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",

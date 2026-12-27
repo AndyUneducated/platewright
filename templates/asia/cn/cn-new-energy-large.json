@@ -11,12 +11,34 @@
   "fidelity": "faithful",
   "era": "2017-present",
   "serial": {
-    "pattern": "NNNNNL",
-    "sample": "12357D",
+    "pattern": "HL NNNNNL",
+    "sample": "京A 12357D",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "5 digits + letter (D electric, F hybrid); province and office on the left",
       "zh": "5 位数字 + 字母（D 纯电、F 非纯电），左侧为省份简称和发牌机关代号"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "HL",
+        "sample": "京A",
+        "label": {
+          "en": "Province and office",
+          "zh": "省份与发牌机关"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNL",
+        "sample": "12357D",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "DF"
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",

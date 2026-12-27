@@ -11,19 +11,39 @@
   "fidelity": "faithful",
   "era": "2023-present",
   "serial": {
-    "pattern": "LLL NNNN",
-    "sample": "CBA 4827",
+    "pattern": "",
+    "sample": "WP CBA 4827",
     "hint": {
       "en": "3 letters + 4 digits",
       "zh": "3 位字母 + 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "WP",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL NNNN",
+        "sample": "CBA 4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sri_Lanka",
     "https://commons.wikimedia.org/wiki/Category:License_plates_of_Sri_Lanka",
     "https://english.newsfirst.lk/2022/12/30/sri-lanka-to-eliminate-provincial-letters-from-vehicle-number-plates"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift. Size from Wikipedia; heights and positions are measured from illustrations on Wikimedia Commons. The state emblem and the hologram are original simplified drawings. The province code was dropped for new plates from January 2023; switch on the hidden layer for the earlier version. The code pattern and the small number are dummies, and the lettering in the border is left out.",
+  "notes": "Share Tech with a stroke stands in for FE-Schrift. Size from Wikipedia; heights and positions are measured from illustrations on Wikimedia Commons. The state emblem and the hologram are original simplified drawings. The province code was dropped for new plates from January 2023; switch on the hidden layer for the earlier version. The code pattern and the small number are dummies, and the lettering in the border is left out.",
   "design": {
     "plate": {
       "width": 520,
@@ -95,9 +115,11 @@
         "y": 55.3,
         "width": 64,
         "size": 37.4,
+        "scaleX": 1.08,
         "text": "WP",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
+        "letterSpacing": 1.7,
         "fit": "squeeze",
         "fill": "#141414",
         "stroke": "#141414",
@@ -112,9 +134,11 @@
         "y": 21.0,
         "width": 404,
         "size": 68,
+        "scaleX": 1.08,
         "text": "CBA 4827",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
+        "letterSpacing": 3.0,
         "fit": "squeeze",
         "fill": "#141414",
         "stroke": "#141414",

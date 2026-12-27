@@ -16,13 +16,33 @@
     "hint": {
       "en": "2 letters + arms + 2 letters + 3 digits",
       "zh": "2 位字母 + 国徽 + 2 位字母 + 3 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL-NNN",
+        "sample": "BC-123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hungary",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ungarn)"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for the new forgery-resistant typeface. The character height is not given in the sources and is estimated. The coat of arms is a simplified original drawing. Sources show the last gap with and without a hyphen. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for the new forgery-resistant typeface. The character height is not given in the sources and is estimated. The coat of arms is a simplified original drawing. Sources show the last gap with and without a hyphen. The thin frame line is not described in the sources and is assumed. The first two letters are a separate part because of the arms that follow them.",
   "design": {
     "plate": {
       "width": 520,
@@ -92,20 +112,39 @@
         "strokeWidth": 2
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "letters",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 54,
+        "x": 54.0,
         "y": 19.5,
-        "width": 452,
+        "width": 90.6,
         "size": 71,
-        "text": "AA  BC-123",
+        "text": "AA",
         "font": "share-tech-mono",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
         "letterSpacing": 0,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 234.8,
+        "y": 19.5,
+        "width": 271.4,
+        "size": 71,
+        "scaleX": 1.08,
+        "text": "BC-123",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3.2,
         "stroke": "#111111",
         "strokeWidth": 3
       },

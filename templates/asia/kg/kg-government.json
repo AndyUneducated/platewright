@@ -11,12 +11,41 @@
   "fidelity": "faithful",
   "era": "2015-present",
   "serial": {
-    "pattern": "NNN",
-    "sample": "012",
+    "pattern": "",
+    "sample": "01 012 PT",
     "hint": {
       "en": "3 digits; the letters and the region code (01 Bishkek) are separate fields",
       "zh": "3 位数字；字母和地区代码（01 为比什凯克）为单独字段"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "012",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "",
+        "sample": "PT",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kyrgyzstan"

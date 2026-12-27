@@ -11,18 +11,38 @@
   "fidelity": "likeness",
   "era": "2022-present",
   "serial": {
-    "pattern": "NNNL",
-    "sample": "123A",
+    "pattern": "KLL NNNL",
+    "sample": "KDK 123A",
     "hint": {
       "en": "K + 2 letters above 3 digits + letter",
       "zh": "上排 K + 2 位字母，下排 3 位数字 + 1 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "KLL",
+        "sample": "KDK",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNL",
+        "sample": "123A",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kenya",
     "https://www.matriculasdelmundo.com/en/kenya.html"
   ],
-  "notes": "Square rear plate, 250 x 200 mm, black on yellow. The positions of the flag and the code are estimated. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "notes": "Square rear plate, 250 x 200 mm, black on yellow. The positions of the flag and the code are estimated. Share Tech with a stroke stands in for the FE-Schrift dies.",
   "design": {
     "plate": {
       "width": 250,
@@ -97,10 +117,11 @@
         "y": 21.55,
         "width": 164,
         "size": 70.9,
+        "scaleX": 1.08,
         "text": "KDK",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.1,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
@@ -115,10 +136,11 @@
         "y": 109.55,
         "width": 218,
         "size": 70.9,
+        "scaleX": 1.08,
         "text": "123A",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 2,
+        "letterSpacing": 5.1,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",

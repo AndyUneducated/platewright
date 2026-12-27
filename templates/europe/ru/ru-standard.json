@@ -11,12 +11,51 @@
   "fidelity": "likeness",
   "era": "1993-present",
   "serial": {
-    "pattern": "NNN",
-    "sample": "482",
+    "pattern": "L NNN LL NN",
+    "sample": "K 482 MP 77",
+    "letters": "ABEKMHOPCTYX",
     "hint": {
       "en": "Digits; letters and region code are separate",
       "zh": "数字；字母和地区代码可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "K",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "MP",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
@@ -24,7 +63,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)"
   ],
-  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones, so the letters are separate parts and the Random button changes only the digits. The sources disagree on the height, 110 or 112 mm; 112 is used.",
+  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones. The letters are separate parts because they are lower than the digits. The sources disagree on the height, 110 or 112 mm; 112 is used.",
   "design": {
     "plate": {
       "width": 520,

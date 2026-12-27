@@ -10,12 +10,37 @@
   "category": "diplomatic",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NN-NNN",
-    "sample": "80-123",
+    "pattern": "",
+    "sample": "80-123 NG -45",
     "hint": {
       "en": "Province + country code; NG and the number are separate",
       "zh": "省份代码 + 国家代码；NG 和编号可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "80-123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "status",
+        "pattern": "",
+        "sample": "NG",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "-NN",
+        "sample": "-45"
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"

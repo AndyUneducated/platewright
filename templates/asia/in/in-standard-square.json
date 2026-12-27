@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2019-present",
   "serial": {
-    "pattern": "LL NNNN",
-    "sample": "AB 0123",
+    "pattern": "LL NN LL NNNN",
+    "sample": "MH 12 AB 0123",
     "hint": {
       "en": "Series letters + 4 digits; state and district are on the first row",
       "zh": "系列字母 + 4 位数字；邦和地区代码在第一行"
-    }
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "LL NN",
+        "sample": "MH 12",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL NNNN",
+        "sample": "AB 0123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",

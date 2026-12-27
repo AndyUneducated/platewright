@@ -10,12 +10,42 @@
   "category": "commercial",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "NNN",
-    "sample": "482",
+    "pattern": "LL NNN NN",
+    "sample": "KM 482 77",
+    "letters": "ABEKMHOPCTYX",
     "hint": {
       "en": "Digits; letters and region code are separate",
       "zh": "数字；字母和地区代码可分别修改"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters-1",
+        "pattern": "LL",
+        "sample": "KM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
@@ -23,7 +53,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)"
   ],
-  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones, so the letters are separate parts and the Random button changes only the digits. Used by buses and licensed taxis.",
+  "notes": "Gidole with a stroke stands in for the typeface of the GOST standard. Characters are 76 and 58 mm high, two of the heights in the standard; which height goes where, and all positions, are estimated because the drawings were not available. Only A, B, E, K, M, H, O, P, C, T, Y and X are used, the Cyrillic letters that look like Latin ones. The letters are separate parts because they are lower than the digits. Used by buses and licensed taxis.",
   "design": {
     "plate": {
       "width": 520,

@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "2020-present",
   "serial": {
-    "pattern": "NNN.NN",
-    "sample": "256.58",
+    "pattern": "NNL NNN.NN",
+    "sample": "30F 256.58",
     "hint": {
       "en": "5 digits; the province and series are on the first row",
       "zh": "5 位数字；省份代码和系列字母在第一行"
-    }
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "NNL",
+        "sample": "30F",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN.NN",
+        "sample": "256.58",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"

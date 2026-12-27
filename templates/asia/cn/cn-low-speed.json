@@ -11,12 +11,42 @@
   "fidelity": "faithful",
   "era": "2007-present",
   "serial": {
-    "pattern": "XXXXX",
-    "sample": "02718",
+    "pattern": "H L XXXXX",
+    "sample": "豫 M 02718",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
       "en": "5 characters below province and letter",
       "zh": "上行省份简称 + 字母，下行 5 位"
-    }
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "豫",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "M",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXXXX",
+        "sample": "02718",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
@@ -63,6 +93,7 @@
         "y": 10,
         "width": 55,
         "size": 45,
+        "scaleX": 1.15,
         "text": "豫",
         "font": "overpass",
         "align": "middle",
@@ -89,6 +120,7 @@
         "y": 10,
         "width": 55,
         "size": 45,
+        "scaleX": 1.15,
         "text": "M",
         "font": "overpass",
         "align": "middle",

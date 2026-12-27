@@ -11,19 +11,48 @@
   "fidelity": "faithful",
   "era": "2019-present",
   "serial": {
-    "pattern": "LL-NNN-LL",
-    "sample": "AB-123-CD",
+    "pattern": "",
+    "sample": "AB-123-CD DK 01",
     "hint": {
       "en": "2 letters + 3 digits + 2 letters; region and department on the right",
       "zh": "2 位字母 + 3 位数字 + 2 位字母；右侧为大区和省代码"
-    }
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LL-NNN-LL",
+        "sample": "AB-123-CD",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "DK",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "department",
+        "pattern": "",
+        "sample": "01",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Senegal",
     "https://www.matriculasdelmundo.com/en/senegal.html",
     "https://www.matriculasdelmundo.com/en/africa.php"
   ],
-  "notes": "520 x 110 mm with 75 mm characters, blue strip with the flag and SN, region DK (Dakar) and department 01 on the right. Share Tech Mono with a stroke stands in for the FE-Schrift dies.",
+  "notes": "520 x 110 mm with 75 mm characters, blue strip with the flag and SN, region DK (Dakar) and department 01 on the right. Share Tech with a stroke stands in for the FE-Schrift dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -107,10 +136,11 @@
         "y": 19.1,
         "width": 396,
         "size": 71.8,
+        "scaleX": 1.08,
         "text": "AB-123-CD",
-        "font": "share-tech-mono",
+        "font": "share-tech",
         "align": "middle",
-        "letterSpacing": 0,
+        "letterSpacing": 3.2,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",

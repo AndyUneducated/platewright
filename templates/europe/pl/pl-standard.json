@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2006-present",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "48271",
+    "pattern": "LL NNNNN",
+    "sample": "WX 48271",
     "hint": {
       "en": "Area code of 2-3 letters, then 5 characters",
       "zh": "2-3 位地区代码，后接 5 位字符"
-    }
+    },
+    "segments": [
+      {
+        "layer": "area",
+        "pattern": "LL",
+        "sample": "WX",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48271",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Poland",

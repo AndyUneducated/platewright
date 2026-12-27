@@ -11,12 +11,51 @@
   "fidelity": "faithful",
   "era": "1971-present",
   "serial": {
-    "pattern": "NN-NN",
-    "sample": "12-34",
+    "pattern": "",
+    "sample": "品川 500 あ 12-34",
     "hint": {
       "en": "4 digits; with fewer, leading zeros become dots: ・・12",
       "zh": "4 位数字；不足 4 位时以圆点补位：・・12"
-    }
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "品川",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "5NN",
+        "sample": "500",
+        "label": {
+          "en": "Class number",
+          "zh": "分类号"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "L",
+        "sample": "あ",
+        "label": {
+          "en": "Kana",
+          "zh": "假名"
+        },
+        "letters": "あいうえかきくけこを"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "12-34",
+        "label": {
+          "en": "Serial number",
+          "zh": "一连番号"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",

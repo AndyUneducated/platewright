@@ -11,19 +11,39 @@
   "fidelity": "likeness",
   "era": "2019-present",
   "serial": {
-    "pattern": "NNNN-LL",
-    "sample": "4827-AB",
+    "pattern": "",
+    "sample": "SK 4827-AB",
     "hint": {
       "en": "Town code, then 4 digits + 2 letters",
       "zh": "城市代码，后接 4 位数字 + 2 位字母"
-    }
+    },
+    "segments": [
+      {
+        "layer": "town",
+        "pattern": "",
+        "sample": "SK",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN-AB",
+        "sample": "4827-AB",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
   ],
-  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The badge repeats the town code and the series letters in Cyrillic, so change it together with the serial. The sources call it red and yellow without describing it further; its drawing and place are estimated. Plates of the same design showed MK until 2019.",
+  "notes": "Barlow Semi Condensed stands in for the plate typeface, which the sources do not name. The sources give no character height, so it is estimated. The badge repeats the town code and the series letters in Cyrillic, so change it together with the serial. The sources call it red and yellow without describing it further; its drawing and place are estimated. Plates of the same design showed MK until 2019. For the same reason the Random button changes only the digits.",
   "design": {
     "plate": {
       "width": 520,

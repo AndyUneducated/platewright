@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2003-present",
   "serial": {
-    "pattern": "PNNNN",
-    "sample": "P4827",
+    "pattern": "LL1A PNNNN",
+    "sample": "AB1A P4827",
     "hint": {
       "en": "Type letter + 4 digits; serial letters and category are on the first row",
       "zh": "类型字母 + 4 位数字；系列字母和车辆类别在第一行"
-    }
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "LL1A",
+        "sample": "AB1A",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "PNNNN",
+        "sample": "P4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Maldives",

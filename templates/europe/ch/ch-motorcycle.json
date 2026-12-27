@@ -11,12 +11,32 @@
   "category": "motorcycle",
   "fidelity": "faithful",
   "serial": {
-    "pattern": "NNNNN",
-    "sample": "19604",
+    "pattern": "",
+    "sample": "GE 19604",
     "hint": {
       "en": "Up to 6 digits below the canton",
       "zh": "州代码下方最多 6 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "GE",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "19604",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",

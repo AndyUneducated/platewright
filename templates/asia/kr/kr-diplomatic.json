@@ -10,12 +10,41 @@
   "category": "diplomatic",
   "fidelity": "faithful",
   "serial": {
-    "pattern": "NNN-NNN",
-    "sample": "123-456",
+    "pattern": "",
+    "sample": "외 교 123-456",
     "hint": {
       "en": "3 digits for the country + 3 digits",
       "zh": "3 位国家代码 + 3 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "",
+        "sample": "외",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "",
+        "sample": "교",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-NNN",
+        "sample": "123-456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",

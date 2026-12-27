@@ -11,12 +11,32 @@
   "fidelity": "faithful",
   "era": "1983-present",
   "serial": {
-    "pattern": "NNNN",
-    "sample": "2427",
+    "pattern": "LL NNNN",
+    "sample": "AB 2427",
     "hint": {
       "en": "Up to 4 digits below 2 letters",
       "zh": "上行 2 位字母，下行最多 4 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2427",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://www.dsat.gov.mo/pdf/cap_374e_schedule4eng.pdf",

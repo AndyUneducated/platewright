@@ -16,13 +16,33 @@
     "hint": {
       "en": "3 letters + 3 digits; month and year of registration between",
       "zh": "3 位字母 + 3 位数字,中间为登记年月"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "MAB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cyprus",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Zypern)"
   ],
-  "notes": "Share Tech Mono with a stroke stands in for FE-Schrift; its zero has a slash, which FE-Schrift does not. The character height is not given in the sources and is estimated. The size of the registration month and year is approximated. The thin frame line is not described in the sources and is assumed.",
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), both with a stroke, stand in for FE-Schrift. The character height is not given in the sources and is estimated. The size of the registration month and year is approximated. The thin frame line is not described in the sources and is assumed. The letters and the digits are separate parts because of the date between them.",
   "design": {
     "plate": {
       "width": 520,
@@ -92,20 +112,39 @@
         "strokeWidth": 2
       },
       {
-        "id": "serial",
-        "role": "serial",
+        "id": "letters",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 54,
+        "x": 54.0,
         "y": 19.2,
-        "width": 452,
+        "width": 169.7,
         "size": 71.6,
-        "text": "MAB  123",
+        "text": "MAB",
         "font": "share-tech-mono",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
         "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 336.5,
+        "y": 19.2,
+        "width": 169.7,
+        "size": 71.6,
+        "scaleX": 1.08,
+        "text": "123",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5.2,
         "stroke": "#111111",
         "strokeWidth": 3.4
       },

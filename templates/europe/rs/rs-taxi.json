@@ -11,12 +11,32 @@
   "fidelity": "likeness",
   "era": "2011-present",
   "serial": {
-    "pattern": "NNNN-T\\X",
-    "sample": "4827-TX",
+    "pattern": "",
+    "sample": "NS 4827-TX",
     "hint": {
       "en": "Regional code, then digits + TX",
       "zh": "地区代码，后接数字 + TX"
-    }
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "NS",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN-T\\X",
+        "sample": "4827-TX",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Serbia",
