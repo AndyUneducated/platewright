@@ -8,10 +8,10 @@
   },
   "country": "KR",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2020-present",
   "serial": {
-    "pattern": "",
+    "pattern": "NNN가 NNNN",
     "sample": "123가 4568",
     "hint": {
       "en": "3 digits + hangul + 4 digits",
@@ -19,14 +19,16 @@
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
   ],
-  "notes": "Barlow Semi Condensed and Noto Sans KR stand in for the official typeface. The holographic film band is drawn as a flat blue band with a redrawn taegeuk and KOR.",
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. Three-digit classes began in September 2019 and the blue film band in July 2020. The holographic band is a simplified original drawing: the ring lettering and the state emblem are left out. Heights and positions are measured from the ministry's illustration on Wikimedia Commons.",
   "design": {
     "plate": {
       "width": 520,
       "height": 110,
-      "cornerRadius": 8
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -38,73 +40,90 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#FFFFFF"
+        "fill": "#FCFCFB"
       },
       {
         "id": "band",
         "role": "band-left",
-        "type": "rect",
+        "type": "svg",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 42,
-        "height": 110,
-        "fill": "#1D4FA3"
+        "x": 3.4,
+        "y": 3.4,
+        "width": 52,
+        "height": 103.2,
+        "viewBox": [
+          0,
+          0,
+          52,
+          103.2
+        ],
+        "markup": "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#12307F\"/><stop offset=\"0.45\" stop-color=\"#4B78DE\"/><stop offset=\"1\" stop-color=\"#12307F\"/></linearGradient></defs><path d=\"M7 0H52V103.2H7A7 7 0 0 1 0 96.2V7A7 7 0 0 1 7 0Z\" fill=\"url(#g)\"/>"
       },
       {
         "id": "band-emblem",
         "role": "band-left",
-        "type": "asset",
+        "type": "svg",
         "visible": true,
-        "x": 9,
-        "y": 22,
-        "width": 24,
-        "height": 24,
-        "asset": "taegeuk"
+        "x": 8,
+        "y": 14,
+        "width": 39,
+        "height": 39,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.6\" fill=\"#3E69CC\" stroke=\"#C6D6F6\" stroke-width=\"1.8\"/><path d=\"M36 20A16 16 0 0 1 4 20A8 8 0 0 1 20 20A8 8 0 0 0 36 20Z\" fill=\"#142F78\"/>"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 4,
-        "y": 72,
-        "width": 34,
+        "x": 8,
+        "y": 76,
+        "width": 39,
         "size": 15,
         "text": "KOR",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#4B78DE",
+        "letterSpacing": 1.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.1
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.5,
-        "y": 3.5,
-        "width": 513,
-        "height": 103,
-        "radius": 6,
-        "stroke": "#111111",
-        "strokeWidth": 2
+        "x": 3.4,
+        "y": 3.4,
+        "width": 513.2,
+        "height": 103.2,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 56,
-        "y": 16,
-        "width": 448,
-        "size": 78,
+        "x": 66,
+        "y": 18.5,
+        "width": 440,
+        "size": 73,
         "text": "123가 4568",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 4
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "stroke": "#141414",
+        "strokeWidth": 3
       }
     ]
   }

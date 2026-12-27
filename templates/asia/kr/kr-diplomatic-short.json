@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-diplomatic-short",
+  "names": {
+    "en": "South Korea · Diplomatic, short plate",
+    "zh": "韩国 · 外交车辆短牌"
+  },
+  "country": "KR",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNN-NNN",
+    "sample": "123-456",
+    "hint": {
+      "en": "3 digits for the country + 3 digits",
+      "zh": "3 位国家代码 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. Heights and positions are measured from illustrations on Wikimedia Commons. The shade of blue is approximated.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#14358F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 328,
+        "height": 148,
+        "radius": 9,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 14,
+        "width": 127,
+        "size": 38,
+        "text": "외교",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "letterSpacing": 18
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 68.5,
+        "width": 295,
+        "size": 69,
+        "text": "123-456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "letterSpacing": 3,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 28.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 295.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

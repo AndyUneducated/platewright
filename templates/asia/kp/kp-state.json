@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-state",
+  "names": {
+    "en": "North Korea · State-owned",
+    "zh": "朝鲜 · 国有车辆"
+  },
+  "country": "KP",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "NN-NNNN",
+    "sample": "12-3456",
+    "hint": {
+      "en": "2 digits for the type or company + up to 4 digits",
+      "zh": "2 位车种或单位代码 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "https://koryogroup.com/blog/license-plates-of-dprk",
+    "https://www.youngpioneertours.com/north-korean-license-plates/"
+  ],
+  "notes": "North Korea publishes no plate specification and the plates are poorly documented. White on blue replaced black on white in 2016. Province names: 평양, 라선, 평남, 평북, 자강, 황남, 황북, 강원, 함남, 함북, 량강, 남포, 개성. The size (440 x 100 mm) is estimated from the proportions of one photographed 2016-series plate. Gidole with a stroke and Noto Sans KR stand in for the real characters, and all colours, heights and positions are approximations. ",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 100,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 100,
+        "fill": "#1F46B0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 433.6,
+        "height": 93.6,
+        "radius": 5,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 16,
+        "width": 94,
+        "size": 68,
+        "text": "평양",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 17,
+        "width": 314,
+        "size": 66,
+        "text": "12-3456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "letterSpacing": 4,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 104.5,
+        "y": 6.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 328.5,
+        "y": 6.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 104.5,
+        "y": 87.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 328.5,
+        "y": 87.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

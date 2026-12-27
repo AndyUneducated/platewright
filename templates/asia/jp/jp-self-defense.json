@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-self-defense",
+  "names": {
+    "en": "Japan · Self-Defense Forces",
+    "zh": "日本 · 自卫队"
+  },
+  "country": "JP",
+  "category": "military",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN-NNNN",
+    "sample": "12-3456",
+    "hint": {
+      "en": "2 digits for the vehicle type + 4 digits",
+      "zh": "2 位车种代码 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://trafficnews.jp/post/80259"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the narrow characters. The format and the green on white colours are documented. The size is not published: 330 x 145 mm and the character height are estimated from one photograph, and the bolt positions are assumed.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 145,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 145,
+        "fill": "#FAFAF7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 324,
+        "height": 139,
+        "radius": 8,
+        "stroke": "#CDD2CC",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 34,
+        "width": 302,
+        "size": 82,
+        "text": "12-3456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.0,
+        "y": 10.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 265.0,
+        "y": 10.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.0,
+        "y": 125.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 265.0,
+        "y": 125.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

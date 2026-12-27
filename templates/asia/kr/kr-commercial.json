@@ -1,0 +1,130 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-commercial",
+  "names": {
+    "en": "South Korea · Commercial",
+    "zh": "韩国 · 营业用车"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "NN바 NNNN",
+    "sample": "31바 1234",
+    "hint": {
+      "en": "2 digits + hangul + 4 digits",
+      "zh": "2 位数字 + 韩文 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. Heights and positions are measured from illustrations on Wikimedia Commons. The region name is written vertically in two text layers. The shade of yellow is approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F6C445"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 14,
+        "width": 40,
+        "size": 38,
+        "text": "서",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 58,
+        "width": 40,
+        "size": 38,
+        "text": "울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 20.5,
+        "width": 410,
+        "size": 69,
+        "text": "31바 1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.0,
+        "y": 50.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 498.0,
+        "y": 50.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

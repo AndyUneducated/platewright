@@ -1,0 +1,247 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-az-standard",
+  "names": {
+    "en": "Arizona",
+    "zh": "亚利桑那州"
+  },
+  "country": "US",
+  "subdivision": "US-AZ",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "LLL NLL",
+    "sample": "DKA 4RB",
+    "hint": {
+      "en": "6 random letters and digits, e.g. ABC 1DE",
+      "zh": "6 位字母与数字随机组合，例如 ABC 1DE"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Arizona",
+    "https://www.licenseplates.cc/AZ"
+  ],
+  "notes": "Serials mix letters and digits in many arrangements; the pattern shows one of them. Barlow Condensed stands in for the state's serial dies (screened since 2008). The desert scene is an original simplified drawing; colours are read from photographs.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "desert",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3FB3CC\"/><stop offset=\"0.14\" stop-color=\"#7CCBDB\"/><stop offset=\"0.36\" stop-color=\"#FFFFFF\"/><stop offset=\"0.55\" stop-color=\"#FFFDF2\"/><stop offset=\"0.78\" stop-color=\"#FBE08A\"/><stop offset=\"1\" stop-color=\"#F6C23C\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"304.8\" height=\"152.4\" fill=\"url(#sky)\"/><circle cx=\"128\" cy=\"120\" r=\"11\" fill=\"#FFFFFF\"/><path d=\"M0 138L14 132L24 131L34 124L44 121L50 115L56 118L62 112L68 109L74 114L80 110L87 112L92 116L97 111L102 115L108 119L114 122L122 127L136 129L160 131L200 132L250 134L304.8 133L304.8 152.4L0 152.4Z\" fill=\"#4A1D70\"/><path d=\"M30 146V64M30 114.8H16.1V87M30 121.4H43.9V91.9\" stroke=\"#4A1D70\" stroke-width=\"10.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M151 133V113M151 125.4H147.6V118.6M151 127H154.4V119.8\" stroke=\"#4A1D70\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M143 132V123M143 128.6H141.5V125.5M143 129.3H144.5V126.1\" stroke=\"#4A1D70\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M170 133V125M170 130H168.6V127.2M170 130.6H171.4V127.7\" stroke=\"#4A1D70\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M205 134V127M205 131.3H203.8V129M205 131.9H206.2V129.4\" stroke=\"#4A1D70\" stroke-width=\"0.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M292 136V117M292 128.8H288.8V122.3M292 130.3H295.2V123.5\" stroke=\"#4A1D70\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M281 136V128M281 133H279.6V130.2M281 133.6H282.4V130.7\" stroke=\"#4A1D70\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 301.8,
+        "height": 149.4,
+        "radius": 10.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "state-outline",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82.4,
+        "y": 13,
+        "width": 140,
+        "size": 13,
+        "text": "ARIZONA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82.4,
+        "y": 13,
+        "width": 140,
+        "size": 13,
+        "text": "ARIZONA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3D86B4",
+        "letterSpacing": 5,
+        "stroke": "#3D86B4",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 36,
+        "width": 238,
+        "size": 64,
+        "text": "DKA 4RB",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5A5C",
+        "letterSpacing": 5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 111,
+        "width": 106,
+        "size": 9.5,
+        "text": "GRAND CANYON STATE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B7C86",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 10,
+        "width": 32,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14.5,
+        "y": 14.8,
+        "width": 29,
+        "size": 9.5,
+        "text": "SEP",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8322E"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 260,
+        "y": 10,
+        "width": 32,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 261.5,
+        "y": 14.0,
+        "width": 29,
+        "size": 11,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0701F"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.4,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.4,
+        "y": 6.2,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.4,
+        "y": 139.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233.4,
+        "y": 139.8,
+        "width": 16,
+        "height": 6.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

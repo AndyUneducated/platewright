@@ -1,0 +1,225 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-wa-standard",
+  "names": {
+    "en": "Western Australia",
+    "zh": "西澳大利亚州"
+  },
+  "country": "AU",
+  "subdivision": "AU-WA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1997-present",
+  "serial": {
+    "pattern": "1LLL NNN",
+    "sample": "1HKT 482",
+    "hint": {
+      "en": "The digit 1 + 3 letters + 3 digits",
+      "zh": "数字 1 + 3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Western_Australia",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia"
+  ],
+  "notes": "Barlow Condensed stands in for the standard Australian dies. Character heights and positions are measured from photographs. The separator is an original drawing at a fixed position, so type a space in its place; it sits off centre when the letters are wide or narrow, and can touch a letter in extreme cases such as WM. The skyline and desert-sun motif is a simplified original drawing.",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "sky",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 367.6,
+        "height": 30.8,
+        "viewBox": [
+          0,
+          0,
+          367.6,
+          30.8
+        ],
+        "markup": "<path d=\"M0 30.8V9A9 9 0 0 1 9 0H358.6A9 9 0 0 1 367.6 9V30.8Z\" fill=\"#1F3FA6\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 365.2,
+        "height": 127.2,
+        "radius": 8,
+        "stroke": "#1F3FA6",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 48,
+        "width": 340,
+        "size": 70,
+        "text": "1HKT 482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3FA6",
+        "letterSpacing": 5
+      },
+      {
+        "id": "sun",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 166,
+        "y": 4.5,
+        "width": 40,
+        "height": 40,
+        "viewBox": [
+          0,
+          0,
+          44,
+          44
+        ],
+        "markup": "<path d=\"M6 22A16 16 0 0 1 33 9M38 14A16 16 0 0 1 30 37M25 38.4A16 16 0 0 1 7 28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><path d=\"M3 27A19.5 19.5 0 0 0 30 40.5M41 17A19.5 19.5 0 0 0 20 2.6\" fill=\"none\" stroke=\"#E9A13B\" stroke-width=\"1.4\"/><circle cx=\"22\" cy=\"22\" r=\"13\" fill=\"#FFFFFF\"/><path d=\"M9 22H35A13 13 0 0 1 9 22Z\" fill=\"#E8952E\"/>"
+      },
+      {
+        "id": "legend-western",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 19.5,
+        "width": 92,
+        "size": 10,
+        "text": "WESTERN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "legend-australia",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 19.5,
+        "width": 92,
+        "size": 10,
+        "text": "AUSTRALIA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "separator-1",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 199.5,
+        "y": 77.0,
+        "width": 9,
+        "height": 12,
+        "viewBox": [
+          0,
+          0,
+          9,
+          12
+        ],
+        "markup": "<path d=\"M4.5 0L9 6L4.5 12L0 6Z\" fill=\"#1F3FA6\"/>"
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-military",
+  "names": {
+    "en": "North Korea · Military",
+    "zh": "朝鲜 · 军车"
+  },
+  "country": "KP",
+  "category": "military",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN-NNNN",
+    "sample": "1234-5678",
+    "hint": {
+      "en": "4 digits + 4 digits",
+      "zh": "4 位数字 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "https://koryogroup.com/blog/license-plates-of-dprk",
+    "https://www.youngpioneertours.com/north-korean-license-plates/",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_North_Korea"
+  ],
+  "notes": "North Korea publishes no plate specification and the plates are poorly documented. White digits in two groups on black are documented. The size (400 x 128 mm) and the layout are estimated from one photograph; the small round stamp below the hyphen is drawn as a ringed star because its detail is not legible. Gidole with a stroke stands in for the real digits.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 128,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 128,
+        "fill": "#161616"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 392,
+        "height": 120,
+        "radius": 6,
+        "stroke": "#EDEDEA",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 27,
+        "width": 364,
+        "size": 74,
+        "text": "1234-5678",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F1",
+        "letterSpacing": 4,
+        "stroke": "#F4F4F1",
+        "strokeWidth": 3
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 191,
+        "y": 96,
+        "width": 18,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"8.800\" fill=\"none\" stroke=\"#EDEDEA\" stroke-width=\"1.4\"/><path d=\"M10 3.600L11.500 8.100H16.200L12.400 10.900L13.800 15.400L10 12.600L6.200 15.400L7.600 10.900L3.800 8.100H8.500Z\" fill=\"#EDEDEA\"/>"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 96.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 296.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

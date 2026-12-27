@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-passenger-2006",
+  "names": {
+    "en": "South Korea · Passenger, 2006 series",
+    "zh": "韩国 · 乘用车（2006 年式）"
+  },
+  "country": "KR",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2006-2019",
+  "serial": {
+    "pattern": "NN가 NNNN",
+    "sample": "12가 3456",
+    "hint": {
+      "en": "2 digits + hangul + 4 digits",
+      "zh": "2 位数字 + 韩文 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. Heights and positions are measured from illustrations on Wikimedia Commons. ",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 20.5,
+        "width": 452,
+        "size": 69,
+        "text": "12가 3456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.0,
+        "y": 50.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 498.0,
+        "y": 50.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

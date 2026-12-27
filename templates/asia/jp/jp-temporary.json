@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-temporary",
+  "names": {
+    "en": "Japan · Temporary permit",
+    "zh": "日本 · 临时运行许可"
+  },
+  "country": "JP",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN-NN",
+    "sample": "12-34",
+    "hint": {
+      "en": "4 digits; office and municipality are separate",
+      "zh": "4 位数字；支局名和市町村名可分别修改"
+    }
+  },
+  "sources": [
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://wwwtb.mlit.go.jp/hokkaido/touroku/01_sinnsei/10_sonota/04_rinzi_unkou/rinzi_unkou_01.html"
+  ],
+  "notes": "Noto Sans stands in for the lettering. The arrangement follows a specimen published by the Hokkaido District Transport Bureau. The size is not stated in the sources; the medium plate size of 330 x 165 mm matches the proportions of the specimen. Lettering varies between municipalities.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 165,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 165,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "red-diagonal",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 165,
+        "viewBox": [
+          0,
+          0,
+          330,
+          165
+        ],
+        "markup": "<path d=\"M3 136V162H31L327 29V3H299Z\" fill=\"#E2402F\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 325,
+        "height": 160,
+        "radius": 5,
+        "stroke": "#161616",
+        "strokeWidth": 3
+      },
+      {
+        "id": "office-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 28,
+        "width": 42,
+        "size": 42,
+        "text": "横",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616"
+      },
+      {
+        "id": "office-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 74,
+        "width": 42,
+        "size": 42,
+        "text": "浜",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 34,
+        "width": 248,
+        "size": 64,
+        "text": "12-34",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616",
+        "letterSpacing": 2
+      },
+      {
+        "id": "municipality",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 114,
+        "width": 100,
+        "size": 38,
+        "text": "鎌倉",
+        "font": "noto-sans-jp",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#161616",
+        "letterSpacing": 2
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.5,
+        "y": 8.5,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 265.5,
+        "y": 8.5,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      }
+    ]
+  }
+}

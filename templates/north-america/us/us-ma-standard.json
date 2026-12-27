@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ma-standard",
+  "names": {
+    "en": "Massachusetts",
+    "zh": "马萨诸塞州"
+  },
+  "country": "US",
+  "subdivision": "US-MA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1987-present",
+  "serial": {
+    "pattern": "NLLL NN",
+    "sample": "7KDW 48",
+    "hint": {
+      "en": "1 digit + 3 letters + 2 digits; the last digit is the expiry month",
+      "zh": "1 位数字 + 3 位字母 + 2 位数字，末位表示到期月份"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Massachusetts",
+    "https://www.licenseplates.cc/MA"
+  ],
+  "notes": "The last digit is the expiry month (8 is August), printed at the top left; October plates use another format. Barlow Condensed stands in for the state's serial dies. Source Serif, upright, stands in for the italic lettering of the state name and motto. Red and blue are read from photographs.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#D9DCE0",
+        "strokeWidth": 1
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 14,
+        "width": 150,
+        "size": 16,
+        "text": "Massachusetts",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B5DB3",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 43,
+        "width": 272.8,
+        "size": 66,
+        "text": "7KDW 48",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8232F",
+        "letterSpacing": 6
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 73.4,
+        "y": 123.5,
+        "width": 158,
+        "size": 10.5,
+        "text": "The Spirit of America",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B5DB3",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 14,
+        "width": 38,
+        "size": 13.5,
+        "text": "AUG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8232F"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 12,
+        "width": 35,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#F0B63A",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.5,
+        "y": 16.0,
+        "width": 32,
+        "size": 12,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 7.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 7.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 137.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 137.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

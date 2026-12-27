@@ -1,0 +1,142 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-motorcycle-light",
+  "names": {
+    "en": "Japan · Motorcycle 126 to 250 cc",
+    "zh": "日本 · 轻二轮（126-250 cc）"
+  },
+  "country": "JP",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN-NN",
+    "sample": "12-34",
+    "hint": {
+      "en": "4 digits; with fewer, leading zeros become dots: ・・12",
+      "zh": "4 位数字；不足 4 位时以圆点补位：・・12"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+  ],
+  "notes": "M PLUS Rounded 1c stands in for the official rounded characters. Size, colours, the missing frame and the class digit 1 or 2 are documented. No picture was found: the position of the class digit before the office name is an assumption, and the rest follows the plate for larger motorcycles.",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 125,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 125,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 225,
+        "height": 120,
+        "radius": 5,
+        "stroke": "#D5D8D3",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 13,
+        "width": 18,
+        "size": 29,
+        "text": "1",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 13,
+        "width": 74,
+        "size": 29,
+        "text": "品川",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 2
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 182,
+        "y": 13,
+        "width": 30,
+        "size": 29,
+        "text": "あ",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 50,
+        "width": 200,
+        "size": 60,
+        "text": "12-34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 55.0,
+        "y": 15.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 165.0,
+        "y": 15.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ks-standard",
+  "names": {
+    "en": "Kansas",
+    "zh": "堪萨斯州"
+  },
+  "country": "US",
+  "subdivision": "US-KS",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2024-present",
+  "serial": {
+    "pattern": "NNNNLLL",
+    "sample": "4827AKD",
+    "hint": {
+      "en": "4 digits + 3 letters",
+      "zh": "4 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kansas",
+    "https://ksrevenue.gov/dovnewplate.html",
+    "https://www.licenseplates.cc/KS"
+  ],
+  "notes": "Barlow Condensed stands in for the state's serial dies (the official sample uses a DIN-like face). Kaushan Script stands in for the brush script of the motto. The Statehouse dome with the archer and the state-shaped frame are original simplified drawings; colours are read from the official sample.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#86B1C2"
+            },
+            {
+              "offset": 0.25,
+              "color": "#BCCDD5"
+            },
+            {
+              "offset": 0.45,
+              "color": "#E4E5E9"
+            },
+            {
+              "offset": 0.62,
+              "color": "#EBDDB6"
+            },
+            {
+              "offset": 0.8,
+              "color": "#E9C873"
+            },
+            {
+              "offset": 1,
+              "color": "#EDC86A"
+            }
+          ]
+        }
+      },
+      {
+        "id": "frame",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path fill-rule=\"evenodd\" fill=\"#38444F\" d=\"M0 0H304.8V152.4H0ZM3.6 14Q3.6 3.6 14 3.6H276C279 5 279 8 283 9C287 9 287 6.5 290 8C292 10 289 12 290 15C291 18 294 18 296 21C299 24 299 27 301.2 30V138.4Q301.2 148.8 290.8 148.8H14Q3.6 148.8 3.6 138.4Z\"/><path d=\"M3.6 128C10 122 16 121 19 120V116C21 114 21 112 21 110H20V105H22C23 100 25 97 27 95V91C27 89 28 88 29 87H36C37 88 38 89 38 91V95C40 97 42 100 43 105H45V110H44C44 112 44 114 46 116V120C54 124 62 136 64 149H3.6Z\" fill=\"#38444F\"/><path d=\"M31 87L31.6 80L29.4 76L31 71L34 70L36 73.5L35.4 78L36.4 81L35 87L33.4 81Z\" fill=\"#38444F\"/><circle cx=\"32\" cy=\"68\" r=\"1.7\" fill=\"#38444F\"/><path d=\"M31 72L38.5 68.4M38.6 63C41 66 42 70 40 75M38.6 63L40 75M29 70L40.5 66.6\" stroke=\"#38444F\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"11\" cy=\"137\" rx=\"2.3\" ry=\"1.6\" fill=\"#EAC872\"/><ellipse cx=\"26\" cy=\"135.5\" rx=\"2.3\" ry=\"1.6\" fill=\"#EAC872\"/><ellipse cx=\"40\" cy=\"137\" rx=\"2.3\" ry=\"1.6\" fill=\"#EAC872\"/><ellipse cx=\"52\" cy=\"140.5\" rx=\"2.3\" ry=\"1.6\" fill=\"#EAC872\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 86.4,
+        "y": 14,
+        "width": 132,
+        "size": 23,
+        "text": "KANSAS",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#38444F",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 58,
+        "width": 232,
+        "size": 56,
+        "text": "4827AKD",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C0C0C",
+        "letterSpacing": 3.4
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 97.4,
+        "y": 127,
+        "width": 110,
+        "size": 11,
+        "text": "to the stars",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#38444F",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "county",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 17,
+        "y": 13,
+        "width": 34,
+        "height": 30,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "county-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 18.5,
+        "y": 21.0,
+        "width": 31,
+        "size": 14,
+        "text": "SG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 250.8,
+        "y": 13,
+        "width": 34,
+        "height": 30,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 252.3,
+        "y": 24.0,
+        "width": 31,
+        "size": 8,
+        "text": "JUN 27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 57.3,
+        "y": 13.9,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 240.1,
+        "y": 13.9,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 57.3,
+        "y": 133.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 240.1,
+        "y": 133.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

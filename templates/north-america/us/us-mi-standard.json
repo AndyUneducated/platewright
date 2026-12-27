@@ -1,0 +1,241 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-mi-standard",
+  "names": {
+    "en": "Michigan",
+    "zh": "密歇根州"
+  },
+  "country": "US",
+  "subdivision": "US-MI",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "EKD 4827",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Michigan"
+  ],
+  "notes": "Barlow Condensed stands in for the state's serial dies. Kaushan Script and Overpass stand in for the Pure Michigan logo, which is not reproduced. The blue wave is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "wave",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M0 118C60 126 110 132 160 130C220 128 262 121 304.8 121V152.4H0Z\" fill=\"#1F4FA3\"/><path d=\"M0 118C60 126 110 132 160 130C220 128 262 121 304.8 121V123.4C262 123 220 130.4 160 132.4C110 134.4 60 128.4 0 120.6Z\" fill=\"#8DB4E2\"/>"
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 301.8,
+        "height": 149.4,
+        "radius": 10.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298.0,
+        "height": 145.6,
+        "radius": 9,
+        "stroke": "#D9DCE0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "state-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 18,
+        "width": 42,
+        "size": 10,
+        "text": "PURE",
+        "font": "overpass",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1F4FA3",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "state-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 9.5,
+        "width": 34,
+        "size": 24,
+        "text": "M",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F4FA3"
+      },
+      {
+        "id": "state-3",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 155,
+        "y": 18,
+        "width": 68,
+        "size": 10,
+        "text": "ICHIGAN",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1F4FA3",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 44,
+        "width": 272.8,
+        "size": 66,
+        "text": "EKD 4827",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F4FA3",
+        "letterSpacing": 5.5
+      },
+      {
+        "id": "web",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 102.4,
+        "y": 134.5,
+        "width": 100,
+        "size": 8.5,
+        "text": "michigan.org",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 255,
+        "y": 11,
+        "width": 37,
+        "height": 24,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 256.5,
+        "y": 18.5,
+        "width": 34,
+        "size": 9,
+        "text": "APR 27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 8.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 8.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 138.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 138.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

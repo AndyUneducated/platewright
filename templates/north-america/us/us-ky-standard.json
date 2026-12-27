@@ -1,0 +1,246 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ky-standard",
+  "names": {
+    "en": "Kentucky",
+    "zh": "肯塔基州"
+  },
+  "country": "US",
+  "subdivision": "US-KY",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "LNLNNN",
+    "sample": "K7D482",
+    "hint": {
+      "en": "Letter, digit, letter + 3 digits",
+      "zh": "字母、数字、字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kentucky",
+    "https://www.licenseplates.cc/KY"
+  ],
+  "notes": "The optional IN GOD WE TRUST version and the 2022 Team Kentucky base are separate designs. Barlow Condensed stands in for the state's serial dies. The state outline is an original simplified drawing; colours are read from photographs. The county name is a sticker on the real plate.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.45,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.85,
+              "color": "#7FCDEB"
+            },
+            {
+              "offset": 1,
+              "color": "#6DC4E6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 301.8,
+        "height": 149.4,
+        "radius": 10.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "outline",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M12 87.5L24.5 87.5L24.4 85.4L38.9 85.8L65.1 86.4L72.4 82.3L81 75.3L76.1 70.5L75.1 65.2L71.4 61.7L64.9 62.5L60.3 60.5L57.5 57L54.5 57L54.5 60.5L49.1 61.3L48.7 64L45.9 66.8L43.6 69.9L40.8 68.2L38.9 70.7L34.3 71.1L28.7 70.5L25 72.3L24.1 75.8L20.8 77L20.4 80.8L15.7 79.3L13.9 81.7L14.8 82.8Z\" fill=\"#FFFFFF\" stroke=\"#1D4796\" stroke-width=\"1\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "nickname",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 117.4,
+        "y": 7,
+        "width": 70,
+        "size": 4.6,
+        "text": "BLUEGRASS STATE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D4796",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 15,
+        "width": 150,
+        "size": 17,
+        "text": "KENTUCKY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D4796",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 42,
+        "width": 204,
+        "size": 64,
+        "text": "K7D482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D4796",
+        "letterSpacing": 5
+      },
+      {
+        "id": "county-box",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 76,
+        "y": 120,
+        "width": 152.8,
+        "height": 19,
+        "fill": "#1D4796"
+      },
+      {
+        "id": "county",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 87.4,
+        "y": 124.5,
+        "width": 130,
+        "size": 10,
+        "text": "JEFFERSON",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 252,
+        "y": 120,
+        "width": 38,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 253.5,
+        "y": 125.5,
+        "width": 35,
+        "size": 9,
+        "text": "09-27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 8.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 8.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 137.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 137.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

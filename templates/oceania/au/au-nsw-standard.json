@@ -12,17 +12,18 @@
   "fidelity": "faithful",
   "era": "2004-present",
   "serial": {
-    "pattern": "LL·NN·LL",
-    "sample": "CX·48·KT",
+    "pattern": "LL NN LL",
+    "sample": "CX 48 KT",
     "hint": {
       "en": "2 letters + 2 digits + 2 letters",
       "zh": "2 位字母 + 2 位数字 + 2 位字母"
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_South_Wales"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_South_Wales",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia"
   ],
-  "notes": "Barlow Semi Condensed stands in for the standard Australian dies. The shade of lemon yellow is approximated.",
+  "notes": "Barlow Condensed stands in for the standard Australian dies. Character heights and positions are measured from photographs. The separator is an original drawing at a fixed position, so type a space in its place; it sits off centre when the letters are wide or narrow, and can touch a letter in extreme cases such as WM. The shade of lemon yellow is approximated.",
   "design": {
     "plate": {
       "width": 372,
@@ -39,96 +40,152 @@
         "y": 0,
         "width": 372,
         "height": 134,
-        "fill": "#FFDD1F"
+        "fill": "#FBDD1E"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 364,
-        "height": 126,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 365.2,
+        "height": 127.2,
         "radius": 8,
-        "stroke": "#111111",
-        "strokeWidth": 1.8
+        "stroke": "#141414",
+        "strokeWidth": 2.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 24,
-        "width": 336,
-        "size": 76,
-        "text": "CX·48·KT",
-        "font": "barlow-semi-condensed",
+        "x": 16,
+        "y": 23,
+        "width": 340,
+        "size": 78,
+        "text": "CX 48 KT",
+        "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 3
+        "fill": "#141414",
+        "letterSpacing": 5
       },
       {
-        "id": "state",
+        "id": "legend",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 80,
-        "y": 111,
-        "width": 212,
-        "size": 11,
+        "x": 60,
+        "y": 109,
+        "width": 252,
+        "size": 11.5,
         "text": "NEW SOUTH WALES",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 1.4
+        "fill": "#141414",
+        "letterSpacing": 3
+      },
+      {
+        "id": "separator-1",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 117.5,
+        "y": 56.0,
+        "width": 9,
+        "height": 12,
+        "viewBox": [
+          0,
+          0,
+          9,
+          12
+        ],
+        "markup": "<path d=\"M4.5 0L9 6L4.5 12L0 6Z\" fill=\"#141414\"/>"
+      },
+      {
+        "id": "separator-2",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 240.0,
+        "y": 56.0,
+        "width": 9,
+        "height": 12,
+        "viewBox": [
+          0,
+          0,
+          9,
+          12
+        ],
+        "markup": "<path d=\"M4.5 0L9 6L4.5 12L0 6Z\" fill=\"#141414\"/>"
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 67,
-        "y": 8.8,
-        "width": 16,
-        "height": 6.4,
-        "asset": "slot"
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 289,
-        "y": 8.8,
-        "width": 16,
-        "height": 6.4,
-        "asset": "slot"
-      },
-      {
-        "id": "bolt-3",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 67,
-        "y": 118.8,
-        "width": 16,
-        "height": 6.4,
-        "asset": "slot"
-      },
-      {
-        "id": "bolt-4",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 289,
-        "y": 118.8,
-        "width": 16,
-        "height": 6.4,
-        "asset": "slot"
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
       }
     ]
   }

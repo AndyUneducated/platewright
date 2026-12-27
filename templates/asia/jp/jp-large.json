@@ -1,0 +1,184 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-large",
+  "names": {
+    "en": "Japan · Large vehicle",
+    "zh": "日本 · 大型车"
+  },
+  "country": "JP",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1971-present",
+  "serial": {
+    "pattern": "NN-NN",
+    "sample": "12-34",
+    "hint": {
+      "en": "4 digits; with fewer, leading zeros become dots: ・・12",
+      "zh": "4 位数字；不足 4 位时以圆点补位：・・12"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://kuruma-news.jp/post/524317"
+  ],
+  "notes": "M PLUS Rounded 1c stands in for the official rounded characters. The 440 x 220 mm size and the four bolts are documented; the character heights are not, so the medium plate is enlarged by 4:3. Shown in commercial colours; private vehicles have green characters on white. The rear-plate seal over the left bolt is an optional hidden part, drawn blank.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 220,
+      "cornerRadius": 13.3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440.0,
+        "height": 220.0,
+        "fill": "#145239"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433.1,
+        "height": 213.1,
+        "radius": 10.7,
+        "stroke": "#0D3C29",
+        "strokeWidth": 1.9
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90.7,
+        "y": 18.7,
+        "width": 125.3,
+        "size": 53.3,
+        "text": "品川",
+        "font": "mplus-rounded",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "letterSpacing": 2.7
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 225.3,
+        "y": 18.7,
+        "width": 120.0,
+        "size": 53.3,
+        "text": "100",
+        "font": "mplus-rounded",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "letterSpacing": 2.7
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.3,
+        "y": 121.3,
+        "width": 58.7,
+        "size": 53.3,
+        "text": "か",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90.7,
+        "y": 93.3,
+        "width": 328.0,
+        "size": 106.7,
+        "text": "12-34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "letterSpacing": 4.0
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 66.05,
+        "y": 26.05,
+        "width": 17.3,
+        "height": 17.3,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 356.65,
+        "y": 26.05,
+        "width": 17.3,
+        "height": 17.3,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 68.05,
+        "y": 202.65,
+        "width": 13.3,
+        "height": 13.3,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 358.65,
+        "y": 202.65,
+        "width": 13.3,
+        "height": 13.3,
+        "asset": "bolt"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": false,
+        "x": 62.7,
+        "y": 22.7,
+        "width": 24.0,
+        "height": 24.0,
+        "viewBox": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "markup": "<circle cx=\"9\" cy=\"9\" r=\"9\" fill=\"#9EA3A8\"/><circle cx=\"9\" cy=\"9\" r=\"7.6\" fill=\"#D6D9DC\"/><circle cx=\"9\" cy=\"9\" r=\"5\" fill=\"none\" stroke=\"#9EA3A8\" stroke-width=\"0.8\"/>"
+      }
+    ]
+  }
+}

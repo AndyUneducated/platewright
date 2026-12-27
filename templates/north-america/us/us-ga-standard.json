@@ -1,0 +1,224 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ga-standard",
+  "names": {
+    "en": "Georgia",
+    "zh": "佐治亚州"
+  },
+  "country": "US",
+  "subdivision": "US-GA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLLNNNN",
+    "sample": "TDK4829",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Georgia_(U.S._state)",
+    "https://www.licenseplates.cc/GA"
+  ],
+  "notes": "This is the plain peach design, one of the two standard choices in 2026; the other is a 1776 anniversary base with ABC1DE serials. Barlow Condensed stands in for the state's serial dies. Source Serif stands in for the wide state name lettering. The peach is an original drawing. The lower line holds the county name or IN GOD WE TRUST.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#D9DCE0",
+        "strokeWidth": 1
+      },
+      {
+        "id": "peach",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><radialGradient id=\"p\"><stop offset=\"0\" stop-color=\"#FBC777\"/><stop offset=\"0.6\" stop-color=\"#F3A04A\"/><stop offset=\"1\" stop-color=\"#E07F35\"/></radialGradient></defs><path d=\"M152 68C160 57 183 60 186 84C188 106 170 121 152 121C134 121 117 106 119 84C121 61 143 57 152 68Z\" fill=\"url(#p)\"/><path d=\"M152 68C146 82 146 98 154 111\" stroke=\"#CF6E2E\" stroke-width=\"1.6\" fill=\"none\" opacity=\"0.7\" stroke-linecap=\"round\"/><path d=\"M152 68C151 60 154 54 158 50\" stroke=\"#6A4A2A\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M157 53C168 40 187 42 199 55C186 62 168 63 157 53Z\" fill=\"#5B9A5E\"/><path d=\"M157 53C170 50 185 51 199 55\" stroke=\"#2F6B3C\" stroke-width=\"0.8\" fill=\"none\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 73.4,
+        "y": 12,
+        "width": 158,
+        "size": 20,
+        "text": "GEORGIA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 43,
+        "width": 260.8,
+        "size": 64,
+        "text": "TDK4829",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "county",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 102.4,
+        "y": 122,
+        "width": 100,
+        "size": 14,
+        "text": "FULTON",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 251,
+        "y": 115,
+        "width": 42,
+        "height": 27,
+        "radius": 1.5,
+        "fill": "#F4F5F7",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "expiry-band",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 251.4,
+        "y": 130,
+        "width": 41.2,
+        "height": 11.6,
+        "fill": "#3AA6A0"
+      },
+      {
+        "id": "expiry-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 254,
+        "y": 118,
+        "width": 36,
+        "size": 9,
+        "text": "FEB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 272,
+        "y": 132,
+        "width": 18,
+        "size": 7.5,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 8.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 8.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 135.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 135.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

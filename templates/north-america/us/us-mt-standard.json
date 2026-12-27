@@ -1,0 +1,215 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-mt-standard",
+  "names": {
+    "en": "Montana",
+    "zh": "蒙大拿州"
+  },
+  "country": "US",
+  "subdivision": "US-MT",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "6  LLNNNN",
+    "sample": "6  AD4827",
+    "hint": {
+      "en": "County number + 2 letters + 4 digits",
+      "zh": "县编号 + 2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Montana",
+    "https://www.licenseplates.cc/MT"
+  ],
+  "notes": "6 is the code of Gallatin County. Since 2025 serials read 1-AB1234; before, 1-12345A. Replicas of older bases are also issued. Barlow Condensed stands in for the state's serial dies. The state outline and the bison skull are original simplified drawings; the blue is read from photographs.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#22226B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 302.4,
+        "height": 150.0,
+        "radius": 10.8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "outline",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M12 8L12 20L15 34L20 43L25 48L29 56L35 58L40 66L46 72L49 80L54 88L57 97L63 99L66 108L69 120L74 126L77 133L84 132L92 137L100 131L110 134L118 138L124 134L126 122L296 122L296 8Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "motto",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 79.9,
+        "y": 13,
+        "width": 145,
+        "size": 9.5,
+        "text": "TREASURE STATE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 33,
+        "width": 232,
+        "size": 62,
+        "text": "6  AD4827",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "skull",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<g transform=\"translate(97 63) scale(1.8)\"><path d=\"M0 -3.4C2 -3.4 3.4 -4 5 -6.4C5.6 -2.6 4 -.8 2 -.6L1.4 4.6C.8 6 -.8 6 -1.4 4.6L-2 -.6C-4 -.8 -5.6 -2.6 -5 -6.4C-3.4 -4 -2 -3.4 0 -3.4Z\" fill=\"#FFFFFF\"/><circle cx=\"-1\" cy=\"-1.4\" r=\"0.5\" fill=\"#22226B\"/><circle cx=\"1\" cy=\"-1.4\" r=\"0.5\" fill=\"#22226B\"/></g>"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 104,
+        "width": 156,
+        "size": 12,
+        "text": "MONTANA - 10",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 253,
+        "y": 11,
+        "width": 37,
+        "height": 18,
+        "radius": 1.2,
+        "fill": "#8FD6C4",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 254.5,
+        "y": 15.5,
+        "width": 34,
+        "size": 9,
+        "text": "02-27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 10.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 10.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 135.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.7,
+        "y": 135.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

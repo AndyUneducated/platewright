@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-foreign",
+  "names": {
+    "en": "North Korea · Foreign resident",
+    "zh": "朝鲜 · 外籍居民车辆"
+  },
+  "country": "KP",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "NN-NNNN",
+    "sample": "12-3456",
+    "hint": {
+      "en": "Up to 6 digits with a hyphen",
+      "zh": "最多 6 位数字，带连字符"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "https://koryogroup.com/blog/license-plates-of-dprk",
+    "https://www.youngpioneertours.com/north-korean-license-plates/"
+  ],
+  "notes": "North Korea publishes no plate specification and the plates are poorly documented. White on red with the syllable 외 marks cars of resident foreign businesspeople. The size (440 x 100 mm) is estimated from the proportions of one photographed 2016-series plate. Gidole with a stroke and Noto Sans KR stand in for the real characters, and all colours, heights and positions are approximations. ",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 100,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 100,
+        "fill": "#D2342B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 433.6,
+        "height": 93.6,
+        "radius": 5,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 2
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 16,
+        "width": 60,
+        "size": 68,
+        "text": "외",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 17,
+        "width": 340,
+        "size": 66,
+        "text": "12-3456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "letterSpacing": 4,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 104.5,
+        "y": 6.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 328.5,
+        "y": 6.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 104.5,
+        "y": 87.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 328.5,
+        "y": 87.0,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

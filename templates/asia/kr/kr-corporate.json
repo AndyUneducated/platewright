@@ -1,0 +1,130 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-corporate",
+  "names": {
+    "en": "South Korea · High-value company car",
+    "zh": "韩国 · 高价法人车"
+  },
+  "country": "KR",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2024-present",
+  "serial": {
+    "pattern": "NNN호 NNNN",
+    "sample": "123호 4568",
+    "hint": {
+      "en": "3 digits + hangul + 4 digits",
+      "zh": "3 位数字 + 韩文 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. Neon green marks company-owned cars worth 80 million won or more. The shade is taken from a photograph and the hologram pattern is left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#A6E636"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 52,
+        "height": 103.2,
+        "viewBox": [
+          0,
+          0,
+          52,
+          103.2
+        ],
+        "markup": "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#12307F\"/><stop offset=\"0.45\" stop-color=\"#4B78DE\"/><stop offset=\"1\" stop-color=\"#12307F\"/></linearGradient></defs><path d=\"M7 0H52V103.2H7A7 7 0 0 1 0 96.2V7A7 7 0 0 1 7 0Z\" fill=\"url(#g)\"/>"
+      },
+      {
+        "id": "band-emblem",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 8,
+        "y": 14,
+        "width": 39,
+        "height": 39,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.6\" fill=\"#3E69CC\" stroke=\"#C6D6F6\" stroke-width=\"1.8\"/><path d=\"M36 20A16 16 0 0 1 4 20A8 8 0 0 1 20 20A8 8 0 0 0 36 20Z\" fill=\"#142F78\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 76,
+        "width": 39,
+        "size": 15,
+        "text": "KOR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4B78DE",
+        "letterSpacing": 1.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.1
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 513.2,
+        "height": 103.2,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 18.5,
+        "width": 440,
+        "size": 73,
+        "text": "123호 4568",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

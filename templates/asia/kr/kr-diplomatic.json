@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-diplomatic",
+  "names": {
+    "en": "South Korea · Diplomatic",
+    "zh": "韩国 · 外交车辆"
+  },
+  "country": "KR",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "NNN-NNN",
+    "sample": "123-456",
+    "hint": {
+      "en": "3 digits for the country + 3 digits",
+      "zh": "3 位国家代码 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. Heights and positions are measured from illustrations on Wikimedia Commons. 외교 marks embassy vehicles; consular ones carry 영사. The shade of blue is approximated.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#14358F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 7,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 14,
+        "width": 40,
+        "size": 38,
+        "text": "외",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 58,
+        "width": 40,
+        "size": 38,
+        "text": "교",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 20.5,
+        "width": 388,
+        "size": 69,
+        "text": "123-456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "letterSpacing": 8,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.0,
+        "y": 50.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 498.0,
+        "y": 50.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

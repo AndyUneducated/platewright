@@ -1,0 +1,127 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-electric",
+  "names": {
+    "en": "South Korea · Electric vehicle",
+    "zh": "韩国 · 电动汽车"
+  },
+  "country": "KR",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "NN가 NNNN",
+    "sample": "12가 3456",
+    "hint": {
+      "en": "2 digits + hangul + 4 digits",
+      "zh": "2 位数字 + 韩文 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://www.sidae.com/article/2017060815418020942"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface; the hangul letter is as tall as the digits here, slightly taller than on the real plate. The pale blue film, the electric-car symbol, the taegeuk emblem and the letters EV are documented; their positions are measured from the ministry's press picture. The symbols are simplified original drawings and the faint film pattern is left out. The size is that of the standard long plate.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#93CDEE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 513.2,
+        "height": 103.2,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "ev-car",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 14,
+        "width": 38,
+        "height": 30,
+        "viewBox": [
+          0,
+          0,
+          38,
+          30
+        ],
+        "markup": "<path d=\"M4 21V14L9 6H24L29 13L34 15V21H30M24 21H13\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"22\" r=\"3.4\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"2\"/><circle cx=\"26.500\" cy=\"22\" r=\"3.4\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"2\"/><path d=\"M17 8L13.500 14H17L15.500 19L21 12.500H17.500L19.500 8Z\" fill=\"#2F6FB4\"/>"
+      },
+      {
+        "id": "state-emblem",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 56,
+        "width": 38,
+        "height": 38,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"7.5\" r=\"5.2\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"1.3\"/><circle cx=\"31.9\" cy=\"16.1\" r=\"5.2\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"1.3\"/><circle cx=\"27.3\" cy=\"30.1\" r=\"5.2\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"1.3\"/><circle cx=\"12.7\" cy=\"30.1\" r=\"5.2\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"1.3\"/><circle cx=\"8.1\" cy=\"16.1\" r=\"5.2\" fill=\"none\" stroke=\"#2F6FB4\" stroke-width=\"1.3\"/><circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"#93CDEE\" stroke=\"#2F6FB4\" stroke-width=\"1.3\"/><path d=\"M28 20A8 8 0 0 1 12 20A4 4 0 0 1 20 20A4 4 0 0 0 28 20Z\" fill=\"#2F6FB4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 20.5,
+        "width": 412,
+        "size": 69,
+        "text": "12가 3456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "ev",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 476,
+        "y": 74,
+        "width": 32,
+        "size": 18,
+        "text": "EV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F6FB4"
+      }
+    ]
+  }
+}

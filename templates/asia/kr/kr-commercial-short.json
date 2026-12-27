@@ -1,0 +1,149 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-commercial-short",
+  "names": {
+    "en": "South Korea · Commercial, short plate",
+    "zh": "韩国 · 营业用车短牌"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "1234",
+    "hint": {
+      "en": "4 digits; region, class and hangul are separate",
+      "zh": "4 位数字；地区、分类号和韩文可分别修改"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_South_Korea"
+  ],
+  "notes": "Gidole with a stroke and Noto Sans KR stand in for the official typeface. Heights and positions are measured from illustrations on Wikimedia Commons. The sources disagree about the size: 335 x 170 mm follows the illustration, a caption says 355 x 155 mm.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#F6C445"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 328,
+        "height": 163,
+        "radius": 9,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 12,
+        "width": 92,
+        "size": 40,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 14,
+        "width": 70,
+        "size": 37,
+        "text": "31",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 76,
+        "width": 68,
+        "size": 64,
+        "text": "바",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 71.5,
+        "width": 208,
+        "size": 73,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 28.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 295.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

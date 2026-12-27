@@ -1,0 +1,246 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-me-standard",
+  "names": {
+    "en": "Maine",
+    "zh": "缅因州"
+  },
+  "country": "US",
+  "subdivision": "US-ME",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "NNN·LLL",
+    "sample": "284·LAK",
+    "hint": {
+      "en": "3 digits + 3 letters",
+      "zh": "3 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Maine",
+    "https://www.maine.gov/sos/bmv/vehicles/pine-tree-plate",
+    "https://www.maine.gov/sos/news/new-pine-tree-plate-unveiled-bmv",
+    "https://www.licenseplates.cc/ME"
+  ],
+  "notes": "Pine Tree base, standard since May 2025; a version without the tree is the alternative. Barlow Condensed stands in for the state's serial dies. Pine and star are original drawings; colours are read from pictures of the plate.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 296.8,
+        "height": 144.4,
+        "radius": 9,
+        "stroke": "#152A5C",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "pine",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M30.6 118H34.4V136H30.6Z\" fill=\"#5A4128\"/><path d=\"M32.5 58L34.7 67.5L36.5 68.9L34.5 71.6L32.5 70.4L30.5 71.8L28.5 68.8L30.3 67.5Z\" fill=\"#1D5A36\"/><path d=\"M32.5 64.4L35.8 73.9L38.5 75.6L35.5 78L32.5 76.8L29.5 78.2L26.4 75.3L29.2 73.9Z\" fill=\"#2A6E43\"/><path d=\"M32.5 70.8L37 80.3L40.6 81.3L36.5 84.4L32.5 83.2L28.4 84.6L24.4 82.2L28 80.3Z\" fill=\"#1D5A36\"/><path d=\"M32.5 77.2L38.1 86.7L42.6 89.4L37.6 90.8L32.5 89.6L27.4 91L22.4 89.4L26.9 86.7Z\" fill=\"#2A6E43\"/><path d=\"M32.5 83.6L39.2 93.1L44.7 95.5L38.6 97.2L32.5 96L26.4 97.4L20.3 94.6L25.8 93.1Z\" fill=\"#1D5A36\"/><path d=\"M32.5 90L40.3 99.5L46.8 101.5L39.6 103.6L32.5 102.4L25.4 103.8L18.2 101.2L24.7 99.5Z\" fill=\"#2A6E43\"/><path d=\"M32.5 96.4L41.5 105.9L48.8 107.1L40.6 110L32.5 108.8L24.4 110.2L16.2 107.2L23.5 105.9Z\" fill=\"#1D5A36\"/><path d=\"M32.5 102.8L42.6 112.3L50.8 113.6L41.7 116.4L32.5 115.2L23.3 116.6L14.2 115.3L22.4 112.3Z\" fill=\"#2A6E43\"/><path d=\"M32.5 109.2L43.7 118.7L52.9 121.3L42.7 122.8L32.5 121.6L22.3 123L12.1 121.4L21.3 118.7Z\" fill=\"#1D5A36\"/>"
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M27 14L29.9 23L39.4 23L31.7 28.5L34.6 37.5L27 32L19.4 37.5L22.3 28.5L14.6 23L24.1 23Z\" fill=\"#152A5C\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 104.4,
+        "y": 12.5,
+        "width": 96,
+        "size": 17,
+        "text": "MAINE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D5A36",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 41,
+        "width": 228,
+        "size": 66,
+        "text": "284·LAK",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#152A5C",
+        "letterSpacing": 4.5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 76.4,
+        "y": 124.5,
+        "width": 152,
+        "size": 12,
+        "text": "VACATIONLAND",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D5A36",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 254,
+        "y": 11,
+        "width": 36,
+        "height": 17,
+        "radius": 1.2,
+        "fill": "#152A5C",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255.5,
+        "y": 15.2,
+        "width": 33,
+        "size": 8.5,
+        "text": "MAY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 254,
+        "y": 122,
+        "width": 36,
+        "height": 17,
+        "radius": 1.2,
+        "fill": "#152A5C",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255.5,
+        "y": 125.5,
+        "width": 33,
+        "size": 10,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 9.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 9.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.7,
+        "y": 135.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 135.3,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}
