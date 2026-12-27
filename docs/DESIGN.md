@@ -67,14 +67,14 @@ interface LayerBase {
 type Layer =
   | LayerBase & { type: "rect"; width: number; height: number; radius?: number; fill?: Paint; stroke?: string; strokeWidth?: number }
   | LayerBase & { type: "ellipse"; width: number; height: number; fill?: Paint; stroke?: string; strokeWidth?: number }
-  | LayerBase & { type: "text"; text: string; font: FontId; size: number;      // size = font size in mm
+  | LayerBase & { type: "text"; text: string; font: FontId; size: number;      // size = height of capitals and digits in mm
                   width: number;                                               // box width; text is aligned inside it
                   align: "start" | "middle" | "end"; letterSpacing?: number;   // mm
                   fit?: "none" | "squeeze";                                    // squeeze: scale horizontally to stay within width
                   fill: Paint; stroke?: string; strokeWidth?: number }
   | LayerBase & { type: "svg"; width: number; height: number; viewBox: [number, number, number, number]; markup: string }
   | LayerBase & { type: "asset"; asset: string; width: number; height: number; colors?: Record<string, string> }
-  | LayerBase & { type: "image"; width: number; height: number; href: string }; // data: URL only
+  | LayerBase & { type: "image"; width: number; height: number; href: string }; // PNG or JPEG data: URL only
 
 type Role = "base" | "border" | "art" | "band-left" | "band-right" | "legend-top" | "legend-bottom"
           | "serial" | "serial-2" | "emblem" | "sticker" | "bolt";
@@ -85,7 +85,12 @@ Rules
 - `serial` is the main registration text. The "Plate text" field edits its `text`. `serial-2` is a second text group on two-row plates.
 - `svg` layers carry restricted inline SVG for artwork (state scenery, seals). The markup is sanitised on load, on import and by the validator: allowed elements are `g path rect circle ellipse line polyline polygon defs linearGradient radialGradient stop clipPath use`; no scripts, no event attributes, no `style` attributes with `url(`, no external references (`href` must start with `#`).
 - `asset` layers reference the shared library in `templates/_assets/<name>.svg` (EU stars, common emblems, bolt). `colors` remaps named colours inside the asset.
-- The base plate shape is always drawn first from `plate` and clips everything else. A `base` layer gives it its fill.
+- The colours an asset lets a layer replace are declared on the asset's root element: `data-colors="star:#FFCC00"`. Every use of that hex value in the file is swapped. Assets are otherwise ordinary SVG files.
+- `svg` and `asset` artwork is stretched from its viewBox onto the layer's box.
+- Safe `style` declarations inside `svg` markup are turned into attributes. A `<use>` may not point at content that contains another `<use>`.
+- The base plate shape is always drawn first from `plate` and clips everything else. A `base` layer gives it its fill; without one it is white.
+- **Text is measured by character height, not by font size.** The box of a text layer is `width` by `size`: capitals and digits run exactly from its top edge to its bottom edge, whatever the font. Official specifications give character heights, so they can be copied straight into a template, and changing the font never changes the height. Chinese, Japanese and Korean characters are scaled to fill the same height. Descenders hang below the box.
+- `angle` of a gradient: 0 runs left to right, 90 top to bottom.
 
 Editing operations are pure functions over `Design` (`src/model/ops.ts`): add, remove, update, reorder, duplicate, move, resize, set text. Undo history stores designs, capped at 100 steps.
 
@@ -96,8 +101,10 @@ One function, `renderDesign(design, options) => SVG string`, in `src/render/`. I
 ## 5. Text and fonts
 
 - All text is drawn as outlines (SVG paths), on screen and in exports. No output depends on installed fonts.
-- `TextShaper.shape(text, fontId, size, letterSpacing) => { d: string; width: number }`. The first implementation uses `opentype.js`. Scripts that need complex shaping (Arabic, Thai, Indic) arrive in milestone M4 and may switch the implementation to `harfbuzzjs` without changing callers.
+- `TextShaper.shape(text, fontId, size, letterSpacing) => { d, width, pending, missing }` is synchronous and uses the fonts loaded so far; `TextShaper.ensure(text, fontId)` loads what a text needs. `pending` marks a stand-in drawing, `missing` lists characters no bundled font has. The first implementation uses `opentype.js`. It joins Arabic and Persian letters through the Unicode presentation forms in the bundled font, without marks or ligatures other than lam-alef. Scripts that need complex shaping (Arabic, Thai, Indic) arrive in milestone M4 and may switch the implementation to `harfbuzzjs` without changing callers.
 - Fonts are bundled, loaded on demand and cached. Only open-licensed fonts (OFL, Apache 2.0) are allowed. Each is registered in `src/fonts/registry.ts` with id, family, licence, source and scripts covered, and listed in `docs/FONTS.md`.
+- Font files are the `.woff` subsets of the `@fontsource` packages, version 5 (version 6 ships only `.woff2`, which `opentype.js` cannot read). The build copies them to `dist/fonts/`; only the subsets that contain the characters in use are downloaded.
+- Condensed plate fonts set `cjkWidth`, which narrows Chinese, Japanese and Korean characters to match: on Chinese plates 京 is 45 mm wide and 90 mm tall.
 - Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Thai or Devanagari font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives.
 - Official plate typefaces are proprietary. Templates use the closest open lookalike and say so in the template's `notes`.
 
@@ -113,10 +120,10 @@ The portable, editable format, in the spirit of a PSD but openable anywhere.
 - **SVG**: same drawing; "Keep editable" (on by default) decides whether the metadata is included.
 - **PNG**: rendered at a chosen DPI (300 by default; 150 and 600 offered). The file carries a `pHYs` chunk so its physical size is correct in print software. Optional transparent background outside the plate shape.
 - **PDF**: vector, one page exactly the size of the plate.
-- Colours are sRGB.
+- Colours are sRGB. In PDF they are written as plain device RGB without an embedded profile, so a colour-managed viewer may show them slightly differently.
 
 ### Collection backup: `platewright-collection-<date>.json`
-`{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item.
+`{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item. Personal templates carry no date, so any difference counts as newer.
 
 Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. See `docs/FILE_FORMAT.md`.
 
@@ -142,8 +149,9 @@ interface Template {
 }
 ```
 
-- `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; anything else is literal. It produces random samples and the input hint. It is never enforced.
-- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`.
+- `serial.pattern`: `L` letter, `N` digit, `X` either, `H` CJK province or office character; a backslash makes the next character literal, and anything else is literal already. Random digits use the numerals of `sample`. It produces random samples and the input hint. It is never enforced.
+- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. The step can be undone, so the previous design is never lost.
+- The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches the layers of one template at a time.
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
 - Blank templates cover the common physical sizes and a few layouts (single row, two rows, with band).
 
@@ -167,10 +175,13 @@ Editor, computer (three columns)
 - Left: template search, filter chips, tiles.
 - Centre: canvas with the plate, width and height dimension lines, zoom and fit, and a small toolbar (select, add text, add shape, add image, undo, redo).
 - Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export. With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A collapsible layer list sits at the bottom.
+- 100% zoom means the plate fits the canvas. Pinching on a trackpad, or Ctrl/Cmd with the wheel, zooms.
+- A dragged layer snaps to the centre lines of the plate; Alt turns that off, Shift keeps the drag straight.
 - Direct manipulation: click to select, drag to move, handles to resize, arrow keys nudge 1 mm (Shift 10 mm, Alt 0.1 mm), Delete removes, Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z, Cmd/Ctrl+D duplicates. Pointer events, so the same code serves touch.
 
 Editor, phone (below 860 px)
 - Plate fixed at the top, one panel at a time below it, a five-item tab bar at the bottom: Templates, Text, Colours, Parts, Export. Touch targets at least 44 px. Selecting a layer on the plate opens its properties in the panel.
+- The header keeps the links to Design, Templates and Saved, because Saved has no other entry point on a phone. To make room, the four theme dots fold into one button, and Export and Save live in the Export tab. Undo and Redo sit in the corner of the canvas.
 
 Themes
 - Night (dark), Blue, Cream, White. Tokens are in the mockup. First visit follows `prefers-color-scheme` (dark gives Night, light gives White). The choice is remembered.

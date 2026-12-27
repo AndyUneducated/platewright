@@ -65,6 +65,7 @@ function checkMetadata(t: Template, add: Add) {
   const real = t.fidelity === "faithful" || t.fidelity === "likeness";
   if (real && t.sources.length === 0) add("a real plate needs at least one source URL");
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");
+  if (t.notes?.startsWith("TODO")) add("notes still hold the scaffold's TODO text");
   if (!/\p{Script=Han}/u.test(t.names.zh)) add("names.zh has no Chinese characters", "warning");
   if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"`);
 }

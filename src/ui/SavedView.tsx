@@ -73,7 +73,7 @@ function Card({ design }: { design: Design }) {
         <button type="button" onClick={() => attempt(rename())}>{t("action.rename")}</button>
         <button type="button" onClick={() => attempt(putDesigns([duplicateDesign(design, t("saved.copyName", { name: design.name }))]))}>{t("action.duplicate")}</button>
         <button type="button" onClick={() => void runExport(design)}>{t("saved.exportFile")}</button>
-        <button type="button" onClick={() => void saveAsTemplate(design)}>{t("export.saveTemplate")}</button>
+        <button type="button" onClick={() => void saveAsTemplate(design)}>{t("saved.toTemplate")}</button>
         <button type="button" className="danger" onClick={() => attempt(remove())}>{t("action.delete")}</button>
       </div>
     </article>

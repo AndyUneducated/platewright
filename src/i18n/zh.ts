@@ -217,6 +217,7 @@ export const zh: Record<keyof typeof en, string> = {
   "saved.deleteText": "“{name}”将从本机移除，无法恢复。",
   "saved.actionsFor": "{name} 的操作",
   "saved.exportFile": "导出文件",
+  "saved.toTemplate": "存为模板",
   "saved.deleted": "已删除 {name}",
 
   "import.done": "已导入 {n} 项",

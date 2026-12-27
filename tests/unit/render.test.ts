@@ -6,7 +6,10 @@ import { FontStore, parseRanges } from "../../src/fonts/store";
 import { FONTS, FONT_IDS } from "../../src/fonts/registry";
 import { shapeArabic } from "../../src/text/arabic";
 import { OpenTypeShaper } from "../../src/text/opentype-shaper";
-import { assets, nodeFontSource, renderNode, shaper } from "../../scripts/lib/node";
+import { assets, nodeFontSource, renderNode, ROOT, shaper } from "../../scripts/lib/node";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fontsDoc } from "../../scripts/fonts-doc";
 import { sampleDesign } from "./helpers";
 
 function parse(svg: string): Document {
@@ -184,6 +187,9 @@ describe("text shaping", () => {
       expect(bottom, id).toBeLessThan(FONTS[id].style === "script" ? 115 : 103);
       expect(["OFL-1.1", "Apache-2.0"]).toContain(FONTS[id].licence);
     }
+  });
+  it("lists every font in docs/FONTS.md", () => {
+    expect(readFileSync(path.join(ROOT, "docs/FONTS.md"), "utf8")).toBe(fontsDoc());
   });
   it("parses unicode ranges", () => {
     expect(parseRanges({ "[4]": "U+41,U+4e00-4e02" })).toEqual([{ subset: "4", spans: [[0x41, 0x41], [0x4e00, 0x4e02]] }]);

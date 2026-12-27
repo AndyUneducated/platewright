@@ -215,6 +215,7 @@ export const en = {
   "saved.deleteText": "“{name}” is removed from this device. This cannot be undone.",
   "saved.actionsFor": "Actions for {name}",
   "saved.exportFile": "Export file",
+  "saved.toTemplate": "To template",
   "saved.deleted": "Deleted {name}",
 
   "import.done": "Imported {n} items",

@@ -44,7 +44,7 @@ const fidelity = country === "XF" ? "fictional" : country === "XB" ? "blank" : "
 const source = from ? (templates.find((t) => t.id === from) ?? fail(`No template with id ${from}`)) : undefined;
 const northAmerica = entry?.continent === "north-america";
 const [width, height] = northAmerica ? [305, 152] : [520, 110];
-const size = northAmerica ? 70 : 75;
+const size = northAmerica ? 64 : 75;
 const template: Template = {
   format: "platewright-template",
   version: 1,
@@ -62,7 +62,7 @@ const template: Template = {
     layers: [
       { id: "base", role: "base", type: "rect", visible: true, x: 0, y: 0, width, height, fill: "#FFFFFF" },
       { id: "border", role: "border", type: "rect", visible: true, x: 4, y: 4, width: width - 8, height: height - 8, radius: 8, stroke: "#111111", strokeWidth: 2 },
-      { id: "serial", role: "serial", type: "text", visible: true, x: 20, y: (height - size) / 2, width: width - 40, size, text: "ABC-1234", font: "barlow-semi-condensed", align: "middle", letterSpacing: 3, fit: "squeeze", fill: "#111111" },
+      { id: "serial", role: "serial", type: "text", visible: true, x: 20, y: (height - size) / 2, width: width - 40, size, text: "ABC-1234", font: northAmerica ? "barlow-condensed" : "barlow-semi-condensed", align: "middle", letterSpacing: 3, fit: "squeeze", fill: "#111111" },
     ],
   },
 };

@@ -177,7 +177,7 @@ export function PaintField({ label, value, onChange, allowNone }: { label: strin
             if (k === kind) return;
             if (k === "none") onChange(undefined);
             else if (k === "solid") onChange(first);
-            else onChange({ type: "linear", angle: 90, stops: [{ offset: 0, color: "#FFFFFF" }, { offset: 1, color: first }] });
+            else onChange({ type: "linear", angle: 90, stops: [{ offset: 0, color: opaque(first) === "#ffffff" ? "#1849A9" : "#FFFFFF" }, { offset: 1, color: first }] });
           }}
         />
       </Row>
