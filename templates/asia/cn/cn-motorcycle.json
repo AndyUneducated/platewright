@@ -1,0 +1,138 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-motorcycle",
+  "names": {
+    "en": "China · Motorcycle",
+    "zh": "中国 · 普通摩托车（黄牌）"
+  },
+  "country": "CN",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "XXXXX",
+    "sample": "A0062",
+    "hint": {
+      "en": "5 characters below province and letter",
+      "zh": "上行省份简称 + 字母，下行 5 位"
+    }
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Overpass stands in for the wide upper row, Barlow and Noto Sans SC for the rest. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#F5B81C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42.9,
+        "y": 10,
+        "width": 54.2,
+        "size": 50,
+        "text": "浙",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 105,
+        "y": 30,
+        "width": 10,
+        "height": 10,
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 123.9,
+        "y": 10,
+        "width": 52.2,
+        "size": 50,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13.2,
+        "y": 70,
+        "width": 193.6,
+        "size": 60,
+        "text": "A0062",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 21.5,
+        "y": 9,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 191.5,
+        "y": 9,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

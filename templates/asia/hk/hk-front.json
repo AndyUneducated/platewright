@@ -1,0 +1,92 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hk-front",
+  "names": {
+    "en": "Hong Kong · Front",
+    "zh": "中国香港 · 前牌（白）"
+  },
+  "country": "HK",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "AB 2427",
+    "hint": {
+      "en": "2 letters + up to 4 digits",
+      "zh": "2 位字母 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://www.dsat.gov.mo/pdf/cap_374e_schedule4eng.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hong_Kong",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom"
+  ],
+  "notes": "Overpass Bold stands in for the usual lettering, which the regulation does not name. Colours, arrangement and the B.S. AU 145a mark follow Schedule 4 of Cap. 374E, which allows characters 80 to 110 mm high; 80 mm is used. The regulation sets no plate size: the common British size is used. The maker's name is left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": false,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 103,
+        "radius": 4,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 35.6,
+        "y": 14,
+        "width": 448.9,
+        "size": 80,
+        "text": "AB 2427",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -2.3
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 243.2,
+        "y": 104,
+        "width": 33.6,
+        "size": 3.2,
+        "text": "B.S. AU 145a",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

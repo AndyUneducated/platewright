@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-motorcycle-large",
+  "names": {
+    "en": "Taiwan · Large motorcycle, 250 to 550 cc",
+    "zh": "台湾 · 大型重型机车（250 至 550 cc）"
+  },
+  "country": "TW",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLL-NNNN",
+    "sample": "LAD-2816",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
+    "https://licenseplatemania.com/landenpaginas/taiwan.htm"
+  ],
+  "notes": "Barlow Condensed stands in for the official lettering. Size, colours, number format, frame and the plum blossoms that replaced the lower bolt holes follow the sources. No official drawing was found: character height, holes and the position of the blossoms are judged by eye, and the blossom is an original drawing. The laser micro-lettering is left out.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#F5C518"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 293,
+        "height": 143,
+        "radius": 8.25,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 46,
+        "width": 274,
+        "size": 60,
+        "text": "LAD-2816",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -0.6
+      },
+      {
+        "id": "plum-1",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 46.00000000000001,
+        "y": 132,
+        "width": 10,
+        "height": 10,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "plum-2",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 244,
+        "y": 132,
+        "width": 10,
+        "height": 10,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 47.00000000000001,
+        "y": 10,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 245,
+        "y": 10,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

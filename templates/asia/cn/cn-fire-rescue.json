@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-fire-rescue",
+  "names": {
+    "en": "China · Fire and rescue",
+    "zh": "中国 · 消防救援"
+  },
+  "country": "CN",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "2357",
+    "hint": {
+      "en": "Province + team letter (X fire, S forest fire) + 4 digits + 应急",
+      "zh": "省份简称 + 队伍代号（X 消防救援、S 森林消防）+ 4 位序号 + 应急"
+    }
+  },
+  "sources": [
+    "https://www.thepaper.cn/newsDetail_forward_2727806",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Size (480 x 140 mm), character order and colours follow the published State Council notice; this is the front plate, whose team letter is red (black on the rear plate). Character height, pitch and bolt slots are assumed to match other 480 mm plates.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 473,
+        "height": 133,
+        "radius": 8.25,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.6,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "京",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 68,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#111111"
+      },
+      {
+        "id": "team",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 25,
+        "width": 60.1,
+        "size": 90,
+        "text": "X",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140.9,
+        "y": 25,
+        "width": 215.2,
+        "size": 90,
+        "text": "2357",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -0.2
+      },
+      {
+        "id": "emergency",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 364,
+        "y": 25,
+        "width": 102.5,
+        "size": 90,
+        "text": "应急",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "letterSpacing": 1.9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 116,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 341,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 116,
+        "y": 123.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 341,
+        "y": 123.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      }
+    ]
+  }
+}

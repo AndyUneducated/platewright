@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-taxi",
+  "names": {
+    "en": "Taiwan · Taxi",
+    "zh": "台湾 · 营业小客车（计程车）"
+  },
+  "country": "TW",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLL-NNNN",
+    "sample": "TDC-3862",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
+    "https://licenseplatemania.com/landenpaginas/taiwan.htm"
+  ],
+  "notes": "Barlow Condensed stands in for the official lettering. Size, colours, number format, frame and the plum blossoms that replaced the lower bolt holes follow the sources. No official drawing was found: character height, holes and the position of the blossoms are judged by eye, and the blossom is an original drawing. The laser micro-lettering is left out.",
+  "design": {
+    "plate": {
+      "width": 380,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 370,
+        "height": 150,
+        "radius": 7.5,
+        "stroke": "#C8202F",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 17.8,
+        "y": 44,
+        "width": 344.3,
+        "size": 74,
+        "text": "TDC-3862",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8202F",
+        "letterSpacing": -2.5
+      },
+      {
+        "id": "plum-1",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 63.5,
+        "y": 137.5,
+        "width": 13,
+        "height": 13,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "plum-2",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 303.5,
+        "y": 137.5,
+        "width": 13,
+        "height": 13,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 65.5,
+        "y": 12.5,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 305.5,
+        "y": 12.5,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-motorcycle",
+  "names": {
+    "en": "Taiwan · Motorcycle",
+    "zh": "台湾 · 普通重型机车"
+  },
+  "country": "TW",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "LLL-NNNN",
+    "sample": "MAB-5678",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx"
+  ],
+  "notes": "Barlow Condensed stands in for the official lettering. Size, colours, number format, frame and the plum blossoms that replaced the lower bolt holes follow the sources. No official drawing was found: character height, holes and the position of the blossoms are judged by eye, and the blossom is an original drawing. The laser micro-lettering is left out.",
+  "design": {
+    "plate": {
+      "width": 260,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 253,
+        "height": 133,
+        "radius": 8.25,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.8,
+        "y": 44,
+        "width": 236.4,
+        "size": 54,
+        "text": "MAB-5678",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -2.2
+      },
+      {
+        "id": "plum-1",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 39.2,
+        "y": 122,
+        "width": 10,
+        "height": 10,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "plum-2",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 210.8,
+        "y": 122,
+        "width": 10,
+        "height": 10,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 40.2,
+        "y": 10,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 211.8,
+        "y": 10,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

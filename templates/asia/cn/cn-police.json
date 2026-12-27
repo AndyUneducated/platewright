@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-police",
+  "names": {
+    "en": "China · Police",
+    "zh": "中国 · 警用汽车"
+  },
+  "country": "CN",
+  "category": "police",
+  "fidelity": "faithful",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "H·LXXXX",
+    "sample": "京·A0006",
+    "hint": {
+      "en": "Province + letter + 4 characters, then a red 警",
+      "zh": "省份简称 + 字母 + 4 位，末尾为红色“警”"
+    }
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; this is the front plate, whose separator is a dot (the rear plate has a short dash); the dot is a font character; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 134,
+        "radius": 8.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.8,
+        "y": 25,
+        "width": 357.4,
+        "size": 90,
+        "text": "京·A0006",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -1.4
+      },
+      {
+        "id": "police-mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 376.1,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "警",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 96,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 321,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 96,
+        "y": 123.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 321,
+        "y": 123.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-trailer",
+  "names": {
+    "en": "China · Trailer",
+    "zh": "中国 · 挂车"
+  },
+  "country": "CN",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "XXXX",
+    "sample": "F023",
+    "hint": {
+      "en": "4 characters + 挂 below province and letter",
+      "zh": "上行省份简称 + 字母，下行 4 位 + 挂"
+    }
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Overpass stands in for the wide upper row, Barlow and Noto Sans SC for the rest. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the upper characters are official 80 mm wide and come out narrower here; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 220,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 220,
+        "fill": "#F5B81C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 214,
+        "radius": 8.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 15,
+        "width": 80,
+        "size": 60,
+        "text": "冀",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 215,
+        "y": 40,
+        "width": 10,
+        "height": 10,
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 250,
+        "y": 15,
+        "width": 80,
+        "size": 60,
+        "text": "B",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18.4,
+        "y": 90,
+        "width": 323.1,
+        "size": 110,
+        "text": "F023",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4.8
+      },
+      {
+        "id": "trailer-mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 347.5,
+        "y": 90,
+        "width": 65,
+        "size": 110,
+        "text": "挂",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 81,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 336,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 96,
+        "y": 203.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 321,
+        "y": 203.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      }
+    ]
+  }
+}

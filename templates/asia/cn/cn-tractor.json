@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-tractor",
+  "names": {
+    "en": "China · Tractor",
+    "zh": "中国 · 拖拉机"
+  },
+  "country": "CN",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "23756",
+    "hint": {
+      "en": "5 digits below province and office number",
+      "zh": "上行省份简称 + 2 位机关代号，下行 5 位数字"
+    }
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "The official typeface is not freely licensed: Overpass stands in for the wide upper row, Barlow and Noto Sans SC for the rest. Layout and proportions follow the specimen picture in GA 36-2018 (figure B.26). The size is read from that picture, which is drawn to the same scale as the 300 x 165 mm low-speed plate; the governing standard NY 345.1 was not consulted. Colour shades are approximated.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#1F7F55"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.25,
+        "y": 2.25,
+        "width": 295.5,
+        "height": 160.5,
+        "radius": 8.875,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 63.1,
+        "y": 10,
+        "width": 48.9,
+        "size": 45,
+        "text": "黑",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 155.5,
+        "y": 10,
+        "width": 86.1,
+        "size": 45,
+        "text": "04",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9.3,
+        "y": 65,
+        "width": 281.4,
+        "size": 90,
+        "text": "23756",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 11,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 266,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      }
+    ]
+  }
+}

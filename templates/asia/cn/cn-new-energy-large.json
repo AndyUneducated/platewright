@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-new-energy-large",
+  "names": {
+    "en": "China · Large new energy",
+    "zh": "中国 · 大型新能源汽车（黄绿牌）"
+  },
+  "country": "CN",
+  "category": "electric",
+  "fidelity": "faithful",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "NNNNNL",
+    "sample": "12357D",
+    "hint": {
+      "en": "5 digits + letter (D electric, F hybrid); province and office on the left",
+      "zh": "5 位数字 + 字母（D 纯电、F 非纯电），左侧为省份简称和发牌机关代号"
+    }
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
+  ],
+  "notes": "The official typeface is not freely licensed: Barlow Condensed stands in for the letters and digits, condensed Noto Sans SC for the Chinese characters. Plate size, character height and pitch, border and bolt slots follow the drawings in GA 36-2018; the bolt slots are those of the front plate (the rear ones sit 15 mm further out); the new-energy mark is a simplified original drawing; colour shades are approximated, and laser marks and the reflective watermark are left out.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 140,
+        "fill": "#F0AE2E"
+      },
+      {
+        "id": "green-area",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 136,
+        "y": 9.5,
+        "width": 335.5,
+        "height": 121,
+        "radius": 6,
+        "fill": "#5CBF82"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 473,
+        "height": 133,
+        "radius": 8.25,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.1,
+        "y": 25,
+        "width": 105.8,
+        "size": 90,
+        "text": "京A",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -3.6
+      },
+      {
+        "id": "new-energy-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 123.5,
+        "y": 57,
+        "width": 27,
+        "height": 27,
+        "asset": "cn-new-energy-mark"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 157.5,
+        "y": 25,
+        "width": 311.1,
+        "size": 90,
+        "text": "12357D",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -0.2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 116,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 341,
+        "y": 8.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 116,
+        "y": 123.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 341,
+        "y": 123.5,
+        "width": 23,
+        "height": 8,
+        "asset": "cn-slot"
+      }
+    ]
+  }
+}

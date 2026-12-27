@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tw-passenger",
+  "names": {
+    "en": "Taiwan · Private car",
+    "zh": "台湾 · 自用小客车"
+  },
+  "country": "TW",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLL-NNNN",
+    "sample": "BCD-5678",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%BB%8A%E8%BC%9B%E7%89%8C%E7%85%A7",
+    "https://mobile.moenv.gov.tw/polcar/public/pub5.aspx",
+    "https://tw.news.yahoo.com/%25E6%2596%25B0%25E5%25BC%258F%25E8%25BB%258A%25E7%2589%258C%25E5%258A%25A0%25E6%25A1%2586%25E8%25AE%258A%25E9%2595%25B7%25E5%25A4%259A%25E6%25A2%2585%25E8%258A%25B1-12%25E6%259C%258817%25E6%2597%25A5%25E8%25B5%25B7%25E6%25AD%25A3%25E5%25BC%258F%25E7%2599%25BC%25E6%2594%25BE-095043709.html"
+  ],
+  "notes": "Barlow Condensed stands in for the official lettering. Size, colours, number format, frame and the plum blossoms that replaced the lower bolt holes follow the sources. No official drawing was found: character height, holes and the position of the blossoms are judged by eye, and the blossom is an original drawing. The laser micro-lettering is left out.",
+  "design": {
+    "plate": {
+      "width": 380,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 370,
+        "height": 150,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 15.8,
+        "y": 44,
+        "width": 348.4,
+        "size": 74,
+        "text": "BCD-5678",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": -1.7
+      },
+      {
+        "id": "plum-1",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 63.5,
+        "y": 137.5,
+        "width": 13,
+        "height": 13,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "plum-2",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 303.5,
+        "y": 137.5,
+        "width": 13,
+        "height": 13,
+        "asset": "tw-plum"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 65.5,
+        "y": 12.5,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 305.5,
+        "y": 12.5,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      }
+    ]
+  }
+}
