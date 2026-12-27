@@ -98,8 +98,14 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .sel { position: absolute; outline: 1.5px solid #ff8a00; box-shadow: 0 0 0 2.5px rgba(255, 255, 255, .65); cursor: move; }
 .sel.fixed { cursor: default; outline-style: dashed; }
 .handle { position: absolute; width: 10px; height: 10px; margin: -5px; background: #fff; border: 1.5px solid #ff8a00; border-radius: 2px; }
-/* A larger invisible target around each handle. */
-.handle::after { content: ""; position: absolute; inset: -6px; }
+/* A larger invisible target around each handle. It grows outwards only, so that the middle of a small layer stays free for dragging. */
+.handle { --reach: 7px; }
+.handle::after { content: ""; position: absolute; inset: 0; }
+.handle[class*=" n"]::after { top: calc(-1 * var(--reach)); }
+.handle[class*=" s"]::after { bottom: calc(-1 * var(--reach)); }
+.handle.w::after, .handle.nw::after, .handle.sw::after { left: calc(-1 * var(--reach)); }
+.handle.e::after, .handle.ne::after, .handle.se::after { right: calc(-1 * var(--reach)); }
+.sel.narrow .handle.n, .sel.narrow .handle.s, .sel.low .handle.e, .sel.low .handle.w { display: none; }
 .handle.n, .handle.nw, .handle.ne { top: 0; }
 .handle.s, .handle.sw, .handle.se { top: 100%; }
 .handle.w, .handle.e { top: 50%; }
@@ -261,7 +267,7 @@ dialog input { width: 100%; padding: 9px 11px; }
   .tools button { min-width: 44px; height: 44px; padding: 0; }
   .tools button:hover:not(:disabled) { background: none; }
   .handle { width: 14px; height: 14px; margin: -7px; border-radius: 50%; }
-  .handle::after { inset: -13px; }
+  .handle { --reach: 24px; }
   aside { grid-row: 2; grid-column: 1; border: 0 !important; }
   .bench[data-tab="templates"][data-selected="false"] .right,
   .bench:not([data-tab="templates"]) .left,

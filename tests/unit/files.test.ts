@@ -2,9 +2,9 @@
 import { Resvg } from "@resvg/resvg-js";
 import { describe, expect, it } from "vitest";
 import { safeFileName } from "../../src/export";
-import { extractDesignJson, ImportError, parseImport } from "../../src/export/import";
+import { ImportError, parseImport } from "../../src/export/import";
 import { pixelSize, pngChunks, withResolution } from "../../src/export/png";
-import { exportSvg, PW_NAMESPACE } from "../../src/export/svg";
+import { exportSvg, extractDesignJson, PW_NAMESPACE } from "../../src/export/svg";
 import { makeCollection } from "../../src/model/collection";
 import { templateFromDesign } from "../../src/model/ops";
 import { validateDesign } from "../../src/model/schema";

@@ -246,7 +246,7 @@ function SelectionBox({ layer, scale }: { layer: Layer; scale: number }) {
   const fixed = layer.locked || layer.role === "base";
   return (
     <div
-      className={fixed ? "sel fixed" : "sel"}
+      className={`sel${fixed ? " fixed" : ""}${box.width * scale < 48 ? " narrow" : ""}${box.height * scale < 48 ? " low" : ""}`}
       data-testid="selection"
       style={{
         left: box.x * scale,
