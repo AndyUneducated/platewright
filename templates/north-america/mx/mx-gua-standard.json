@@ -1,0 +1,301 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-gua-standard",
+  "names": {
+    "en": "Guanajuato",
+    "zh": "瓜纳华托州"
+  },
+  "country": "MX",
+  "subdivision": "MX-GUA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "GUH-352-B",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "\"Grandeza de México\" design. No source picture shows the bolt slots, so their position is assumed. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 110,
+        "width": 300,
+        "height": 40,
+        "fill": "#1F4C8F"
+      },
+      {
+        "id": "logo",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 28.5,
+        "y": 10,
+        "width": 22,
+        "height": 22,
+        "viewBox": [
+          0,
+          0,
+          27,
+          27
+        ],
+        "markup": "<defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2C9CD8\"/><stop offset=\"1\" stop-color=\"#1F2E85\"/></linearGradient></defs><circle cx=\"13.5\" cy=\"13.5\" r=\"13\" fill=\"url(#a)\"/>"
+      },
+      {
+        "id": "logo-text",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 30.5,
+        "y": 17.8,
+        "width": 18,
+        "size": 6.5,
+        "text": "GTO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 11,
+        "width": 128,
+        "size": 17,
+        "text": "Guanajuato",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B66BE"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 115.5,
+        "width": 196,
+        "size": 13,
+        "text": "Grandeza de México",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 136,
+        "width": 120,
+        "size": 4.8,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#1F4C8F",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 16,
+        "y": 114,
+        "width": 25,
+        "height": 25,
+        "asset": "mx-national-seal",
+        "colors": {
+          "line": "#FFFFFF",
+          "field": "#1F4C8F"
+        }
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 262,
+        "y": 113,
+        "width": 21.67,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#1F4C8F\"/><path d=\"M10 4 C13 4 13 8 12 9 L14 18 H6 L8 9 C7 8 7 4 10 4 Z\" fill=\"#FFFFFF\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 252,
+        "y": 11,
+        "width": 23,
+        "height": 23,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 13,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 44,
+        "width": 278,
+        "size": 55,
+        "text": "GUH-352-B",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 4,
+        "stroke": "#16181B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 8,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B9BEC4",
+          "hole": "#E3E6EA"
+        }
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 8,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B9BEC4",
+          "hole": "#E3E6EA"
+        }
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B9BEC4",
+          "hole": "#E3E6EA"
+        }
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B9BEC4",
+          "hole": "#E3E6EA"
+        }
+      }
+    ]
+  }
+}

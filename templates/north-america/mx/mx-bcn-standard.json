@@ -1,0 +1,280 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-bcn-standard",
+  "names": {
+    "en": "Baja California",
+    "zh": "下加利福尼亚州"
+  },
+  "country": "MX",
+  "subdivision": "MX-BCN",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "ASC-482-B",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "Plate for national vehicles, with one burgundy band at the bottom; imported vehicles have a second band at the top. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 112,
+        "width": 300,
+        "height": 38,
+        "fill": "#7B1E3E"
+      },
+      {
+        "id": "band-line",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 110,
+        "width": 300,
+        "height": 2.4,
+        "fill": "#B98F4E"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 93,
+        "y": 12,
+        "width": 114,
+        "size": 10.5,
+        "text": "BAJA CALIFORNIA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7B1E3E"
+      },
+      {
+        "id": "government",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 27,
+        "width": 92,
+        "size": 4.6,
+        "text": "GOBIERNO DEL ESTADO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B98F4E",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "state-bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 119,
+        "width": 156,
+        "size": 9,
+        "text": "02 Baja California México",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 132.5,
+        "width": 120,
+        "size": 5,
+        "text": "Transporte Privado Automóvil",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0D9B5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#C6CAD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 119,
+        "width": 24,
+        "height": 24,
+        "asset": "mx-national-seal",
+        "colors": {
+          "line": "#FFFFFF",
+          "field": "#7B1E3E"
+        }
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 72,
+        "y": 10,
+        "width": 16.67,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><circle cx=\"10\" cy=\"6\" r=\"2.2\" fill=\"#8A6F45\"/><path d=\"M10 2 V10 M6 6 H14 M7.2 3.2 L12.8 8.8 M12.8 3.2 L7.2 8.8\" stroke=\"#8A6F45\" stroke-width=\"0.7\"/><path d=\"M4 12 H16 M10 12 V21 M4 17 H16\" stroke=\"#8A6F45\" stroke-width=\"1\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#8A6F45\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 250,
+        "y": 11,
+        "width": 22,
+        "height": 22,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B98F4E",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 44,
+        "width": 278,
+        "size": 55,
+        "text": "ASC-482-B",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 4,
+        "stroke": "#16181B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

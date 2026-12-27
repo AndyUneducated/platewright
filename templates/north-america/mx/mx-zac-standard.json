@@ -1,0 +1,233 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-zac-standard",
+  "names": {
+    "en": "Zacatecas",
+    "zh": "萨卡特卡斯州"
+  },
+  "country": "MX",
+  "subdivision": "MX-ZAC",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "ZDK-012-A",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "Cerro de la Bufa at sunrise in an original simplified drawing. The government's picture has no national seal or arms, so none are drawn. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.6,
+              "color": "#F8E1E5"
+            },
+            {
+              "offset": 1,
+              "color": "#F2C9CC"
+            }
+          ]
+        }
+      },
+      {
+        "id": "la-bufa",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 96,
+        "width": 300,
+        "height": 54,
+        "viewBox": [
+          0,
+          0,
+          300,
+          54
+        ],
+        "markup": "<circle cx=\"112\" cy=\"16\" r=\"14\" fill=\"#FFFFFF\"/><path d=\"M0 34 C40 32 64 18 92 8 L108 18 124 8 132 22 148 10 C180 26 230 28 300 20 V54 H0 Z\" fill=\"#D9807A\"/><path d=\"M0 42 C50 36 84 22 104 18 L122 14 134 26 C190 40 240 38 300 34 V54 H0 Z\" fill=\"#B54A3E\"/><path d=\"M0 50 C50 46 80 30 112 30 C150 30 170 48 300 46 V54 H0 Z\" fill=\"#7C2217\"/><path d=\"M112 32 V14 M106 20 H118\" stroke=\"#7C2217\" stroke-width=\"2.4\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 11,
+        "width": 116,
+        "size": 15,
+        "text": "Zacatecas",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#54565A"
+      },
+      {
+        "id": "service",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 30,
+        "width": 136,
+        "size": 5.4,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#54565A"
+      },
+      {
+        "id": "colour-line",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 82,
+        "y": 38,
+        "width": 136,
+        "height": 2.5,
+        "viewBox": [
+          0,
+          0,
+          136,
+          2.5
+        ],
+        "markup": "<path d=\"M0 0 H34 V2.5 H0 Z\" fill=\"#E3A6AD\"/><path d=\"M34 0 H68 V2.5 H34 Z\" fill=\"#D9807A\"/><path d=\"M68 0 H102 V2.5 H68 Z\" fill=\"#B54A3E\"/><path d=\"M102 0 H136 V2.5 H102 Z\" fill=\"#7C2217\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#D9DCE1",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 252,
+        "y": 11,
+        "width": 24,
+        "height": 24,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 46,
+        "width": 278,
+        "size": 53,
+        "text": "ZDK-012-A",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 4,
+        "stroke": "#16181B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

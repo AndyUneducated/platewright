@@ -1,0 +1,266 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-jal-standard",
+  "names": {
+    "en": "Jalisco",
+    "zh": "哈利斯科州"
+  },
+  "country": "MX",
+  "subdivision": "MX-JAL",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2025-present",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "JCZ-428-A",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "The orange \"Cabañas\" model, one of two valid models; the other, \"Collage\", has a teal and violet strip at the top. The three tiles are original simplified drawings of the Hospicio Cabañas, the arms and an agave. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal).",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "tiles",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 98,
+        "y": 7,
+        "width": 104,
+        "height": 29,
+        "viewBox": [
+          0,
+          0,
+          104,
+          29
+        ],
+        "markup": "<rect width=\"32\" height=\"29\" fill=\"#F0862E\"/><path d=\"M4 29 V16 H28 V29 Z M8 16 C8 7 24 7 24 16 Z M15 7 V2 H17 V7 Z\" fill=\"#1E3F66\"/><path d=\"M8 29 V20 H11 V29 Z M14.5 29 V20 H17.5 V29 Z M21 29 V20 H24 V29 Z\" fill=\"#7CC6E8\"/><g transform=\"translate(41 1)\"><path d=\"M3 8 H19 V17 C19 23 15 26 11 27.5 C7 26 3 23 3 17 Z\" fill=\"none\" stroke=\"#3A3E44\" stroke-width=\"1.8\"/><path d=\"M5 7 C5 2 17 2 17 7 Z M10 3 V0 H12 V3 Z\" fill=\"#3A3E44\"/><path d=\"M10 25 V15 H12 V25 Z\" fill=\"#3A3E44\"/><circle cx=\"11\" cy=\"13.5\" r=\"3.5\" fill=\"#3A3E44\"/></g><rect x=\"72\" width=\"32\" height=\"29\" fill=\"#1E3F66\"/><path d=\"M88 29 C80 20 76 12 75 3 C82 6 86 12 88 18 C90 12 94 6 101 3 C100 12 96 20 88 29 Z\" fill=\"#F0862E\"/><path d=\"M88 29 C85 18 86 9 88 1 C90 9 91 18 88 29 Z\" fill=\"#7CC6E8\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 108.5,
+        "width": 100,
+        "size": 14,
+        "text": "JALISCO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B6068"
+      },
+      {
+        "id": "service-bar",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 96,
+        "y": 130,
+        "width": 108,
+        "height": 8.5,
+        "radius": 3.5,
+        "fill": "#F0862E"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 132,
+        "width": 96,
+        "size": 4.6,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 222,
+        "y": 117,
+        "width": 28,
+        "size": 5.5,
+        "text": "MÉXICO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#C6CAD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 117,
+        "width": 23,
+        "height": 23,
+        "asset": "mx-national-seal"
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 268,
+        "y": 115,
+        "width": 18.33,
+        "height": 22,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><path d=\"M9.3 9 h1.4 v5 h-1.4 z\" fill=\"#5B6068\"/><circle cx=\"10\" cy=\"7.5\" r=\"3\" fill=\"#5B6068\"/><path d=\"M3.5 10 C4.5 8 6.5 8 7 10 L6.5 12 \t8 16 H6.5 L5.5 14 4.5 16 H3 L4 12 Z\" fill=\"#5B6068\"/><path d=\"M12.5 10 C13.5 8 15.5 8 16 10 L15.5 12 \t17 16 H15.5 L14.5 14 13.5 16 H12 L13 12 Z\" fill=\"#5B6068\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#5B6068\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 250,
+        "y": 10,
+        "width": 23,
+        "height": 23,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0862E",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 44,
+        "width": 278,
+        "size": 55,
+        "text": "JCZ-428-A",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F3236",
+        "letterSpacing": 4,
+        "stroke": "#2F3236",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

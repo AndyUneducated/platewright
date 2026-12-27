@@ -77,7 +77,7 @@ describe("search", () => {
   it("finds by name, country, state and code, in both languages, ignoring accents and case", () => {
     expect(ids("calif")).toContain("us-ca-standard"); // Baja California plates match too
     expect(ids("california dmv")).toEqual([]);
-    expect(ids("加利福尼亚")).toEqual(["us-ca-standard"]);
+    expect(ids("加利福尼亚")).toContain("us-ca-standard");
     expect(ids("US-NY")).toEqual(["us-ny-standard"]);
     expect(ids("germany")).toEqual(["de-standard"]);
     expect(ids("德国")).toEqual(["de-standard"]);

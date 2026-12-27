@@ -1,0 +1,284 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-slp-standard",
+  "names": {
+    "en": "San Luis Potosí",
+    "zh": "圣路易斯波托西州"
+  },
+  "country": "MX",
+  "subdivision": "MX-SLP",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "UWD-385-B",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "\"Huasteca Potosina\" design with a church, a waterfall and an arcade in an original simplified drawing. Pictures differ on whether the lettering is yellow or olive green. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hills",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 104,
+        "width": 300,
+        "height": 46,
+        "viewBox": [
+          0,
+          0,
+          300,
+          46
+        ],
+        "markup": "<path d=\"M0 34 C60 42 110 40 150 38 C200 36 250 40 300 32 V46 H0 Z\" fill=\"#C7B52F\"/><path d=\"M134 40 C134 20 146 12 156 14 C164 4 180 6 184 16 C196 14 204 26 206 40 Z\" fill=\"#2F5E3A\"/><path d=\"M164 10 C170 8 174 9 176 12 L178 40 H164 Z\" fill=\"#3E9FD0\"/><path d=\"M167 12 V40 M171 11 V40 M175 14 V40\" stroke=\"#CBE8F5\" stroke-width=\"0.9\"/><path d=\"M114 44 V20 L118 14 V6 L121 0 124 6 V14 H128 V24 H140 V18 L144 12 148 18 V44 Z\" fill=\"#E0B27A\" stroke=\"#6B4423\" stroke-width=\"0.9\"/><path d=\"M118 44 V34 C118 30 124 30 124 34 V44 Z M131 44 V34 C131 31 136 31 136 34 V44 Z M120 18 h3 v4 h-3 z M142.5 21 h3 v4 h-3 z\" fill=\"#6B4423\"/><path d=\"M182 44 V26 H214 V44 H206 C206 32 191 32 191 44 Z\" fill=\"#A9764A\" stroke=\"#4E3018\" stroke-width=\"0.9\"/><path d=\"M182 30 H214 M186 26 V30 M194 26 V30 M202 26 V30 M210 26 V30\" stroke=\"#4E3018\" stroke-width=\"0.7\"/>"
+      },
+      {
+        "id": "state-map",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 31,
+        "y": 12,
+        "width": 24,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          24,
+          18
+        ],
+        "markup": "<path d=\"M2 3 L7 0.5 11 3 11 7 15 8 19 7 23 11 20 14 16 13 14 17 9 16 8 11 4 9 Z\" fill=\"#2F9E5A\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 10,
+        "width": 140,
+        "size": 12,
+        "text": "SAN LUIS POTOSÍ",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C7B52F"
+      },
+      {
+        "id": "service-bar",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 98,
+        "y": 26.5,
+        "width": 104,
+        "height": 8.5,
+        "radius": 2.5,
+        "fill": "#5E8F3A"
+      },
+      {
+        "id": "service",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 103,
+        "y": 28.5,
+        "width": 94,
+        "size": 4.5,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 213,
+        "y": 119,
+        "width": 46,
+        "size": 5,
+        "text": "Huasteca Potosina",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C7B52F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#C6CAD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 113,
+        "width": 25,
+        "height": 25,
+        "asset": "mx-national-seal"
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 268,
+        "y": 113,
+        "width": 19.17,
+        "height": 23,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><path d=\"M10 4 C12 4 12 7 11 8 L13 16 H7 L9 8 C8 7 8 4 10 4 Z\" fill=\"#3A3E44\"/><path d=\"M4 20 L10 15 16 20 Z\" fill=\"#3A3E44\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#3A3E44\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 252,
+        "y": 11,
+        "width": 23,
+        "height": 23,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 43,
+        "width": 278,
+        "size": 55,
+        "text": "UWD-385-B",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 4,
+        "stroke": "#16181B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

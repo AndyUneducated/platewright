@@ -1,0 +1,287 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-cmx-standard",
+  "names": {
+    "en": "Mexico City",
+    "zh": "墨西哥城"
+  },
+  "country": "MX",
+  "subdivision": "MX-CMX",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LNN-LLL",
+    "sample": "B47-SRK",
+    "hint": {
+      "en": "Letter + 2 digits, then 3 letters",
+      "zh": "字母 + 2 位数字，3 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "Mexico City uses its own A12-ABC format. The best picture found shows a motorcycle plate of the same design; the car plate is assumed to share its layout. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "logo",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 112,
+        "y": 9,
+        "width": 20,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<path d=\"M4 1 L10 7 16 1 19 4 13 10 19 16 16 19 10 13 4 19 1 16 7 10 1 4 Z\" fill=\"#A3264A\"/><path d=\"M10 7 L13 10 10 13 7 10 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "government-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 137,
+        "y": 13,
+        "width": 70,
+        "size": 4.6,
+        "text": "GOBIERNO DE LA",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#8A6F45"
+      },
+      {
+        "id": "government-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 137,
+        "y": 21,
+        "width": 70,
+        "size": 5,
+        "text": "CIUDAD DE MÉXICO",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#A3264A"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 115,
+        "width": 152,
+        "size": 10,
+        "text": "09 CIUDAD DE MÉXICO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7B1E3E"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 129,
+        "width": 132,
+        "size": 5.6,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B6068"
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 254,
+        "y": 117,
+        "width": 30,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          30,
+          18
+        ],
+        "markup": "<rect width=\"30\" height=\"18\" rx=\"2\" fill=\"#D5D9E2\"/><path d=\"M4 14 L10 4 16 14 Z\" fill=\"#B7C4D8\"/><path d=\"M16 14 L22 4 28 14 Z\" fill=\"#CDBBD6\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#C6CAD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 116,
+        "width": 24,
+        "height": 24,
+        "asset": "mx-national-seal"
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 88,
+        "y": 9,
+        "width": 16.67,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><path d=\"M3 15 H17 V13 H3 Z\" fill=\"#5B6068\"/><path d=\"M7.5 13 V7 H7 V5 H8.2 V6 H9.4 V5 H10.6 V6 H11.8 V5 H13 V7 H12.5 V13 Z\" fill=\"#5B6068\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#5B6068\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 252,
+        "y": 9,
+        "width": 22,
+        "height": 22,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7B1E3E",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 45,
+        "width": 278,
+        "size": 57,
+        "text": "B47-SRK",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 8,
+        "stroke": "#16181B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

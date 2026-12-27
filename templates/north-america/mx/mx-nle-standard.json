@@ -1,0 +1,306 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-nle-standard",
+  "names": {
+    "en": "Nuevo León",
+    "zh": "新莱昂州"
+  },
+  "country": "MX",
+  "subdivision": "MX-NLE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "RKC-582-A",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "Black serial on silver, as issued since 2023, with bolt slots shown against a gold backing as in the government's picture. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal).",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#EEF0F3"
+      },
+      {
+        "id": "lion-shield",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 132,
+        "y": 3,
+        "width": 36,
+        "height": 36,
+        "viewBox": [
+          0,
+          0,
+          36,
+          36
+        ],
+        "markup": "<path d=\"M0 0 H36 V28 C36 33 26 33 18 36 C10 33 0 33 0 28 Z\" fill=\"#B58B45\"/><path d=\"M12 6 L15 9 18 5.5 21 9 24 6 V11 H12 Z\" fill=\"#FFFFFF\"/><path d=\"M11 13 H21 C28 14 27 24 22 26 L24 30 H15 L17 24 C13 25 10 22 12 19 L15 18.5 Z\" fill=\"#FFFFFF\"/><path d=\"M18 17 C23 17 23 22 19 23\" fill=\"none\" stroke=\"#B58B45\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "state-1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 113,
+        "width": 72,
+        "size": 13,
+        "text": "NUEVO",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#16181B"
+      },
+      {
+        "id": "state-2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 159,
+        "y": 113,
+        "width": 58,
+        "size": 13,
+        "text": "LEÓN",
+        "font": "noto-sans",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#B58B45"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 130,
+        "width": 124,
+        "size": 5.2,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "state-code",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 117,
+        "width": 14,
+        "size": 7,
+        "text": "19",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B"
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 224,
+        "y": 118,
+        "width": 32,
+        "size": 5.6,
+        "text": "MÉXICO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#C6CAD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 12,
+        "y": 114,
+        "width": 27,
+        "height": 27,
+        "asset": "mx-national-seal",
+        "colors": {
+          "line": "#3A3E44",
+          "field": "#F7F8F9"
+        }
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 266,
+        "y": 114,
+        "width": 20.83,
+        "height": 25,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#FFFFFF\"/><path d=\"M1 1 H10 V11 H1 Z\" fill=\"#FFFFFF\"/><path d=\"M10 1 H19 V11 H10 Z\" fill=\"#D9DCE1\"/><path d=\"M1 11 H10 V23.3 C5 21.5 1 19 1 14 Z\" fill=\"#D9DCE1\"/><path d=\"M10 11 H19 V14 C19 19 15 21.5 10 23.3 Z\" fill=\"#FFFFFF\"/><circle cx=\"5.5\" cy=\"6\" r=\"2.2\" fill=\"#5B6068\"/><path d=\"M5.5 2 V10 M1.5 6 H9.5 M2.7 3.2 L8.3 8.8 M8.3 3.2 L2.7 8.8\" stroke=\"#5B6068\" stroke-width=\"0.7\"/><path d=\"M12.5 4 C13.5 2 15.5 2 16 4 L15.5 6 \t17 10 H15.5 L14.5 8 13.5 10 H12 L13 6 Z\" fill=\"#5B6068\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#5B6068\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 252,
+        "y": 11,
+        "width": 23,
+        "height": 23,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B58B45",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 45,
+        "width": 278,
+        "size": 55,
+        "text": "RKC-582-A",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181B",
+        "letterSpacing": 4,
+        "stroke": "#16181B",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B58B45",
+          "hole": "#8A6A34"
+        }
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B58B45",
+          "hole": "#8A6A34"
+        }
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B58B45",
+          "hole": "#8A6A34"
+        }
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot",
+        "colors": {
+          "rim": "#B58B45",
+          "hole": "#8A6A34"
+        }
+      }
+    ]
+  }
+}

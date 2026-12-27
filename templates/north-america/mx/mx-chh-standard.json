@@ -1,0 +1,261 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mx-chh-standard",
+  "names": {
+    "en": "Chihuahua",
+    "zh": "奇瓦瓦州"
+  },
+  "country": "MX",
+  "subdivision": "MX-CHH",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LLL-NNN-L",
+    "sample": "DTZ-049-A",
+    "hint": {
+      "en": "3 letters + 3 digits + 1 letter",
+      "zh": "3 位字母 + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://www.unotv.com/nacional/placas-vehiculares-en-mexico-asi-son-los-disenos-de-cada-estado/",
+    "https://www.sdpnoticias.com/motor/disenos-de-placas-en-mexico-lista-por-estado/",
+    "https://www.matriculasdelmundo.com/mexico.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mexico",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_M%C3%A9xico"
+  ],
+  "notes": "Navy serial with magenta and purple bars. The holographic patch around the position letter is left out. The 300 x 150 mm size comes from the federal standard NOM-001-SCT-2 as quoted by Spanish Wikipedia; the character height is estimated from pictures. Big Shoulders stands in for the serial dies. Seals, arms and logos are strongly simplified original drawings, and the QR code is a decorative pattern that does not scan. T marks the rear plate (trasera); change it to F for the front (frontal). The sources show the design in use in 2025 but do not give its first year.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 9,
+        "width": 144,
+        "size": 15,
+        "text": "CHIHUAHUA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#27408F"
+      },
+      {
+        "id": "bars",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 72,
+        "y": 28,
+        "width": 156,
+        "height": 6,
+        "viewBox": [
+          0,
+          0,
+          156,
+          6
+        ],
+        "markup": "<path d=\"M3 0 H78 L75 6 H0 Z\" fill=\"#C22E72\"/><path d=\"M83 0 H156 L153 6 H80 Z\" fill=\"#5A3A9B\"/>"
+      },
+      {
+        "id": "service-bar",
+        "role": "legend-bottom",
+        "type": "svg",
+        "visible": true,
+        "x": 70,
+        "y": 117,
+        "width": 160,
+        "height": 13,
+        "viewBox": [
+          0,
+          0,
+          160,
+          13
+        ],
+        "markup": "<path d=\"M4 0 H160 L156 13 H0 Z\" fill=\"#5A3A9B\"/>"
+      },
+      {
+        "id": "service",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 120.7,
+        "width": 140,
+        "size": 5.6,
+        "text": "TRANSPORTE PRIVADO AUTOMÓVIL",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 144,
+        "radius": 9.5,
+        "stroke": "#2B3A80",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "national-seal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 116,
+        "width": 25,
+        "height": 25,
+        "asset": "mx-national-seal",
+        "colors": {
+          "line": "#6B4A25",
+          "field": "#E9F2E4"
+        }
+      },
+      {
+        "id": "state-arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 262,
+        "y": 115,
+        "width": 21.67,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          20,
+          24
+        ],
+        "markup": "<path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"#8FC5E8\"/><path d=\"M1 1 H19 V8 H1 Z\" fill=\"#8FC5E8\"/><path d=\"M1 8 L6 4 10 8 14 4 19 8 Z\" fill=\"#6B4A25\"/><path d=\"M1 8 H19 V14 H1 Z\" fill=\"#FFFFFF\"/><path d=\"M1 8 h4 v3 h-4 z M9 8 h4 v3 h-4 z M5 11 h4 v3 h-4 z M13 11 h4 v3 h-4 z\" fill=\"#C8393B\"/><path d=\"M4.5 22 V16 H4 V14 H5.2 V15 H6.4 V14 H7.6 V15 H8.8 V14 H10 V16 H9.5 V22 Z\" fill=\"#D99A5A\"/><path d=\"M10.5 22 V16 H10 V14 H11.2 V15 H12.4 V14 H13.6 V15 H14.8 V14 H16 V16 H15.5 V22 Z\" fill=\"#D99A5A\"/><path d=\"M1 1 H19 V14 C19 19 15 21.5 10 23.3 C5 21.5 1 19 1 14 Z\" fill=\"none\" stroke=\"#C8393B\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "qr-code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 250,
+        "y": 10,
+        "width": 22,
+        "height": 22,
+        "asset": "mx-qr"
+      },
+      {
+        "id": "sct-rivet",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 281,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "fill": "#D9DCE1",
+        "stroke": "#9AA0A8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "position",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 12,
+        "width": 16,
+        "size": 15,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#27408F",
+        "name": "Position: T rear, F front"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 45,
+        "width": 278,
+        "size": 55,
+        "text": "DTZ-049-A",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#27408F",
+        "letterSpacing": 4,
+        "stroke": "#27408F",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 7,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 233,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}
