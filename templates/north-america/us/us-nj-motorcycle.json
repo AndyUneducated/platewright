@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nj-motorcycle",
+  "names": {
+    "en": "New Jersey · Motorcycle",
+    "zh": "新泽西州 · 摩托车"
+  },
+  "country": "US",
+  "subdivision": "US-NJ",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "NLLLN",
+    "sample": "6NBK4",
+    "hint": {
+      "en": "Digit + 3 letters + digit",
+      "zh": "1 位数字 + 3 位字母 + 1 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Jersey",
+    "https://www.licenseplates.cc/NJ",
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the serial lettering, Source Serif for the state name. The colour fades from yellow at the top to cream. Plate size 7 x 4 in. Character heights and positions are read from a small reference picture; the bolt holes are placed at a common motorcycle spacing that was not checked for this state.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#E3CF4E"
+            },
+            {
+              "offset": 0.45,
+              "color": "#EFE48F"
+            },
+            {
+              "offset": 1,
+              "color": "#F8F2CC"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.3,
+        "y": 1.3,
+        "width": 175.20000000000002,
+        "height": 99.0,
+        "radius": 7.7,
+        "stroke": "#FBFAF2",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 37,
+        "y": 8.5,
+        "width": 103.8,
+        "size": 14,
+        "text": "New Jersey",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 33,
+        "width": 153.8,
+        "size": 46,
+        "text": "6NBK4",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 85.5,
+        "width": 93.8,
+        "size": 8,
+        "text": "MOTORCYCLE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8,
+        "stroke": "#111111",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

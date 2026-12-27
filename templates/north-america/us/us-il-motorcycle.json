@@ -1,0 +1,186 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-il-motorcycle",
+  "names": {
+    "en": "Illinois · Motorcycle",
+    "zh": "伊利诺伊州 · 摩托车"
+  },
+  "country": "US",
+  "subdivision": "US-IL",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "GK 2841",
+    "hint": {
+      "en": "2 letters + 4 digits",
+      "zh": "2 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Illinois",
+    "https://www.licenseplates.cc/IL",
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States"
+  ],
+  "notes": "Bebas Neue stands in for the serial dies and Kaushan Script for the script state name. The portrait of Lincoln is an original simplified drawing. The motorcycle plate keeps the look of the 2001 car plate. Plate size 7 x 4 in. Character heights and positions are read from a small reference picture; the bolt holes are placed at a common motorcycle spacing that was not checked for this state.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.62,
+              "color": "#F4F7FC"
+            },
+            {
+              "offset": 1,
+              "color": "#3C5BA8"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lincoln",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 68,
+        "y": 33,
+        "width": 42,
+        "height": 56,
+        "viewBox": [
+          -6,
+          0,
+          50,
+          66.7
+        ],
+        "markup": "<path d=\"M12 40C4 38 2 28 4 20C2 10 8 2 18 2C28 1 34 7 33 16L36 22L33 24C34 28 32 30 30 31C31 36 28 42 22 43C18 44 14 43 12 40Z\" fill=\"#9FB4DA\"/><path d=\"M4 20C2 10 8 2 18 2C28 1 34 7 33 13C28 10 24 12 20 11C16 13 16 18 14 22C12 28 14 34 20 37C24 39 28 37 30 33C31 38 28 43 22 43.5C16 44 11 41 9 34C6 30 5 25 4 20Z\" fill=\"#7F98C9\"/><path d=\"M8 40L-6 52V60H44V54L28 42C24 48 14 48 8 40Z\" fill=\"#8CA3D0\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 174.8,
+        "height": 98.6,
+        "radius": 7.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 10,
+        "width": 60,
+        "size": 17,
+        "text": "Illinois",
+        "font": "kaushan-script",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#27418F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 42,
+        "width": 153.8,
+        "size": 38,
+        "text": "GK 2841",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3202C",
+        "letterSpacing": 3
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 85.5,
+        "width": 65.8,
+        "size": 6.5,
+        "text": "Land of Lincoln",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

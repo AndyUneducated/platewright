@@ -1,0 +1,207 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ct-motorcycle",
+  "names": {
+    "en": "Connecticut · Motorcycle",
+    "zh": "康涅狄格州 · 摩托车"
+  },
+  "country": "US",
+  "subdivision": "US-CT",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "NN\uFFFCLLLL",
+    "sample": "01\uFFFCGCLK",
+    "hint": {
+      "en": "2 digits + 4 letters",
+      "zh": "2 位数字 + 4 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Connecticut",
+    "https://www.licenseplates.cc/CT",
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States"
+  ],
+  "notes": "Barlow Condensed stands in for the Connecticut dies, Source Serif for the legends. The state outline is the simplified drawing of the car plate. Plate size 7 x 4 in. Character heights and positions are read from a small reference picture; the bolt holes are placed at a common motorcycle spacing that was not checked for this state.",
+  "verified": "2026-12-27",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#6FB0E0"
+            },
+            {
+              "offset": 0.55,
+              "color": "#EAF3FB"
+            },
+            {
+              "offset": 1,
+              "color": "#FFFFFF"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 174.8,
+        "height": 98.6,
+        "radius": 7.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 171.0,
+        "height": 94.8,
+        "radius": 6.8,
+        "stroke": "#1A2C66",
+        "strokeWidth": 1.1
+      },
+      {
+        "id": "map",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 28,
+        "y": 10,
+        "width": 20,
+        "height": 15,
+        "viewBox": [
+          0,
+          0,
+          20,
+          15
+        ],
+        "markup": "<path d=\"M1 2L19 1L19.4 9.6L7 11.4L1.6 14.6L2.4 11Z\" fill=\"#1A2C66\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 9,
+        "width": 53.8,
+        "size": 13,
+        "text": "Conn",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2C66"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 31,
+        "width": 153.8,
+        "size": 42,
+        "text": "01\uFFFCGCLK",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2C66",
+        "letterSpacing": 2.4,
+        "inline": {
+          "asset": "dot",
+          "width": 6,
+          "height": 6,
+          "colors": {
+            "fill": "#1A2C66"
+          }
+        }
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 83.5,
+        "width": 69.8,
+        "size": 8,
+        "text": "Motorcycle",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2C66"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

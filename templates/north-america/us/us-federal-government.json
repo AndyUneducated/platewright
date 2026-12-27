@@ -1,0 +1,374 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-federal-government",
+  "names": {
+    "en": "United States · Federal Government",
+    "zh": "美国 · 联邦政府"
+  },
+  "country": "US",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "GNNNNNNL",
+    "sample": "G624826P",
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "G",
+        "sample": "G",
+        "label": {
+          "en": "Agency letter",
+          "zh": "机构字母"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "N",
+        "sample": "6",
+        "label": {
+          "en": "Class, first digit",
+          "zh": "车辆类别首位"
+        }
+      },
+      {
+        "layer": "prefix-3",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Class, second digit",
+          "zh": "车辆类别次位"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNL",
+        "sample": "4826P"
+      }
+    ],
+    "hint": {
+      "en": "G + 2-digit class + 4 digits + letter",
+      "zh": "G + 2 位类别 + 4 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States",
+    "https://en.wikipedia.org/wiki/United_States_license_plate_designs_and_serial_formats"
+  ],
+  "notes": "The plate of the General Services Administration, whose numbers begin with G and a two-digit vehicle class; other agencies use other prefixes. Read from one photograph of a plate that expired in 2022, on a vehicle and not straight-on. The agency logo is replaced by its plain initials and the waving flag is an original simplified drawing. The barcode and the small A or B for the front or rear plate are left out. Barlow Condensed stands in for the lettering. Not marked as verified: only one photograph was available and the current look may differ, since the GSA has been dropping expiry dates.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FAFAFC"
+      },
+      {
+        "id": "flag",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 74,
+        "y": 42,
+        "width": 170,
+        "height": 82,
+        "viewBox": [
+          0,
+          0,
+          200,
+          96.5
+        ],
+        "markup": "<g fill=\"#C9D3EA\"><path d=\"M4 8C30 -2 56 14 88 6V58C60 66 32 50 22 56Z\"/></g><g stroke=\"#F0C9CC\" stroke-width=\"6.4\" fill=\"none\"><path d=\"M88 10C120 4 150 20 178 10M88 23C120 17 152 33 184 23M88 36C120 30 154 46 188 36M88 49C120 43 156 59 192 49M30 64C70 72 120 56 194 64M40 78C80 86 126 70 190 78\"/></g><g fill=\"#FFFFFF\"><circle cx=\"18\" cy=\"14\" r=\"2.2\"/><circle cx=\"18\" cy=\"25\" r=\"2.2\"/><circle cx=\"18\" cy=\"36\" r=\"2.2\"/><circle cx=\"18\" cy=\"47\" r=\"2.2\"/><circle cx=\"31\" cy=\"17\" r=\"2.2\"/><circle cx=\"31\" cy=\"28\" r=\"2.2\"/><circle cx=\"31\" cy=\"39\" r=\"2.2\"/><circle cx=\"31\" cy=\"50\" r=\"2.2\"/><circle cx=\"44\" cy=\"14\" r=\"2.2\"/><circle cx=\"44\" cy=\"25\" r=\"2.2\"/><circle cx=\"44\" cy=\"36\" r=\"2.2\"/><circle cx=\"44\" cy=\"47\" r=\"2.2\"/><circle cx=\"57\" cy=\"17\" r=\"2.2\"/><circle cx=\"57\" cy=\"28\" r=\"2.2\"/><circle cx=\"57\" cy=\"39\" r=\"2.2\"/><circle cx=\"57\" cy=\"50\" r=\"2.2\"/><circle cx=\"70\" cy=\"14\" r=\"2.2\"/><circle cx=\"70\" cy=\"25\" r=\"2.2\"/><circle cx=\"70\" cy=\"36\" r=\"2.2\"/><circle cx=\"70\" cy=\"47\" r=\"2.2\"/><circle cx=\"83\" cy=\"17\" r=\"2.2\"/><circle cx=\"83\" cy=\"28\" r=\"2.2\"/><circle cx=\"83\" cy=\"39\" r=\"2.2\"/><circle cx=\"83\" cy=\"50\" r=\"2.2\"/></g>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 294.8,
+        "height": 142.4,
+        "radius": 9,
+        "stroke": "#B7475A",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "title",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 12.5,
+        "width": 144.8,
+        "size": 16,
+        "text": "U.S. GOVERNMENT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23408F",
+        "letterSpacing": 0.8,
+        "stroke": "#23408F",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "expires-1",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 11.5,
+        "width": 37,
+        "height": 22,
+        "fill": "#23408F"
+      },
+      {
+        "id": "expires-1-label",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14.5,
+        "width": 33,
+        "size": 4.4,
+        "text": "EXPIRES",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expires-1-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 22,
+        "width": 33,
+        "size": 8.4,
+        "text": "SEPT",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expires-2",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 253.8,
+        "y": 11.5,
+        "width": 37,
+        "height": 22,
+        "fill": "#23408F"
+      },
+      {
+        "id": "expires-2-label",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255.8,
+        "y": 14.5,
+        "width": 33,
+        "size": 4.4,
+        "text": "EXPIRES",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "expires-2-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255.8,
+        "y": 22,
+        "width": 33,
+        "size": 8.4,
+        "text": "2034",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 25,
+        "y": 36,
+        "width": 20,
+        "size": 36,
+        "text": "G",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23408F"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 57,
+        "width": 20,
+        "size": 36,
+        "text": "6",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23408F"
+      },
+      {
+        "id": "prefix-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 76,
+        "width": 20,
+        "size": 36,
+        "text": "2",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23408F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 42,
+        "width": 180,
+        "size": 67,
+        "text": "4826P",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23408F",
+        "letterSpacing": 4
+      },
+      {
+        "id": "agency-box",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 24.5,
+        "y": 107,
+        "width": 33,
+        "height": 31,
+        "fill": "#23408F"
+      },
+      {
+        "id": "agency",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 27.5,
+        "y": 126,
+        "width": 27,
+        "size": 8,
+        "text": "GSA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "repeat",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 118.5,
+        "width": 204,
+        "size": 5,
+        "text": "U.S. GOVERNMENT  U.S. GOVERNMENT  U.S. GOVERNMENT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B9C3DD"
+      },
+      {
+        "id": "notice",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 128,
+        "width": 136.8,
+        "size": 11,
+        "text": "FOR OFFICIAL USE ONLY",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23408F",
+        "letterSpacing": 0.6,
+        "stroke": "#23408F",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

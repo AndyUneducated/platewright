@@ -23,3 +23,22 @@ The machine-readable plan is `templates/_coverage/plan.json`; `docs/COVERAGE.md`
 - **M6** A larger fictional collection, full-page template browser polish, final review.
 
 A milestone is done when its templates validate and render, all tests pass, the site is deployed and the live site has been checked on a computer-sized and a phone-sized viewport.
+
+## Phase 2: accuracy, fidelity, depth
+
+Phase 1 (M0 to M6) put every country on the map. Phase 2 makes the plates right and adds depth. Three measures, all reported by `npm run coverage`:
+
+- **Coverage**: required plates done, from `templates/_coverage/plan.json`.
+- **Accuracy**: share of real templates with a `verified` date. A template is verified when its size, colours, lettering, layout, serial format and letter set have each been compared with the pages in `sources` and corrected. Guesses stay unverified and say so in `notes`.
+- **Fidelity**: share of real templates marked `faithful`. A plate moves from `likeness` to `faithful` only when it is verified, its dimensions come from a regulation or a measured drawing, and its lettering uses the closest face we may ship.
+
+### Milestones
+
+- **M7 Review fixes and speed.** Findings of the code review: thumbnails drawn at build time, PNG export that respects device limits, recovery from a damaged draft, a race when templates are chosen quickly, import size limit, numerals in mixed patterns, word spacing. End-to-end tests in Chromium, Firefox and WebKit.
+- **M8 Accuracy pass, Tier 1.** Every Tier 1 template verified against sources. Missing official details added: German registration and inspection seals, the Chinese new-energy mark, state graphics redrawn closer, Korean and Japanese numerals.
+- **M9 Depth, Tier 1.** Motorcycle, commercial, dealer, diplomatic, temporary and electric plates where they differ; one earlier series per country or state where it is well documented (for example China 1986 series, United Kingdom before 2001, East Germany, US state issues before the current one).
+- **M10 Accuracy pass, Tier 2 and 3.** Every `likeness` template verified or its uncertainty written down; letter sets checked; dual-script plates get linked random serials.
+- **M11 Depth, Tier 2.** Subdivisions of federations whose plates differ by region (India, Brazil before Mercosur, Russia region codes, Malaysia, Indonesia, Nigeria, Pakistan, Argentina, Austria, Switzerland cantons), plus motorcycle and diplomatic plates.
+- **M12 Finish.** Computed check letters, sRGB profile in PDF, offline use, remaining review items.
+
+Each milestone ends as before: validate, render and look, full test suite, deploy, check the live site.

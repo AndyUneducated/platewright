@@ -210,6 +210,8 @@ export interface Template {
   serial: SerialFormat;
   sources: string[];
   notes?: string;
+  /** The day (YYYY-MM-DD) on which every measurable property was checked against `sources`. */
+  verified?: string;
   design: { plate: Plate; layers: Layer[] };
 }
 

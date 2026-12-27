@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ga-motorcycle",
+  "names": {
+    "en": "Georgia · Motorcycle",
+    "zh": "佐治亚州 · 摩托车"
+  },
+  "country": "US",
+  "subdivision": "US-GA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLLNNN",
+    "sample": "ZPK482",
+    "letters": "ABCDEFGHIJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters + 3 digits",
+      "zh": "3 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Georgia_(U.S._state)",
+    "https://www.licenseplates.cc/GA",
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States"
+  ],
+  "notes": "Barlow Condensed stands in for the serial, Cinzel for the state name. The peach is an original simplified drawing. Plate size 7 x 4 in. Character heights and positions are read from a small reference picture; the bolt holes are placed at a common motorcycle spacing that was not checked for this state. Not marked as verified: the start date was not found.",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 171.8,
+        "height": 95.6,
+        "radius": 6.8,
+        "stroke": "#D9DCE0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "peach",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": -5,
+        "y": 2,
+        "width": 190,
+        "height": 95,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><radialGradient id=\"p\"><stop offset=\"0\" stop-color=\"#FBC777\"/><stop offset=\"0.6\" stop-color=\"#F3A04A\"/><stop offset=\"1\" stop-color=\"#E07F35\"/></radialGradient></defs><path d=\"M152 68C160 57 183 60 186 84C188 106 170 121 152 121C134 121 117 106 119 84C121 61 143 57 152 68Z\" fill=\"url(#p)\"/><path d=\"M152 68C146 82 146 98 154 111\" stroke=\"#CF6E2E\" stroke-width=\"1.6\" fill=\"none\" opacity=\"0.7\" stroke-linecap=\"round\"/><path d=\"M152 68C151 60 154 54 158 50\" stroke=\"#6A4A2A\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M157 53C168 40 187 42 199 55C186 62 168 63 157 53Z\" fill=\"#5B9A5E\"/><path d=\"M157 53C170 50 185 51 199 55\" stroke=\"#2F6B3C\" stroke-width=\"0.8\" fill=\"none\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 9.5,
+        "width": 93.8,
+        "size": 13.5,
+        "text": "GEORGIA",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8,
+        "stroke": "#111111",
+        "strokeWidth": 0.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 35,
+        "width": 153.8,
+        "size": 42,
+        "text": "ZPK482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3.6
+      },
+      {
+        "id": "county",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 86,
+        "width": 77.8,
+        "size": 8.5,
+        "text": "FULTON",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

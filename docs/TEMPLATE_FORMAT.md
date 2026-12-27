@@ -21,6 +21,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `serial.hint` | Short description in `en` and `zh` |
 | `sources` | URLs you consulted. At least one for a real plate |
 | `notes` | What is approximated and why. Required for a real plate |
+| `verified` | Optional date, `"2026-12-27"`: the day you compared the size, colours, lettering, layout and serial format with the pages in `sources`, one by one, and fixed what differed. Leave it out when you could not open the sources or a property could not be checked |
 | `design` | `{ "plate": { "width", "height", "cornerRadius" }, "layers": [] }` |
 
 Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf` and `blank/xb`.

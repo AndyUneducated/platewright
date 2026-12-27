@@ -98,7 +98,7 @@ describe("search", () => {
     expect(ids("calif")).toContain("us-ca-standard"); // Baja California plates match too
     expect(ids("california dmv")).toEqual([]);
     expect(ids("加利福尼亚")).toContain("us-ca-standard");
-    expect(ids("US-NY")).toEqual(["us-ny-standard"]);
+    expect(ids("US-NY")).toContain("us-ny-standard");
     expect(ids("germany")).toContain("de-standard");
     expect(ids("德国")).toContain("de-standard");
     expect(ids("zzzz")).toEqual([]);

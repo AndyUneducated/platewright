@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-va-motorcycle",
+  "names": {
+    "en": "Virginia · Motorcycle",
+    "zh": "弗吉尼亚州 · 摩托车"
+  },
+  "country": "US",
+  "subdivision": "US-VA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LNNNNN",
+    "sample": "N48273",
+    "hint": {
+      "en": "Letter + 5 digits",
+      "zh": "1 位字母 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Virginia",
+    "https://www.licenseplates.cc/VA",
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States"
+  ],
+  "notes": "Barlow Condensed stands in for the Virginia dies. The start year of this format was not found, so no era is given. Plate size 7 x 4 in. Character heights and positions are read from a small reference picture; the bolt holes are placed at a common motorcycle spacing that was not checked for this state.",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": "#FBFBFC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 171.8,
+        "height": 95.6,
+        "radius": 6.8,
+        "stroke": "#D5D9E0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 11,
+        "width": 33.8,
+        "size": 12,
+        "text": "VA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#243F85",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 30,
+        "width": 153.8,
+        "size": 48,
+        "text": "N48273",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#243F85",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 9.0,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}
