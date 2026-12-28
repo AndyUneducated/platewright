@@ -43,9 +43,9 @@ export function App() {
 }
 
 /**
- * An on-screen keyboard covers the lower half of a phone. Android makes the page smaller (see the
- * viewport in index.html); iOS leaves it as it is and pushes the plate off the screen, so there the
- * app shrinks to the part that can be seen.
+ * An on-screen keyboard covers the lower half of a phone. Browsers leave the page as it is and push
+ * the plate off the screen, so the app shrinks to the part that can be seen. Where a browser makes
+ * the page itself smaller, nothing is covered and nothing is left to do.
  */
 function useKeyboardRoom() {
   useEffect(() => {

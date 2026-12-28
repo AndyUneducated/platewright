@@ -68,7 +68,7 @@ export function Header({ view }: { view: View }) {
       <nav aria-label={t("nav.views")}>
         {(["design", "templates", "saved"] as View[]).map((v) => (
           <a key={v} href={`#/${v}`} className={v === view ? "on" : ""} aria-current={v === view ? "page" : undefined}>
-            {t(`nav.${v}`)}{v === "saved" && designs.length > 0 ? <span className="badge">{designs.length}</span> : null}
+            <span>{t(`nav.${v}`)}</span>{v === "saved" && designs.length > 0 ? <span className="badge">{designs.length}</span> : null}
           </a>
         ))}
       </nav>

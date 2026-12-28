@@ -159,9 +159,16 @@ test.describe("a template that takes its time", () => {
     await choose(page, "nl-standard");
     await expect.poll(() => files).toEqual([expect.stringMatching(/^Netherlands/)]);
     release();
-    await page.route(/\/assets\/br-mercosur-[^/]+\.js/, (route) => route.abort());
+    let fail = () => {};
+    const failing = new Promise<void>((resolve) => (fail = resolve));
+    await page.route(/\/assets\/br-mercosur-[^/]+\.js/, async (route) => {
+      await failing;
+      await route.abort();
+    });
     await choose(page, "br-mercosur");
     await exportNow(page);
+    await expect(page.getByTestId("export-button")).toBeDisabled();
+    fail();
     await expect(page.getByText(NETWORK)).toBeVisible();
     await expect(page.getByTestId("export-button")).toBeEnabled();
     expect(files).toHaveLength(1);
@@ -622,6 +629,31 @@ test.describe("files and backups", () => {
     await expect(page.getByTestId("saved-card")).toHaveCount(2);
   });
 
+  test("an import waits for a rename that is still being stored", async ({ page }) => {
+    // Every write takes half a second to be confirmed, as on a slow device.
+    await page.addInitScript(() => {
+      const { set, get } = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, "oncomplete")!;
+      Object.defineProperty(IDBTransaction.prototype, "oncomplete", {
+        configurable: true,
+        get,
+        set(run: ((e: Event) => void) | null) {
+          set!.call(this, run && ((e: Event) => void setTimeout(() => run.call(this, e), 500)));
+        },
+      });
+    });
+    await open(page);
+    await importDesign(page, design());
+    await expect(page.getByText("Opened Edge")).toBeVisible();
+    await view(page, "Saved");
+    await page.getByRole("button", { name: "Rename" }).click();
+    await page.getByRole("dialog").getByRole("textbox").fill("Newer name");
+    await page.getByRole("dialog").getByRole("button", { name: "Rename" }).click();
+    await importFile(page, { name: "d.json", content: JSON.stringify(design()) });
+    await page.getByRole("dialog").getByRole("button", { name: "Keep mine" }).click();
+    await view(page, "Saved");
+    await expect(page.getByRole("heading", { name: "Newer name" })).toBeVisible();
+  });
+
   test("2000 layers open and can be edited", async ({ page }) => {
     await open(page);
     const start = Date.now();
@@ -820,11 +852,19 @@ test.describe("search and navigation", () => {
 test.describe("sizes of window", () => {
   const TABS = ["Templates", "Text", "Colours", "Parts", "Export"] as const;
 
-  for (const [width, height] of [[320, 568], [390, 844], [844, 390], [768, 1024], [860, 700], [861, 700], [1440, 900], [2560, 1300]] as const) {
-    test(`${width} x ${height}: nothing sticks out, and touch targets are large enough`, async ({ page }) => {
+  /**
+   * Linux and Android have wider system fonts than a Mac. Verdana has the letters of DejaVu Sans,
+   * and the spacing goes beyond any real font, so a layout that only just fits is found here.
+   */
+  const widen = (page: Page) =>
+    page.addStyleTag({ content: ':root { --font: Verdana, "DejaVu Sans", sans-serif !important; } body, button, input, select { letter-spacing: 0.06em; }' });
+
+  for (const letters of ["", ", wide letters"]) for (const [width, height] of [[320, 568], [390, 844], [844, 390], [768, 1024], [860, 700], [861, 700], [1440, 900], [2560, 1300]] as const) {
+    test(`${width} x ${height}${letters}: nothing sticks out, and touch targets are large enough`, async ({ page }) => {
       test.skip(test.info().project.name !== "desktop" && test.info().project.name !== "iphone", "one engine of each kind is enough");
       await page.setViewportSize({ width, height });
       await open(page);
+      if (letters) await widen(page);
       for (const language of ["en", "zh"]) {
         if (language === "zh") await page.getByRole("button", { name: "Switch language" }).click();
         for (const hash of ["templates", "saved", "design"]) {
@@ -874,9 +914,9 @@ test.describe("sizes of window", () => {
     await expect(layerPanel(page).getByRole("button", { name: "Done", exact: true })).toBeInViewport({ ratio: 1 });
   });
 
-  test("with the keyboard of an iPhone open, plate and field stay in sight", async ({ page }) => {
+  test("with the on-screen keyboard open, plate and field stay in sight", async ({ page }) => {
     test.skip(!isPhone(page), "phones only");
-    // No browser here can open one. This is what Safari reports: the page keeps its size and the visible part shrinks.
+    // No browser here can open one. This is what Safari and Chrome report: the page keeps its size and the visible part shrinks.
     await page.addInitScript(() => {
       const seen = Object.assign(new EventTarget(), { width: innerWidth, height: innerHeight, offsetTop: 0, offsetLeft: 0, scale: 1 });
       Object.defineProperty(window, "visualViewport", { value: seen, configurable: true });

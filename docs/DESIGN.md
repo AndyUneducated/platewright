@@ -145,7 +145,7 @@ The portable, editable format, in the spirit of a PSD but openable anywhere.
 - Colours are sRGB. In PDF they are written as plain device RGB without an embedded profile, so a colour-managed viewer may show them slightly differently.
 
 ### Collection backup: `platewright-collection-<date>.json`
-`{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item. Personal templates carry no date, so any difference counts as newer.
+`{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item. It waits for changes that are still being stored before it compares. Personal templates carry no date, so any difference counts as newer.
 
 Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. Files above 200 MB are refused before they are read. A file that ends too early is called incomplete, not foreign. Of items with the same id in one file the newest counts, and layers that share an id get ids of their own. See `docs/FILE_FORMAT.md`.
 
@@ -242,7 +242,8 @@ Editor, computer (three columns)
 Editor, phone (below 860 px)
 - Plate fixed at the top, one panel at a time below it, a five-item tab bar at the bottom: Templates, Text, Colours, Parts, Export. Touch targets at least 44 px. Selecting a layer on the plate opens its properties in the panel.
 - On a phone on its side (up to 480 px high) the plate stands to the left of the panel.
-- With an on-screen keyboard open the app shrinks to the part of the page that can be seen, so plate and field stay in sight: by itself on Android (`interactive-widget` in `index.html`), through `visualViewport` on iOS, where the tab bar makes room too.
+- With an on-screen keyboard open the app shrinks to the part of the page that can be seen (`visualViewport`), and the tab bar makes room, so plate and field stay in sight.
+- The layout may not depend on the width of the system font: in the header the links are shortened before a button leaves the window, and the toolbar wraps. A test repeats the size checks with wide letters.
 - The header keeps the links to Design, Templates and Saved, because Saved has no other entry point on a phone. To make room, the four theme dots fold into one button, and Export and Save live in the Export tab. Undo and Redo sit in the corner of the canvas.
 
 Themes

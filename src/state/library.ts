@@ -32,13 +32,23 @@ const merge = <T extends { id: string }>(current: T[], incoming: T[]) => {
 /** Newest first. */
 const sortDesigns = (list: Design[]) => list.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 
+const writing = new Set<Promise<void>>();
+
+/** Resolves when the lists contain every change that was asked for. */
+export async function libraryWritten(): Promise<void> {
+  while (writing.size > 0) await Promise.allSettled([...writing]);
+}
+
 /** Storage is written first: when it fails (for example when the disk is full) the list does not lie. */
-async function store(write: Promise<unknown>) {
-  try {
-    await write;
-  } catch (error) {
-    if (!useLibrary.getState().memoryOnly) throw error;
-  }
+function store(write: Promise<unknown>, change: () => void): Promise<void> {
+  const task = write
+    .catch((error: unknown) => {
+      if (!useLibrary.getState().memoryOnly) throw error;
+    })
+    .then(change)
+    .finally(() => writing.delete(task));
+  writing.add(task);
+  return task;
 }
 
 export const useLibrary = create<LibraryState>()((set, get) => ({
@@ -61,20 +71,8 @@ export const useLibrary = create<LibraryState>()((set, get) => ({
     const bad = new Set<Design | Template>([...designs.filter((d) => !validateDesign(d).ok), ...templates.filter((x) => !validateTemplate(x).ok)]);
     if (bad.size > 0) set({ designs: designs.filter((d) => !bad.has(d)), templates: templates.filter((x) => !bad.has(x)), damaged: damaged + bad.size });
   },
-  async putDesigns(list) {
-    await store(db.putDesigns(list));
-    set((s) => ({ designs: sortDesigns(merge(s.designs, list)) }));
-  },
-  async putTemplates(list) {
-    await store(db.putTemplates(list));
-    set((s) => ({ templates: merge(s.templates, list) }));
-  },
-  async removeDesign(id) {
-    await store(db.deleteDesign(id));
-    set((s) => ({ designs: s.designs.filter((d) => d.id !== id) }));
-  },
-  async removeTemplate(id) {
-    await store(db.deleteTemplate(id));
-    set((s) => ({ templates: s.templates.filter((t) => t.id !== id) }));
-  },
+  putDesigns: (list) => store(db.putDesigns(list), () => set((s) => ({ designs: sortDesigns(merge(s.designs, list)) }))),
+  putTemplates: (list) => store(db.putTemplates(list), () => set((s) => ({ templates: merge(s.templates, list) }))),
+  removeDesign: (id) => store(db.deleteDesign(id), () => set((s) => ({ designs: s.designs.filter((d) => d.id !== id) }))),
+  removeTemplate: (id) => store(db.deleteTemplate(id), () => set((s) => ({ templates: s.templates.filter((t) => t.id !== id) }))),
 }));

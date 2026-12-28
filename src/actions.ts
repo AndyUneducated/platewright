@@ -14,7 +14,7 @@ import type { Design, Layer, Template } from "./model/types";
 import { sanitizeSvg, serializeSvg, splitSvgDocument } from "./render/sanitize";
 import { renderOptions } from "./services";
 import { useEditor } from "./state/editor";
-import { useLibrary } from "./state/library";
+import { libraryWritten, useLibrary } from "./state/library";
 import { useSettings } from "./state/settings";
 import { confirmDialog, promptDialog, toast, useUi } from "./state/ui";
 import { saveDraft } from "./storage/db";
@@ -89,7 +89,8 @@ async function openTemplate(meta: TemplateMeta, request: number): Promise<boolea
   try {
     template = await loadTemplate(meta, useLibrary.getState().templates);
   } catch {
-    void reportLoadFailure(t("templates.failed"), () => void chooseTemplate(meta).then((opened) => opened && go("design")), { wanted: () => request === openRequest });
+    // Awaited: until the user has been told, an export would silently take the previous plate.
+    await reportLoadFailure(t("templates.failed"), () => void chooseTemplate(meta).then((opened) => opened && go("design")), { wanted: () => request === openRequest });
     return false;
   }
   if (request !== openRequest) return false;
@@ -214,6 +215,8 @@ export async function importFile(file: File) {
       : imported.kind === "template"
         ? { designs: [], templates: [imported.template] }
         : imported.collection;
+  // A rename or save that is still being written must not be mistaken for an older item.
+  await libraryWritten();
   const library = useLibrary.getState();
   const plan = planMerge(library, incoming);
   const designs = [...plan.designs];
