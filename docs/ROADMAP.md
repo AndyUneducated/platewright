@@ -57,3 +57,9 @@ Started 2026-12-28. Same three measures. The aim is to close what Phase 2 left o
 
 - **M18 Plates seen, now made.** The candidates listed at the end of Phase 3, each made only after a picture or official drawing was opened.
 - **M19 Faithful from documents.** Tier 1 `likeness` templates are raised to `faithful` only when the plate size comes from a regulation, standard or dimensioned official drawing opened in the session; detailed artwork that is strongly simplified keeps a plate at `likeness`.
+
+## Phase 5: North America and China in depth (2026-12-28)
+
+- **M20 Depth.** Every US state and Canadian province gets earlier issues, vehicle classes (commercial, trailer, dealer, antique, disabled, electric, government, police, temporary) and authority-issued special plates; US national plates (GSA Fleet, agencies, military, diplomatic); mainland China's special-purpose plates (fire and rescue, armed police, military, embassy and consulate, cross-border, police, historical series). No plate built on a third party's mark.
+- **M21 Corrections** found in Phase 4.
+- **M22 Faithful from documents, Tier 2**, by the Phase 4 rule, tightened: an official size document and a comparison with an official drawing or a large photograph.
