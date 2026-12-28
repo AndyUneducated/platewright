@@ -9,11 +9,10 @@
   "country": "MA",
   "category": "passenger",
   "fidelity": "faithful",
-  "verified": "2026-12-27",
   "era": "2026-present",
   "serial": {
-    "pattern": "",
-    "sample": "12345 B ب 26",
+    "pattern": "NNNNN L NN",
+    "sample": "12345 B 26",
     "hint": {
       "en": "1 to 5 digits | series letter | prefecture code",
       "zh": "1 至 5 位数字 | 系列字母 | 省份代码"
@@ -30,21 +29,13 @@
       },
       {
         "layer": "letter",
-        "pattern": "",
+        "pattern": "L",
         "sample": "B",
         "label": {
-          "en": "Letters",
+          "en": "Letter",
           "zh": "字母"
-        }
-      },
-      {
-        "layer": "letter-ar",
-        "pattern": "",
-        "sample": "ب",
-        "label": {
-          "en": "Arabic letters",
-          "zh": "阿拉伯文字母"
-        }
+        },
+        "letters": "ABDEHTY"
       },
       {
         "layer": "region",
@@ -54,6 +45,35 @@
           "en": "Region",
           "zh": "地区代码"
         }
+      },
+      {
+        "layer": "letter-ar",
+        "pattern": "",
+        "sample": "ب",
+        "label": {
+          "en": "Arabic letter",
+          "zh": "阿拉伯文字母"
+        },
+        "mirror": {
+          "of": "letter",
+          "letters": {
+            "A": "أ",
+            "B": "ب",
+            "C": "ص",
+            "D": "د",
+            "E": "و",
+            "F": "ف",
+            "H": "هـ",
+            "K": "ك",
+            "L": "ل",
+            "M": "م",
+            "N": "ن",
+            "R": "ر",
+            "S": "س",
+            "T": "ط",
+            "Y": "ي"
+          }
+        }
       }
     ]
   },
@@ -61,7 +81,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
     "https://www.matriculasdelmundo.com/en/morocco.html"
   ],
-  "notes": "Design required since 3 August 2026 by Decision 640.26: 520 x 110 mm with MA (46 x 40 mm), the serial number, the Arabic letter above its Latin equivalent and the code of the prefecture (26 is Marrakech). Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
+  "notes": "Design required since 3 August 2026 by Decision 640.26: 520 x 110 mm with MA (46 x 40 mm), the serial number, the Arabic letter above its Latin equivalent and the code of the prefecture (26 is Marrakech). Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering. The Arabic letter follows the Latin one by the official table of 15 pairs; Random uses the seven letters that have been reached (A B D H E T Y).",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,

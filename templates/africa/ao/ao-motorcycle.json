@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ao-motorcycle",
+  "names": {
+    "en": "Angola · Motorcycle up to 50 cc",
+    "zh": "安哥拉 · 50 毫升以下摩托车"
+  },
+  "country": "AO",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "V\\NA NN NN￼NN",
+    "sample": "VNA 01 12￼34",
+    "hint": {
+      "en": "Municipality code + series number above 4 digits; VNA is Viana",
+      "zh": "上行市镇代码 + 系列号，下行 4 位数字；VNA 为维亚纳"
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "V\\NA NN",
+        "sample": "VNA 01",
+        "label": {
+          "en": "Municipality and series",
+          "zh": "市镇和系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NN",
+        "sample": "12￼34",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://angolex.com/paginas/decreto-presidencial/regulamento-de-atribuicao-de-matricula-do-numero-e-da-chapa-de-matricula.html",
+    "https://francoplaque.fr/af/426-pan",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Angola"
+  ],
+  "notes": "Model 5 of the regulation of 2016 (Presidential Decree 202/16): black on yellow, municipality code and series above the registration number, for motorcycles below 50 cc registered by the municipalities. The layout follows the technical drawing of a prototype; the text of the regulation gives the colours and the format, but its drawings and dimensions could not be opened. 170 x 138 mm is estimated from the proportions of the drawing. Larger motorcycles have a white plate (model 4) of which no picture was found. The security strip is plain grey. Barlow Semi Condensed with a stroke stands in for the dies.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 138,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 138,
+        "fill": "#F7D417"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 162,
+        "height": 130,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "strip",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 17,
+        "y": 9,
+        "width": 12,
+        "height": 60,
+        "fill": "#C9CDD0"
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 25,
+        "width": 110,
+        "size": 34,
+        "text": "VNA 01",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "wordSpacing": -5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 79,
+        "width": 102,
+        "size": 34,
+        "text": "12￼34",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "inline": {
+          "asset": "square",
+          "width": 6,
+          "height": 6,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
+      }
+    ]
+  }
+}

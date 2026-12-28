@@ -14,16 +14,18 @@
     "pattern": "LL NNNN",
     "sample": "BT 1234",
     "hint": {
-      "en": "2 letters + 4 digits; the first letter is the region",
-      "zh": "2 位字母 + 4 位数字；第一位字母代表地区"
+      "en": "2 or 3 letters + up to 4 digits; the first letter is the region",
+      "zh": "2 至 3 位字母 + 最多 4 位数字；首字母代表地区"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Malawi",
     "https://www.matriculasdelmundo.com/en/malawi.html",
-    "https://www.matriculasdelmundo.com/en/africa.php"
+    "https://www.matriculasdelmundo.com/en/africa.php",
+    "https://francoplaque.fr/af/423-mw"
   ],
-  "notes": "Flag, MALAWI and a hologram left of a thin vertical line. The hologram is a plain grey seal, and 520 x 110 mm is assumed. Share Tech with a stroke stands in for the FE-Schrift dies. The layout follows a drawing at matriculasdelmundo.com.",
+  "notes": "Flag, MALAWI, a small round standards mark and a square hologram left of a thin vertical line, checked against photographs of MC 108 and MHG 5507. The marks are simplified. The size is not published: 520 x 110 mm is assumed; the photograph of the long plate, taken in a frame, looks a little higher. Share Tech with a stroke stands in for the dies.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -40,7 +42,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#F7D417"
+        "fill": "#F2D022"
       },
       {
         "id": "border",
@@ -78,7 +80,7 @@
         "type": "text",
         "visible": true,
         "x": 10,
-        "y": 47,
+        "y": 46,
         "width": 50,
         "size": 8.5,
         "text": "MALAWI",
@@ -88,21 +90,32 @@
         "fill": "#111111"
       },
       {
-        "id": "hologram",
+        "id": "standards-mark",
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 25,
-        "y": 66,
-        "width": 20,
-        "height": 20.0,
+        "x": 28,
+        "y": 60,
+        "width": 14,
+        "height": 14,
         "viewBox": [
           0,
           0,
           20,
           20
         ],
-        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9.4\" fill=\"#D3D8DD\" stroke=\"#A4ADB5\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"6\" fill=\"none\" stroke=\"#F2F4F6\" stroke-width=\"1.2\"/><path d=\"M4 13 L13 4 M7 16 L16 7\" stroke=\"#EEF1F4\" stroke-width=\"1\"/>"
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"8.2\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3\"/><rect x=\"4\" y=\"8\" width=\"12\" height=\"4\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 26,
+        "y": 79,
+        "width": 18,
+        "height": 18,
+        "fill": "#D9DDDF"
       },
       {
         "id": "divider",

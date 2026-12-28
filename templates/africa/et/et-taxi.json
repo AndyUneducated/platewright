@@ -11,38 +11,20 @@
   "fidelity": "likeness",
   "era": "2002-2026",
   "serial": {
-    "pattern": "",
-    "sample": "1 አአ 12345 AA",
+    "pattern": "1 NNNNN AA",
+    "sample": "1 12345 AA",
     "hint": {
-      "en": "Class number + 5 digits; the region stands beside them in both scripts",
-      "zh": "类别数字 + 5 位数字；两侧以两种文字标注地区"
+      "en": "Class number + 5 digits + region in both scripts",
+      "zh": "类别数字 + 5 位数字 + 两种文字的地区代码"
     },
     "segments": [
       {
         "layer": "type",
-        "pattern": "",
+        "pattern": "1",
         "sample": "1",
         "label": {
           "en": "Class",
           "zh": "类别"
-        }
-      },
-      {
-        "layer": "region-geez-1",
-        "pattern": "",
-        "sample": "አ",
-        "label": {
-          "en": "Region (Ge’ez) 1",
-          "zh": "地区（吉兹字母）1"
-        }
-      },
-      {
-        "layer": "region-geez-2",
-        "pattern": "",
-        "sample": "አ",
-        "label": {
-          "en": "Region (Ge’ez) 2",
-          "zh": "地区（吉兹字母）2"
         }
       },
       {
@@ -71,20 +53,57 @@
           "en": "Region 2",
           "zh": "地区 2"
         }
+      },
+      {
+        "layer": "region-geez-1",
+        "pattern": "",
+        "sample": "አ",
+        "label": {
+          "en": "Region (Ge’ez) 1",
+          "zh": "地区（吉兹字母）1"
+        },
+        "mirror": {
+          "of": "region-1",
+          "letters": {
+            "A": "አ",
+            "E": "ኢ",
+            "O": "ኦ"
+          }
+        }
+      },
+      {
+        "layer": "region-geez-2",
+        "pattern": "",
+        "sample": "አ",
+        "label": {
+          "en": "Region (Ge’ez) 2",
+          "zh": "地区（吉兹字母）2"
+        },
+        "mirror": {
+          "of": "region-2",
+          "letters": {
+            "A": "አ",
+            "M": "ማ",
+            "R": "ሮ",
+            "T": "ት"
+          }
+        }
       }
     ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ethiopia",
     "https://www.matriculasdelmundo.com/en/ethiopia.html",
-    "https://commons.wikimedia.org/wiki/File:Plaque_d'immatriculation_ethiopie_taxi.png"
+    "https://commons.wikimedia.org/wiki/File:Plaque_d'immatriculation_ethiopie_taxi.png",
+    "https://francoplaque.fr/af/410-eth"
   ],
-  "notes": "Red on white with the code 1 for taxis, after a photograph from Addis Ababa (AA, አአ). Noto Sans Ethiopic stands in for the Ge’ez letters. The size is not published in the sources; 440 x 120 mm is estimated from pictures. The code pattern is decorative. Gidole with a stroke stands in for the lettering.",
+  "notes": "Red on white with the code 1 for taxis and AA for Addis Ababa, checked against straight-on photographs. The region also stands in Ge’ez, one letter above the other, and follows the Latin letters: AA (አአ), AM (አማ), OR (ኦሮ) and ET (ኢት) are documented on photographs; other codes have to be typed in both scripts. The size is not published: 460 x 115 mm is estimated from the proportions of the photographs (about 4 to 1). The security label is decorative. Gidole with a stroke stands in for the lettering and Noto Sans Ethiopic for the Ge’ez letters.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 440,
-      "height": 120,
-      "cornerRadius": 10
+      "width": 460,
+      "height": 115,
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -94,8 +113,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 440,
-        "height": 120,
+        "width": 460,
+        "height": 115,
         "fill": "#FFFFFF"
       },
       {
@@ -103,136 +122,144 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 432,
-        "height": 112,
-        "radius": 9,
-        "stroke": "#C22F35",
-        "strokeWidth": 3.2
+        "x": 3.5,
+        "y": 3.5,
+        "width": 453,
+        "height": 108,
+        "radius": 7,
+        "stroke": "#D0261F",
+        "strokeWidth": 3
       },
       {
         "id": "ring",
         "role": "serial-2",
         "type": "ellipse",
         "visible": true,
-        "x": 14,
-        "y": 40,
-        "width": 40,
-        "height": 40,
-        "stroke": "#C22F35",
-        "strokeWidth": 2.6
+        "x": 28,
+        "y": 36,
+        "width": 43,
+        "height": 43,
+        "stroke": "#D0261F",
+        "strokeWidth": 4.4
       },
       {
         "id": "type",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 49,
-        "width": 32,
-        "size": 22,
+        "x": 36,
+        "y": 47,
+        "width": 27,
+        "size": 21,
         "text": "1",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#C22F35"
+        "fill": "#D0261F"
       },
       {
         "id": "qr",
         "role": "sticker",
         "type": "svg",
         "visible": true,
-        "x": 112,
-        "y": 50,
-        "width": 20,
-        "height": 20.0,
+        "x": 137,
+        "y": 48,
+        "width": 19,
+        "height": 19,
         "viewBox": [
           0,
           0,
           15,
           15
         ],
-        "markup": "<path d=\"M5 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1z\" fill=\"#C22F35\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#C22F35\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#C22F35\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#C22F35\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#C22F35\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#C22F35\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#C22F35\"/>"
+        "markup": "<path d=\"M5 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1z\" fill=\"#8E9499\"/><rect x=\"0.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#8E9499\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#8E9499\"/><rect x=\"11.4\" y=\"0.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#8E9499\" stroke-width=\"0.8\"/><rect x=\"12.4\" y=\"1.4\" width=\"1.2\" height=\"1.2\" fill=\"#8E9499\"/><rect x=\"0.4\" y=\"11.4\" width=\"3.2\" height=\"3.2\" fill=\"none\" stroke=\"#8E9499\" stroke-width=\"0.8\"/><rect x=\"1.4\" y=\"12.4\" width=\"1.2\" height=\"1.2\" fill=\"#8E9499\"/>"
       },
       {
         "id": "region-geez-1",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 66,
-        "y": 22,
+        "x": 80,
+        "y": 17,
         "width": 40,
-        "size": 30,
+        "size": 33,
         "text": "አ",
         "font": "noto-sans-ethiopic",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#C22F35"
+        "fill": "#D0261F",
+        "stroke": "#D0261F",
+        "strokeWidth": 2.6
       },
       {
         "id": "region-geez-2",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 66,
-        "y": 68,
+        "x": 80,
+        "y": 64,
         "width": 40,
-        "size": 30,
+        "size": 33,
         "text": "አ",
         "font": "noto-sans-ethiopic",
         "align": "middle",
         "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#C22F35"
+        "fill": "#D0261F",
+        "stroke": "#D0261F",
+        "strokeWidth": 2.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 140,
-        "y": 21.6,
-        "width": 236,
-        "size": 76.8,
+        "x": 164,
+        "y": 20,
+        "width": 234,
+        "size": 75,
         "text": "12345",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 3,
         "fit": "squeeze",
-        "fill": "#C22F35",
-        "stroke": "#C22F35",
-        "strokeWidth": 3.2
+        "fill": "#D0261F",
+        "stroke": "#D0261F",
+        "strokeWidth": 5
       },
       {
         "id": "region-1",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 382,
-        "y": 16,
-        "width": 44,
-        "size": 40,
+        "x": 402,
+        "y": 14,
+        "width": 30,
+        "size": 37,
         "text": "A",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#C22F35"
+        "fill": "#D0261F",
+        "stroke": "#D0261F",
+        "strokeWidth": 2
       },
       {
         "id": "region-2",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 382,
-        "y": 64,
-        "width": 44,
-        "size": 40,
+        "x": 402,
+        "y": 63,
+        "width": 30,
+        "size": 37,
         "text": "A",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#C22F35"
+        "fill": "#D0261F",
+        "stroke": "#D0261F",
+        "strokeWidth": 2
       }
     ]
   }

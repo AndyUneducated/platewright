@@ -11,11 +11,11 @@
   "fidelity": "likeness",
   "era": "2011-present",
   "serial": {
-    "pattern": "NNN CD NN",
-    "sample": "122 CD 34",
+    "pattern": "NN CD NN",
+    "sample": "46 CD 12",
     "hint": {
-      "en": "Country code + CD + number; 122 is Spain",
-      "zh": "国家代码 + CD + 号码；122 为西班牙"
+      "en": "2- or 3-digit country code + CD + 2 digits",
+      "zh": "2 至 3 位国家代码 + CD + 2 位数字"
     }
   },
   "sources": [
@@ -23,9 +23,11 @@
     "https://www.matriculasdelmundo.com/en/nigeria.html",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nigeria)",
     "https://nigerianfinder.com/types-of-plate-numbers-in-nigeria",
-    "https://www.zikoko.com/citizen/different-types-of-nigerian-plate-numbers/"
+    "https://www.zikoko.com/citizen/different-types-of-nigerian-plate-numbers/",
+    "https://francoplaque.fr/af/425-ngr"
   ],
-  "notes": "White on purple with CORPS DIPLOMATIQUE instead of the state name, as described by Wikipedia and nigerianfinder.com; German Wikipedia describes a red plate. No photograph was found, so the layout and the shade are assumed and the background drawing is left out. Consular vehicles carry CORPS CONSULAIRE. 300 x 152 mm according to Wikipedia. Barlow Condensed stands in for the plate dies.",
+  "notes": "White on purple with CORPS DIPLOMATIQUE in black instead of the state name, over the green map and landscape of the ordinary plates, checked against photographs of 55 CD 07 and 98 CD 16; the purple varies from dark violet to pink. Consular vehicles carry CORPS CONSULAIRE and CC on brown. 300 x 152 mm according to Wikipedia. The map and landscape are simplified original drawings. Barlow Condensed stands in for the plate dies.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 300,
@@ -42,7 +44,41 @@
         "y": 0,
         "width": 300,
         "height": 152,
-        "fill": "#6A2C91"
+        "fill": "#A848A8"
+      },
+      {
+        "id": "map",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 84,
+        "y": 18,
+        "width": 140,
+        "height": 114.0,
+        "viewBox": [
+          0,
+          0,
+          140,
+          114
+        ],
+        "markup": "<path d=\"M2.8 87.9 L3.9 58.1 L13.0 36.4 L13.0 27.2 L18.6 6.6 L34.4 2.0 L60.4 8.9 L107.8 11.2 L125.9 4.3 L132.7 19.2 L137.2 29.5 L123.6 45.5 L110.1 70.8 L97.7 85.6 L76.2 86.8 L68.3 107.4 L40.1 112.0 L28.8 93.7 Z\" fill=\"#BDEBD3\" stroke=\"#7CC9A2\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "ground",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 118,
+        "width": 300,
+        "height": 34.0,
+        "viewBox": [
+          0,
+          0,
+          300,
+          34
+        ],
+        "markup": "<path d=\"M0 19 L18 13 L34 17 L52 7 L70 5 L84 15 L110 16 L150 17 L190 16 L202 16 L202 9 Q190 8 196 4 Q210 0 224 4 Q230 8 212 9 L212 16 L236 15 L262 9 L286 15 L300 13 V34 H0 Z\" fill=\"#1E7B45\"/>"
       },
       {
         "id": "border",
@@ -54,8 +90,8 @@
         "width": 294,
         "height": 146,
         "radius": 8,
-        "stroke": "#FFFFFF",
-        "strokeWidth": 1.2
+        "stroke": "#F3E6D0",
+        "strokeWidth": 2
       },
       {
         "id": "flag",
@@ -80,15 +116,15 @@
         "type": "text",
         "visible": true,
         "x": 60,
-        "y": 16,
-        "width": 228,
-        "size": 12,
+        "y": 11,
+        "width": 180,
+        "size": 11.5,
         "text": "CORPS DIPLOMATIQUE",
         "font": "alfa-slab-one",
         "align": "middle",
         "letterSpacing": 1.2,
         "fit": "squeeze",
-        "fill": "#FFFFFF",
+        "fill": "#111111",
         "scaleX": 1.15
       },
       {
@@ -96,16 +132,16 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 10,
-        "y": 46,
-        "width": 280,
-        "size": 66,
-        "text": "122 CD 34",
+        "x": 30,
+        "y": 47,
+        "width": 240,
+        "size": 62,
+        "text": "46 CD 12",
         "font": "barlow-condensed",
         "align": "middle",
         "letterSpacing": 3,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#F6F1E6"
       },
       {
         "id": "federal",
@@ -121,7 +157,7 @@
         "align": "middle",
         "letterSpacing": 0.8,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#10261A"
       }
     ]
   }

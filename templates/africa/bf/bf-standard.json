@@ -11,17 +11,17 @@
   "fidelity": "likeness",
   "era": "2019-present",
   "serial": {
-    "pattern": "NNNN L N NN",
-    "sample": "1234 A 1 03",
+    "pattern": "NNNN D N NN",
+    "sample": "1234 D 1 03",
     "hint": {
-      "en": "4 digits + series letter; the small digit and the region code are separate fields",
-      "zh": "4 位数字 + 系列字母；小号数字和地区代码是单独的文字"
+      "en": "4 digits + D (private) with a small series digit + 2-digit region code",
+      "zh": "4 位数字 + D（私家车）及小号系列数字 + 2 位地区代码"
     },
     "segments": [
       {
         "layer": "serial",
-        "pattern": "NNNN L",
-        "sample": "1234 A",
+        "pattern": "NNNN D",
+        "sample": "1234 D",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -51,9 +51,11 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Burkina_Faso",
     "https://www.matriculasdelmundo.com/en/burkina-faso.html",
     "https://www.matriculasdelmundo.com/en/africa.php",
-    "https://www.sidwaya.info/modernisation-des-titres-de-transport/"
+    "https://www.sidwaya.info/modernisation-des-titres-de-transport/",
+    "https://francoplaque.fr/af/397-bf"
   ],
-  "notes": "Layout used since July 2019: yellow plate with the map and BF on the left, a four-digit number, a letter with a series digit, the two-digit region code and a QR code. The newspaper Sidwaya reports the colours and these elements from the ministry; no photograph of the arrangement could be opened. Yellow is for private vehicles; public transport is white on blue. The size is assumed to be the usual 520 x 110 mm. The map is a simplified original outline and the code pattern is decorative, not a readable code. Barlow Semi Condensed stands in for the French-style dies.",
+  "notes": "Checked against a straight-on photograph of 3705 D1 03 and the ministry samples: map and BF on the left, four digits, the class letter with a small series digit, the region code and a white security label with a code. D stands for private vehicles; other classes use other letters and colours. The size is not published: 520 x 110 mm fits the proportions of the photograph. The map is a simplified original outline and the code pattern is decorative. Barlow Semi Condensed stands in for the dies.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -70,7 +72,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#F7D417"
+        "fill": "#EFDC28"
       },
       {
         "id": "border",
@@ -90,10 +92,10 @@
         "role": "band-left",
         "type": "svg",
         "visible": true,
-        "x": 10,
-        "y": 15,
-        "width": 44,
-        "height": 32.0,
+        "x": 16,
+        "y": 18,
+        "width": 38.5,
+        "height": 28,
         "viewBox": [
           0,
           0,
@@ -107,8 +109,8 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 10,
-        "y": 62,
+        "x": 14,
+        "y": 68,
         "width": 44,
         "size": 20,
         "text": "BF",
@@ -123,10 +125,10 @@
         "type": "text",
         "visible": true,
         "x": 62,
-        "y": 18,
+        "y": 19,
         "width": 270,
-        "size": 75,
-        "text": "1234 A",
+        "size": 72,
+        "text": "1234 D",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "letterSpacing": 2,
@@ -138,10 +140,10 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 334,
+        "x": 333,
         "y": 57,
         "width": 26,
-        "size": 36,
+        "size": 34,
         "text": "1",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -154,10 +156,10 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 376,
-        "y": 18,
+        "x": 374,
+        "y": 19,
         "width": 92,
-        "size": 75,
+        "size": 72,
         "text": "03",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -166,14 +168,26 @@
         "fill": "#111111"
       },
       {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 471,
+        "y": 12,
+        "width": 36,
+        "height": 36,
+        "radius": 1,
+        "fill": "#EDEFEA"
+      },
+      {
         "id": "qr",
         "role": "sticker",
         "type": "svg",
         "visible": true,
-        "x": 476,
-        "y": 14,
-        "width": 26,
-        "height": 26.0,
+        "x": 474,
+        "y": 15,
+        "width": 15,
+        "height": 15,
         "viewBox": [
           0,
           0,

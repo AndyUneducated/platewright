@@ -11,8 +11,8 @@
   "fidelity": "likeness",
   "era": "2026-present",
   "serial": {
-    "pattern": "",
-    "sample": "12345 B ب 26",
+    "pattern": "NNNNN L NN",
+    "sample": "12345 B 26",
     "hint": {
       "en": "MA and digits above the letter and prefecture code",
       "zh": "上排 MA 和数字，下排字母和省份代码"
@@ -29,21 +29,13 @@
       },
       {
         "layer": "letter",
-        "pattern": "",
+        "pattern": "L",
         "sample": "B",
         "label": {
-          "en": "Letters",
+          "en": "Letter",
           "zh": "字母"
-        }
-      },
-      {
-        "layer": "letter-ar",
-        "pattern": "",
-        "sample": "ب",
-        "label": {
-          "en": "Arabic letters",
-          "zh": "阿拉伯文字母"
-        }
+        },
+        "letters": "ABDEHTY"
       },
       {
         "layer": "region",
@@ -53,6 +45,35 @@
           "en": "Region",
           "zh": "地区代码"
         }
+      },
+      {
+        "layer": "letter-ar",
+        "pattern": "",
+        "sample": "ب",
+        "label": {
+          "en": "Arabic letter",
+          "zh": "阿拉伯文字母"
+        },
+        "mirror": {
+          "of": "letter",
+          "letters": {
+            "A": "أ",
+            "B": "ب",
+            "C": "ص",
+            "D": "د",
+            "E": "و",
+            "F": "ف",
+            "H": "هـ",
+            "K": "ك",
+            "L": "ل",
+            "M": "م",
+            "N": "ن",
+            "R": "ر",
+            "S": "س",
+            "T": "ط",
+            "Y": "ي"
+          }
+        }
       }
     ]
   },
@@ -60,7 +81,8 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
     "https://www.matriculasdelmundo.com/en/morocco.html"
   ],
-  "notes": "Two-row version for vehicles that cannot take a long plate. The sources disagree: matriculasdelmundo.com, quoting Decision 640.26, gives 300 x 210 mm with MA and the number in the upper row, which is shown; Wikipedia gives 300 x 150 mm with the number in the lower row. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering. The letters are repeated in Arabic, so the Random button changes only the digits: change both by hand.",
+  "notes": "Two-row rear plate for vehicles that cannot take a long one. Checked against a dimensioned drawing at matriculasdelmundo.com that illustrates Decision 640.26: 300 x 210 mm, MA and the number above the letter and the prefecture code. Wikipedia gives 300 x 150 mm with the number in the lower row instead, and no photograph was found. The line between the two letters is taken from the one-line plate. Barlow Semi Condensed stands in for the French-style dies and Noto Sans Arabic for the Arabic lettering. The Arabic letter follows the Latin one by the official table of 15 pairs; Random uses the seven letters that have been reached (A B D H E T Y).",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 300,
@@ -97,10 +119,10 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 36,
-        "width": 48,
-        "size": 40,
+        "x": 16,
+        "y": 32,
+        "width": 60,
+        "size": 44,
         "text": "MA",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -109,25 +131,14 @@
         "fill": "#111111"
       },
       {
-        "id": "divider-1",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 72,
-        "y": 8,
-        "width": 2.2,
-        "height": 95,
-        "fill": "#111111"
-      },
-      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 82,
-        "y": 20,
-        "width": 204,
-        "size": 72,
+        "x": 90,
+        "y": 24,
+        "width": 194,
+        "size": 60,
         "text": "12345",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -140,9 +151,9 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
+        "x": 16,
         "y": 103,
-        "width": 294,
+        "width": 268,
         "height": 2.2,
         "fill": "#111111"
       },
@@ -151,8 +162,8 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 36,
-        "y": 113,
+        "x": 41,
+        "y": 114,
         "width": 80,
         "size": 30,
         "text": "ب",
@@ -167,10 +178,10 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
+        "x": 46,
         "y": 155,
-        "width": 146,
-        "height": 2.2,
+        "width": 70,
+        "height": 2,
         "fill": "#111111"
       },
       {
@@ -178,10 +189,10 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 36,
-        "y": 166,
+        "x": 41,
+        "y": 165,
         "width": 80,
-        "size": 32,
+        "size": 30,
         "text": "B",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -195,9 +206,9 @@
         "type": "rect",
         "visible": true,
         "x": 149,
-        "y": 104,
+        "y": 112,
         "width": 2.2,
-        "height": 103,
+        "height": 86,
         "fill": "#111111"
       },
       {
@@ -206,9 +217,9 @@
         "type": "text",
         "visible": true,
         "x": 164,
-        "y": 120,
+        "y": 124,
         "width": 120,
-        "size": 72,
+        "size": 60,
         "text": "26",
         "font": "barlow-semi-condensed",
         "align": "middle",

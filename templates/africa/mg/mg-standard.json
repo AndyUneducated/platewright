@@ -11,7 +11,7 @@
   "fidelity": "likeness",
   "serial": {
     "pattern": "NNNN LLL",
-    "sample": "1234 TAB",
+    "sample": "1234 TBA",
     "hint": {
       "en": "4 digits + 2 or 3 letters; the first letter is the province",
       "zh": "4 位数字 + 2 至 3 位字母；第一位字母代表省份"
@@ -22,9 +22,11 @@
     "https://www.matriculasdelmundo.com/en/madagascar.html",
     "https://www.matriculasdelmundo.com/en/africa.php",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Madagaskar)",
-    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_malgache"
+    "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_malgache",
+    "https://francoplaque.fr/af/435-rm"
   ],
-  "notes": "White on black, no emblem; T is Antananarivo. Size and lettering are not strictly regulated. Barlow Semi Condensed stands in for the French-style dies. White plates with black characters were tolerated until 2014.",
+  "notes": "White on black, no emblem, checked against photographs of 1700 TK and 9820 FA; T is Antananarivo. Many plates have the thin white border shown here, others none; plates with two letters are common. Size and lettering are not strictly regulated: 520 x 110 mm is assumed. Barlow Semi Condensed stands in for the French-style dies. White or yellow plates with black characters also occur.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -44,15 +46,28 @@
         "fill": "#0C0C0C"
       },
       {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513,
+        "height": 103,
+        "radius": 5,
+        "stroke": "#F2F3F4",
+        "strokeWidth": 1.8
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
         "x": 24,
-        "y": 18,
+        "y": 20,
         "width": 472,
-        "size": 75,
-        "text": "1234 TAB",
+        "size": 70,
+        "text": "1234 TBA",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "letterSpacing": 4,

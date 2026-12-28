@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "et-motorcycle",
+  "names": {
+    "en": "Ethiopia · Government motorcycle",
+    "zh": "埃塞俄比亚 · 政府摩托车"
+  },
+  "country": "ET",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2002-2026",
+  "serial": {
+    "pattern": "4 ET NNNN",
+    "sample": "4 ET 1234",
+    "hint": {
+      "en": "Class 4 (government) and region in both scripts above 4 digits",
+      "zh": "上行类别数字 4（政府）和两种文字的地区代码，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "type",
+        "pattern": "4",
+        "sample": "4",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "ET",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region-geez",
+        "pattern": "",
+        "sample": "ኢ ት",
+        "label": {
+          "en": "Region (Ge’ez)",
+          "zh": "地区（吉兹字母）"
+        },
+        "mirror": {
+          "of": "region",
+          "letters": {
+            "E": "ኢ",
+            "T": "ት"
+          },
+          "separator": " "
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/af/410-eth",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ethiopia"
+  ],
+  "notes": "Motorcycle plate of the system of 2002 to 2026, after a straight-on photograph of a government plate, ET 0049; ET (ኢት) stands for federal vehicles. A bolt covers the class number on the photograph; 4 is the number of government cars. The Ge’ez letters follow the Latin ones. The size is not published: 240 x 132 mm is estimated from the proportions of the photograph. Gidole with a stroke stands in for the lettering and Noto Sans Ethiopic for the Ge’ez letters.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 132,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 132,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 233,
+        "height": 125,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "ring",
+        "role": "serial-2",
+        "type": "ellipse",
+        "visible": true,
+        "x": 17,
+        "y": 14,
+        "width": 34,
+        "height": 34,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "type",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 23,
+        "y": 23,
+        "width": 22,
+        "size": 16,
+        "text": "4",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "region-geez",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 13,
+        "width": 88,
+        "size": 35,
+        "text": "ኢ ት",
+        "font": "noto-sans-ethiopic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 13,
+        "width": 74,
+        "size": 35,
+        "text": "ET",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 53,
+        "width": 19,
+        "height": 19,
+        "radius": 1,
+        "fill": "#C5C9CC"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 70,
+        "width": 152,
+        "size": 45,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 7,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.4
+      }
+    ]
+  }
+}
