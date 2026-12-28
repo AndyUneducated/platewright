@@ -23,10 +23,11 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)",
     "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
+    "https://www.retsinformation.dk/api/pdf/250259"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The size, 504 x 120 mm, is the one named in the overview of European plates; Danish Wikipedia calls a typical plate 502 x 120 mm. Character height, spacing and band are measured from photographs and published pictures. White on blue. The digits always begin with 76 or 77. New plates also have the Euro band; the form without it is shown. The shades are estimates.",
-  "verified": "2026-12-27",
+  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The size, 504 x 120 mm, is the one named in the overview of European plates; Danish Wikipedia calls a typical plate 502 x 120 mm. Character height, spacing and band are measured from photographs and published pictures. White on blue. The digits always begin with 76 or 77. The registration order (BEK 663 of 2025, sections 68 and 76) says that diplomatic plates have a blue ground and are now made only with the EU symbol, so the band is drawn, placed as on the ordinary plate; older plates have none. The order gives no plate size. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 504,
@@ -46,6 +47,54 @@
         "fill": "#1F6FB8"
       },
       {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 43,
+        "height": 112,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 15,
+        "width": 35,
+        "height": 35,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 72,
+        "width": 39,
+        "size": 20,
+        "text": "DK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 47,
+        "y": 4,
+        "width": 9,
+        "height": 112,
+        "fill": "#D5DADF"
+      },
+      {
         "id": "border",
         "role": "border",
         "type": "rect",
@@ -63,16 +112,16 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
+        "x": 60,
         "y": 23,
-        "width": 468,
+        "width": 434,
         "size": 74,
         "scaleX": 0.93,
         "text": "AS 76 843",
         "font": "barlow-semi-condensed",
         "align": "middle",
-        "letterSpacing": 3.56,
-        "wordSpacing": -7.23,
+        "letterSpacing": 1.56,
+        "wordSpacing": -5.23,
         "fit": "squeeze",
         "fill": "#FFFFFF"
       }

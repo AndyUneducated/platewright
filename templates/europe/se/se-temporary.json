@@ -8,7 +8,7 @@
   },
   "country": "SE",
   "category": "temporary",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "serial": {
     "pattern": "LLL NNL",
     "sample": "BKC 48D",
@@ -21,10 +21,12 @@
   "sources": [
     "https://www.transportstyrelsen.se/TSFS/TSFS%202015_63k.pdf",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Sweden",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Schweden)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Schweden)",
+    "https://www.transportstyrelsen.se/sv/vagtrafik/fordon/aga-kopa-eller-salja-fordon/registreringsskyltar/bilder-och-matt-pa-registreringsskyltar/",
+    "https://www.licenseplatemania.com/landenpaginas/zweden.htm"
   ],
-  "notes": "Gidole with a stroke stands in for the Swedish plate lettering. The plate size, the colours, the black edge and the layout of the number follow regulation TSFS 2015:63; the characters are 72 mm high here, measured from photographs, because the regulation gives no height. White on red for temporary registration, with day, month and year of expiry at the right. Neither the place nor the size of this date could be checked. The manufacturer code and the vehicle number printed on new plates are left out. The shades are estimates.",
-  "verified": "2026-12-27",
+  "notes": "Gidole with a stroke stands in for the Swedish plate lettering. The size of 520 x 110 mm, white on red and the date of expiry by day, month and year follow regulation TSFS 2015:63. Its layout, day above month at the left and the year at the right with a line on each side of the number, the white edge and characters 76 mm high follow a straight-on photograph and the Transport Agency's picture. A letter B below the year marks vehicles used under section 20 of the registration act and is not drawn. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -44,69 +46,110 @@
         "fill": "#CF2030"
       },
       {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513,
+        "height": 103,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "divider-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 67,
+        "y": 15,
+        "width": 3,
+        "height": 80,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "divider-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 438,
+        "y": 15,
+        "width": 3,
+        "height": 80,
+        "fill": "#FFFFFF"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 19.5,
-        "width": 462,
-        "size": 70.97,
-        "scaleX": 1.04,
+        "x": 74,
+        "y": 18.5,
+        "width": 360,
+        "size": 73,
+        "scaleX": 0.95,
         "text": "BKC 48D",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -1,
+        "letterSpacing": 4,
         "wordSpacing": 0.28,
         "fit": "squeeze",
         "fill": "#FFFFFF",
         "stroke": "#FFFFFF",
-        "strokeWidth": 1.03
+        "strokeWidth": 3
       },
       {
         "id": "valid-day",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 478,
-        "y": 14,
-        "width": 34,
-        "size": 17,
+        "x": 16,
+        "y": 17,
+        "width": 46,
+        "size": 26,
         "text": "31",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "strokeWidth": 2,
+        "stroke": "#FFFFFF"
       },
       {
         "id": "valid-month",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 478,
-        "y": 46,
-        "width": 34,
-        "size": 17,
+        "x": 16,
+        "y": 67,
+        "width": 46,
+        "size": 26,
         "text": "12",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "strokeWidth": 2,
+        "stroke": "#FFFFFF"
       },
       {
         "id": "valid-year",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 478,
-        "y": 78,
-        "width": 34,
-        "size": 17,
-        "text": "27",
+        "x": 445,
+        "y": 17,
+        "width": 56,
+        "size": 20,
+        "text": "2027",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "strokeWidth": 1.8,
+        "stroke": "#FFFFFF"
       }
     ]
   }
