@@ -1,0 +1,235 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-il-antique",
+  "names": {
+    "en": "Illinois · Antique vehicle",
+    "zh": "伊利诺伊州 · 古董车"
+  },
+  "country": "US",
+  "subdivision": "US-IL",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNN NNN\\A\\V",
+    "sample": "247 618AV",
+    "hint": {
+      "en": "Up to 6 digits, stacked AV",
+      "zh": "至多 6 位数字，末尾为竖排 AV"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN NNN",
+        "sample": "247 618"
+      },
+      {
+        "layer": "class-1",
+        "pattern": "\\A",
+        "sample": "A"
+      },
+      {
+        "layer": "class-2",
+        "pattern": "\\V",
+        "sample": "V"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ILXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Illinois",
+    "https://www.licenseplates.cc/IL",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. Valid for five years at a time; the letters AV stand one above the other after the number. The photograph shows a personalised plate, the format comes from the other pages. Cinzel stands in for the state name and slogan, Barlow Condensed for the serial dies. The pale state shape is an original drawing. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#D9B99A"
+      },
+      {
+        "id": "state-shape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M137 32H190L193 42V92L188 104L190 116L180 128L176 143L166 146L158 134L146 122L140 110L132 104L124 88L113 78L114 64L124 56L126 46L134 40Z\" fill=\"#CBD6CD\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 299.8,
+        "height": 147.4,
+        "radius": 9.5,
+        "stroke": "#D5E2DC",
+        "strokeWidth": 5
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 81.79,
+        "y": 10.56,
+        "width": 144,
+        "size": 20.12,
+        "text": "ILLINOIS",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2624",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8.8,
+        "y": 49.29,
+        "width": 254.07,
+        "size": 69.41,
+        "text": "247 618",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15130F",
+        "letterSpacing": 1.39,
+        "wordSpacing": 8.55,
+        "scaleX": 0.89
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 264.33,
+        "y": 46.27,
+        "width": 29.65,
+        "size": 34.15,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15130F"
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 264.33,
+        "y": 86.57,
+        "width": 29.65,
+        "size": 34.15,
+        "text": "V",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15130F"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78.86,
+        "y": 132.28,
+        "width": 146.32,
+        "size": 11.07,
+        "text": "LAND OF LINCOLN",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2624",
+        "letterSpacing": 0.22,
+        "scaleX": 0.89
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 251.04,
+        "y": 14.08,
+        "width": 41.43,
+        "height": 27.16,
+        "radius": 1.2,
+        "fill": "#E3C8AB",
+        "stroke": "#C4A585",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

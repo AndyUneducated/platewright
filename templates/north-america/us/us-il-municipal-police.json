@@ -1,0 +1,271 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-il-municipal-police",
+  "names": {
+    "en": "Illinois · Municipal police",
+    "zh": "伊利诺伊州 · 市镇警察"
+  },
+  "country": "US",
+  "subdivision": "US-IL",
+  "category": "police",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\M\\PNN NNN",
+    "sample": "MP28 416",
+    "hint": {
+      "en": "Stacked MP + up to 5 digits",
+      "zh": "竖排 MP + 至多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class-1",
+        "pattern": "\\M",
+        "sample": "M"
+      },
+      {
+        "layer": "class-2",
+        "pattern": "\\P",
+        "sample": "P"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN NNN",
+        "sample": "28 416"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ILXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Illinois",
+    "https://www.licenseplates.cc/IL",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. For police vehicles of towns and cities. The photograph shows a four-digit number; the present numbers have five digits. The small P marks a permanent plate. Barlow Condensed stands in for the serial dies, Source Serif and Barlow for the legends. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F4F4F8"
+            },
+            {
+              "offset": 0.72,
+              "color": "#EDEFF6"
+            },
+            {
+              "offset": 0.9,
+              "color": "#3E5BA6"
+            },
+            {
+              "offset": 1,
+              "color": "#2C4892"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.3,
+        "y": 1.3,
+        "width": 302.2,
+        "height": 149.8,
+        "radius": 10.7,
+        "stroke": "#F4F4F8",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 299.2,
+        "height": 146.8,
+        "radius": 9,
+        "stroke": "#1E2C63",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "permanent",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 26.98,
+        "y": 11.68,
+        "width": 11.99,
+        "size": 13.72,
+        "text": "P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24337A",
+        "scaleX": 0.78
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20.98,
+        "y": 40.64,
+        "width": 29.98,
+        "size": 35.42,
+        "text": "M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24337A"
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20.98,
+        "y": 82.44,
+        "width": 29.98,
+        "size": 35.42,
+        "text": "P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24337A"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80.44,
+        "y": 11.48,
+        "width": 145.6,
+        "size": 18.2,
+        "text": "ILLINOIS",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24337A",
+        "stroke": "#24337A",
+        "strokeWidth": 0.6,
+        "letterSpacing": 1.29
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 114.92,
+        "y": 32.51,
+        "width": 78.55,
+        "size": 7.11,
+        "text": "Land of Lincoln",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#24337A",
+        "letterSpacing": 0.59
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 80.94,
+        "y": 48.77,
+        "width": 204.28,
+        "size": 70.1,
+        "text": "28 416",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2550",
+        "letterSpacing": 1.4,
+        "wordSpacing": 7.57,
+        "scaleX": 0.82
+      },
+      {
+        "id": "caption",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 69.95,
+        "y": 130.05,
+        "width": 167.24,
+        "size": 12.7,
+        "text": "MUNICIPAL POLICE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.34
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

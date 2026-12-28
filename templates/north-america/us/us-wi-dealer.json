@@ -1,0 +1,281 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wi-dealer",
+  "names": {
+    "en": "Wisconsin · Dealer (2005)",
+    "zh": "威斯康星州 · 经销商（2005 年）"
+  },
+  "country": "US",
+  "subdivision": "US-WI",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\M\\VNNN L",
+    "sample": "MV284 B",
+    "hint": {
+      "en": "Stacked MV + dealer number + 1 letter",
+      "zh": "竖排 MV + 经销商编号 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "class-1",
+        "pattern": "\\M",
+        "sample": "M"
+      },
+      {
+        "layer": "class-2",
+        "pattern": "\\V",
+        "sample": "V"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "284"
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "B"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_WIXX.html",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. MV stands for motor vehicle. The year is that of the sticker on the photograph; the dates of the series and the longest dealer number were not found. Barlow Condensed stands in for the serial dies and Overpass for the legends. Not marked as verified, and a likeness, because the serial format could not be checked against a second source.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#E2BC4C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9,
+        "stroke": "#C9A238",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 73.53,
+        "y": 13.03,
+        "width": 156.11,
+        "size": 17.04,
+        "text": "WISCONSIN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6A48",
+        "letterSpacing": 1.34
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.28,
+        "y": 39.6,
+        "width": 35.62,
+        "size": 35.55,
+        "text": "M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6A48",
+        "scaleX": 1.1
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.28,
+        "y": 82.26,
+        "width": 35.62,
+        "size": 35.55,
+        "text": "V",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6A48",
+        "scaleX": 1.1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 93.29,
+        "y": 44.62,
+        "width": 110.73,
+        "size": 70.69,
+        "text": "284",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6A48",
+        "letterSpacing": 1.41,
+        "scaleX": 0.71
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 239.05,
+        "y": 44.62,
+        "width": 36.16,
+        "size": 69.18,
+        "text": "B",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6A48",
+        "scaleX": 0.95
+      },
+      {
+        "id": "caption",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 101.69,
+        "y": 126.33,
+        "width": 96.8,
+        "size": 16.04,
+        "text": "DEALER",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F6A48",
+        "letterSpacing": 0.32,
+        "scaleX": 0.92
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 9.88,
+        "y": 120.82,
+        "width": 42.48,
+        "height": 25.07,
+        "radius": 1.2,
+        "fill": "#F4F2EC",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 11.38,
+        "y": 123.95,
+        "width": 39.48,
+        "size": 18.8,
+        "text": "JUL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 249.97,
+        "y": 122.82,
+        "width": 46.44,
+        "height": 23.56,
+        "radius": 1.2,
+        "fill": "#3FC0A2",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 251.47,
+        "y": 127.3,
+        "width": 43.44,
+        "size": 14.61,
+        "text": "05",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

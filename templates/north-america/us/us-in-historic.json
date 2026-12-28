@@ -1,0 +1,265 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-in-historic",
+  "names": {
+    "en": "Indiana · Historic vehicle",
+    "zh": "印第安纳州 · 历史车辆"
+  },
+  "country": "US",
+  "subdivision": "US-IN",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\A\\NNNNL",
+    "sample": "AN482K",
+    "hint": {
+      "en": "AN + 3 digits + 1 letter",
+      "zh": "AN + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_INXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indiana",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. For vehicles at least 25 years old. The state seal is an original, simplified drawing of its theme: a woodsman, a buffalo and the setting sun. Barlow Condensed stands in for the serial and Overpass for the legends. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F6BE96"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 299.8,
+        "height": 147.4,
+        "radius": 9.5,
+        "stroke": "#EFE7EC",
+        "strokeWidth": 5
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 8.45,
+        "y": 5.57,
+        "width": 48.73,
+        "height": 24.81,
+        "radius": 1.2,
+        "fill": "#EDB436",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 9.95,
+        "y": 10.53,
+        "width": 45.73,
+        "size": 14.89,
+        "text": "08-14",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A1A1A"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 89.47,
+        "y": 12.15,
+        "width": 127.26,
+        "size": 20.25,
+        "text": "INDIANA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15161A",
+        "letterSpacing": 0.41,
+        "scaleX": 0.94
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 250.09,
+        "y": 15.19,
+        "width": 34.31,
+        "size": 13.16,
+        "text": "11",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15161A",
+        "letterSpacing": 3.95,
+        "scaleX": 1.36
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 11.44,
+        "y": 42.14,
+        "width": 68.12,
+        "height": 68.12,
+        "viewBox": [
+          0,
+          0,
+          60,
+          60
+        ],
+        "markup": "<circle cx=\"30\" cy=\"30\" r=\"29\" fill=\"#FFFFFF\" stroke=\"#3A3A3A\" stroke-width=\"1\"/><circle cx=\"30\" cy=\"30\" r=\"21.5\" fill=\"#CFE6EA\" stroke=\"#3A3A3A\" stroke-width=\".8\"/><clipPath id=\"insl\"><circle cx=\"30\" cy=\"30\" r=\"21.1\"/></clipPath><g clip-path=\"url(#insl)\"><circle cx=\"30\" cy=\"22\" r=\"6\" fill=\"#F3D36B\"/><path d=\"M8 28C16 20 24 24 30 28C38 22 46 22 53 27V52H8Z\" fill=\"#3E9A8C\"/><path d=\"M8 36C20 32 40 34 53 38V54H8Z\" fill=\"#5FA04B\"/><path d=\"M41 54V34L38 26L43 30L48 25L45 35V54Z\" fill=\"#5A3E28\"/><path d=\"M36 28C38 20 50 20 52 28C48 31 40 31 36 28Z\" fill=\"#2F6B3C\"/><path d=\"M15 45C18 40 26 39 30 42L33 40L32 45L30 50H28L27 46L19 47L18 50H16Z\" fill=\"#4A3424\"/></g>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90.46,
+        "y": 45.57,
+        "width": 201.24,
+        "size": 64.3,
+        "text": "AN482K",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#121216",
+        "letterSpacing": 1.29,
+        "scaleX": 0.72
+      },
+      {
+        "id": "caption",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 96.93,
+        "y": 123.54,
+        "width": 111.26,
+        "size": 15.7,
+        "text": "HISTORIC",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15161A",
+        "letterSpacing": 0.31,
+        "scaleX": 0.95
+      },
+      {
+        "id": "county",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 254.08,
+        "y": 116.96,
+        "width": 37.29,
+        "height": 25.82,
+        "radius": 1.2,
+        "fill": "#F3F3F4",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "county-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255.58,
+        "y": 122.12,
+        "width": 34.29,
+        "size": 15.49,
+        "text": "64",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15161A"
+      },
+      {
+        "id": "recycle",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M13.5 137L17 131L20.5 137M12.4 139.6H21.6\" stroke=\"#FFFFFF\" stroke-width=\"1.5\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-sd-historical",
+  "names": {
+    "en": "South Dakota · Historical vehicle",
+    "zh": "南达科他州 · 历史车辆"
+  },
+  "country": "US",
+  "subdivision": "US-SD",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\H\\S\\TLNNN",
+    "sample": "HSTK284",
+    "hint": {
+      "en": "Stacked HST + letter + 3 digits",
+      "zh": "竖排 HST + 1 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class-1",
+        "pattern": "\\H",
+        "sample": "H"
+      },
+      {
+        "layer": "class-2",
+        "pattern": "\\S",
+        "sample": "S"
+      },
+      {
+        "layer": "class-3",
+        "pattern": "\\T",
+        "sample": "T"
+      },
+      {
+        "layer": "serial",
+        "pattern": "LNNN",
+        "sample": "K284"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_SDXX.html",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. The format is read from one photograph, G022; a collector page lists AP01, so two letters occur as well. Yellowtail stands in for the brush script of the state name, Barlow Condensed for the serial and for the caption. Not marked as verified, and a likeness, because the serial format could not be checked against a second source.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#17130F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8.45,
+        "y": 6.54,
+        "width": 288.89,
+        "height": 140.33,
+        "radius": 7,
+        "stroke": "#D9604C",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.87,
+        "y": 24.65,
+        "width": 21.9,
+        "size": 29.98,
+        "text": "H",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0644E"
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.87,
+        "y": 62.72,
+        "width": 21.9,
+        "size": 29.98,
+        "text": "S",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0644E"
+      },
+      {
+        "id": "class-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.87,
+        "y": 100.79,
+        "width": 21.9,
+        "size": 29.98,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0644E"
+      },
+      {
+        "id": "stars",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M63.6 55.9L64.63 59.08L67.97 59.08L65.27 61.04L66.3 64.22L63.6 62.26L60.9 64.22L61.93 61.04L59.23 59.08L62.57 59.08Z\" fill=\"#E0644E\"/><path d=\"M63.6 86.4L64.63 89.58L67.97 89.58L65.27 91.54L66.3 94.72L63.6 92.76L60.9 94.72L61.93 91.54L59.23 89.58L62.57 89.58Z\" fill=\"#E0644E\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 89.98,
+        "y": 14.08,
+        "width": 126.31,
+        "size": 23.14,
+        "text": "South Dakota",
+        "font": "yellowtail",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0644E",
+        "letterSpacing": 0.46,
+        "scaleX": 0.73
+      },
+      {
+        "id": "underline",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M129.3 40.2C152.9 39.0 188.3 38.8 218.8 36.2\" fill=\"none\" stroke=\"#E0644E\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 96.43,
+        "y": 45.27,
+        "width": 163.44,
+        "size": 63.88,
+        "text": "K284",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0644E",
+        "letterSpacing": 1.28,
+        "scaleX": 0.89
+      },
+      {
+        "id": "caption",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 93.94,
+        "y": 122.72,
+        "width": 118.75,
+        "size": 17.1,
+        "text": "HISTORICAL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0644E",
+        "letterSpacing": 0.84
+      },
+      {
+        "id": "permanent",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 257.07,
+        "y": 117.19,
+        "width": 37.29,
+        "height": 27.16,
+        "radius": 1.2,
+        "fill": "#E0644E",
+        "stroke": "#C9523E",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "permanent-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258.57,
+        "y": 128.6,
+        "width": 34.29,
+        "size": 4.35,
+        "text": "PERMANENT",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A1510"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

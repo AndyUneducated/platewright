@@ -1,0 +1,253 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ia-dealer",
+  "names": {
+    "en": "Iowa · Dealer",
+    "zh": "艾奥瓦州 · 经销商"
+  },
+  "country": "US",
+  "subdivision": "US-IA",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\DN NNN",
+    "sample": "D8 246",
+    "hint": {
+      "en": "D + dealer number of 1 to 4 digits, plate number",
+      "zh": "D + 1 至 4 位经销商编号，牌照序号"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "\\DN",
+        "sample": "D8"
+      },
+      {
+        "layer": "unit",
+        "pattern": "NNN",
+        "sample": "246"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_IAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iowa",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. The three digits at the right count the plates of one dealer. The state name was blue on an earlier version. The red panel gives the expiry date. Barlow Condensed stands in for the serial, Source Serif for the state name and Overpass for the caption. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F7F6FA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 300.4,
+        "height": 148,
+        "radius": 10,
+        "stroke": "#DEDDE4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "state-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110.5,
+        "y": 8.3,
+        "width": 13.68,
+        "size": 27.67,
+        "text": "I",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3412F",
+        "stroke": "#D3412F",
+        "strokeWidth": 0.5,
+        "scaleX": 0.6
+      },
+      {
+        "id": "state-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 122.64,
+        "y": 15.06,
+        "width": 70.09,
+        "size": 20.91,
+        "text": "OWA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3412F",
+        "stroke": "#D3412F",
+        "strokeWidth": 0.5,
+        "letterSpacing": 0.42,
+        "scaleX": 0.86
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18.25,
+        "y": 46.27,
+        "width": 80.81,
+        "size": 66.9,
+        "text": "D8",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141416",
+        "letterSpacing": 1.34,
+        "scaleX": 0.67
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 223.96,
+        "y": 45.27,
+        "width": 70.83,
+        "size": 42.25,
+        "text": "246",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141416",
+        "letterSpacing": 0.84,
+        "scaleX": 0.71
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 226.99,
+        "y": 91.54,
+        "width": 61.46,
+        "height": 35.21,
+        "radius": 1.2,
+        "fill": "#D8432F",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 237.87,
+        "y": 97.58,
+        "width": 40.33,
+        "size": 6.54,
+        "text": "EXPIRES",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.13,
+        "scaleX": 0.86
+      },
+      {
+        "id": "expiry-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 228.47,
+        "y": 108.14,
+        "width": 58.76,
+        "size": 13.08,
+        "text": "DEC 2027",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.26,
+        "scaleX": 0.9
+      },
+      {
+        "id": "caption",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 102.54,
+        "y": 129.26,
+        "width": 101.54,
+        "size": 16.6,
+        "text": "DEALER",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3412F",
+        "letterSpacing": 0.33,
+        "scaleX": 0.94
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

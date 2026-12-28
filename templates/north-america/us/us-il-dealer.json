@@ -1,0 +1,259 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-il-dealer",
+  "names": {
+    "en": "Illinois · Dealer (2011)",
+    "zh": "伊利诺伊州 · 经销商（2011 年）"
+  },
+  "country": "US",
+  "subdivision": "US-IL",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2011",
+  "serial": {
+    "pattern": "\\D\\LNNN LL",
+    "sample": "DL284 CM",
+    "hint": {
+      "en": "Stacked DL + dealer number + 1 or 2 letters",
+      "zh": "竖排 DL + 经销商编号 + 1 至 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "class-1",
+        "pattern": "\\D",
+        "sample": "D"
+      },
+      {
+        "layer": "class-2",
+        "pattern": "\\L",
+        "sample": "L"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "284"
+      },
+      {
+        "layer": "unit",
+        "pattern": "LL",
+        "sample": "CM"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ILXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Illinois",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. A new plate every year in changing colours; the orange one of 2011 is shown. The digits name the dealer and the smaller letters the single plate. Barlow Condensed stands in for the dies and Overpass for the legends. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#E88B2B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9,
+        "stroke": "#2A2A52",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "year-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 73.46,
+        "y": 13.58,
+        "width": 30.83,
+        "size": 12.57,
+        "text": "20",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52",
+        "letterSpacing": 1.51,
+        "scaleX": 1.04
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110.18,
+        "y": 13.58,
+        "width": 88.92,
+        "size": 12.57,
+        "text": "ILLINOIS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52",
+        "letterSpacing": 1
+      },
+      {
+        "id": "year-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 213.93,
+        "y": 13.58,
+        "width": 21.41,
+        "size": 12.57,
+        "text": "11",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52",
+        "letterSpacing": 0.52
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24.31,
+        "y": 24.14,
+        "width": 32.3,
+        "size": 46.9,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52"
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24.31,
+        "y": 81.36,
+        "width": 32.3,
+        "size": 46.9,
+        "text": "L",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 94.28,
+        "y": 42.25,
+        "width": 114.18,
+        "size": 70.42,
+        "text": "284",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52",
+        "letterSpacing": 1.41,
+        "scaleX": 0.74
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 229.32,
+        "y": 52.31,
+        "width": 62.03,
+        "size": 46.27,
+        "text": "CM",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52",
+        "letterSpacing": 0.93,
+        "scaleX": 0.82
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78.9,
+        "y": 126.25,
+        "width": 151.26,
+        "size": 14.59,
+        "text": "LAND OF LINCOLN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A52",
+        "skew": 12,
+        "letterSpacing": 0.29,
+        "scaleX": 0.77
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.4,
+        "width": 14,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.4,
+        "width": 14,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 134,
+        "width": 14,
+        "height": 5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 134,
+        "width": 14,
+        "height": 5,
+        "asset": "slot"
+      }
+    ]
+  }
+}

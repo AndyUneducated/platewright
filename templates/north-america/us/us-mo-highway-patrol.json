@@ -1,0 +1,258 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-mo-highway-patrol",
+  "names": {
+    "en": "Missouri · State Highway Patrol",
+    "zh": "密苏里州 · 州公路巡警"
+  },
+  "country": "US",
+  "subdivision": "US-MO",
+  "category": "police",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN\\H\\P",
+    "sample": "2846HP",
+    "hint": {
+      "en": "Up to 4 digits + HP",
+      "zh": "至多 4 位数字 + HP"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_MOXX.html",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the collector's photograph on the first listed page, scaled to that size; it is small, so they are good to about 2 mm. The badge of the patrol at the left is an original drawing reduced to a blue shield with two bears around a disc, without its lettering, so the template stays a likeness. The format is read from one photograph. Barlow Condensed, narrowed, stands in for the printed serial, Cinzel for the state name and Barlow for the caption. Not marked as verified, and a likeness, because the serial format could not be checked against a second source.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F6F5FB"
+            },
+            {
+              "offset": 0.4,
+              "color": "#EFF1FB"
+            },
+            {
+              "offset": 0.8,
+              "color": "#A8CCEC"
+            },
+            {
+              "offset": 1,
+              "color": "#58AFC8"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.3,
+        "y": 1.3,
+        "width": 302.2,
+        "height": 149.8,
+        "radius": 10.7,
+        "stroke": "#E8F0F6",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 89.19,
+        "y": 11.03,
+        "width": 131.05,
+        "size": 14.04,
+        "text": "MISSOURI",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2E9A5C",
+        "stroke": "#2E9A5C",
+        "strokeWidth": 1,
+        "letterSpacing": 1.68,
+        "scaleX": 1.06
+      },
+      {
+        "id": "wave",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 92.23,
+        "y": 27.53,
+        "width": 124.29,
+        "height": 5.09,
+        "viewBox": [
+          0,
+          0,
+          122,
+          5
+        ],
+        "markup": "<path d=\"M1 2.4C12 .6 20 4.4 32 2.6S54 1 66 3S88 4.2 98 2.2S114 1.4 121 3\" fill=\"none\" stroke=\"#22336E\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 13.32,
+        "y": 37.69,
+        "width": 68.06,
+        "height": 70.01,
+        "viewBox": [
+          0,
+          0,
+          70,
+          72
+        ],
+        "markup": "<path d=\"M14 2C24 6 46 6 56 2C60 8 66 12 69 14C62 26 62 40 68 54C58 66 46 66 35 71C24 66 12 66 2 54C8 40 8 26 1 14C4 12 10 8 14 2Z\" fill=\"#2F7CC4\" stroke=\"#1E2C5C\" stroke-width=\"1.6\"/><ellipse cx=\"35\" cy=\"37\" rx=\"21\" ry=\"23\" fill=\"#EDE6A0\" stroke=\"#1E2C5C\" stroke-width=\"1.6\"/><circle cx=\"35\" cy=\"37\" r=\"9\" fill=\"#F6F2D0\" stroke=\"#1E2C5C\" stroke-width=\"1.6\"/><path d=\"M35 28.6V45.4M26.6 37H43.4\" stroke=\"#1E2C5C\" stroke-width=\"1.2\"/><path d=\"M18 52C16 42 18 32 23 26L22 22L26 23L29 27L26 31C24 36 24 42 27 47L30 52ZM52 52C54 42 52 32 47 26L48 22L44 23L41 27L44 31C46 36 46 42 43 47L40 52Z\" fill=\"#6B4A2C\" stroke=\"#1E2C5C\" stroke-width=\".8\"/><path d=\"M28 22L35 16L42 22L39 26H31Z\" fill=\"#8C97A8\" stroke=\"#1E2C5C\" stroke-width=\".9\"/><path d=\"M20 54C28 51 42 51 50 54L47 58C40 56 30 56 23 58Z\" fill=\"#F6F2D0\" stroke=\"#1E2C5C\" stroke-width=\".8\"/>"
+      },
+      {
+        "id": "state-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 14.8,
+        "y": 117.81,
+        "width": 36.99,
+        "height": 25.07,
+        "radius": 1.2,
+        "fill": "#22306A",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "state-box-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 17.25,
+        "y": 120.82,
+        "width": 32.22,
+        "size": 6.52,
+        "text": "STATE OF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.13,
+        "scaleX": 0.85
+      },
+      {
+        "id": "state-box-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 15.77,
+        "y": 131.34,
+        "width": 35.67,
+        "size": 6.52,
+        "text": "MISSOURI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.13,
+        "scaleX": 0.93
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 100.04,
+        "y": 38.1,
+        "width": 185.16,
+        "size": 76.2,
+        "text": "2846HP",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2A66",
+        "letterSpacing": 1.52,
+        "scaleX": 0.6
+      },
+      {
+        "id": "caption",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 71.93,
+        "y": 126.33,
+        "width": 162.68,
+        "size": 12.53,
+        "text": "STATE HIGHWAY PATROL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2440",
+        "letterSpacing": 0.25
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}
