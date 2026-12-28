@@ -42,3 +42,13 @@ Phase 1 (M0 to M6) put every country on the map. Phase 2 makes the plates right 
 - **M12 Finish.** Computed check letters, sRGB profile in PDF, offline use, remaining review items.
 
 Each milestone ends as before: validate, render and look, full test suite, deploy, check the live site.
+
+## Phase 3: second pass
+
+Started 2026-12-28. Same three measures. The aim is to close what Phase 2 left open.
+
+- **M13 Reliable tests.** The Firefox end-to-end job on GitHub passes without retries; the cause of its timeouts is found and fixed, not hidden.
+- **M14 Second accuracy pass.** Every template still without `verified` gets another attempt with other kinds of source (regulations in the country's language, collectors' measured drawings, straight-on photographs). Templates for which no picture can be found at all say so in the first words of `notes` and are reviewed for removal.
+- **M15 Missing classes.** Motorcycle and diplomatic plates for every Tier 1 and Tier 2 country that issues distinct ones; the remaining dual-script plates linked with `mirror` (Morocco, Ethiopia).
+- **M16 The plan tracks depth.** `templates/_coverage/plan.json` lists the classes of every Tier 1 and Tier 2 country, so the coverage table shows a missing class as missing.
+- **M17 Housekeeping.** Neutral name for the shared `mx-qr` asset, unused artwork removed, contact sheets of every country looked at once more.

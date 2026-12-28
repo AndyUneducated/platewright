@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ee-diplomatic",
+  "names": {
+    "en": "Estonia · Diplomatic",
+    "zh": "爱沙尼亚 · 外交牌照"
+  },
+  "country": "EE",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "\\C\\D NNNN",
+    "sample": "CD 2345",
+    "hint": {
+      "en": "CD + 2-digit country code + 2 digits",
+      "zh": "CD + 2 位国家代码 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2345",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Estonia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Estland)",
+    "https://commons.wikimedia.org/wiki/File:Estonia_diplomatic_license_plate_CD_European_standard.jpg",
+    "https://commons.wikimedia.org/wiki/File:14-08-14-Tallinn-RalfR-171_(cropped).jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White on blue. CD stands for the diplomatic corps, AT for administrative staff; heads of mission have CMD and three digits. The size is the one published for ordinary plates; character height, spacing and band are measured from a published picture. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#1D4F9C"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 49,
+        "height": 101,
+        "fill": "#0B2F80"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 17,
+        "width": 41,
+        "height": 41,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4.5,
+        "y": 74,
+        "width": 53,
+        "size": 19,
+        "scaleX": 1.11,
+        "text": "EST",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 106.6,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 82.7,
+        "y": 19.7,
+        "width": 137.6,
+        "size": 73.6,
+        "scaleX": 1.06,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 256.4,
+        "y": 19.7,
+        "width": 234.2,
+        "size": 73.6,
+        "scaleX": 0.91,
+        "text": "2345",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ro-diplomatic",
+  "names": {
+    "en": "Romania · Diplomatic",
+    "zh": "罗马尼亚 · 外交牌照"
+  },
+  "country": "RO",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "\\C\\D NNN NNN",
+    "sample": "CD 205 113",
+    "hint": {
+      "en": "CD + 3-digit country code + 3 digits",
+      "zh": "CD + 3 位国家代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NNN",
+        "sample": "205 113",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Romania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Rumänien)",
+    "https://commons.wikimedia.org/wiki/File:Romania_diplomatic_number_plate_CD_205_113.jpg",
+    "https://commons.wikimedia.org/wiki/File:Romanian_license_plate_CD_146_108.png"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for DIN 1451 Mittelschrift, which the article names. Blue on white. CD stands for the diplomatic corps, TC for consular transport, CO for consulates; no group of digits is lower than 101, which Random does not know. The size is as published; character height, spacing and band are measured from a photograph and a published drawing. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 14,
+        "width": 39,
+        "height": 39,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7.4,
+        "y": 68,
+        "width": 40.3,
+        "size": 20,
+        "scaleX": 1.13,
+        "text": "RO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 514.8,
+        "height": 104.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66.1,
+        "y": 19.5,
+        "width": 120.8,
+        "size": 72,
+        "scaleX": 0.95,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2F459C",
+        "stroke": "#2F459C",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 202.1,
+        "y": 19.5,
+        "width": 291.9,
+        "size": 72,
+        "scaleX": 0.83,
+        "text": "205 113",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2F459C",
+        "stroke": "#2F459C",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

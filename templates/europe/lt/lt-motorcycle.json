@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lt-motorcycle",
+  "names": {
+    "en": "Lithuania · Motorcycle",
+    "zh": "立陶宛 · 摩托车"
+  },
+  "country": "LT",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "NNN LL",
+    "sample": "485 BM",
+    "letters": "ABCDEFGHJKLMNOPRSTUVZ",
+    "hint": {
+      "en": "3 digits above, 2 letters below",
+      "zh": "上行 3 位数字，下行 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "485",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lithuania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Litauen)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Lithuania_000_XX_motorcycle_(2023)_(2).png",
+    "https://commons.wikimedia.org/wiki/File:Lithuanian_motorcycle_plate.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the typeface of Lithuanian plates, named \"Austria\" in the German article. The size, 185 x 210 mm, is as published; motorcycles may also carry 250 x 150 mm or 520 x 110 mm. Character height, spacing, band and emblem are measured from a published drawing of the form of 2023 and compared with a photograph of the older one, which has the band at the top and no arms. The arms are an original, simplified drawing. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 185,
+      "height": 210,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 185,
+        "height": 210,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12.5,
+        "y": 33,
+        "width": 29,
+        "height": 34.8,
+        "viewBox": [
+          0,
+          0,
+          40,
+          48
+        ],
+        "markup": "<path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"#C8102E\" stroke=\"#8F0B20\" stroke-width=\"1.2\"/><path d=\"M8 20 L12 15.4 L15 16 L17.4 21 H27 C30.6 21.4 32 24 31.6 27 L34 30 L32.4 31 L30 28.6 L31.4 34 L28.6 39.4 H26 L27.8 34 L24.4 29.6 H18.4 L15.6 33 L17 38 H14.6 L12.4 32.4 L15 27.6 L9.6 30.6 L8.4 28.8 L13.6 24.4 L12.4 20.6 L9.4 22 Z\" fill=\"#FFFFFF\"/><path d=\"M19 20.6 L18.4 13 H23.6 L24.4 20.6 L22.6 28.6 H20.4 Z\" fill=\"#FFFFFF\" stroke=\"#C8102E\" stroke-width=\"0.7\"/><circle cx=\"21\" cy=\"10\" r=\"2.5\" fill=\"#FFFFFF\"/><path d=\"M19 14.4 L14 11 L11.4 4.8\" stroke=\"#FFFFFF\" stroke-width=\"1.7\" fill=\"none\"/><path d=\"M23 14.6 H29 V19 C29 21.6 27.4 22.8 26 23.4 C24.6 22.8 23 21.6 23 19 Z\" fill=\"#2B5FAE\" stroke=\"#FFFFFF\" stroke-width=\"0.6\"/><path d=\"M26 15.8 V21.6 M24.2 17.4 H27.8 M24.2 19.4 H27.8\" stroke=\"#F5C518\" stroke-width=\"0.8\"/>"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 97,
+        "width": 42.5,
+        "height": 108.5,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 12,
+        "y": 109,
+        "width": 28,
+        "height": 28,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13.3,
+        "y": 177,
+        "width": 26.5,
+        "size": 17.5,
+        "scaleX": 0.99,
+        "text": "LT",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 179.4,
+        "height": 204.4,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 59.5,
+        "y": 16.25,
+        "width": 107.1,
+        "size": 77.5,
+        "scaleX": 0.51,
+        "text": "485",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 65.8,
+        "y": 114.25,
+        "width": 93.5,
+        "size": 77.5,
+        "scaleX": 0.57,
+        "text": "BM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.5
+      }
+    ]
+  }
+}

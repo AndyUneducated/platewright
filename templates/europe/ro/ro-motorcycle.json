@@ -20,12 +20,21 @@
     },
     "segments": [
       {
-        "layer": "serial-top",
-        "pattern": "LL NN",
-        "sample": "CJ 27",
+        "layer": "county",
+        "pattern": "LL",
+        "sample": "CJ",
         "label": {
-          "en": "Upper row",
-          "zh": "上行"
+          "en": "County",
+          "zh": "县"
+        }
+      },
+      {
+        "layer": "digits",
+        "pattern": "NN",
+        "sample": "27",
+        "label": {
+          "en": "Digits",
+          "zh": "数字"
         }
       },
       {
@@ -41,9 +50,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Romania",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Rumänien)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Rumänien)",
+    "https://commons.wikimedia.org/wiki/File:Romanian_motorcycle_license_plate.jpg"
   ],
-  "notes": "Gidole with a stroke stands in for DIN 1451 Mittelschrift, which the article names. The size, 240 x 130 mm (type C), is as published. No picture was found, so the character height and the division into two rows are estimates.",
+  "notes": "Gidole with a stroke stands in for DIN 1451 Mittelschrift, which the article names. The size, 240 x 130 mm (type C), is as published; character height, spacing, the short Euro band and the green seal between county and digits are measured from a photograph. The seal is a simplified original drawing. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 240,
@@ -67,10 +78,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 34,
-        "height": 122,
+        "x": 3.5,
+        "y": 28,
+        "width": 40,
+        "height": 98.5,
         "fill": "#003399"
       },
       {
@@ -78,10 +89,10 @@
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 4.1,
-        "y": 17.1,
-        "width": 33.75,
-        "height": 33.75,
+        "x": 6.5,
+        "y": 38,
+        "width": 34,
+        "height": 34,
         "asset": "eu-stars"
       },
       {
@@ -89,13 +100,15 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 5,
-        "y": 82,
-        "width": 32,
-        "size": 18,
+        "x": 7,
+        "y": 90,
+        "width": 34.1,
+        "size": 23,
+        "scaleX": 0.87,
         "text": "RO",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
         "fill": "#FFFFFF"
       },
@@ -113,43 +126,78 @@
         "strokeWidth": 3
       },
       {
-        "id": "serial-top",
+        "id": "county",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 42,
-        "y": 13.9,
-        "width": 190,
-        "size": 46.29,
-        "scaleX": 1.07,
-        "text": "CJ 27",
+        "x": 51.4,
+        "y": 11.9,
+        "width": 68.3,
+        "size": 47.2,
+        "scaleX": 0.91,
+        "text": "CJ",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.73,
-        "wordSpacing": -8.95,
+        "letterSpacing": 0,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.71
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 122.5,
+        "y": 18,
+        "width": 36,
+        "height": 36,
+        "viewBox": [
+          0,
+          0,
+          36,
+          36
+        ],
+        "markup": "<circle cx=\"18\" cy=\"18\" r=\"17.4\" fill=\"#3FA583\" stroke=\"#2B7F63\" stroke-width=\"0.8\"/><circle cx=\"18\" cy=\"18\" r=\"14\" fill=\"none\" stroke=\"#2B7F63\" stroke-width=\"4\" stroke-dasharray=\"2 1.6\"/><circle cx=\"18\" cy=\"18\" r=\"9.4\" fill=\"none\" stroke=\"#2B7F63\" stroke-width=\"0.8\"/>"
+      },
+      {
+        "id": "digits",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 160.4,
+        "y": 11.9,
+        "width": 67.2,
+        "size": 47.2,
+        "scaleX": 0.86,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.8
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 42,
-        "y": 69.8,
-        "width": 190,
-        "size": 46.5,
-        "scaleX": 1.14,
+        "x": 72.8,
+        "y": 72.9,
+        "width": 134.4,
+        "size": 47.2,
+        "scaleX": 0.99,
         "text": "UJM",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 0.37,
+        "letterSpacing": 2,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.5
+        "strokeWidth": 1.8
       }
     ]
   }

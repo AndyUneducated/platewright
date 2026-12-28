@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-motorcycle",
+  "names": {
+    "en": "Belarus · Motorcycle",
+    "zh": "白俄罗斯 · 摩托车"
+  },
+  "country": "BY",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "NNNN LL￼N",
+    "sample": "3951 AB￼7",
+    "letters": "ABCEHIKMOPTX",
+    "hint": {
+      "en": "4 digits above, 2 letters and region digit below",
+      "zh": "上行 4 位数字，下行 2 位字母和地区代码"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NNNN",
+        "sample": "3951",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL￼N",
+        "sample": "AB￼7",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belarus",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Belarus)",
+    "https://commons.wikimedia.org/wiki/File:BY_license_plates_for_motorcycles.jpg",
+    "https://commons.wikimedia.org/wiki/File:Belarusian_license_plate_for_motorcycles.png"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The pages read give no size for this plate; 240 x 130 mm is an estimate from the proportions of a photograph. Layout, character height and spacing are measured from it. BY is green on newer plates and black on older ones. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 71,
+        "width": 40,
+        "height": 22.2,
+        "viewBox": [
+          0,
+          0,
+          36,
+          20
+        ],
+        "markup": "<rect width=\"36\" height=\"20\" fill=\"#CE1720\"/><rect y=\"13.3\" width=\"36\" height=\"6.7\" fill=\"#007C30\"/><rect width=\"4.6\" height=\"20\" fill=\"#FFFFFF\"/><path d=\"M2.3 0.6 L4 3.2 L2.3 5.8 L0.6 3.2 Z M2.3 7.2 L4 10 L2.3 12.8 L0.6 10 Z M2.3 14.2 L4 16.8 L2.3 19.4 L0.6 16.8 Z\" fill=\"#CE1720\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16.7,
+        "y": 98.8,
+        "width": 35.7,
+        "size": 18.4,
+        "scaleX": 1.01,
+        "text": "BY",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#38A35A",
+        "stroke": "#38A35A",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 235,
+        "height": 125,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 31.9,
+        "y": 13,
+        "width": 172.2,
+        "size": 45,
+        "scaleX": 1,
+        "text": "3951",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 11,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 58.2,
+        "y": 74,
+        "width": 159.6,
+        "size": 45,
+        "scaleX": 0.96,
+        "text": "AB￼7",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 38,
+          "height": 6,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

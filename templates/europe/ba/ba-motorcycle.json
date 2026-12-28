@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ba-motorcycle",
+  "names": {
+    "en": "Bosnia and Herzegovina · Motorcycle",
+    "zh": "波斯尼亚和黑塞哥维那 · 摩托车"
+  },
+  "country": "BA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LNN￼L￼NNN",
+    "sample": "K98￼M￼599",
+    "letters": "AEJKMOT",
+    "hint": {
+      "en": "Letter or digits above, letter and 3 digits below",
+      "zh": "上行为 3 位字符，下行为 1 位字母和 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LNN",
+        "sample": "K98",
+        "label": {
+          "en": "First letters",
+          "zh": "前面的字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "￼L￼NNN",
+        "sample": "￼M￼599",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.iddeea.gov.ba/wp-content/uploads/WEB/ZAKONODAVSTVO/PODZAKONSKI%20AKTI/Registracija%20motornih%20vozila/2/pravilnik%20o%20registriranju%20vozila_69-09_bos.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bosnia_and_Herzegovina",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Bosnien_und_Herzegowina)",
+    "https://commons.wikimedia.org/wiki/File:Bosnia_and_Herzegovina_motorcycle_plate.jpg"
+  ],
+  "notes": "Share Tech, scaled and with a stroke, stands in for FE-Schrift. The size, 240 x 130 mm, and the blue field in the upper left corner follow article 37 of the registration rules of 2009; its annex shows only a small sketch, so character height, spacing and band are measured from a photograph. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 35,
+        "height": 54,
+        "fill": "#2546C8"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4.3,
+        "y": 40,
+        "width": 32.9,
+        "size": 13,
+        "scaleX": 1.15,
+        "text": "BIH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 234.8,
+        "height": 124.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 77.3,
+        "y": 12,
+        "width": 112.4,
+        "size": 47,
+        "scaleX": 1.09,
+        "text": "K98",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.9,
+        "y": 71,
+        "width": 215.2,
+        "size": 47,
+        "scaleX": 1.15,
+        "text": "￼M￼599",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "dash",
+          "width": 23,
+          "height": 6.9,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

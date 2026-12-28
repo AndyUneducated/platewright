@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lt-diplomatic",
+  "names": {
+    "en": "Lithuania · Diplomatic",
+    "zh": "立陶宛 · 外交牌照"
+  },
+  "country": "LT",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "NN N NNN",
+    "sample": "37 3 001",
+    "hint": {
+      "en": "2-digit country code, status digit, 3 digits",
+      "zh": "2 位国家代码 + 1 位身份数字 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "country",
+        "pattern": "NN",
+        "sample": "37",
+        "label": {
+          "en": "Country",
+          "zh": "国家"
+        }
+      },
+      {
+        "layer": "status",
+        "pattern": "N",
+        "sample": "3",
+        "label": {
+          "en": "Status",
+          "zh": "身份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lithuania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Litauen)",
+    "https://commons.wikimedia.org/wiki/File:Lithuanian_diplomatic_license_plate.JPG",
+    "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B2%D1%82%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%80_%D0%9B%D0%B8%D1%82%D0%B2%D0%B0_%D0%B4%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_1_%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White on green, without the Euro band. The digit in the middle is the status: 1 head of mission, 2 embassy vehicle, 3 diplomatic staff, 4 administrative and technical staff. The size is as published for ordinary plates; character height, spacing and the inspection sticker are measured from a photograph. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#2F9A7C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.8,
+        "y": 1.8,
+        "width": 516.4,
+        "height": 106.4,
+        "radius": 9,
+        "stroke": "#CFE6DE",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 25,
+        "y": 66,
+        "width": 24,
+        "height": 24,
+        "fill": "#D9DEDD",
+        "stroke": "#9FB3AC",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 83.7,
+        "y": 20,
+        "width": 96.6,
+        "size": 70,
+        "scaleX": 0.82,
+        "text": "37",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "status",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 230.3,
+        "y": 20,
+        "width": 49.4,
+        "size": 70,
+        "scaleX": 0.64,
+        "text": "3",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 316.1,
+        "y": 20,
+        "width": 164.9,
+        "size": 70,
+        "scaleX": 1,
+        "text": "001",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

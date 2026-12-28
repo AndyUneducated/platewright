@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-diplomatic",
+  "names": {
+    "en": "Belarus · Diplomatic",
+    "zh": "白俄罗斯 · 外交牌照"
+  },
+  "country": "BY",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "\\C\\D NNNN￼N",
+    "sample": "CD 1234￼7",
+    "hint": {
+      "en": "CD + 2-digit country code + 2 digits, region digit",
+      "zh": "CD + 2 位国家代码 + 2 位数字 + 地区代码"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN￼N",
+        "sample": "1234￼7",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Belarus",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Belarus)",
+    "https://commons.wikimedia.org/wiki/File:Belarus_diplomatic_corps_auto-number_CD_1234-7.png",
+    "https://commons.wikimedia.org/wiki/File:Belarus_license_plate_CD_1234-7.png"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White on red, without flag or country code. CD stands for the diplomatic corps, CC for consulates; 7 is the city of Minsk. The size is as published for ordinary plates; character height, spacing and layout are measured from published drawings, as no photograph was found. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#E0342B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 513.8,
+        "height": 103.8,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 49.1,
+        "y": 19.2,
+        "width": 122.9,
+        "size": 72.6,
+        "scaleX": 0.96,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 224.5,
+        "y": 19.2,
+        "width": 273,
+        "size": 72.6,
+        "scaleX": 0.83,
+        "text": "1234￼7",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 36,
+          "height": 8.5,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        },
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

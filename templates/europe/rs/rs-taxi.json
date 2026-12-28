@@ -11,7 +11,7 @@
   "fidelity": "likeness",
   "era": "2011-present",
   "serial": {
-    "pattern": "",
+    "pattern": "\\B\\G NNNNN￼\\T\\X",
     "sample": "BG 12345￼TX",
     "hint": {
       "en": "Region + shield + 3-5 digits + TX",
@@ -20,7 +20,7 @@
     "segments": [
       {
         "layer": "region",
-        "pattern": "",
+        "pattern": "\\B\\G",
         "sample": "BG",
         "label": {
           "en": "Region",
@@ -35,6 +35,38 @@
           "en": "Number",
           "zh": "号码"
         }
+      },
+      {
+        "layer": "region-cyrillic",
+        "pattern": "",
+        "sample": "БГ",
+        "mirror": {
+          "of": "region",
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
       }
     ]
   },
@@ -42,7 +74,7 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Serbia",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Serbien)"
   ],
-  "notes": "Gidole with a stroke stands in for the lettering. The article gives 520.5 x 112.9 mm, rounded here; character height, spacing, band and shield are measured from published drawings. The cross shield is an original, simplified drawing. The small Cyrillic letters repeat the regional code, so change them together with it. Numbers of taxis end in TX. The shades are estimates.",
+  "notes": "Gidole with a stroke stands in for the lettering. The article gives 520.5 x 112.9 mm, rounded here; character height, spacing, band and shield are measured from published drawings. The cross shield is an original, simplified drawing. The small Cyrillic letters repeat the regional code and follow it. Numbers of taxis end in TX. The shades are estimates.",
   "verified": "2026-12-27",
   "design": {
     "plate": {

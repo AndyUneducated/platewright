@@ -1,0 +1,224 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rs-diplomatic",
+  "names": {
+    "en": "Serbia · Diplomatic",
+    "zh": "塞尔维亚 · 外交牌照"
+  },
+  "country": "RS",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "\\B \\G NN￼\\A￼NNN",
+    "sample": "B G 40￼A￼700",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVZ",
+    "hint": {
+      "en": "Region, 2-digit country code, status letter A, 3 digits",
+      "zh": "地区 + 2 位国家代码 + 身份字母 A + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "\\B",
+        "sample": "B",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "\\G",
+        "sample": "G",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼\\A￼NNN",
+        "sample": "40￼A￼700",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.paragraf.rs/propisi_download/pravilnik_o_registraciji_motornih_i_prikljucnih_vozila.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Serbia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Serbien)",
+    "https://commons.wikimedia.org/wiki/File:Serbia_diplomatic_license_plate_BG_128-M-002_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Serbia_diplomatic_license_plate_BG_44-A-017_24.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering; the real zero has a slanting gap, which no bundled font has. Size (520.5 x 112.9 mm), corner radius, yellow frame, blue field with SRB, stacked region code, positions of the characters and the year of expiry at the right follow the drawing in the annex to the registration rules. The plates in the photographs have no blue field. A stands for missions and staff with diplomatic status. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520.5,
+      "height": 112.9,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520.5,
+        "height": 112.9,
+        "fill": "#161617"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 6.5,
+        "y": 6.5,
+        "width": 45,
+        "height": 100,
+        "fill": "#0B3FD1"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10.6,
+        "y": 75.5,
+        "width": 36.8,
+        "size": 18,
+        "scaleX": 0.78,
+        "text": "SRB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512.5,
+        "height": 104.9,
+        "radius": 10,
+        "stroke": "#F0C62E",
+        "strokeWidth": 4.6
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 79,
+        "y": 18.5,
+        "width": 21.5,
+        "size": 33,
+        "scaleX": 0.53,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F0C62E",
+        "stroke": "#F0C62E",
+        "strokeWidth": 2
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 79,
+        "y": 61.5,
+        "width": 21.5,
+        "size": 33,
+        "scaleX": 0.5,
+        "text": "G",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F0C62E",
+        "stroke": "#F0C62E",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 121.4,
+        "y": 21,
+        "width": 321.3,
+        "size": 70.6,
+        "scaleX": 0.75,
+        "text": "40￼A￼700",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 22,
+          "height": 11,
+          "colors": {
+            "fill": "#F0C62E"
+          }
+        },
+        "fill": "#F0C62E",
+        "stroke": "#F0C62E",
+        "strokeWidth": 4
+      },
+      {
+        "id": "year-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 465.6,
+        "y": 18.5,
+        "width": 20.8,
+        "size": 33,
+        "scaleX": 0.54,
+        "text": "2",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F0C62E",
+        "stroke": "#F0C62E",
+        "strokeWidth": 2
+      },
+      {
+        "id": "year-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 465.6,
+        "y": 61.5,
+        "width": 20.8,
+        "size": 33,
+        "scaleX": 0.54,
+        "text": "8",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F0C62E",
+        "stroke": "#F0C62E",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sk-diplomatic",
+  "names": {
+    "en": "Slovakia · Diplomatic",
+    "zh": "斯洛伐克 · 外交牌照"
+  },
+  "country": "SK",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2004-2025",
+  "serial": {
+    "pattern": "\\E\\E NNNNN",
+    "sample": "EE 01190",
+    "hint": {
+      "en": "EE + 2-digit country code + 3 digits",
+      "zh": "EE + 2 位国家代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\E\\E",
+        "sample": "EE",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "01190",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowakei)",
+    "https://commons.wikimedia.org/wiki/File:Slovakia_diplomatic_license_plate_EE_01190.jpg",
+    "https://commons.wikimedia.org/wiki/File:Slovakia_diplomatic_license_plate_EE_10144.png"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. Yellow on dark blue. EE stands for the diplomatic corps, ZZ for other foreign staff. Since 2025 new diplomatic plates are white with black CD numbers, according to the German article; older ones remain in use. The size is as published for ordinary plates; character height, spacing, band and arms are measured from photographs. The arms are an original, simplified drawing. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#17308E"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
+        "fill": "#1B49C4"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 15,
+        "width": 38,
+        "height": 38,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8.6,
+        "y": 70,
+        "width": 36.8,
+        "size": 19,
+        "scaleX": 1.11,
+        "text": "SK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 514.8,
+        "height": 104.8,
+        "radius": 9,
+        "stroke": "#E8B33C",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61.4,
+        "y": 19.8,
+        "width": 109.2,
+        "size": 71.4,
+        "scaleX": 0.89,
+        "text": "EE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#E8B33C",
+        "stroke": "#E8B33C",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 179,
+        "y": 32,
+        "width": 34,
+        "height": 39.1,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#D8202F\"/><path d=\"M4 30 C7 25.6 11 26 13 28.4 C15 23.6 25 23.6 27 28.4 C29 26 33 25.6 36 30 C33.6 36.6 28 40.6 20 44 C12 40.6 6.4 36.6 4 30 Z\" fill=\"#1D4F9E\"/><path d=\"M18 26 V20.4 H10.4 V16.6 H18 V12.6 H13 V9 H18 V5.6 H22 V9 H27 V12.6 H22 V16.6 H29.6 V20.4 H22 V26 Z\" fill=\"#FFFFFF\"/><path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214.1,
+        "y": 19.8,
+        "width": 288.8,
+        "size": 71.4,
+        "scaleX": 1.04,
+        "text": "01190",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#E8B33C",
+        "stroke": "#E8B33C",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

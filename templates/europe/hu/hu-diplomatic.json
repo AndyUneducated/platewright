@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hu-diplomatic",
+  "names": {
+    "en": "Hungary · Diplomatic",
+    "zh": "匈牙利 · 外交牌照"
+  },
+  "country": "HU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "\\C\\DNNN￼NNN",
+    "sample": "CD511￼401",
+    "hint": {
+      "en": "CD + 3-digit country code + 3 digits",
+      "zh": "CD + 3 位国家代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN￼NNN",
+        "sample": "511￼401",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hungary",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ungarn)",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_license_plate_of_Hungary.jpg",
+    "https://commons.wikimedia.org/wiki/File:HUN_CD_plate.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White on light blue with the Euro band. The first three digits stand for the country or organisation. This is the plate issued from May 2017; since July 2022 the same series continues in the new tamper-resistant lettering, which is not shown here. The size is as published for ordinary plates; character height, spacing and band are measured from photographs. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#4E9FDC"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 49,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 16,
+        "width": 38,
+        "height": 38,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16.3,
+        "y": 64,
+        "width": 26.5,
+        "size": 25,
+        "scaleX": 0.89,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 59.5,
+        "y": 18.7,
+        "width": 104,
+        "size": 72.6,
+        "scaleX": 0.81,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 164.9,
+        "y": 18.7,
+        "width": 342.3,
+        "size": 72.6,
+        "scaleX": 0.95,
+        "text": "511￼401",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 40,
+          "height": 8.5,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        },
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sk-motorcycle",
+  "names": {
+    "en": "Slovakia · Motorcycle",
+    "zh": "斯洛伐克 · 摩托车"
+  },
+  "country": "SK",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "LL NNNLL",
+    "sample": "AA 642CY",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVXYZ",
+    "hint": {
+      "en": "2 letters above, 3 digits + 2 letters below",
+      "zh": "上行 2 位字母，下行 3 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "First letters",
+          "zh": "前面的字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNLL",
+        "sample": "642CY",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://static.slov-lex.sk/pdf/prilohy/SK/ZZ/2009/9/20200901_5212841-2.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovakia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowakei)",
+    "https://commons.wikimedia.org/wiki/File:Slovakia_motorcycle_license_plate_with_Euro_band_-_CA642CY.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The size, 24 x 15 cm, and the layout follow the pictures in the annex to decree 9/2009; character height and spacing are measured from a photograph. Until 2022 the first letters stood for the district. The arms are an original, simplified drawing. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 36,
+        "height": 62,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 8,
+        "width": 27,
+        "height": 27,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9.2,
+        "y": 42,
+        "width": 27.6,
+        "size": 15,
+        "scaleX": 1.05,
+        "text": "SK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 234.6,
+        "height": 144.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 82.3,
+        "y": 15.4,
+        "width": 73.5,
+        "size": 48.2,
+        "scaleX": 0.82,
+        "text": "AA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 180,
+        "y": 18,
+        "width": 33,
+        "height": 37.9,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#D8202F\"/><path d=\"M4 30 C7 25.6 11 26 13 28.4 C15 23.6 25 23.6 27 28.4 C29 26 33 25.6 36 30 C33.6 36.6 28 40.6 20 44 C12 40.6 6.4 36.6 4 30 Z\" fill=\"#1D4F9E\"/><path d=\"M18 26 V20.4 H10.4 V16.6 H18 V12.6 H13 V9 H18 V5.6 H22 V9 H27 V12.6 H22 V16.6 H29.6 V20.4 H22 V26 Z\" fill=\"#FFFFFF\"/><path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 19.3,
+        "y": 88.4,
+        "width": 199.5,
+        "size": 48.2,
+        "scaleX": 0.92,
+        "text": "642CY",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

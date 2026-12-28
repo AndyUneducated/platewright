@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "si-diplomatic",
+  "names": {
+    "en": "Slovenia · Diplomatic",
+    "zh": "斯洛文尼亚 · 外交牌照"
+  },
+  "country": "SI",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "\\C\\D NN￼NN",
+    "sample": "CD 08￼05",
+    "hint": {
+      "en": "CD + 2-digit country code + 2 digits",
+      "zh": "CD + 2 位国家代码 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NN",
+        "sample": "08￼05",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://pisrs.si/api/datoteke/integracije/351959944",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Slovenia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Slowenien)",
+    "https://commons.wikimedia.org/wiki/File:Slovenija_Diplomatska_registrska_tablica_CD_08-05.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White plate with a green code of status and black numbers, as article 39 of the registration rules says. CMD is the head of mission, CD diplomatic, CC consular and M other staff. The size is as published for ordinary plates; character height, spacing and band are measured from a photograph. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 7,
+        "y": 8,
+        "width": 47,
+        "height": 104,
+        "fill": "#0A35C8"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10.5,
+        "y": 17,
+        "width": 40,
+        "height": 40,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10.4,
+        "y": 79,
+        "width": 40.3,
+        "size": 20,
+        "scaleX": 0.79,
+        "text": "SLO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.9,
+        "y": 2.9,
+        "width": 514.2,
+        "height": 114.2,
+        "radius": 9,
+        "stroke": "#4DBB3A",
+        "strokeWidth": 3
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 101.5,
+        "y": 22.5,
+        "width": 107.1,
+        "size": 73,
+        "scaleX": 0.82,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#4DBB3A",
+        "stroke": "#4DBB3A",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 255.8,
+        "y": 23,
+        "width": 219.5,
+        "size": 74,
+        "scaleX": 0.71,
+        "text": "08￼05",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 36,
+          "height": 9,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

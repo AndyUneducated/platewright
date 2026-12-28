@@ -11,7 +11,7 @@
   "fidelity": "likeness",
   "era": "2019-present",
   "serial": {
-    "pattern": "",
+    "pattern": "\\S\\K NNNN LL",
     "sample": "SK 8546 AR",
     "hint": {
       "en": "Town + 4 digits + 2 letters",
@@ -20,7 +20,7 @@
     "segments": [
       {
         "layer": "town",
-        "pattern": "",
+        "pattern": "\\S\\K",
         "sample": "SK",
         "label": {
           "en": "Town",
@@ -29,20 +29,86 @@
       },
       {
         "layer": "serial",
-        "pattern": "NNNN \\A\\R",
+        "pattern": "NNNN LL",
         "sample": "8546 AR",
         "label": {
           "en": "Number",
           "zh": "号码"
         }
+      },
+      {
+        "layer": "badge-town",
+        "pattern": "",
+        "sample": "СК",
+        "mirror": {
+          "of": "town",
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
+      },
+      {
+        "layer": "badge-series",
+        "pattern": "",
+        "sample": "АР",
+        "mirror": {
+          "of": "serial",
+          "run": 2,
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
       }
-    ]
+    ],
+    "letters": "ABCDEFGHIJKLMNOPRSTUVZ"
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)"
   ],
-  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The red field repeats the town code and the series letters in Cyrillic, so change it together with the serial; Random therefore changes only the digits. SK is Skopje. The shades are estimates.",
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The red field repeats the town code and the series letters in Cyrillic and follows the serial. SK is Skopje. The shades are estimates.",
   "verified": "2026-12-27",
   "design": {
     "plate": {

@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gr-diplomatic",
+  "names": {
+    "en": "Greece · Diplomatic",
+    "zh": "希腊 · 外交牌照"
+  },
+  "country": "GR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\Δ\\Σ NN￼NN",
+    "sample": "ΔΣ 31￼12",
+    "hint": {
+      "en": "ΔΣ + 2-digit country code + 2 digits",
+      "zh": "ΔΣ + 2 位国家代码 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\Δ\\Σ",
+        "sample": "ΔΣ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NN",
+        "sample": "31￼12",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Greece",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Griechenland)",
+    "https://commons.wikimedia.org/wiki/File:Greece_diplomatic_license_plate_%CE%94%CE%A331-12.jpg",
+    "https://commons.wikimedia.org/wiki/File:Greece_diplomatic_license_plate_%CE%94%CE%A372-8.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White on blue, with the seal of the republic above CD at the left and no Euro band. ΔΣ stands for the diplomatic corps; both groups of figures may be shorter, and the number then starts at the same place. The size is as published for ordinary plates; character height, spacing and layout are measured from a photograph. The seal is a simplified original drawing. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#4F9DDE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 28,
+        "y": 17,
+        "width": 33,
+        "height": 33,
+        "viewBox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "markup": "<circle cx=\"15\" cy=\"15\" r=\"14\" fill=\"#5AA3DF\" stroke=\"#FFFFFF\" stroke-width=\"1.6\"/><circle cx=\"15\" cy=\"15\" r=\"11.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-dasharray=\"1.5 1.1\"/><path d=\"M10 9 H20 V16 Q19.5 20.6 15 22.4 Q10.5 20.6 10 16Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/><path d=\"M15 9 V22 M10 14.4 H20\" stroke=\"#FFFFFF\" stroke-width=\"1.5\"/>"
+      },
+      {
+        "id": "country-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 24.2,
+        "y": 66.7,
+        "width": 42.6,
+        "size": 22.6,
+        "scaleX": 0.96,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 80.4,
+        "y": 18.8,
+        "width": 109.2,
+        "size": 71.4,
+        "scaleX": 0.93,
+        "text": "ΔΣ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 187.7,
+        "y": 18.8,
+        "width": 266.7,
+        "size": 71.4,
+        "scaleX": 1.02,
+        "text": "31￼12",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 56,
+          "height": 9,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        },
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.6
+      }
+    ]
+  }
+}

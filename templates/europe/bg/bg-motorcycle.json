@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bg-motorcycle",
+  "names": {
+    "en": "Bulgaria · Motorcycle",
+    "zh": "保加利亚 · 摩托车"
+  },
+  "country": "BG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "LL L NNNN",
+    "sample": "CA A 5096",
+    "letters": "ABCEHKMOPTXY",
+    "hint": {
+      "en": "Region code and letter above, 4 digits below",
+      "zh": "上行为地区代码和 1 位字母，下行为 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL L",
+        "sample": "CA A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5096",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bulgaria",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Bulgarien)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_Bulgaria_motorcycle.JPG",
+    "https://commons.wikimedia.org/wiki/File:Plak_motor2-BG.png"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The pages read give no size for this plate; 240 x 180 mm is an estimate from the proportions of a photograph and a published drawing. Layout, character height and spacing are measured from the photograph. Motorcycles carry one series letter. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 180,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 180,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 172,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 35,
+        "width": 38,
+        "height": 38,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9.4,
+        "y": 116,
+        "width": 40.3,
+        "size": 22,
+        "scaleX": 1.03,
+        "text": "BG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.9,
+        "y": 2.9,
+        "width": 234.2,
+        "height": 174.2,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 57,
+        "y": 24.2,
+        "width": 170.1,
+        "size": 57.6,
+        "scaleX": 0.82,
+        "text": "CA A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "wordSpacing": 16,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 64.1,
+        "y": 99.2,
+        "width": 164.9,
+        "size": 57.6,
+        "scaleX": 0.86,
+        "text": "5096",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

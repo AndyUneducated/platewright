@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ee-motorcycle",
+  "names": {
+    "en": "Estonia · Motorcycle",
+    "zh": "爱沙尼亚 · 摩托车"
+  },
+  "country": "EE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "NNLL",
+    "sample": "34CF",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVXYZ",
+    "hint": {
+      "en": "2 digits + 2 letters",
+      "zh": "2 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Estonia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Estland)",
+    "https://commons.wikimedia.org/wiki/File:Estonia_licenseplate_motorcycle.JPG",
+    "https://commons.wikimedia.org/wiki/File:Estonian_motorcycle_plate.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The size, 177 x 101 mm, is as published; character height, spacing and band are measured from a photograph. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 177,
+      "height": 101,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177,
+        "height": 101,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 37,
+        "height": 94,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.5,
+        "y": 17.5,
+        "width": 31,
+        "height": 31,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 2.4,
+        "y": 69,
+        "width": 38.7,
+        "size": 14.5,
+        "scaleX": 1.06,
+        "text": "EST",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.3,
+        "y": 2.3,
+        "width": 172.4,
+        "height": 96.4,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 45.2,
+        "y": 30,
+        "width": 119.7,
+        "size": 47,
+        "scaleX": 0.72,
+        "text": "34CF",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.5,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "al-diplomatic",
+  "names": {
+    "en": "Albania · Diplomatic",
+    "zh": "阿尔巴尼亚 · 外交牌照"
+  },
+  "country": "AL",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "\\C\\D NN NNL",
+    "sample": "CD 12 03A",
+    "letters": "ABCDEFGHJKLMNPRSTUVXYZ",
+    "hint": {
+      "en": "CD + 2-digit country code + 2 digits + letter",
+      "zh": "CD + 2 位国家代码 + 2 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN NNL",
+        "sample": "12 03A",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Albania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Albanien)",
+    "https://commons.wikimedia.org/wiki/File:License_Plate_-_Albania_-_Corps_diplomatique_Vehicle.png",
+    "https://commons.wikimedia.org/wiki/File:Albania_diplomatic_license_plate_CD_21_16A.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the typeface, which Albania alone uses according to the article. Green on white, without the blue field at the right. The size is as published; character height, spacing and layout are measured from a photograph and a published drawing. CD stands for the diplomatic corps, TR for other embassy staff. The eagle and the hologram are simplified original drawings. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 50,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 11.6,
+        "y": 70,
+        "width": 35.8,
+        "size": 20,
+        "scaleX": 1,
+        "text": "AL",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-eagle",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 11,
+        "y": 12,
+        "width": 37,
+        "height": 40.8,
+        "viewBox": [
+          0,
+          0,
+          40,
+          44
+        ],
+        "markup": "<g><path d=\"M20 11 C18.6 8 17.6 5.4 14.6 4.4 C12.6 3.8 11 4.6 9.4 6.6 L12.6 7 L10.4 9.4 L13.8 9.2 C14.6 10.6 15 12 14.8 13.4 C11.6 12.6 8.6 10.6 6.8 8 L6.4 11 L3.4 9.6 L4.6 13 L1.4 12.8 L3.8 16 L0.8 17 L4 19 L1.6 21.2 L5.2 21.8 L4 24.6 L7.6 23.8 L7.8 26.6 L11 24.4 C11.8 26 12.8 27.4 13.4 28.6 L9.6 31.4 L12.6 31.6 L12 34.4 L15.6 31.8 L17 34 L15.4 39 L18.2 37.6 L20 42 H20.4 V11 Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(40 0) scale(-1 1)\"><path d=\"M20 11 C18.6 8 17.6 5.4 14.6 4.4 C12.6 3.8 11 4.6 9.4 6.6 L12.6 7 L10.4 9.4 L13.8 9.2 C14.6 10.6 15 12 14.8 13.4 C11.6 12.6 8.6 10.6 6.8 8 L6.4 11 L3.4 9.6 L4.6 13 L1.4 12.8 L3.8 16 L0.8 17 L4 19 L1.6 21.2 L5.2 21.8 L4 24.6 L7.6 23.8 L7.8 26.6 L11 24.4 C11.8 26 12.8 27.4 13.4 28.6 L9.6 31.4 L12.6 31.6 L12 34.4 L15.6 31.8 L17 34 L15.4 39 L18.2 37.6 L20 42 H20.4 V11 Z\" fill=\"#FFFFFF\"/></g>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.9,
+        "y": 2.9,
+        "width": 514.2,
+        "height": 104.2,
+        "radius": 9,
+        "stroke": "#2F7F66",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 77.8,
+        "y": 20.5,
+        "width": 92.4,
+        "size": 70,
+        "scaleX": 0.74,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2F7F66",
+        "stroke": "#2F7F66",
+        "strokeWidth": 3
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 188,
+        "y": 46,
+        "width": 19,
+        "height": 19,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#D5DADF\" stroke=\"#A9B1B9\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"5.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M4 14 L14 4 M6 16 L16 6\" stroke=\"#F4F7F9\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 217.5,
+        "y": 20.5,
+        "width": 272,
+        "size": 70,
+        "scaleX": 0.85,
+        "text": "12 03A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "wordSpacing": 12,
+        "fit": "squeeze",
+        "fill": "#2F7F66",
+        "stroke": "#2F7F66",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

@@ -17,14 +17,37 @@
     "hint": {
       "en": "3 digits + 3 letters, the first for the region",
       "zh": "3 位数字 + 3 位字母（首字母代表地区）"
-    }
+    },
+    "segments": [
+      {
+        "layer": "digits",
+        "pattern": "NNN",
+        "sample": "882",
+        "label": {
+          "en": "Digits",
+          "zh": "数字"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "JAG",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Estonia",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Estland)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Estland)",
+    "https://commons.wikimedia.org/wiki/File:Estonian_license_plate_1993-2004.jpg",
+    "https://commons.wikimedia.org/wiki/File:Estonia_1993_vehicle_registration_plate.gif"
   ],
-  "notes": "Gidole, widened and with a stroke, stands in for the lettering. The plate is 520 x 113 mm according to two of the articles (520 x 110 mm in the summary box of one); character height, spacing and band are measured from a published drawing of the plate. The size of the older plate is not stated; the sticker for the yearly inspection is simplified. The shades are estimates.",
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The plate is 520 x 113 mm according to two of the articles (520 x 110 mm in the summary box of one), which agrees with a photograph; character height, spacing and the sticker for the yearly inspection are measured from it. The sticker changed colour every year and is simplified. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -61,47 +84,100 @@
         "role": "sticker",
         "type": "rect",
         "visible": true,
-        "x": 233,
-        "y": 20,
-        "width": 34,
-        "height": 74,
+        "x": 231,
+        "y": 19,
+        "width": 36,
+        "height": 75,
         "fill": "#E8602C",
-        "radius": 2
+        "radius": 1.5
+      },
+      {
+        "id": "sticker-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 239,
+        "y": 24,
+        "width": 20,
+        "height": 65,
+        "fill": "#F4C9A8",
+        "radius": 1.5
       },
       {
         "id": "sticker-year",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 235,
-        "y": 48,
-        "width": 30,
-        "size": 18,
-        "text": "00",
+        "x": 240.6,
+        "y": 32.5,
+        "width": 16.9,
+        "size": 23,
+        "scaleX": 0.72,
+        "text": "0",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "sticker-year-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 240.6,
+        "y": 60.5,
+        "width": 16.9,
+        "size": 23,
+        "scaleX": 0.72,
+        "text": "0",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "digits",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 36.3,
+        "y": 20.5,
+        "width": 156.5,
+        "size": 72,
+        "scaleX": 0.85,
+        "text": "882",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 20,
-        "y": 20.8,
-        "width": 488,
-        "size": 71.45,
-        "scaleX": 1.02,
-        "text": "882 JAG",
+        "x": 310.9,
+        "y": 20.5,
+        "width": 173.3,
+        "size": 72,
+        "scaleX": 0.93,
+        "text": "JAG",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -2.32,
-        "wordSpacing": 73.96,
+        "letterSpacing": 2,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.55
+        "strokeWidth": 3
       }
     ]
   }

@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "al-motorcycle",
+  "names": {
+    "en": "Albania · Motorcycle",
+    "zh": "阿尔巴尼亚 · 摩托车"
+  },
+  "country": "AL",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "LL NNN",
+    "sample": "AB 123",
+    "letters": "ABCDEFGHJKLMNPRSTUVXYZ",
+    "hint": {
+      "en": "2 letters above, 3 digits below",
+      "zh": "上行 2 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Albania",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Albanien)",
+    "https://commons.wikimedia.org/wiki/File:License_Plate_-_Albania_-_Private_Motorcycle.png",
+    "https://commons.wikimedia.org/wiki/File:Albania_motorcycle_plate.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the typeface, which Albania alone uses according to the article. The size, 212 x 205 mm, is as published; the article also gives a smaller one of 177 x 177 mm. Character height, spacing and layout are measured from a published drawing and compared with a photograph. The eagle and the hologram are simplified original drawings; the ring at the right marks the field for a sticker. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 212,
+      "height": 205,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 212,
+        "height": 205,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 49,
+        "height": 101.5,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10.6,
+        "y": 68,
+        "width": 35.7,
+        "size": 21,
+        "scaleX": 0.95,
+        "text": "AL",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-eagle",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 9.5,
+        "y": 17,
+        "width": 40,
+        "height": 44.1,
+        "viewBox": [
+          0,
+          0,
+          40,
+          44
+        ],
+        "markup": "<g><path d=\"M20 11 C18.6 8 17.6 5.4 14.6 4.4 C12.6 3.8 11 4.6 9.4 6.6 L12.6 7 L10.4 9.4 L13.8 9.2 C14.6 10.6 15 12 14.8 13.4 C11.6 12.6 8.6 10.6 6.8 8 L6.4 11 L3.4 9.6 L4.6 13 L1.4 12.8 L3.8 16 L0.8 17 L4 19 L1.6 21.2 L5.2 21.8 L4 24.6 L7.6 23.8 L7.8 26.6 L11 24.4 C11.8 26 12.8 27.4 13.4 28.6 L9.6 31.4 L12.6 31.6 L12 34.4 L15.6 31.8 L17 34 L15.4 39 L18.2 37.6 L20 42 H20.4 V11 Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(40 0) scale(-1 1)\"><path d=\"M20 11 C18.6 8 17.6 5.4 14.6 4.4 C12.6 3.8 11 4.6 9.4 6.6 L12.6 7 L10.4 9.4 L13.8 9.2 C14.6 10.6 15 12 14.8 13.4 C11.6 12.6 8.6 10.6 6.8 8 L6.4 11 L3.4 9.6 L4.6 13 L1.4 12.8 L3.8 16 L0.8 17 L4 19 L1.6 21.2 L5.2 21.8 L4 24.6 L7.6 23.8 L7.8 26.6 L11 24.4 C11.8 26 12.8 27.4 13.4 28.6 L9.6 31.4 L12.6 31.6 L12 34.4 L15.6 31.8 L17 34 L15.4 39 L18.2 37.6 L20 42 H20.4 V11 Z\" fill=\"#FFFFFF\"/></g>"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 163.5,
+        "y": 4.5,
+        "width": 44,
+        "height": 101.5,
+        "fill": "#003399"
+      },
+      {
+        "id": "right-ring",
+        "role": "band-right",
+        "type": "ellipse",
+        "visible": true,
+        "x": 170,
+        "y": 64,
+        "width": 31,
+        "height": 31,
+        "stroke": "#DDE6F2",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 206,
+        "height": 199,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 80.2,
+        "y": 23,
+        "width": 76.7,
+        "size": 71,
+        "scaleX": 0.58,
+        "text": "AB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 57,
+        "y": 44,
+        "width": 20,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"#D5DADF\" stroke=\"#A9B1B9\" stroke-width=\"0.8\"/><circle cx=\"10\" cy=\"10\" r=\"5.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M4 14 L14 4 M6 16 L16 6\" stroke=\"#F4F7F9\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 32.6,
+        "y": 116,
+        "width": 142.8,
+        "size": 72,
+        "scaleX": 0.88,
+        "text": "123",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

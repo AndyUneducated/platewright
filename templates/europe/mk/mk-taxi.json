@@ -11,7 +11,7 @@
   "fidelity": "likeness",
   "era": "2019-present",
   "serial": {
-    "pattern": "",
+    "pattern": "\\S\\K NNNN LL",
     "sample": "SK 8546 AR",
     "hint": {
       "en": "Town + 4 digits + 2 letters",
@@ -20,7 +20,7 @@
     "segments": [
       {
         "layer": "town",
-        "pattern": "",
+        "pattern": "\\S\\K",
         "sample": "SK",
         "label": {
           "en": "Town",
@@ -29,20 +29,88 @@
       },
       {
         "layer": "serial",
-        "pattern": "NNNN \\A\\R",
+        "pattern": "NNNN LL",
         "sample": "8546 AR",
         "label": {
           "en": "Number",
           "zh": "号码"
         }
+      },
+      {
+        "layer": "badge-town",
+        "pattern": "",
+        "sample": "СК",
+        "mirror": {
+          "of": "town",
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
+      },
+      {
+        "layer": "badge-series",
+        "pattern": "",
+        "sample": "АР",
+        "mirror": {
+          "of": "serial",
+          "run": 2,
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
       }
-    ]
+    ],
+    "letters": "ABCDEFGHIJKLMNOPRSTUVZ"
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)",
+    "https://commons.wikimedia.org/wiki/File:North_Macedonia_taxi_license_plate.jpg"
   ],
-  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The red field repeats the town code and the series letters in Cyrillic, so change it together with the serial; Random therefore changes only the digits. The yellow background is described in the article; no picture was found, so the layout is that of the ordinary plate. The shades are estimates.",
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; colours, character height, spacing and layout are measured from a photograph of a taxi plate with NMK in the blue field. The red field repeats the town code and the series letters in Cyrillic and follows the serial. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -59,7 +127,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#FFD100"
+        "fill": "#F3BC22"
       },
       {
         "id": "band",
@@ -70,7 +138,7 @@
         "y": 4,
         "width": 44,
         "height": 102,
-        "fill": "#1631B8"
+        "fill": "#2E6DB8"
       },
       {
         "id": "band-text",
@@ -85,7 +153,7 @@
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#F6DC86"
       },
       {
         "id": "border",
@@ -105,80 +173,80 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 53,
-        "y": 17,
-        "width": 96,
-        "size": 75.08,
-        "scaleX": 0.83,
+        "x": 54.7,
+        "y": 18.7,
+        "width": 95.6,
+        "size": 71.6,
+        "scaleX": 0.79,
         "text": "SK",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.95,
+        "letterSpacing": 0,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.92
+        "strokeWidth": 2.4
       },
       {
         "id": "badge",
         "role": "emblem",
         "type": "rect",
         "visible": true,
-        "x": 155,
-        "y": 33,
-        "width": 38,
+        "x": 160,
+        "y": 30,
+        "width": 34,
         "height": 46,
-        "fill": "#E0262C"
+        "fill": "#B5261F"
       },
       {
         "id": "badge-town",
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 157,
-        "y": 37.5,
-        "width": 34,
-        "size": 16,
+        "x": 161,
+        "y": 34.5,
+        "width": 32,
+        "size": 15,
         "text": "СК",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#F7D21E"
+        "fill": "#F5E3B0"
       },
       {
         "id": "badge-series",
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 157,
-        "y": 58.5,
-        "width": 34,
-        "size": 16,
+        "x": 161,
+        "y": 56,
+        "width": 32,
+        "size": 15,
         "text": "АР",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#F7D21E"
+        "fill": "#F5E3B0"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 198,
-        "y": 16.9,
-        "width": 314,
-        "size": 75.18,
-        "scaleX": 0.85,
+        "x": 198.7,
+        "y": 18.7,
+        "width": 305.6,
+        "size": 71.6,
+        "scaleX": 0.76,
         "text": "8546 AR",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -1.4,
-        "wordSpacing": -10.36,
+        "letterSpacing": 1,
+        "wordSpacing": -2,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.82
+        "strokeWidth": 2.4
       }
     ]
   }

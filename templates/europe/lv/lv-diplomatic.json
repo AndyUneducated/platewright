@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lv-diplomatic",
+  "names": {
+    "en": "Latvia · Diplomatic",
+    "zh": "拉脱维亚 · 外交牌照"
+  },
+  "country": "LV",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "\\C\\D￼NNNN",
+    "sample": "CD￼1234",
+    "hint": {
+      "en": "CD + 2-digit country code + 2 digits",
+      "zh": "CD + 2 位国家代码 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "￼NNNN",
+        "sample": "￼1234",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Latvia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Lettland)",
+    "https://lv.wikipedia.org/wiki/Latvijas_transportlīdzekļu_numura_zīmes",
+    "https://commons.wikimedia.org/wiki/File:Latvian_Diplomatic_number_plate_CD-1234.svg",
+    "https://commons.wikimedia.org/wiki/File:Saeim%C4%81_viesojas_Turcijas_parlamenta_priek%C5%A1s%C4%93d%C4%93t%C4%81js_(5413126242).jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. Black on red, without the Euro band. CD stands for the diplomatic corps, CC for consulates, C for other staff. The size of type A is as published; character height and spacing are measured from a published drawing, and a photograph of a car confirms colours and layout. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#C92A1E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68.8,
+        "y": 18.5,
+        "width": 133.4,
+        "size": 73,
+        "scaleX": 1.03,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 209.9,
+        "y": 18.5,
+        "width": 296.2,
+        "size": 73,
+        "scaleX": 0.98,
+        "text": "￼1234",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 52,
+          "height": 8,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

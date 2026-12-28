@@ -1,0 +1,285 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mk-motorcycle",
+  "names": {
+    "en": "North Macedonia · Motorcycle",
+    "zh": "北马其顿 · 摩托车"
+  },
+  "country": "MK",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2012-2019",
+  "serial": {
+    "pattern": "\\O\\H NNNN LL",
+    "sample": "OH 2265 AB",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVZ",
+    "hint": {
+      "en": "Town code, 4 digits, 2 letters in three rows",
+      "zh": "三行：城市代码、4 位数字、2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "town",
+        "pattern": "\\O\\H",
+        "sample": "OH",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2265",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "badge-town",
+        "pattern": "",
+        "sample": "ОХ",
+        "mirror": {
+          "of": "town",
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
+      },
+      {
+        "layer": "badge-series",
+        "pattern": "",
+        "sample": "АБ",
+        "mirror": {
+          "of": "letters",
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Macedonia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Nordmazedonien)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_Macedonia_motorcycle_new.JPG"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The pages read give no size; 200 x 200 mm is an estimate for the almost square plate. Layout, character height and spacing are measured from a photograph of a plate with MK in the blue field; since 2019 new plates say NMK, of which no picture was found. The red field repeats the town code and the series letters in Cyrillic and follows the serial. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 37,
+        "height": 65,
+        "fill": "#2459D6"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8.1,
+        "y": 44,
+        "width": 29.9,
+        "size": 15,
+        "scaleX": 1.03,
+        "text": "MK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 195,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "town",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61.3,
+        "y": 18.8,
+        "width": 73.5,
+        "size": 47.4,
+        "scaleX": 0.73,
+        "text": "OH",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 154,
+        "y": 30,
+        "width": 25,
+        "height": 27,
+        "fill": "#DA3125"
+      },
+      {
+        "id": "badge-town",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 155.7,
+        "y": 32.5,
+        "width": 21.6,
+        "size": 9.5,
+        "scaleX": 0.95,
+        "text": "ОХ",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F0B63C"
+      },
+      {
+        "id": "badge-series",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 155.7,
+        "y": 45,
+        "width": 21.6,
+        "size": 9.5,
+        "scaleX": 1.01,
+        "text": "АБ",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F0B63C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 76.8,
+        "width": 169.1,
+        "size": 47.4,
+        "scaleX": 0.84,
+        "text": "2265",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 12,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61.3,
+        "y": 136.8,
+        "width": 73.5,
+        "size": 47.4,
+        "scaleX": 0.77,
+        "text": "AB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

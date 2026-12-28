@@ -1,0 +1,173 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xk-motorcycle",
+  "names": {
+    "en": "Kosovo · Motorcycle",
+    "zh": "科索沃 · 摩托车"
+  },
+  "country": "XK",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NN NNN￼\\RL",
+    "sample": "01 101￼RA",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVXYZ",
+    "hint": {
+      "en": "Region code above, 3 digits + R and a letter below",
+      "zh": "上行为地区代码，下行为 3 位数字 + R 和 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN￼\\RL",
+        "sample": "101￼RA",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://cps.rks-gov.net/wp-content/uploads/2020/09/UDH%C3%8BZIM_ADMINISTRATIV_MPB_NR._07_2019__P%C3%8BR_REGJISTRIMIN_E_MJETEVE.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kosovo",
+    "https://commons.wikimedia.org/wiki/File:Kosovo_moped_or_scooter_license_plate.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The size, 24 x 13 cm, the R series and the layout follow article 34 of the administrative instruction of 2019; character height, positions, band and frame are measured from the scale drawing in its annex, which is 24 x 13 cm. Smaller motorcycles carry 10 x 15 cm in three rows. The arms are a simplified original drawing. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 2.4,
+        "y": 2.4,
+        "width": 38.4,
+        "height": 60.4,
+        "fill": "#0A4EA2"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.9,
+        "y": 36,
+        "width": 31.1,
+        "size": 15.5,
+        "scaleX": 0.77,
+        "text": "RKS",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#CFA95B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.4,
+        "y": 1.4,
+        "width": 237.2,
+        "height": 127.2,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96.7,
+        "y": 13.2,
+        "width": 43.7,
+        "size": 37.1,
+        "scaleX": 0.76,
+        "text": "01",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 156.5,
+        "y": 20.5,
+        "width": 22,
+        "height": 26.4,
+        "viewBox": [
+          0,
+          0,
+          40,
+          48
+        ],
+        "markup": "<path d=\"M2 2 H38 V26 C38 37 29 43 20 46 C11 43 2 37 2 26 Z\" fill=\"#244AA5\" stroke=\"#D0A650\" stroke-width=\"2.4\"/><path d=\"M17.4 18.4 L20.4 16.4 L22.4 20 L27 22.6 L30 27 L27.6 30.4 L24 31.2 L22.6 35.4 L18.8 38.6 L17.4 34 L13.4 31.4 L10.4 26.4 L13.2 22.8 Z\" fill=\"#D0A650\"/><polygon points=\"7.6,11.5 8.2,13.2 10.0,13.2 8.6,14.3 9.1,16.0 7.6,15.0 6.1,16.0 6.6,14.3 5.2,13.2 7.0,13.2\" fill=\"#FFFFFF\"/><polygon points=\"12.2,8.9 12.8,10.6 14.6,10.6 13.2,11.7 13.7,13.4 12.2,12.4 10.7,13.4 11.2,11.7 9.8,10.6 11.6,10.6\" fill=\"#FFFFFF\"/><polygon points=\"17.2,7.3 17.8,9.0 19.6,9.0 18.2,10.1 18.7,11.8 17.2,10.8 15.7,11.8 16.2,10.1 14.8,9.0 16.6,9.0\" fill=\"#FFFFFF\"/><polygon points=\"22.8,7.3 23.4,9.0 25.2,9.0 23.8,10.1 24.3,11.8 22.8,10.8 21.3,11.8 21.8,10.1 20.4,9.0 22.2,9.0\" fill=\"#FFFFFF\"/><polygon points=\"27.8,8.9 28.4,10.6 30.2,10.6 28.8,11.7 29.3,13.4 27.8,12.4 26.3,13.4 26.8,11.7 25.4,10.6 27.2,10.6\" fill=\"#FFFFFF\"/><polygon points=\"32.4,11.5 33.0,13.2 34.8,13.2 33.4,14.3 33.9,16.0 32.4,15.0 30.9,16.0 31.4,14.3 30.0,13.2 31.8,13.2\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56.6,
+        "y": 78.7,
+        "width": 124.4,
+        "size": 37.1,
+        "scaleX": 0.76,
+        "text": "101￼RA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.5,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 14.4,
+          "height": 6,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

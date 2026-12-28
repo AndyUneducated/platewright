@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-diplomatic",
+  "names": {
+    "en": "Ukraine · Diplomatic",
+    "zh": "乌克兰 · 外交牌照"
+  },
+  "country": "UA",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2026-present",
+  "serial": {
+    "pattern": "\\C\\D NNN NNN",
+    "sample": "CD 036 011",
+    "hint": {
+      "en": "CD + 3-digit country code + 3 digits",
+      "zh": "CD + 3 位国家代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NNN",
+        "sample": "036 011",
+        "label": {
+          "en": "Country and serial",
+          "zh": "国家与序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ukraine",
+    "https://commons.wikimedia.org/wiki/File:UA-CD_2026-CD036011.jpg"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. White on olive green, the form introduced in April 2026; before, diplomatic plates were black on white with D or DP. The size is as published for ordinary plates; character height, spacing, band and colours are measured from a photograph. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#73903A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 49,
+        "height": 104,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10.6,
+        "y": 72,
+        "width": 36.8,
+        "size": 21,
+        "scaleX": 0.97,
+        "text": "UA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 11,
+        "y": 18,
+        "width": 35,
+        "height": 24.7,
+        "viewBox": [
+          0,
+          0,
+          34,
+          24
+        ],
+        "markup": "<rect width=\"34\" height=\"12\" fill=\"#3FA0E8\"/><rect y=\"12\" width=\"34\" height=\"12\" fill=\"#FFD500\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 106.6,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 69.3,
+        "y": 19.1,
+        "width": 114.5,
+        "size": 73.8,
+        "scaleX": 0.88,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 210.1,
+        "y": 19.1,
+        "width": 288.8,
+        "size": 73.8,
+        "scaleX": 0.81,
+        "text": "036 011",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      }
+    ]
+  }
+}
