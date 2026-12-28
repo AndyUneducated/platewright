@@ -9,7 +9,7 @@
   "country": "SG",
   "category": "passenger",
   "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "verified": "2026-12-28",
   "serial": {
     "pattern": "SLL NNNN L",
     "sample": "SNB 4827 D",
@@ -45,11 +45,11 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Singapore",
     "https://commons.wikimedia.org/wiki/Category:License_plates_of_Singapore"
   ],
-  "notes": "Overpass stands in for the Charles Wright style lettering; LTA prescribes no typeface. LTA gives characters 70 mm tall and 50 mm wide with 10 mm strokes, 10 mm between characters, 20 mm between letters and digits, and margins of 10 mm above and below and 20 mm at the sides. The 325 x 160 mm plate given by Wikipedia cannot hold two rows of 70 mm characters with the prescribed margins, so they are 62 mm here. The check letter is computed: turn the last two prefix letters into numbers (A = 1 to Z = 26, with a 0 first when there is only one), add the number padded to four digits, multiply the six values by 9, 4, 5, 4, 3 and 2, add the products and divide by 19; the remainder 0 to 18 picks a letter from AZYXUTSRPMLKJHGEDCB.",
+  "notes": "Overpass stands in for the Charles Wright style lettering; LTA prescribes no typeface. LTA gives characters 70 mm tall and 50 mm wide with 10 mm strokes, 10 mm between characters, 20 mm between letters and digits, and margins of 10 mm above and below and 20 mm at the sides. For two rows the LTA drawing adds a gap of 15 mm between them. No plate size is published: 340 x 175 mm is the smallest plate that holds four digits and the check letter with these dimensions. Wikipedia gives 325 x 160 mm, which cannot. The check letter is computed: turn the last two prefix letters into numbers (A = 1 to Z = 26, with a 0 first when there is only one), add the number padded to four digits, multiply the six values by 9, 4, 5, 4, 3 and 2, add the products and divide by 19; the remainder 0 to 18 picks a letter from AZYXUTSRPMLKJHGEDCB.",
   "design": {
     "plate": {
-      "width": 325,
-      "height": 160,
+      "width": 340,
+      "height": 175,
       "cornerRadius": 9
     },
     "layers": [
@@ -60,8 +60,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 325,
-        "height": 160,
+        "width": 340,
+        "height": 175,
         "fill": "#121212"
       },
       {
@@ -71,8 +71,8 @@
         "visible": true,
         "x": 3,
         "y": 3,
-        "width": 319,
-        "height": 154,
+        "width": 334,
+        "height": 169,
         "radius": 8,
         "stroke": "#F5F5F5",
         "strokeWidth": 1.8
@@ -82,32 +82,35 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 50,
-        "y": 13.0,
-        "width": 225,
-        "size": 62,
+        "x": 60,
+        "y": 10,
+        "width": 220,
+        "size": 70,
         "text": "SNB",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 8
+        "letterSpacing": 7,
+        "scaleX": 1.06
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 20,
-        "y": 85.0,
-        "width": 285,
-        "size": 62,
+        "x": 17,
+        "y": 95,
+        "width": 306,
+        "size": 70,
         "text": "4827 D",
         "font": "overpass",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#F5F5F5",
-        "letterSpacing": 5
+        "letterSpacing": 6,
+        "scaleX": 1.06,
+        "wordSpacing": -3
       }
     ]
   }

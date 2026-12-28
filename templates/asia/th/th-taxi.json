@@ -10,10 +10,10 @@
   "category": "commercial",
   "fidelity": "likeness",
   "era": "1997-present",
-  "verified": "2026-12-27",
+  "verified": "2026-12-28",
   "serial": {
-    "pattern": "1มL NNNN",
-    "sample": "1มก 7462",
+    "pattern": "1 มL NNNN",
+    "sample": "1 มก 7462",
     "letters": "กขคฆงจฉช",
     "hint": {
       "en": "Series letters + up to 4 digits; the province is separate. Metered taxis start with ท, yellow and green ones with ม; a digit in front follows when the pairs run out.",
@@ -21,9 +21,18 @@
     },
     "segments": [
       {
+        "layer": "prefix",
+        "pattern": "1",
+        "sample": "1",
+        "label": {
+          "en": "Prefix digit",
+          "zh": "前缀数字"
+        }
+      },
+      {
         "layer": "letters",
-        "pattern": "1มL",
-        "sample": "1มก",
+        "pattern": "มL",
+        "sample": "มก",
         "label": {
           "en": "Letters",
           "zh": "字母"
@@ -42,9 +51,12 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Thailand",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Thailand"
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Thailand",
+    "https://lawplayer.com/th/act/ocs-%E0%B8%A30001-2B-0005",
+    "https://olavsplates.com/thailand.html",
+    "https://licenseplatemania.com/landenpaginas/thailand.htm"
   ],
-  "notes": "Noto Sans Thai and Barlow Semi Condensed stand in for the official dies. Size, colours and letters from Wikipedia, which cites the ministerial regulation of 2011; the regulation itself could not be opened, so character heights and positions are measured from photographs. The embossed Department of Land Transport seal is a plain ring with its letters, and the wavy security line is simplified. Metered taxis start with ท, yellow and green ones with ม; a digit in front follows when the pairs run out.",
+  "notes": "Noto Sans Thai and Barlow Semi Condensed stand in for the official dies. The ministerial regulation of B.E. 2554 (2011) on plate size, appearance and colour (full text republished by lawplayer.com; the Royal Gazette copy refuses automated access) gives 340 x 150 mm with an embossed edge, digits and class letters at least 58 mm tall, digits at least 31 mm and letters at least 38 mm wide, the province at least 21 mm tall, and the Department of Land Transport seal at the bottom right. Yellow with a black edge for hired cars with up to seven seats. Heights and positions follow a photograph of a car plate of the same layout; no large photograph of a taxi plate was found. The seal is a plain ring with its letters, and the wavy security line is simplified. Metered taxis start with ท, yellow and green ones with ม. The regulation puts a digit 1 to 9 in front once the letter pairs run out.",
   "design": {
     "plate": {
       "width": 340,
@@ -68,13 +80,13 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.6,
-        "y": 3.6,
-        "width": 332.8,
-        "height": 142.8,
-        "radius": 9,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 144,
+        "radius": 8,
         "stroke": "#141414",
-        "strokeWidth": 2.8
+        "strokeWidth": 4.4
       },
       {
         "id": "security-line",
@@ -82,7 +94,7 @@
         "type": "svg",
         "visible": true,
         "x": 10,
-        "y": 78,
+        "y": 87,
         "width": 320,
         "height": 8,
         "viewBox": [
@@ -95,20 +107,37 @@
         "opacity": 0.45
       },
       {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 15.5,
+        "width": 39,
+        "size": 61,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0
+      },
+      {
         "id": "letters",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 20.0,
-        "width": 144,
-        "size": 55,
-        "text": "1มก",
-        "font": "barlow-semi-condensed",
-        "align": "end",
+        "x": 55,
+        "y": 0,
+        "width": 96,
+        "size": 76.3,
+        "text": "มก",
+        "font": "noto-sans-thai",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 2
+        "letterSpacing": 9,
+        "scaleX": 0.8
       },
       {
         "id": "serial",
@@ -116,15 +145,15 @@
         "type": "text",
         "visible": true,
         "x": 174,
-        "y": 20.0,
-        "width": 150,
-        "size": 55,
+        "y": 15.5,
+        "width": 152,
+        "size": 61,
         "text": "7462",
         "font": "barlow-semi-condensed",
-        "align": "start",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 4
+        "letterSpacing": 7
       },
       {
         "id": "province",
@@ -132,9 +161,9 @@
         "type": "text",
         "visible": true,
         "x": 52,
-        "y": 102.0,
-        "width": 230,
-        "size": 21,
+        "y": 101.7,
+        "width": 234,
+        "size": 26.5,
         "text": "กรุงเทพมหานคร",
         "font": "noto-sans-thai",
         "align": "middle",
@@ -146,10 +175,10 @@
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 294,
-        "y": 109,
-        "width": 20,
-        "height": 20,
+        "x": 297,
+        "y": 110,
+        "width": 18,
+        "height": 18,
         "viewBox": [
           0,
           0,
@@ -164,10 +193,10 @@
         "role": "emblem",
         "type": "text",
         "visible": true,
-        "x": 296.5,
-        "y": 115.0,
-        "width": 15,
-        "size": 7,
+        "x": 299,
+        "y": 115.5,
+        "width": 14,
+        "size": 6.6,
         "text": "ขส",
         "font": "noto-sans-thai",
         "align": "middle",

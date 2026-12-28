@@ -19,15 +19,18 @@
     }
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Israel",
+    "https://www.chamber.org.il/media/150788/05327.pdf",
+    "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
+    "http://www.worldlicenseplates.com/world/AS_ISRA.html"
   ],
-  "notes": "300 x 150 mm, for imported vehicles. Big Shoulders stands in for the official dies. The standards mark is simplified; character heights and shades are estimated.",
-  "verified": "2026-12-27",
+  "notes": "For vehicles without room for the long plate, such as imported ones. The traffic regulations refer to Israeli Standard SI 5327; its public draft revision of December 2012 (the edition in force was not available) gives 315 x 160 mm, characters 70 mm high starting 26 mm from the top, dashes 10 mm high, a 4 mm border and an 81 mm wide blue field at the bottom. The draft shows seven digits; the closer spacing of eight is estimated. Big Shoulders stands in for the official dies. The standards mark is simplified; shades are estimated.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 300,
-      "height": 150,
-      "cornerRadius": 12
+      "width": 315,
+      "height": 160,
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -37,20 +40,26 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 300,
-        "height": 150,
+        "width": 315,
+        "height": 160,
         "fill": "#F7C933"
       },
       {
         "id": "band",
         "role": "legend-bottom",
-        "type": "rect",
+        "type": "svg",
         "visible": true,
-        "x": 101,
-        "y": 97,
-        "width": 98,
-        "height": 50,
-        "fill": "#1F5BA8"
+        "x": 117,
+        "y": 116,
+        "width": 81,
+        "height": 41,
+        "viewBox": [
+          0,
+          0,
+          81,
+          41
+        ],
+        "markup": "<rect width=\"81\" height=\"41\" fill=\"#1F5BA8\"/>"
       },
       {
         "id": "flag",
@@ -58,37 +67,22 @@
         "type": "asset",
         "asset": "il-flag",
         "visible": true,
-        "x": 107,
-        "y": 104,
-        "width": 46,
-        "height": 33.45
+        "x": 122,
+        "y": 121,
+        "width": 41,
+        "height": 29.82
       },
       {
         "id": "il",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 159,
-        "y": 103.0,
-        "width": 34,
-        "size": 17,
+        "x": 167,
+        "y": 121,
+        "width": 26,
+        "size": 12,
         "text": "IL",
         "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF"
-      },
-      {
-        "id": "country-ar",
-        "role": "legend-bottom",
-        "type": "text",
-        "visible": true,
-        "x": 158,
-        "y": 134.0,
-        "width": 36,
-        "size": 7.5,
-        "text": "إسرائيل",
-        "font": "noto-sans-arabic",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF"
@@ -98,12 +92,27 @@
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 158,
-        "y": 125.0,
-        "width": 36,
+        "x": 166,
+        "y": 135.5,
+        "width": 28,
         "size": 7,
         "text": "ישראל",
         "font": "noto-sans-hebrew",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "country-ar",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 145,
+        "width": 28,
+        "size": 6.5,
+        "text": "إسرائيل",
+        "font": "noto-sans-arabic",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF"
@@ -115,11 +124,11 @@
         "visible": true,
         "x": 3,
         "y": 3,
-        "width": 294,
-        "height": 144,
+        "width": 309,
+        "height": 154,
         "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 2.4
+        "strokeWidth": 4
       },
       {
         "id": "serial",
@@ -127,19 +136,19 @@
         "type": "text",
         "visible": true,
         "x": 12,
-        "y": 16.0,
-        "width": 276,
-        "size": 72,
+        "y": 26,
+        "width": 291,
+        "size": 70,
         "text": "123￼45￼678",
         "font": "big-shoulders",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2,
+        "letterSpacing": 4,
         "inline": {
           "asset": "dash",
-          "width": 9,
-          "height": 6,
+          "width": 10,
+          "height": 10,
           "colors": {
             "fill": "#111111"
           }
@@ -151,10 +160,10 @@
         "type": "asset",
         "asset": "il-stamp",
         "visible": true,
-        "x": 58,
-        "y": 110,
-        "width": 17,
-        "height": 15.3
+        "x": 42,
+        "y": 122,
+        "width": 20,
+        "height": 18
       }
     ]
   }
