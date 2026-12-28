@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-military",
+  "names": {
+    "en": "Canada, Department of National Defence",
+    "zh": "加拿大，国防部车辆"
+  },
+  "country": "CA",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1970-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "68274",
+    "hint": {
+      "en": "5 digits",
+      "zh": "5 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Canada",
+    "https://commons.wikimedia.org/wiki/File:Canada_Federal_license_plate_78579.jpg",
+    "http://www.worldlicenseplates.com/world/CN_CDNX.html",
+    "https://bcpl8s.ca/NationalDefence.html"
+  ],
+  "notes": "Vehicles of the Canadian Armed Forces and the Department of National Defence, valid in every province. The digits are printed on a raised panel; the word CANADA and the border are embossed in dark green. Start of the series after the collector site bcpl8s.ca. No source states the size; it is assumed to be the usual 12 x 6 inches, which fits the proportions of the photograph. Heights, positions and colours are measured from it. Overpass stands in for the digits and the legend. The maple leaves are an original drawing.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FBFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 294.8,
+        "height": 142.4,
+        "radius": 7,
+        "stroke": "#17392F",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "panel",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 18,
+        "y": 43,
+        "width": 268,
+        "height": 87,
+        "radius": 3,
+        "stroke": "#D3D8D6",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "leaf-left",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 15.5,
+        "y": 15.5,
+        "width": 19.5,
+        "height": 21.2,
+        "asset": "ca-maple-leaf",
+        "colors": {
+          "fill": "#E5352D"
+        }
+      },
+      {
+        "id": "leaf-right",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 269.8,
+        "y": 15.5,
+        "width": 19.5,
+        "height": 21.2,
+        "asset": "ca-maple-leaf",
+        "colors": {
+          "fill": "#E5352D"
+        }
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 86.3,
+        "y": 12.7,
+        "width": 132.3,
+        "size": 22.9,
+        "text": "CANADA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17392F",
+        "letterSpacing": 7,
+        "scaleX": 0.69
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20.7,
+        "y": 50.8,
+        "width": 263.5,
+        "size": 76.2,
+        "text": "68274",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16241F",
+        "letterSpacing": 9,
+        "scaleX": 0.69
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 12,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 12,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 133,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 133,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

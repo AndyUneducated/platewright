@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-ns-disabled",
+  "names": {
+    "en": "Nova Scotia, disabled person",
+    "zh": "新斯科舍省，残障人士"
+  },
+  "country": "CA",
+  "subdivision": "CA-NS",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "NL￼NN",
+    "sample": "6K￼48",
+    "hint": {
+      "en": "Digit + letter + 2 digits",
+      "zh": "1 位数字 + 1 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nova_Scotia",
+    "https://commons.wikimedia.org/wiki/File:NS_Handicap_License_Plate.jpg",
+    "http://www.worldlicenseplates.com/world/CN_NOVA.html"
+  ],
+  "notes": "Issued since 1981, at first with a border; the authority called it the handicap plate. Size is the 12 x 6 inch (30 x 15 cm) standard that Wikipedia gives for the province; no provincial document that states it was found, so the plate stays at likeness. Heights, positions and colours are measured from a straight-on photograph. The access symbol is drawn after the international sign. The dash moves with the serial. Barlow Condensed stands in for the serial dies and Overpass for the embossed legends. The renewal stickers are left out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F1F2F6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 72.3,
+        "y": 19,
+        "width": 160.3,
+        "size": 17.5,
+        "text": "NOVA SCOTIA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F3F9A",
+        "letterSpacing": 3,
+        "scaleX": 0.75,
+        "wordSpacing": 6
+      },
+      {
+        "id": "access-symbol",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 31.5,
+        "y": 48.5,
+        "width": 64,
+        "height": 64,
+        "asset": "ca-wheelchair",
+        "colors": {
+          "field": "#2F3F9A",
+          "figure": "#F1F2F6"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 100.8,
+        "y": 48.5,
+        "width": 178.5,
+        "size": 64,
+        "text": "6K￼48",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F3F9A",
+        "letterSpacing": 5,
+        "scaleX": 0.83,
+        "inline": {
+          "asset": "dash",
+          "width": 14,
+          "height": 5.5,
+          "colors": {
+            "fill": "#2F3F9A"
+          }
+        }
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 12.8,
+        "y": 118,
+        "width": 279.3,
+        "size": 15,
+        "text": "CANADA'S OCEAN PLAYGROUND",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F3F9A",
+        "letterSpacing": 2,
+        "scaleX": 0.68
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 62,
+        "y": 10,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238,
+        "y": 10,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 62,
+        "y": 135,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238,
+        "y": 135,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

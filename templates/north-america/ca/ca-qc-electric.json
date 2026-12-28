@@ -1,0 +1,222 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-qc-electric",
+  "names": {
+    "en": "Quebec, electric vehicle",
+    "zh": "魁北克省，电动汽车"
+  },
+  "country": "CA",
+  "subdivision": "CA-QC",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "LNN \\VEL",
+    "sample": "K48 VEC",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
+    "hint": {
+      "en": "Letter + 2 digits, VE + letter",
+      "zh": "1 位字母 + 2 位数字，VE + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Quebec",
+    "https://commons.wikimedia.org/wiki/File:Plaque_d'immatriculation_du_Québec_-_Véhicule_de_promenade_-_Électrique_-_12x6in.png",
+    "http://www.worldlicenseplates.com/world/CN_QUEB.html",
+    "https://saaq.gouv.qc.ca/en/vehicle-registration/categories-licence-plates"
+  ],
+  "notes": "Green plate for battery electric, plug-in hybrid and fuel cell passenger cars; VE stands for \"véhicule électrique\". Size is the 12 x 6 inch (30 x 15 cm) standard that Wikipedia gives for the province; no provincial document that states it was found, so the plate stays at likeness. Layout and colours follow a drawing and a collector's scan. The pictogram of a car with a plug at the bottom left is an original simplified drawing. Overpass stands in for the lettering of \"Québec\" and the motto, Barlow Condensed for the serial dies. The fleur-de-lis is an original drawing. The corner fields for stickers are embossed outlines.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.5,
+        "stroke": "#15601F",
+        "strokeWidth": 3
+      },
+      {
+        "id": "corner-field-1",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 10,
+        "y": 10,
+        "width": 40,
+        "height": 26,
+        "radius": 4,
+        "stroke": "#B9BEC6",
+        "strokeWidth": 0.7
+      },
+      {
+        "id": "corner-field-2",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 254.8,
+        "y": 10,
+        "width": 40,
+        "height": 26,
+        "radius": 4,
+        "stroke": "#B9BEC6",
+        "strokeWidth": 0.7
+      },
+      {
+        "id": "corner-field-4",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 254.8,
+        "y": 116.5,
+        "width": 40,
+        "height": 26,
+        "radius": 4,
+        "stroke": "#B9BEC6",
+        "strokeWidth": 0.7
+      },
+      {
+        "id": "fleurdelise",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 92,
+        "y": 12,
+        "width": 26,
+        "height": 25,
+        "viewBox": [
+          0,
+          0,
+          26,
+          25
+        ],
+        "markup": "<rect width=\"26\" height=\"25\" fill=\"#15601F\"/><path d=\"M13 2.500 C16.500 6.500 16.500 10.500 14.800 14.300 H16 C16.300 10 19 7.300 21.500 8.200 C24.500 9.300 23.500 14 20 13.300 C20.500 15 19 16 17.300 16 V17.500 H15 C15.400 19.300 16.500 20.300 18 20.800 C16.300 22 14.700 21.500 14.300 20.500 C14.200 21.800 13.600 22.800 13 23.300 C12.400 22.800 11.800 21.800 11.700 20.500 C11.300 21.500 9.700 22 8 20.800 C9.500 20.300 10.600 19.300 11 17.500 H8.700 V16 C7 16 5.500 15 6 13.300 C2.500 14 1.500 9.300 4.500 8.200 C7 7.300 9.700 10 10 14.300 H11.200 C9.500 10.500 9.500 6.500 13 2.500 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 17,
+        "width": 92,
+        "size": 17.5,
+        "text": "Québec",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#15601F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.1,
+        "y": 42,
+        "width": 282.6,
+        "size": 68,
+        "text": "K48 VEC",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15601F",
+        "letterSpacing": 3.5,
+        "scaleX": 0.89
+      },
+      {
+        "id": "ev-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 116.5,
+        "width": 40,
+        "height": 26,
+        "asset": "ca-qc-ev-mark"
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 122.5,
+        "width": 133,
+        "size": 11.5,
+        "text": "Je me souviens",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15601F"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 11,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 11,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 135,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 135,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

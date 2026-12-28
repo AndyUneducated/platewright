@@ -1,0 +1,191 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-ns-conservation",
+  "names": {
+    "en": "Nova Scotia, conservation (piping plover)",
+    "zh": "新斯科舍省，自然保护（笛鸻）"
+  },
+  "country": "CA",
+  "subdivision": "CA-NS",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "\\PLLNN",
+    "sample": "PBK48",
+    "hint": {
+      "en": "P + 2 letters + 2 digits",
+      "zh": "P + 2 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nova_Scotia",
+    "https://novascotia.ca/sns/rmv/registration/conservationplate.asp",
+    "http://novascotia.ca/sns/images/rmv/conservationplate.gif",
+    "https://commons.wikimedia.org/wiki/File:NS_conservation_license_plate.jpg"
+  ],
+  "notes": "Part of the fee goes to the Species at Risk Conservation Fund. The province's own picture shows the layout with a dummy serial, a photograph the real format. Size is the 12 x 6 inch (30 x 15 cm) standard that Wikipedia gives for the province; no provincial document that states it was found, so the plate stays at likeness. Heights, positions and colours are measured from that picture. The piping plover on the sand is an original simplified drawing. Barlow Condensed stands in for the serial dies, Source Serif for the province name and Noto Sans for the legend. The renewal stickers are left out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FAFBFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#2350C4",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "corner-boxes",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          297.8,
+          42
+        ],
+        "markup": "<path d=\"M40 0 V36 H0 M257.800 0 V36 H297.800\" fill=\"none\" stroke=\"#2350C4\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70.8,
+        "y": 18,
+        "width": 163.3,
+        "size": 16,
+        "text": "NOVA SCOTIA",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2350C4",
+        "letterSpacing": 0.3,
+        "scaleX": 0.96
+      },
+      {
+        "id": "plover",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 40,
+        "width": 86,
+        "height": 74,
+        "viewBox": [
+          0,
+          0,
+          86,
+          74
+        ],
+        "markup": "<ellipse cx=\"43\" cy=\"62\" rx=\"41\" ry=\"10\" fill=\"#C9A06A\"/><path d=\"M8 60 q10 -4 20 0 M30 66 q12 -4 26 0 M58 60 q10 -4 20 1\" stroke=\"#A97F4B\" stroke-width=\"1.400\" fill=\"none\"/><path d=\"M42 22 C40 12 36 8 32 6 M46 22 C46 12 50 6 56 2 M50 22 C54 14 58 12 62 6\" stroke=\"#8CB07A\" stroke-width=\"1.300\" fill=\"none\"/><path d=\"M34 46 L30 60 M44 47 L50 60 M30 60 l-5 1 M50 60 l6 1\" stroke=\"#D9853B\" stroke-width=\"2\" fill=\"none\"/><path d=\"M2 21 C16 20 30 17 44 19 C52 20 56 16 62 15 C70 14 76 19 76 25 C75 32 68 34 65 38 C58 48 40 50 28 44 C16 38 10 28 2 21 Z\" fill=\"#F7F4EC\" stroke=\"#8D8268\" stroke-width=\"0.800\"/><path d=\"M2 21 C16 20 30 17 44 19 C54 21 58 28 54 34 C46 40 30 38 20 32 C12 28 8 24 2 21 Z\" fill=\"#A79A7C\"/><path d=\"M14 25 L34 30 M20 22 L42 28 M2 21 L20 31\" stroke=\"#6F6650\" stroke-width=\"1.100\" fill=\"none\"/><path d=\"M62 15 C70 13 76 18 76 24 C72 21 66 20 60 22 Z\" fill=\"#A79A7C\"/><path d=\"M56 26 C60 32 66 34 70 31 L69 34 C64 37 57 34 54 29 Z M67 17 L72 17 L72 20 Z\" fill=\"#23211D\"/><path d=\"M75.500 24 L81 25.500 L75.500 27 Z\" fill=\"#E08A2E\"/><path d=\"M80 25.200 L83 26 L79.500 26.500 Z\" fill=\"#23211D\"/><circle cx=\"71\" cy=\"23\" r=\"1.300\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 97.5,
+        "y": 48.5,
+        "width": 189,
+        "size": 64,
+        "text": "PBK48",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2350C4",
+        "letterSpacing": 4,
+        "scaleX": 0.79
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 55.8,
+        "y": 119.5,
+        "width": 193.3,
+        "size": 11,
+        "text": "Conservation - Species at Risk",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2350C4",
+        "scaleX": 0.83
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 12,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 12,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 137,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

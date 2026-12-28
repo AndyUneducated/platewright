@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-on-2020",
+  "names": {
+    "en": "Ontario (2020, withdrawn)",
+    "zh": "安大略省（2020 年，已停发）"
+  },
+  "country": "CA",
+  "subdivision": "CA-ON",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2020",
+  "serial": {
+    "pattern": "\\C\\MLL￼NNN",
+    "sample": "CMHK￼482",
+    "letters": "ABCDEFHJKLM",
+    "hint": {
+      "en": "CM + 2 letters + 3 digits",
+      "zh": "CM + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ontario",
+    "https://commons.wikimedia.org/wiki/File:2020_Ontario_License_Plate_2023-09-23.jpg"
+  ],
+  "notes": "Flat, two-tone blue plate with the slogan \"A place to grow\", issued from February 2020, recalled because it was hard to read at night and given up in May 2020. Series CMAA to CMMZ. Size is the 12 x 6 inch (30 x 15 cm) standard that Wikipedia gives for the province; no provincial document that states it was found, so the plate stays at likeness. Heights, positions and colours are measured from a straight-on photograph. Barlow Condensed stands in for the printed serial and Overpass for the legends. The trillium symbol, the crown and the arcs of the background are original simplified drawings.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 10,
+        "y": 8.5,
+        "width": 285,
+        "height": 133.5,
+        "radius": 6,
+        "fill": "#1F4096"
+      },
+      {
+        "id": "arcs",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 8.5,
+        "width": 285,
+        "height": 133.5,
+        "viewBox": [
+          0,
+          0,
+          285,
+          133.5
+        ],
+        "markup": "<path d=\"M0 25 C40 14 78 7 112 7 C172 7 232 22 270 48 C267 82 258 112 247 133.500 H151 C158 118 163 103 166 91 C120 78 62 88 0 106 Z\" fill=\"#1597DB\"/>"
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 114.3,
+        "y": 22.6,
+        "width": 72.6,
+        "size": 11.5,
+        "text": "Ontario",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.19
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 19.6,
+        "y": 41.8,
+        "width": 268,
+        "size": 66.2,
+        "text": "CMHK￼482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5.5,
+        "scaleX": 0.62,
+        "inline": {
+          "asset": "ca-on-trillium-mark",
+          "width": 24,
+          "height": 24,
+          "colors": {
+            "field": "#FFFFFF",
+            "line": "#1597DB"
+          }
+        }
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78.5,
+        "y": 118.7,
+        "width": 143,
+        "size": 10.7,
+        "text": "A PLACE TO GROW",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8,
+        "scaleX": 0.95
+      },
+      {
+        "id": "corner-crown",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 266,
+        "y": 116,
+        "width": 22,
+        "height": 22,
+        "asset": "ca-on-crown",
+        "colors": {
+          "fill": "#FFFFFF",
+          "gap": "#1F4096"
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 17,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 17,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 130,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 130,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

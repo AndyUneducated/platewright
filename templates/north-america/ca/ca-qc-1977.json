@@ -1,0 +1,247 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-qc-1977",
+  "names": {
+    "en": "Quebec (1977)",
+    "zh": "魁北克省（1977 年）"
+  },
+  "country": "CA",
+  "subdivision": "CA-QC",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1977",
+  "serial": {
+    "pattern": "NNNLNNN",
+    "sample": "482S671",
+    "letters": "RSTV",
+    "hint": {
+      "en": "3 digits + small letter + 3 digits",
+      "zh": "3 位数字 + 小号字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482"
+      },
+      {
+        "layer": "letter",
+        "pattern": "L",
+        "sample": "S",
+        "label": {
+          "en": "Series letter",
+          "zh": "系列字母"
+        }
+      },
+      {
+        "layer": "serial-end",
+        "pattern": "NNN",
+        "sample": "671",
+        "label": {
+          "en": "Last digits",
+          "zh": "后三位数字"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Quebec",
+    "https://commons.wikimedia.org/wiki/File:1977_Québec_license_plate_820T728.png"
+  ],
+  "notes": "Last plate with the slogan \"La belle province\", which \"Je me souviens\" replaced in 1978; dark blue on light blue. Passenger series R, S, T and V. Size is the 12 x 6 inch (30 x 15 cm) standard that Wikipedia gives for the province; no provincial document that states it was found, so the plate stays at likeness. Heights, positions and colours are measured from a straight-on photograph. Barlow Condensed stands in for the serial dies and Overpass for the legends. The fleur-de-lis is an original drawing.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#B3D0D6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.5,
+        "y": 5.5,
+        "width": 293.8,
+        "height": 141.4,
+        "radius": 8,
+        "stroke": "#1A2560",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "fleurdelise",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 9.5,
+        "width": 25.5,
+        "height": 24.5,
+        "viewBox": [
+          0,
+          0,
+          26,
+          25
+        ],
+        "markup": "<rect width=\"26\" height=\"25\" fill=\"#1A2560\"/><path d=\"M13 2.500 C16.500 6.500 16.500 10.500 14.800 14.300 H16 C16.300 10 19 7.300 21.500 8.200 C24.500 9.300 23.500 14 20 13.300 C20.500 15 19 16 17.300 16 V17.500 H15 C15.400 19.300 16.500 20.300 18 20.800 C16.300 22 14.700 21.500 14.300 20.500 C14.200 21.800 13.600 22.800 13 23.300 C12.400 22.800 11.800 21.800 11.700 20.500 C11.300 21.500 9.700 22 8 20.800 C9.500 20.300 10.600 19.300 11 17.500 H8.700 V16 C7 16 5.500 15 6 13.300 C2.500 14 1.500 9.300 4.500 8.200 C7 7.300 9.700 10 10 14.300 H11.200 C9.500 10.500 9.500 6.500 13 2.500 Z\" fill=\"#B3D0D6\"/>"
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 55.8,
+        "y": 16,
+        "width": 92.1,
+        "size": 16.8,
+        "text": "Québec",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2560",
+        "scaleX": 1.03
+      },
+      {
+        "id": "year",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 260.3,
+        "y": 15.6,
+        "width": 29.6,
+        "size": 16.4,
+        "text": "77",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2560",
+        "scaleX": 1.02
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 15.8,
+        "y": 39.3,
+        "width": 118,
+        "size": 71.3,
+        "text": "482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2560",
+        "letterSpacing": 8,
+        "scaleX": 0.72
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 140.5,
+        "y": 48,
+        "width": 30,
+        "size": 56,
+        "text": "S",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2560",
+        "scaleX": 0.75
+      },
+      {
+        "id": "serial-end",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 176.6,
+        "y": 39.3,
+        "width": 116,
+        "size": 71.3,
+        "text": "671",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2560",
+        "letterSpacing": 8,
+        "scaleX": 0.84
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 58.3,
+        "y": 117.6,
+        "width": 193.9,
+        "size": 17.6,
+        "text": "La belle province",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2560",
+        "letterSpacing": 1.5,
+        "scaleX": 0.83
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 7.5,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 7.5,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 54.5,
+        "y": 139.3,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 235.3,
+        "y": 139.3,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}
