@@ -1,0 +1,217 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-motorcycle-2027",
+  "names": {
+    "en": "Türkiye · Motorcycle, from 2027",
+    "zh": "土耳其 · 摩托车（2027 年起）"
+  },
+  "country": "TR",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2027-present",
+  "serial": {
+    "pattern": "",
+    "sample": "34 BK 482",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVYZ",
+    "hint": {
+      "en": "Province number + letters, digits below",
+      "zh": "省份编号 + 字母，下排数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "34",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-9-1.pdf",
+    "https://www.alomaliye.com/2026/12/11/araclarin-satis-devir-ve-tescil-hizmetlerinin-yurutulmesi-degisikligi/",
+    "https://www.alomaliye.com/wp-content/uploads/2018/01/araclarin-satis-09-04-2026.pdf",
+    "https://www.resmigazete.gov.tr/eskiler/2018/01/20180131-1-1.pdf"
+  ],
+  "notes": "Design in force from 1 January 2027; no issued plate could be photographed yet, so this follows the drawings. The Official Gazette annexes of 11 December 2026 give 240 x 150 mm, characters 51 mm high (digits 29 mm and letters 35 mm wide, 7.5 mm strokes, 8 mm apart), 22 mm between the rows, the place of each group, a 36.5 x 58.5 mm TR field and a 15 mm matrix code with a 12-digit number (dummies here). Gidole with a stroke stands in for the DIN 1451 characters drawn in the annex. Random keeps the province.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 5,
+        "y": 86.5,
+        "width": 36.5,
+        "height": 58.5,
+        "viewBox": [
+          0,
+          0,
+          36.5,
+          58.5
+        ],
+        "markup": "<path d=\"M0 0H36.5V58.5H6A6 6 0 0 1 0 52.5Z\" fill=\"#1F6FC4\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 123,
+        "width": 24.5,
+        "size": 15,
+        "text": "TR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8,
+        "scaleX": 1.08
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 234,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "matrix-code",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 89.5,
+        "y": 67.5,
+        "width": 15,
+        "height": 15,
+        "viewBox": [
+          0,
+          0,
+          21,
+          21
+        ],
+        "markup": "<path fill=\"#111111\" fill-rule=\"evenodd\" d=\"M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3zM14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3zM0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3zM8 0h2v1h-2zM11 0h1v1h-1zM8 1h2v1h-2zM11 1h1v1h-1zM8 2h2v1h-2zM12 2h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM8 5h2v1h-2zM11 5h1v1h-1zM9 6h1v1h-1zM11 6h2v1h-2zM8 7h1v1h-1zM10 7h2v1h-2zM1 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM19 9h2v1h-2zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM17 10h4v1h-4zM2 11h2v1h-2zM5 11h1v1h-1zM12 11h1v1h-1zM17 11h3v1h-3zM0 12h11v1h-11zM13 12h5v1h-5zM9 13h4v1h-4zM14 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM12 14h3v1h-3zM18 14h2v1h-2zM13 15h1v1h-1zM15 15h5v1h-5zM9 16h1v1h-1zM13 16h5v1h-5zM11 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM9 18h1v1h-1zM13 18h3v1h-3zM18 18h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1z\"/>"
+      },
+      {
+        "id": "serial-number",
+        "role": "art",
+        "type": "text",
+        "visible": true,
+        "x": 107.5,
+        "y": 73.5,
+        "width": 30,
+        "size": 2.6,
+        "text": "202700004827",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.4,
+        "scaleX": 1
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 14.4,
+        "width": 76,
+        "size": 48.2,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2.3,
+        "scaleX": 0.92,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 138.5,
+        "y": 14.4,
+        "width": 96,
+        "size": 48.2,
+        "text": "BK",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5,
+        "scaleX": 1.04,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 87.4,
+        "width": 188.4,
+        "size": 48.2,
+        "text": "482",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2.3,
+        "scaleX": 0.92,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

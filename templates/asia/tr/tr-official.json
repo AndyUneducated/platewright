@@ -8,7 +8,8 @@
   },
   "country": "TR",
   "category": "government",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
+  "era": "1996-2026",
   "serial": {
     "pattern": "",
     "sample": "06 BK 482",
@@ -28,9 +29,18 @@
         }
       },
       {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
         "layer": "serial",
-        "pattern": "LL NNN",
-        "sample": "BK 482",
+        "pattern": "NNN",
+        "sample": "482",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -41,10 +51,14 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
     "https://olavsplates.com/turkey.html",
-    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/",
+    "https://www.alomaliye.com/wp-content/uploads/2018/01/araclarin-satis-09-04-2026.pdf",
+    "https://www.resmigazete.gov.tr/eskiler/2018/01/20180131-1-1.pdf",
+    "https://commons.wikimedia.org/wiki/File:Government_license_plate_Turkey_(34_-_Istanbul)_new.jpg",
+    "http://www.worldlicenseplates.com/world/AS_TURK.html"
   ],
-  "notes": "Government vehicles, white on black. The source pictures it without the blue stripe. Characters are 77 mm high and about 36 mm wide with 10 mm between them, as the technical rules quoted by the first source prescribe; Gidole with a stroke stands in for DIN 1451, the model of the typeface compulsory from 2027.",
-  "verified": "2026-12-27",
+  "notes": "Government vehicles, white on black by article 35. The registration regulation in force before 2027 (30318, article 33) and its 2018 annexes give 520 x 110 mm, characters 77 mm high and 36 mm wide with 10 mm between them, the place of each group, and the 40 x 100 mm blue field with TR 30 mm wide and 20 mm high. Article 35 puts that field on every plate; a photographed plate of the series dated 1996 has it, older ones do not. The blue of the TR field lies within the colour range of annex 7 and follows photographs. Since 1 January 2024 that regulation also asks for a 15 mm matrix code with a 12-digit number; no photograph consulted shows one, and it is left out. Gidole, condensed and with a stroke, stands in for the DIN-like dies seen in photographs.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -61,7 +75,41 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#111111"
+        "fill": "#141414"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 40,
+        "height": 100,
+        "viewBox": [
+          0,
+          0,
+          40,
+          100
+        ],
+        "markup": "<path d=\"M40 0H6A6 6 0 0 0 0 6V94A6 6 0 0 0 6 100H40Z\" fill=\"#1F6FC4\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9.5,
+        "y": 65,
+        "width": 31,
+        "size": 20,
+        "text": "TR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1,
+        "scaleX": 1.05
       },
       {
         "id": "border",
@@ -74,45 +122,64 @@
         "height": 104,
         "radius": 8,
         "stroke": "#FFFFFF",
-        "strokeWidth": 2
+        "strokeWidth": 3
       },
       {
         "id": "province",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 28,
-        "y": 18.75,
+        "x": 52,
+        "y": 19.15,
         "width": 90,
-        "size": 72.5,
+        "size": 71.7,
         "text": "06",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 6,
-        "scaleX": 0.88,
+        "letterSpacing": 5.24,
+        "scaleX": 0.727,
         "stroke": "#FFFFFF",
-        "strokeWidth": 4.5
+        "strokeWidth": 5.3
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 206.0,
+        "y": 19.15,
+        "width": 100,
+        "size": 71.7,
+        "text": "BK",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5,
+        "scaleX": 0.7,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 5.3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 140,
-        "y": 18.75,
-        "width": 356,
-        "size": 72.5,
-        "text": "BK 482",
+        "x": 369,
+        "y": 19.15,
+        "width": 138,
+        "size": 71.7,
+        "text": "482",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF",
-        "letterSpacing": 6,
-        "scaleX": 0.88,
+        "letterSpacing": 5.24,
+        "scaleX": 0.727,
         "stroke": "#FFFFFF",
-        "strokeWidth": 4.5
+        "strokeWidth": 5.3
       }
     ]
   }

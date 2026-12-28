@@ -8,8 +8,8 @@
   },
   "country": "TR",
   "category": "motorcycle",
-  "fidelity": "likeness",
-  "era": "1996-present",
+  "fidelity": "faithful",
+  "era": "1996-2026",
   "serial": {
     "pattern": "",
     "sample": "34 BK 482",
@@ -51,10 +51,13 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
     "https://olavsplates.com/turkey.html",
-    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/"
+    "https://www.alomaliye.com/2012/03/21/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-7/",
+    "https://www.alomaliye.com/wp-content/uploads/2018/01/araclarin-satis-09-04-2026.pdf",
+    "https://www.resmigazete.gov.tr/eskiler/2018/01/20180131-1-1.pdf",
+    "https://licenseplatemania.com/landenpaginas/turkije.htm"
   ],
-  "notes": "Size 240 x 150 mm from the regulation. Layout after photographs: province and letters above, number below beside the blue TR field. Gidole with a stroke stands in for the DIN-style dies. Character height (51 mm) is borrowed from the 300 x 150 mm plate and the gaps are estimated. Random keeps the province.",
-  "verified": "2026-12-27",
+  "notes": "The registration regulation in force before 2027 (30318, article 33) and its 2018 annexes give 240 x 150 mm, characters 50 mm high (digits 28 mm and letters 35 mm wide, 8 mm apart), 20 mm between the rows and the place of each group. The size of the TR field is measured on photographs, where the groups often stand further apart than in the annex. Since 1 January 2024 that regulation also asks for a 15 mm matrix code with a 12-digit number; no photograph consulted shows one, and it is left out. Gidole with a stroke stands in for the DIN-like dies. Random keeps the province.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 240,
@@ -76,28 +79,36 @@
       {
         "id": "band",
         "role": "band-left",
-        "type": "rect",
+        "type": "svg",
         "visible": true,
-        "x": 4,
-        "y": 82,
-        "width": 36,
-        "height": 64,
-        "fill": "#003399"
+        "x": 5,
+        "y": 83,
+        "width": 38,
+        "height": 62,
+        "viewBox": [
+          0,
+          0,
+          38,
+          62
+        ],
+        "markup": "<path d=\"M0 0H38V62H6A6 6 0 0 1 0 56Z\" fill=\"#1F6FC4\"/>"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 7,
-        "y": 121.0,
-        "width": 30,
-        "size": 18,
+        "x": 12,
+        "y": 120,
+        "width": 24.5,
+        "size": 16,
         "text": "TR",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8,
+        "scaleX": 1.08
       },
       {
         "id": "border",
@@ -110,61 +121,64 @@
         "height": 144,
         "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 2.4
+        "strokeWidth": 3
       },
       {
         "id": "province",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 19.0,
-        "width": 80,
-        "size": 50,
+        "x": 23,
+        "y": 16.4,
+        "width": 76,
+        "size": 47.2,
         "text": "34",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 5,
+        "letterSpacing": 2.8,
+        "scaleX": 0.9,
         "stroke": "#111111",
-        "strokeWidth": 4
+        "strokeWidth": 2.8
       },
       {
         "id": "letters",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 118,
-        "y": 19.0,
-        "width": 108,
-        "size": 50,
+        "x": 124,
+        "y": 16.4,
+        "width": 94,
+        "size": 47.2,
         "text": "BK",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 7,
+        "letterSpacing": 2,
+        "scaleX": 1.04,
         "stroke": "#111111",
-        "strokeWidth": 4
+        "strokeWidth": 2.8
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 48,
-        "y": 83.0,
-        "width": 178,
-        "size": 50,
+        "x": 46,
+        "y": 86.4,
+        "width": 148,
+        "size": 47.2,
         "text": "482",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 7,
+        "letterSpacing": 2.8,
+        "scaleX": 0.9,
         "stroke": "#111111",
-        "strokeWidth": 4
+        "strokeWidth": 2.8
       }
     ]
   }
