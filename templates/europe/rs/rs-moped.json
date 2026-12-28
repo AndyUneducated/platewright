@@ -1,0 +1,237 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rs-moped",
+  "names": {
+    "en": "Serbia · Moped",
+    "zh": "塞尔维亚 · 轻便摩托车"
+  },
+  "country": "RS",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "\\B\\G NNN￼NN",
+    "sample": "BG 042￼67",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVZ",
+    "hint": {
+      "en": "Region code above, 3 + 2 digits below",
+      "zh": "上行为地区代码，下行为 3 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "\\B\\G",
+        "sample": "BG",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN￼NN",
+        "sample": "042￼67",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region-cyrillic",
+        "pattern": "",
+        "sample": "БГ",
+        "label": {
+          "en": "Region (repeated)",
+          "zh": "地区（重复）"
+        },
+        "mirror": {
+          "of": "region",
+          "letters": {
+            "A": "А",
+            "B": "Б",
+            "C": "Ц",
+            "D": "Д",
+            "E": "Е",
+            "F": "Ф",
+            "G": "Г",
+            "H": "Х",
+            "I": "И",
+            "J": "Ј",
+            "K": "К",
+            "L": "Л",
+            "M": "М",
+            "N": "Н",
+            "O": "О",
+            "P": "П",
+            "R": "Р",
+            "S": "С",
+            "T": "Т",
+            "U": "У",
+            "V": "В",
+            "Z": "З"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.paragraf.rs/propisi_download/pravilnik_o_registraciji_motornih_i_prikljucnih_vozila.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Serbia",
+    "https://commons.wikimedia.org/wiki/File:Serbia_license_plate_slow_trafic_Beo_Grad.JPG"
+  ],
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering; the real zero has a slanting gap, which no bundled font has. For mopeds, light tricycles and light quadricycles. Colour, size (153.3 x 153.3 mm) and three digits before two follow the registration rules; corner radius, frame, blue field, characters 49 mm high, their positions, the arms and the Cyrillic code follow the drawing in their annex. The Cyrillic code follows the Latin one. The arms are a simplified original drawing. The rules say yellow, the photograph shows an orange yellow; the shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 153.3,
+      "height": 153.3,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 153.3,
+        "height": 153.3,
+        "fill": "#F5A81C"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 24,
+        "height": 70,
+        "fill": "#0B3FD1"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8.8,
+        "y": 58,
+        "width": 16.1,
+        "size": 8,
+        "scaleX": 0.77,
+        "text": "SRB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 146.5,
+        "height": 146.5,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 75,
+        "width": 147.3,
+        "height": 3.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 41,
+        "y": 18.3,
+        "width": 52,
+        "size": 46.4,
+        "scaleX": 0.63,
+        "text": "BG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 107.3,
+        "y": 30.5,
+        "width": 20,
+        "height": 23,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#C6242F\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M17 4 H23 V17.5 H36.2 V23.5 H23 V41.6 L20 43 L17 41.6 V23.5 H3.8 V17.5 H17 Z\" fill=\"#FFFFFF\"/><path d=\"M13.8 7.4 C8 6.4 6.8 14 13.8 14.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M26.2 7.4 C32 6.4 33.2 14 26.2 14.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M14 27 C8.4 26 8.4 33.4 14 34\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M26 27 C31.6 26 31.6 33.4 26 34\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "region-cyrillic",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104.5,
+        "y": 56,
+        "width": 28,
+        "size": 10,
+        "scaleX": 0.88,
+        "text": "БГ",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 4.5,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6.7,
+        "y": 91.3,
+        "width": 140,
+        "size": 46.4,
+        "scaleX": 0.66,
+        "text": "042￼67",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.2,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 10.8,
+          "height": 5.4,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      }
+    ]
+  }
+}

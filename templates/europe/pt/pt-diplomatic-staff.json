@@ -1,0 +1,88 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pt-diplomatic-staff",
+  "names": {
+    "en": "Portugal · Embassy staff, FM",
+    "zh": "葡萄牙 · 使馆人员（FM）"
+  },
+  "country": "PT",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1985-present",
+  "serial": {
+    "pattern": "NNN￼\\F\\MNNN",
+    "sample": "206￼FM381",
+    "hint": {
+      "en": "Country code + FM + serial number",
+      "zh": "国家代码 + FM + 序号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal",
+    "https://commons.wikimedia.org/wiki/File:Portugal_diplomatic_license_plate_024-FM256.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/portugal.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering, whose letters are rounder. Red on white without a Euro field. FM stands for non-diplomatic mission staff; the first three digits stand for the country or organisation. One photographed plate has the red edge and a short dash, an older one has no red edge and a long dash; the edge and short dash are drawn here. The first also leaves a gap after FM, which is not drawn. The size is assumed to be the ordinary one; character height, spacing and the red edge are measured from photographs. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FBFBFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#D2332C",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 27,
+        "y": 20.3,
+        "width": 467,
+        "size": 70.4,
+        "scaleX": 1.0,
+        "text": "206￼FM381",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#D2332C",
+        "stroke": "#D2332C",
+        "strokeWidth": 3.6,
+        "inline": {
+          "asset": "be-dash",
+          "width": 20,
+          "height": 8,
+          "colors": {
+            "fill": "#D2332C"
+          }
+        }
+      }
+    ]
+  }
+}
