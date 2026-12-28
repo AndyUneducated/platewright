@@ -1,0 +1,249 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-vt-municipal",
+  "names": {
+    "en": "Vermont · Municipal",
+    "zh": "佛蒙特州 · 市镇政府车辆"
+  },
+  "country": "US",
+  "subdivision": "US-VT",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1990-present",
+  "serial": {
+    "pattern": "\\ALL NNN",
+    "sample": "AKR 482",
+    "hint": {
+      "en": "3 letters, the first one A + 3 digits, with MUN stacked at the left",
+      "zh": "3 位字母（首字母 A）+ 3 位数字，左侧竖排 MUN"
+    },
+    "letters": "ABCDEFGHKLMNPRSTVWXYZ"
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Vermont_Municipal_License_Plate_AAR596.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vermont",
+    "https://www.licenseplates.cc/VT",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the listed photograph, scaled to that size. The passenger plate in red, for vehicles of towns and cities. Series begin with AA or AB. The first year is that of the serial format. The sugar maple is the simplified drawing of the passenger plate. Overpass stands in for the state name, Barlow Semi Condensed for the debossed serial and the legends. The sticker is a sample. Kept at likeness: only the plate size comes from a document; heights, positions and colours were judged from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#DB2430"
+      },
+      {
+        "id": "panel",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 37,
+        "width": 292.8,
+        "height": 80,
+        "radius": 4,
+        "stroke": "#F4F8F4",
+        "strokeWidth": 4
+      },
+      {
+        "id": "maple",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 6,
+        "width": 24,
+        "height": 27,
+        "viewBox": [
+          20,
+          6,
+          24,
+          27
+        ],
+        "markup": "<path d=\"M31 33 V24 L26 19 L31 21.6 V16 H32.8 V21 L38 18 L32.8 24 V33 Z\" fill=\"#F4F8F4\"/><g fill=\"#F4F8F4\"><circle cx=\"32\" cy=\"10.4\" r=\"4\"/><circle cx=\"26.4\" cy=\"13.6\" r=\"3.6\"/><circle cx=\"37.6\" cy=\"13.6\" r=\"3.6\"/><circle cx=\"24.4\" cy=\"19\" r=\"3.2\"/><circle cx=\"39.6\" cy=\"19\" r=\"3.2\"/><circle cx=\"29\" cy=\"16\" r=\"2.4\"/><circle cx=\"35\" cy=\"16\" r=\"2.4\"/></g>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 10,
+        "width": 144.8,
+        "size": 20,
+        "text": "Vermont",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F8F4",
+        "letterSpacing": 0.8,
+        "stroke": "#F4F8F4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 46,
+        "width": 18,
+        "size": 18.5,
+        "text": "M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F8F4"
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 67.5,
+        "width": 18,
+        "size": 18.5,
+        "text": "U",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F8F4"
+      },
+      {
+        "id": "class-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 89,
+        "width": 18,
+        "size": 18.5,
+        "text": "N",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F8F4"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 46,
+        "width": 240,
+        "size": 62,
+        "text": "AKR 482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F8F4",
+        "letterSpacing": 6
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 126.5,
+        "width": 156.8,
+        "size": 11,
+        "text": "Green Mountain State",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F8F4",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 124,
+        "width": 36,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#F4F4F2",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "sticker-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.5,
+        "y": 129.5,
+        "width": 33,
+        "size": 9,
+        "text": "05/27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

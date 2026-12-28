@@ -1,0 +1,315 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ct-commercial",
+  "names": {
+    "en": "Connecticut · Commercial",
+    "zh": "康涅狄格州 · 商用车"
+  },
+  "country": "US",
+  "subdivision": "US-CT",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "serial": {
+    "pattern": "LL NNNNN",
+    "sample": "BG 30471",
+    "hint": {
+      "en": "2 letters + 5 digits, with COMM stacked between them",
+      "zh": "2 位字母 + 5 位数字，中间竖排 COMM"
+    },
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BG",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "30471"
+      }
+    ]
+  },
+  "sources": [
+    "https://ctplates.info/home/non-passenger-gallery/commercial-1958/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Connecticut",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the listed photograph, scaled to that size. Red serial and red border on the passenger base. The word COMM stands in two halves around a dot between letters and digits; from 2000 to 2015 it stood at the left. Barlow Condensed stands in for the serial dies and Source Serif for the state name. Kept at likeness: only the plate size comes from a document; heights, positions and colours were judged from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#3F86CB"
+            },
+            {
+              "offset": 0.45,
+              "color": "#A9CDEB"
+            },
+            {
+              "offset": 0.8,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#FFFFFF"
+            }
+          ]
+        }
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 301.8,
+        "height": 149.4,
+        "radius": 10.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.2,
+        "y": 4.2,
+        "width": 296.4,
+        "height": 144,
+        "radius": 9,
+        "stroke": "#B3202A",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "state-shape",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M20.7 12L31.4 12.4L32 13L46.8 12.6L47 21.3L45.9 27.1L37.6 27.9L29.8 28.5L25.2 30.6L18.2 33.9L17 31.6L20.9 29.3L19.8 27.5Z\" fill=\"#1B2A5E\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84.9,
+        "y": 12,
+        "width": 135,
+        "size": 16,
+        "text": "Connecticut",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A5E",
+        "letterSpacing": 1
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 42,
+        "width": 68,
+        "size": 66,
+        "text": "BG",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3202A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "comm-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 89.5,
+        "y": 43,
+        "width": 11,
+        "size": 11,
+        "text": "C",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3202A"
+      },
+      {
+        "id": "comm-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 89.5,
+        "y": 58.5,
+        "width": 11,
+        "size": 11,
+        "text": "O",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3202A"
+      },
+      {
+        "id": "comm-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 89.5,
+        "y": 83.5,
+        "width": 11,
+        "size": 11,
+        "text": "M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3202A"
+      },
+      {
+        "id": "comm-4",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 89.5,
+        "y": 99,
+        "width": 11,
+        "size": 11,
+        "text": "M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3202A"
+      },
+      {
+        "id": "comm-dot",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<circle cx=\"95\" cy=\"76.5\" r=\"3.6\" fill=\"#B3202A\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 42,
+        "width": 178,
+        "size": 66,
+        "text": "30471",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3202A",
+        "letterSpacing": 3.5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78.4,
+        "y": 124,
+        "width": 148,
+        "size": 11.5,
+        "text": "Constitution State",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A5E",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

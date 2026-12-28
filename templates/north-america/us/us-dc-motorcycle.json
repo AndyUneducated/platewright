@@ -1,0 +1,292 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-dc-motorcycle",
+  "names": {
+    "en": "District of Columbia · Motorcycle",
+    "zh": "哥伦比亚特区 · 摩托车"
+  },
+  "country": "US",
+  "subdivision": "US-DC",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\M\\Y NNNN",
+    "sample": "MY 3862",
+    "hint": {
+      "en": "Stacked M/Y + 4 digits",
+      "zh": "竖排 M/Y + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-m",
+        "pattern": "",
+        "sample": "M",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "prefix-y",
+        "pattern": "",
+        "sample": "Y"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3862"
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:2021_Washington_DC_Motorcycle_License_plate_MY_Series.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington,_D.C.",
+    "https://www.licenseplates.cc/DC"
+  ],
+  "notes": "The size of 7 x 4 in is assumed, as is common for motorcycle plates in the United States; the proportions of the photograph agree with it, but no official text could be opened, so the template stays a likeness. The box at the right holds a small printed notice about inspection, which is only hinted at. Source Serif stands in for the lettering. The stickers are samples.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": "#ECEDEC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 170.6,
+        "height": 94.4,
+        "radius": 6.5,
+        "stroke": "#26282E",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "class",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 63.9,
+        "y": 9,
+        "width": 50,
+        "size": 7.5,
+        "text": "Motorcycle",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26282E"
+      },
+      {
+        "id": "prefix-m",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 37,
+        "width": 16,
+        "size": 12,
+        "text": "M",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26282E"
+      },
+      {
+        "id": "prefix-y",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 55,
+        "width": 16,
+        "size": 12,
+        "text": "Y",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26282E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 34,
+        "width": 84,
+        "size": 30,
+        "text": "3862",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26282E",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "city",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 53.9,
+        "y": 82,
+        "width": 70,
+        "size": 8,
+        "text": "Washington, DC",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26282E"
+      },
+      {
+        "id": "notice",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 140,
+        "y": 34,
+        "width": 26,
+        "height": 39,
+        "viewBox": [
+          140,
+          34,
+          26,
+          39
+        ],
+        "markup": "<rect x=\"143\" y=\"37\" width=\"20\" height=\"33\" fill=\"none\" stroke=\"#26282E\" stroke-width=\".7\"/><path d=\"M147 47V65M150 47V65M153 47V65M156 47V65M159 47V65\" stroke=\"#26282E\" stroke-width=\".7\" stroke-dasharray=\"4 1 6 1\"/>"
+      },
+      {
+        "id": "notice-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 148,
+        "y": 40,
+        "width": 10,
+        "size": 3,
+        "text": "DMV",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26282E"
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 24,
+        "y": 10,
+        "width": 34,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#F6F6F4",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 25.5,
+        "y": 15,
+        "width": 31,
+        "size": 9,
+        "text": "AUG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A45A0"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 118,
+        "y": 8,
+        "width": 36,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#F6F6F4",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 119.5,
+        "y": 13,
+        "width": 33,
+        "size": 10,
+        "text": "21",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8303A"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 9,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 9,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.2,
+        "y": 85.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

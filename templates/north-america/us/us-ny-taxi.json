@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ny-taxi",
+  "names": {
+    "en": "New York · New York City taxi (2001)",
+    "zh": "纽约州 · 纽约市出租车（2001 年）"
+  },
+  "country": "US",
+  "subdivision": "US-NY",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2001-2010",
+  "serial": {
+    "pattern": "NLNN\\A",
+    "sample": "6K42A",
+    "hint": {
+      "en": "Medallion number + small letter",
+      "zh": "出租车执照编号 + 小号字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NLNN",
+        "sample": "6K42",
+        "label": {
+          "en": "Medallion number",
+          "zh": "执照编号"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Plate letter",
+          "zh": "牌照字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.europlates.eu/license-plates/north-america/united-states-of-america/new-york.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_York",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the listed photograph, scaled to that size. For yellow cabs of New York City: the number is that of the medallion on the bonnet. Newer plates read Y123456C. The skyline is the original drawing of the 2001 base. Barlow Condensed, narrowed, stands in for the New York dies, Overpass for the word TAXI. Kept at likeness: only the plate size comes from a document; heights, positions and colours were judged from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F6F7FA"
+      },
+      {
+        "id": "scene",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 40,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          40
+        ],
+        "markup": "<defs><linearGradient id=\"nysky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2F8FC0\"/><stop offset=\"1\" stop-color=\"#A9DCE6\"/></linearGradient></defs><rect width=\"304.8\" height=\"38\" fill=\"url(#nysky)\"/><path d=\"M58 38L72 28L84 31L98 24L112 29L128 22L146 28L164 23L182 29L198 25L214 31L232 38Z\" fill=\"#2B5F96\"/><path d=\"M0 22L10 20L22 21L34 19L48 23L60 27L74 29L88 33L108 34L140 35.5L190 35L232 36L304.8 36V40H0Z\" fill=\"#1E2C70\"/><path d=\"M4 25C14 22 26 23 38 25L46 29L36 28L34 36H6Z\" fill=\"#F4F8FB\"/><path d=\"M42 31C50 29 58 31 62 34L56 38H40Z\" fill=\"#DCEAF3\"/><path d=\"M10 26V36M16 25V36M22 25V36M28 26V36\" stroke=\"#9CC3DC\" stroke-width=\"1\"/><path d=\"M228 37V31H233V37ZM234 37V28H238V37ZM239 37V30H244V37ZM245 37V25H250V37ZM251 37V28H255V37ZM262 37V24H266V37ZM267 37V29H272V37ZM273 37V26H277V37ZM278 37V30H283V37ZM284 37V28H288V37ZM289 37V31H297V37Z\" fill=\"#1E2C70\"/><path d=\"M255.5 37V17.5H257V13L257.8 8.5L258.6 13V17.5H260.2V37Z\" fill=\"#1E2C70\"/><rect x=\"0\" y=\"37\" width=\"304.8\" height=\"3\" fill=\"#1E2C70\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 300.8,
+        "height": 148.4,
+        "radius": 10,
+        "stroke": "#F6F7FA",
+        "strokeWidth": 4
+      },
+      {
+        "id": "state-outline",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 12.5,
+        "width": 168.8,
+        "size": 24,
+        "text": "NEW YORK",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16265F",
+        "letterSpacing": 0.4,
+        "stroke": "#16265F",
+        "strokeWidth": 1.6,
+        "scaleX": 0.82
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 12.5,
+        "width": 168.8,
+        "size": 24,
+        "text": "NEW YORK",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.4,
+        "scaleX": 0.82
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 49,
+        "width": 146,
+        "size": 66,
+        "text": "6K42",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3F86",
+        "letterSpacing": 5,
+        "scaleX": 0.9
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 217,
+        "y": 80,
+        "width": 34,
+        "size": 33,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3F86",
+        "scaleX": 1.15
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 125.4,
+        "y": 125,
+        "width": 54,
+        "size": 13.5,
+        "text": "TAXI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3F86",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nj-disabled",
+  "names": {
+    "en": "New Jersey · Disabled person",
+    "zh": "新泽西州 · 残疾人"
+  },
+  "country": "US",
+  "subdivision": "US-NJ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\H\\U NNNN",
+    "sample": "HU 4629",
+    "hint": {
+      "en": "Wheelchair, stacked H and series letter, 4 digits",
+      "zh": "轮椅标志、竖排 H 与序列字母、4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-h",
+        "pattern": "",
+        "sample": "H",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "prefix-u",
+        "pattern": "\\U",
+        "sample": "U"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4629"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.europlates.eu/license-plates/north-america/united-states-of-america/new-jersey.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Jersey",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the listed photograph, scaled to that size. The photograph shows a plate of the series H/U; Wikipedia gives H/B with the digits and letters in the other order as the present format. The wheelchair is an original drawing of the International Symbol of Access. Source Serif stands in for the state name and Barlow Semi Condensed for the embossed dies. Overpass stands in for the slogan. Kept at likeness: only the plate size comes from a document; heights, positions and colours were judged from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#E6CC3C"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F3E9A6"
+            },
+            {
+              "offset": 0.8,
+              "color": "#FBF9EE"
+            },
+            {
+              "offset": 1,
+              "color": "#FBFAF5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.7,
+        "y": 1.7,
+        "width": 301.4,
+        "height": 149,
+        "radius": 10.3,
+        "stroke": "#FBFAF2",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "sticker-boxes",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#141414\" stroke-width=\"1\"><rect x=\"16\" y=\"11\" width=\"33\" height=\"21\"/><rect x=\"255.8\" y=\"11\" width=\"33\" height=\"21\"/><path d=\"M27 11V14.5H38M266.8 11V14.5H277.8\"/></g>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84.4,
+        "y": 11,
+        "width": 136,
+        "size": 17.5,
+        "text": "New Jersey",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0.2,
+        "scaleX": 0.92
+      },
+      {
+        "id": "wheelchair",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<circle cx=\"44\" cy=\"45\" r=\"4.6\" fill=\"#141414\"/><path d=\"M44 51V73H61L69 91L77 87\" fill=\"none\" stroke=\"#141414\" stroke-width=\"4.8\"/><path d=\"M44 60H58\" stroke=\"#141414\" stroke-width=\"3.8\"/><path d=\"M39 66A17.5 17.5 0 1 0 60 86\" fill=\"none\" stroke=\"#141414\" stroke-width=\"4.4\"/>"
+      },
+      {
+        "id": "prefix-h",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 41,
+        "width": 28,
+        "size": 29,
+        "text": "H",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.05
+      },
+      {
+        "id": "prefix-u",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 78,
+        "width": 28,
+        "size": 29,
+        "text": "U",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.05
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 42,
+        "width": 164,
+        "size": 66,
+        "text": "4629",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.5,
+        "scaleX": 0.88
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78.4,
+        "y": 122.5,
+        "width": 148,
+        "size": 14.5,
+        "text": "Garden State",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0.5,
+        "scaleX": 1.13,
+        "stroke": "#141414",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

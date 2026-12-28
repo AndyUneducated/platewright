@@ -1,0 +1,389 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-dc-government",
+  "names": {
+    "en": "District of Columbia · District government fleet",
+    "zh": "哥伦比亚特区 · 特区政府公务车"
+  },
+  "country": "US",
+  "subdivision": "US-DC",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "\\D\\C NNNNN",
+    "sample": "DC 12574",
+    "hint": {
+      "en": "Stacked D/C + 5 digits",
+      "zh": "竖排 D/C + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-d",
+        "pattern": "",
+        "sample": "D",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "prefix-c",
+        "pattern": "",
+        "sample": "C"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12574"
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Washington_DC_Government_Vehicle_License_Plate.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington,_D.C.",
+    "https://www.licenseplates.cc/DC",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the listed photograph, scaled to that size. The photograph is dim, so the blue and red of the passenger plate are used. The text of the slogan and the city name changed with the passenger plate; this is the version of 2013 to 2017. Barlow Condensed stands in for the screened serial. Source Serif Italic stands in for the word Fleet. Kept at likeness: only the plate size comes from a document; heights, positions and colours were judged from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#DADDE2",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "lines",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<rect x=\"4\" y=\"33\" width=\"296.8\" height=\"1.2\" fill=\"#D3232F\"/><rect x=\"4\" y=\"117\" width=\"296.8\" height=\"1.2\" fill=\"#D3232F\"/>"
+      },
+      {
+        "id": "city",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 54.4,
+        "y": 13.5,
+        "width": 196,
+        "size": 15,
+        "text": "DISTRICT OF COLUMBIA",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96",
+        "letterSpacing": 1
+      },
+      {
+        "id": "govt",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 42,
+        "width": 38,
+        "size": 6,
+        "text": "D.C. GOVT.",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M20.0 54.0L20.9 56.8L23.8 56.8L21.5 58.5L22.4 61.2L20.0 59.5L17.6 61.2L18.5 58.5L16.2 56.8L19.1 56.8ZM31.5 54.0L32.4 56.8L35.3 56.8L33.0 58.5L33.9 61.2L31.5 59.5L29.1 61.2L30.0 58.5L27.7 56.8L30.6 56.8ZM43.0 54.0L43.9 56.8L46.8 56.8L44.5 58.5L45.4 61.2L43.0 59.5L40.6 61.2L41.5 58.5L39.2 56.8L42.1 56.8Z\" fill=\"#D3232F\"/><rect x=\"15\" y=\"67\" width=\"33\" height=\"5.4\" fill=\"#D3232F\"/><rect x=\"15\" y=\"79\" width=\"33\" height=\"5.4\" fill=\"#D3232F\"/>"
+      },
+      {
+        "id": "fleet",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 94,
+        "width": 28,
+        "size": 9,
+        "text": "Fleet",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "prefix-d",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61,
+        "y": 40,
+        "width": 22,
+        "size": 31,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "prefix-c",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61,
+        "y": 78,
+        "width": 22,
+        "size": 31,
+        "text": "C",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 99,
+        "y": 43,
+        "width": 166,
+        "size": 64,
+        "text": "12574",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96",
+        "letterSpacing": 5,
+        "scaleX": 0.85
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18.4,
+        "y": 121.5,
+        "width": 268,
+        "size": 13.5,
+        "text": "TAXATION WITHOUT REPRESENTATION",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "notice-left",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 10,
+        "width": 33,
+        "height": 19,
+        "radius": 0.6,
+        "fill": "#FFFFFF",
+        "stroke": "#9AA6C4",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "notice-left-0",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 13.5,
+        "width": 29,
+        "size": 2.8,
+        "text": "SEE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "notice-left-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 18.1,
+        "width": 29,
+        "size": 2.8,
+        "text": "WINDOW",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "notice-left-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 22.7,
+        "width": 29,
+        "size": 2.8,
+        "text": "STICKER",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "notice-right",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 259.8,
+        "y": 10,
+        "width": 33,
+        "height": 19,
+        "radius": 0.6,
+        "fill": "#FFFFFF",
+        "stroke": "#9AA6C4",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "notice-right-0",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 261.8,
+        "y": 13.5,
+        "width": 29,
+        "size": 2.8,
+        "text": "SEE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "notice-right-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 261.8,
+        "y": 18.1,
+        "width": 29,
+        "size": 2.8,
+        "text": "WINDOW",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "notice-right-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 261.8,
+        "y": 22.7,
+        "width": 29,
+        "size": 2.8,
+        "text": "STICKER",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D3E96"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

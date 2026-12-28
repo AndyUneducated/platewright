@@ -1,0 +1,292 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nj-shore",
+  "names": {
+    "en": "New Jersey · Shore to Please",
+    "zh": "新泽西州 · 新泽西海岸（Shore to Please）"
+  },
+  "country": "US",
+  "subdivision": "US-NJ",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\S\\F NNNL",
+    "sample": "SF 294C",
+    "hint": {
+      "en": "Stacked S and series letter + 3 digits + letter",
+      "zh": "竖排 S 与序列字母 + 3 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "prefix-s",
+        "pattern": "",
+        "sample": "S",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "prefix-f",
+        "pattern": "\\F",
+        "sample": "F"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNL",
+        "sample": "294C"
+      }
+    ]
+  },
+  "sources": [
+    "https://www.europlates.eu/license-plates/north-america/united-states-of-america/new-jersey.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Jersey",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Heights, positions and colours are measured on the listed photograph, scaled to that size. Optional plate of the state for its coast. Read from one photograph of a slightly bent plate taken in 2007. The lighthouse, dune and gulls are an original, simplified drawing, so the template stays a likeness. Source Serif stands in for the state name and Barlow Semi Condensed for the embossed dies. Barlow stands in for the slogan.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#E6CC3C"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F3E9A6"
+            },
+            {
+              "offset": 0.8,
+              "color": "#FBF9EE"
+            },
+            {
+              "offset": 1,
+              "color": "#FBFAF5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M0 118H304.8V152.4H0Z\" fill=\"#9CC9E6\"/><path d=\"M0 152.4V126C14 118 26 114 42 114C62 114 78 122 98 126C82 134 60 138 50 152.4Z\" fill=\"#D9B64A\"/><path d=\"M47 118L51 52H63L68 118Z\" fill=\"#F7F4EE\" stroke=\"#30343A\" stroke-width=\".9\"/><path d=\"M49.2 82L51 52H63L65.3 82Z\" fill=\"#C9333B\"/><path d=\"M59 52H63L68 118H61Z\" fill=\"#00000022\"/><path d=\"M47.5 47H66.5V52H47.5Z\" fill=\"#30343A\"/><rect x=\"51.5\" y=\"36\" width=\"11\" height=\"11\" fill=\"#DCE6EA\" stroke=\"#30343A\" stroke-width=\"1.2\"/><path d=\"M57 36V47M50 37L57 28L64 37Z\" fill=\"#30343A\" stroke=\"#30343A\" stroke-width=\"1\"/><path d=\"M57 28V24\" stroke=\"#30343A\" stroke-width=\"1.2\"/><path d=\"M14 134C19 129 22 130 25 134C28 130 33 128 39 131C33 132 29 134 26 138C22 135 18 133 14 134ZM60 136C64 131 67 132 70 136C73 131 77 129 82 130C77 133 74 135 72 139C68 137 64 135 60 136ZM240 131C246 127 250 129 253 133C257 129 262 128 268 131C262 131 258 134 254 137C250 134 245 131 240 131ZM268 139C272 136 275 137 277 140C280 137 284 136 288 138C284 139 281 141 278 144C275 141 272 139 268 139Z\" fill=\"#23272E\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.7,
+        "y": 1.7,
+        "width": 301.4,
+        "height": 149,
+        "radius": 10.3,
+        "stroke": "#FBFAF2",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "sticker-box",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M16 11H49V32H16ZM27 11V14.5H38\" fill=\"none\" stroke=\"#141414\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84.4,
+        "y": 11,
+        "width": 136,
+        "size": 17.5,
+        "text": "New Jersey",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0.2,
+        "scaleX": 0.92
+      },
+      {
+        "id": "prefix-s",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 36,
+        "width": 28,
+        "size": 31,
+        "text": "S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.05
+      },
+      {
+        "id": "prefix-f",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 80,
+        "width": 28,
+        "size": 31,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.05
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 137,
+        "y": 42,
+        "width": 150,
+        "size": 66,
+        "text": "294C",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.5,
+        "scaleX": 0.88
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 125.5,
+        "width": 126,
+        "size": 14,
+        "text": "Shore to Please",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C2A20",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 255.8,
+        "y": 11,
+        "width": 33,
+        "height": 21,
+        "radius": 1.2,
+        "fill": "#E2603A",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.3,
+        "y": 15,
+        "width": 30,
+        "size": 13,
+        "text": "08",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}
