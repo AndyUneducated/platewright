@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "la-police",
+  "names": {
+    "en": "Laos · Police",
+    "zh": "老挝 · 公安"
+  },
+  "country": "LA",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2001-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "",
+    "sample": "ປກສ 0482",
+    "hint": {
+      "en": "ປກສ (public security) + 4 digits",
+      "zh": "ປກສ（公安）+ 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "",
+        "sample": "ປກສ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Laos",
+    "https://commons.wikimedia.org/wiki/File:License_plates_of_Laos.jpg",
+    "http://www.worldlicenseplates.com/world/AS_LAOS.html"
+  ],
+  "notes": "Layout, colours and proportions follow a photograph published in January 2026: white on red, the underlined letters ປກສ and four digits, no province line. Wikipedia explains ປກສ as public security; the army uses ກທ on plates of the same kind. The start year is that of the current Lao series, not of this plate. No source gives the size; the plate is 2.24 times as wide as high, and 330 mm is an assumed width, as for the other Lao plates. Noto Sans Lao and Barlow Semi Condensed stand in for the official dies. The seal is a plain ring.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 150,
+        "fill": "#C81F33"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 323,
+        "height": 143,
+        "radius": 7,
+        "stroke": "#F7F7F7",
+        "strokeWidth": 5
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 16,
+        "width": 122,
+        "size": 62,
+        "text": "ປກສ",
+        "font": "noto-sans-lao",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7F7F7",
+        "letterSpacing": 2
+      },
+      {
+        "id": "underline",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 39,
+        "y": 84.5,
+        "width": 72,
+        "height": 5.5,
+        "radius": 2,
+        "fill": "#F7F7F7"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 144,
+        "y": 39,
+        "width": 176,
+        "size": 71,
+        "text": "0482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7F7F7",
+        "letterSpacing": 6
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 300,
+        "y": 13,
+        "width": 14,
+        "height": 14,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#7E1020\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#7E1020\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#7E1020\" stroke-width=\"1.2\"/>",
+        "opacity": 0.9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 16.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 273.5,
+        "y": 16.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

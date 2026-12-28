@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "la-motorcycle",
+  "names": {
+    "en": "Laos · Motorcycle",
+    "zh": "老挝 · 摩托车"
+  },
+  "country": "LA",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2001-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "ຈL NNNN",
+    "sample": "ຈກ 4827",
+    "letters": "ກຂຄຈຍດຕທນມຣລວຫອຮ",
+    "hint": {
+      "en": "ຈ, ຍ, ດ, ຕ or ທ (motorcycle), a series letter and 4 digits; the province is separate",
+      "zh": "首字母 ຈ、ຍ、ດ、ຕ 或 ທ 表示摩托车，后接序列字母和 4 位数字；省名可单独修改"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "ຈL",
+        "sample": "ຈກ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Laos",
+    "http://www.worldlicenseplates.com/world/AS_LAOS.html"
+  ],
+  "notes": "Layout and proportions are measured from a small photograph at worldlicenseplates.com, labelled 2001. Wikipedia gives the first letters for motorcycles; which second letters are used is not documented, so Random takes them from the known first letters. The ground is cream as on the photograph; it may be a faded yellow. No source gives the size: the plate is 1.93 times as wide as high, and 240 mm is an assumed width. The line above is the older name of Vientiane Prefecture, as on the photograph. Noto Sans Lao and Barlow Semi Condensed stand in for the official dies. The seal is a plain ring.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 124,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 124,
+        "fill": "#F6F0CB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 233.2,
+        "height": 117.2,
+        "radius": 8,
+        "stroke": "#1B1714",
+        "strokeWidth": 3
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 25,
+        "width": 160,
+        "size": 18,
+        "text": "ກຳແພງນະຄອນ",
+        "font": "noto-sans-lao",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1714"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 56,
+        "width": 72,
+        "size": 58,
+        "text": "ຈກ",
+        "font": "noto-sans-lao",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1714",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 65,
+        "width": 132,
+        "size": 49,
+        "text": "4827",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1714",
+        "letterSpacing": 6
+      },
+      {
+        "id": "seal-ground",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 214,
+        "y": 10,
+        "width": 16,
+        "height": 16,
+        "asset": "hole",
+        "colors": {
+          "rim": "#8C9196",
+          "hole": "#DDE1E4"
+        }
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 215,
+        "y": 11,
+        "width": 14,
+        "height": 14,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1.2\"/>",
+        "opacity": 0.9
+      }
+    ]
+  }
+}

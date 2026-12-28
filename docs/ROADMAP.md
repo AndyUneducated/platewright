@@ -52,3 +52,8 @@ Started 2026-12-28. Same three measures. The aim is to close what Phase 2 left o
 - **M15 Missing classes.** Motorcycle and diplomatic plates for every Tier 1 and Tier 2 country that issues distinct ones; the remaining dual-script plates linked with `mirror` (Morocco, Ethiopia).
 - **M16 The plan tracks depth.** `templates/_coverage/plan.json` lists the classes of every Tier 1 and Tier 2 country, so the coverage table shows a missing class as missing.
 - **M17 Housekeeping.** Neutral name for the shared `mx-qr` asset, unused artwork removed, contact sheets of every country looked at once more.
+
+## Phase 4: depth from documents (2026-12-28)
+
+- **M18 Plates seen, now made.** The candidates listed at the end of Phase 3, each made only after a picture or official drawing was opened.
+- **M19 Faithful from documents.** Tier 1 `likeness` templates are raised to `faithful` only when the plate size comes from a regulation, standard or dimensioned official drawing opened in the session; detailed artwork that is strongly simplified keeps a plate at `likeness`.

@@ -1,0 +1,164 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bh-police",
+  "names": {
+    "en": "Bahrain · Police",
+    "zh": "巴林 · 警察"
+  },
+  "country": "BH",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2015-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "4826",
+    "hint": {
+      "en": "Up to 4 digits",
+      "zh": "最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://lloc.gov.bh/FullEn/RINT15415.docx",
+    "https://lloc.gov.bh/FullAr/RINT15415.docx",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bahrain",
+    "https://commons.wikimedia.org/wiki/File:Bahrain_Police_license_plate.gif"
+  ],
+  "notes": "Article 189 of the Traffic Law regulation (Decision 154 of 2015) gives public security vehicles a white plate with a blue strip, the emblem of the ministry, POLICE in both languages, black numbers and a security strip on the far right. It gives short plates of 30.5 x 15.5 cm, printed with reversed digits as 5.03 x 5.51. Layout, blue and character heights follow a drawing on Wikimedia Commons; no photograph of the present plate was found. Share Tech with a stroke stands in for FE-Schrift and Noto Sans Arabic for the Arabic lettering. The emblem is an original simplified drawing.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 155,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 49,
+        "viewBox": [
+          0,
+          0,
+          299,
+          49
+        ],
+        "markup": "<path d=\"M8 0 H291 A8 8 0 0 1 299 8 V49 H0 V8 A8 8 0 0 1 8 0 Z\" fill=\"#1C98F2\"/>"
+      },
+      {
+        "id": "edge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 285,
+        "y": 3,
+        "width": 17,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          17,
+          149
+        ],
+        "markup": "<path d=\"M0 0 H9 A8 8 0 0 1 17 8 V141 A8 8 0 0 1 9 149 H0 Z\" fill=\"#BFC1C4\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "class",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 17,
+        "width": 112,
+        "size": 24,
+        "text": "POLICE",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "scaleX": 1.15
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 129,
+        "y": 9,
+        "width": 39,
+        "height": 39,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"19.4\" fill=\"#F5EFDC\" stroke=\"#B79A55\" stroke-width=\"1.2\"/><circle cx=\"20\" cy=\"20\" r=\"14.8\" fill=\"none\" stroke=\"#B79A55\" stroke-width=\".8\"/><path d=\"M8 27Q20 34 32 27L31 24Q20 30 9 24Z\" fill=\"#8E9298\"/><path d=\"M13 9H27V19C27 24 24 27 20 29C16 27 13 24 13 19Z\" fill=\"#FFFFFF\"/><path d=\"M13.4 15L15.2 12.5L17 15L18.5 12.5L20 15L21.5 12.5L23 15L24.8 12.5L26.6 15V19C26.6 23.6 23.7 26.6 20 28.4C16.3 26.6 13.4 23.6 13.4 19Z\" fill=\"#D4202C\"/>"
+      },
+      {
+        "id": "class-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 17,
+        "width": 102,
+        "size": 23,
+        "text": "الشرطة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 69,
+        "width": 232,
+        "size": 70,
+        "text": "4826",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 7
+      }
+    ]
+  }
+}

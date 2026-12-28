@@ -1,0 +1,85 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bn-diplomatic",
+  "names": {
+    "en": "Brunei · Diplomatic",
+    "zh": "文莱 · 外交"
+  },
+  "country": "BN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "NN￼NN￼DC",
+    "sample": "05￼26￼DC",
+    "hint": {
+      "en": "Vehicle number + mission number + DC",
+      "zh": "车辆编号 + 使团编号 + DC"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Brunei",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_car_plates_in_Brunei.jpg",
+    "https://commons.wikimedia.org/wiki/File:Embassy_car_from_Brunei.jpg",
+    "http://www.worldlicenseplates.com/world/AS_BRUN.html"
+  ],
+  "notes": "Black on white. Layout, separators and the thin frame follow a photograph of December 2024; older plates have hyphens and no frame. Wikipedia, citing the road traffic regulations, gives 21 x 6 inches and characters 3.5 inches tall for all plates, which fits the character height in the photograph. The photographed plate looks a little longer in proportion. Overpass stands in for the lettering; the typeface is not prescribed.",
+  "design": {
+    "plate": {
+      "width": 533.4,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 533.4,
+        "height": 152.4,
+        "fill": "#F4F4F1"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 528.2,
+        "height": 147.2,
+        "radius": 10,
+        "stroke": "#2A2A2A",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 31.7,
+        "width": 461.4,
+        "size": 89,
+        "text": "05￼26￼DC",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 7,
+        "inline": {
+          "asset": "square",
+          "width": 9,
+          "height": 9,
+          "colors": {
+            "fill": "#101010"
+          }
+        }
+      }
+    ]
+  }
+}

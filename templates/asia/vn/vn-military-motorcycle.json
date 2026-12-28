@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "vn-military-motorcycle",
+  "names": {
+    "en": "Vietnam · Military motorcycle",
+    "zh": "越南 · 军队摩托车"
+  },
+  "country": "VN",
+  "category": "military",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "LL NNN",
+    "sample": "AB 123",
+    "hint": {
+      "en": "2-letter unit code above, 3 digits below; a further letter may follow when a unit has more motorcycles",
+      "zh": "上行为 2 位单位代码，下行为 3 位数字；单位车辆较多时可在数字后加 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "unit",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Unit",
+          "zh": "单位代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam",
+    "https://ketoananpha.vn/thong-tu-69-2024-tt-bqp",
+    "https://commons.wikimedia.org/wiki/File:2021_Vietnam_Ministry_of_National_Defence_military_vehicle_plate_templates_(colorized).jpg",
+    "http://www.worldlicenseplates.com/world/AS_VIET.html"
+  ],
+  "notes": "Appendix II of Circular 69/2024/TT-BQP gives motorcycle plates 180 x 150 mm with characters 50 mm tall and 30 mm wide, 7 mm strokes and an embossed army emblem 20 mm across at the left, level with the middle of the unit code. The specimen drawing of Circular 169/2021, the predecessor, shows the layout and no border; it is not drawn to scale, so the rows are spaced evenly here. No photograph was found. Barlow Semi Condensed stands in for the military lettering. The emblem is reduced to a ring.",
+  "design": {
+    "plate": {
+      "width": 180,
+      "height": 150,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 150,
+        "fill": "#C8202A"
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 45,
+        "y": 16.7,
+        "width": 90,
+        "size": 50,
+        "text": "AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 8,
+        "scaleX": 1.05
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 83.3,
+        "width": 152,
+        "size": 50,
+        "text": "123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 8,
+        "scaleX": 1.05
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 17,
+        "y": 31.7,
+        "width": 20,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#F0B9BC\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#F0B9BC\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#F0B9BC\" stroke-width=\"1.2\"/>",
+        "opacity": 0.7
+      }
+    ]
+  }
+}

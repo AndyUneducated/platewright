@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "la-diplomatic",
+  "names": {
+    "en": "Laos · Diplomatic",
+    "zh": "老挝 · 外交"
+  },
+  "country": "LA",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2001-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "",
+    "sample": "ສທ 23-48",
+    "hint": {
+      "en": "ສທ (diplomatic) + 2-digit mission code + number",
+      "zh": "ສທ（外交）+ 2 位使团代码 + 编号"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "",
+        "sample": "ສທ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "23-48",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Laos",
+    "https://commons.wikimedia.org/wiki/File:Laos_diplomatic_license_plate_23-14.jpg",
+    "http://www.worldlicenseplates.com/world/AS_LAOS.html"
+  ],
+  "notes": "Layout, colours and proportions follow a straight-on photograph of 2012: light blue on white, no province line. Wikipedia explains ສທ as diplomatic; ຂຕ marks other foreigners, ສປຊ the United Nations and ສງ financial institutions. No source gives the size of this plate; it is 2.24 times as wide as high, and 330 mm is an assumed width, as for the other Lao plates. Noto Sans Lao and Barlow Semi Condensed stand in for the official dies. The two seals are reduced to rings.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 150,
+        "fill": "#F3F4F5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 324,
+        "height": 144,
+        "radius": 7,
+        "stroke": "#2F94D8",
+        "strokeWidth": 4.6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 37,
+        "width": 104,
+        "size": 72,
+        "text": "ສທ",
+        "font": "noto-sans-lao",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F94D8",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 37,
+        "width": 188,
+        "size": 72,
+        "text": "23-48",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F94D8",
+        "letterSpacing": 6
+      },
+      {
+        "id": "seal-ground",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 300,
+        "y": 13,
+        "width": 16,
+        "height": 16,
+        "asset": "hole",
+        "colors": {
+          "rim": "#8C9196",
+          "hole": "#DDE1E4"
+        }
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 301,
+        "y": 14,
+        "width": 14,
+        "height": 14,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#4A6A58\" stroke-width=\"1.2\"/>",
+        "opacity": 0.9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 74.5,
+        "y": 14.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 247.5,
+        "y": 16.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

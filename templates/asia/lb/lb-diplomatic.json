@@ -1,0 +1,190 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lb-diplomatic",
+  "names": {
+    "en": "Lebanon · Diplomatic",
+    "zh": "黎巴嫩 · 外交"
+  },
+  "country": "LB",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2017-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "D NNN - NN",
+    "sample": "D 201 - 54",
+    "hint": {
+      "en": "D + country code + car number",
+      "zh": "D + 国家代码 + 车辆编号"
+    },
+    "segments": [
+      {
+        "layer": "area",
+        "pattern": "D",
+        "sample": "D",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN - NN",
+        "sample": "201 - 54",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lebanon",
+    "https://commons.wikimedia.org/wiki/File:Lebanon_-_License_Plate_-_Diplomatic_-_EU_Size.png",
+    "https://matriculasdelmundo.com/en/lebanon.html"
+  ],
+  "notes": "Drawn from an illustration on Wikimedia Commons: orange band with لبنان, the cedar and هيئة سياسية (political corps), the letter D, a country code and a car number. matriculasdelmundo.com confirms the orange band and the wording. No photograph was found. No size is specified for Lebanese plates; 520 x 110 mm is the European format of the other templates. Gidole with a stroke stands in for the DIN-style dies and Noto Sans Arabic for the Arabic lettering. The cedar is an original simplified drawing.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 42,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          42,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H42 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#FA961E\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "country-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 15,
+        "width": 36,
+        "size": 13,
+        "text": "لبنان",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "cedar",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "lb-cedar-tiers",
+        "visible": true,
+        "x": 8,
+        "y": 40,
+        "width": 33,
+        "height": 30.25
+      },
+      {
+        "id": "class-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 77,
+        "width": 36,
+        "size": 8,
+        "text": "هيئة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "class-ar-2",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 89.5,
+        "width": 36,
+        "size": 8,
+        "text": "سياسية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18,
+        "width": 60,
+        "size": 74,
+        "text": "D",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 18,
+        "width": 320,
+        "size": 74,
+        "text": "201 - 54",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 5,
+        "scaleX": 0.93
+      }
+    ]
+  }
+}

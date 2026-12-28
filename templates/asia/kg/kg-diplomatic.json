@@ -1,0 +1,221 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kg-diplomatic",
+  "names": {
+    "en": "Kyrgyzstan · Diplomatic",
+    "zh": "吉尔吉斯斯坦 · 外交"
+  },
+  "country": "KG",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "D NN NNN",
+    "sample": "D 56 047",
+    "hint": {
+      "en": "D (diplomat; C consular, T technical staff) + 2-digit country code + 3 digits; month and year of issue on the right",
+      "zh": "D（外交人员；C 领事，T 技术人员）+ 2 位国家代码 + 3 位数字；右侧为签发月份和年份"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "D",
+        "sample": "D",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "country",
+        "pattern": "NN",
+        "sample": "56",
+        "label": {
+          "en": "Country",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "047",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kyrgyzstan",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_license_plate_Kyrgyzstan.jpg",
+    "http://www.worldlicenseplates.com/world/AS_KYRG.html"
+  ],
+  "notes": "Layout, colours and proportions are measured from a sharp, straight-on photograph on Wikimedia Commons of a plate issued in May 2026; worldlicenseplates.com shows the same design and labels it 2016 series, D = diplomat. Wikipedia gives the format, white on red, with the month and year of issue at the right end. United Nations plates are the same in blue. No source gives the size of this plate; 520 x 110 mm is that of the other Kyrgyz plates. Share Tech with a stroke stands in for FE-Schrift; its D has no serifs. The red is lightened from a dark photograph.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#C22127"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 517.6,
+        "height": 107.6,
+        "radius": 9,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider-column",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 441,
+        "y": 2,
+        "width": 5,
+        "height": 106,
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 445,
+        "y": 51,
+        "width": 73.5,
+        "height": 4.4,
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 20.5,
+        "width": 62,
+        "size": 72,
+        "text": "D",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "stroke": "#FBFBFB",
+        "strokeWidth": 8
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 20.5,
+        "width": 112,
+        "size": 72,
+        "text": "56",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "stroke": "#FBFBFB",
+        "strokeWidth": 8,
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 254,
+        "y": 20.5,
+        "width": 168,
+        "size": 72,
+        "text": "047",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "stroke": "#FBFBFB",
+        "strokeWidth": 8,
+        "letterSpacing": 1
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 11.0,
+        "width": 62,
+        "size": 34,
+        "text": "05",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "stroke": "#FBFBFB",
+        "strokeWidth": 4
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 64.0,
+        "width": 62,
+        "size": 34,
+        "text": "26",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "stroke": "#FBFBFB",
+        "strokeWidth": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 97.0,
+        "y": 56.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 422.0,
+        "y": 49.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

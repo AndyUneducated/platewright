@@ -1,0 +1,187 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ye-ma-standard",
+  "names": {
+    "en": "Marib",
+    "zh": "马里卜"
+  },
+  "country": "YE",
+  "subdivision": "YE-MA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "M NNNN",
+    "sample": "M 1482",
+    "hint": {
+      "en": "M + 4 digits; the colour of the strip shows the class, blue is private",
+      "zh": "M + 4 位数字；色带颜色表示车辆类别，蓝色为私家车"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "M",
+        "sample": "M",
+        "label": {
+          "en": "Governorate letter",
+          "zh": "省份字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1482",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Yemen",
+    "https://commons.wikimedia.org/wiki/File:Yemen_-_Marib_-_License_Plate_-_Private.png"
+  ],
+  "notes": "Governorate design that replaced the national plate locally from August 2019. Drawn from an illustration on Wikimedia Commons and the description on Wikipedia; no photograph was found. Wikipedia gives yellow for hire, red for commercial vehicles. No size is given: the drawing is 1.84 times as wide as high, and 335 mm is an assumed width, as for the national plate. Wikipedia names a special serif face for these plates; Source Serif and Alfa Slab One, both narrowed, stand in for it, and Noto Sans Arabic for the square Kufic of the name. Character heights are measured on the drawing.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 182,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 182,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 82,
+        "height": 178,
+        "viewBox": [
+          0,
+          0,
+          82,
+          178
+        ],
+        "markup": "<path d=\"M10 0 H82 V178 H10 A10 10 0 0 1 0 168 V10 A10 10 0 0 1 10 0 Z\" fill=\"#0A78C2\"/>"
+      },
+      {
+        "id": "band-top",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 82,
+        "y": 2,
+        "width": 251,
+        "height": 72,
+        "viewBox": [
+          0,
+          0,
+          251,
+          72
+        ],
+        "markup": "<path d=\"M0 0 H241 A10 10 0 0 1 251 10 V72 H0 Z\" fill=\"#0A78C2\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 331,
+        "height": 178,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "divider-column",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 81,
+        "y": 2,
+        "width": 4,
+        "height": 178,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 83,
+        "y": 71.5,
+        "width": 250,
+        "height": 3.4,
+        "fill": "#111111"
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 41,
+        "width": 66,
+        "size": 92,
+        "text": "M",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.45
+      },
+      {
+        "id": "governorate",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 24,
+        "width": 190,
+        "size": 27,
+        "text": "مأرب",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 95,
+        "width": 222,
+        "size": 66,
+        "text": "1482",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3,
+        "scaleX": 0.86,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

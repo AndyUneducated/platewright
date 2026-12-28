@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "am-diplomatic",
+  "names": {
+    "en": "Armenia · Diplomatic",
+    "zh": "亚美尼亚 · 外交"
+  },
+  "country": "AM",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "NN D NNN AM",
+    "sample": "16 D 037 AM",
+    "hint": {
+      "en": "2-digit country or organisation code + D (diplomat; T technical staff) + 3 digits + AM (ARM on newer plates)",
+      "zh": "2 位国家或组织代码 + D（外交人员；T 技术人员）+ 3 位数字 + AM（较新的牌照为 ARM）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Armenia",
+    "http://www.worldlicenseplates.com/world/EU_ARME.html",
+    "https://matriculasdelmundo.com/en/armenia.html"
+  ],
+  "notes": "Layout, colours and proportions are measured from a small photograph at worldlicenseplates.com, labelled 2014 series, diplomat: white on red, without flag or frame. Wikipedia gives the format and says that newer plates end in ARM; the photographs there show AM with D and ARM with T. 520 x 110 mm is the size of the other Armenian templates; matriculasdelmundo.com gives 520 x 113 mm for ordinary plates. Share Tech with a stroke stands in for FE-Schrift. Character heights are measured on the photograph.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#CB2C3B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 518,
+        "height": 108,
+        "radius": 7,
+        "stroke": "#8E1B28",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 16.5,
+        "width": 476,
+        "size": 74,
+        "text": "16 D 037 AM",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F7",
+        "stroke": "#F6F6F7",
+        "strokeWidth": 7,
+        "letterSpacing": 1,
+        "scaleX": 1.05
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 51,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 501,
+        "y": 51,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mo-trial",
+  "names": {
+    "en": "Macao · Trial plate",
+    "zh": "中国澳门 · 试验牌照（EX）"
+  },
+  "country": "MO",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "EX NNN",
+    "sample": "EX 125",
+    "hint": {
+      "en": "EX + up to 4 digits",
+      "zh": "EX + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://bo.dsaj.gov.mo/bo/i/93/17/codestcn/declei17an.asp",
+    "http://www.worldlicenseplates.com/world/AS_MACA.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Macau"
+  ],
+  "notes": "Plate for vehicles under the trial regime (experiência), waiting for examination and registration. White on red and the letters EX with a serial number are laid down in article 56 of the Road Code Regulation (Decree-Law 17/93/M), which gives these plates the pattern of ordinary ones, 520 x 120 mm, and leaves the model to the authority. Layout and proportions are measured from a photograph of a real plate. Wikipedia gives up to 4 digits. Overpass Bold stands in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#C8102E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 112,
+        "radius": 4,
+        "stroke": "#A50D26",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 20,
+        "width": 420,
+        "size": 80,
+        "text": "EX 125",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.95,
+        "letterSpacing": 4,
+        "wordSpacing": 36
+      }
+    ]
+  }
+}

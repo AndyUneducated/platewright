@@ -1,0 +1,140 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "mv-diplomatic",
+  "names": {
+    "en": "Maldives · Diplomatic",
+    "zh": "马尔代夫 · 外交"
+  },
+  "country": "MV",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "L B1 L DNNNN",
+    "sample": "A B1 A D4827",
+    "hint": {
+      "en": "Serial letter + category (B1 light passenger vehicle, A0 motorcycle, C1 light goods) + serial letter, then D for diplomatic + 4 digits",
+      "zh": "序列字母 + 车辆类别（B1 小型客车，A0 摩托车，C1 小型货车）+ 序列字母，下行为 D 外交 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "L B1 L",
+        "sample": "A B1 A",
+        "label": {
+          "en": "Series and category",
+          "zh": "系列和类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "DNNNN",
+        "sample": "D4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Maldives",
+    "https://commons.wikimedia.org/wiki/File:Maldives_diplomatic_plate_graphic.jpg",
+    "https://matriculasdelmundo.com/en/maldives.html",
+    "http://www.worldlicenseplates.com/world/IN_MALD.html"
+  ],
+  "notes": "Drawn from a graphic on Wikimedia Commons, white on light blue with the prefix D; matriculasdelmundo.com confirms blue for D. No photograph of a current diplomatic plate was found. Lettering, heights and positions are those of the other Maldivian templates, which were measured on photographs. No size is published: 300 x 150 mm is estimated from photographed plates of other classes. Gothic A1 with a stroke stands in for Arial Bold.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#00A2E8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 284,
+        "height": 134,
+        "radius": 3,
+        "stroke": "#F5F5F5",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 30,
+        "width": 180,
+        "size": 26,
+        "text": "A B1 A",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 1,
+        "stroke": "#F5F5F5",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 72,
+        "width": 248,
+        "size": 50,
+        "text": "D4827",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F5F5",
+        "letterSpacing": 4,
+        "stroke": "#F5F5F5",
+        "strokeWidth": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 32.5,
+        "y": 22.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 260.5,
+        "y": 22.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

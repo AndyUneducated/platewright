@@ -1,0 +1,151 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kh-diplomatic",
+  "names": {
+    "en": "Cambodia · Diplomatic",
+    "zh": "柬埔寨 · 外交"
+  },
+  "country": "KH",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "verified": "2026-12-28",
+  "serial": {
+    "pattern": "CDNN NNN",
+    "sample": "CD88 014",
+    "hint": {
+      "en": "CD + 2-digit mission code above, 3 digits below",
+      "zh": "上行为 CD + 2 位使团代码，下行为 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "series",
+        "pattern": "CDNN",
+        "sample": "CD88",
+        "label": {
+          "en": "Mission",
+          "zh": "使团"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "014",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Cambodia",
+    "https://commons.wikimedia.org/wiki/File:CD_plate_Cambodia.jpg"
+  ],
+  "notes": "Layout, colours and proportions are measured from a straight-on photograph of a plate dated 12-2012: blue on yellow with a blue edge. No size is published; the plate is 1.61 times as wide as high, narrower than the car plates of 320 x 160 mm, and 320 mm is an assumed width. By its proportions and large bolts it may be a motorcycle plate; the source does not say. Barlow Condensed stands in for the official lettering. The seal is a plain ring and the small date under it is left out.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 199,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 199,
+        "fill": "#F0B70F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 316,
+        "height": 195,
+        "radius": 4,
+        "stroke": "#1C4DA8",
+        "strokeWidth": 4
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 13,
+        "width": 206,
+        "size": 80,
+        "text": "CD88",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C4DA8",
+        "letterSpacing": 14
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 108,
+        "width": 148,
+        "size": 79,
+        "text": "014",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C4DA8",
+        "letterSpacing": 14
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 277,
+        "y": 160,
+        "width": 27,
+        "height": 27,
+        "viewBox": [
+          0,
+          0,
+          40,
+          40
+        ],
+        "markup": "<circle cx=\"20\" cy=\"20\" r=\"18.8\" fill=\"none\" stroke=\"#A97F10\" stroke-width=\"1.8\"/><circle cx=\"20\" cy=\"20\" r=\"14.5\" fill=\"none\" stroke=\"#A97F10\" stroke-width=\"1\"/><path d=\"M20.0 9.0L21.9 15.4L27.8 12.2L24.6 18.1L31.0 20.0L24.6 21.9L27.8 27.8L21.9 24.6L20.0 31.0L18.1 24.6L12.2 27.8L15.4 21.9L9.0 20.0L15.4 18.1L12.2 12.2L18.1 15.4Z\" fill=\"none\" stroke=\"#A97F10\" stroke-width=\"1.2\"/>",
+        "opacity": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 33,
+        "y": 23,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 271,
+        "y": 23,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt"
+      }
+    ]
+  }
+}
