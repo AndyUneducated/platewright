@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bw-electric",
+  "names": {
+    "en": "Botswana · Electric vehicle",
+    "zh": "博茨瓦纳 · 电动汽车"
+  },
+  "country": "BW",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2026-present",
+  "serial": {
+    "pattern": "B NNN LLL",
+    "sample": "B 482 BVK",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "B + 3 digits + 3 letters, without Q",
+      "zh": "B + 3 位数字 + 3 位字母（不用 Q）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Botswana",
+    "https://francoplaque.fr/af/398-bw"
+  ],
+  "notes": "Green fading to white with ELECTRIC VEHICLE below. Layout, lettering and colours are measured on two photographs of one front plate (B 285 BVE) that Francoplaque files under 2026; no official text and no rear plate was found, and the first year is taken from that page. The format is that of the ordinary series. The size is not published: 440 x 120 mm, the size used for the ordinary plate, fits the proportions of the photographs. Gidole with a stroke stands in for the DIN-style lettering. A tiny maker's line at the lower left is left out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#17A565"
+            },
+            {
+              "offset": 0.4,
+              "color": "#2DB876"
+            },
+            {
+              "offset": 0.72,
+              "color": "#E3F3EA"
+            },
+            {
+              "offset": 0.8,
+              "color": "#FAFBFB"
+            },
+            {
+              "offset": 1,
+              "color": "#FAFBFB"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433,
+        "height": 113,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 20.5,
+        "width": 412,
+        "size": 66,
+        "text": "B 482 BVK",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "wordSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 5.2
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 97,
+        "width": 98,
+        "size": 8,
+        "text": "ELECTRIC VEHICLE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C5237",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

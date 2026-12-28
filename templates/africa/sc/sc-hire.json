@@ -1,0 +1,164 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sc-hire",
+  "names": {
+    "en": "Seychelles · Hire car",
+    "zh": "塞舌尔 · 租赁车"
+  },
+  "country": "SC",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "S NNNNN\\HV NNNN",
+    "sample": "S 12345HV 1234",
+    "hint": {
+      "en": "S + number, with HV + licence number on the yellow field",
+      "zh": "S + 编号，黄色区域另有 HV + 许可编号"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "S NNNNN",
+        "sample": "S 12345"
+      },
+      {
+        "layer": "hire",
+        "pattern": "\\HV",
+        "sample": "HV",
+        "label": {
+          "en": "Hire vehicle",
+          "zh": "租赁车标记"
+        }
+      },
+      {
+        "layer": "hire-number",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Hire number",
+          "zh": "租赁编号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Seychelles",
+    "https://francoplaque.fr/af/448-sy",
+    "https://blog.europlate.org.uk/category/st-kitts/"
+  ],
+  "notes": "The ordinary white on black plate with a yellow field: HV stands for hire vehicle and the number below is that of the hire licence. The field is a separate small plate fixed over the right end or above the plate. Layout, proportions and colours are measured on a photograph of a rental car (S 25120, HV 5403) and compared with an older plate (S 3761, HV 016), which has wider lettering, and a drawing on Wikipedia. The size is not published: the width of 520 mm is assumed and the height of 120 mm follows the photographs. Barlow Condensed, thickened, stands in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#121110"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 27,
+        "width": 300,
+        "size": 71,
+        "text": "S 12345",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F6",
+        "letterSpacing": 3,
+        "wordSpacing": -6,
+        "scaleX": 1.1,
+        "stroke": "#F6F6F6",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "hire-field",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 374,
+        "y": 1,
+        "width": 145,
+        "height": 118,
+        "radius": 3,
+        "fill": "#F2B200"
+      },
+      {
+        "id": "hire",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 384,
+        "y": 9,
+        "width": 125,
+        "size": 46,
+        "text": "HV",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.12,
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "hire-number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 381,
+        "y": 64.5,
+        "width": 131,
+        "size": 46,
+        "text": "1234",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.12,
+        "letterSpacing": 1.5,
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 104,
+        "y": 12,
+        "width": 10,
+        "height": 10
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 341,
+        "y": 14,
+        "width": 10,
+        "height": 10
+      }
+    ]
+  }
+}
