@@ -110,7 +110,7 @@ One function, `renderDesign(design, options) => SVG string`, in `src/render/`. I
 
 **Thumbnails of built-in templates are drawn at build time**, by the same function running in Node, as `thumbs/<template id>.svg` (`templateThumbs` in `vite-plugins.ts`, `scripts/lib/thumbs.ts`). A tile shows that file as an ordinary lazy image, so the browser of 800 templates needs no template file, no font and no text engine. The development server draws the same paths on request. A template that cannot be drawn gets a build warning and no file; validation, which CI runs before the build, is the gate. When a picture is missing, and for personal templates and saved designs, the page draws the thumbnail itself.
 
-Tiles and country sections use `content-visibility: auto`, so what is outside the window costs no layout or paint. Only Chromium and Firefox get it: in WebKit, on Linux as well as on Apple systems, it can freeze the page for seconds while the list is first laid out.
+What is outside the window costs no layout or paint: blocks of 60 tiles in the editor's column, and country sections with their tiles in the full-page browser, use `content-visibility: auto`. The column has blocks because a box for each tile makes measuring the page quadratic in the number of templates. With 1236 of them, one trace snapshot in the end-to-end tests took a second in Firefox on a fast computer, and tests timed out on CI. Only Chromium and Firefox get it: in WebKit, on Linux as well as on Apple systems, it can freeze the page for seconds while the list is first laid out.
 
 ## 5. Text and fonts
 

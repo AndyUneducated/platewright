@@ -46,10 +46,19 @@ test.describe("thumbnails", () => {
   });
 });
 
-test("off-screen tiles are skipped, but not in WebKit, which freezes on that", async ({ page, browserName }) => {
+test("off-screen tiles are skipped in blocks, but not in WebKit, which freezes on that", async ({ page, browserName }) => {
   await open(page);
-  const tile = page.locator(".tile-wrap").first();
-  expect(await tile.evaluate((e) => getComputedStyle(e).getPropertyValue("content-visibility"))).toBe(browserName === "webkit" ? "visible" : "auto");
+  const skipped = await page.getByRole("complementary", { name: "Templates" }).evaluate((column) => {
+    const all = [...column.querySelectorAll("*")].filter((e) => getComputedStyle(e).getPropertyValue("content-visibility") === "auto");
+    return { boxes: all.length, tiles: all.reduce((n, e) => n + e.querySelectorAll(".tile").length, 0), total: column.querySelectorAll(".tile").length };
+  });
+  if (browserName === "webkit") {
+    expect(skipped.boxes).toBe(0);
+    return;
+  }
+  expect(skipped.tiles).toBe(skipped.total);
+  // One box for each tile makes measuring the page take seconds, see src/styles.css.
+  expect(skipped.boxes).toBeLessThanOrEqual(Math.ceil(skipped.total / 60));
 });
 
 test("the last template chosen wins, even when an earlier one arrives later", async ({ page }) => {

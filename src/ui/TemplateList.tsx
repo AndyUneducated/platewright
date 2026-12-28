@@ -74,6 +74,10 @@ const Tile = memo(function Tile({ meta, current, onChosen, removable }: { meta: 
 /** Lets the style sheet estimate how large a country is before it has been laid out. */
 const extent = (n: number) => ({ "--n": Math.min(n, 3), "--rows": Math.ceil(n / 6), "--rows-m": Math.ceil(n / 2) }) as CSSProperties;
 
+/** Divisible by every number of columns there can be, 1 to 6, so that a block ends with a full row. */
+const BLOCK = 60;
+const blockExtent = (n: number) => ({ "--rows": Math.ceil(n / 2) }) as CSSProperties;
+
 /** Left column on a computer, first tab on a phone. */
 export function TemplateColumn() {
   const { t } = useT();
@@ -83,12 +87,17 @@ export function TemplateColumn() {
   const current = useEditor((s) => s.history?.present.templateId);
   const search = useDeferredValue(query);
   const list = useMemo(() => filterTemplates(all, { query: search, group }), [all, search, group]);
+  const blocks = useMemo(() => Array.from({ length: Math.ceil(list.length / BLOCK) }, (_, i) => list.slice(i * BLOCK, (i + 1) * BLOCK)), [list]);
   return (
     <div className="lbody">
       <input type="search" className="search" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
       <Chips value={group} onChange={setGroup} mine={all.some((m) => m.continent === "mine")} />
-      <div className="tiles">
-        {list.map((m) => <Tile key={m.id} meta={m} current={m.id === current} />)}
+      <div className="tile-blocks">
+        {blocks.map((metas, i) => (
+          <div key={i} className="tiles tile-block" style={blockExtent(metas.length)}>
+            {metas.map((m) => <Tile key={m.id} meta={m} current={m.id === current} />)}
+          </div>
+        ))}
       </div>
       {list.length === 0 ? <p className="empty">{t("templates.none")}</p> : null}
     </div>

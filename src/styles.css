@@ -63,20 +63,28 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .chip { padding: 3px 10px; border-radius: calc(var(--r) * 3); border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 .chip.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.tile-blocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 /*
- * Tiles and countries outside the window are not laid out or painted. That also clips them to
- * their box, so --halo leaves room for the outline of the selected or focused tile.
+ * What is outside the window is not laid out or painted: blocks of tiles in the editor's column;
+ * countries, and tiles within them, in the full-page browser. That also clips them to their box,
+ * so --halo leaves room for the outline of the selected or focused tile.
+ *
+ * Never put hundreds of such boxes side by side. Measuring anything inside a skipped box costs
+ * time that grows with their number, so measuring every element is quadratic. Playwright's traces
+ * do that after each step (they read scrollTop): 1 s in Firefox with a box for each of 1236 tiles,
+ * and more than a test waits on a slow CI runner. With a box for every 60 tiles it is about 30 ms.
  */
-.tile-wrap, .country { --halo: 4px; padding: var(--halo); margin: calc(-1 * var(--halo)); }
+.tile-wrap, .tile-block, .country { --halo: 4px; padding: var(--halo); margin: calc(-1 * var(--halo)); }
 /*
  * Only in Firefox and Chromium, named by a property that each has alone. In WebKit, on every
  * system, measuring anything while hundreds of such boxes are first laid out can block the page
  * for seconds. Seen in WebKit 27.2. An engine that is not named here merely does more work.
  */
 @supports (-moz-orient: inline) or (-webkit-app-region: drag) {
-  .tile-wrap, .country { content-visibility: auto; }
+  .tile-block, .wide-tiles .tile-wrap, .country { content-visibility: auto; }
 }
-.tile-wrap { position: relative; min-width: 0; contain-intrinsic-size: auto 134px auto 109px; }
+.tile-block { contain-intrinsic-size: auto 274px auto calc(var(--rows) * 113px - 8px); }
+.tile-wrap { position: relative; min-width: 0; }
 .tile { width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 9px 8px 7px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-align: left; min-width: 0; }
 .tile:hover { border-color: var(--muted); }
 .tile.on { border-color: var(--ring); box-shadow: 0 0 0 2px var(--ring); }
