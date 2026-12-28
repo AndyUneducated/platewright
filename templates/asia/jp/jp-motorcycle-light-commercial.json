@@ -8,10 +8,10 @@
   },
   "country": "JP",
   "category": "motorcycle",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "serial": {
     "pattern": "",
-    "sample": "1 品川 り 12-34",
+    "sample": "1 品川 り 12￼34",
     "hint": {
       "en": "4 digits; with fewer, leading zeros become dots: ・・12",
       "zh": "4 位数字；不足 4 位时以圆点补位：・・12"
@@ -47,8 +47,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NN-NN",
-        "sample": "12-34",
+        "pattern": "NN￼NN",
+        "sample": "12￼34",
         "label": {
           "en": "Serial number",
           "zh": "一连番号"
@@ -57,12 +57,13 @@
     ]
   },
   "sources": [
+    "https://laws.e-gov.go.jp/api/2/attachment/326M50000800074_20261020_508M60000800080?src=./pict/2FH00000087918.pdf",
     "https://licenseplatemania.com/landenpaginas/japan.htm",
     "https://ja.wikipedia.org/wiki/日本のナンバープレート",
     "https://kuruma-news.jp/post/524317",
     "https://upload.wikimedia.org/wikipedia/commons/4/4c/Japanese_vehicle_registration_plate_white_and_green.jpg"
   ],
-  "notes": "No picture found: size (230 x 125 mm), colours and kana are documented in the sources, and the layout is that of the private plate for the same class (jp-motorcycle-light), which is measured from photographs. The class digit is 1 or 2. M PLUS Rounded 1c, narrowed, stands in for the official characters.",
+  "notes": "Size (230 x 125 mm), class digit (30 x 22 mm), office characters and kana (30 x 25 mm), digits (60 x 35 mm, strokes 10 mm), the dash (15 x 10 mm), all gaps, the hole positions and the colours follow form 14 of the enforcement regulation of the Road Transport Vehicle Act; the positions along the upper row are measured from its drawing. There is no coloured frame (that marks motorcycles over 250 cc). The class number starts with 1 or 2 and may have two characters, which are then 16 mm wide. White on green for transport businesses. No photograph of this class was found. The kana り and れ follow Japanese Wikipedia. With three digits or fewer, dots take the place of the missing digits and the dash is left out. M PLUS Rounded 1c, narrowed, stands in for the drawn characters.",
   "design": {
     "plate": {
       "width": 230,
@@ -99,64 +100,74 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 75,
-        "y": 15,
-        "width": 14,
-        "size": 28,
+        "x": 66,
+        "y": 13,
+        "width": 28,
+        "size": 30,
         "text": "1",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FBFBF8",
-        "scaleX": 0.8
+        "scaleX": 0.95
       },
       {
         "id": "office",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 100,
-        "y": 15,
-        "width": 64,
-        "size": 28,
+        "x": 96,
+        "y": 13,
+        "width": 69,
+        "size": 30,
         "text": "品川",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FBFBF8",
-        "letterSpacing": 3
+        "letterSpacing": 5,
+        "scaleX": 0.9
       },
       {
         "id": "kana",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 184,
-        "y": 15,
+        "x": 184.5,
+        "y": 13,
         "width": 32,
-        "size": 28,
+        "size": 30,
         "text": "り",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FBFBF8"
+        "fill": "#FBFBF8",
+        "scaleX": 0.93
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 13,
-        "y": 52,
+        "x": 14,
+        "y": 53,
         "width": 206,
         "size": 60,
-        "text": "12-34",
+        "text": "12￼34",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FBFBF8",
-        "scaleX": 0.7,
-        "letterSpacing": 6
+        "scaleX": 0.738,
+        "letterSpacing": 6.9,
+        "inline": {
+          "asset": "dash",
+          "width": 15,
+          "height": 10,
+          "colors": {
+            "fill": "#FBFBF8"
+          }
+        }
       },
       {
         "id": "bolt-1",
@@ -165,7 +176,7 @@
         "asset": "bolt",
         "visible": true,
         "x": 49.5,
-        "y": 15,
+        "y": 14.5,
         "width": 11,
         "height": 11
       },
@@ -175,11 +186,12 @@
         "type": "asset",
         "asset": "bolt",
         "visible": true,
-        "x": 168.5,
-        "y": 15,
+        "x": 169.5,
+        "y": 14.5,
         "width": 11,
         "height": 11
       }
     ]
-  }
+  },
+  "verified": "2026-12-28"
 }

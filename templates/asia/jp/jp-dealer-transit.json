@@ -8,10 +8,10 @@
   },
   "country": "JP",
   "category": "temporary",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "serial": {
     "pattern": "",
-    "sample": "横 浜 12-34",
+    "sample": "横 浜 12￼34",
     "hint": {
       "en": "Office + 4 digits",
       "zh": "运输支局 + 4 位数字"
@@ -37,8 +37,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NN-NN",
-        "sample": "12-34",
+        "pattern": "NN￼NN",
+        "sample": "12￼34",
         "label": {
           "en": "Serial number",
           "zh": "一连番号"
@@ -47,11 +47,12 @@
     ]
   },
   "sources": [
+    "https://laws.e-gov.go.jp/data/MinisterialOrdinance/326M50000800074/637174_1/pict/2FH00000006395.pdf",
     "http://www.worldlicenseplates.com/world/AS_JAPA.html",
     "https://ja.wikipedia.org/wiki/日本のナンバープレート",
     "https://wwwtb.mlit.go.jp/hokkaido/content/000183082.jpg"
   ],
-  "notes": "Black on white in a red frame, for unregistered vehicles moved by dealers and manufacturers. Layout, colours and proportions are measured from a straight-on photograph of a real plate from Kyoto, whose digits are those of ordinary plates. The size is not stated in the sources; 330 x 165 mm has the proportions of the photograph (2 to 1). M PLUS Rounded 1c, narrowed, and Noto Sans JP stand in for the lettering.",
+  "notes": "For unregistered vehicles moved by dealers and manufacturers. Size (330 x 165 mm), the 10 mm red frame, office characters (40 x 40 mm), digits (80 x 40 mm, strokes 12 mm), the dash (20 x 12 mm), all gaps and the colours follow form 5 of the enforcement regulation of the Road Transport Vehicle Act; a photographed plate from Kyoto agrees, though its frame is narrower. The form has holes 210 mm apart, and 275 mm apart for large vehicles; the photographed plate has both pairs, as here. With three digits or fewer, dots of 12 mm take the place of the missing digits and the dash is left out. M PLUS Rounded 1c, narrowed, and Noto Sans JP stand in for the drawn characters.",
   "verified": "2026-12-28",
   "design": {
     "plate": {
@@ -76,23 +77,23 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 324,
-        "height": 159,
-        "radius": 6,
+        "x": 5,
+        "y": 5,
+        "width": 320,
+        "height": 155,
+        "radius": 3,
         "stroke": "#C4232D",
-        "strokeWidth": 6
+        "strokeWidth": 10
       },
       {
         "id": "office-1",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 13.5,
-        "y": 43,
+        "x": 16,
+        "y": 42.5,
         "width": 48,
-        "size": 37,
+        "size": 40,
         "text": "横",
         "font": "noto-sans-jp",
         "align": "middle",
@@ -104,10 +105,10 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 13.5,
-        "y": 88,
+        "x": 16,
+        "y": 87.5,
         "width": 48,
-        "size": 37,
+        "size": 40,
         "text": "浜",
         "font": "noto-sans-jp",
         "align": "middle",
@@ -119,17 +120,25 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 68,
-        "y": 44,
-        "width": 250,
+        "x": 66,
+        "y": 45,
+        "width": 254,
         "size": 80,
-        "text": "12-34",
+        "text": "12￼34",
         "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#161616",
-        "scaleX": 0.63,
-        "letterSpacing": 4
+        "scaleX": 0.633,
+        "letterSpacing": 9.93,
+        "inline": {
+          "asset": "dash",
+          "width": 20,
+          "height": 12,
+          "colors": {
+            "fill": "#161616"
+          }
+        }
       },
       {
         "id": "hole-1",
@@ -137,8 +146,8 @@
         "type": "asset",
         "asset": "hole",
         "visible": true,
-        "x": 23,
-        "y": 21,
+        "x": 23.5,
+        "y": 20.5,
         "width": 8,
         "height": 8
       },
@@ -148,8 +157,8 @@
         "type": "asset",
         "asset": "hole",
         "visible": true,
-        "x": 54,
-        "y": 21,
+        "x": 56,
+        "y": 20.5,
         "width": 8,
         "height": 8
       },
@@ -159,8 +168,8 @@
         "type": "asset",
         "asset": "hole",
         "visible": true,
-        "x": 267,
-        "y": 21,
+        "x": 266,
+        "y": 20.5,
         "width": 8,
         "height": 8
       },
@@ -170,8 +179,8 @@
         "type": "asset",
         "asset": "hole",
         "visible": true,
-        "x": 299,
-        "y": 21,
+        "x": 298.5,
+        "y": 20.5,
         "width": 8,
         "height": 8
       }

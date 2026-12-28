@@ -8,10 +8,10 @@
   },
   "country": "JP",
   "category": "temporary",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "serial": {
     "pattern": "",
-    "sample": "横 浜 鎌倉 12-34",
+    "sample": "横 浜 鎌倉 12￼34",
     "hint": {
       "en": "4 digits; office and municipality are separate",
       "zh": "4 位数字；支局名和市町村名可分别修改"
@@ -46,8 +46,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NN-NN",
-        "sample": "12-34",
+        "pattern": "NN￼NN",
+        "sample": "12￼34",
         "label": {
           "en": "Serial number",
           "zh": "一连番号"
@@ -56,13 +56,14 @@
     ]
   },
   "sources": [
+    "https://laws.e-gov.go.jp/data/MinisterialOrdinance/326M50000800074/637174_1/pict/2FH00000008937.pdf",
     "https://licenseplatemania.com/landenpaginas/japan.htm",
     "http://www.worldlicenseplates.com/world/AS_JAPA.html",
     "https://ja.wikipedia.org/wiki/日本のナンバープレート",
     "https://wwwtb.mlit.go.jp/hokkaido/touroku/01_sinnsei/10_sonota/04_rinzi_unkou/rinzi_unkou_01.html",
     "https://wwwtb.mlit.go.jp/hokkaido/content/000183082.jpg"
   ],
-  "notes": "The layout is measured from a specimen published by the Hokkaido District Transport Bureau and compared with photographs of real plates from Nerima and Okinawa: office at the left, municipality at the lower right, a red diagonal behind the number. The size is not stated in the sources; the medium plate size of 330 x 165 mm has the proportions of the specimen and of the Okinawa plate (2 to 1). Gidole with a stroke and Noto Sans JP stand in for the lettering, which varies between municipalities; many plates have heavier digits.",
+  "notes": "Size (330 x 165 mm), office characters (40 x 40 mm), digits (80 x 40 mm, strokes 12 mm), the dash (20 x 12 mm), all gaps, the hole spacing (210 mm), the 30 mm red diagonal and the colours follow form 3 of the enforcement regulation of the Road Transport Vehicle Act. The form gives 40 mm for the height of the municipality; its width is measured from the drawing. A specimen published by the Hokkaido District Transport Bureau and photographs of real plates from Nerima and Okinawa show the same arrangement. With three digits or fewer, dots of 12 mm take the place of the missing digits and the dash is left out. M PLUS Rounded 1c, narrowed, and Noto Sans JP stand in for the drawn characters, which vary between municipalities.",
   "verified": "2026-12-28",
   "design": {
     "plate": {
@@ -97,7 +98,7 @@
           330,
           165
         ],
-        "markup": "<path d=\"M0 134V165H18L330 32V0H315Z\" fill=\"#E8261C\"/>"
+        "markup": "<path d=\"M0 148.2V165H33.5L330 16.8V0H296.5Z\" fill=\"#E8261C\"/>"
       },
       {
         "id": "border",
@@ -117,10 +118,10 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 15.5,
-        "y": 30,
-        "width": 46,
-        "size": 38,
+        "x": 16,
+        "y": 25,
+        "width": 48,
+        "size": 40,
         "text": "横",
         "font": "noto-sans-jp",
         "align": "middle",
@@ -132,10 +133,10 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 15.5,
-        "y": 79,
-        "width": 46,
-        "size": 38,
+        "x": 16,
+        "y": 70,
+        "width": 48,
+        "size": 40,
         "text": "浜",
         "font": "noto-sans-jp",
         "align": "middle",
@@ -147,34 +148,42 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 70,
-        "y": 30.75,
-        "width": 248,
-        "size": 68.5,
-        "text": "12-34",
-        "font": "gidole",
+        "x": 66,
+        "y": 25,
+        "width": 254,
+        "size": 80,
+        "text": "12￼34",
+        "font": "mplus-rounded",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#161616",
-        "scaleX": 1,
-        "stroke": "#161616",
-        "strokeWidth": 1.5
+        "scaleX": 0.633,
+        "letterSpacing": 9.93,
+        "inline": {
+          "asset": "dash",
+          "width": 20,
+          "height": 12,
+          "colors": {
+            "fill": "#161616"
+          }
+        }
       },
       {
         "id": "municipality",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 224,
-        "y": 112,
-        "width": 92,
-        "size": 39,
+        "x": 211,
+        "y": 110,
+        "width": 103,
+        "size": 40,
         "text": "鎌倉",
         "font": "noto-sans-jp",
-        "align": "end",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#161616",
-        "letterSpacing": 2
+        "letterSpacing": 15,
+        "scaleX": 0.9
       },
       {
         "id": "hole-1",
@@ -182,10 +191,10 @@
         "type": "asset",
         "asset": "hole",
         "visible": true,
-        "x": 80,
-        "y": 7,
-        "width": 10,
-        "height": 10
+        "x": 56,
+        "y": 13,
+        "width": 8,
+        "height": 8
       },
       {
         "id": "hole-2",
@@ -193,10 +202,10 @@
         "type": "asset",
         "asset": "hole",
         "visible": true,
-        "x": 251,
-        "y": 7,
-        "width": 10,
-        "height": 10
+        "x": 266,
+        "y": 13,
+        "width": 8,
+        "height": 8
       }
     ]
   }

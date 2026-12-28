@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-international",
+  "names": {
+    "en": "North Korea · International organisation",
+    "zh": "朝鲜 · 国际组织"
+  },
+  "country": "KP",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "",
+    "sample": "국제기구￼0982",
+    "hint": {
+      "en": "국제기구 (international organisation), dot, 4 digits",
+      "zh": "“국제기구”（国际组织）+ 圆点 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "국제기구",
+        "label": {
+          "en": "Category",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "￼NNNN",
+        "sample": "￼0982",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://dprk360.com/inside-north-korea/vehicle-registration-plates-of-north-korea/1437/",
+    "https://dprk360.com/wp-content/uploads/2020/06/North-Korean-License-Plates-Green-IO-1024x509.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea"
+  ],
+  "notes": "White on green, for cars of international organisations: 국제기구, a dot and four digits. The layout is measured from the one photograph found, a car in Pyongyang seen slightly from the side (0982). North Korea publishes no plate specification: 440 x 140 mm is assumed as for the other plates of the series that began in 2016, whose lettering and frame it shares. Other agencies have 기구, two digits, a dot and four digits. English Wikipedia describes black plates with the name of a United Nations agency instead; no picture of those was found. Which organisation a number stands for is not documented. The embossed oval stamp is taken over from the other plates of the series, as the photograph is too small to show it. Gidole with a stroke stands in for the digits and Noto Sans KR, narrowed, for the hangul, which on the plate is drawn with even strokes.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#0F7F66"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 431,
+        "height": 131,
+        "radius": 4.5,
+        "stroke": "#F4F5F3",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 177.5,
+        "y": 101,
+        "width": 35,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          35,
+          28
+        ],
+        "markup": "<ellipse cx=\"17.500\" cy=\"14\" rx=\"16.800\" ry=\"13.300\" fill=\"none\" stroke=\"#0D6F59\" stroke-width=\"0.8\"/><path d=\"M11 6.500a2 2 0 1 0 .1 0M15 5.500V12M11 10.500V12H16M19.500 6.500H23V9.500H19.500ZM25.500 5.500V11M20.500 10.500V12H26M9.500 15.500V18.500H14V15.500M9.500 17H14M11.800 18.500V21M8.500 21H15.500M20.500 15.700a2 2 0 1 0 .1 0M24.500 15V19M24.500 17H26M20.500 20V21.500H25.500\" fill=\"none\" stroke=\"#0D6F59\" stroke-width=\"0.8\"/>"
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 24,
+        "width": 198,
+        "size": 92,
+        "text": "국제기구",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F5F3",
+        "scaleX": 0.47,
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 209,
+        "y": 24.5,
+        "width": 221,
+        "size": 91,
+        "text": "￼0982",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F5F3",
+        "scaleX": 0.74,
+        "letterSpacing": 5,
+        "stroke": "#F4F5F3",
+        "strokeWidth": 1,
+        "inline": {
+          "asset": "dot",
+          "width": 10,
+          "height": 10,
+          "colors": {
+            "fill": "#F4F5F3"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 99,
+        "y": 4.5,
+        "width": 16,
+        "height": 16
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 323,
+        "y": 4.5,
+        "width": 16,
+        "height": 16
+      }
+    ]
+  }
+}

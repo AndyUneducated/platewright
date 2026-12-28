@@ -1,0 +1,227 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-fire-rescue-motorcycle",
+  "names": {
+    "en": "China · Fire and rescue motorcycle",
+    "zh": "中国 · 消防救援摩托车"
+  },
+  "country": "CN",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "应急 H NNN L",
+    "sample": "应急 京 235 X",
+    "letters": "XS",
+    "hint": {
+      "en": "应急 + province + 3 digits + team letter (X fire, S forest fire)",
+      "zh": "“应急” + 省份简称 + 3 位序号 + 队伍代号（X 消防救援、S 森林消防）"
+    },
+    "segments": [
+      {
+        "layer": "emergency-1",
+        "pattern": "应",
+        "sample": "应",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "emergency-2",
+        "pattern": "急",
+        "sample": "急",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "235",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "team",
+        "pattern": "L",
+        "sample": "X",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://news.mydrivers.com/1/607/607085.htm",
+    "https://img1.mydrivers.com/img/20181212/5fbfb830-3aa6-48f4-bc08-61a81d85b264.jpg",
+    "https://img1.mydrivers.com/img/20181212/cd5fe50a-6f95-4a27-b373-6aba13c97446.jpg",
+    "https://www.thepaper.cn/newsDetail_forward_2727490"
+  ],
+  "notes": "Single plate for the rear. The size (220 x 140 mm), the upper characters (40 x 50 mm), the lower ones (30 x 60 mm), all gaps, the 14 mm dot, the border and the holes follow the dimensioned drawing published with the notice of December 2018, the colours the specimen beside it: 应急 in red, everything else in black. Team letter: X fire and rescue, S forest fire service. Gidole, narrowed and with a stroke, stands in for the letters and digits, whose real 2 and 3 are more angular; condensed Noto Sans SC stands in for the Chinese characters.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "emergency-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 51,
+        "y": 10,
+        "width": 44,
+        "size": 50,
+        "text": "应",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 0.84
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 103,
+        "y": 28,
+        "width": 14,
+        "height": 14,
+        "fill": "#111111"
+      },
+      {
+        "id": "emergency-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 125,
+        "y": 10,
+        "width": 44,
+        "size": 50,
+        "text": "急",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 0.84
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 70,
+        "width": 34,
+        "size": 60,
+        "text": "京",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 71,
+        "width": 117,
+        "size": 58,
+        "text": "235",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "letterSpacing": 2.9,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "team",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 71,
+        "width": 36,
+        "size": 58,
+        "text": "X",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.7,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 21.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 191.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-kaesong",
+  "names": {
+    "en": "North Korea · Kaesong Industrial Region",
+    "zh": "朝鲜 · 开城工业地区"
+  },
+  "country": "KP",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "개성공업 1300",
+    "hint": {
+      "en": "개성공업 (Kaesong Industry) + 4 digits",
+      "zh": "“개성공업”（开城工业）+ 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "개성공업",
+        "label": {
+          "en": "Category",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1300",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://dprk360.com/inside-north-korea/vehicle-registration-plates-of-north-korea/1437/",
+    "https://dprk360.com/wp-content/uploads/2020/05/North-Korean-License-Plates-Yellow-Kaesong-1024x683.jpg"
+  ],
+  "notes": "Yellow plate of cars from the industrial region at Kaesong that was run together with South Korea and closed in 2016; the photographer notes that they are mostly South Korean cars. The layout follows the one photograph found, a van with the number 1300; the plate is small and blurred in it, so the syllables of the upper row are known from the caption, and a frame, holes or a stamp could not be made out. The size is unknown: the plate is about 1.9 to 2 times as wide as high, and 335 x 170 mm, the size of older South Korean plates, is assumed. When it was issued is not documented. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#E9CF2A"
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 26,
+        "width": 190,
+        "size": 37,
+        "text": "개성공업",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2620",
+        "letterSpacing": 8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 85.5,
+        "width": 245,
+        "size": 65,
+        "text": "1300",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2620",
+        "scaleX": 0.85,
+        "letterSpacing": 16,
+        "stroke": "#2A2620",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}
