@@ -23,12 +23,13 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Panama",
     "http://www.worldlicenseplates.com/world/CE_PANA.html"
   ],
-  "notes": "The issue of 2018 with a grey band; the colour changed every year. Layout and colours follow a photograph. No source gives the size: 205 x 102 mm is estimated from its proportions. Barlow Condensed stands in for the dies. The seal, a small logo and the month sticker are left out.",
+  "notes": "The issue of 2018 with a grey band and a month sticker; the colour changed every year. Layout, proportions and colours are measured on a straight-on photograph. No source states the size: 205 x 100 mm keeps the proportions of the photograph. Barlow Condensed and Gidole, thickened, stand in for the dies. The seal is a simplified original drawing; the small project logo at the lower left and the hologram strip are left out.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 205,
-      "height": 102,
-      "cornerRadius": 8.1
+      "height": 100,
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -39,137 +40,161 @@
         "x": 0,
         "y": 0,
         "width": 205,
-        "height": 102,
-        "fill": "#E9ECEE"
+        "height": 100,
+        "fill": "#DFDEEC"
       },
       {
         "id": "band",
-        "role": "legend-top",
+        "role": "art",
         "type": "rect",
         "visible": true,
-        "x": 1.7,
-        "y": 1.7,
-        "width": 201.64,
-        "height": 24.2,
-        "fill": "#A7A3B4"
+        "x": 0,
+        "y": 0,
+        "width": 205,
+        "height": 25.49,
+        "fill": "#B3A8B5"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.6,
-        "y": 2.6,
-        "width": 199.89,
-        "height": 96.89,
-        "radius": 5.38,
-        "stroke": "#111111",
-        "strokeWidth": 1.88
+        "x": 1.9,
+        "y": 1.9,
+        "width": 201.2,
+        "height": 96.2,
+        "radius": 8,
+        "stroke": "#17171A",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16.5,
+        "y": 7.1,
+        "width": 15,
+        "height": 15,
+        "viewBox": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "markup": "<circle cx=\"10\" cy=\"10\" r=\"8.8\" fill=\"none\" stroke=\"#3A3640\" stroke-width=\"1.6\"/><path d=\"M6 6h8v5c0 2.6-2 4-4 4.8c-2-.8-4-2.200-4-4.800z\" fill=\"none\" stroke=\"#3A3640\" stroke-width=\"1.400\"/><path d=\"M10 6v9M6 10h8\" stroke=\"#3A3640\" stroke-width=\".9\"/>"
       },
       {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 55.1,
-        "y": 8.7,
-        "width": 94.77,
-        "size": 10.75,
+        "x": 55,
+        "y": 10.7,
+        "width": 94.56,
+        "size": 13.02,
+        "scaleX": 1.07,
         "text": "PANAMA",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
-        "letterSpacing": 2.02,
+        "letterSpacing": 2.98,
         "fit": "squeeze",
-        "fill": "#111111",
-        "stroke": "#111111",
-        "strokeWidth": 0.3
+        "fill": "#17171A",
+        "stroke": "#17171A",
+        "strokeWidth": 0.32
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 8.1,
-        "y": 29.6,
-        "width": 188.87,
-        "size": 47.05,
-        "scaleX": 0.91,
+        "x": 18.2,
+        "y": 30.6,
+        "width": 169.29,
+        "size": 38.04,
+        "scaleX": 0.83,
         "text": "M￼10393",
         "font": "barlow-condensed",
         "align": "middle",
-        "letterSpacing": 1.05,
+        "letterSpacing": 7.48,
         "fit": "squeeze",
         "inline": {
           "asset": "diamond",
-          "width": 8.1,
-          "height": 9.4,
+          "width": 7.5,
+          "height": 17.5,
           "colors": {
-            "fill": "#111111"
+            "fill": "#17171A"
           }
         },
-        "fill": "#111111"
+        "fill": "#17171A"
       },
       {
         "id": "bottom",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 61.8,
-        "y": 82,
-        "width": 81.33,
-        "size": 10.08,
+        "x": 74.3,
+        "y": 76.6,
+        "width": 56.4,
+        "size": 12.75,
         "text": "2018",
-        "font": "barlow-semi-condensed",
+        "font": "gidole",
         "align": "middle",
-        "letterSpacing": 2.02,
+        "letterSpacing": 4.6,
         "fit": "squeeze",
-        "fill": "#111111",
-        "stroke": "#111111",
-        "strokeWidth": 0.3
+        "fill": "#17171A",
+        "stroke": "#17171A",
+        "strokeWidth": 0.19
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 135.4,
+        "y": 73.3,
+        "width": 48.4,
+        "height": 24.4,
+        "fill": "#C9CBE0"
+      },
+      {
+        "id": "sticker-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 146.7,
+        "y": 78.4,
+        "width": 26.82,
+        "size": 16.86,
+        "scaleX": 0.71,
+        "text": "JUL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.26,
+        "fit": "squeeze",
+        "fill": "#17171A"
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 36.3,
-        "y": 4,
-        "width": 10.75,
-        "height": 4.03,
-        "asset": "slot"
+        "x": 42.8,
+        "y": 11.3,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 158,
-        "y": 4,
-        "width": 10.75,
-        "height": 4.03,
-        "asset": "slot"
-      },
-      {
-        "id": "bolt-3",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 36.3,
-        "y": 93.9,
-        "width": 10.75,
-        "height": 4.03,
-        "asset": "slot"
-      },
-      {
-        "id": "bolt-4",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 158,
-        "y": 93.9,
-        "width": 10.75,
-        "height": 4.03,
-        "asset": "slot"
+        "x": 154.6,
+        "y": 11.3,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
       }
     ]
   }

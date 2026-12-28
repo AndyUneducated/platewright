@@ -11,8 +11,8 @@
   "fidelity": "likeness",
   "era": "2003-present",
   "serial": {
-    "pattern": "LB1L TNNNN",
-    "sample": "AB1A T1486",
+    "pattern": "L B1 L TNNNN",
+    "sample": "A B1 A T1486",
     "hint": {
       "en": "Serial letter + category (B1 light passenger vehicle, A0 motorcycle, C1 light goods) + serial letter, then T for taxi + 4 digits",
       "zh": "序列字母 + 车辆类别（B1 小型客车，A0 摩托车，C1 小型货车）+ 序列字母，下行为T 出租车 + 4 位数字"
@@ -20,8 +20,8 @@
     "segments": [
       {
         "layer": "category",
-        "pattern": "LB1L",
-        "sample": "AB1A",
+        "pattern": "L B1 L",
+        "sample": "A B1 A",
         "label": {
           "en": "Series and category",
           "zh": "系列和类别"
@@ -40,9 +40,11 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Maldives",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Maldives"
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_the_Maldives",
+    "http://www.worldlicenseplates.com/world/IN_MALD.html"
   ],
-  "notes": "Overpass stands in for the heavy sans serif. Format and colours were compared with Wikipedia. No size is published: 300 x 150 mm is estimated from photographs, as are heights and positions.",
+  "notes": "Gothic A1 with a stroke stands in for Arial Bold, which most photographed plates resemble; others use heavier or narrower faces. Format and colours were compared with Wikipedia and photographs. No size is published: 300 x 150 mm is estimated from photographed plates, which are between 1.7 and 2 times as wide as high. Heights and positions are measured from photographs. Some cars carry the same panel on a long plate.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 300,
@@ -66,69 +68,49 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 8,
-        "y": 8,
-        "width": 284,
-        "height": 134,
-        "radius": 3,
+        "x": 24,
+        "y": 17,
+        "width": 252,
+        "height": 116,
+        "radius": 0,
         "stroke": "#141414",
-        "strokeWidth": 2.6
+        "strokeWidth": 2
       },
       {
         "id": "category",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 70,
-        "y": 24.0,
-        "width": 160,
-        "size": 34,
-        "text": "AB1A",
-        "font": "overpass",
+        "x": 60,
+        "y": 32,
+        "width": 180,
+        "size": 24,
+        "text": "A B1 A",
+        "font": "gothic-a1",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 3
+        "letterSpacing": 1,
+        "stroke": "#141414",
+        "strokeWidth": 2
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 26,
-        "y": 75.0,
-        "width": 248,
-        "size": 50,
+        "x": 40,
+        "y": 73,
+        "width": 220,
+        "size": 44,
         "text": "T1486",
-        "font": "overpass",
+        "font": "gothic-a1",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "letterSpacing": 3,
+        "letterSpacing": 1,
         "stroke": "#141414",
-        "strokeWidth": 2
-      },
-      {
-        "id": "bolt-1",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 32.5,
-        "y": 22.5,
-        "width": 7,
-        "height": 7,
-        "asset": "bolt"
-      },
-      {
-        "id": "bolt-2",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 260.5,
-        "y": 22.5,
-        "width": 7,
-        "height": 7,
-        "asset": "bolt"
+        "strokeWidth": 3
       }
     ]
   }

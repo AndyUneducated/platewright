@@ -11,8 +11,8 @@
   "fidelity": "likeness",
   "era": "2001-present",
   "serial": {
-    "pattern": "NNNN УБL",
-    "sample": "1234 УБА",
+    "pattern": "NN NN УБL",
+    "sample": "12 34 УБА",
     "letters": "АБВГДЕЗКМНОӨРСТУҮХЭ",
     "hint": {
       "en": "4 digits + 3 Cyrillic letters, the first two for the province: УБ УН УА УЕ УК Ulaanbaatar, АР Arkhangai, БӨ Bayan-Ölgii, БУ Bulgan, БХ Bayankhongor, ГА Govi-Altai, ГС Govisümber, ДА Darkhan-Uul, ДГ Dornogovi, ДО Dornod, ДУ Dundgovi, ЗА Zavkhan, ОР Orkhon, ӨВ Övörkhangai, ӨМ Ömnögovi, СҮ Sükhbaatar, СЭ Selenge, ТӨ Töv, УВ Uvs, ХО Khovd, ХӨ Khövsgöl, ХЭ Khentii",
@@ -21,8 +21,8 @@
     "segments": [
       {
         "layer": "serial",
-        "pattern": "NNNN",
-        "sample": "1234",
+        "pattern": "NN NN",
+        "sample": "12 34",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -43,14 +43,16 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Mongolia",
     "https://matriculasdelmundo.com/en/mongolia.html",
     "https://openvan.camp/en/license-plates/mongolia",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Mongolia"
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Mongolia",
+    "http://www.worldlicenseplates.com/world/AS_MONG.html"
   ],
-  "notes": "Gidole with a stroke stands in for DIN 1451; since about 2018 many plates use Roboto. The Soyombo is an original simplified drawing. Character heights are measured from an illustration. The third letter is a series letter for which no official list was found: the letters offered are those of the province codes, and photographs show А, К, М and Ө. The size is not documented; 300 x 170 mm is estimated from the proportions of pictures.",
+  "notes": "Gidole with a stroke stands in for DIN 1451; since about 2018 many plates use Roboto. The Soyombo is an original simplified drawing. Layout, character heights and the gap between the pairs of digits are measured from photographs of plates of 2000 to 2002. The size is not documented: photographed plates are about 1.5 times as wide as high, and 300 x 200 mm is estimated. The third letter is a series letter for which no official list was found: the letters offered are those of the province codes, and photographs show А, К, М and Ө.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 300,
-      "height": 170,
-      "cornerRadius": 12
+      "height": 200,
+      "cornerRadius": 13
     },
     "layers": [
       {
@@ -61,7 +63,7 @@
         "x": 0,
         "y": 0,
         "width": 300,
-        "height": 170,
+        "height": 200,
         "fill": "#FFFFFF"
       },
       {
@@ -72,8 +74,8 @@
         "x": 3,
         "y": 3,
         "width": 294,
-        "height": 164,
-        "radius": 8,
+        "height": 194,
+        "radius": 10,
         "stroke": "#111111",
         "strokeWidth": 2.4
       },
@@ -82,18 +84,19 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 40,
-        "y": 18,
-        "width": 220,
-        "size": 58,
-        "text": "1234",
+        "x": 30,
+        "y": 26,
+        "width": 240,
+        "size": 72,
+        "text": "12 34",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2,
+        "letterSpacing": 5,
         "stroke": "#111111",
-        "strokeWidth": 4.4
+        "strokeWidth": 4.4,
+        "wordSpacing": -5
       },
       {
         "id": "soyombo",
@@ -101,8 +104,8 @@
         "type": "asset",
         "asset": "mn-soyombo",
         "visible": true,
-        "x": 18,
-        "y": 84,
+        "x": 20,
+        "y": 106,
         "width": 38,
         "height": 69.09
       },
@@ -112,15 +115,15 @@
         "type": "text",
         "visible": true,
         "x": 64,
-        "y": 94,
-        "width": 160,
-        "size": 56,
+        "y": 120,
+        "width": 146,
+        "size": 50,
         "text": "УБА",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "letterSpacing": 2,
+        "letterSpacing": 8,
         "stroke": "#111111",
         "strokeWidth": 4.4
       },
@@ -129,10 +132,10 @@
         "role": "legend-top",
         "type": "ellipse",
         "visible": true,
-        "x": 230,
-        "y": 104,
-        "width": 54,
-        "height": 34.6,
+        "x": 218,
+        "y": 121,
+        "width": 62,
+        "height": 39.8,
         "stroke": "#111111",
         "strokeWidth": 1.8
       },
@@ -141,10 +144,10 @@
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 236,
-        "y": 114.3,
-        "width": 42,
-        "size": 14.0,
+        "x": 225,
+        "y": 134,
+        "width": 48,
+        "size": 14,
         "text": "MNG",
         "font": "overpass",
         "align": "middle",

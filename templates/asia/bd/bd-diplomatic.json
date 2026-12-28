@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bd-diplomatic",
+  "names": {
+    "en": "Bangladesh · Diplomatic",
+    "zh": "孟加拉国 · 外交"
+  },
+  "country": "BD",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "দূত￼NN￼NN",
+    "sample": "দূত￼৭৫￼০৭",
+    "hint": {
+      "en": "দূত (envoy) + country number + serial number",
+      "zh": "দূত（使节）+ 国家编号 + 序号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bangladesh",
+    "http://www.worldlicenseplates.com/world/AS_BANG.html"
+  ],
+  "notes": "Noto Sans Bengali stands in for the official lettering. Layout, heights and positions are measured from a photograph of a plate of the 1990 series (75-07); the faded yellow is made a little stronger. No size was found: 350 x 104 mm is estimated from its proportions. Wikipedia shows yellow plates for diplomats and international organisations with the single letter দ. Whether the retro-reflective series of 2012 has a diplomatic version could not be found out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 350,
+      "height": 104,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 104,
+        "fill": "#E2B62F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 348,
+        "height": 102,
+        "radius": 3,
+        "stroke": "#1E1C18",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 30,
+        "width": 310,
+        "size": 44,
+        "text": "দূত￼৭৫￼০৭",
+        "font": "noto-sans-bengali",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1E1C18",
+        "letterSpacing": 7,
+        "inline": {
+          "asset": "diamond",
+          "width": 17,
+          "height": 12,
+          "colors": {
+            "fill": "#1E1C18"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 82.5,
+        "y": 10,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 268,
+        "y": 10,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

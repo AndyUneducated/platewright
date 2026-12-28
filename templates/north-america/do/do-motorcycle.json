@@ -11,8 +11,8 @@
   "fidelity": "likeness",
   "era": "2003-present",
   "serial": {
-    "pattern": "KNNNNNNN",
-    "sample": "K0415204",
+    "pattern": "K NNNNNNN",
+    "sample": "K 0415204",
     "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "hint": {
       "en": "K + 7 digits",
@@ -23,12 +23,13 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Dominican_Republic",
     "http://www.worldlicenseplates.com/world/CA_DOMR.html"
   ],
-  "notes": "K is a motorcycle in private use, on light blue. Layout and colours follow a photograph. No source gives the size: 200 x 108 mm is estimated from its proportions. Barlow Condensed stands in for the lettering; the code at the lower left is left out.",
+  "notes": "K is a motorcycle in private use. White with a light blue stripe at the left behind the letter. Layout, proportions and colours are measured on a straight-on photograph. No source states the size: 200 x 111 mm keeps the proportions of the photograph. Barlow Condensed, thickened, stands in for the lettering; the square code at the lower left is a made-up pattern.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 200,
-      "height": 108,
-      "cornerRadius": 7.9
+      "height": 111,
+      "cornerRadius": 7
     },
     "layers": [
       {
@@ -39,109 +40,119 @@
         "x": 0,
         "y": 0,
         "width": 200,
-        "height": 108,
-        "fill": {
-          "type": "linear",
-          "angle": 90,
-          "stops": [
-            {
-              "offset": 0,
-              "color": "#A9D3F0"
-            },
-            {
-              "offset": 0.45,
-              "color": "#DDEDF8"
-            },
-            {
-              "offset": 1,
-              "color": "#F1F4F7"
-            }
-          ]
-        }
+        "height": 111,
+        "fill": "#EAF1F9"
+      },
+      {
+        "id": "stripe",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 40.38,
+        "height": 111,
+        "fill": "#B2DBF2"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.5,
-        "y": 2.5,
-        "width": 195.02,
-        "height": 103.02,
-        "radius": 5.9,
-        "stroke": "#111111",
-        "strokeWidth": 1.7
+        "x": 1.8,
+        "y": 1.8,
+        "width": 196.4,
+        "height": 107.4,
+        "radius": 7,
+        "stroke": "#17191C",
+        "strokeWidth": 2.6
       },
       {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 53.8,
-        "y": 9.2,
-        "width": 92.46,
-        "size": 7.87,
-        "text": "REPÚBLICA DOMINICANA",
-        "font": "barlow-semi-condensed",
+        "x": 43,
+        "y": 16.6,
+        "width": 119.21,
+        "size": 7.15,
+        "scaleX": 0.86,
+        "text": "REPUBLICA DOMINICANA",
+        "font": "overpass",
         "align": "middle",
-        "letterSpacing": 0.39,
+        "letterSpacing": 0.38,
+        "wordSpacing": 0.02,
         "fit": "squeeze",
-        "fill": "#20506E"
+        "fill": "#17191C"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 7.9,
-        "y": 35.4,
-        "width": 184.26,
-        "size": 48.52,
-        "scaleX": 0.71,
-        "text": "K0415204",
+        "x": 9.7,
+        "y": 37.3,
+        "width": 182.11,
+        "size": 41.77,
+        "scaleX": 0.73,
+        "text": "K 0415204",
         "font": "barlow-condensed",
         "align": "middle",
-        "letterSpacing": 0.46,
+        "letterSpacing": 4.09,
+        "wordSpacing": -8.96,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#17191C"
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 85.4,
+        "width": 16.6,
+        "height": 16.6,
+        "asset": "mx-qr"
       },
       {
         "id": "class",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 47.2,
-        "y": 87.2,
-        "width": 105.57,
-        "size": 5.25,
+        "x": 58.1,
+        "y": 92.9,
+        "width": 90.91,
+        "size": 6.77,
+        "scaleX": 0.79,
         "text": "TRANSPORTE PRIVADO",
-        "font": "barlow-semi-condensed",
+        "font": "noto-sans",
         "align": "middle",
-        "letterSpacing": 0.26,
+        "letterSpacing": 0,
+        "wordSpacing": 1.33,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#5C6066"
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 34.1,
-        "y": 3.9,
-        "width": 10.49,
-        "height": 3.93,
-        "asset": "slot"
+        "x": 12.9,
+        "y": 13.2,
+        "width": 7.5,
+        "height": 7.5,
+        "asset": "hole"
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 155.4,
-        "y": 3.9,
-        "width": 10.49,
-        "height": 3.93,
-        "asset": "slot"
+        "x": 179.3,
+        "y": 13.2,
+        "width": 7.5,
+        "height": 7.5,
+        "asset": "hole"
       }
     ]
   }

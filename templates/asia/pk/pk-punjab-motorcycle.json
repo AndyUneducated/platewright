@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pk-punjab-motorcycle",
+  "names": {
+    "en": "Pakistan · Punjab, motorcycle",
+    "zh": "巴基斯坦 · 旁遮普省摩托车"
+  },
+  "country": "PK",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2020-present",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "ABC 4827",
+    "letters": "ABCDEFGHJKLMNPQRSTVWXYZ",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4827",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Pakistan",
+    "http://www.worldlicenseplates.com/world/AS_PAKI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Layout, heights and positions are measured from a photograph of a sample plate (ABC 1234). The size is not documented reliably: 200 x 175 mm is estimated from the proportions of that photograph. The provincial emblem is replaced by an original wreath with a crescent and star. ET&NC stands for the Excise, Taxation and Narcotics Control Department. Wikipedia gives four digits for motorcycles since 2020.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 175,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 175,
+        "fill": "#F6F3F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 184,
+        "height": 159,
+        "radius": 9,
+        "stroke": "#DDD6D6",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "province",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 17,
+        "width": 88,
+        "size": 17,
+        "text": "PUNJAB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1D",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "emblem",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 20,
+        "y": 45,
+        "width": 30,
+        "height": 30,
+        "asset": "pk-provincial-mark",
+        "colors": {
+          "fill": "#4A4A4C",
+          "gap": "#F6F3F2"
+        }
+      },
+      {
+        "id": "office",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 78,
+        "width": 34,
+        "size": 6.5,
+        "text": "PUNJAB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1D"
+      },
+      {
+        "id": "office-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 87.5,
+        "width": 34,
+        "size": 6,
+        "text": "ET&NC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1D"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 49,
+        "width": 116,
+        "size": 49,
+        "text": "ABC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1D",
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 109,
+        "width": 150,
+        "size": 50,
+        "text": "4827",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1D",
+        "letterSpacing": 7
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 18,
+        "y": 25,
+        "width": 10,
+        "height": 10,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 172,
+        "y": 25,
+        "width": 10,
+        "height": 10,
+        "asset": "hole"
+      }
+    ]
+  }
+}

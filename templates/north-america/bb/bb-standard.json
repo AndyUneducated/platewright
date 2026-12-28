@@ -10,8 +10,8 @@
   "category": "passenger",
   "fidelity": "likeness",
   "serial": {
-    "pattern": "LNNNN",
-    "sample": "M4083",
+    "pattern": "L NNNN",
+    "sample": "M 4083",
     "hint": {
       "en": "Parish letter + up to 4 digits",
       "zh": "教区字母 + 最多 4 位数字"
@@ -22,12 +22,13 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Barbados",
     "http://www.worldlicenseplates.com/world/CA_BARB.html"
   ],
-  "notes": "M is the parish of Saint Michael; the other parishes have their own letters, and a second letter was added where the numbers ran out. White on black, black on white and black on yellow at the rear are all allowed, and owners have plates made, so styles differ. No source gives the size; 520 x 110 mm fits the longer plates in photographs and 74 mm characters are estimated. Overpass stands in for the lettering.",
+  "notes": "M is the parish of Saint Michael; the other parishes have their own letters, and a second letter was added where the numbers ran out. White on black, black on white and black on yellow at the rear are all allowed, and owners have plates made, so styles differ. Layout, proportions and colours are measured on a straight-on photograph of a black on white plate. No source states the size: at the proportions of the photograph 500 x 124 mm gives characters of 89 mm (three and a half inches), the old British height, which is an assumption. Overpass stands in for the lettering.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 520,
-      "height": 110,
-      "cornerRadius": 10
+      "width": 500,
+      "height": 124,
+      "cornerRadius": 4
     },
     "layers": [
       {
@@ -37,38 +38,62 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 110,
-        "fill": "#F6F7F7"
+        "width": 500,
+        "height": 124,
+        "fill": "#F1F1E8"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 512,
-        "height": 102,
-        "radius": 8,
-        "stroke": "#111111",
-        "strokeWidth": 3
+        "x": 1.8,
+        "y": 1.8,
+        "width": 496.4,
+        "height": 120.4,
+        "radius": 2,
+        "stroke": "#111214",
+        "strokeWidth": 3.6
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 40,
-        "y": 18,
+        "x": 30,
+        "y": 17.5,
         "width": 440,
-        "size": 74,
-        "text": "M4083",
+        "size": 89,
+        "scaleX": 0.93,
+        "text": "M 4083",
         "font": "overpass",
         "align": "middle",
+        "letterSpacing": -6.79,
+        "wordSpacing": 6.16,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 8
+        "fill": "#111214"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 17.6,
+        "y": 58,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 464.9,
+        "y": 58,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
       }
     ]
   }

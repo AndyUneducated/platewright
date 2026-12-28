@@ -11,8 +11,8 @@
   "fidelity": "likeness",
   "era": "2001-present",
   "serial": {
-    "pattern": "LLL NNL",
-    "sample": "KTD 48F",
+    "pattern": "LLL￼NNL",
+    "sample": "KTD￼48F",
     "hint": {
       "en": "3 letters + 2 digits + letter",
       "zh": "3 位字母 + 2 位数字 + 字母"
@@ -21,14 +21,16 @@
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Colombia",
-    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418532"
+    "https://tkhsecurity.atlassian.net/wiki/spaces/KB/pages/9167418532",
+    "https://www.ambitojuridico.com/sites/default/files/BancoMedios/Archivos/res-01421-11%20%28mintransporte%29.doc",
+    "https://www.portafolio.co/tendencias/sociales/como-saber-si-una-placa-es-original-en-colombia-610495"
   ],
-  "notes": "Size (235 x 105 mm), colours, the format and the word COLOMBIA are documented; a newspaper article and the plate database agree on the size. No picture was found, so the layout is derived from the car plate and the character height is estimated. Barlow Condensed stands in for the original dies.",
+  "notes": "No picture found: the layout is taken from Resolution 1421 of 2011 of the Ministry of Transport, which describes the plate of three-wheelers. It has the size given for motorcycle plates by a newspaper article and a plate database, 235 x 105 mm. From it come characters of 54 x 28 mm with 7 mm strokes and 5 mm gaps, the 15 mm mark of the ministry in a 26 mm gap, COLOMBIA in 10.5 mm letters below, the black 2.5 mm edge and black on yellow. The order of three letters, two digits and a letter is documented by Wikipedia; the vertical positions are estimated. Barlow Semi Condensed, thickened, stands in for the original dies, and the mark is a simplified original drawing.",
   "design": {
     "plate": {
       "width": 235,
       "height": 105,
-      "cornerRadius": 9
+      "cornerRadius": 7
     },
     "layers": [
       {
@@ -40,52 +42,62 @@
         "y": 0,
         "width": 235,
         "height": 105,
-        "fill": "#F5C518"
+        "fill": "#F4C41C"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.2,
-        "y": 3.2,
-        "width": 228.6,
-        "height": 98.6,
-        "radius": 8,
-        "stroke": "#111111",
-        "strokeWidth": 2.4
+        "x": 2.8,
+        "y": 2.8,
+        "width": 229.5,
+        "height": 99.5,
+        "radius": 6,
+        "stroke": "#151617",
+        "strokeWidth": 2.5
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 16,
-        "width": 211,
-        "size": 55,
-        "text": "KTD 48F",
-        "font": "barlow-condensed",
+        "x": 6.5,
+        "y": 15,
+        "width": 222,
+        "size": 54,
+        "scaleX": 0.85,
+        "text": "KTD￼48F",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0.1,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 3
+        "inline": {
+          "asset": "co-ministry-mark",
+          "width": 15,
+          "height": 15,
+          "colors": {
+            "stroke": "#151617"
+          }
+        },
+        "fill": "#151617"
       },
       {
         "id": "country",
         "role": "legend-bottom",
         "type": "text",
         "visible": true,
-        "x": 57,
-        "y": 82,
-        "width": 121,
-        "size": 11,
+        "x": 68,
+        "y": 79,
+        "width": 99,
+        "size": 10.5,
+        "scaleX": 0.78,
         "text": "COLOMBIA",
-        "font": "overpass",
+        "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 4.01,
         "fit": "squeeze",
-        "fill": "#111111",
-        "letterSpacing": 2
+        "fill": "#151617"
       }
     ]
   }

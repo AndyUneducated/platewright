@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ve-diplomatic",
+  "names": {
+    "en": "Venezuela diplomatic",
+    "zh": "委内瑞拉外交车牌"
+  },
+  "country": "VE",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN NN",
+    "sample": "62 02",
+    "hint": {
+      "en": "4 digits in two pairs",
+      "zh": "4 位数字，分为两组"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Venezuela",
+    "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Venezuela",
+    "https://commons.wikimedia.org/wiki/File:CD_VE.jpg"
+  ],
+  "notes": "White on red with CUERPO DIPLOMÁTICO below; consular plates say CUERPO CONSULAR. The number is assigned by the foreign ministry. Layout, proportions and colours are read from one picture of a car, a small one taken at an angle, which Wikipedia calls an illustration. The size is the 300 x 150 mm that Wikipedia gives for Venezuelan car plates; it fits the picture. Gidole, thickened, and Barlow Semi Condensed stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#E4111B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 295,
+        "height": 145,
+        "radius": 6.5,
+        "stroke": "#FBF6F4",
+        "strokeWidth": 5
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 19,
+        "width": 252,
+        "size": 9,
+        "scaleX": 0.98,
+        "text": "REPÚBLICA BOLIVARIANA DE VENEZUELA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.24,
+        "wordSpacing": -0.1,
+        "fit": "squeeze",
+        "fill": "#FBF6F4"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 40.4,
+        "width": 199,
+        "size": 73.16,
+        "scaleX": 0.68,
+        "text": "62 02",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.84,
+        "wordSpacing": 13.17,
+        "fit": "squeeze",
+        "fill": "#FBF6F4",
+        "stroke": "#FBF6F4",
+        "strokeWidth": 0.84
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 126,
+        "width": 152,
+        "size": 11,
+        "scaleX": 0.86,
+        "text": "CUERPO DIPLOMÁTICO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.97,
+        "wordSpacing": 3.17,
+        "fit": "squeeze",
+        "fill": "#FBF6F4"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 48.5,
+        "y": 10.2,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 236.5,
+        "y": 10.2,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 48.5,
+        "y": 137.2,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 236.5,
+        "y": 137.2,
+        "width": 15,
+        "height": 5.5,
+        "asset": "slot"
+      }
+    ]
+  }
+}
