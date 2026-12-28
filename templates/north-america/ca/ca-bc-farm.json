@@ -1,0 +1,145 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ca-bc-farm",
+  "names": {
+    "en": "British Columbia, farm truck",
+    "zh": "不列颠哥伦比亚省，农用货车"
+  },
+  "country": "CA",
+  "subdivision": "CA-BC",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2025 (current serial format)",
+  "serial": {
+    "pattern": "NN￼NNN\\A",
+    "sample": "27￼418A",
+    "hint": {
+      "en": "2 digits + 3 digits and A",
+      "zh": "2 位数字 + 3 位数字和字母 A"
+    }
+  },
+  "sources": [
+    "https://bcpl8s.ca/PDFs/2025-Licence-Plate-Guide.pdf",
+    "https://www.partners.icbc.com/assets/7evZPxxaf6IW1btP9LxhpA/bulletin-4-licence-plates-behind-the-characters.pdf",
+    "https://bcpl8s.ca/Farm.html"
+  ],
+  "notes": "The ICBC identification guide of June 2025 shows this format (00 000A) beside the older G1 1111 for farm trucks; F1 1111 is for farm tractors. Only the letter A is shown, so the pattern keeps it. No photograph of the new format was found; the layout is that of the picture in the guide, compared with the measured plates of the same design. Bulletin 4 of 2011 of ICBC, the provincial insurer that issues the plates, gives 6 x 12 inches for all plates except the small ones; heights, positions and colours are measured on the photographs. Gidole with a stroke stands in for the thin serial dies and Source Serif for the legends. The waving provincial flag is an original simplified drawing that moves with the serial. ",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "slogan",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 27,
+        "y": 23.5,
+        "width": 251,
+        "size": 16,
+        "text": "Beautiful British Columbia",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F6FC9"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 45.7,
+        "width": 280.8,
+        "size": 61.1,
+        "text": "27￼418A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B4FB5",
+        "letterSpacing": 4.800000000000001,
+        "scaleX": 0.924,
+        "stroke": "#1B4FB5",
+        "strokeWidth": 2.4,
+        "inline": {
+          "asset": "ca-bc-sep",
+          "width": 44,
+          "height": 27
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.5,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.5,
+        "y": 13.5,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 128.5,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.5,
+        "y": 128.5,
+        "width": 15,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}
