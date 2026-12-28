@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gh-commercial-two-row",
+  "names": {
+    "en": "Ghana · Commercial, two-row plate",
+    "zh": "加纳 · 商用车双行牌"
+  },
+  "country": "GH",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "verified": "2026-12-28",
+  "era": "2009-present",
+  "serial": {
+    "pattern": "LL NNNN-NN",
+    "sample": "AS 1234-26",
+    "hint": {
+      "en": "2-letter region above, up to 4 digits + year below",
+      "zh": "上行 2 位地区代码，下行最多 4 位数字 + 年份"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "LL",
+        "sample": "AS",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN-NN",
+        "sample": "1234-26",
+        "label": {
+          "en": "Number and year",
+          "zh": "号码和年份"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://superlawgh.com/l-i-2180-road-traffic-regulations-2012/",
+    "https://francoplaque.fr/af/gh/5488-COMMERCIAL_2009"
+  ],
+  "notes": "Commercial vehicle, black on yellow; AS is Ashanti. The last two digits are the year of registration. Two-row plate for vehicles without room for the long one. Regulation 10 of the Road Traffic Regulations 2012 (L.I. 2180) gives 340 x 180 mm and prescribes the flag, the country mark, the circular symbol and a border in the colour of the characters; it was replaced in May 2026 by L.I. 2519, which could not be read. Character heights and positions are not in the text and were measured on straight-on photographs of GS 7856-18, GE 5515-14 and GX 3057-18, 1500 to 1770 pixels wide. The faint DVLA marks in the reflective sheeting are left out. A new design without the year is announced for 2027. Gidole with a stroke stands in for the dies.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 180,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 180,
+        "fill": "#F6D30F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 332,
+        "height": 172,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 47,
+        "y": 35,
+        "width": 30,
+        "height": 30,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 19,
+        "width": 96,
+        "size": 63,
+        "text": "AS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 99,
+        "width": 304,
+        "size": 63,
+        "text": "1234-26",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5.5
+      },
+      {
+        "id": "flag",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 240,
+        "y": 12.5,
+        "width": 40,
+        "height": 33,
+        "viewBox": [
+          0,
+          0,
+          40,
+          33
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"40\" height=\"33\" fill=\"#141414\"/><rect x=\"1\" y=\"1\" width=\"38\" height=\"10.4\" fill=\"#CE1126\"/><rect x=\"1\" y=\"11.4\" width=\"38\" height=\"10.4\" fill=\"#FCD116\"/><rect x=\"1\" y=\"21.8\" width=\"38\" height=\"10.2\" fill=\"#006B3F\"/><polygon points=\"20,12.6 21,15.7 24.3,15.7 21.6,17.6 22.6,20.7 20,18.8 17.4,20.7 18.4,17.6 15.7,15.7 19,15.7\" fill=\"#000000\"/>"
+      },
+      {
+        "id": "code",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 286,
+        "y": 13,
+        "width": 43,
+        "size": 32,
+        "text": "GH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      }
+    ]
+  }
+}

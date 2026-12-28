@@ -1,0 +1,187 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "co-diplomatic-motorcycle",
+  "names": {
+    "en": "Colombia · Diplomatic motorcycle",
+    "zh": "哥伦比亚 · 外交摩托车"
+  },
+  "country": "CO",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "\\M \\C\\D NNN",
+    "sample": "M CD 482",
+    "hint": {
+      "en": "MCD + 3 digits",
+      "zh": "MCD + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://www.runt.gov.co/sites/default/files/normas/Resoluci%C3%B3n%206705%20de%202019%20MT%20adecua%20reglamentaci%C3%B3n%20adopci%C3%B3n%20ficha%20t%C3%A9cnica%20de%20placa%20para%20diplom%C3%A1ticos.pdf",
+    "https://commons.wikimedia.org/wiki/File:FE-Schrift_Colombian_diplomatic_service_licence_plate.jpg"
+  ],
+  "notes": "Follows the technical sheet annexed to Resolution 6705 of 2019 of the Ministry of Transport and its dimensioned drawing of the motorcycle plate (figure 2): 210 x 120 mm with corners of 12 mm; a black raised frame; a blue strip of 200 x 23 mm (Process Blue) ending 28.5 mm from the top; COLOMBIA in black, 110 x 16 mm, in Arial; the arms, 15 mm across; characters of 47 x 21.5 mm in FE-Schrift, at least 6 mm apart and 15 mm between groups; round holes of 6 mm; a QR code of 13 mm; a line of micro text; and a hologram of 31 x 21 mm. Diplomatic, consular and special mission motorcycles share the serials MCD 000 to MCD 999; the grouping M CD 482 follows the drawing, which shows I PA 123. No photograph of an issued plate was found; the shade of blue is that of a photographed car plate of the same resolution (A FR 000). Share Tech, widened and thickened, stands in for FE-Schrift and Gothic A1 for Arial; the arms and the QR code are simplified decorative marks, the micro text is a dashed line, and the laser number at the left edge is left out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 120,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 120,
+        "fill": "#FAFAF8"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5.5,
+        "width": 200,
+        "height": 23,
+        "fill": "#0F85C4"
+      },
+      {
+        "id": "country",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 9.2,
+        "width": 110,
+        "size": 16,
+        "text": "COLOMBIA",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.2,
+        "scaleX": 1
+      },
+      {
+        "id": "seal",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 15.5,
+        "y": 10,
+        "width": 15,
+        "height": 15,
+        "viewBox": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "markup": "<circle cx=\"12\" cy=\"12\" r=\"10.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1\"/><polygon points=\"12.0,8.0 12.9,10.7 15.8,10.8 13.5,12.5 14.4,15.2 12.0,13.6 9.6,15.2 10.5,12.5 8.2,10.8 11.1,10.7\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 203.6,
+        "height": 113.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 4.6
+      },
+      {
+        "id": "micro-text",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 5,
+        "y": 87.8,
+        "width": 200,
+        "height": 1,
+        "viewBox": [
+          0,
+          0,
+          200,
+          1
+        ],
+        "markup": "<line x1=\"0\" y1=\".5\" x2=\"200\" y2=\".5\" stroke=\"#4A4A4A\" stroke-width=\".7\" stroke-dasharray=\"13 5\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9.5,
+        "y": 38.2,
+        "width": 191,
+        "size": 45.8,
+        "scaleX": 1.0,
+        "text": "M CD 482",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 0,
+        "wordSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "code",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 17.5,
+        "y": 97.5,
+        "width": 13,
+        "height": 13,
+        "asset": "br-code"
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 170,
+        "y": 91,
+        "width": 31,
+        "height": 21,
+        "radius": 1.5,
+        "fill": "#8E9297"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 40,
+        "y": 11,
+        "width": 6,
+        "height": 6,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 164,
+        "y": 11,
+        "width": 6,
+        "height": 6,
+        "asset": "hole"
+      }
+    ]
+  }
+}
