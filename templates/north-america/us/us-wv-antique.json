@@ -1,0 +1,235 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wv-antique",
+  "names": {
+    "en": "West Virginia · Antique Vehicle",
+    "zh": "西弗吉尼亚州 · 古董车"
+  },
+  "country": "US",
+  "subdivision": "US-WV",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "AV NNNN",
+    "sample": "AV 3826",
+    "hint": {
+      "en": "AV + 4 digits",
+      "zh": "AV + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf",
+    "http://www.worldlicenseplates.com/usa/US_WVXX.html"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Issued with scrollwork in the upper corners; an earlier antique plate had the blue and gold standard base. Heights, positions and colours are measured on a photograph, scaled to that size. The photograph shows a pale drawing in the centre that cannot be made out and is left out, and the scrolls are simplified, so the template stays a likeness. Barlow Condensed stands in for the state's serial dies. Source Serif stands in for the legends, the state name in outline.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#DDEBEF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#C7D5DA",
+        "strokeWidth": 1
+      },
+      {
+        "id": "corner-1",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#5E666C\" stroke-width=\"1.6\"><path d=\"M2 2H46M2 2V46M6 6H40Q30 8 28 14Q22 12 20 20Q12 22 14 28Q8 30 6 40V6\"/><path d=\"M10 10Q20 10 20 18M10 10Q10 20 18 20M26 8Q32 10 30 6M8 26Q10 32 6 30\"/></g>"
+      },
+      {
+        "id": "corner-2",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 251,
+        "y": 8,
+        "width": 44,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "markup": "<g transform=\"translate(48 0) scale(-1 1)\"><g fill=\"none\" stroke=\"#5E666C\" stroke-width=\"1.6\"><path d=\"M2 2H46M2 2V46M6 6H40Q30 8 28 14Q22 12 20 20Q12 22 14 28Q8 30 6 40V6\"/><path d=\"M10 10Q20 10 20 18M10 10Q10 20 18 20M26 8Q32 10 30 6M8 26Q10 32 6 30\"/></g></g>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 11.5,
+        "width": 156,
+        "size": 18,
+        "text": "West Virginia",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EAF2F4",
+        "stroke": "#4A5258",
+        "strokeWidth": 0.9,
+        "letterSpacing": -0.2,
+        "scaleX": 0.857
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 49,
+        "width": 234,
+        "size": 62,
+        "text": "AV 3826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181B",
+        "wordSpacing": 16,
+        "letterSpacing": 5,
+        "scaleX": 0.749
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 73,
+        "y": 126,
+        "width": 158,
+        "size": 14,
+        "text": "Antique Vehicle",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2E32",
+        "letterSpacing": 0.6,
+        "scaleX": 0.89
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 118.5,
+        "width": 34,
+        "size": 7.5,
+        "text": "JULY",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E8FA8",
+        "letterSpacing": 0.3
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 130,
+        "width": 34,
+        "size": 10,
+        "text": "2027",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181B",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "mark",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 28,
+        "y": 130,
+        "width": 18,
+        "height": 6.5,
+        "fill": "#17181B"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 57.5,
+        "y": 12.5,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 240.3,
+        "y": 12.5,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 57.5,
+        "y": 132,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 240.3,
+        "y": 132,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

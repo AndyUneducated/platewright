@@ -1,0 +1,214 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-tx-highway-patrol",
+  "names": {
+    "en": "Texas · Highway Patrol",
+    "zh": "得克萨斯州 · 公路巡警"
+  },
+  "country": "US",
+  "subdivision": "US-TX",
+  "category": "police",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "04826",
+    "hint": {
+      "en": "5 digits",
+      "zh": "5 位数字"
+    }
+  },
+  "sources": [
+    "https://prod-origin.txdmv.gov/sites/default/files/body-files/License_Plate_Specifications.pdf",
+    "http://www.worldlicenseplates.com/usa/US_TXXX.html",
+    "https://www.licenseplates.cc/TX"
+  ],
+  "notes": "Plate size 12 x 6 in, characters 2 9/16 in (65.1 mm) high, the bolt pattern and the limits for the legends come from the License Plate Specifications of the Texas Department of Motor Vehicles. Exempt plate of the Texas Highway Patrol with its shoulder patch at the left. Measured on a photograph (02422); collectors report 12912 in December 2026. The patch is an original drawing with less detail and its words are only hinted at, so the template stays a likeness. Barlow Condensed stands in for the Texas Block characters and Overpass for the state name. The barcode, seal and security threads are left out. ",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F4F4F6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.5,
+        "stroke": "#D9DADC",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 259,
+        "y": 12,
+        "width": 30,
+        "height": 28.5,
+        "asset": "us-tx-flag-sep"
+      },
+      {
+        "id": "exempt",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 257.0,
+        "y": 43,
+        "width": 34,
+        "size": 5.4,
+        "text": "EXEMPT",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C4262E",
+        "letterSpacing": 0.5,
+        "stroke": "#C4262E",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "patch",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 34,
+        "width": 80,
+        "height": 95.4,
+        "viewBox": [
+          -2,
+          0,
+          104,
+          124
+        ],
+        "markup": "<path d=\"M50 2C66 12 82 14 97 14C102 60 88 96 50 122C12 96 -2 60 3 14C18 14 34 12 50 2Z\" fill=\"#8E1F27\" stroke=\"#1C1212\" stroke-width=\"3\"/><path d=\"M50 9C65 18 78 20 91 20C95 60 82 91 50 114C18 91 5 60 9 20C22 20 35 18 50 9Z\" fill=\"none\" stroke=\"#D9A24B\" stroke-width=\"1.6\"/><circle cx=\"50\" cy=\"64\" r=\"27\" fill=\"#5E1218\" stroke=\"#D9A24B\" stroke-width=\"2.4\"/><circle cx=\"50\" cy=\"64\" r=\"22\" fill=\"none\" stroke=\"#6E8B4B\" stroke-width=\"4\" stroke-dasharray=\"5 2.4\"/><path d=\"M50.0 39.0 L55.6 56.3 L73.8 56.3 L59.1 67.0 L64.7 84.2 L50.0 73.5 L35.3 84.2 L40.9 67.0 L26.2 56.3 L44.4 56.3Z\" fill=\"#E7C27A\" stroke=\"#5E1218\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "patch-1",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 26.0,
+        "y": 50.5,
+        "width": 60,
+        "size": 6.4,
+        "text": "TEXAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0C878",
+        "letterSpacing": 1
+      },
+      {
+        "id": "patch-2",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 39.0,
+        "y": 104.5,
+        "width": 34,
+        "size": 4.4,
+        "text": "HIGHWAY PATROL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0C878",
+        "letterSpacing": 0.1
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 108.0,
+        "y": 16.5,
+        "width": 120,
+        "size": 24.5,
+        "text": "TEXAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A6B",
+        "letterSpacing": 1.2,
+        "stroke": "#1B2A6B",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 108.0,
+        "y": 62,
+        "width": 176,
+        "size": 65.1,
+        "text": "04826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A6B",
+        "letterSpacing": 9.5,
+        "scaleX": 0.78
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 137,
+        "width": 150,
+        "size": 8,
+        "text": "TEXAS HIGHWAY PATROL",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 0.3,
+        "stroke": "#0F0F10",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

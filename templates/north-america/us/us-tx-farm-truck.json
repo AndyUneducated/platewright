@@ -1,0 +1,233 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-tx-farm-truck",
+  "names": {
+    "en": "Texas · Farm Truck",
+    "zh": "得克萨斯州 · 农用卡车"
+  },
+  "country": "US",
+  "subdivision": "US-TX",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LLN\uFFFCNNL",
+    "sample": "CK4\uFFFC82D",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "2 letters and digit + 2 digits and letter",
+      "zh": "2 位字母、1 位数字 + 2 位数字、1 位字母"
+    }
+  },
+  "sources": [
+    "https://prod-origin.txdmv.gov/sites/default/files/body-files/License_Plate_Specifications.pdf",
+    "https://prod-origin.txdmv.gov/sites/default/files/body-files/Dealer_Plate_Issuance_Guidelines.pdf",
+    "https://www.licenseplates.cc/TX"
+  ],
+  "notes": "Plate size 12 x 6 in, characters 2 9/16 in (65.1 mm) high, the bolt pattern and the limits for the legends come from the License Plate Specifications of the Texas Department of Motor Vehicles. Classic base; the format BB1-11B is the one shown in the dealer guidelines of the department, other arrangements are also in use. Barlow Condensed stands in for the Texas Block characters and Overpass for the state name. The separator is a simplified state outline. The barcode, seal and security threads are left out. ",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FDFDFC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.5,
+        "stroke": "#D9DADC",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 11,
+        "y": 11,
+        "width": 34,
+        "height": 32.0,
+        "viewBox": [
+          11,
+          11,
+          34,
+          32
+        ],
+        "markup": "<path d=\"M28 12L31.9 22.7L43.2 23.1L34.3 30L37.4 40.9L28 34.6L18.6 40.9L21.7 30L12.8 23.1L24.1 22.7Z\" fill=\"#FFFFFF\" stroke=\"#0F0F10\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M28 28L28 12L31.9 22.7ZM28 28L43.2 23.1L34.3 30ZM28 28L37.4 40.9L28 34.6ZM28 28L18.6 40.9L21.7 30ZM28 28L12.8 23.1L24.1 22.7Z\" fill=\"#0F0F10\"/>"
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 237,
+        "y": 24,
+        "width": 46,
+        "height": 17,
+        "radius": 2,
+        "fill": "#F6F6F6",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 240.0,
+        "y": 28,
+        "width": 40,
+        "size": 9,
+        "text": "06 27",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A3A3C",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80.0,
+        "y": 11,
+        "width": 144.8,
+        "size": 21,
+        "text": "TEXAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 1.2,
+        "stroke": "#0F0F10",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "type",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 67.4,
+        "y": 35.5,
+        "width": 170,
+        "size": 12.0,
+        "text": "FARM TRUCK",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 0.8,
+        "stroke": "#0F0F10",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12.0,
+        "y": 53,
+        "width": 280.8,
+        "size": 65.1,
+        "text": "CK4\uFFFC82D",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 3.1,
+        "scaleX": 0.78,
+        "inline": {
+          "asset": "us-tx-sep",
+          "width": 25,
+          "height": 23.7,
+          "colors": {
+            "fill": "#0F0F10"
+          }
+        }
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 76.0,
+        "y": 131,
+        "width": 152.8,
+        "size": 7.9,
+        "text": "The Lone Star State",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 0.5,
+        "stroke": "#0F0F10",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

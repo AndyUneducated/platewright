@@ -1,0 +1,183 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-fl-highway-patrol",
+  "names": {
+    "en": "Florida · Highway Patrol",
+    "zh": "佛罗里达州 · 公路巡警"
+  },
+  "country": "US",
+  "subdivision": "US-FL",
+  "category": "police",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "F\\HPNNNN",
+    "sample": "FHP8264",
+    "hint": {
+      "en": "FHP + 4 digits",
+      "zh": "FHP + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf",
+    "http://www.worldlicenseplates.com/usa/US_FLXX.html"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Flat plate of the Florida Highway Patrol; the letter of the troop is a sticker beside the word TROOP. Heights, positions and colours are measured on a photograph, scaled to that size. Barlow Condensed stands in for the serial and Overpass for the legends. The years of use were not found. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#EDF0F4"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 296.8,
+        "height": 144.4,
+        "radius": 9,
+        "stroke": "#C7CCD2",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77,
+        "y": 11.5,
+        "width": 155,
+        "size": 18.5,
+        "text": "FLORIDA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A66C0",
+        "stroke": "#2A66C0",
+        "strokeWidth": 2.2,
+        "letterSpacing": 6.54
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 29,
+        "y": 45,
+        "width": 246,
+        "size": 67,
+        "text": "FHP8264",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2264C6",
+        "letterSpacing": 5,
+        "scaleX": 0.716
+      },
+      {
+        "id": "troop",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 125,
+        "width": 73,
+        "size": 13.5,
+        "text": "TROOP",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3468A8",
+        "letterSpacing": 1.01
+      },
+      {
+        "id": "troop-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 180,
+        "y": 121,
+        "width": 22,
+        "height": 22.5,
+        "fill": "#DDE4EC"
+      },
+      {
+        "id": "troop-letter",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 181,
+        "y": 122.5,
+        "width": 20,
+        "size": 19.5,
+        "text": "B",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14141A",
+        "stroke": "#14141A",
+        "strokeWidth": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 11.8,
+        "width": 6.4,
+        "height": 6.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.6,
+        "y": 11.8,
+        "width": 6.4,
+        "height": 6.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.3,
+        "width": 6.4,
+        "height": 6.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.6,
+        "y": 132.3,
+        "width": 6.4,
+        "height": 6.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

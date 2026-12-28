@@ -1,0 +1,284 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-va-truck",
+  "names": {
+    "en": "Virginia · Truck for Hire",
+    "zh": "弗吉尼亚州 · 营运卡车"
+  },
+  "country": "US",
+  "subdivision": "US-VA",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\HA NNN-NNN",
+    "sample": "HA 108-264",
+    "segments": [
+      {
+        "layer": "class-1",
+        "pattern": "",
+        "sample": "H"
+      },
+      {
+        "layer": "class-2",
+        "pattern": "",
+        "sample": "A"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-NNN",
+        "sample": "108-264"
+      }
+    ],
+    "hint": {
+      "en": "Stacked HA + 6 digits",
+      "zh": "竖排 HA + 6 位数字"
+    }
+  },
+  "sources": [
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf",
+    "http://www.worldlicenseplates.com/usa/US_VAXX.html",
+    "https://www.licenseplates.cc/VA"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. For trucks that carry goods for others; the H at the top right means for hire, private trucks have P. Heights, positions and colours are measured on a photograph, scaled to that size. Collectors report HA 142-194 in 2026, the same format. Barlow Condensed stands in for the Virginia dies, whose digits have small serifs. Overpass stands in for the embossed legends. The stickers are samples. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#E9EAF2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#D3D5DC",
+        "strokeWidth": 1
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 15,
+        "width": 35,
+        "size": 14.5,
+        "text": "VA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2D3A",
+        "stroke": "#2A2D3A",
+        "strokeWidth": 0.6,
+        "letterSpacing": 4.07
+      },
+      {
+        "id": "type",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 103,
+        "y": 15,
+        "width": 98,
+        "size": 15,
+        "text": "TRUCK",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2D3A",
+        "stroke": "#2A2D3A",
+        "strokeWidth": 0.6,
+        "letterSpacing": 5.61
+      },
+      {
+        "id": "hire",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 15,
+        "width": 24,
+        "size": 15,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2D3A",
+        "stroke": "#2A2D3A",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 45,
+        "width": 36,
+        "size": 27,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26367F",
+        "stroke": "#26367F",
+        "strokeWidth": 2
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 85,
+        "width": 36,
+        "size": 27,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26367F",
+        "stroke": "#26367F",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 47,
+        "width": 225,
+        "size": 66,
+        "text": "108-264",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26367F",
+        "letterSpacing": 3,
+        "scaleX": 0.77
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 18,
+        "y": 118,
+        "width": 36,
+        "height": 26,
+        "radius": 1.2,
+        "fill": "#EFF1F2",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 19.5,
+        "y": 123.5,
+        "width": 33,
+        "size": 15,
+        "text": "AUG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181B"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 255,
+        "y": 118,
+        "width": 36,
+        "height": 26,
+        "radius": 1.2,
+        "fill": "#EFF4F2",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 256.5,
+        "y": 124,
+        "width": 33,
+        "size": 14,
+        "text": "03",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B8A6A"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59,
+        "y": 12,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.8,
+        "y": 12,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59,
+        "y": 133,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.8,
+        "y": 133,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

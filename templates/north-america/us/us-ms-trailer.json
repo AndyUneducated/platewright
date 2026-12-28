@@ -1,0 +1,307 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ms-trailer",
+  "names": {
+    "en": "Mississippi · Trailer",
+    "zh": "密西西比州 · 挂车"
+  },
+  "country": "US",
+  "subdivision": "US-MS",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2019-2023",
+  "serial": {
+    "pattern": "LNNNNL",
+    "sample": "P0826R",
+    "hint": {
+      "en": "Letter, 4 digits, letter",
+      "zh": "字母、4 位数字、字母"
+    }
+  },
+  "sources": [
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf",
+    "http://www.worldlicenseplates.com/usa/US_MSXX.html"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. On the gold base with the state seal of 2019. Heights, positions and colours are measured on a photograph, scaled to that size. The seal is an original simplified drawing, so the template stays a likeness. The two digits at the top right are the code of the county. Barlow Condensed stands in for the state's serial dies. Cinzel with a drawn flourish stands in for the ornamental state name. Overpass stands in for the embossed class and Barlow Semi Condensed for the letters TLR.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 20,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#D9B26E"
+            },
+            {
+              "offset": 0.5,
+              "color": "#EED9AE"
+            },
+            {
+              "offset": 1,
+              "color": "#D2A45C"
+            }
+          ]
+        }
+      },
+      {
+        "id": "seal",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 106,
+        "y": 49,
+        "width": 68,
+        "height": 68,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"none\" stroke=\"#7E98BE\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"50\" r=\"38\" fill=\"none\" stroke=\"#7E98BE\" stroke-width=\"2\"/><path d=\"M50 22L56 40Q74 30 82 44Q74 58 60 56L64 74H36L40 56Q26 58 18 44Q26 30 44 40Z\" fill=\"#EBC88C\" stroke=\"#7E98BE\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#E9D8B4",
+        "strokeWidth": 1
+      },
+      {
+        "id": "flourish",
+        "role": "legend-top",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<g transform=\"translate(149.5 26) scale(1) translate(-152 -27)\"><path d=\"M124 31C132 41 146 41 148 34C149 29 142 28 142 34C142 41 156 43 160 35C162 30 155 28 154 34C153 41 170 42 180 31\" stroke=\"#2A2A33\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\"/></g>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 83,
+        "y": 12,
+        "width": 133,
+        "size": 14,
+        "text": "MISSISSIPPI",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2A33",
+        "stroke": "#2A2A33",
+        "strokeWidth": 0.7,
+        "letterSpacing": 1.73
+      },
+      {
+        "id": "tlr-1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 46,
+        "width": 24,
+        "size": 17.5,
+        "text": "T",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2348"
+      },
+      {
+        "id": "tlr-2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 70,
+        "width": 24,
+        "size": 17.5,
+        "text": "L",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2348"
+      },
+      {
+        "id": "tlr-3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 94,
+        "width": 24,
+        "size": 17.5,
+        "text": "R",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2348"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 47,
+        "width": 210,
+        "size": 66,
+        "text": "P0826R",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1E2044",
+        "letterSpacing": 4,
+        "scaleX": 0.743
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 124,
+        "width": 116,
+        "size": 16,
+        "text": "TRAILER",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23232B",
+        "letterSpacing": 2.85
+      },
+      {
+        "id": "code-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 251,
+        "y": 8,
+        "width": 38,
+        "height": 24,
+        "fill": "#F7F5F0"
+      },
+      {
+        "id": "county-code",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 255,
+        "y": 12,
+        "width": 30,
+        "size": 16,
+        "text": "30",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C1D22"
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 251,
+        "y": 117,
+        "width": 38,
+        "height": 20,
+        "radius": 0.8,
+        "fill": "#ECEBE6",
+        "stroke": "#A9ADB3",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 252.5,
+        "y": 120.6,
+        "width": 35,
+        "size": 12.8,
+        "text": "08-27",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C1D22"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.8,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59,
+        "y": 133,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.8,
+        "y": 133,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

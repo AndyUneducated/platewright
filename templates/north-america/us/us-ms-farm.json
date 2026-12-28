@@ -1,0 +1,212 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ms-farm",
+  "names": {
+    "en": "Mississippi · Farm",
+    "zh": "密西西比州 · 农用车"
+  },
+  "country": "US",
+  "subdivision": "US-MS",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "F NN NNNNN",
+    "sample": "F 42 58264",
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "",
+        "sample": "F",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "county",
+        "pattern": "NN",
+        "sample": "42",
+        "label": {
+          "en": "County code",
+          "zh": "县代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "58264"
+      }
+    ],
+    "hint": {
+      "en": "F, county code, 5 digits",
+      "zh": "F + 县代码 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf",
+    "http://www.worldlicenseplates.com/usa/US_MSXX.html"
+  ],
+  "notes": "Plate size 12 x 6 in comes from the AAMVA License Plate Standard. Embossed plate for farm trucks; the smaller digits are the code of the county. Heights, positions and colours are measured on a photograph, scaled to that size. Barlow Condensed stands in for the state's serial dies. Overpass stands in for the embossed legends. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#E59A1C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 4.5,
+        "width": 294.8,
+        "height": 143.4,
+        "radius": 9,
+        "stroke": "#2A1C10",
+        "strokeWidth": 2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 14,
+        "width": 146,
+        "size": 18,
+        "text": "MISSISSIPPI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1C10",
+        "letterSpacing": 1,
+        "scaleX": 0.897
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 43,
+        "width": 28,
+        "size": 62,
+        "text": "F",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1C10"
+      },
+      {
+        "id": "county",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 54.5,
+        "width": 53,
+        "size": 42,
+        "text": "42",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1C10",
+        "letterSpacing": 2,
+        "scaleX": 0.776
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 119,
+        "y": 43,
+        "width": 170,
+        "size": 62,
+        "text": "58264",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1C10",
+        "letterSpacing": 4,
+        "scaleX": 0.779
+      },
+      {
+        "id": "type",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 117,
+        "y": 117.5,
+        "width": 68,
+        "size": 17,
+        "text": "FARM",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1C10",
+        "letterSpacing": 1,
+        "scaleX": 0.947
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.8,
+        "y": 11,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59,
+        "y": 133,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 238.8,
+        "y": 133,
+        "width": 7,
+        "height": 7,
+        "asset": "hole"
+      }
+    ]
+  }
+}

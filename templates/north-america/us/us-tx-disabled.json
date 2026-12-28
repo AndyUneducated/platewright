@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-tx-disabled",
+  "names": {
+    "en": "Texas · Disabled Person",
+    "zh": "得克萨斯州 · 残障人士"
+  },
+  "country": "US",
+  "subdivision": "US-TX",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NLLLL",
+    "sample": "9DFJM",
+    "letters": "BCDFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "Digit + 4 letters",
+      "zh": "1 位数字 + 4 位字母"
+    }
+  },
+  "sources": [
+    "https://prod-origin.txdmv.gov/sites/default/files/body-files/License_Plate_Specifications.pdf",
+    "http://www.worldlicenseplates.com/usa/US_TXXX.html",
+    "https://www.licenseplates.cc/TX"
+  ],
+  "notes": "Plate size 12 x 6 in, characters 2 9/16 in (65.1 mm) high, the bolt pattern and the limits for the legends come from the License Plate Specifications of the Texas Department of Motor Vehicles. Blue series with the International Symbol of Access before the number, measured on a photograph (9DFJM); it was followed by black series on the Classic base, of which no picture was found. The years of the series are not documented in the sources, so it stays a likeness. The access symbol and the state in flag colours are original drawings. Barlow Condensed stands in for the Texas Block characters and Overpass for the state name. The barcode, seal and security threads are left out. ",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FDFDFC"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.5,
+        "stroke": "#D9DADC",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 259,
+        "y": 12,
+        "width": 30,
+        "height": 28.5,
+        "asset": "us-tx-flag-sep"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80.0,
+        "y": 14,
+        "width": 144.8,
+        "size": 24,
+        "text": "TEXAS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26327F",
+        "letterSpacing": 1.2,
+        "stroke": "#26327F",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "access",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 42,
+        "y": 53,
+        "width": 54,
+        "height": 62,
+        "viewBox": [
+          4,
+          0,
+          96,
+          110
+        ],
+        "markup": "<g><circle cx=\"38\" cy=\"10\" r=\"9\" fill=\"#26327F\"/><path d=\"M38 22V54H70L84 86L95 82\" fill=\"none\" stroke=\"#26327F\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M39 36H64\" stroke=\"#26327F\" stroke-width=\"7\"/><path d=\"M28 42A28 28 0 1 0 66 76\" fill=\"none\" stroke=\"#26327F\" stroke-width=\"8\"/></g>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98.0,
+        "y": 52,
+        "width": 170,
+        "size": 65.1,
+        "text": "9DFJM",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#26327F",
+        "letterSpacing": 9.5,
+        "scaleX": 0.78
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 129,
+        "width": 150,
+        "size": 12,
+        "text": "THE LONE STAR STATE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B3323A",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 13.1,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56.5,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 234.3,
+        "y": 133.7,
+        "width": 14,
+        "height": 5.6,
+        "asset": "slot"
+      }
+    ]
+  }
+}
