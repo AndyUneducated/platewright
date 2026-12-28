@@ -9,24 +9,46 @@
   "country": "CH",
   "subdivision": "CH-GR",
   "category": "commercial",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1972-present",
   "serial": {
-    "pattern": "GR·NNNN",
-    "sample": "GR·1999",
+    "pattern": "GR NNNN",
+    "sample": "GR 2985",
     "hint": {
       "en": "Canton + up to 6 digits",
       "zh": "州代码 + 最多 6 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "GR",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2985",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
-    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
-    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed",
-    "https://matriculasdelmundo.com/en/switzerland.html"
+    "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423/20260101/de/html/fedlex-data-admin-ch-eli-cc-1976-2423_2423_2423-20260101-de-html-3.html",
+    "https://www.astra.admin.ch/dam/de/sd-web/yfNBVitf0SK9/reflektierende-kontrollschilder.pdf",
+    "https://www.astra.admin.ch/dam/de/sd-web/kLuT1Xr5vNHH/Weisungen%20f%C3%BCr%20die%20Erteilung%20von%20sechsstelligen%20Kontrollschildern%20f%C3%BCr%20Motorr%C3%A4der%2C%20f%C3%BCr%20Kleinmotorfahrzeuge%2C%20f%C3%BCr%20dreir%C3%A4drige%20Motorfahrzeuge%20und%20f%C3%BCr%20ihre%20Anh%C3%A4nger%20(.pdf",
+    "https://commons.wikimedia.org/wiki/File:Agricultural_vehicle_registration_Switzerland_(St.Gallen).jpg",
+    "https://commons.wikimedia.org/wiki/File:Swiss_license_plate_front_Graub%C3%BCnden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Switserland_licenseplate_front.JPG"
   ],
-  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); the character height is measured from photographs. Front plates have no shields. Black on light green for farm vehicles, which carry only this one plate; the shade is an estimate.",
-  "verified": "2026-12-27",
+  "notes": "Black on light green for farm and forestry vehicles, which carry only this one plate. Plate size, 10 mm corners and the order of letters, dot and number come from articles 82, 83 and 85 of the admission ordinance (VZV). The table of 1972 for this plate is not online: photographs show characters of the 53 x 27 mm size with a 7 mm stroke that the Federal Roads Office draws for motorcycle plates, and the distances are measured from them. The federal instructions of 2 June 1987 limit the colour to a field of chromaticities; the shade lies inside it and follows photographs. Gidole with a stroke stands in for the Swiss dies; its 1 is narrower than the official one, so numbers with a 1 come out slightly shorter.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 300,
@@ -43,7 +65,7 @@
         "y": 0,
         "width": 300,
         "height": 80,
-        "fill": "#45C98A"
+        "fill": "#3FD1B0"
       },
       {
         "id": "border",
@@ -55,27 +77,60 @@
         "width": 298.8,
         "height": 78.8,
         "radius": 9.4,
-        "stroke": "#B9BDC4",
+        "stroke": "#8FA89F",
         "strokeWidth": 0.8
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 113,
+        "y": 36,
+        "width": 8,
+        "height": 8,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34.64,
+        "y": 14.98,
+        "width": 63.94,
+        "size": 50.05,
+        "scaleX": 0.74,
+        "text": "GR",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.95
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 8,
-        "y": 15.7,
-        "width": 284,
-        "size": 48.67,
-        "scaleX": 0.96,
-        "text": "GR·1999",
+        "x": 110.85,
+        "y": 14.71,
+        "width": 178,
+        "size": 50.58,
+        "scaleX": 0.82,
+        "text": "2985",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -1.61,
+        "letterSpacing": 0.35,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.33
+        "strokeWidth": 2.42
       }
     ]
   }

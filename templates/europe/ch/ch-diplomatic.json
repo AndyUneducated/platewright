@@ -7,22 +7,31 @@
     "zh": "瑞士 · 外交牌照"
   },
   "country": "CH",
-  "subdivision": "CH-BE",
+  "subdivision": "CH-GE",
   "category": "diplomatic",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1973-present",
   "serial": {
-    "pattern": "BE N·NN",
-    "sample": "BE 1·15",
+    "pattern": "CD GE NNN NNN",
+    "sample": "CD GE 246 538",
     "hint": {
-      "en": "Canton + serial number · country code",
-      "zh": "州代码 + 序号·国家代码"
+      "en": "Status + canton + serial number · country or organisation",
+      "zh": "身份标记 + 州代码 + 序号·国家或组织代码"
     },
     "segments": [
       {
+        "layer": "corps",
+        "pattern": "",
+        "sample": "CD",
+        "label": {
+          "en": "Status",
+          "zh": "身份标记"
+        }
+      },
+      {
         "layer": "canton",
         "pattern": "",
-        "sample": "BE",
+        "sample": "GE",
         "label": {
           "en": "Canton",
           "zh": "州代码"
@@ -30,30 +39,37 @@
       },
       {
         "layer": "serial",
-        "pattern": "N·NN",
-        "sample": "1·15",
+        "pattern": "NNN",
+        "sample": "246",
         "label": {
-          "en": "Number",
-          "zh": "号码"
+          "en": "Serial number",
+          "zh": "序号"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NNN",
+        "sample": "538",
+        "label": {
+          "en": "Country or organisation",
+          "zh": "国家或组织"
         }
       }
     ]
   },
   "sources": [
-    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
-    "https://matriculasdelmundo.com/en/switzerland.html",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
-    "https://commons.wikimedia.org/wiki/File:Swiss_diplomatic_license_plate_(Ambassador_Liechtenstein).jpg",
-    "https://commons.wikimedia.org/wiki/File:Schild_CD_BE.JPG",
+    "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423/20260101/de/html/fedlex-data-admin-ch-eli-cc-1976-2423_2423_2423-20260101-de-html-3.html",
+    "https://www.astra.admin.ch/dam/de/sd-web/W1DUmipHH4NR/6-stelliger-cd-schilder.pdf",
+    "https://www.astra.admin.ch/dam/de/sd-web/yfNBVitf0SK9/reflektierende-kontrollschilder.pdf",
     "https://commons.wikimedia.org/wiki/File:Diplomatenkontrollschild_Kanton_Bern.jpg",
-    "https://commons.wikimedia.org/wiki/File:Switzerland_CD_Diplomatic_license_plate_GE_13%E2%80%A249.jpg"
+    "https://commons.wikimedia.org/wiki/File:CD_plate_Switserland.jpg"
   ],
-  "notes": "Gidole with a stroke stands in for the Swiss dies. White CD on green for embassies in Bern; international organisations have a blue field, and CC and AT also occur. The code after the dot stands for the country. The size is that of the ordinary front plate, whose proportions the photographs share; the field, the character height and the spacing are measured from them and the shade is an estimate.",
+  "notes": "Plate size, corners, field (100 x 100 mm), character height (70 mm), dot and distances follow the Federal Roads Office drawing of the long rear plate in the instructions of 1 February 2015 for Geneva numbers with six digits; character width and stroke those of long plates since 1987. On older plates with fewer digits the field reaches closer to the left edge. White CD, CC or AT stand on dark blue or dark green (article 82 of the admission ordinance, VZV): blue for international organisations, green for embassies. The shade is an estimate from photographs. Gidole with a stroke stands in for the Swiss dies; its 1 is narrower than the official one, so numbers with a 1 come out slightly shorter.",
   "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 300,
-      "height": 80,
+      "width": 500,
+      "height": 110,
       "cornerRadius": 10
     },
     "layers": [
@@ -64,8 +80,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 300,
-        "height": 80,
+        "width": 500,
+        "height": 110,
         "fill": "#FFFFFF"
       },
       {
@@ -75,8 +91,8 @@
         "visible": true,
         "x": 0.6,
         "y": 0.6,
-        "width": 298.8,
-        "height": 78.8,
+        "width": 498.8,
+        "height": 108.8,
         "radius": 9.4,
         "stroke": "#B9BDC4",
         "strokeWidth": 0.8
@@ -86,69 +102,101 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 5,
+        "x": 10,
         "y": 5,
-        "width": 58,
-        "height": 70,
-        "fill": "#12886B",
-        "radius": 5
+        "width": 100,
+        "height": 100,
+        "fill": "#1F5FBF"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 345.5,
+        "y": 50.5,
+        "width": 9,
+        "height": 9,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
       },
       {
         "id": "corps",
-        "role": "band-left",
+        "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 7,
-        "y": 18.1,
-        "width": 54,
-        "size": 43.79,
-        "scaleX": 0.78,
+        "x": 16.03,
+        "y": 21.69,
+        "width": 87.94,
+        "size": 66.62,
+        "scaleX": 0.77,
         "text": "CD",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 0.72,
+        "letterSpacing": 2.85,
         "fit": "squeeze",
         "fill": "#FFFFFF",
         "stroke": "#FFFFFF",
-        "strokeWidth": 2.21
+        "strokeWidth": 3.38
       },
       {
         "id": "canton",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 68,
-        "y": 17,
-        "width": 56,
-        "size": 46.05,
-        "scaleX": 0.73,
-        "text": "BE",
+        "x": 116.52,
+        "y": 21.59,
+        "width": 88.33,
+        "size": 66.82,
+        "scaleX": 0.79,
+        "text": "GE",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 0.53,
+        "letterSpacing": 0.59,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.95
+        "strokeWidth": 3.18
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 128,
-        "y": 16.9,
-        "width": 164,
-        "size": 46.11,
-        "scaleX": 0.75,
-        "text": "1·15",
+        "x": 204.3,
+        "y": 21.41,
+        "width": 136.81,
+        "size": 67.18,
+        "scaleX": 0.84,
+        "text": "246",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 9.31,
+        "letterSpacing": 2.75,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.89
+        "strokeWidth": 2.82
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 359.14,
+        "y": 21.41,
+        "width": 134.41,
+        "size": 67.18,
+        "scaleX": 0.84,
+        "text": "538",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.63,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.82
       }
     ]
   }

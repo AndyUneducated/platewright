@@ -9,24 +9,45 @@
   "country": "CH",
   "subdivision": "CH-ZH",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1972-present",
   "serial": {
-    "pattern": "Z\\H·NNN NNN",
-    "sample": "ZH·512 846",
+    "pattern": "Z\\H NNN NNN",
+    "sample": "ZH 532 846",
     "hint": {
       "en": "Canton + up to 6 digits",
       "zh": "州代码 + 最多 6 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "ZH",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NNN",
+        "sample": "532 846",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
-    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
-    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed",
-    "https://matriculasdelmundo.com/en/switzerland.html"
+    "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423/20260101/de/html/fedlex-data-admin-ch-eli-cc-1976-2423_2423_2423-20260101-de-html-3.html",
+    "https://www.astra.admin.ch/dam/de/sd-web/kLuT1Xr5vNHH/Weisungen%20f%C3%BCr%20die%20Erteilung%20von%20sechsstelligen%20Kontrollschildern%20f%C3%BCr%20Motorr%C3%A4der%2C%20f%C3%BCr%20Kleinmotorfahrzeuge%2C%20f%C3%BCr%20dreir%C3%A4drige%20Motorfahrzeuge%20und%20f%C3%BCr%20ihre%20Anh%C3%A4nger%20(.pdf",
+    "https://commons.wikimedia.org/wiki/File:Switzerland_Z%C3%BCrich_front_and_rear_license_plate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Agricultural_vehicle_registration_Switzerland_(St.Gallen).jpg",
+    "https://commons.wikimedia.org/wiki/File:Switserland_licenseplate_front.JPG"
   ],
-  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); the character height is measured from photographs. Front plates have no shields. ZH stands for Zürich; the letters change with the canton.",
-  "verified": "2026-12-27",
+  "notes": "Plate size, 10 mm corners and the order of letters, dot and number come from articles 83 and 85 of the admission ordinance (VZV). The table of 1972 for this plate is not online: photographs show characters of the 53 x 27 mm size with a 7 mm stroke that the Federal Roads Office draws for motorcycle plates, and the distances are measured from them. Gidole with a stroke stands in for the Swiss dies; its 1 is narrower than the official one, so numbers with a 1 come out slightly shorter. Front plates have no shields. ZH stands for Zürich; the letters change with the canton.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 300,
@@ -59,24 +80,57 @@
         "strokeWidth": 0.8
       },
       {
+        "id": "dot",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 77,
+        "y": 36,
+        "width": 8,
+        "height": 8,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.07,
+        "y": 14.89,
+        "width": 64.55,
+        "size": 50.22,
+        "scaleX": 0.76,
+        "text": "ZH",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.73,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.78
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 8,
-        "y": 15.9,
-        "width": 284,
-        "size": 48.24,
+        "x": 86.52,
+        "y": 14.71,
+        "width": 206,
+        "size": 50.58,
         "scaleX": 0.82,
-        "text": "ZH·512 846",
+        "text": "532 846",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.81,
-        "wordSpacing": -9.75,
+        "letterSpacing": 0.77,
+        "wordSpacing": -12.61,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.76
+        "strokeWidth": 2.42
       }
     ]
   }

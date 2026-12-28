@@ -9,25 +9,53 @@
   "country": "CH",
   "subdivision": "CH-GR",
   "category": "temporary",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1987-present",
   "serial": {
-    "pattern": "GR·NNNN·U",
-    "sample": "GR·1957·U",
+    "pattern": "GR NNN U",
+    "sample": "GR 527 U",
     "hint": {
-      "en": "Canton + up to 5 digits + U",
-      "zh": "州代码 + 最多 5 位数字 + U"
-    }
+      "en": "Canton + number + U",
+      "zh": "州代码 + 数字 + U"
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "",
+        "sample": "GR",
+        "label": {
+          "en": "Canton",
+          "zh": "州代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "527",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "dealer",
+        "pattern": "",
+        "sample": "U",
+        "label": {
+          "en": "Dealer mark",
+          "zh": "经销商标记"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
-    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
-    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed",
-    "https://www.astra.admin.ch/dam/it/sd-web/dhmDiBwYOx6O/weisungen-voruebergehende-erteilung-siebenstellige-kontrollschilder.pdf",
-    "https://matriculasdelmundo.com/en/switzerland.html"
+    "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423/20260101/de/html/fedlex-data-admin-ch-eli-cc-1976-2423_2423_2423-20260101-de-html-3.html",
+    "https://www.astra.admin.ch/dam/de/sd-web/yfNBVitf0SK9/reflektierende-kontrollschilder.pdf",
+    "https://commons.wikimedia.org/wiki/File:Swiss_dealer_license_plate_Graub%C3%BCnden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Plaque_suisse_-_GR.jpg"
   ],
-  "notes": "Gidole with a stroke stands in for the Swiss dies. Plate size and 10 mm corners come from article 83 of the admission ordinance (VZV); shield size (40 x 53 mm) and position and the proportions of the characters follow the drawings of the Federal Roads Office for the seven-digit plates. The height of the characters on six-digit plates is measured from photographs. Both shields are simplified original drawings. U marks the plates of dealers and workshops.",
-  "verified": "2026-12-27",
+  "notes": "U marks the plates of dealers and workshops (article 82 of the admission ordinance, VZV). Plate size and 10 mm corners come from article 83; characters (70 x 36 mm, stroke and dot 9 mm), shields (40 x 53 mm) and the 47 mm gap around a dot from the federal instructions of 2 June 1987 on long plates. They do not show the U, whose place is measured from a photograph. Gidole with a stroke stands in for the Swiss dies; its 1 is narrower than the official one, so numbers with a 1 come out slightly shorter. The shields are original drawings of the official arms, with the coloured rim that the pressed plates have. The ibex is drawn from scratch and slightly simplified.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 500,
@@ -64,41 +92,107 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 6.3,
-        "y": 26,
-        "width": 49.88,
-        "height": 57.36,
-        "asset": "ch-federal"
+        "x": 21.5,
+        "y": 28.5,
+        "width": 40,
+        "height": 53,
+        "asset": "ch-arms-federal"
       },
       {
         "id": "shield-canton",
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 443.9,
-        "y": 26,
-        "width": 49.88,
-        "height": 57.36,
-        "asset": "ch-gr"
+        "x": 438.5,
+        "y": 28.5,
+        "width": 40,
+        "height": 53,
+        "asset": "ch-arms-gr"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 181.5,
+        "y": 50.5,
+        "width": 9,
+        "height": 9,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "dot-dealer",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 354.5,
+        "y": 50.5,
+        "width": 9,
+        "height": 9,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78.31,
+        "y": 21.77,
+        "width": 86.32,
+        "size": 66.47,
+        "scaleX": 0.75,
+        "text": "GR",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.63,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.53
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 54,
-        "y": 22.2,
-        "width": 394,
-        "size": 65.68,
+        "x": 204.34,
+        "y": 21.41,
+        "width": 134.8,
+        "size": 67.18,
         "scaleX": 0.84,
-        "text": "GR·1957·U",
+        "text": "527",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -1.68,
+        "letterSpacing": 2.02,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 2.32
+        "strokeWidth": 2.82
+      },
+      {
+        "id": "dealer",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 378.12,
+        "y": 21.74,
+        "width": 44.76,
+        "size": 66.53,
+        "scaleX": 0.76,
+        "text": "U",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.47
       }
     ]
   }

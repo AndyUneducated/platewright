@@ -8,23 +8,44 @@
   },
   "country": "CH",
   "category": "military",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1973-present",
   "serial": {
-    "pattern": "M·NNNNN",
-    "sample": "M·18977",
+    "pattern": "M NNNN",
+    "sample": "M 4738",
     "hint": {
       "en": "M + up to 5 digits",
       "zh": "M + 最多 5 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "",
+        "sample": "M",
+        "label": {
+          "en": "Letter",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4738",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
-    "https://de.wikipedia.org/wiki/Kontrollschild_(Schweiz)",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Switzerland",
-    "https://www.demokratis.ch/consultation/y3vb2htj/fichier/1CAJomjvovtcQbgwsS24ob/embed"
+    "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423/20260101/de/html/fedlex-data-admin-ch-eli-cc-1976-2423_2423_2423-20260101-de-html-3.html",
+    "https://www.astra.admin.ch/dam/de/sd-web/yfNBVitf0SK9/reflektierende-kontrollschilder.pdf",
+    "https://commons.wikimedia.org/wiki/File:Swiss_military_license_plate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Milit%C3%A4r_Kontrollschild_Schweiz.jpg"
   ],
-  "notes": "Gidole with a stroke stands in for the Swiss dies. White on black with the federal shield, M and the number. Plate size and corners come from the ordinance (VZV) and the article; the place of the shield and the character height are measured from a photograph. The shield is a simplified original drawing.",
-  "verified": "2026-12-27",
+  "notes": "White on shadow black with only the federal shield, M and the number (articles 82 and 84 of the admission ordinance, VZV). Plate size and 10 mm corners come from article 83; characters (70 x 36 mm, M 45 mm wide, stroke and dot 9 mm) and the shield (40 x 53 mm) from the federal instructions of 2 June 1987 on long plates. They do not show this plate, so the horizontal places are measured from a photograph of a plate with four digits. Gidole with a stroke stands in for the Swiss dies; its 1 is narrower than the official one, so numbers with a 1 come out slightly shorter. The shield is an original drawing.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 500,
@@ -61,30 +82,63 @@
         "role": "emblem",
         "type": "asset",
         "visible": true,
-        "x": 76.3,
-        "y": 26,
-        "width": 49.88,
-        "height": 57.36,
-        "asset": "ch-federal"
+        "x": 77,
+        "y": 28.5,
+        "width": 40,
+        "height": 53,
+        "asset": "ch-arms-federal"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 220.5,
+        "y": 50.5,
+        "width": 9,
+        "height": 9,
+        "asset": "dot",
+        "colors": {
+          "fill": "#F4F4F4"
+        }
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 146.73,
+        "y": 21.64,
+        "width": 55.55,
+        "size": 66.73,
+        "scaleX": 0.78,
+        "text": "M",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "stroke": "#F4F4F4",
+        "strokeWidth": 3.27
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 140,
-        "y": 22.1,
-        "width": 300,
-        "size": 65.89,
-        "scaleX": 0.89,
-        "text": "M·18977",
+        "x": 231.52,
+        "y": 21.41,
+        "width": 211,
+        "size": 67.18,
+        "scaleX": 0.84,
+        "text": "4738",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.08,
+        "letterSpacing": 1.9,
         "fit": "squeeze",
         "fill": "#F4F4F4",
         "stroke": "#F4F4F4",
-        "strokeWidth": 2.11
+        "strokeWidth": 2.82
       }
     ]
   }
