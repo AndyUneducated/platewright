@@ -104,13 +104,17 @@ Rules
 
 Editing operations are pure functions over `Design` (`src/model/ops.ts`): add, remove, update, reorder, duplicate, move, resize, set text. Undo history stores designs, capped at 100 steps.
 
+**Limits.** Every edit is kept inside the limits of the schema (`withinLimits` in `src/model/limits.ts`, applied by the editor's store), because a design beyond them would be taken for damaged at the next visit: positions of 5000 mm either way, sizes up to 5000 mm, texts of 500 characters, names of 200. An edit stops at the limit; a layer beyond the 2000th is refused with a message.
+
 ## 4. Rendering
 
 One function, `renderDesign(design, options) => SVG string`, in `src/render/`. It is used for the canvas, thumbnails, every export and the command-line renderer. Nothing else draws plates. Output is plain SVG 1.1 with a `viewBox` in millimetres, so screen and export cannot diverge.
 
 **Thumbnails of built-in templates are drawn at build time**, by the same function running in Node, as `thumbs/<template id>.svg` (`templateThumbs` in `vite-plugins.ts`, `scripts/lib/thumbs.ts`). A tile shows that file as an ordinary lazy image, so the browser of 800 templates needs no template file, no font and no text engine. The development server draws the same paths on request. A template that cannot be drawn gets a build warning and no file; validation, which CI runs before the build, is the gate. When a picture is missing, and for personal templates and saved designs, the page draws the thumbnail itself.
 
-What is outside the window costs no layout or paint: blocks of 60 tiles in the editor's column, and country sections with their tiles in the full-page browser, use `content-visibility: auto`. The column has blocks because a box for each tile makes measuring the page quadratic in the number of templates. With 1236 of them, one trace snapshot in the end-to-end tests took a second in Firefox on a fast computer, and tests timed out on CI. Only Chromium and Firefox get it: in WebKit, on Linux as well as on Apple systems, it can freeze the page for seconds while the list is first laid out.
+What is outside the window costs no layout or paint: blocks of 60 tiles in the editor's column, and in the full-page browser country sections, with blocks of 60 tiles inside large ones, use `content-visibility: auto`. No tile has a box of its own, because that makes measuring the page quadratic in the number of templates, even when the boxes are nested. With 1236 of them in the column, and later with 1954 in the full-page browser, one trace snapshot in the end-to-end tests took a second in Firefox on a fast computer, and tests timed out on CI. Only Chromium and Firefox get it: in WebKit, on Linux as well as on Apple systems, it can freeze the page for seconds while the list is first laid out.
+
+Country headings in the full-page browser carry a flag, for decoration only. The flags are third-party files (`src/assets/flags/`, MIT), all in one script that only that page loads, so there is no request per flag and the editor does not wait for them. Blank, fictional and personal templates have none.
 
 ## 5. Text and fonts
 
@@ -122,7 +126,7 @@ What is outside the window costs no layout or paint: blocks of 60 tiles in the e
 - Fonts are bundled, loaded on demand and cached. Only open-licensed fonts (OFL, Apache 2.0) are allowed. Each is registered in `src/fonts/registry.ts` with id, family, licence, source and scripts covered, and listed in `docs/FONTS.md`.
 - Font files are the `.woff` subsets of the `@fontsource` packages, version 5 (version 6 ships only `.woff2`; WOFF 1 can be unpacked with what browsers have built in). The build copies them to `dist/fonts/`; only the subsets that contain the characters in use are downloaded.
 - Condensed plate fonts set `cjkWidth`, which narrows Chinese, Japanese and Korean characters to match: on Chinese plates 京 is 45 mm wide and 90 mm tall.
-- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Hebrew, Thai, Indic or other script font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives. When a font cannot be fetched, the user is told once for that font, until it has loaded.
+- Each font declares a fallback chain by script, so a Latin plate font falls back to a CJK, kana, hangul, Cyrillic, Greek, Arabic, Hebrew, Thai, Indic or other script font when a glyph is missing. While a font is loading, the layer is drawn with a neutral fallback and redrawn when it arrives. When a font cannot be fetched, the user is told once for that font, until it has loaded, and can try again.
 - Official plate typefaces are proprietary. Templates use the closest open lookalike and say so in the template's `notes`.
 
 ## 6. Files
@@ -143,14 +147,20 @@ The portable, editable format, in the spirit of a PSD but openable anywhere.
 ### Collection backup: `platewright-collection-<date>.json`
 `{ format: "platewright-collection", version: 1, exportedAt, designs: Design[], templates: Template[] }` where `templates` are the user's own templates. Import merges by id and asks before replacing a newer item. Personal templates carry no date, so any difference counts as newer.
 
-Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. Files above 200 MB are refused before they are read. See `docs/FILE_FORMAT.md`.
+Import accepts `.plate.svg`, a single `Design` JSON and a collection file. Every imported document is validated against the schema and sanitised before use. Files above 200 MB are refused before they are read. A file that ends too early is called incomplete, not foreign. Of items with the same id in one file the newest counts, and layers that share an id get ids of their own. See `docs/FILE_FORMAT.md`.
 
 ### What is stored on the device
 Stored designs, templates and the draft (the open design) are not trusted either: they may come from an older build, an interrupted write or a manual edit. They are checked in two steps (`src/startup.ts`), so that the schema validator does not delay the first plate:
 1. At once, `src/model/precheck.ts` asks for everything the renderer and the interface rely on. Then `cleanDesign` replaces unknown fonts and sanitises artwork.
 2. Half a second after the start the validator is loaded and checks everything against the schemas.
 
-A draft that fails is moved to the key `damaged-draft:<time>`, never deleted, and the app starts with the default template and a message. If step 2 finds the damage, edits made in that half second are lost. Library entries that fail stay in storage but are left out of the lists and of backups, with one message saying how many. If drawing fails all the same, the crash screen offers "Start with a fresh plate", which moves the draft aside and reloads.
+A draft that fails is moved to the key `damaged-draft:<time>`, never deleted, and the app starts with the default template and a message. If step 2 finds the damage, edits made in that half second are lost. Library entries that fail stay in storage but are left out of the lists and of backups, with one message saying how many. Where the browser stores nothing at all, as in some private windows, the app says so once, keeps the collection in memory and repeats it on the Saved page and with every save. When storage is merely full, saving fails with a message and the list stays as it was; a draft that cannot be kept is reported once.
+
+The draft is stored 200 ms after an edit. When the page goes away sooner, a browser no longer finishes a database write, so a copy goes to `localStorage`, which the next visit reads first.
+
+Tabs do not know of each other. Each keeps its own plate, and the draft in storage is that of the last edit in any tab.
+
+If drawing fails all the same, the crash screen offers "Start with a fresh plate", which moves the draft aside and reloads.
 
 ## 7. Templates
 
@@ -195,7 +205,8 @@ interface SerialMirror {             // this segment repeats another one in a se
 - `serial.segments` is for a registration spread over several text layers. It lists all of them in reading order, by layer id; the layer with the role `serial` is one of them. Random fills every segment, and the Plate text panel shows one input per segment. `pattern` and `sample` then describe the whole registration. Without `segments` they describe the `serial` layer.
 - **Mirrors.** A segment with `mirror` shows what another segment says, transliterated. `editText` in `src/model/ops.ts` changes a text and its mirrors in one step, so one undo takes back both; Random fills the source and derives the mirror. The mirror's own field stays editable and never writes back; the next edit of the source overwrites it. Mirrors are not part of `pattern` and `sample` of the whole registration. The link lives in the template, not in the design: a design whose template is gone keeps its text but no longer links it.
 - **Check letters.** `check` names a rule in `src/model/check.ts`. Random writes the right last letter. A wrong one gets a quiet note in the Plate text panel and is never corrected.
-- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. When several are chosen quickly, only the last one opens. The step can be undone, so the previous design is never lost.
+- **Loading parts.** Template files, the PDF writer, the importer, the text engine and fonts are fetched when they are needed (`loadTwice` in `src/load.ts`). A failed request is repeated once. Then the app looks which entry script the deployed `index.html` names (`src/updates.ts`): a new deployment removes the files of the old one, so a page that was opened before it must be reloaded. In that case the message says so and its Reload button stores the draft first; without storage it refuses to reload and asks for an export. Otherwise the message names the connection and offers to try again.
+- Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. When several are chosen quickly, only the last one opens. Until its file has arrived the previous plate stays, with a message after 0.3 s; Save, Save as template and Export wait for the new one, and do nothing when it cannot be loaded. The step can be undone, so the previous design is never lost.
 - The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches one template file at a time. Layers, `sources` and `notes` are only in the files: the editor shows notes and sources of the open template under "About this template".
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
 - Blank templates cover the common physical sizes and a few layouts (single row, two rows, with band).
@@ -221,11 +232,17 @@ Editor, computer (three columns)
 - Centre: canvas with the plate, width and height dimension lines, zoom and fit, and a small toolbar (select, add text, add shape, add image, undo, redo).
 - Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export, notes and sources of the template (folded). With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A collapsible layer list sits at the bottom.
 - 100% zoom means the plate fits the canvas. Pinching on a trackpad, or Ctrl/Cmd with the wheel, zooms.
+- Number boxes accept a decimal point or comma. A number out of range is explained while it is typed and becomes the nearest allowed one on leaving the field; anything else gives way to the current value. The corner radius ends at half the shorter side, the arc at a half circle.
+- Next to a text field the editor says, without correcting anything: that the letters are squeezed to less than 0.4 of their width (the tightest template keeps 0.69), that a text without squeezing is longer than the plate, which characters no font can draw, and that the limit of 500 characters is reached.
+- Text fields are labelled by the segment or the layer's `name` ("English / 中文" shows the half in the language of the interface), otherwise by role. Equal labels are numbered.
+- Between 861 and 1080 px the side columns are narrower, so that the plate keeps a useful size.
 - A dragged layer snaps to the centre lines of the plate; Alt turns that off, Shift keeps the drag straight.
 - Direct manipulation: click to select, drag to move, handles to resize, arrow keys nudge 1 mm (Shift 10 mm, Alt 0.1 mm), Delete removes, Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z, Cmd/Ctrl+D duplicates. Pointer events, so the same code serves touch.
 
 Editor, phone (below 860 px)
 - Plate fixed at the top, one panel at a time below it, a five-item tab bar at the bottom: Templates, Text, Colours, Parts, Export. Touch targets at least 44 px. Selecting a layer on the plate opens its properties in the panel.
+- On a phone on its side (up to 480 px high) the plate stands to the left of the panel.
+- With an on-screen keyboard open the app shrinks to the part of the page that can be seen, so plate and field stay in sight: by itself on Android (`interactive-widget` in `index.html`), through `visualViewport` on iOS, where the tab bar makes room too.
 - The header keeps the links to Design, Templates and Saved, because Saved has no other entry point on a phone. To make room, the four theme dots fold into one button, and Export and Save live in the Export tab. Undo and Redo sit in the corner of the canvas.
 
 Themes
@@ -236,6 +253,7 @@ Language
 
 Other
 - A one-line notice in the footer of the Export panel: designs are illustrations and must not be used as real registration plates.
+- Pictures above 100 MB or 100 megapixels are refused before they are decoded. An SVG file says when parts of it were left out.
 - Keyboard focus is visible; controls have accessible names; reduced motion is respected.
 
 ## 9. Testing
@@ -243,7 +261,7 @@ Other
 Testing is continuous, not a final step. A milestone is not done until all of this passes.
 - **Unit (Vitest)**: model operations and undo; render output for fixed designs; text shaping; sanitiser (hostile markup is stripped); export SVG is well-formed and round-trips through import with an identical design; PNG has the right pixel size and `pHYs`; collection export and import; serial pattern sampling, mirrored segments and check letters; i18n key parity.
 - **Templates**: `npm run validate` over every file, run as a test too. Every template renders without error.
-- **End to end (Playwright)**, in Chromium (computer and phone), Firefox (computer) and WebKit (computer and iPhone): load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language; recover from damaged storage; refuse files and pictures that are too large; open a sample of 64 templates from every continent. The tests lower the canvas limit through the global `__platewrightMaxCanvasArea`, which nothing in the interface sets, and wait for the performance mark `storage-checked`, which says that the check of what is stored is over.
+- **End to end (Playwright)**, in Chromium (computer and phone), Firefox (computer) and WebKit (computer and iPhone): load; choose a template; edit the text; toggle a part; add, drag and delete a free element; undo and redo; save, reload and find it in Saved; export SVG, PNG and PDF; import the exported `.plate.svg` and get the same design; save as template; switch theme and language; recover from damaged storage; refuse files and pictures that are too large; edge cases of text, numbers, files, storage, lost connections and window sizes (`edge.spec.ts`); open a sample of 64 templates from every continent. The tests lower the canvas limit through the global `__platewrightMaxCanvasArea`, which nothing in the interface sets, and wait for the performance mark `storage-checked`, which says that the check of what is stored is over.
 - **CI**: typecheck, lint, unit, validate, build and end-to-end run on every push. The browsers share the end-to-end tests in parallel jobs, each testing the one build that is then deployed. Deployment happens only when they pass.
 - After each deploy, the live site is opened and checked.
 

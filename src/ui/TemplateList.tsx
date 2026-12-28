@@ -1,6 +1,6 @@
 /** Template tiles, shared by the editor's left column and the full-page browser. */
 
-import { memo, useDeferredValue, useMemo, useState, type CSSProperties } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { chooseTemplate, go } from "../actions";
 import { useT } from "../i18n";
 import { CATEGORIES, FIDELITIES } from "../model/types";
@@ -76,6 +76,7 @@ const extent = (n: number) => ({ "--n": Math.min(n, 3), "--rows": Math.ceil(n / 
 
 /** Divisible by every number of columns there can be, 1 to 6, so that a block ends with a full row. */
 const BLOCK = 60;
+const inBlocks = (list: TemplateMeta[]) => Array.from({ length: Math.ceil(list.length / BLOCK) }, (_, i) => list.slice(i * BLOCK, (i + 1) * BLOCK));
 const blockExtent = (n: number) => ({ "--rows": Math.ceil(n / 2) }) as CSSProperties;
 
 /** Left column on a computer, first tab on a phone. */
@@ -87,7 +88,7 @@ export function TemplateColumn() {
   const current = useEditor((s) => s.history?.present.templateId);
   const search = useDeferredValue(query);
   const list = useMemo(() => filterTemplates(all, { query: search, group }), [all, search, group]);
-  const blocks = useMemo(() => Array.from({ length: Math.ceil(list.length / BLOCK) }, (_, i) => list.slice(i * BLOCK, (i + 1) * BLOCK)), [list]);
+  const blocks = useMemo(() => inBlocks(list), [list]);
   return (
     <div className="lbody">
       <input type="search" className="search" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -102,6 +103,30 @@ export function TemplateColumn() {
       {list.length === 0 ? <p className="empty">{t("templates.none")}</p> : null}
     </div>
   );
+}
+
+/** The tiles of a country. A large country gets blocks as well, so that reaching it does not lay out hundreds of tiles at once. */
+function CountryTiles({ metas, tile }: { metas: TemplateMeta[]; tile(meta: TemplateMeta): ReactNode }) {
+  if (metas.length <= BLOCK) return <div className="tiles wide-tiles">{metas.map(tile)}</div>;
+  return (
+    <div className="tile-blocks">
+      {inBlocks(metas).map((block, i) => <div key={i} className="tiles wide-tiles tile-block" style={extent(block.length)}>{block.map(tile)}</div>)}
+    </div>
+  );
+}
+
+/** All flags arrive together, in one file that only this page loads. Until then their places are empty. */
+function useFlags(): Record<string, string> {
+  const [flags, setFlags] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let live = true;
+    // Flags are decoration: without a connection their places stay empty.
+    import("./flags").then((m) => live && setFlags(m.flags), () => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return flags;
 }
 
 function openChosen() {
@@ -122,6 +147,7 @@ export function TemplatesView() {
   const search = useDeferredValue(query);
   const list = useMemo(() => filterTemplates(all, { query: search, group, fidelity, category }), [all, search, group, fidelity, category]);
   const sections = useMemo(() => groupTemplates(list, language), [list, language]);
+  const flags = useFlags();
   const usedCategories = useMemo(() => CATEGORIES.filter((c) => all.some((m) => m.category === c)), [all]);
 
   return (
@@ -154,10 +180,8 @@ export function TemplatesView() {
               <div className="countries">
                 {s.countries.map((c) => (
                   <div key={c.code} className="country" style={extent(c.metas.length)}>
-                    <h3>{c.name} <span>{c.code}</span></h3>
-                    <div className="tiles wide-tiles">
-                      {c.metas.map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} />)}
-                    </div>
+                    <h3><i className="flag" aria-hidden="true">{flags[c.code] ? <img src={flags[c.code]} alt="" draggable={false} /> : null}</i>{c.name} <span>{c.code}</span></h3>
+                    <CountryTiles metas={c.metas} tile={(m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} />} />
                   </div>
                 ))}
               </div>

@@ -2,6 +2,7 @@
 
 import { layerBox, round, MIN_SIZE, type Box } from "./geometry";
 import { newId } from "./ids";
+import { clip, MAX_NAME } from "./limits";
 import { CHECKS, isCheckId } from "./check";
 import { mirrorText, PLACEHOLDER, randomText, segmentsOf, type SerialPart } from "./serial";
 import type { AssetLayer, Design, ImageLayer, Layer, Plate, RectLayer, Role, SerialFormat, SvgLayer, Template, TextLayer } from "./types";
@@ -186,7 +187,7 @@ export function designFromTemplate(template: Template, name: string, now = new D
     format: "platewright-design",
     version: 1,
     id: newId(),
-    name,
+    name: clip(name, MAX_NAME),
     templateId: template.id,
     plate: structuredClone(template.design.plate),
     layers: structuredClone(template.design.layers),
@@ -235,5 +236,5 @@ export function templateFromDesign(design: Design, name: string, origin?: Omit<T
 }
 
 export function duplicateDesign(design: Design, name: string, now = new Date()): Design {
-  return { ...structuredClone(design), id: newId(), name, createdAt: now.toISOString(), updatedAt: now.toISOString() };
+  return { ...structuredClone(design), id: newId(), name: clip(name, MAX_NAME), createdAt: now.toISOString(), updatedAt: now.toISOString() };
 }

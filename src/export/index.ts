@@ -1,5 +1,6 @@
 /** One entry point for every export of a design. */
 
+import { loadTwice } from "../load";
 import type { Design } from "../model/types";
 import { isPlateOpaque, renderDesign, type RenderOptions } from "../render/render";
 import { ensureFonts } from "../text/shaper";
@@ -19,7 +20,7 @@ export interface ExportSettings {
 /** A file name that every operating system accepts. Letters of any script are kept. */
 export function safeFileName(name: string): string {
   const clean = name.replace(/[^\p{L}\p{N}\p{M}._ -]+/gu, " ").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "");
-  return clean.slice(0, 80).trim() || "plate";
+  return [...clean].slice(0, 80).join("").trim() || "plate";
 }
 
 export async function exportDesign(design: Design, settings: ExportSettings, options: RenderOptions): Promise<{ blob: Blob; fileName: string }> {
@@ -42,7 +43,7 @@ export async function exportDesign(design: Design, settings: ExportSettings, opt
       return { blob: new Blob([png], { type: "image/png" }), fileName: `${name}.png` };
     }
     case "pdf": {
-      const { svgToPdf } = await import("./pdf");
+      const { svgToPdf } = await loadTwice(() => import("./pdf"));
       return { blob: new Blob([await svgToPdf(renderDesign(design, options), width, height, design.name)], { type: "application/pdf" }), fileName: `${name}.pdf` };
     }
   }

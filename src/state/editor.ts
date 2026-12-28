@@ -2,8 +2,11 @@
 
 import { create } from "zustand";
 import { createHistory, push, redo, undo, type History } from "../model/history";
+import { MAX_LAYERS, withinLimits } from "../model/limits";
 import { touch } from "../model/ops";
 import type { Design } from "../model/types";
+import { t } from "../i18n";
+import { toast } from "./ui";
 
 /** Edits with the same key within this time become one undo step, for example typing a word. */
 const COALESCE_MS = 900;
@@ -45,7 +48,11 @@ export const useEditor = create<EditorState>()((set, get) => ({
     if (!history) return;
     const edited = edit(history.present);
     if (edited === history.present) return;
-    const design = touch(edited);
+    if (edited.layers.length > MAX_LAYERS && edited.layers.length > history.present.layers.length) {
+      toast(t("own.tooMany", { limit: MAX_LAYERS }), { kind: "error" });
+      return;
+    }
+    const design = touch(withinLimits(edited));
     const now = Date.now();
     const merge = coalesceKey !== undefined && lastEdit?.key === coalesceKey && now - lastEdit.at < COALESCE_MS;
     set({
@@ -55,7 +62,7 @@ export const useEditor = create<EditorState>()((set, get) => ({
       lastEdit: coalesceKey === undefined ? null : { key: coalesceKey, at: now },
     });
   },
-  setPreview: (preview) => set({ preview }),
+  setPreview: (preview) => set({ preview: preview && withinLimits(preview) }),
   commitPreview() {
     const { history, preview } = get();
     if (!history || !preview) return;

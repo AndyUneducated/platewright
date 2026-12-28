@@ -45,6 +45,6 @@ npm run e2e                           # when src/ changed
 - `src/model/`, `src/render/`, `src/text/` and `src/fonts/` must run in Node: no DOM.
 - Editing operations are pure; they return a new `Design`.
 - New interface text goes into both `en.ts` and `zh.ts`.
-- Fonts must be OFL-1.1 or Apache-2.0. Artwork must be drawn by us: never copy official or third-party files.
+- Fonts must be OFL-1.1 or Apache-2.0. Plate artwork is drawn by us. Interface artwork such as country flags may be copied from a third party when its licence permits redistribution (public domain, CC0, MIT or similar); keep the licence text and an attribution next to the files.
 - Be honest in `fidelity`, `sources` and `notes`. List only pages you really consulted.
 - Stage files by name instead of `git add -A`, and never commit `node_modules`, `dist` or `out`.

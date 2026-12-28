@@ -1,21 +1,28 @@
 /** The renderer wired up for the browser. */
 
+import harfBuzzFile from "harfbuzzjs/dist/harfbuzz.wasm?url";
 import type { FontSource } from "./fonts/store";
 import { FontStore } from "./fonts/store";
+import { loadTwice } from "./load";
 import { AssetLibrary } from "./render/assets";
 import { HarfBuzzShaper } from "./text/harfbuzz-shaper";
 
-const fontUrl = (path: string) => `${import.meta.env.BASE_URL}fonts/${path}`;
+/** Reads a whole file, so that a connection lost halfway counts as a failure too. */
+const fetchFile = (url: string) =>
+  loadTwice(async () => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+    return response.arrayBuffer();
+  });
 
-async function fetchOk(path: string): Promise<Response> {
-  const response = await fetch(fontUrl(path));
-  if (!response.ok) throw new Error(`Font file ${path}: HTTP ${response.status}`);
-  return response;
-}
+const fontFile = (path: string) => fetchFile(`${import.meta.env.BASE_URL}fonts/${path}`);
 
 const source: FontSource = {
-  ranges: async (pkg) => (await fetchOk(`${pkg}/unicode.json`)).json(),
-  file: async (pkg, name) => (await fetchOk(`${pkg}/${name}`)).arrayBuffer(),
+  ranges: async (pkg) => JSON.parse(new TextDecoder().decode(await fontFile(`${pkg}/unicode.json`))),
+  file: (pkg, name) => fontFile(`${pkg}/${name}`),
+  // HarfBuzz fetches this file itself, but when that fails its module is broken until the page is
+  // reloaded. Fetched here first, a failure can be repeated and HarfBuzz finds the file in the cache.
+  engine: async () => void (await fetchFile(harfBuzzFile)),
 };
 
 const assetFiles = import.meta.glob<string>("/templates/_assets/*.svg", { query: "?raw", import: "default", eager: true });

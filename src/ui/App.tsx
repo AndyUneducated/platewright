@@ -25,6 +25,7 @@ export function App() {
   const view = useSyncExternalStore(subscribeHash, readView);
   const theme = useSettings((s) => s.theme);
   const language = useSettings((s) => s.language);
+  useKeyboardRoom();
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -39,6 +40,40 @@ export function App() {
       <Toasts />
     </div>
   );
+}
+
+/**
+ * An on-screen keyboard covers the lower half of a phone. Android makes the page smaller (see the
+ * viewport in index.html); iOS leaves it as it is and pushes the plate off the screen, so there the
+ * app shrinks to the part that can be seen.
+ */
+function useKeyboardRoom() {
+  useEffect(() => {
+    const seen = window.visualViewport;
+    if (!seen) return;
+    const { style, dataset } = document.documentElement;
+    const fit = () => {
+      const covered = innerHeight - seen.height;
+      // Zooming in with two fingers makes the visible part smaller too.
+      if (seen.scale < 1.05 && covered > 120 && matchMedia("(max-width: 860px)").matches) {
+        style.setProperty("--app-height", `${seen.height}px`);
+        style.setProperty("--app-top", `${seen.offsetTop}px`);
+        const opened = dataset.keyboard === undefined;
+        dataset.keyboard = "";
+        if (opened) document.activeElement?.scrollIntoView({ block: "nearest" });
+      } else {
+        style.removeProperty("--app-height");
+        style.removeProperty("--app-top");
+        delete dataset.keyboard;
+      }
+    };
+    seen.addEventListener("resize", fit);
+    seen.addEventListener("scroll", fit);
+    return () => {
+      seen.removeEventListener("resize", fit);
+      seen.removeEventListener("scroll", fit);
+    };
+  }, []);
 }
 
 const TABS: { id: PhoneTab; icon: string; label: "nav.templates" | "action.text" | "layer.colors" | "parts.title" | "export.title" }[] = [

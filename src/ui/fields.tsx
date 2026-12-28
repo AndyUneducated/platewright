@@ -2,6 +2,9 @@
 
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useT } from "../i18n";
+import { round } from "../model/geometry";
+import { clamp } from "../model/limits";
+import { parseNumber, readNumber, type NumberProblem } from "../model/numbers";
 import type { LinearGradient, Paint } from "../model/types";
 
 export function Section({ tab, title, aside, children }: { tab: string; title: ReactNode; aside?: ReactNode; children: ReactNode }) {
@@ -33,53 +36,83 @@ export function Toggle({ label, on, onChange }: { label: string; on: boolean; on
   );
 }
 
-/** A number box that lets you clear and retype without fighting back. */
-export function NumberField({ label, value, onChange, min, max, step = 1, unit, hideLabel, lazy }: {
+/**
+ * A number box that lets you clear and retype without fighting back. It is a text box, because a
+ * browser's own number box hides what it does not understand, such as a comma in the wrong country.
+ * A number out of range is explained while it is typed and becomes the nearest allowed one on leaving.
+ */
+export function NumberField({ label, of, value, onChange, min, max, step = 1, unit, hideLabel, lazy }: {
   label: string;
+  /** What it belongs to, when the panel has another field of the same name. */
+  of?: string;
   value: number;
   onChange(value: number): void;
-  min?: number;
-  max?: number;
+  min: number;
+  max: number;
   step?: number;
   unit?: string;
   hideLabel?: boolean;
   /** Report the value on Enter or blur instead of on every keystroke. */
   lazy?: boolean;
 }) {
+  const { t } = useT();
   const id = useId();
   const shown = String(Math.round(value * 100) / 100);
   const [draft, setDraft] = useState<string | null>(null);
-  const commit = (text: string) => {
-    const n = Number(text.replace(",", "."));
-    if (text.trim() === "" || !Number.isFinite(n)) return;
-    if ((min !== undefined && n < min) || (max !== undefined && n > max)) return;
+  const [problem, setProblem] = useState<NumberProblem | null>(null);
+  // After a correction the explanation stays for a moment.
+  useEffect(() => {
+    if (!problem || draft !== null) return;
+    const timer = setTimeout(() => setProblem(null), 4000);
+    return () => clearTimeout(timer);
+  }, [problem, draft]);
+  const change = (n: number) => {
     if (n !== value) onChange(n);
   };
+  const type = (text: string) => {
+    setDraft(text);
+    const entry = readNumber(text, min, max);
+    setProblem(entry.problem && !entry.unfinished ? entry.problem : null);
+    if (!lazy && !entry.problem && entry.value !== null) change(entry.value);
+  };
+  const finish = () => {
+    setDraft(null);
+    if (draft === null || draft === shown) return;
+    const entry = readNumber(draft, min, max);
+    if (entry.value !== null) change(entry.value);
+    setProblem(entry.problem && draft.trim() ? entry.problem : null);
+  };
+  const range = { min: String(Math.round(min * 100) / 100), max: String(Math.round(max * 100) / 100) };
   return (
     <label className="num" htmlFor={id}>
       <span className={hideLabel ? "sr" : undefined}>{label}</span>
       <input
         id={id}
-        type="number"
-        inputMode="decimal"
+        role="spinbutton"
+        aria-label={of ? `${of}, ${label}` : label}
+        aria-valuenow={value}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-invalid={problem !== null && draft !== null}
+        aria-describedby={problem ? `${id}-problem` : undefined}
+        // The number pad of an iPhone has no minus sign.
+        inputMode={min < 0 ? "text" : "decimal"}
+        autoComplete="off"
+        maxLength={20}
         value={draft ?? shown}
-        min={min}
-        max={max}
-        step={step}
-        onFocus={() => setDraft(shown)}
-        onChange={(e) => {
-          setDraft(e.target.value);
-          if (!lazy) commit(e.target.value);
-        }}
+        onChange={(e) => type(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter") commit(e.currentTarget.value);
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) finish();
+          else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+            e.preventDefault();
+            const from = parseNumber(draft ?? shown) ?? value;
+            type(String(round(clamp(from + (e.key === "ArrowUp" ? step : -step), min, max))));
+          }
         }}
-        onBlur={(e) => {
-          commit(e.target.value);
-          setDraft(null);
-        }}
+        onBlur={finish}
       />
       {unit ? <em aria-hidden="true">{unit}</em> : null}
+      {problem ? <small id={`${id}-problem`} role="alert">{problem === "range" ? t("number.range", range) : t("number.invalid")}</small> : null}
     </label>
   );
 }
@@ -136,14 +169,14 @@ export function ColorField({ label, value, swatches, onChange }: { label: string
   );
 }
 
-export function HexInput({ value, onChange }: { value: string; onChange(color: string): void }) {
+export function HexInput({ label, value, onChange }: { label: string; value: string; onChange(color: string): void }) {
   const { t } = useT();
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
   return (
     <input
       className="hex"
-      aria-label={t("paint.hex")}
+      aria-label={`${label}: ${t("paint.hex")}`}
       value={draft}
       spellCheck={false}
       maxLength={9}
@@ -184,7 +217,7 @@ export function PaintField({ label, value, onChange, allowNone }: { label: strin
       {typeof value === "string" ? (
         <div className="paint-line">
           <ColorField label={label} value={value} swatches={SWATCHES} onChange={onChange} />
-          <HexInput value={value} onChange={onChange} />
+          <HexInput label={label} value={value} onChange={onChange} />
         </div>
       ) : null}
       {typeof value === "object" ? (
@@ -193,7 +226,7 @@ export function PaintField({ label, value, onChange, allowNone }: { label: strin
             <Row key={i} label={t(i === 0 ? "paint.from" : "paint.to")}>
               <div className="paint-line">
                 <ColorField label={`${label}, ${t(i === 0 ? "paint.from" : "paint.to")}`} value={value.stops[index]?.color ?? null} swatches={SWATCHES.slice(0, 3)} onChange={(c) => setStop(value, index, c)} />
-                <HexInput value={value.stops[index]?.color ?? ""} onChange={(c) => setStop(value, index, c)} />
+                <HexInput label={`${label}, ${t(i === 0 ? "paint.from" : "paint.to")}`} value={value.stops[index]?.color ?? ""} onChange={(c) => setStop(value, index, c)} />
               </div>
             </Row>
           ))}

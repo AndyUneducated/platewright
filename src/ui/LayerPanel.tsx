@@ -2,13 +2,14 @@
 
 import { useT } from "../i18n";
 import { FONT_IDS, FONTS } from "../fonts/registry";
+import { clamp } from "../model/limits";
 import { duplicateLayer, editText, removeLayer, reorderLayer, updateLayer, type LayerPatch } from "../model/ops";
 import type { Design, InlineSymbol, Layer, TextLayer } from "../model/types";
 import { assets } from "../services";
 import { useEditor } from "../state/editor";
 import { ColorField, HexInput, NumberField, PaintField, Row, Section, Segmented, SWATCHES, Toggle } from "./fields";
 import { layerLabel } from "./labels";
-import { FeaturesField, LayerTextInput, SymbolHint } from "./TextInput";
+import { FeaturesField, LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
 import { useTemplateMeta } from "./useTemplate";
 
 export function deleteSelected() {
@@ -39,7 +40,7 @@ export function FontSelect({ id, value, onChange }: { id?: string; value: string
 }
 
 export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) {
-  const { t } = useT();
+  const { t, language } = useT();
   const { apply, select } = useEditor.getState();
   const index = design.layers.findIndex((l) => l.id === layer.id);
   const isBase = layer.role === "base";
@@ -53,13 +54,14 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
   return (
     <div className="layer-panel" data-testid="layer-panel">
       <div className="panel-head">
-        <h2>{layerLabel(layer, t)}</h2>
+        <h2>{layerLabel(layer, t, language)}</h2>
         <button type="button" className="ghost" onClick={() => select(null)}>{t("action.done")}</button>
       </div>
 
       {layer.type === "text" ? (
         <Section tab="layer" title={t("layer.content")}>
-          <LayerTextInput id="layer-text" className="big" label={t("layer.content")} maxLength={500} layer={layer} onChange={setContent} />
+          <LayerTextInput id="layer-text" className="big" label={t("layer.content")} layer={layer} onChange={setContent} />
+          <TextNotices layer={layer} plate={design.plate} />
           <SymbolHint layer={layer} onChange={setContent} />
           <Row label={t("layer.font")}><FontSelect value={layer.font} onChange={(font) => set({ font })} /></Row>
           <Row label={t("layer.align")}>
@@ -84,7 +86,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
           <div className="nums">
             <NumberField label={t("layer.scaleX")} unit="%" value={(layer.scaleX ?? 1) * 100} min={10} max={1000} step={5} onChange={(p) => set({ scaleX: p === 100 ? undefined : p / 100 }, "scaleX")} />
             <NumberField label={t("layer.skew")} unit="°" value={layer.skew ?? 0} min={-60} max={60} onChange={(skew) => set({ skew: skew || undefined }, "skew")} />
-            <NumberField label={t("layer.arc")} unit="mm" value={layer.arc ?? 0} min={-2500} max={2500} onChange={(arc) => set({ arc: arc || undefined }, "arc")} />
+            <NumberField label={t("layer.arc")} unit="mm" value={clamp(layer.arc ?? 0, -layer.width / 2, layer.width / 2)} min={-layer.width / 2} max={layer.width / 2} onChange={(arc) => set({ arc: arc || undefined }, "arc")} />
             <FeaturesField value={layer.features} onChange={(features) => set({ features }, "features")} />
           </div>
           <p className="hint">{t("layer.arcHint")} {t("layer.featuresHint")}</p>
@@ -102,7 +104,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
                 <>
                   <div className="paint-line">
                     <ColorField label={t("layer.stroke")} value={layer.stroke} swatches={SWATCHES} onChange={(stroke) => set({ stroke }, "stroke")} />
-                    <HexInput value={layer.stroke} onChange={(stroke) => set({ stroke }, "stroke")} />
+                    <HexInput label={t("layer.stroke")} value={layer.stroke} onChange={(stroke) => set({ stroke }, "stroke")} />
                   </div>
                   <div className="nums">
                     <NumberField label={t("layer.strokeWidth")} unit="mm" value={layer.strokeWidth} min={0.1} max={200} step={0.1} onChange={(strokeWidth) => set({ strokeWidth }, "strokeWidth")} />
@@ -130,7 +132,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
             {layer.type === "text" ? null : <NumberField label={t("layer.height")} unit="mm" value={layer.height} min={0.5} max={5000} onChange={(height) => set({ height }, "height")} />}
             <NumberField label={t("layer.rotation")} unit="°" value={layer.rotation ?? 0} min={-360} max={360} step={5} onChange={(rotation) => set({ rotation: rotation || undefined }, "rotation")} />
             <NumberField label={t("layer.opacity")} unit="%" value={(layer.opacity ?? 1) * 100} min={0} max={100} step={5} onChange={(p) => set({ opacity: p >= 100 ? undefined : p / 100 }, "opacity")} />
-            {layer.type === "rect" ? <NumberField label={t("layer.radius")} unit="mm" value={layer.radius ?? 0} min={0} max={1000} onChange={(radius) => set({ radius }, "radius")} /> : null}
+            {layer.type === "rect" ? <NumberField label={t("layer.radius")} unit="mm" value={Math.min(layer.radius ?? 0, layer.width / 2, layer.height / 2)} min={0} max={Math.min(layer.width, layer.height) / 2} onChange={(radius) => set({ radius }, "radius")} /> : null}
           </div>
         </Section>
       )}
@@ -158,8 +160,8 @@ function InlineSection({ inline, set }: { inline: InlineSymbol; set(patch: Layer
   return (
     <Section tab="layer" title={t("layer.symbol")}>
       <div className="nums">
-        <NumberField label={t("layer.width")} unit="mm" value={inline.width} min={0.5} max={5000} onChange={(width) => set({ inline: { ...inline, width } }, "inline-width")} />
-        <NumberField label={t("layer.height")} unit="mm" value={inline.height} min={0.5} max={5000} onChange={(height) => set({ inline: { ...inline, height } }, "inline-height")} />
+        <NumberField of={t("layer.symbol")} label={t("layer.width")} unit="mm" value={inline.width} min={0.5} max={5000} onChange={(width) => set({ inline: { ...inline, width } }, "inline-width")} />
+        <NumberField of={t("layer.symbol")} label={t("layer.height")} unit="mm" value={inline.height} min={0.5} max={5000} onChange={(height) => set({ inline: { ...inline, height } }, "inline-height")} />
       </div>
       <AssetColors source={inline} of={t("layer.symbol")} onChange={(colors, name) => set({ inline: { ...inline, colors } }, `inline-${name}`)} />
     </Section>

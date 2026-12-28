@@ -1,4 +1,6 @@
 import { spawnSync } from "node:child_process";
+import { readdirSync, statSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../scripts/lib/node";
 import { CONTINENTS, coverageOf, qualityOf, readPlan } from "../../scripts/lib/plan";
@@ -178,6 +180,17 @@ describe("the template browser", () => {
       if (first >= 0) expect(metas.slice(first).every((m) => m.subdivision)).toBe(true);
     }
     expect(groupTemplates([], "zh")).toEqual([]);
+  });
+});
+
+describe("country flags", () => {
+  it("has a small file for every country with templates, and no others", () => {
+    const dir = path.join(ROOT, "src/assets/flags");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".svg")).sort();
+    const countries = new Set(builtIn.map((m) => m.country).filter((c) => c !== "XB" && c !== "XF"));
+    expect(files).toEqual([...countries].map((c) => `${c.toLowerCase()}.svg`).sort());
+    // They are loaded together, so a detailed coat of arms has no place here.
+    for (const f of files) expect(statSync(path.join(dir, f)).size, f).toBeLessThan(5000);
   });
 });
 

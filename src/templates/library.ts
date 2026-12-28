@@ -1,6 +1,7 @@
 /** Built-in and personal templates behind one interface. Built-in layers load one file at a time. */
 
 import { subdivisionNames, templateIndex } from "virtual:template-index";
+import { loadTwice } from "../load";
 import type { LocalText, Plate, Template } from "../model/types";
 
 export type Group = "blank" | "asia" | "europe" | "north-america" | "south-america" | "africa" | "oceania" | "fictional" | "mine";
@@ -32,7 +33,7 @@ export function loadTemplate(meta: TemplateMeta, personal: Template[]): Promise<
   if (!task) {
     const load = files[`/templates/${meta.path}`];
     if (!load) return Promise.reject(new Error(`Template ${meta.id} not found`));
-    task = load();
+    task = loadTwice(load);
     task.catch(() => loaded.delete(meta.path)); // allow a retry after a network error
     loaded.set(meta.path, task);
   }

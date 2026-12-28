@@ -1,13 +1,17 @@
 /** Text fields for plate lettering, which may hold an inline symbol, and the OpenType feature list. */
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useT } from "../i18n";
+import { MAX_TEXT } from "../model/limits";
 import { PLACEHOLDER } from "../model/serial";
-import type { TextLayer } from "../model/types";
+import type { Plate, TextLayer } from "../model/types";
+import { shaper } from "../services";
+import { textProblems } from "../text/problems";
+import { shapeLayer } from "../text/shaper";
 import { SYMBOL_MARK, showSymbols } from "./labels";
 
 /** Edits the text of a layer. The place of its symbol appears as a sign that can be moved or deleted. */
-export function LayerTextInput({ layer, onChange, label, testId, id, className, capitals, maxLength = 200 }: {
+export function LayerTextInput({ layer, onChange, label, testId, id, className, capitals }: {
   layer: TextLayer;
   onChange(text: string): void;
   /** Accessible name, for a field without a <label>. */
@@ -17,7 +21,6 @@ export function LayerTextInput({ layer, onChange, label, testId, id, className, 
   className?: string;
   /** Asks a phone keyboard for capitals. */
   capitals?: boolean;
-  maxLength?: number;
 }) {
   return (
     <input
@@ -26,12 +29,45 @@ export function LayerTextInput({ layer, onChange, label, testId, id, className, 
       data-testid={testId}
       aria-label={label}
       value={layer.inline ? showSymbols(layer.text) : layer.text}
-      maxLength={maxLength}
+      maxLength={MAX_TEXT}
       spellCheck={false}
       autoComplete="off"
       autoCapitalize={capitals ? "characters" : undefined}
       onChange={(e) => onChange(layer.inline ? e.target.value.replaceAll(SYMBOL_MARK, PLACEHOLDER) : e.target.value)}
     />
+  );
+}
+
+const MAX_NAMED = 6;
+
+/**
+ * Says next to a field what is wrong with its text on the plate. Nothing is corrected: what is on
+ * the plate is up to the user.
+ */
+export function TextNotices({ layer, plate, name }: { layer: TextLayer; plate: Plate; /** Which field it is about, when there are several. */ name?: string }) {
+  const { t } = useT();
+  const [, setArrived] = useState(0);
+  const { text, font } = layer;
+  useEffect(() => {
+    let live = true;
+    // The canvas loads the same fonts and reports what fails.
+    shaper.ensure(text, font).then(() => live && setArrived((n) => n + 1), () => {});
+    return () => {
+      live = false;
+    };
+  }, [text, font]);
+  const { squeezed, cutOff, missing } = textProblems(layer, plate, shapeLayer(shaper, layer));
+  const notes = !layer.visible ? [] : [
+    ...(missing.length > 0 ? [t("text.missing", { chars: missing.slice(0, MAX_NAMED).join(" ") + (missing.length > MAX_NAMED ? " …" : "") })] : []),
+    ...(squeezed ? [t("text.squeezed")] : []),
+    ...(cutOff ? [t("text.cutOff")] : []),
+    ...(text.length >= MAX_TEXT ? [t("text.full", { limit: MAX_TEXT })] : []),
+  ];
+  // The element is always there: a screen reader announces changes only inside one it knows.
+  return (
+    <div role="status" className="notes" data-testid="text-notice">
+      {notes.map((note) => <p key={note}>{name ? `${name}: ` : ""}{note}</p>)}
+    </div>
   );
 }
 

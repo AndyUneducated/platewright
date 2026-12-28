@@ -2,6 +2,8 @@
 
 import { exportCollection, go, openDesign, pickImport, runExport, saveAsTemplate } from "../actions";
 import { useT } from "../i18n";
+import { clip, MAX_NAME } from "../model/limits";
+import { shorten } from "../model/names";
 import { duplicateDesign } from "../model/ops";
 import type { Design } from "../model/types";
 import { useEditor } from "../state/editor";
@@ -12,7 +14,7 @@ import { PlateThumb } from "./rendered";
 
 export function SavedView() {
   const { t } = useT();
-  const { designs, templates } = useLibrary();
+  const { designs, templates, memoryOnly } = useLibrary();
   return (
     <main className="page" data-testid="saved-view">
       <div className="page-in">
@@ -23,7 +25,7 @@ export function SavedView() {
           <button type="button" className="ghost" onClick={pickImport}>{t("saved.import")}</button>
           <button type="button" className="ghost" disabled={designs.length + templates.length === 0} onClick={exportCollection}>{t("saved.exportAll")}</button>
         </header>
-        <p className="lead">{t("saved.subtitle")}</p>
+        <p className="lead">{t(memoryOnly ? "app.noStorage" : "saved.subtitle")}</p>
         {designs.length === 0 ? <p className="empty">{t("saved.empty")}</p> : null}
         <div className="cards">
           {designs.map((d) => <Card key={d.id} design={d} />)}
@@ -58,7 +60,7 @@ function Card({ design }: { design: Design }) {
     const ok = await confirmDialog({ title: t("saved.deleteTitle"), message: t("saved.deleteText", { name: design.name }), confirmLabel: t("action.delete"), cancelLabel: t("action.cancel"), danger: true });
     if (!ok) return;
     await removeDesign(design.id);
-    toast(t("saved.deleted", { name: design.name }));
+    toast(t("saved.deleted", { name: shorten(design.name) }));
   };
   const date = new Date(design.updatedAt).toLocaleDateString(language === "zh" ? "zh-CN" : "en", { year: "numeric", month: "short", day: "numeric" });
   return (
@@ -71,7 +73,7 @@ function Card({ design }: { design: Design }) {
       <div className="btns" role="group" aria-label={t("saved.actionsFor", { name: design.name })}>
         <button type="button" onClick={open}>{t("action.open")}</button>
         <button type="button" onClick={() => attempt(rename())}>{t("action.rename")}</button>
-        <button type="button" onClick={() => attempt(putDesigns([duplicateDesign(design, t("saved.copyName", { name: design.name }))]))}>{t("action.duplicate")}</button>
+        <button type="button" onClick={() => attempt(putDesigns([duplicateDesign(design, t("saved.copyName", { name: clip(design.name, MAX_NAME - 20) }))]))}>{t("action.duplicate")}</button>
         <button type="button" onClick={() => void runExport(design)}>{t("saved.exportFile")}</button>
         <button type="button" onClick={() => void saveAsTemplate(design)}>{t("saved.toTemplate")}</button>
         <button type="button" className="danger" onClick={() => attempt(remove())}>{t("action.delete")}</button>

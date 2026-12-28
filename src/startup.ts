@@ -15,18 +15,27 @@ import { cleanDesign } from "./render/clean";
 import { useEditor } from "./state/editor";
 import { useLibrary } from "./state/library";
 import { toast } from "./state/ui";
-import { loadDraft, saveDraft, setDraftAside } from "./storage/db";
+import { loadDraft, saveDraft, saveDraftAtOnce, setDraftAside } from "./storage/db";
 
 let saving = true;
 
 /** Keeps the open design in storage so that a reload loses nothing. */
 function autosave() {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let failing = false;
   const write = () => {
     clearTimeout(timer);
     timer = undefined;
     const design = useEditor.getState().history?.present;
-    if (design && saving) void saveDraft({ design }).catch(() => {});
+    if (!design || !saving) return;
+    saveDraft({ design }).then(
+      () => (failing = false),
+      () => {
+        // Said once, not with every keystroke. Without any storage the user already knows.
+        if (!failing && !useLibrary.getState().memoryOnly) toast(t("app.draftNotKept"), { kind: "error" });
+        failing = true;
+      },
+    );
   };
   useEditor.subscribe((state, previous) => {
     if (state.history?.present === previous.history?.present) return;
@@ -35,7 +44,10 @@ function autosave() {
   });
   // Leaving the page within that delay must not lose the last edit.
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden" && timer !== undefined) write();
+    if (document.visibilityState !== "hidden" || timer === undefined) return;
+    const design = useEditor.getState().history?.present;
+    if (design && saving) saveDraftAtOnce({ design });
+    write();
   });
 }
 
@@ -53,6 +65,7 @@ export async function openStored() {
 
 async function openAndCheck() {
   const [draft] = await Promise.all([loadDraft().catch(() => undefined), useLibrary.getState().load().catch(() => {})]);
+  if (useLibrary.getState().memoryOnly) toast(t("app.noStorage"), { kind: "error" });
   autosave();
   const stored = (draft as { design?: unknown } | null | undefined)?.design;
   const usable = looksLikeDesign(stored);

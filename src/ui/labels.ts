@@ -1,4 +1,6 @@
 import type { Translate } from "../i18n";
+import type { Language } from "../state/settings";
+import { localName } from "../model/names";
 import { PLACEHOLDER } from "../model/serial";
 import type { Layer } from "../model/types";
 
@@ -10,8 +12,8 @@ export const SYMBOL_MARK = "◈";
 export const showSymbols = (text: string) => text.replaceAll(PLACEHOLDER, SYMBOL_MARK);
 
 /** Name of a layer in lists: its own name, its text, or its role or type. */
-export function layerLabel(layer: Layer, t: Translate): string {
-  if (layer.name) return layer.name;
+export function layerLabel(layer: Layer, t: Translate, language: Language): string {
+  if (layer.name) return localName(layer.name, language);
   const kind = layer.role ? t(`role.${layer.role}`) : t(`type.${layer.type}`);
   if (layer.type === "text" && layer.text.trim()) return `${kind} “${showSymbols(layer.text.trim()).slice(0, 18)}”`;
   return kind;

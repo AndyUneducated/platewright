@@ -6,6 +6,9 @@ import type { TextShaper } from "../text/shaper";
 /** Fonts whose failure the user has been told about. */
 const reported = new Set<string>();
 
+/** Before another attempt that the user asked for, so that its failure is reported again. */
+export const forgetFontFailures = () => reported.clear();
+
 /**
  * Loads every font the visible layers need. Resolves to true when a font failed that had not been
  * reported yet: a font is reported once, until it has loaded, and not again on every keystroke.

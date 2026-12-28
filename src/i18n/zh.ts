@@ -13,6 +13,11 @@ export const zh: Record<keyof typeof en, string> = {
   "app.fresh": "从一块新车牌开始",
   "app.draftDamaged": "上次编辑的车牌已损坏，无法打开。它已被移到一旁，现在从一块新车牌开始。",
   "app.libraryDamaged": "有 {n} 项收藏已损坏，没有显示。它们仍保留在浏览器的存储里。",
+  "app.updated": "网站已更新，当前页面还是旧版本。重新加载即可继续，正在编辑的车牌会保留。",
+  "app.reloadUnsafe": "这个浏览器无法保存你的车牌，重新加载会丢失它。请先导出 SVG 文件，重新加载后再导入。",
+  "app.loadFailed": "应用的一部分加载失败，请检查网络后重试。",
+  "app.noStorage": "这个浏览器不允许 Platewright 存储内容（例如某些无痕窗口）。功能都能用，但关闭页面后内容会消失，请导出文件来保留。",
+  "app.draftNotKept": "你的修改没有保存下来，浏览器的存储空间可能已满。稳妥起见，请把车牌导出为 SVG 文件。",
   "theme.label": "主题",
   "theme.night": "夜间",
   "theme.blue": "蓝色",
@@ -40,6 +45,7 @@ export const zh: Record<keyof typeof en, string> = {
   "action.open": "打开",
   "action.done": "完成",
   "action.dismiss": "关闭",
+  "action.retry": "重试",
 
   "group.all": "全部",
   "group.blank": "空白",
@@ -61,6 +67,7 @@ export const zh: Record<keyof typeof en, string> = {
   "templates.use": "使用 {name}",
   "templates.deleteTitle": "删除这个模板？",
   "templates.deleteText": "“{name}”将从本机移除，用它做的设计会保留。",
+  "templates.opening": "正在打开“{name}”…",
   "templates.failed": "模板加载失败，请检查网络后重试。",
   "templates.replaced": "已新建“{name}”的副本，撤销即可回到之前的设计。",
 
@@ -100,6 +107,10 @@ export const zh: Record<keyof typeof en, string> = {
   "text.addSymbol": "插入图案 {mark}",
   "text.check": "真实号牌的校验字母应为 {letter}。",
   "text.mirror": "第二种文字会随第一种自动更新，也可以手动修改。",
+  "text.squeezed": "字符太多，已被压缩到难以辨认。可以减少字符、调小字高，或加宽车牌。",
+  "text.cutOff": "文字比车牌还长，两端会被截掉。可以减少字符、调小字高，或打开“压缩以适应宽度”。",
+  "text.missing": "没有字体能显示 {chars}，车牌上以空框代替。",
+  "text.full": "最多 {limit} 个字符，超出的部分不会保留。",
   "text.other": "车牌上的其他文字",
   "text.none": "这个设计没有号牌字符。",
   "text.addSerial": "添加号牌字符",
@@ -121,6 +132,11 @@ export const zh: Record<keyof typeof en, string> = {
   "own.addShape": "+ 形状",
   "own.addImage": "+ 图片",
   "own.newText": "文字",
+  "own.imageTooHeavy": "文件太大：{size} MB，上限为 {limit} MB。",
+  "own.imageTooLarge": "图片太大：{width} × {height} 像素。请先缩小，上限为 {limit} 兆像素。",
+  "own.svgPartial": "这个 SVG 有一部分没有导入：只保留形状和路径，不包括文字、内嵌图片和脚本。",
+  "own.svgEmpty": "这个 SVG 里没有可用的内容：只支持形状和路径，不包括文字、内嵌图片和脚本。",
+  "own.tooMany": "一个设计最多 {limit} 个图层。",
   "own.imageFailed": "无法读取这张图片，请使用 PNG、JPEG、WebP 或 SVG 文件。",
 
   "role.base": "底色",
@@ -192,6 +208,9 @@ export const zh: Record<keyof typeof en, string> = {
   "layer.colors": "颜色",
   "layer.arrange": "排列",
 
+  "number.range": "{min} 到 {max}",
+  "number.invalid": "请输入数字",
+
   "paint.none": "无",
   "paint.solid": "纯色",
   "paint.gradient": "渐变",
@@ -222,6 +241,7 @@ export const zh: Record<keyof typeof en, string> = {
   "export.saveTemplate": "存为模板",
 
   "save.done": "已保存在本机",
+  "save.memoryOnly": "已暂存，关闭页面后会消失。这个浏览器不允许存储，请导出文件来保留。",
   "save.failed": "保存失败，浏览器的存储空间可能已满。",
   "save.nameTitle": "给设计起个名字",
   "save.templateTitle": "给模板起个名字",
@@ -252,5 +272,6 @@ export const zh: Record<keyof typeof en, string> = {
   "import.not-recognised": "这不是 Platewright 的文件。",
   "import.newer-version": "这个文件由更新版本的 Platewright 制作。",
   "import.too-large": "文件太大，无法导入：{size} MB，上限为 {limit} MB。",
+  "import.incomplete": "文件不完整，请重新下载或复制。",
   "import.invalid": "文件已损坏：{detail}",
 };

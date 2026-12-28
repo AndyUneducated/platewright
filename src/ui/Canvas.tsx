@@ -76,7 +76,7 @@ export function Canvas({ design }: { design: Design }) {
   const { width, height } = design.plate;
 
   const phone = matchMedia("(max-width: 860px)").matches; // re-read whenever the stage is measured
-  const margin = phone ? { x: 26, top: 36, bottom: 16 } : { x: 104, top: 84, bottom: 84 };
+  const margin = phone ? { x: 26, top: 36, bottom: 16 } : { x: size.width < 480 ? 86 : 104, top: 84, bottom: 84 };
   const room = { width: Math.max(60, size.width - margin.x * 2), height: Math.max(40, size.height - margin.top - margin.bottom) };
   const fit = Math.min(room.width / width, room.height / height, phone ? Infinity : 860 / width);
   const scale = fit * zoom;

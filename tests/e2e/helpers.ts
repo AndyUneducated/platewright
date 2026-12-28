@@ -11,6 +11,12 @@ export const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) <= 860;
 
 /** On a phone, shows a panel through the tab bar. On a computer every panel is already visible. */
 export async function panel(page: Page, name: Tab) {
+  // Text typed before a chosen template has arrived would go into the previous plate.
+  await expect(page.getByTestId("opening")).toHaveCount(0);
+  await showPanel(page, name);
+}
+
+async function showPanel(page: Page, name: Tab) {
   if (isPhone(page)) await page.getByRole("navigation", { name: "Editor sections" }).getByRole("button", { name }).click();
   else if (await page.getByRole("button", { name: "Done", exact: true }).isVisible()) await page.getByRole("button", { name: "Done", exact: true }).click();
 }
@@ -25,8 +31,9 @@ export async function open(page: Page) {
   return problems;
 }
 
+/** Clicks a template. `panel` waits until it is open. */
 export async function choose(page: Page, id: string) {
-  await panel(page, "Templates");
+  await showPanel(page, "Templates");
   await page.getByTestId(`template-${id}`).click();
 }
 

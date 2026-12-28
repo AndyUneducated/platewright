@@ -156,6 +156,7 @@ test("an exported file opens again as the same design, also on a clean device", 
   expect(file.suggestedFilename()).toMatch(/^Brazil[ _]Mercosur\.plate\.svg$/);
   const text = await readFile(await file.path(), "utf8");
   const original = JSON.parse(extractDesignJson(text) as string) as Design;
+  expect(original.layers.find((l) => l.role === "serial")).toMatchObject({ text: "ABC1D23" });
 
   const other = await (await browser.newContext({ viewport: page.viewportSize(), locale: "en-US" })).newPage();
   await other.goto(new URL("#/saved", page.url()).href);

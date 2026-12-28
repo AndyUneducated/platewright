@@ -24,6 +24,7 @@ Adding a plate means writing one JSON file. No code changes. An AI coding agent 
    npm run coverage
    npm test
    ```
+   For the first template of a country, `npm test` also asks for its flag: see [src/assets/flags/README.md](../src/assets/flags/README.md).
 7. **Commit** the JSON file and `docs/COVERAGE.md`.
 
 ## Worked example: Ontario

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useT } from "../i18n";
-import { dismissToast, useDialog, useToasts, type DialogRequest } from "../state/ui";
+import { shorten } from "../model/names";
+import { dismissToast, useDialog, useToasts, useUi, type DialogRequest } from "../state/ui";
 
 export function DialogHost() {
   const request = useDialog((s) => s.request);
@@ -40,8 +41,10 @@ function Dialog({ request }: { request: DialogRequest }) {
 export function Toasts() {
   const { t } = useT();
   const toasts = useToasts((s) => s.toasts);
+  const opening = useUi((s) => s.opening);
   return (
     <div className="toasts" role="status" aria-live="polite">
+      {opening ? <div className="toast late" data-testid="opening"><span>{t("templates.opening", { name: shorten(opening) })}</span></div> : null}
       {toasts.map((x) => (
         <div key={x.id} className={`toast ${x.kind}`}>
           <span>{x.text}</span>

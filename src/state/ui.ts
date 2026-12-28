@@ -9,12 +9,15 @@ interface UiState {
   tab: PhoneTab;
   setTab(tab: PhoneTab): void;
   exportSettings: ExportSettings;
+  /** Name of the template that is being loaded. */
+  opening: string | null;
   setExport(patch: Partial<ExportSettings>): void;
 }
 
 export const useUi = create<UiState>()((set) => ({
   tab: "templates",
   setTab: (tab) => set({ tab }),
+  opening: null,
   exportSettings: { format: "svg", dpi: 300, transparent: true, editable: true },
   setExport: (patch) => set((s) => ({ exportSettings: { ...s.exportSettings, ...patch } })),
 }));
@@ -24,6 +27,8 @@ export interface Toast {
   text: string;
   kind: "info" | "error";
   action?: { label: string; run: () => void };
+  /** Stays until it is dismissed: the app cannot go on without the action. */
+  stay?: boolean;
 }
 
 export const useToasts = create<{ toasts: Toast[] }>()(() => ({ toasts: [] }));
@@ -33,12 +38,12 @@ export function dismissToast(id: number) {
   useToasts.setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
 }
 
-export function toast(text: string, options: Partial<Pick<Toast, "kind" | "action">> = {}) {
+export function toast(text: string, options: Partial<Pick<Toast, "kind" | "action" | "stay">> = {}) {
   const id = nextToast++;
-  const entry: Toast = { id, text, kind: options.kind ?? "info", ...(options.action ? { action: options.action } : {}) };
+  const entry: Toast = { id, text, kind: options.kind ?? "info", ...(options.action ? { action: options.action } : {}), ...(options.stay ? { stay: true } : {}) };
   // The same message twice in a row would only stack up.
   useToasts.setState((s) => ({ toasts: [...s.toasts.filter((t) => t.text !== text), entry].slice(-3) }));
-  setTimeout(() => dismissToast(id), entry.kind === "error" || entry.action ? 7000 : 3500);
+  if (!entry.stay) setTimeout(() => dismissToast(id), entry.kind === "error" || entry.action ? 7000 : 3500);
 }
 
 export interface DialogRequest {

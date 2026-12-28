@@ -6,6 +6,7 @@ import { DPIS, type ExportFormat } from "../export";
 import { pixelSize } from "../export/png";
 import { useT } from "../i18n";
 import { addLayer, editText, findLayer, randomSerial, resizePlate, serialParts, updateRole, wrongCheck } from "../model/ops";
+import { localName, numbered } from "../model/names";
 import { defaultPart, togglePart, TOGGLE_ROLES } from "../model/parts";
 import type { Design, Layer, Paint, TextLayer } from "../model/types";
 import { useEditor } from "../state/editor";
@@ -15,7 +16,7 @@ import { ColorField, NumberField, Row, Section, Segmented, Toggle } from "./fiel
 import { FontSelect, LayerPanel } from "./LayerPanel";
 import { LayerList } from "./LayerList";
 import { layerLabel, sizeLabel } from "./labels";
-import { LayerTextInput, SymbolHint } from "./TextInput";
+import { LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
 import { useFullTemplate, useTemplateMeta } from "./useTemplate";
 
 const BACKGROUNDS = ["#1849A9", "#F9C80E", "#FFFFFF", "#111111", "#2FB765"];
@@ -56,6 +57,8 @@ function TextSection({ design }: { design: Design }) {
   const parts = format ? serialParts(design, format) : [];
   const segments = format?.segments?.some((s) => parts.some(({ layer }) => layer.id === s.layer)) ? parts : [];
   const others = texts.filter((l) => l !== serial && !segments.some((s) => s.layer === l));
+  const nameOf = (l: Layer) => (l.name ? localName(l.name, language) : l.role ? t(`role.${l.role}`) : t("type.text"));
+  const names = numbered([...segments.map(({ part, layer }) => part.label?.[language] ?? nameOf(layer)), ...others.map(nameOf)]);
   const edit = (layer: TextLayer, text: string) => apply((d) => editText(d, layer.id, text, format), `${layer.id}:text`);
   const random = format && parts.some(({ part }) => part.pattern)
     ? <button type="button" className="ghost" onClick={() => apply((d) => randomSerial(d, format), "random")}>{t("text.random")}</button>
@@ -67,15 +70,16 @@ function TextSection({ design }: { design: Design }) {
         <>
           <div className="serial">
             <div className="segments" role="group" aria-label={t("text.title")}>
-              {segments.map(({ part, layer }) => (
+              {segments.map(({ part, layer }, i) => (
                 <label key={layer.id} style={{ flexGrow: Math.max(2, [...part.sample].length) }}>
-                  <span>{part.label?.[language] ?? layer.name ?? (layer.role ? t(`role.${layer.role}`) : t("type.text"))}</span>
+                  <span>{names[i]}</span>
                   <LayerTextInput capitals className="big" testId={`segment-${layer.id}`} layer={layer} onChange={(text) => edit(layer, text)} />
                 </label>
               ))}
             </div>
             {random}
           </div>
+          {segments.map(({ layer }, i) => <TextNotices key={layer.id} layer={layer} plate={design.plate} name={names[i]} />)}
           {segments.map(({ layer }) => <SymbolHint key={layer.id} layer={layer} onChange={(text) => edit(layer, text)} />)}
         </>
       ) : serial ? (
@@ -84,6 +88,7 @@ function TextSection({ design }: { design: Design }) {
             <LayerTextInput capitals className="big" testId="serial-input" label={t("text.title")} layer={serial} onChange={(text) => edit(serial, text)} />
             {random}
           </div>
+          <TextNotices layer={serial} plate={design.plate} />
           <SymbolHint layer={serial} onChange={(text) => edit(serial, text)} />
         </>
       ) : (
@@ -98,11 +103,14 @@ function TextSection({ design }: { design: Design }) {
       {others.length > 0 ? (
         <div className="others">
           <h3>{t("text.other")}</h3>
-          {others.map((l) => (
-            <label key={l.id}>
-              <span>{l.role ? t(`role.${l.role}`) : layerLabel(l, t)}</span>
-              <LayerTextInput layer={l} onChange={(text) => edit(l, text)} />
-            </label>
+          {others.map((l, i) => (
+            <div key={l.id}>
+              <label>
+                <span>{names[segments.length + i]}</span>
+                <LayerTextInput layer={l} onChange={(text) => edit(l, text)} />
+              </label>
+              <TextNotices layer={l} plate={design.plate} />
+            </div>
           ))}
         </div>
       ) : null}
@@ -156,6 +164,8 @@ function PlateSection({ design }: { design: Design }) {
       return { ...d, layers };
     }, "ink");
   const { plate } = design;
+  // Rounder than half the shorter side cannot be drawn.
+  const roundest = Math.min(plate.width, plate.height) / 2;
   return (
     <Section tab="style" title={t("plate.title")}>
       <Row label={t("plate.background")}><ColorField label={t("plate.background")} value={background} swatches={BACKGROUNDS} onChange={setBackground} /></Row>
@@ -174,7 +184,7 @@ function PlateSection({ design }: { design: Design }) {
         </div>
       </Row>
       <Row label={t("plate.corner")}>
-        <NumberField hideLabel label={t("plate.corner")} value={plate.cornerRadius} min={0} max={1000} unit="mm" onChange={(cornerRadius) => apply((d) => ({ ...d, plate: { ...d.plate, cornerRadius } }), "corner")} />
+        <NumberField hideLabel label={t("plate.corner")} value={Math.min(plate.cornerRadius, roundest)} min={0} max={roundest} unit="mm" onChange={(cornerRadius) => apply((d) => ({ ...d, plate: { ...d.plate, cornerRadius } }), "corner")} />
       </Row>
     </Section>
   );
@@ -193,16 +203,17 @@ function PartsSection({ design }: { design: Design }) {
 }
 
 function OwnElements({ design }: { design: Design }) {
-  const { t } = useT();
+  const { t, language } = useT();
   const { select } = useEditor.getState();
   const own = design.layers.filter((l) => !l.role).reverse();
+  const names = numbered(own.map((l) => layerLabel(l, t, language)));
   return (
     <Section tab="parts" title={t("own.title")}>
       {own.length > 0 ? (
         <ul className="own">
-          {own.map((l) => (
+          {own.map((l, i) => (
             <li key={l.id}>
-              <button type="button" className={l.visible ? "" : "off"} onClick={() => select(l.id)}>{layerLabel(l, t)}</button>
+              <button type="button" className={l.visible ? "" : "off"} onClick={() => select(l.id)}>{names[i]}</button>
             </li>
           ))}
         </ul>
@@ -254,7 +265,7 @@ function ExportSection({ design }: { design: Design }) {
         {busy ? t("export.busy") : t("export.button", { format: s.format.toUpperCase() })}
       </button>
       <button type="button" className="ghost wide only-m" onClick={() => void saveCurrent()}>☆ {t("export.saveCollection")}</button>
-      <button type="button" className="ghost wide" onClick={() => void saveAsTemplate(design)}>{t("export.saveTemplate")}</button>
+      <button type="button" className="ghost wide" onClick={() => void saveAsTemplate()}>{t("export.saveTemplate")}</button>
       <p className="notice">{t("export.notice")}</p>
     </Section>
   );

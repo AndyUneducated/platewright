@@ -11,6 +11,11 @@ export const en = {
   "app.fresh": "Start with a fresh plate",
   "app.draftDamaged": "The plate you were working on is damaged and could not be opened. It was set aside, and you start with a fresh one.",
   "app.libraryDamaged": "{n} saved items are damaged and are not shown. They stay in this browser’s storage.",
+  "app.updated": "Platewright was updated after you opened this page. Reload to go on. The plate you are working on is kept.",
+  "app.reloadUnsafe": "This browser cannot keep your plate, so a reload would lose it. Export it as an SVG file first, then reload the page and import it.",
+  "app.loadFailed": "A part of the app could not be loaded. Check your connection and try again.",
+  "app.noStorage": "This browser does not let Platewright store anything, as in some private windows. Everything works, but it is gone when you close the page. Export files to keep them.",
+  "app.draftNotKept": "Your changes are not being kept: the browser may be out of storage space. Export the plate as an SVG file to be safe.",
   "theme.label": "Theme",
   "theme.night": "Night",
   "theme.blue": "Blue",
@@ -38,6 +43,7 @@ export const en = {
   "action.open": "Open",
   "action.done": "Done",
   "action.dismiss": "Dismiss",
+  "action.retry": "Try again",
 
   "group.all": "All",
   "group.blank": "Blank",
@@ -59,6 +65,7 @@ export const en = {
   "templates.use": "Use {name}",
   "templates.deleteTitle": "Delete this template?",
   "templates.deleteText": "“{name}” is removed from this device. Designs made from it stay.",
+  "templates.opening": "Opening {name}…",
   "templates.failed": "The template could not be loaded. Check your connection and try again.",
   "templates.replaced": "New copy of {name}. Your previous design is one undo away.",
 
@@ -98,6 +105,10 @@ export const en = {
   "text.addSymbol": "Insert the symbol {mark}",
   "text.check": "On a real plate this registration ends in {letter}, its check letter.",
   "text.mirror": "The second script follows the first. You can still change it by hand.",
+  "text.squeezed": "Too long for its place: the letters are squeezed until they are hard to read. Use fewer characters, a smaller character height or a wider plate.",
+  "text.cutOff": "Longer than the plate: its ends are cut off. Use fewer characters or a smaller character height, or squeeze it to fit the width.",
+  "text.missing": "No typeface here can draw {chars}. An empty box stands in its place.",
+  "text.full": "The limit is {limit} characters. Anything beyond that is left out.",
   "text.other": "Other text on the plate",
   "text.none": "This design has no plate text.",
   "text.addSerial": "Add plate text",
@@ -119,6 +130,11 @@ export const en = {
   "own.addShape": "+ Shape",
   "own.addImage": "+ Image",
   "own.newText": "TEXT",
+  "own.imageTooHeavy": "This file is too large: {size} MB. The limit is {limit} MB.",
+  "own.imageTooLarge": "This picture is too large: {width} × {height} pixels. Make it smaller first; the limit is {limit} megapixels.",
+  "own.svgPartial": "Some parts of this SVG are left out. Only shapes and paths are kept, not text, embedded pictures or scripts.",
+  "own.svgEmpty": "Nothing in this SVG can be used. Only shapes and paths are kept, not text, embedded pictures or scripts.",
+  "own.tooMany": "A design can have {limit} layers at most.",
   "own.imageFailed": "This image could not be read. Use a PNG, JPEG, WebP or SVG file.",
 
   "role.base": "Background",
@@ -190,6 +206,9 @@ export const en = {
   "layer.colors": "Colours",
   "layer.arrange": "Arrange",
 
+  "number.range": "{min} to {max}",
+  "number.invalid": "Enter a number",
+
   "paint.none": "None",
   "paint.solid": "Solid",
   "paint.gradient": "Gradient",
@@ -220,6 +239,7 @@ export const en = {
   "export.saveTemplate": "Save as template",
 
   "save.done": "Saved on this device",
+  "save.memoryOnly": "Saved until you close this page. This browser does not store anything; export a file to keep it.",
   "save.failed": "Could not save. The browser may be out of storage space.",
   "save.nameTitle": "Name this design",
   "save.templateTitle": "Name this template",
@@ -250,5 +270,6 @@ export const en = {
   "import.not-recognised": "This is not a Platewright file.",
   "import.newer-version": "This file was made by a newer version of Platewright.",
   "import.too-large": "This file is too large to import: {size} MB. The limit is {limit} MB.",
+  "import.incomplete": "This file is incomplete. Download or copy it again.",
   "import.invalid": "This file is damaged: {detail}",
 } as const satisfies Record<string, string>;

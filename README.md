@@ -47,3 +47,4 @@ A template is one JSON file: metadata plus a list of layers in millimetres. Addi
 - [docs/FILE_FORMAT.md](docs/FILE_FORMAT.md): the files users export and import
 - [docs/ROADMAP.md](docs/ROADMAP.md), [docs/STATUS.md](docs/STATUS.md), [docs/COVERAGE.md](docs/COVERAGE.md)
 - [docs/FONTS.md](docs/FONTS.md): bundled fonts and their licences
+- [src/assets/flags/README.md](src/assets/flags/README.md): the country flags, from [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons) (MIT)

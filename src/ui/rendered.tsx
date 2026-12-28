@@ -1,23 +1,29 @@
 /** Drawing plates in React: the live canvas and lazy thumbnails. Both use renderDesign. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { reportLoadFailure } from "../actions";
 import { t } from "../i18n";
 import { renderDesign, type Drawable } from "../render/render";
 import { renderOptions, shaper } from "../services";
-import { loadLayerFonts } from "../state/fonts";
-import { toast } from "../state/ui";
+import { forgetFontFailures, loadLayerFonts } from "../state/fonts";
 import { ensureFonts } from "../text/shaper";
 
 /** SVG markup of a design. Redraws by itself when a font arrives. */
 export function useRendered(design: Drawable, idPrefix: string): { svg: string; loading: boolean } {
   const [fonts, setFonts] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
   const lettering = design.layers.map((l) => (l.type === "text" && l.visible ? `${l.font}:${l.text}` : "")).join("|");
   useEffect(() => {
     let live = true;
     setLoading(true);
     void loadLayerFonts(design.layers, shaper).then((failed) => {
-      if (failed) toast(t("canvas.fontFailed"), { kind: "error" });
+      if (failed) {
+        void reportLoadFailure(t("canvas.fontFailed"), () => {
+          forgetFontFailures();
+          setAttempt((n) => n + 1);
+        });
+      }
       if (!live) return;
       setLoading(false);
       setFonts((n) => n + 1);
@@ -27,7 +33,7 @@ export function useRendered(design: Drawable, idPrefix: string): { svg: string; 
     };
     // Only a change of text, font or visibility can need another file.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lettering]);
+  }, [lettering, attempt]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const svg = useMemo(() => renderDesign(design, { ...renderOptions, idPrefix }), [design, idPrefix, fonts]);
   return { svg, loading };

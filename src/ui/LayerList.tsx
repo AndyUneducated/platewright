@@ -2,13 +2,14 @@
 
 import { useState, type DragEvent } from "react";
 import { useT } from "../i18n";
+import { numbered } from "../model/names";
 import { reorderLayer, updateLayer } from "../model/ops";
 import type { Design } from "../model/types";
 import { useEditor } from "../state/editor";
 import { layerLabel } from "./labels";
 
 export function LayerList({ design }: { design: Design }) {
-  const { t } = useT();
+  const { t, language } = useT();
   const [open, setOpen] = useState(false);
   const [dragged, setDragged] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
@@ -16,6 +17,7 @@ export function LayerList({ design }: { design: Design }) {
   const { apply, select } = useEditor.getState();
   const lowest = design.layers[0]?.role === "base" ? 1 : 0;
   const list = design.layers.map((layer, index) => ({ layer, index })).reverse();
+  const names = numbered(list.map(({ layer }) => layerLabel(layer, t, language)));
 
   const drop = (e: DragEvent, index: number) => {
     e.preventDefault();
@@ -36,8 +38,8 @@ export function LayerList({ design }: { design: Design }) {
         <>
           <p className="hint">{t("layers.hint")}</p>
           <ul className="layers" data-testid="layer-list">
-            {list.map(({ layer, index }) => {
-              const name = layerLabel(layer, t);
+            {list.map(({ layer, index }, i) => {
+              const name = names[i] as string;
               const base = layer.role === "base";
               return (
                 <li

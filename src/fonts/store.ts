@@ -14,6 +14,8 @@ import { unpackWoff } from "./woff";
 export interface FontSource {
   ranges(pkg: string): Promise<Record<string, string>>;
   file(pkg: string, name: string): Promise<ArrayBuffer>;
+  /** Fetches what the text engine will ask for while it starts, when that can fail. */
+  engine?(): Promise<void>;
 }
 
 export interface LoadedFont {
@@ -84,7 +86,7 @@ export class FontStore {
   private readonly ranges = new Map<string, Ranges>();
   private readonly faces = new Map<string, LoadedFont>();
   private readonly inflight = new Map<string, Promise<void>>();
-  /** Goes up whenever a font arrives; shaped text cached under an older number is stale. */
+  /** Goes up whenever a font, or the list of its characters, arrives; shaped text cached under an older number is stale. */
   version = 0;
 
   constructor(private readonly source: FontSource) {}
@@ -136,6 +138,7 @@ export class FontStore {
   private loadRanges(pkg: string): Promise<void> {
     return this.once(pkg, async () => {
       this.ranges.set(pkg, parseRanges(await this.source.ranges(pkg)));
+      this.version++; // a character that was awaited may turn out to be in no font at all
     });
   }
 
@@ -144,7 +147,7 @@ export class FontStore {
     return this.once(key, async () => {
       const [bytes, hb] = await Promise.all([
         this.source.file(info.package, `${info.package}-${subset}-${fileStyle(info)}.woff`).then(unpackWoff),
-        loadHarfBuzz(),
+        Promise.resolve(this.source.engine?.()).then(loadHarfBuzz),
       ]);
       const face = new hb.Face(new hb.Blob(bytes));
       this.faces.set(key, { key, info, font: new hb.Font(face), unitsPerEm: face.upem });

@@ -4,7 +4,9 @@ import { createStore, del, entries, get, promisifyRequest, set, setMany, type Us
 import type { Design, Template } from "../model/types";
 
 let store: UseStore | undefined;
-const db = () => (store ??= createStore("platewright", "items"));
+/** Always answers with a promise. Where storage is blocked, opening the database can throw at once. */
+const run: UseStore = async (mode, use) => (store ??= createStore("platewright", "items"))(mode, use);
+const db = () => run;
 
 export interface Draft {
   design: Design;
@@ -31,9 +33,48 @@ export const putTemplates = (list: Template[]) => setMany(list.map((t) => [`temp
 export const deleteDesign = (id: string) => del(`design:${id}`, db());
 export const deleteTemplate = (id: string) => del(`template:${id}`, db());
 
-/** Unchecked, like loadLibrary. Normally a `Draft`. */
-export const loadDraft = () => get<unknown>("draft", db());
-export const saveDraft = (draft: Draft) => set("draft", draft, db());
+/** Key in localStorage of a draft that was written while the page was closing. */
+const LAST_DRAFT = "platewright-draft";
+let last: Draft | undefined;
+
+/**
+ * Unchecked, like loadLibrary. Normally a `Draft`. The copy made while closing exists only when the
+ * database did not get the same draft any more, so it is the newer one.
+ */
+export async function loadDraft(): Promise<unknown> {
+  try {
+    const text = localStorage.getItem(LAST_DRAFT);
+    localStorage.removeItem(LAST_DRAFT);
+    if (text) return JSON.parse(text) as unknown;
+  } catch {
+    // Blocked or unreadable: the database is asked as usual.
+  }
+  return get<unknown>("draft", db());
+}
+
+export async function saveDraft(draft: Draft): Promise<void> {
+  await set("draft", draft, db());
+  if (last && last.design !== draft.design) return; // the copy is newer than what was just stored
+  last = undefined;
+  try {
+    localStorage.removeItem(LAST_DRAFT);
+  } catch {
+    // Blocked: then there is no copy either.
+  }
+}
+
+/**
+ * For the moment the page goes away. Browsers stop a database write that is under way, but not
+ * this one. A design with pictures can be too large for it, and is then as old as the last autosave.
+ */
+export function saveDraftAtOnce(draft: Draft) {
+  try {
+    localStorage.setItem(LAST_DRAFT, JSON.stringify(draft));
+    last = draft;
+  } catch {
+    // Full or blocked.
+  }
+}
 
 /**
  * Moves the draft to a key that the app does not read, `damaged-draft:<time>`, so that it can

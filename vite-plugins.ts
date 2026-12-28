@@ -24,7 +24,7 @@ function fontFiles(): Map<string, string> {
   return files;
 }
 
-/** Serves fonts in development and copies them to dist/fonts when building. */
+/** Serves fonts in development and copies them to dist/fonts when building, with the licence of the flags. */
 export function fonts(): Plugin {
   let base = "/";
   return {
@@ -44,6 +44,7 @@ export function fonts(): Plugin {
     },
     generateBundle() {
       for (const [name, file] of fontFiles()) this.emitFile({ type: "asset", fileName: `fonts/${name}`, source: readFileSync(file) });
+      this.emitFile({ type: "asset", fileName: "flags/LICENSE.txt", source: readFileSync(path.join(ROOT, "src/assets/flags/LICENSE")) });
     },
   };
 }

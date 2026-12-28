@@ -3,14 +3,14 @@
 import { validateCollection, validateDesign, validateTemplate } from "../model/schema";
 import type { Collection, Design, Template } from "../model/types";
 import { cleanDesign, cleanTemplate } from "../render/clean";
-import { extractDesignJson } from "./svg";
+import { extractDesignJson, PW_NAMESPACE } from "./svg";
 
 export type Imported =
   | { kind: "design"; design: Design }
   | { kind: "template"; template: Template }
   | { kind: "collection"; collection: Collection };
 
-export type ImportErrorCode = "not-editable" | "not-recognised" | "newer-version" | "invalid";
+export type ImportErrorCode = "not-editable" | "not-recognised" | "newer-version" | "invalid" | "incomplete";
 
 export class ImportError extends Error {
   constructor(readonly code: ImportErrorCode, readonly detail = "") {
@@ -23,6 +23,7 @@ export function parseImport(content: string): Imported {
   let json = text;
   if (text.startsWith("<")) {
     const inner = extractDesignJson(text);
+    if (inner === null && text.includes(PW_NAMESPACE)) throw new ImportError("incomplete");
     if (inner === null) throw new ImportError(/<svg[\s>]/.test(text) ? "not-editable" : "not-recognised");
     json = inner;
   }
@@ -30,7 +31,7 @@ export function parseImport(content: string): Imported {
   try {
     value = JSON.parse(json);
   } catch {
-    throw new ImportError("not-recognised");
+    throw new ImportError(/"format"\s*:\s*"platewright-/.test(json) ? "incomplete" : "not-recognised");
   }
   const doc = value as { format?: unknown; version?: unknown } | null;
   const format = typeof doc === "object" && doc ? doc.format : undefined;

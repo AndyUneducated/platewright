@@ -42,7 +42,8 @@ test.describe("thumbnails", () => {
   test("are drawn in the page when the picture is missing", async ({ page }) => {
     await page.route("**/thumbs/blank-440.svg", (route) => route.abort());
     await page.goto("./#/templates");
-    await expect(page.getByTestId("template-blank-440").locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
+    // Drawing takes about 0.1 s; a starved CI machine with tracing on has taken over 5 s, so the usual limit is too tight here.
+    await expect(page.getByTestId("template-blank-440").locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml/, { timeout: 15_000 });
   });
 });
 
@@ -59,6 +60,52 @@ test("off-screen tiles are skipped in blocks, but not in WebKit, which freezes o
   expect(skipped.tiles).toBe(skipped.total);
   // One box for each tile makes measuring the page take seconds, see src/styles.css.
   expect(skipped.boxes).toBeLessThanOrEqual(Math.ceil(skipped.total / 60));
+});
+
+test("the full-page browser skips countries, not single tiles", async ({ page, browserName }) => {
+  await page.goto("./#/templates");
+  await expect(page.locator(".country").first()).toBeAttached();
+  const { boxes, countries, blocks, stray } = await page.getByTestId("templates-view").evaluate((view) => {
+    const all = [...view.querySelectorAll("*")].filter((e) => getComputedStyle(e).getPropertyValue("content-visibility") === "auto");
+    const sizes = [...view.querySelectorAll(".country")].map((c) => c.querySelectorAll(".tile").length);
+    return {
+      boxes: all.length,
+      countries: sizes.length,
+      blocks: sizes.reduce((n, size) => n + (size > 60 ? Math.ceil(size / 60) : 0), 0),
+      stray: [...view.querySelectorAll(".country .tile")].filter((t) => !all.some((box) => box.contains(t))).length,
+    };
+  });
+  // A box for each tile made every trace snapshot quadratic, see src/styles.css.
+  expect(boxes).toBe(browserName === "webkit" ? 0 : countries + blocks);
+  if (browserName !== "webkit") expect(stray).toBe(0);
+});
+
+test("country headings carry a flag, other sections do not", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await open(page);
+  expect(requests.filter((url) => /flags/.test(url))).toEqual([]); // not needed in the editor
+  await page.goto("./#/templates");
+  const all = page.getByTestId("templates-view");
+  // The accessible name does not mention the flag.
+  await expect(all.getByRole("heading", { name: "Taiwan TW", exact: true }).locator(".flag img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
+  const seen = await all.evaluate(async (view) => {
+    const flags = [...view.querySelectorAll<HTMLElement>(".flag")];
+    const pictures = flags.map((f) => f.querySelector("img"));
+    return {
+      headings: view.querySelectorAll(".country h3").length,
+      flags: flags.length,
+      inHeadings: flags.filter((f) => f.matches(".country h3 > .flag[aria-hidden=true]:first-child")).length,
+      drawn: (await Promise.all(pictures.map((i) => i?.decode().then(() => i.naturalWidth > 0, () => false)))).filter(Boolean).length,
+      sizes: [...new Set(flags.map((f) => getComputedStyle(f)).map((c) => `${c.width} ${c.height}`))],
+    };
+  });
+  expect(seen.headings).toBeGreaterThan(200);
+  expect(seen).toEqual({ headings: seen.headings, flags: seen.headings, inHeadings: seen.headings, drawn: seen.headings, sizes: ["21px 14px"] });
+  // One file with all of them.
+  expect(requests.filter((url) => /flags/.test(url))).toHaveLength(1);
+  if (isPhone(page)) await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test("the last template chosen wins, even when an earlier one arrives later", async ({ page }) => {
