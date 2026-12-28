@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-diplomatic-2024",
+  "names": {
+    "en": "Italy · Diplomatic, 2024",
+    "zh": "意大利 · 外交牌照（2024 年式）"
+  },
+  "country": "IT",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "2024-present",
+  "serial": {
+    "pattern": "\\C\\D NNNNN",
+    "sample": "CD 02143",
+    "hint": {
+      "en": "CD + 5 digits",
+      "zh": "CD + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Corps",
+          "zh": "外交使团"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "02143",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.gazzettaufficiale.it/eli/gu/2023/11/27/277/sg/pdf",
+    "https://rivistagiuridica.aci.it/fileadmin/Documenti/2023/Normativa/Decreti_Ministeriali/targhe_speciali.pdf",
+    "https://mit.gov.it/node/19211"
+  ],
+  "notes": "Size 340 x 109 mm, characters 65 mm high and 31 mm wide, their places, the 14 mm state mark, the 32 x 20 mm oval and the colours (white ground, azure characters, black mark and I) follow the decree of 11 October 2023 and its two dimensioned drawings in the Gazzetta Ufficiale. The stroke of 7 mm is measured from the drawing of the characters. No photograph of a plate was found; the shade of azure is that of the previous issue. Consular plates begin with CC; plates of administrative and technical staff begin with PTA and leave a smaller gap. The era begins when the new plates replaced the issue of 1995. Gidole, with its width and stroke adjusted, stands in for the Italian dies, whose letters all fill the same width. The state mark is a simplified original drawing.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 109,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 109,
+        "fill": "#FBFBFA"
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.5,
+        "y": 0.5,
+        "width": 339,
+        "height": 108,
+        "radius": 3.5,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 60.4,
+        "y": 8.4,
+        "width": 15.2,
+        "height": 15.2,
+        "asset": "it-state-mark"
+      },
+      {
+        "id": "oval",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 240.5,
+        "y": 6.5,
+        "width": 31,
+        "height": 19,
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "oval-text",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 246,
+        "y": 8.5,
+        "width": 20,
+        "size": 15,
+        "scaleX": 0.75,
+        "text": "I",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 6.07,
+        "y": 35.15,
+        "width": 78,
+        "size": 62.71,
+        "scaleX": 0.683,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.65,
+        "fit": "squeeze",
+        "fill": "#1E62C0",
+        "stroke": "#1E62C0",
+        "strokeWidth": 2.29
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 145.04,
+        "y": 34.86,
+        "width": 189,
+        "size": 63.28,
+        "scaleX": 0.758,
+        "text": "02143",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.68,
+        "fit": "squeeze",
+        "fill": "#1E62C0",
+        "stroke": "#1E62C0",
+        "strokeWidth": 1.72
+      }
+    ]
+  }
+}

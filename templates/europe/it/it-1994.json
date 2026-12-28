@@ -8,11 +8,11 @@
   },
   "country": "IT",
   "category": "historic",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1994-1999",
   "serial": {
-    "pattern": "LL ￼ NNN LL",
-    "sample": "AB ￼ 123 CD",
+    "pattern": "LL  NNN LL",
+    "sample": "AB  123 CD",
     "letters": "ABCDEFGHJKLMNPRSTVWXYZ",
     "hint": {
       "en": "2 letters + 3 digits + 2 letters",
@@ -20,16 +20,18 @@
     }
   },
   "sources": [
+    "https://www.gazzettaufficiale.it/eli/gu/1992/12/28/303/so/134/sg/pdf",
+    "https://commons.wikimedia.org/wiki/File:Targa_automobilistica_Italia_1994_AX%E2%80%A2700_ZZ.jpg",
     "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
   ],
-  "notes": "Gidole with a stroke stands in for the Italian dies. The article gives 486 x 109 mm for the rear plate before this series and calls the look practically unchanged; English Wikipedia says that the later plates are about 3 cm wider, which fits. Character height and spacing are measured from a photograph. The small mark is a simplified original drawing of the state emblem. ",
-  "verified": "2026-12-27",
+  "notes": "Rear plate. Size 486 x 109 mm, characters 80 mm high and 40 mm wide, their places, the 14 mm state mark and the 32 mm circle above it, only faintly embossed on plates, follow figure III.4/b of Presidential Decree 495/1992 in the Gazzetta Ufficiale (supplement 134 to no. 303, page 397). The stroke of 9 mm is measured from a photograph. The front plate was smaller, 340 x 109 mm. Gidole, with its width and stroke adjusted, stands in for the Italian dies, whose letters all fill the same width. The state mark is a simplified original drawing.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 486,
       "height": 109,
-      "cornerRadius": 8
+      "cornerRadius": 4
     },
     "layers": [
       {
@@ -44,42 +46,60 @@
         "fill": "#F6F6F3"
       },
       {
+        "id": "ring",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 130,
+        "y": 14.5,
+        "width": 32,
+        "height": 32,
+        "stroke": "#DDDDD8",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 138.4,
+        "y": 52.9,
+        "width": 15.2,
+        "height": 15.2,
+        "asset": "it-state-mark"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 8,
-        "y": 16.8,
-        "width": 470,
-        "size": 75.5,
-        "scaleX": 0.92,
-        "text": "AB ￼ 123 CD",
+        "x": 13.73,
+        "y": 15.63,
+        "width": 462,
+        "size": 77.73,
+        "scaleX": 0.788,
+        "text": "AB  123 CD",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.75,
-        "wordSpacing": -7.27,
+        "letterSpacing": 3.59,
         "fit": "squeeze",
-        "inline": {
-          "asset": "it-state-mark",
-          "width": 11,
-          "height": 11
-        },
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.5
+        "strokeWidth": 2.27,
+        "wordSpacing": 6.81
       },
       {
-        "id": "border",
+        "id": "edge",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 0.6,
-        "y": 0.6,
-        "width": 484.8,
-        "height": 107.8,
-        "radius": 7.4,
-        "stroke": "#8A8F96",
-        "strokeWidth": 1
+        "x": 0.5,
+        "y": 0.5,
+        "width": 485,
+        "height": 108,
+        "radius": 3.5,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.6
       }
     ]
   }

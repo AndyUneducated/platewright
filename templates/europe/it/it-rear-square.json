@@ -8,11 +8,11 @@
   },
   "country": "IT",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1999-present",
   "serial": {
-    "pattern": "ZL NNN￼LL",
-    "sample": "ZA 123￼CD",
+    "pattern": "ZL NNN ￼ LL",
+    "sample": "ZA 123 ￼ CD",
     "letters": "ABCDEFGHJKLMNPRSTVWXYZ",
     "hint": {
       "en": "Upper row: Z + letter; lower row: 3 digits + 2 letters",
@@ -30,8 +30,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NNN￼LL",
-        "sample": "123￼CD",
+        "pattern": "NNN ￼ LL",
+        "sample": "123 ￼ CD",
         "label": {
           "en": "Lower row",
           "zh": "下行"
@@ -40,17 +40,17 @@
     ]
   },
   "sources": [
+    "https://www.gazzettaufficiale.it/eli/gu/1998/10/14/240/sg/pdf",
     "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy",
-    "https://www.motorimagazine.it/regolamento-codice-della-strada/articolo-260/"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Italy"
   ],
-  "notes": "Gidole with a stroke stands in for the Italian dies. The size 297 x 214 mm comes from the Italian article (English Wikipedia has 360 x 220 mm); the rows and the state mark after the three digits follow a photograph of such a plate. The article of the regulation leaves character sizes to figures that could not be opened, so character height, spacing and band width are measured from photographs. The small mark is a simplified original drawing of the state emblem. The year (yellow) and the province code (white) are optional stickers.",
-  "verified": "2026-12-27",
+  "notes": "Size 297 x 214 mm, two rows of characters 80 mm high and 40 mm wide with a 10 mm stroke, their places, the 45 mm blue bands, the 14 mm state mark after the three digits, the 4 mm rim and the 3 mm bar between the rows follow figures III.3/e and III.4/c of Presidential Decree 355/1998 in the Gazzetta Ufficiale; that rim and bar are black is taken from a photograph. The first letter is Z on this format. Gidole, with its width and stroke adjusted, stands in for the Italian dies, whose letters all fill the same width. The state mark is a simplified original drawing. The year (yellow) and the province code (white) are optional stickers and can be hidden. The shade of blue is taken from photographs.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 297,
       "height": 214,
-      "cornerRadius": 10
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -69,21 +69,21 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 0,
-        "width": 47,
-        "height": 103,
-        "fill": "#0B4DA2"
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 101,
+        "fill": "#0F5FB8"
       },
       {
         "id": "band-stars",
         "role": "band-left",
         "type": "asset",
         "visible": true,
-        "x": 8.5,
-        "y": 15,
-        "width": 30.1,
-        "height": 30.1,
+        "x": 8.75,
+        "y": 14.63,
+        "width": 37.5,
+        "height": 37.5,
         "asset": "eu-stars"
       },
       {
@@ -91,10 +91,11 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 1,
-        "y": 66,
-        "width": 45,
-        "size": 22,
+        "x": 12.5,
+        "y": 60.5,
+        "width": 30,
+        "size": 35,
+        "scaleX": 1.15,
         "text": "I",
         "font": "barlow-semi-condensed",
         "align": "middle",
@@ -106,35 +107,35 @@
         "role": "band-right",
         "type": "rect",
         "visible": true,
-        "x": 250,
-        "y": 0,
-        "width": 47,
-        "height": 103,
-        "fill": "#0B4DA2"
+        "x": 247,
+        "y": 5,
+        "width": 45,
+        "height": 101,
+        "fill": "#0F5FB8"
       },
       {
         "id": "year-ring",
         "role": "band-right",
         "type": "ellipse",
         "visible": true,
-        "x": 259.5,
-        "y": 16,
-        "width": 28,
-        "height": 28,
+        "x": 254.5,
+        "y": 16.5,
+        "width": 30,
+        "height": 30,
         "stroke": "#FFC62B",
-        "strokeWidth": 1.5
+        "strokeWidth": 2
       },
       {
         "id": "year",
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 262.3,
-        "y": 23.6,
-        "width": 22.4,
-        "size": 12.88,
+        "x": 258.5,
+        "y": 23.18,
+        "width": 22,
+        "size": 16.6,
         "text": "24",
-        "font": "barlow-semi-condensed",
+        "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFC62B"
@@ -144,12 +145,13 @@
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 251,
-        "y": 66,
-        "width": 45,
-        "size": 22,
+        "x": 251.5,
+        "y": 60.5,
+        "width": 36,
+        "size": 35,
+        "scaleX": 0.8,
         "text": "MI",
-        "font": "barlow-semi-condensed",
+        "font": "barlow-condensed",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#FFFFFF"
@@ -159,67 +161,81 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 52,
-        "y": 14.7,
-        "width": 193,
-        "size": 76.67,
-        "scaleX": 0.93,
+        "x": 55.13,
+        "y": 17.58,
+        "width": 187,
+        "size": 75.84,
+        "scaleX": 0.7,
         "text": "ZA",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 3.71,
+        "letterSpacing": 1.75,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.33
+        "strokeWidth": 4.16
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 8,
-        "y": 116.9,
-        "width": 281,
-        "size": 76.25,
-        "scaleX": 0.84,
-        "text": "123￼CD",
+        "x": 10.79,
+        "y": 120.75,
+        "width": 285,
+        "size": 76.51,
+        "scaleX": 0.774,
+        "text": "123 ￼ CD",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -1.49,
+        "letterSpacing": 3.19,
         "fit": "squeeze",
         "inline": {
           "asset": "it-state-mark",
-          "width": 11,
-          "height": 11
+          "width": 15.2,
+          "height": 15.2
         },
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.75
+        "strokeWidth": 3.49,
+        "wordSpacing": -13.54
       },
       {
         "id": "fold",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 0,
-        "y": 103.5,
-        "width": 297,
-        "height": 0.6,
-        "fill": "#B9BDC4"
+        "x": 4,
+        "y": 106,
+        "width": 289,
+        "height": 3,
+        "fill": "#111111"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 0.6,
-        "y": 0.6,
-        "width": 295.8,
-        "height": 212.8,
-        "radius": 9.4,
-        "stroke": "#8A8F96",
-        "strokeWidth": 1
+        "x": 3,
+        "y": 3,
+        "width": 291,
+        "height": 208,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.5,
+        "y": 0.5,
+        "width": 296,
+        "height": 213,
+        "radius": 8.5,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.6
       }
     ]
   }
