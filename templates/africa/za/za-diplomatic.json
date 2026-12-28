@@ -8,11 +8,11 @@
   },
   "country": "ZA",
   "category": "diplomatic",
-  "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "fidelity": "faithful",
+  "verified": "2026-12-28",
   "serial": {
-    "pattern": "D BLL NNN D",
-    "sample": "D BBN 371 D",
+    "pattern": "D BLL  NNN D",
+    "sample": "D BBN  371 D",
     "hint": {
       "en": "D + 3 letters + 3 digits + D",
       "zh": "D + 3 位字母 + 3 位数字 + D"
@@ -21,9 +21,10 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
     "https://www.matriculasdelmundo.com/en/south-africa.html",
-    "https://www.acts.co.za/national-road/r225_35__display_of_licence_nu"
+    "https://www.acts.co.za/national-road/r225_35__display_of_licence_nu",
+    "https://francoplaque.fr/af/za/6208-NATIONAL"
   ],
-  "notes": "Red on white for vehicles with the letter D; the letters C, X and S are green. The spacing is estimated; matriculasdelmundo.com shows a small year field in the middle, which is left out. Gidole with a stroke stands in for the lettering.",
+  "notes": "Red on white for vehicles with the letter D, compared with straight-on photographs of D BBB 734 D and D BBF 105 D; the letters C, X and S are green. The sticker of the Department of International Relations and Cooperation in the middle carries the year of expiry, in black in earlier years. Size and character height come from regulation 35 of the National Road Traffic Regulations 2000 (520 x 113 mm, 75 mm characters, plates to SANS 1116); the standard itself is sold and was not read. Gidole with a stroke stands in for the dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -52,26 +53,100 @@
         "width": 514,
         "height": 107,
         "radius": 6,
-        "stroke": "#C4252B",
-        "strokeWidth": 2.2
+        "stroke": "#B4222F",
+        "strokeWidth": 3
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 20.5,
-        "width": 492,
-        "size": 72.0,
-        "text": "D BBN 371 D",
+        "x": 9,
+        "y": 22.25,
+        "width": 494,
+        "size": 70.5,
+        "text": "D BBN  371 D",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 2,
         "fit": "squeeze",
-        "fill": "#C4252B",
-        "stroke": "#C4252B",
-        "strokeWidth": 3.0
+        "fill": "#B4222F",
+        "stroke": "#B4222F",
+        "strokeWidth": 4.5,
+        "wordSpacing": 14
+      },
+      {
+        "id": "sticker-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 239,
+        "y": 43,
+        "width": 40,
+        "height": 31,
+        "radius": 2,
+        "fill": "#F4F4F2",
+        "stroke": "#C9C9C6",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "sticker-year-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 241,
+        "y": 51,
+        "width": 36,
+        "height": 14,
+        "fill": "#B4222F"
+      },
+      {
+        "id": "sticker-office",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 242,
+        "y": 45,
+        "width": 34,
+        "size": 4.4,
+        "text": "DIRCO",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B4222F",
+        "scaleX": 1.4
+      },
+      {
+        "id": "sticker-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 242,
+        "y": 53,
+        "width": 34,
+        "size": 10,
+        "text": "2027",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.2
+      },
+      {
+        "id": "sticker-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 242,
+        "y": 67,
+        "width": 34,
+        "size": 4.4,
+        "text": "000000",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B4222F",
+        "scaleX": 1.3
       }
     ]
   }

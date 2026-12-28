@@ -9,7 +9,7 @@
   "country": "MA",
   "category": "police",
   "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "verified": "2026-12-28",
   "serial": {
     "pattern": "NNNNNN",
     "sample": "123456",
@@ -21,14 +21,16 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Morocco",
     "https://fr.wikipedia.org/wiki/Plaque_d'immatriculation_marocaine",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Marokko)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Marokko)",
+    "https://maroctl.com/routier/code-de-la-route/lois-et-reglements-de-code-de-la-route/arrete-n-2711-10-immatriculation-des-vehicules-a-moteur-et-des-remorques/",
+    "https://francoplaque.fr/af/ma/5579-POLICE"
   ],
-  "notes": "Police vehicle, 520 x 110 mm: white digits on black, then ش (for الشرطة, police) in red on a white field. The layout follows a drawing. Barlow Semi Condensed stands in for the French-style dies. Noto Sans Arabic stands in for the Arabic lettering.",
+  "notes": "Police vehicle: white digits on black, then ش (for الشرطة, police) in red on a white field. Annex 22 of Decision 2711-10 of 29 September 2010 gives 400 x 110 mm for a plate in one line, digits 80 mm high and 30 mm wide with 10 mm gaps, and lettering of at most 115 x 80 mm; annex 20 shows the layout. On straight-on photographs of 149655 and 125727 the plates are longer, about 490 x 110 mm, with the same division, so the plate stays a likeness. Barlow Condensed stands in for the French-style dies and Noto Sans Arabic for the Arabic lettering.",
   "design": {
     "plate": {
-      "width": 520,
+      "width": 400,
       "height": 110,
-      "cornerRadius": 8
+      "cornerRadius": 10
     },
     "layers": [
       {
@@ -38,36 +40,49 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
+        "width": 400,
         "height": 110,
-        "fill": "#0C0C0C"
+        "fill": "#F4F4F1"
+      },
+      {
+        "id": "field-black",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 252,
+        "height": 102,
+        "radius": 3,
+        "fill": "#101010"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 398,
+        "height": 108,
+        "radius": 9,
+        "stroke": "#C9CCCE",
+        "strokeWidth": 1
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 18,
-        "y": 18,
-        "width": 316,
-        "size": 75,
+        "x": 13,
+        "y": 15,
+        "width": 234,
+        "size": 80,
         "text": "123456",
-        "font": "barlow-semi-condensed",
+        "font": "barlow-condensed",
         "align": "middle",
-        "letterSpacing": 3,
+        "letterSpacing": 5,
         "fit": "squeeze",
-        "fill": "#FFFFFF"
-      },
-      {
-        "id": "field",
-        "role": "band-right",
-        "type": "rect",
-        "visible": true,
-        "x": 350,
-        "y": 8,
-        "width": 162,
-        "height": 94,
-        "radius": 4,
         "fill": "#FFFFFF"
       },
       {
@@ -75,15 +90,15 @@
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 360,
+        "x": 268,
         "y": 30,
-        "width": 142,
-        "size": 42,
+        "width": 118,
+        "size": 46,
         "text": "ش",
         "font": "noto-sans-arabic",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#C4252B"
+        "fill": "#CF2A2E"
       }
     ]
   }

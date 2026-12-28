@@ -9,11 +9,11 @@
   "country": "GH",
   "category": "passenger",
   "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "verified": "2026-12-28",
   "era": "2009-present",
   "serial": {
-    "pattern": "LL NNNN-NN",
-    "sample": "GR 1234-26",
+    "pattern": "LL￼NNNN-NN",
+    "sample": "GR￼1234-26",
     "hint": {
       "en": "2-letter region + up to 4 digits + year",
       "zh": "2 位地区代码 + 最多 4 位数字 + 年份"
@@ -23,9 +23,11 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ghana",
     "https://www.matriculasdelmundo.com/en/ghana.html",
     "https://www.matriculasdelmundo.com/en/africa.php",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ghana)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ghana)",
+    "https://superlawgh.com/l-i-2180-road-traffic-regulations-2012/",
+    "https://francoplaque.fr/af/gh/5484-PASS_2009"
   ],
-  "notes": "Private vehicle, black on white; GR is Greater Accra. The last two digits are the year of registration. The flag and GH are on the right. matriculasdelmundo.com gives the European size, so 520 x 110 mm is used. A new design without the year is announced for 2027. Gidole with a stroke stands in for the lettering.",
+  "notes": "Private vehicle, black on white; GR is Greater Accra. The last two digits are the year of registration. A ring for a seal separates prefix and number, and the flag and GH are on the right, as on straight-on photographs of GT 6960-17 and GR 891-19, about 1880 pixels wide. Regulation 10 of the Road Traffic Regulations 2012 (L.I. 2180) prescribes these elements but gives a size only for the two-row plate (340 x 180 mm) and leaves others to the licensing authority; 520 x 110 mm is the European size named by matriculasdelmundo.com. A new design without the year is announced for 2027. Gidole with a stroke stands in for the dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -54,8 +56,8 @@
         "width": 514,
         "height": 104,
         "radius": 6,
-        "stroke": "#111111",
-        "strokeWidth": 2.2
+        "stroke": "#141414",
+        "strokeWidth": 3
       },
       {
         "id": "serial",
@@ -63,27 +65,36 @@
         "type": "text",
         "visible": true,
         "x": 14,
-        "y": 19.5,
-        "width": 434,
-        "size": 72.0,
-        "text": "GR 1234-26",
+        "y": 23.25,
+        "width": 442,
+        "size": 67.5,
+        "text": "GR￼1234-26",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 0.5,
         "fit": "squeeze",
-        "fill": "#111111",
-        "stroke": "#111111",
-        "strokeWidth": 3.0
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4.5,
+        "inline": {
+          "asset": "gh-seal-ring",
+          "width": 29,
+          "height": 29,
+          "colors": {
+            "line": "#141414"
+          }
+        },
+        "scaleX": 0.93
       },
       {
         "id": "flag",
         "role": "band-right",
         "type": "svg",
         "visible": true,
-        "x": 460,
-        "y": 20,
-        "width": 44,
-        "height": 29.33,
+        "x": 464,
+        "y": 24,
+        "width": 39,
+        "height": 26,
         "viewBox": [
           0,
           0,
@@ -97,15 +108,15 @@
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 458,
-        "y": 62,
-        "width": 48,
-        "size": 24,
+        "x": 461,
+        "y": 60,
+        "width": 45,
+        "size": 25,
         "text": "GH",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#141414"
       }
     ]
   }

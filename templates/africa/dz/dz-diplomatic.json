@@ -9,20 +9,21 @@
   "country": "DZ",
   "category": "diplomatic",
   "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "verified": "2026-12-28",
   "serial": {
-    "pattern": "NNN-NN-NN",
-    "sample": "558-66-27",
+    "pattern": "CD NN NN",
+    "sample": "CD 12 34",
     "hint": {
-      "en": "Number + status + embassy code",
-      "zh": "编号 + 身份 + 使馆代码"
+      "en": "CD + 2 digits + 2 digits",
+      "zh": "CD + 2 位数字 + 2 位数字"
     }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Algeria",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Algerien)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Algerien)",
+    "https://francoplaque.fr/af/403-dz"
   ],
-  "notes": "Black digits on light teal; 27 is Italy. The exact shade is estimated. Barlow Semi Condensed stands in for the French-style dies. German Wikipedia describes a darker green and plates with the letters CD or CMD.",
+  "notes": "Black on green with the letters CD and two numbers, the mission and the vehicle, after photographs of CD 19 42, 1200 pixels wide, CD 17 47 and CD 2 99; heads of mission have CMD. Plates of embassy staff are green too and have the ordinary form with the class 66, such as 00414-66-35. The green varies from teal to dark green. The size is that of ordinary plates; the regulation of 1988 could not be opened. Barlow Condensed stands in for the French-style dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -39,23 +40,37 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#5FB8B4"
+        "fill": "#1E9C86"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 516,
+        "height": 106,
+        "radius": 7,
+        "stroke": "#D9DEDC",
+        "strokeWidth": 2.5
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 24,
+        "x": 40,
         "y": 17.5,
-        "width": 472,
+        "width": 440,
         "size": 75,
-        "text": "558-66-27",
-        "font": "barlow-semi-condensed",
+        "text": "CD 12 34",
+        "font": "barlow-condensed",
         "align": "middle",
-        "letterSpacing": 5,
+        "letterSpacing": 6,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#161616",
+        "wordSpacing": 26
       }
     ]
   }

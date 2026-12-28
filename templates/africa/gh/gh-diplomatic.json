@@ -9,11 +9,11 @@
   "country": "GH",
   "category": "diplomatic",
   "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "verified": "2026-12-28",
   "era": "2009-present",
   "serial": {
-    "pattern": "CD NNNN-NN",
-    "sample": "CD 1234-26",
+    "pattern": "CD￼NNNN-NN",
+    "sample": "CD￼1234-26",
     "hint": {
       "en": "CD + 4 digits + year",
       "zh": "CD + 4 位数字 + 年份"
@@ -23,9 +23,11 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ghana",
     "https://www.matriculasdelmundo.com/en/ghana.html",
     "https://www.matriculasdelmundo.com/en/africa.php",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ghana)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Ghana)",
+    "https://superlawgh.com/l-i-2180-road-traffic-regulations-2012/",
+    "https://francoplaque.fr/af/gh/5495-DIPLOM_2009"
   ],
-  "notes": "Diplomatic vehicle, white on red. The last two digits are the year of registration. The flag and GH are on the right. matriculasdelmundo.com gives the European size, so 520 x 110 mm is used. A new design without the year is announced for 2027. Gidole with a stroke stands in for the lettering.",
+  "notes": "Diplomatic vehicle, white on red. The last two digits are the year of registration. A ring for a seal separates prefix and number, and the flag and GH are on the right, as on straight-on photographs of CD 2402-13, about 1880 pixels wide. Regulation 10 of the Road Traffic Regulations 2012 (L.I. 2180) prescribes these elements but gives a size only for the two-row plate (340 x 180 mm) and leaves others to the licensing authority; 520 x 110 mm is the European size named by matriculasdelmundo.com. A new design without the year is announced for 2027. Gidole with a stroke stands in for the dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -42,7 +44,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#C4252B"
+        "fill": "#C41425"
       },
       {
         "id": "border",
@@ -55,7 +57,7 @@
         "height": 104,
         "radius": 6,
         "stroke": "#FFFFFF",
-        "strokeWidth": 2.2
+        "strokeWidth": 3
       },
       {
         "id": "serial",
@@ -63,27 +65,36 @@
         "type": "text",
         "visible": true,
         "x": 14,
-        "y": 19.5,
-        "width": 434,
-        "size": 72.0,
-        "text": "CD 1234-26",
+        "y": 23.25,
+        "width": 442,
+        "size": 67.5,
+        "text": "CD￼1234-26",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 0.5,
         "fit": "squeeze",
         "fill": "#FFFFFF",
         "stroke": "#FFFFFF",
-        "strokeWidth": 3.0
+        "strokeWidth": 4.5,
+        "inline": {
+          "asset": "gh-seal-ring",
+          "width": 29,
+          "height": 29,
+          "colors": {
+            "line": "#FFFFFF"
+          }
+        },
+        "scaleX": 0.93
       },
       {
         "id": "flag",
         "role": "band-right",
         "type": "svg",
         "visible": true,
-        "x": 460,
-        "y": 20,
-        "width": 44,
-        "height": 29.33,
+        "x": 464,
+        "y": 24,
+        "width": 39,
+        "height": 26,
         "viewBox": [
           0,
           0,
@@ -97,10 +108,10 @@
         "role": "band-right",
         "type": "text",
         "visible": true,
-        "x": 458,
-        "y": 62,
-        "width": 48,
-        "size": 24,
+        "x": 461,
+        "y": 60,
+        "width": 45,
+        "size": 25,
         "text": "GH",
         "font": "barlow-semi-condensed",
         "align": "middle",

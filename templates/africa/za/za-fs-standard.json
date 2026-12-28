@@ -9,11 +9,11 @@
   "country": "ZA",
   "subdivision": "ZA-FS",
   "category": "passenger",
-  "fidelity": "likeness",
-  "verified": "2026-12-27",
+  "fidelity": "faithful",
+  "verified": "2026-12-28",
   "serial": {
     "pattern": "",
-    "sample": "BCD 123 FS",
+    "sample": "BCD123 FS",
     "letters": "BCDFGHJKLMNPRSTVWXYZ",
     "hint": {
       "en": "3 letters without vowels + 3 digits + province",
@@ -22,8 +22,8 @@
     "segments": [
       {
         "layer": "serial",
-        "pattern": "LLL NNN",
-        "sample": "BCD 123",
+        "pattern": "LLLNNN",
+        "sample": "BCD123",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -44,9 +44,10 @@
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Africa",
     "https://www.matriculasdelmundo.com/en/south-africa.html",
     "https://www.acts.co.za/national-road/r225_35__display_of_licence_nu",
-    "https://www.acts.co.za/national-road/n5556_g-fleet_number_plate_spe"
+    "https://www.acts.co.za/national-road/n5556_g-fleet_number_plate_spe",
+    "https://francoplaque.fr/af/za/6210-FREE_STATE"
   ],
-  "notes": "Black lettering over a pale landscape with a running cheetah before FS. All artwork is original and simplified. The expiry date printed on real plates is left out. 520 x 113 mm with 75 mm characters, as in the regulations. Gidole with a stroke stands in for the lettering.",
+  "notes": "Black lettering over dunes with a running cheetah before FS, the province name above it and the year of expiry on green below, compared with straight-on photographs of CTT 546 FS (2009), CSZ 438 FS and CNY 452 FS, which have no gap between letters and digits. Size and character height come from regulation 35 of the National Road Traffic Regulations 2000 (520 x 113 mm, 75 mm characters, plates to SANS 1116); the standard itself is sold and was not read. The artwork is a simplified original drawing. Gidole with a stroke stands in for the dies.",
   "design": {
     "plate": {
       "width": 520,
@@ -73,14 +74,14 @@
         "x": 0,
         "y": 0,
         "width": 520,
-        "height": 113.0,
+        "height": 113,
         "viewBox": [
           0,
           0,
           520,
           113
         ],
-        "markup": "<rect width=\"520\" height=\"113\" fill=\"#DDEBEC\"/><path d=\"M0 70 L40 44 L96 44 L120 66 L250 74 L430 60 L520 70 V113 H0 Z\" fill=\"#EBCBA9\"/><path d=\"M0 84 Q130 70 260 86 T520 80 V113 H0 Z\" fill=\"#D9C48C\"/><path d=\"M0 100 Q170 88 330 100 T520 96 V113 H0 Z\" fill=\"#B9CFA0\"/>"
+        "markup": "<defs><linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FAF8FB\"/><stop offset=\"1\" stop-color=\"#B9CDEE\"/></linearGradient></defs><rect width=\"520\" height=\"50\" fill=\"url(#s)\"/><path d=\"M0 26 C60 28 100 50 150 45 C210 34 260 34 310 44 C370 34 440 34 520 44 V113 H0 Z\" fill=\"#BFE7E1\"/><path d=\"M0 50 C24 47 40 27 66 25 C84 28 100 42 134 46 C200 60 250 58 316 56 C380 50 440 44 520 50 V72 C440 70 390 72 330 68 C240 60 120 60 0 63 Z\" fill=\"#EBCDA6\"/><path d=\"M44 27 L84 29 M52 32 L84 35 M50 37 L80 40\" stroke=\"#5B4632\" stroke-width=\"1.1\"/><path d=\"M0 63 C120 59 240 60 330 68 C390 72 440 70 520 72 V113 H0 Z\" fill=\"#A9E2D3\"/>"
       },
       {
         "id": "border",
@@ -92,26 +93,26 @@
         "width": 514,
         "height": 107,
         "radius": 6,
-        "stroke": "#111111",
-        "strokeWidth": 2.2
+        "stroke": "#141414",
+        "strokeWidth": 3.5
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 21.5,
-        "width": 322,
-        "size": 72.0,
-        "text": "BCD 123",
+        "x": 12,
+        "y": 21.25,
+        "width": 314,
+        "size": 70.5,
+        "text": "BCD123",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 7,
         "fit": "squeeze",
-        "fill": "#111111",
-        "stroke": "#111111",
-        "strokeWidth": 3.0
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4.5
       },
       {
         "id": "province-name",
@@ -119,9 +120,9 @@
         "type": "text",
         "visible": true,
         "x": 334,
-        "y": 10,
-        "width": 96,
-        "size": 7,
+        "y": 19.5,
+        "width": 66,
+        "size": 4.6,
         "text": "FREE STATE PROVINCE",
         "font": "noto-sans",
         "align": "middle",
@@ -134,35 +135,62 @@
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 340,
-        "y": 40,
-        "width": 80,
-        "height": 42.0,
+        "x": 322,
+        "y": 33,
+        "width": 82,
+        "height": 43.05,
         "viewBox": [
           0,
           0,
           80,
           42
         ],
-        "markup": "<path d=\"M2 20 Q14 10 28 15 Q44 10 58 14 L66 9 L72 11 L74 15 L68 18 L62 20 L70 30 L78 33 L77 35 L68 33 L57 23 L46 23 L36 26 L26 37 L16 39 L16 37 L24 34 L29 25 Q22 22 17 24 L10 34 L2 36 L2 34 L8 31 L14 20 Q8 18 2 22 Z\" fill=\"#E9C684\" stroke=\"#1C1C1C\" stroke-width=\"1\"/><circle cx=\"20\" cy=\"17\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"25\" cy=\"19\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"30\" cy=\"18\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"35\" cy=\"16\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"40\" cy=\"18\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"45\" cy=\"15\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"50\" cy=\"17\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"55\" cy=\"17\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"32\" cy=\"21\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"43\" cy=\"21\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"50\" cy=\"20\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"24\" cy=\"23\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"38\" cy=\"20\" r=\"1.1\" fill=\"#1C1C1C\"/>"
+        "markup": "<path d=\"M2 20 Q14 10 28 15 Q44 10 58 14 L66 9 L72 11 L74 15 L68 18 L62 20 L70 30 L78 33 L77 35 L68 33 L57 23 L46 23 L36 26 L26 37 L16 39 L16 37 L24 34 L29 25 Q22 22 17 24 L10 34 L2 36 L2 34 L8 31 L14 20 Q8 18 2 22 Z\" fill=\"#E8DCC2\" stroke=\"#1C1C1C\" stroke-width=\"1\"/><circle cx=\"20\" cy=\"17\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"25\" cy=\"19\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"30\" cy=\"18\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"35\" cy=\"16\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"40\" cy=\"18\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"45\" cy=\"15\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"50\" cy=\"17\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"55\" cy=\"17\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"32\" cy=\"21\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"43\" cy=\"21\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"50\" cy=\"20\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"24\" cy=\"23\" r=\"1.1\" fill=\"#1C1C1C\"/><circle cx=\"38\" cy=\"20\" r=\"1.1\" fill=\"#1C1C1C\"/>"
       },
       {
         "id": "province",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 426,
-        "y": 21.5,
-        "width": 82,
-        "size": 72.0,
+        "x": 402,
+        "y": 21.25,
+        "width": 104,
+        "size": 70.5,
         "text": "FS",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1,
+        "letterSpacing": 7,
         "fit": "squeeze",
-        "fill": "#111111",
-        "stroke": "#111111",
-        "strokeWidth": 3.0
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4.5
+      },
+      {
+        "id": "expiry-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 338,
+        "y": 90,
+        "width": 51,
+        "height": 13,
+        "fill": "#1F9A6B"
+      },
+      {
+        "id": "expiry-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 340,
+        "y": 92,
+        "width": 47,
+        "size": 9,
+        "text": "2029",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.4
       }
     ]
   }
