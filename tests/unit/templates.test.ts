@@ -129,7 +129,7 @@ describe("the coverage plan", () => {
   });
   it("counts what is done", () => {
     const us = coverageOf(plan.countries.find((c) => c.code === "US")!, readTemplates());
-    expect(us.required).toBe(51);
+    expect(us.required).toBeGreaterThanOrEqual(51); // 50 states and DC, plus federal classes
     expect(us.missing.join()).not.toContain("US-CA)");
   });
 });

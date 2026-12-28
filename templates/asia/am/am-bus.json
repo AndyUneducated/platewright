@@ -9,22 +9,44 @@
   "country": "AM",
   "category": "commercial",
   "fidelity": "likeness",
-  "era": "2014-present",
   "serial": {
-    "pattern": "NNNN S",
-    "sample": "4827 S",
+    "pattern": "NNNN L",
+    "sample": "2810 S",
+    "letters": "SL",
     "hint": {
-      "en": "4 digits + S (city bus) or L (coach)",
-      "zh": "4 位数字 + S（城市公交）或 L（长途客车）"
-    }
+      "en": "4 digits + S (town routes) or L (country routes)",
+      "zh": "4 位数字 + S（市内线路）或 L（城际线路）"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2810",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "L",
+        "sample": "S",
+        "label": {
+          "en": "Route letter",
+          "zh": "线路字母"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Armenia",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Armenien)",
     "https://olavsplates.com/armenia.html",
-    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Armenia"
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Armenia",
+    "http://www.worldlicenseplates.com/world/EU_ARME.html"
   ],
-  "notes": "Share Tech with a stroke stands in for FE-Schrift. The sources give no character height, so it is estimated. Flag, AM and the silver strip follow photographs; hologram and Data Matrix code are left out. The shade of yellow is estimated. The only photograph shows the older style with the letter in front; the arrangement here is that of the text.",
+  "notes": "Redrawn after two photographs at worldlicenseplates.com: four spaced digits and a lower letter on amber, AM at the lower left. Some plates also carry a hologram or a small flag above AM. No source dates this style or shows a later one with the 2014 lettering. No source gives the size; 520 x 110 mm is assumed and fits the proportions. Gidole with a stroke stands in for the DIN-style dies; heights and the shade are estimated from the photographs.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -41,50 +63,7 @@
         "y": 0,
         "width": 520,
         "height": 110,
-        "fill": "#FFD200"
-      },
-      {
-        "id": "flag",
-        "role": "band-left",
-        "type": "svg",
-        "visible": true,
-        "x": 12,
-        "y": 18,
-        "width": 36,
-        "height": 24,
-        "viewBox": [
-          0,
-          0,
-          30,
-          20
-        ],
-        "markup": "<rect width=\"30\" height=\"6.7\" fill=\"#D90012\"/><rect y=\"6.67\" width=\"30\" height=\"6.7\" fill=\"#0033A0\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#F2A800\"/>"
-      },
-      {
-        "id": "band-text",
-        "role": "band-left",
-        "type": "text",
-        "visible": true,
-        "x": 11,
-        "y": 62,
-        "width": 38,
-        "size": 21,
-        "text": "AM",
-        "font": "barlow-semi-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111"
-      },
-      {
-        "id": "silver-band",
-        "role": "band-left",
-        "type": "rect",
-        "visible": true,
-        "x": 54,
-        "y": 4,
-        "width": 7,
-        "height": 102,
-        "fill": "#C3C8CD"
+        "fill": "#EDAA1C"
       },
       {
         "id": "border",
@@ -97,26 +76,73 @@
         "height": 104,
         "radius": 8,
         "stroke": "#111111",
-        "strokeWidth": 2
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "hologram",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": false,
+        "x": 38,
+        "y": 18,
+        "width": 24,
+        "height": 24,
+        "fill": "#CBD0D5",
+        "stroke": "#9AA1A8",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 69,
+        "width": 44,
+        "size": 20,
+        "text": "AM",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 68,
-        "y": 18.7,
-        "width": 438,
-        "size": 72.6,
-        "scaleX": 1.08,
-        "text": "4827 S",
-        "font": "share-tech",
+        "x": 96,
+        "y": 21,
+        "width": 260,
+        "size": 66,
+        "text": "2810",
+        "font": "gidole",
         "align": "middle",
-        "letterSpacing": 3.2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 16,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 404,
+        "y": 40,
+        "width": 56,
+        "size": 47,
+        "text": "S",
+        "font": "gidole",
+        "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 3.4
+        "strokeWidth": 3.6
       }
     ]
   }

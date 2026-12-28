@@ -1,0 +1,112 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-du-taxi",
+  "names": {
+    "en": "Dubai · Taxi",
+    "zh": "迪拜 · 出租车"
+  },
+  "country": "AE",
+  "subdivision": "AE-DU",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "5535",
+    "hint": {
+      "en": "4 digits on the plates seen",
+      "zh": "所见车牌为 4 位数字"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Taxis_outside_Dubai_International_Airport_Terminal_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_taxi_124130.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dubai_taxi_camry.jpg"
+  ],
+  "notes": "Black on yellow. Compared with enlarged details of two photographs of taxis at the airport: DUBAI wordmark at the upper left, a car symbol at the upper right, the number below. An older photograph shows a black plate with white characters and the word for taxi. The wordmark is a protected logo; plain lettering stands in for it, and the car is an original simplified drawing because the details are too small to read. The size is not given; 335 x 155 mm is the usual short size and fits the proportions. Gidole with a stroke stands in for the official dies; the shade of yellow is estimated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#F3B82C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "emirate",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 15,
+        "width": 98,
+        "size": 31,
+        "text": "DUBAI",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "car",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 266,
+        "y": 14,
+        "width": 44,
+        "height": 36,
+        "viewBox": [
+          0,
+          0,
+          44,
+          36
+        ],
+        "markup": "<path fill-rule=\"evenodd\" d=\"M13 2 H31 Q33 2 34 4 L38 14 Q42 16 42 20 V29 H38 V34 H32 V29 H12 V34 H6 V29 H2 V20 Q2 16 6 14 L10 4 Q11 2 13 2 Z M14 6 L11 14 H33 L30 6 Z M7 19 V23 H13 V19 Z M31 19 V23 H37 V19 Z\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 68,
+        "width": 192,
+        "size": 70,
+        "text": "5535",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.85,
+        "letterSpacing": 6,
+        "stroke": "#111111",
+        "strokeWidth": 7
+      }
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kz-diplomatic",
+  "names": {
+    "en": "Kazakhstan · Diplomatic",
+    "zh": "哈萨克斯坦 · 外交"
+  },
+  "country": "KZ",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "D NNN NNN",
+    "sample": "D 069 123",
+    "hint": {
+      "en": "D + 3-digit mission code + 3 digits; heads of mission have CMD, technical staff T",
+      "zh": "D + 3 位使团代码 + 3 位数字；馆长为 CMD，技术人员为 T"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "",
+        "sample": "D",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "mission",
+        "pattern": "NNN",
+        "sample": "069",
+        "label": {
+          "en": "Mission code",
+          "zh": "使团代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kazakhstan",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Kazakhstan"
+  ],
+  "notes": "White on red. Compared with two drawings of the 2012 series on Wikimedia Commons, which differ in the height of the letter D, and with photographs of the 1993 series, which had the same colours without flag. 520 x 112 mm is the size of the ordinary plate. The yellow label carries the expiry date; its small vertical text is left out. Gidole with a stroke stands in for the DIN-style dies. The flag is simplified; heights and shades are estimated from the drawings.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#DC1F26"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 106,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "kz-flag",
+        "visible": true,
+        "x": 25,
+        "y": 18,
+        "width": 53,
+        "height": 31.8
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 69,
+        "width": 56,
+        "size": 25,
+        "text": "KZ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 24,
+        "width": 60,
+        "size": 68,
+        "text": "D",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "mission",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 154,
+        "y": 37,
+        "width": 124,
+        "size": 55,
+        "text": "069",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 290,
+        "y": 20,
+        "width": 160,
+        "size": 72,
+        "text": "123",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 5
+      },
+      {
+        "id": "label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 459,
+        "y": 10,
+        "width": 50,
+        "height": 92,
+        "radius": 2,
+        "fill": "#F0C64A"
+      },
+      {
+        "id": "expiry-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 472,
+        "y": 18,
+        "width": 32,
+        "size": 18,
+        "text": "08",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 472,
+        "y": 46,
+        "width": 32,
+        "size": 18,
+        "text": "04",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "expiry-3",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 472,
+        "y": 74,
+        "width": 32,
+        "size": 18,
+        "text": "30",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

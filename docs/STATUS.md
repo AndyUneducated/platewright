@@ -15,8 +15,13 @@ Updated at the end of every milestone and whenever work stops. Read this first w
 | M8 Accuracy, Tier 1 | done | See the accuracy table in docs/COVERAGE.md. Unverified plates say why in `notes`. |
 | M9 Depth, Tier 1 | done | Motorcycle, commercial, diplomatic, temporary and earlier series. |
 | M10 Accuracy, Tier 2 and 3 | done | One pass. Countries without a published size stay unverified. |
-| M11 Depth, Tier 2 | partly | Done for the countries named in the briefs; the coverage plan does not yet require the new classes. |
-| M12 Finish | partly | Done: linked serials (`mirror`), `serial.digits`, check letters. Open: sRGB profile in PDF, offline use, rename `mx-qr`, `mirror` for Morocco and Ethiopia, pentagonal plates. |
+| M11 Depth, Tier 2 | done | The coverage plan now lists the classes of every Tier 1 and Tier 2 country. |
+| M12 Finish | partly | Done: linked serials (`mirror`), `serial.digits`, check letters. Open: sRGB profile in PDF, offline use, pentagonal plates. |
+| M13 Reliable tests | done | Firefox on GitHub: 44 passed, none flaky, 1.6 minutes (run 52265025219). Cause: one skipped box per tile made Playwright's trace snapshots quadratic in the number of templates. |
+| M14 Second accuracy pass | done | 1256 of 1271 real templates verified. The 15 left say why in `notes`. |
+| M15 Missing classes | done | Motorcycle and diplomatic plates for the Tier 1 and Tier 2 countries that issue distinct ones and have a picture; Morocco and Ethiopia linked with `mirror`. |
+| M16 The plan tracks depth | done | 964 required plates, all present. |
+| M17 Housekeeping | done | Decided against renaming `mx-qr` and against deleting unused artwork: saved designs and exported files refer to assets by name. |
 
 ## Log
 
@@ -29,9 +34,9 @@ Phase 2 in docs/ROADMAP.md: M7 (review fixes and speed), then M8 (accuracy pass,
 
 ## Known limits
 
-- **Accuracy.** Most templates are not `verified` yet; docs/COVERAGE.md has the current figures. Many plates are still marked `likeness`, and their `notes` say what is uncertain. Letter sets in particular are often unconfirmed.
+- **Accuracy.** docs/COVERAGE.md has the current figures. `verified` often rests on the proportions of photographs with an assumed width, not on a regulation; `notes` says so, and such plates stay `likeness`. Eight templates with no picture behind them were removed on 2026-12-28 (ug-government, nz-diplomatic, in-consular, pk-government, pk-sindh-commercial, jp-consular; earlier ae-du-police, az-motorcycle); five that follow a regulation's text without a picture stay, unverified (uy-motorcycle, uy-diplomatic, uy-official, co-motorcycle, pr-standard).
 - **Lettering.** Official plate typefaces are proprietary. Every template uses an open lookalike, and there is no close match for Korean plate digits.
-- **Serials.** Plates that show one number in two scripts keep both in step only where the template links them with `mirror`; so far Saudi Arabia, Afghanistan, Yemen, Oman, Sudan and Djibouti. Check letters are computed for Singapore only.
+- **Serials.** Plates that show one number in two scripts keep both in step only where the template links them with `mirror`; so far Saudi Arabia, Afghanistan, Yemen, Oman, Sudan, Djibouti, Morocco, Ethiopia (region letters), Iraq, the UAE diplomatic plate, Serbia and North Macedonia. Check letters are computed for Singapore only.
 - **PDF.** Colours carry no embedded sRGB profile (docs/DESIGN.md section 6).
 - **PNG.** The largest picture depends on the device. By Safari's documented limit, a 520 x 110 mm plate at 600 DPI is refused with a message on iPhones and iPads.
 - **Backups** above 200 MB cannot be imported again.
@@ -48,3 +53,4 @@ Phase 2 in docs/ROADMAP.md: M7 (review fixes and speed), then M8 (accuracy pass,
 - 2026-12-27 02:00: 791 templates deployed, all 369 required plates done, CI green. The HarfBuzz text engine and the new text features are deployed. Remaining: finish and review the polish pass (serial.segments, serial.letters, Ethiopic inscriptions, FE-Schrift-like font) for Asia, Europe, Africa and South America, then run the full suite, push, and check the live site.
 - 2026-12-27 02:05: All milestones done. 791 templates, 369 of 369 required plates. Open follow-ups, none blocking: verify letter sets and `likeness` plates against photos or official sources; a word-spacing option for text; rename the shared `mx-qr` asset to a neutral name; Korean digit font; computed check letters (Singapore); Safari, Firefox and real-device testing; an sRGB profile in PDF; decide on a LICENSE file.
 - 2026-12-27: Phase 2 pass finished and pushed: 1236 templates. Every country folder was checked against its sources by an author agent and reviewed on contact sheets. Next: add the classes the authors proposed to templates/_coverage/plan.json so coverage tracks them; second accuracy pass on templates still without `verified`.
+- 2026-12-28: Phase 3 (M13 to M17) done and deployed: 1305 templates. Plates the authors saw pictures of but did not make, candidates for a next round: Slovakia white CD; Serbia and Slovenia mopeds; Bulgaria CC and CT; Italy diplomatic since 2024 (no picture yet); Portugal CC and FM; Papua New Guinea and Vanuatu diplomatic; Vietnam military two-row and motorcycle; Laos diplomatic, police, motorcycle; Maldives, Cambodia, Brunei, Sri Lanka, Lebanon, Armenia, Kyrgyzstan diplomatic; Bahrain motorcycle, police, royal court; Yemen regional series since 2018; cn-fire-rescue-motorcycle (dimensioned drawing exists); North Korea international organisations and Kaesong; Macau EX; Chile electric motorcycle; Guatemala current motorcycle; Uruguay 2001 taxi and official; Argentina 1985 diplomatic; Paraguay 2000 diplomatic; Botswana electric; Niger commercial; Seychelles hire car. Official sizes that need a person to open the page: ACT number plate determinations (legislation.act.gov.au) and the New Zealand 1995 registration notice. `me-standard` may be 2 mm too low (rules say 520 x 112 mm).

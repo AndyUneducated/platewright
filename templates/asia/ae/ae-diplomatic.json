@@ -1,0 +1,226 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ae-diplomatic",
+  "names": {
+    "en": "United Arab Emirates · Diplomatic (1996 series)",
+    "zh": "阿联酋 · 外交（1996 年系列）"
+  },
+  "country": "AE",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1996 series",
+  "serial": {
+    "pattern": "NN/N",
+    "sample": "62/1",
+    "hint": {
+      "en": "Mission code / number, repeated in Arabic",
+      "zh": "使团代码 / 号码，并以阿拉伯文重复"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN/N",
+        "sample": "62/1",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial-ar",
+        "pattern": "",
+        "sample": "١/٦٢",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab",
+          "reverse": true
+        },
+        "label": {
+          "en": "Arabic number",
+          "zh": "阿拉伯文号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_UAEX.html"
+  ],
+  "notes": "Federal design after one photograph, which the source labels 1996 series: red ends, a white hexagon with the number in both scripts, C.D. and U.A.E. below. No source says whether it is still issued. The Arabic lines, diplomatic corps and United Arab Emirates, are partly illegible in the photograph and supplied from the usual wording. The size is not given; 335 x 155 mm is the usual short size and fits the proportions. Gidole with a stroke stands in for the dies and Noto Sans Arabic for the Arabic lettering; the shade of red is estimated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#E0252B"
+      },
+      {
+        "id": "hexagon",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "viewBox": [
+          0,
+          0,
+          335,
+          155
+        ],
+        "markup": "<path d=\"M108 3 H232 L253 78 L232 152 H108 L80 78 Z\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 92,
+        "y": 77,
+        "width": 149,
+        "height": 1.6,
+        "fill": "#111111"
+      },
+      {
+        "id": "class-ar",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 14,
+        "width": 88,
+        "size": 9,
+        "text": "هيئة دبلوماسية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 240,
+        "y": 11,
+        "width": 84,
+        "size": 9,
+        "text": "الإمارات العربية",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "country-ar-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 29,
+        "width": 64,
+        "size": 9,
+        "text": "المتحدة",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 24,
+        "width": 133,
+        "size": 34,
+        "text": "١/٦٢",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 97,
+        "width": 133,
+        "size": 36,
+        "text": "62/1",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 119,
+        "width": 72,
+        "size": 20,
+        "text": "C.D.",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 243,
+        "y": 119,
+        "width": 80,
+        "size": 20,
+        "text": "U.A.E",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ir-historic",
+  "names": {
+    "en": "Iran · Historic vehicle",
+    "zh": "伊朗 · 历史车辆"
+  },
+  "country": "IR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "۱۲۳۶۵",
+    "digits": "123456789",
+    "hint": {
+      "en": "5 digits, Persian only",
+      "zh": "5 位数字，仅波斯文"
+    }
+  },
+  "sources": [
+    "https://matriculasdelmundo.com/en/iran.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Iran"
+  ],
+  "notes": "White on brown; تاریخی means historic. Compared with a drawing on Wikimedia Commons and one at matriculasdelmundo.com; no photograph was found. Both show a photograph of a Tehran gate on the blue field; an original simplified drawing of a gate stands in for it. Whether the digit zero occurs is not known; Random leaves it out as on other Iranian plates. The size is not given; 300 x 150 mm follows the proportions of the drawings. Noto Sans Arabic stands in for the official Persian lettering. The flag is simplified.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#673A0F"
+      },
+      {
+        "id": "field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 105,
+        "height": 142,
+        "viewBox": [
+          0,
+          0,
+          105,
+          142
+        ],
+        "markup": "<path d=\"M7 0 H105 V142 H7 A7 7 0 0 1 0 135 V7 A7 7 0 0 1 7 0 Z\" fill=\"#0A3A9C\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 292,
+        "height": 142,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 108,
+        "y": 4,
+        "width": 3,
+        "height": 142,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 108,
+        "y": 72,
+        "width": 188,
+        "height": 3,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "ir-flag",
+        "visible": true,
+        "x": 10,
+        "y": 11,
+        "width": 36,
+        "height": 20.6
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 36,
+        "width": 40,
+        "size": 6,
+        "text": "I.R. IRAN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "gate",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "ir-gate",
+        "visible": true,
+        "x": 12,
+        "y": 69,
+        "width": 90,
+        "height": 69
+      },
+      {
+        "id": "gate-frame",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 69,
+        "width": 90,
+        "height": 69,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "class",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 21,
+        "width": 132,
+        "size": 28,
+        "text": "تاریخی",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 86,
+        "width": 170,
+        "size": 42,
+        "text": "۱۲۳۶۵",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

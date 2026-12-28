@@ -11,16 +11,16 @@
   "fidelity": "likeness",
   "era": "2017-present",
   "serial": {
-    "pattern": "",
+    "pattern": "L NNNNNN",
     "sample": "B 123456",
     "hint": {
-      "en": "Up to 6 digits; the area letter is a separate field (B Beirut)",
-      "zh": "最多 6 位数字；地区字母为单独字段（B 为贝鲁特）"
+      "en": "Area letter (B Beirut) + up to 6 digits",
+      "zh": "地区字母（B 为贝鲁特）+ 最多 6 位数字"
     },
     "segments": [
       {
         "layer": "area",
-        "pattern": "",
+        "pattern": "L",
         "sample": "B",
         "label": {
           "en": "Region",
@@ -36,14 +36,18 @@
           "zh": "号码"
         }
       }
-    ]
+    ],
+    "letters": "ABYGNOSTZ"
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Lebanon",
     "https://olavsplates.com/lebanon.html",
-    "https://www.matriculasdelmundo.com/en/lebanon.html"
+    "https://www.matriculasdelmundo.com/en/lebanon.html",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_Lebanon",
+    "http://www.worldlicenseplates.com/world/AS_LEBA.html"
   ],
-  "notes": "The article gives no size; 520 x 110 mm is assumed for the European format. Gidole with a stroke stands in for the DIN-style dies. Noto Sans Arabic stands in for the Arabic lettering. The cedar is an original simplified drawing. Character heights and shades are estimated.",
+  "notes": "Compared with photographs on Wikimedia Commons, olavsplates.com and worldlicenseplates.com. Wikipedia says that no size is specified; 520 x 110 mm is the European format in the photographs. Gidole with a stroke stands in for the DIN-style dies and Noto Sans Arabic for the Arabic lettering. The cedar is an original simplified drawing. Character heights are estimated from the photographs, and so is the blue, which varies between them.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -77,7 +81,7 @@
           42,
           104
         ],
-        "markup": "<path d=\"M8 0 H42 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#2A62AC\"/>"
+        "markup": "<path d=\"M8 0 H42 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#2583BE\"/>"
       },
       {
         "id": "border",
@@ -98,9 +102,9 @@
         "type": "text",
         "visible": true,
         "x": 7,
-        "y": 14.0,
+        "y": 15,
         "width": 36,
-        "size": 14,
+        "size": 13,
         "text": "لبنان",
         "font": "noto-sans-arabic",
         "align": "middle",
@@ -111,12 +115,12 @@
         "id": "cedar",
         "role": "band-left",
         "type": "asset",
-        "asset": "lb-cedar",
+        "asset": "lb-cedar-tiers",
         "visible": true,
-        "x": 9,
-        "y": 38,
-        "width": 32,
-        "height": 35.2
+        "x": 8,
+        "y": 40,
+        "width": 33,
+        "height": 30.25
       },
       {
         "id": "class-ar",
@@ -124,7 +128,7 @@
         "type": "text",
         "visible": true,
         "x": 7,
-        "y": 83.0,
+        "y": 83,
         "width": 36,
         "size": 8,
         "text": "خصوصي",
@@ -139,26 +143,26 @@
         "type": "text",
         "visible": true,
         "x": 62,
-        "y": 19.75,
-        "width": 70,
-        "size": 70.5,
+        "y": 18,
+        "width": 60,
+        "size": 74,
         "text": "B",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 3.5
+        "strokeWidth": 5
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 160,
-        "y": 19.75,
-        "width": 330,
-        "size": 70.5,
+        "x": 176,
+        "y": 18,
+        "width": 292,
+        "size": 74,
         "text": "123456",
         "font": "gidole",
         "align": "middle",
@@ -166,7 +170,8 @@
         "fill": "#111111",
         "letterSpacing": 4,
         "stroke": "#111111",
-        "strokeWidth": 3.5
+        "strokeWidth": 5,
+        "scaleX": 0.93
       }
     ]
   }

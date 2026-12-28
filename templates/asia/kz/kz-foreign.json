@@ -1,0 +1,184 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kz-foreign",
+  "names": {
+    "en": "Kazakhstan · Foreign residents and companies",
+    "zh": "哈萨克斯坦 · 外国居民与企业"
+  },
+  "country": "KZ",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "L NNNN NN",
+    "sample": "P 0055 02",
+    "letters": "CFHP",
+    "hint": {
+      "en": "Class letter + 4 digits; region code in its own box (02 Almaty)",
+      "zh": "类别字母 + 4 位数字；地区代码在单独的框内（02 为阿拉木图）"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "L",
+        "sample": "P",
+        "label": {
+          "en": "Class letter",
+          "zh": "类别字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0055",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "",
+        "sample": "02",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kazakhstan",
+    "https://olavsplates.com/kazakhstan.html",
+    "http://www.worldlicenseplates.com/world/AS_KAZA.html"
+  ],
+  "notes": "Black on yellow. Compared with a photograph at olavsplates.com and four at worldlicenseplates.com, which show the letters C, F, H and P in this layout; M has six digits. The size is that of the ordinary plate and fits the proportions. Gidole with a stroke stands in for the DIN-style dies. The flag is simplified; heights and the shade of yellow are estimated from the photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#F2C61C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 106,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 397,
+        "y": 3,
+        "width": 2.4,
+        "height": 106,
+        "fill": "#111111"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "kz-flag",
+        "visible": true,
+        "x": 18,
+        "y": 16,
+        "width": 50,
+        "height": 30
+      },
+      {
+        "id": "country",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 67,
+        "width": 54,
+        "size": 25,
+        "text": "KZ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 42,
+        "width": 52,
+        "size": 50.5,
+        "text": "P",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 156,
+        "y": 19.75,
+        "width": 224,
+        "size": 72.5,
+        "text": "0055",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 407,
+        "y": 19.75,
+        "width": 102,
+        "size": 72.5,
+        "text": "02",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      }
+    ]
+  }
+}
