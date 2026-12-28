@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-motorcycle",
+  "names": {
+    "en": "North Korea · Motorcycle, 1992 series",
+    "zh": "朝鲜 · 摩托车（1992 年式）"
+  },
+  "country": "KP",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1992-2016",
+  "serial": {
+    "pattern": "",
+    "sample": "황북 3 1234",
+    "hint": {
+      "en": "Province + 1 digit, gap, 4 digits",
+      "zh": "省份 + 1 位数字 + 间隔 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "황북",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N NNNN",
+        "sample": "3 1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://dailynk.com/english/north-korea-expands-private-ownership-registration-motorcycles/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "http://www.worldlicenseplates.com/world/AS_NKOR.html"
+  ],
+  "notes": "The layout follows a single press photograph of a motorcycle with a plate in the colours of the 1992 series: black on white, province, one digit, a gap and four digits in one row, with no visible hyphen or frame. The proportions (about 2.7 to 1) are estimated from it; the plate is seen at an angle. The size is unknown: 240 x 90 mm is judged from the tail lamp above it. North Korea publishes no plate specification, and no picture of the current motorcycle plate was found. Gidole and Noto Sans KR, both narrowed, stand in for the lettering, which is painted through a stencil.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 90,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 90,
+        "fill": "#E9EAE8"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 13,
+        "width": 74,
+        "size": 58,
+        "text": "황북",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C1E22",
+        "scaleX": 0.55,
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 79,
+        "y": 14.5,
+        "width": 156,
+        "size": 57,
+        "text": "3 1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C1E22",
+        "scaleX": 0.68,
+        "letterSpacing": -2.52,
+        "wordSpacing": 14
+      }
+    ]
+  }
+}

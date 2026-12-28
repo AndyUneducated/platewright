@@ -11,12 +11,12 @@
   "fidelity": "likeness",
   "era": "2013-2019",
   "serial": {
-    "pattern": "WJ H NNNNX",
-    "sample": "WJ 沪 1235X",
+    "pattern": "WJ H NNNN L",
+    "sample": "WJ 沪 1235 X",
     "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
     "hint": {
-      "en": "WJ + province + 4 digits + letter or digit",
-      "zh": "WJ + 省份简称 + 4 位数字 + 1 位字母或数字"
+      "en": "WJ + province + 4 digits + branch letter",
+      "zh": "WJ + 省份简称 + 4 位数字 + 警种字母"
     },
     "segments": [
       {
@@ -39,27 +39,38 @@
       },
       {
         "layer": "serial",
-        "pattern": "NNNNX",
-        "sample": "1235X",
+        "pattern": "NNNN",
+        "sample": "1235",
         "label": {
           "en": "Number",
           "zh": "号码"
         }
+      },
+      {
+        "layer": "branch",
+        "pattern": "L",
+        "sample": "X",
+        "label": {
+          "en": "Branch letter",
+          "zh": "警种字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
       }
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
     "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",
     "https://news.ifeng.com/c/7qdjGayLt1n",
-    "https://www.autohome.com.cn/ask/24770"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
   ],
-  "notes": "Gidole with a stroke stands in for the letters and digits, condensed Noto Sans SC for the province. This is the 2013 pattern: red WJ, province character, five characters, the last one a letter for the branch. It was replaced in October 2019 (cn-armed-police-2019). Size and spacing are assumed to match civilian plates; no official drawing was found.",
+  "notes": "Plate of the 2013 pattern: red WJ and province, a small badge, four black digits and a red letter for the branch (X fire service); a second photographed plate has a black digit in the last place instead. Two thin red lines run along the upper and the lower edge. It was replaced in October 2019 (cn-armed-police-2019). Layout and proportions are measured from a photograph of a real plate from Beijing, 4 times as wide as it is high. No official drawing was found: 480 x 120 mm assumes characters as large as on the plates of the armed forces. Gidole with a stroke and Noto Sans SC stand in for the lettering; the badge is a simplified original drawing.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 440,
-      "height": 140,
-      "cornerRadius": 10
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 4
     },
     "layers": [
       {
@@ -69,119 +80,165 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 440,
-        "height": 140,
-        "fill": "#FFFFFF"
+        "width": 480,
+        "height": 120,
+        "fill": "#F7F8F8"
       },
       {
-        "id": "border",
+        "id": "stripe-1",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
+        "x": 0,
         "y": 3,
-        "width": 434,
-        "height": 134,
-        "radius": 8.5,
-        "stroke": "#111111",
-        "strokeWidth": 3
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-3",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 111,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-4",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
       },
       {
         "id": "prefix",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 14,
-        "y": 26,
-        "width": 96,
-        "size": 88,
+        "x": 12,
+        "y": 28.5,
+        "width": 92,
+        "size": 67,
         "text": "WJ",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#D0212B",
-        "scaleX": 0.83,
-        "letterSpacing": 2,
+        "scaleX": 0.88,
+        "letterSpacing": 1,
         "stroke": "#D0212B",
-        "strokeWidth": 2
+        "strokeWidth": 5
       },
       {
         "id": "province",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 116.6,
-        "y": 25,
-        "width": 50.8,
-        "size": 90,
+        "x": 107,
+        "y": 26,
+        "width": 50,
+        "size": 72,
         "text": "沪",
-        "font": "barlow-condensed",
+        "font": "noto-sans-sc",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#D0212B",
+        "scaleX": 0.68
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 166,
+        "y": 48,
+        "width": 26,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          26,
+          32
+        ],
+        "markup": "<path d=\"M1 2.500Q7 4 13 1Q19 4 25 2.500V17Q24 26 13 31Q2 26 1 17Z\" fill=\"#1F4A35\" stroke=\"#C9A227\" stroke-width=\"1.6\"/><circle cx=\"13\" cy=\"16\" r=\"6.500\" fill=\"#C9A227\"/><path d=\"M13 11.500L14.200 14.800H17.600L14.900 16.900L15.900 20.200L13 18.200L10.100 20.200L11.100 16.900L8.400 14.800H11.800Z\" fill=\"#C62828\"/><path d=\"M6 6.500H20\" stroke=\"#C9A227\" stroke-width=\"1.8\"/>"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 169,
-        "y": 26,
-        "width": 256,
-        "size": 88,
-        "text": "1235X",
+        "x": 200,
+        "y": 27,
+        "width": 215,
+        "size": 70,
+        "text": "1235",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#111111",
-        "scaleX": 0.8,
-        "letterSpacing": -3,
+        "scaleX": 1.04,
+        "letterSpacing": -3.07,
         "stroke": "#111111",
         "strokeWidth": 2
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 413,
+        "y": 28.5,
+        "width": 55,
+        "size": 67,
+        "text": "X",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 1.11,
+        "letterSpacing": -4.39,
+        "stroke": "#D0212B",
+        "strokeWidth": 5
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
-        "asset": "cn-slot",
+        "asset": "bolt",
         "visible": true,
-        "x": 96,
-        "y": 8.5,
-        "width": 23,
-        "height": 8
+        "x": 69.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
-        "asset": "cn-slot",
+        "asset": "bolt",
         "visible": true,
-        "x": 321,
-        "y": 8.5,
-        "width": 23,
-        "height": 8
-      },
-      {
-        "id": "bolt-3",
-        "role": "bolt",
-        "type": "asset",
-        "asset": "cn-slot",
-        "visible": true,
-        "x": 96,
-        "y": 123.5,
-        "width": 23,
-        "height": 8
-      },
-      {
-        "id": "bolt-4",
-        "role": "bolt",
-        "type": "asset",
-        "asset": "cn-slot",
-        "visible": true,
-        "x": 321,
-        "y": 123.5,
-        "width": 23,
-        "height": 8
+        "x": 392.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11
       }
     ]
   }

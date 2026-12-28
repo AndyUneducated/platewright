@@ -11,51 +11,53 @@
   "fidelity": "likeness",
   "serial": {
     "pattern": "",
-    "sample": "임 광주광역시장 1234",
+    "sample": "임 12345 울산시장",
     "hint": {
-      "en": "임 (temporary), issuing mayor, 4 digits",
-      "zh": "“임”（临时）+ 发证机关 + 4 位数字"
+      "en": "임 (temporary) + number + issuing mayor",
+      "zh": "“임”（临时）+ 号码 + 发证市长"
     },
     "segments": [
       {
         "layer": "category",
-        "pattern": "임",
+        "pattern": "",
         "sample": "임",
         "label": {
-          "en": "Class",
+          "en": "Category",
           "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
         }
       },
       {
         "layer": "office",
         "pattern": "",
-        "sample": "광주광역시장",
+        "sample": "울산시장",
         "label": {
           "en": "Issued by",
           "zh": "发证机关"
-        }
-      },
-      {
-        "layer": "serial",
-        "pattern": "NNNN",
-        "sample": "1234",
-        "label": {
-          "en": "Number",
-          "zh": "号码"
         }
       }
     ]
   },
   "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
     "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
     "https://upload.wikimedia.org/wikipedia/commons/4/4a/Plak-Movaqqat-KOR.png"
   ],
-  "notes": "The only source for the layout is an illustration on Wikimedia Commons of the 520 x 110 mm version: 임, the issuing mayor or governor, a number and two red lines. No regulation or photograph was checked. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "notes": "Temporary plate printed on board: 임 and the number in one row, the issuing mayor at the lower right, two red diagonals behind. Layout, colours and proportions are measured from a straight-on photograph of a real plate from Ulsan and compared with one from Uiwang, which writes the number as 07-1193. The photographed plates are about twice as wide as high; no regulation with the size was found, so the 335 x 170 mm of the old car plate is assumed. An illustration on Wikimedia Commons shows a 520 x 110 mm version as well. Gidole with a stroke and Noto Sans KR stand in for the lettering, which is heavier on some plates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 520,
-      "height": 110,
-      "cornerRadius": 10
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 2
     },
     "layers": [
       {
@@ -65,8 +67,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 110,
+        "width": 335,
+        "height": 170,
         "fill": "#FCFCFB"
       },
       {
@@ -76,100 +78,88 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 110,
+        "width": 335,
+        "height": 170,
         "viewBox": [
           0,
           0,
-          520,
-          110
+          335,
+          170
         ],
-        "markup": "<path d=\"M71 110L282 0M178 110L390 0\" stroke=\"#B3202A\" stroke-width=\"3\" fill=\"none\"/>"
-      },
-      {
-        "id": "border",
-        "role": "border",
-        "type": "rect",
-        "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 104,
-        "radius": 7,
-        "stroke": "#141414",
-        "strokeWidth": 3
+        "markup": "<path d=\"M-10 148.500L302 -8M22 170L352 1.500\" fill=\"none\" stroke=\"#C4202B\" stroke-width=\"2.4\"/>"
       },
       {
         "id": "category",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 53,
-        "y": 11,
-        "width": 50,
-        "size": 50,
+        "x": 9,
+        "y": 43,
+        "width": 58,
+        "size": 56,
         "text": "임",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "scaleX": 0.96
-      },
-      {
-        "id": "office",
-        "role": "serial-2",
-        "type": "text",
-        "visible": true,
-        "x": 39,
-        "y": 71,
-        "width": 176,
-        "size": 26,
-        "text": "광주광역시장",
-        "font": "noto-sans-kr",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#141414"
+        "scaleX": 0.92
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 259,
-        "y": 23.2,
-        "width": 192,
-        "size": 69.6,
-        "text": "1234",
-        "font": "gidole",
+        "text": "12345",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
-        "scaleX": 0.92,
-        "letterSpacing": -2.17,
         "stroke": "#141414",
-        "strokeWidth": 2.4
+        "font": "gidole",
+        "x": 70,
+        "width": 260,
+        "y": 32,
+        "size": 84,
+        "scaleX": 0.76,
+        "letterSpacing": 2.97,
+        "strokeWidth": 4
       },
       {
-        "id": "bolt-1",
-        "role": "bolt",
-        "type": "asset",
-        "asset": "bolt",
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
         "visible": true,
-        "x": 17,
-        "y": 52,
-        "width": 8,
-        "height": 8
+        "x": 168,
+        "y": 133,
+        "width": 150,
+        "size": 24,
+        "text": "울산시장",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3
       },
       {
-        "id": "bolt-2",
+        "id": "hole-1",
         "role": "bolt",
         "type": "asset",
-        "asset": "bolt",
+        "asset": "hole",
         "visible": true,
-        "x": 495,
-        "y": 52,
-        "width": 8,
-        "height": 8
+        "x": 58.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 266.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9
       }
     ]
   }

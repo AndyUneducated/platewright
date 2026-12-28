@@ -12,10 +12,10 @@
   "era": "2016-present",
   "serial": {
     "pattern": "",
-    "sample": "평양 -1234",
+    "sample": "평양 1234",
     "hint": {
-      "en": "Province name (separate) + hyphen + 4 digits",
-      "zh": "地区名（可单独修改）+ 连字符 + 4 位数字"
+      "en": "Province + 4 digits",
+      "zh": "省份 + 4 位数字"
     },
     "segments": [
       {
@@ -29,8 +29,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "-NNNN",
-        "sample": "-1234",
+        "pattern": "NNNN",
+        "sample": "1234",
         "label": {
           "en": "Number",
           "zh": "号码"
@@ -39,16 +39,18 @@
     ]
   },
   "sources": [
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "https://dprk360.com/inside-north-korea/vehicle-registration-plates-of-north-korea/1437/",
+    "https://www.youngpioneertours.com/north-korean-license-plates/",
     "https://koryogroup.com/blog/license-plates-of-dprk",
-    "https://www.youngpioneertours.com/north-korean-license-plates/"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea"
   ],
-  "notes": "North Korea publishes no plate specification and the plates are poorly documented. Yellow with black characters is documented; no photograph of a current province plate was found, so the layout follows the state plate. Province names: 평양, 라선, 평남, 평북, 자강, 황남, 황북, 강원, 함남, 함북, 량강, 남포, 개성. The size and the layout are uncertain: 440 x 100 mm was estimated from the proportions of one photographed plate of the 2016 series, which was not seen again in this check; the older white plate (kp-state-1992) is taller in proportion. Gidole with a stroke and Noto Sans KR stand in for the real characters, and all colours, heights and positions are approximations. Sources disagree on numbers: three digits are said to be common, and English Wikipedia gives up to five with a hyphen. Such plates have been allowed since 2017.",
+  "notes": "Yellow with black characters. Allowed since 2017. North Korea publishes no plate specification. The layout is measured from photographs of plates of this series, with a straight-on photograph of a red plate as the main guide for the grid. The size is not published: 440 x 140 mm fits the photographed proportions (3.1 to 3.2 to 1) and the slot spacing. Gidole with a stroke stands in for the digits, whose curves are flatter than the real ones, and Noto Sans KR, narrowed, for the hangul, which on the plate is drawn with even strokes. The embossed oval stamp of the People's Security ministry is only hinted at. Only one distant, blurred photograph shows a province plate of this class (평양 and four digits, no visible dot); the frame, the lettering and the stamp follow a sharper photograph of the yellow plate with 외 for foreign residents. English Wikipedia writes a hyphen between province and number. Province names: 평양, 라선, 평남, 평북, 자강, 황남, 황북, 강원, 함남, 함북, 량강, 남포, 개성.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 440,
-      "height": 100,
-      "cornerRadius": 7
+      "height": 140,
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -59,98 +61,96 @@
         "x": 0,
         "y": 0,
         "width": 440,
-        "height": 100,
-        "fill": "#F4C531"
+        "height": 140,
+        "fill": "#F3BE22"
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.2,
-        "y": 3.2,
-        "width": 433.6,
-        "height": 93.6,
-        "radius": 5,
-        "stroke": "#161616",
-        "strokeWidth": 2
+        "x": 4.5,
+        "y": 4.5,
+        "width": 431,
+        "height": 131,
+        "radius": 4.5,
+        "stroke": "#17191C",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 177.5,
+        "y": 101,
+        "width": 35,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          35,
+          28
+        ],
+        "markup": "<ellipse cx=\"17.500\" cy=\"14\" rx=\"16.800\" ry=\"13.300\" fill=\"none\" stroke=\"#D9A51C\" stroke-width=\"0.8\"/><path d=\"M11 6.500a2 2 0 1 0 .1 0M15 5.500V12M11 10.500V12H16M19.500 6.500H23V9.500H19.500ZM25.500 5.500V11M20.500 10.500V12H26M9.500 15.500V18.500H14V15.500M9.500 17H14M11.800 18.500V21M8.500 21H15.500M20.500 15.700a2 2 0 1 0 .1 0M24.500 15V19M24.500 17H26M20.500 20V21.500H25.500\" fill=\"none\" stroke=\"#D9A51C\" stroke-width=\"0.8\"/>"
       },
       {
         "id": "province",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 16,
-        "width": 94,
-        "size": 68,
+        "x": 24,
+        "y": 24,
+        "width": 112,
+        "size": 92,
         "text": "평양",
         "font": "noto-sans-kr",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#161616"
+        "fill": "#17191C",
+        "scaleX": 0.5,
+        "letterSpacing": 20
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 112,
-        "y": 17,
-        "width": 314,
-        "size": 66,
-        "text": "-1234",
+        "x": 172,
+        "y": 24.5,
+        "width": 250,
+        "size": 91,
+        "text": "1234",
         "font": "gidole",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#161616",
-        "letterSpacing": 14,
-        "stroke": "#161616",
-        "strokeWidth": 3
+        "fill": "#17191C",
+        "scaleX": 0.73,
+        "letterSpacing": 12.24,
+        "stroke": "#17191C",
+        "strokeWidth": 1
       },
       {
         "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 104.5,
-        "y": 6.0,
-        "width": 7,
-        "height": 7,
-        "asset": "bolt"
+        "x": 99,
+        "y": 4.5,
+        "width": 16,
+        "height": 16
       },
       {
         "id": "bolt-2",
         "role": "bolt",
         "type": "asset",
+        "asset": "bolt",
         "visible": true,
-        "x": 328.5,
-        "y": 6.0,
-        "width": 7,
-        "height": 7,
-        "asset": "bolt"
-      },
-      {
-        "id": "bolt-3",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 104.5,
-        "y": 87.0,
-        "width": 7,
-        "height": 7,
-        "asset": "bolt"
-      },
-      {
-        "id": "bolt-4",
-        "role": "bolt",
-        "type": "asset",
-        "visible": true,
-        "x": 328.5,
-        "y": 87.0,
-        "width": 7,
-        "height": 7,
-        "asset": "bolt"
+        "x": 323,
+        "y": 4.5,
+        "width": 16,
+        "height": 16
       }
     ]
   }

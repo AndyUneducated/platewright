@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kp-military-stencil",
+  "names": {
+    "en": "North Korea · Military, stencilled series",
+    "zh": "朝鲜 · 军车（镂空字体旧式）"
+  },
+  "country": "KP",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN-NNNN",
+    "sample": "1234-5678",
+    "hint": {
+      "en": "4 digits, hyphen, 4 digits; no province",
+      "zh": "4 位数字 - 4 位数字，不写省份"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_NKOR.html",
+    "https://www.youngpioneertours.com/north-korean-license-plates/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_North_Korea",
+    "https://upload.wikimedia.org/wikipedia/commons/0/05/License_plate_North_Korea_Military.jpg"
+  ],
+  "notes": "Older military plate, dated to the 2000s by a collector page; when it was issued exactly is not documented. North Korea publishes no plate specification. The layout is measured from a straight-on photograph of a real plate: stencilled digits, a broad light frame, two holes at the top and a round and an oval stamp above and below the hyphen. The size is unknown; 440 mm is assumed for the width, the height follows the photographed proportions. The signs in the stamps are only hinted at. Gidole with a stroke stands in for the stencil digits, whose gaps are left out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 135,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 135,
+        "fill": "#C9D2DE"
+      },
+      {
+        "id": "field",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 9.4,
+        "y": 9.4,
+        "width": 421.2,
+        "height": 116.2,
+        "fill": "#14161C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 26,
+        "width": 404,
+        "size": 83,
+        "text": "1234-5678",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9D2DE",
+        "scaleX": 0.8,
+        "letterSpacing": -4.46,
+        "stroke": "#C9D2DE",
+        "strokeWidth": 1
+      },
+      {
+        "id": "stamp-top",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 202,
+        "y": 18,
+        "width": 28,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"14.500\" fill=\"none\" stroke=\"#C9D2DE\" stroke-width=\"1.6\"/><path d=\"M9 9.500H16M9 15H16M10.500 9.500V15M14.500 9.500V15M19 8.500V17M19 11H22M19 14H22M9 19H16V22.500H9ZM19 18.500V24M19 21H22\" fill=\"none\" stroke=\"#C9D2DE\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "stamp-bottom",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 194.5,
+        "y": 96,
+        "width": 40,
+        "height": 30.5,
+        "viewBox": [
+          0,
+          0,
+          42,
+          32
+        ],
+        "markup": "<ellipse cx=\"21\" cy=\"16\" rx=\"20\" ry=\"15\" fill=\"none\" stroke=\"#C9D2DE\" stroke-width=\"1.6\"/><path d=\"M4 16H16M26 16H38M10 7.500H14V13M18 8.500H23V11H18V13.500H23M27 7.500H31V13M14 19.500H19V22H14V25H19M24 19V26M24 22.500H27M29.500 19.500V25H33.500\" fill=\"none\" stroke=\"#C9D2DE\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 101,
+        "y": 10,
+        "width": 16,
+        "height": 16
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 329,
+        "y": 10,
+        "width": 16,
+        "height": 16
+      }
+    ]
+  }
+}
