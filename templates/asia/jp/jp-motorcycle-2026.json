@@ -1,0 +1,253 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-motorcycle-2026",
+  "names": {
+    "en": "Japan · Motorcycle over 250 cc (2026)",
+    "zh": "日本 · 小型二轮（250 cc 以上，2026 年式）"
+  },
+  "country": "JP",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "serial": {
+    "pattern": "",
+    "sample": "品川 C1 あ 12￼34",
+    "hint": {
+      "en": "4 digits; with fewer, leading zeros become dots: ・・12",
+      "zh": "4 位数字；不足 4 位时以圆点补位：・・12"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "品川",
+        "label": {
+          "en": "Office",
+          "zh": "运输支局"
+        }
+      },
+      {
+        "layer": "class-letter",
+        "pattern": "L",
+        "sample": "C",
+        "label": {
+          "en": "Class letter",
+          "zh": "分类字母"
+        },
+        "letters": "CDFGJLNPQRVWX"
+      },
+      {
+        "layer": "class-digit",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Class digit",
+          "zh": "分类数字"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "L",
+        "sample": "あ",
+        "label": {
+          "en": "Kana",
+          "zh": "假名"
+        },
+        "letters": "あいうえかきくけこさすせそたちつてとなにぬねのはひふほまみむめもやらるを"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NN",
+        "sample": "12￼34",
+        "label": {
+          "en": "Serial number",
+          "zh": "一连番号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://laws.e-gov.go.jp/api/2/attachment/326M50000800074_20261020_508M60000800080?src=./pict/2FH00000087917.pdf",
+    "https://laws.e-gov.go.jp/api/2/law_data/326M50000800074",
+    "https://car.watch.impress.co.jp/docs/news/2149369.html",
+    "https://bestcarweb.jp/bc-news/1659539",
+    "https://www.mlit.go.jp/jidosha/content/001735181.pdf"
+  ],
+  "notes": "The plate issued since 19 October 2026 (Ministry ordinance 76 of 2026), with a Roman letter and a digit between the office and the kana. Size (230 x 125 mm), frame (8 mm), office characters and kana (30 x 25 mm), class letter and digit (30 x 16 mm), digits (60 x 35 mm, strokes 10 mm), the dash (15 x 10 mm), the gaps between the digits, the hole positions and the colours are stated in form 13 of the enforcement regulation of the Road Transport Vehicle Act. The form gives no dimension for the positions along the upper row; they are measured from its drawing, which is to scale, and agree within 1.5 mm with a photograph of the plate 品川 R8 あ 10-19. The class letters C, D, F, G, J, L, N, P, Q, R, V, W and X are as listed by Best Car; the regulation only says one Roman letter, and a ministry report of 2024 counts the same number, 13. The kana are those of table 3 of the regulation for private vehicles. The inspection sticker is a simplified optional hidden part. With three digits or fewer, dots take the place of the missing digits and the dash is left out. M PLUS Rounded 1c, narrowed, stands in for the drawn characters, which are thinner in the upper row.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 125,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 125,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 222,
+        "height": 117,
+        "radius": 2,
+        "stroke": "#0B5D3B",
+        "strokeWidth": 8
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 59.4,
+        "y": 13,
+        "width": 71,
+        "size": 30,
+        "text": "品川",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 5,
+        "scaleX": 0.9
+      },
+      {
+        "id": "class-letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 130.5,
+        "y": 13,
+        "width": 17,
+        "size": 30,
+        "text": "C",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.86
+      },
+      {
+        "id": "class-digit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 150.3,
+        "y": 13,
+        "width": 17,
+        "size": 30,
+        "text": "1",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.86
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 181.5,
+        "y": 13,
+        "width": 32,
+        "size": 30,
+        "text": "あ",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.93
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 53,
+        "width": 206,
+        "size": 60,
+        "text": "12￼34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.738,
+        "letterSpacing": 6.9,
+        "inline": {
+          "asset": "dash",
+          "width": 15,
+          "height": 10,
+          "colors": {
+            "fill": "#0B5D3B"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 49.5,
+        "y": 14.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 169.5,
+        "y": 14.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": false,
+        "x": 14,
+        "y": 13,
+        "width": 28,
+        "height": 28,
+        "radius": 1.5,
+        "fill": "#8FC1E8",
+        "stroke": "#4C86B5",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "sticker-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": false,
+        "x": 16,
+        "y": 21,
+        "width": 24,
+        "size": 14,
+        "text": "10",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1A"
+      }
+    ]
+  },
+  "era": "October 2026-present"
+}
