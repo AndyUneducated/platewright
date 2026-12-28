@@ -1,0 +1,162 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-diplomatic",
+  "names": {
+    "en": "Australia, diplomatic",
+    "zh": "澳大利亚，外交车辆"
+  },
+  "country": "AU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\D\\C NNNN",
+    "sample": "DC 4826",
+    "hint": {
+      "en": "DC + 4 or 5 digits, the first two or three for the country",
+      "zh": "DC + 4 或 5 位数字，前两三位代表国家"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_vehicle_in_Canberra,_Australia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Diplomatic_vehicle_plate_Canberra.jpg"
+  ],
+  "notes": "Issued in Canberra by the Australian Capital Territory for the diplomatic corps. Compared with two photographs, one of a car with DC 6263 seen at an angle and one blurred, straight-on picture of an older plate (D.C 8901), from which the layout and the powder blue are taken; positions are therefore approximate. Neither shows any legend; according to Wikipedia newer plates have ACT at the top centre, which is included as a hidden part because no picture of it was found. DX plates for other embassy staff are described with the same colours and format. The size is that of the ordinary Australian plate and fits the proportions of the straight-on picture. Barlow Condensed stands in for the standard dies.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#3E9BD8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 365.2,
+        "height": 127.2,
+        "radius": 8,
+        "stroke": "#2C7DB4",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 27,
+        "width": 328,
+        "size": 80,
+        "text": "DC 4826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14181C",
+        "letterSpacing": 6,
+        "wordSpacing": 18
+      },
+      {
+        "id": "legend-act",
+        "role": "legend-top",
+        "type": "text",
+        "visible": false,
+        "x": 160,
+        "y": 9.5,
+        "width": 52,
+        "size": 11,
+        "text": "ACT",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14181C",
+        "letterSpacing": 9,
+        "stroke": "#14181C",
+        "strokeWidth": 1,
+        "name": "ACT (newer plates)"
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -16,37 +16,22 @@
     "hint": {
       "en": "1 letter + 1 digit + 3 letters",
       "zh": "1 位字母 + 1 位数字 + 3 位字母"
-    },
-    "segments": [
-      {
-        "layer": "serial",
-        "pattern": "LN",
-        "sample": "B4",
-        "label": {
-          "en": "First row",
-          "zh": "第一行"
-        }
-      },
-      {
-        "layer": "second-row",
-        "pattern": "LLL",
-        "sample": "KTR",
-        "label": {
-          "en": "Second row",
-          "zh": "第二行"
-        }
-      }
-    ]
+    }
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Zealand",
-    "http://www.worldlicenseplates.com/world/PA_NZEA.html"
+    "http://www.worldlicenseplates.com/world/PA_NZEA.html",
+    "https://olavsplates.com/new_zealand.html",
+    "https://commons.wikimedia.org/wiki/File:B8ASG_-_New_Zealand_motorcycle_in_Liechtenstein.jpg",
+    "https://www.autographics.co.nz/?p=946",
+    "https://www.fyi.org.nz/request/21515-square-motorcycle-number-plates"
   ],
-  "notes": "The two-row plate for motorcycles and tractors. The size is estimated from photographs, because the sources give none, and so is the character height. The row break after the second character follows the photographed older plates. Share Tech Mono with a stroke stands in for the plate letters. The red licence label is simplified.",
+  "notes": "The ordinary motorcycle plate, with all five characters in one row. Compared with photographs of two plates of this series (C1HYG and B8ASG), from which the heights, positions and colours are taken. The size of 260 x 100 mm is stated by a New Zealand maker of plate frames and fits the photographs. The transport agency also has a square two-row version made to order. Share Tech Mono with a stroke stands in for the plate letters.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 150,
-      "height": 167,
+      "width": 260,
+      "height": 100,
       "cornerRadius": 9
     },
     "layers": [
@@ -57,8 +42,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 150,
-        "height": 167,
+        "width": 260,
+        "height": 100,
         "fill": "#F6F7F6"
       },
       {
@@ -66,10 +51,10 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.4,
-        "y": 2.4,
-        "width": 145.2,
-        "height": 162.2,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 254.8,
+        "height": 94.8,
         "radius": 7,
         "stroke": "#141414",
         "strokeWidth": 3
@@ -79,97 +64,49 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 13,
-        "y": 16,
-        "width": 100,
-        "size": 60,
-        "text": "B4",
+        "x": 12,
+        "y": 20.5,
+        "width": 236,
+        "size": 61.5,
+        "text": "B4KTR",
         "font": "share-tech-mono",
         "align": "middle",
         "fit": "squeeze",
         "fill": "#141414",
         "letterSpacing": 3,
+        "scaleX": 1.12,
         "stroke": "#141414",
-        "strokeWidth": 3
+        "strokeWidth": 5
       },
       {
-        "id": "second-row",
-        "role": "serial-2",
-        "type": "text",
-        "visible": true,
-        "x": 10,
-        "y": 91,
-        "width": 130,
-        "size": 60,
-        "text": "KTR",
-        "font": "share-tech-mono",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#141414",
-        "letterSpacing": 2,
-        "stroke": "#141414",
-        "strokeWidth": 3
-      },
-      {
-        "id": "licence-label",
-        "role": "sticker",
-        "type": "rect",
-        "visible": true,
-        "x": 117,
-        "y": 18,
-        "width": 24,
-        "height": 42,
-        "fill": "#C8313A",
-        "radius": 1.5
-      },
-      {
-        "id": "licence-month",
-        "role": "sticker",
-        "type": "text",
-        "visible": true,
-        "x": 119,
-        "y": 22,
-        "width": 20,
-        "size": 8,
-        "text": "M",
-        "font": "barlow-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF"
-      },
-      {
-        "id": "licence-year",
-        "role": "sticker",
-        "type": "text",
-        "visible": true,
-        "x": 119,
-        "y": 36,
-        "width": 20,
-        "size": 18,
-        "text": "27",
-        "font": "barlow-condensed",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#FFFFFF"
-      },
-      {
-        "id": "hole-1",
+        "id": "bolt-1",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 7.5,
-        "y": 81.0,
-        "width": 5,
-        "height": 5,
-        "asset": "hole"
+        "x": 55,
+        "y": 8,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 197,
+        "y": 8,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
       },
       {
         "id": "hole-2",
         "role": "bolt",
         "type": "asset",
         "visible": true,
-        "x": 137.5,
-        "y": 81.0,
+        "x": 245.5,
+        "y": 10,
         "width": 5,
         "height": 5,
         "asset": "hole"
