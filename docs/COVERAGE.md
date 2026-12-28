@@ -20,10 +20,10 @@ Real templates only, without blank and fictional ones. *Verified*: every propert
 
 | Tier | Real templates | Verified | Faithful |
 |---|---|---|---|
-| Tier 1 | 438 | 433 (98%) | 246 (56%) |
+| Tier 1 | 438 | 433 (98%) | 255 (58%) |
 | Tier 2 | 554 | 549 (99%) | 203 (36%) |
 | Tier 3 | 286 | 281 (98%) | 76 (26%) |
-| All | 1278 | 1263 (98%) | 525 (41%) |
+| All | 1278 | 1263 (98%) | 534 (41%) |
 
 ## Tier 1
 
