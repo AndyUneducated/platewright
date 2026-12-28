@@ -1,0 +1,199 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-embassy-1992",
+  "names": {
+    "en": "China · Embassy (1992 series, red 使)",
+    "zh": "中国 · 使馆汽车（1992 年式，红色“使”）"
+  },
+  "country": "CN",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "1992-2017",
+  "serial": {
+    "pattern": "使 NNN NNN",
+    "sample": "使 014 578",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "使 + 3-digit mission code + 3 digits",
+      "zh": "使 + 3 位使馆编号 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "suffix",
+        "pattern": "使",
+        "sample": "使",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "country",
+        "pattern": "NNN",
+        "sample": "014",
+        "label": {
+          "en": "Mission",
+          "zh": "使馆编号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "578",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf",
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "Size, character sizes and pitch, border and holes follow the dimensioned drawing in section 3.3 of GA 36-92, the colours its table 1. The red 使 stands in front; since 2017 it is white and stands at the end (cn-embassy). A photographed plate of mission 183 agrees with the drawing. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character sizes, and Noto Sans SC stand in for it. Colour shades are approximated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 134,
+        "radius": 8.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.58,
+        "y": 25,
+        "width": 54.85,
+        "size": 90,
+        "text": "使",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B"
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 65.5,
+        "y": 26,
+        "width": 173,
+        "size": 88,
+        "text": "014",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 243.5,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 258.5,
+        "y": 26,
+        "width": 173,
+        "size": 88,
+        "text": "578",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

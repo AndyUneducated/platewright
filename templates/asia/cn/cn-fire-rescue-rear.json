@@ -1,0 +1,224 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-fire-rescue-rear",
+  "names": {
+    "en": "China · Fire and rescue, rear",
+    "zh": "中国 · 消防救援汽车后号牌"
+  },
+  "country": "CN",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "2018-present",
+  "serial": {
+    "pattern": "H L NNNN 应急",
+    "sample": "苏 X 2346 应急",
+    "letters": "XS",
+    "hint": {
+      "en": "Province + team letter (X fire, S forest fire) + 4 digits + 应急",
+      "zh": "省份简称 + 队伍代号（X 消防救援、S 森林消防）+ 4 位序号 + 应急"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "苏",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "team",
+        "pattern": "L",
+        "sample": "X",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2346",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "emergency",
+        "pattern": "应急",
+        "sample": "应急",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://news.mydrivers.com/1/607/607085.htm",
+    "https://img1.mydrivers.com/img/20181212/beaa0eeb-7c55-45f6-ad31-8b0817e5585b.jpg",
+    "https://img1.mydrivers.com/img/20181212/2e4196bc-94ac-47dd-8a65-575ad012d03f.jpg"
+  ],
+  "notes": "Rear plate of the national fire and rescue service: the team letter is black, on the front plate (cn-fire-rescue) red. Cars and fire engines carry the same size. Size, character height (90 mm), widths, gaps, the 14 mm dot, border and bolt slots follow the dimensioned drawing published with the notice of December 2018. Team letter: X fire and rescue, S forest fire service. Gidole, narrowed and with a stroke, stands in for the letters and digits, whose real 2 and 3 are more angular; condensed Noto Sans SC stands in for the Chinese characters.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 472,
+        "height": 132,
+        "radius": 6,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.6,
+        "y": 25,
+        "width": 50.8,
+        "size": 90,
+        "text": "苏",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 69,
+        "y": 63,
+        "width": 14,
+        "height": 14,
+        "fill": "#111111"
+      },
+      {
+        "id": "team",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 87.5,
+        "y": 26,
+        "width": 51,
+        "size": 88,
+        "text": "X",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.79,
+        "letterSpacing": 0.59,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 142.5,
+        "y": 26,
+        "width": 216,
+        "size": 88,
+        "text": "2346",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.79,
+        "letterSpacing": 0.59,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "emergency",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 364.25,
+        "y": 25,
+        "width": 102.5,
+        "size": 90,
+        "text": "应急",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "letterSpacing": 1.9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 116,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 341,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 116,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 341,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

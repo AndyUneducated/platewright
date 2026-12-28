@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-tractor-1992",
+  "names": {
+    "en": "China · Tractor (1992 series, yellow)",
+    "zh": "中国 · 拖拉机（1992 年式黄牌）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1992-1999",
+  "serial": {
+    "pattern": "天津 NN NNNNN",
+    "sample": "天津 01 00286",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province in full + 2-digit code + 5 digits",
+      "zh": "省份全称 + 2 位代码 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "天津",
+        "sample": "天津",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Office code",
+          "zh": "发证机关代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "00286",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf",
+    "https://www.chinesestandard.net/PDF/English.amp.aspx/NY345-1999"
+  ],
+  "notes": "Size, character sizes and pitch and holes follow the dimensioned drawing in section 3.14 of GA 36-92. Table 1 gives yellow with black characters and, unlike for the other classes, names no border, so the line of the drawing is shown as a pressed rim in the plate colour. The last year is that of the separate standard for farm machinery plates, NY 345-1999, and was not confirmed otherwise. No photograph of a real plate was found. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character sizes, and Noto Sans SC stand in for it. Colour shades are approximated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#F5B81C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 159,
+        "radius": 8.5,
+        "stroke": "#D79E10",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 10,
+        "width": 118,
+        "size": 45,
+        "text": "天津",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.042,
+        "letterSpacing": 10.125
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 179,
+        "y": 11,
+        "width": 86,
+        "size": 43,
+        "text": "01",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.106,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 4.92
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6.5,
+        "y": 66,
+        "width": 287,
+        "size": 88,
+        "text": "00286",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 11,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 266,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

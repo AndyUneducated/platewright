@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-police-motorcycle-1986",
+  "names": {
+    "en": "China · Police motorcycle (1986 series, GA)",
+    "zh": "中国 · 公安摩托车（1986 年式，GA）"
+  },
+  "country": "CN",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1986-1994",
+  "serial": {
+    "pattern": "GA NN NNNNN",
+    "sample": "GA 34 17026",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "GA + 2-digit code + 5 digits",
+      "zh": "GA + 2 位代码 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "GA",
+        "sample": "GA",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "34",
+        "label": {
+          "en": "Office code",
+          "zh": "发证机关代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "17026",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "White plate with red GA (gong an, public security), a black code and a black number. Layout, colours and proportions follow the photographed plate GA34 17021 on a collector page, which dates the series to 1987. No published size was found: 220 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 124,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 124,
+        "fill": "#F0F4EE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 214,
+        "height": 118,
+        "radius": 5,
+        "stroke": "#D9DED7",
+        "strokeWidth": 1
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 45,
+        "y": 13,
+        "width": 76,
+        "size": 28,
+        "text": "GA",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.637,
+        "stroke": "#C9242C",
+        "strokeWidth": 2,
+        "letterSpacing": 1.244
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 13,
+        "width": 50,
+        "size": 28,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.97,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 2.812
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 53,
+        "width": 202,
+        "size": 58,
+        "text": "17026",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 2.92
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 13,
+        "y": 9,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 184,
+        "y": 9,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-foreign-motorcycle-1992",
+  "names": {
+    "en": "China · Foreign-owned motorcycle (1992 series, black)",
+    "zh": "中国 · 外籍摩托车（1992 年式黑牌）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1992-2007",
+  "serial": {
+    "pattern": "H L XNNNN",
+    "sample": "京 A A0062",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 5 characters",
+      "zh": "省份简称 + 发牌机关字母 + 5 位"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "A0062",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf"
+  ],
+  "notes": "Size, character sizes and pitch, border and holes follow the dimensioned drawing in section 3.12 of GA 36-92, the colours its table 1. For motorcycles of foreigners, foreign companies and joint ventures, like the car plate cn-foreign-1992. This is the rear plate; the front plate, 220 x 95 mm, repeated the number only. No photograph of a real plate was found. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character sizes, and Noto Sans SC stand in for it. Colour shades are approximated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 7,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 41.96,
+        "y": 10,
+        "width": 56.08,
+        "size": 50,
+        "text": "京",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.042
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 119,
+        "y": 11,
+        "width": 62,
+        "size": 48,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.698,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 71,
+        "width": 202,
+        "size": 58,
+        "text": "A0062",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.82,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 2.92
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 21.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 191.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

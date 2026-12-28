@@ -1,0 +1,202 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-1987",
+  "names": {
+    "en": "China · Armed police (1987 series)",
+    "zh": "中国 · 武警汽车（1987 年式）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1987-1995",
+  "serial": {
+    "pattern": "WJ NN L NNNN",
+    "sample": "WJ 07 B 3825",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "WJ + 2-digit region code + letter + 4 digits",
+      "zh": "WJ + 2 位地区代码 + 字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "07",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3825",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "White plate without a printed border: dark red WJ and letter, black region code and number. Layout, colours, proportions and the years follow a collector page with a photograph of plate WJ07B3831, the only source found. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#F1F4EF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 432,
+        "height": 132,
+        "radius": 6,
+        "stroke": "#DADFD9",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 29,
+        "width": 90,
+        "size": 82,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3242A",
+        "scaleX": 0.658,
+        "letterSpacing": 4.51,
+        "stroke": "#A3242A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 101.5,
+        "y": 29,
+        "width": 94,
+        "size": 82,
+        "text": "07",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.725,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": -0.35
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 195,
+        "y": 29.5,
+        "width": 50,
+        "size": 81,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3242A",
+        "scaleX": 0.734,
+        "stroke": "#A3242A",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 240.5,
+        "y": 29,
+        "width": 194,
+        "size": 82,
+        "text": "3825",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.725,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 1.65
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 64,
+        "y": 7,
+        "width": 42,
+        "height": 9,
+        "radius": 4.5,
+        "fill": "#3A3D42",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 333,
+        "y": 7,
+        "width": 42,
+        "height": 9,
+        "radius": 4.5,
+        "fill": "#3A3D42",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

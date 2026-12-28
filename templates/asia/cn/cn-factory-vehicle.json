@@ -1,0 +1,250 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-factory-vehicle",
+  "names": {
+    "en": "China · Vehicle inside factories and parks (厂内)",
+    "zh": "中国 · 场（厂）内专用机动车辆"
+  },
+  "country": "CN",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "厂 内 H L XNNNN",
+    "sample": "厂 内 京 B 05392",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "厂内 + province + city letter + 5 characters",
+      "zh": "厂内 + 省份简称 + 市区代号 + 5 位"
+    },
+    "segments": [
+      {
+        "layer": "klass",
+        "pattern": "厂",
+        "sample": "厂",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "klass-2",
+        "pattern": "内",
+        "sample": "内",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "05392",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      }
+    ]
+  },
+  "sources": [
+    "https://m.cqn.com.cn/zj/att/2025-03/31/18e43789-8377-4c43-9393-20559bac467d.doc",
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Green plate with a yellow 厂内 for fork-lift trucks and sightseeing vehicles that stay inside factories, parks and scenic areas. Size (440 x 140 mm), border, characters (80 x 35 mm, the two small ones 35 x 35 mm), gaps, dot and slots follow the text and figure H of annex H in a revision draft of TSG 08 published in 2025; the 2017 edition in force was not found, and the draft writes 场内 where plates in use have 厂内. Photographed plates have taller characters and a yellow office letter, and some are blue. In the standard the lettering is Fangzheng Cu Yuan and Arial; Gidole with a stroke and Noto Sans SC stand in for them. Colour shades are converted from the CMYK values of the draft.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#2A9C80"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.75,
+        "y": 3.75,
+        "width": 432.5,
+        "height": 132.5,
+        "radius": 7.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "klass",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22.27,
+        "y": 30,
+        "width": 40.46,
+        "size": 35,
+        "text": "厂",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6E11E",
+        "scaleX": 1.042
+      },
+      {
+        "id": "klass-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22.27,
+        "y": 75,
+        "width": 40.46,
+        "size": 35,
+        "text": "内",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6E11E",
+        "scaleX": 1.042
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71.72,
+        "y": 30,
+        "width": 43.55,
+        "size": 80,
+        "text": "京",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.875
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 31,
+        "width": 49,
+        "size": 78,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.718,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 170,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 185,
+        "y": 31,
+        "width": 237,
+        "size": 78,
+        "text": "05392",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.718,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 3.299
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 10,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 326,
+        "y": 10,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 122,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 326,
+        "y": 122,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

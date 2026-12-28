@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-cross-border-1986",
+  "names": {
+    "en": "China · Cross-border vehicle (1986 series, red on black)",
+    "zh": "中国 · 入出境汽车（1986 年式黑底红字）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1986-1994",
+  "serial": {
+    "pattern": "广东 NN NNNNN",
+    "sample": "广东 03 04162",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province in full + 2-digit code + 5 digits",
+      "zh": "省份全称 + 2 位代码 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "广东",
+        "sample": "广东",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "03",
+        "label": {
+          "en": "Office code",
+          "zh": "发证机关代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "04162",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Black plate with orange-red characters for vehicles that crossed the border between Guangdong and Hong Kong or Macao, according to the collector page with the photograph, the only source found. It is laid out like the other plates of the 1986 series, whose assumed size of 300 x 165 mm is used (cn-small-1986). Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#1C0E0C"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 55,
+        "y": 12,
+        "width": 112,
+        "size": 44,
+        "text": "广东",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0532E",
+        "scaleX": 1.042,
+        "letterSpacing": 8.167
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 168.5,
+        "y": 13,
+        "width": 80,
+        "size": 42,
+        "text": "03",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0532E",
+        "scaleX": 1.213,
+        "stroke": "#E0532E",
+        "strokeWidth": 2,
+        "letterSpacing": -0.728
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 66.5,
+        "width": 287,
+        "size": 87,
+        "text": "04162",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E0532E",
+        "scaleX": 0.82,
+        "stroke": "#E0532E",
+        "strokeWidth": 3,
+        "letterSpacing": 1.38
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 16,
+        "y": 17,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 261,
+        "y": 17,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

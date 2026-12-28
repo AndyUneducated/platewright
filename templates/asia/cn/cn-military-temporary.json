@@ -1,0 +1,145 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-temporary",
+  "names": {
+    "en": "China · Military, temporary (RW)",
+    "zh": "中国 · 军用临时号牌（RW）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "R W NNNNN",
+    "sample": "R W 00011",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "RW + 5 digits",
+      "zh": "RW + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "R",
+        "sample": "R",
+        "label": {
+          "en": "Branch",
+          "zh": "军种"
+        }
+      },
+      {
+        "layer": "letter-2",
+        "pattern": "W",
+        "sample": "W",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "00011",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX"
+  ],
+  "notes": "Plate RW 00011, which a collector page calls the temporary plate of the 2013 series; the news report also names temporary plates among the classes of the 2012 pattern, without a picture. Colours and layout follow the photograph: a flat white plate, dark red RW and separator, black number. No published size was found: 440 mm is assumed for the width, and the proportions of the photograph (3.7 to 1) give the height. Gidole with a stroke stands in for the characters.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 26.5,
+        "width": 55,
+        "size": 67,
+        "text": "R",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8E1B22",
+        "scaleX": 1.09,
+        "letterSpacing": -5.72,
+        "stroke": "#8E1B22",
+        "strokeWidth": 5
+      },
+      {
+        "id": "letter-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 67,
+        "y": 26.5,
+        "width": 62,
+        "size": 67,
+        "text": "W",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8E1B22",
+        "scaleX": 1.09,
+        "letterSpacing": -5.72,
+        "stroke": "#8E1B22",
+        "strokeWidth": 5
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 132,
+        "y": 54,
+        "width": 13,
+        "height": 13,
+        "fill": "#8E1B22"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 153,
+        "y": 25,
+        "width": 271,
+        "size": 70,
+        "text": "00011",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.09,
+        "letterSpacing": -5.72,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

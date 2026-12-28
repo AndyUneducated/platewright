@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-exam",
+  "names": {
+    "en": "China · Military driving examination vehicle",
+    "zh": "中国 · 军队驾驶考试车"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2000s",
+  "serial": {
+    "pattern": "考试车 NNN",
+    "sample": "考试车 005",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "考试车 + 3 digits",
+      "zh": "考试车 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "klass",
+        "pattern": "考试车",
+        "sample": "考试车",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "005",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Plate of an examination vehicle, which a collector page files under the army and dates to the 2000s. Colours, layout and proportions follow the photograph: bright red characters, a dark red number and border, a black dot. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 132,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 132,
+        "fill": "#EEF1F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 436,
+        "height": 128,
+        "radius": 7,
+        "stroke": "#8E1B22",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "klass",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 0.5,
+        "y": 23,
+        "width": 217,
+        "size": 86,
+        "text": "考试车",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.116,
+        "letterSpacing": 18.76
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 222,
+        "y": 61,
+        "width": 10,
+        "height": 10,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 228,
+        "y": 24.5,
+        "width": 200,
+        "size": 83,
+        "text": "005",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8E1B22",
+        "scaleX": 0.839,
+        "stroke": "#8E1B22",
+        "strokeWidth": 3,
+        "letterSpacing": 11.705
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 88,
+        "y": 6,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 312,
+        "y": 6,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 88,
+        "y": 118,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 312,
+        "y": 118,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

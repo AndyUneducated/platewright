@@ -1,0 +1,302 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-temporary-entry-cross-area",
+  "names": {
+    "en": "China · Temporary entry of foreign cars, travel across areas (brown)",
+    "zh": "中国 · 临时入境汽车（跨区域行驶）"
+  },
+  "country": "CN",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "H L NNNNN",
+    "sample": "京 A 00001",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 5 digits",
+      "zh": "省份简称 + 发牌机关字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "00001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf"
+  ],
+  "notes": "Laminated paper plate for foreign cars that enter China for a limited time. The size (220 x 140 mm) and the wording come from GA 36-2018 (table 1 and figure 15), the colours from figure B.23. The standard gives only the outer dimensions: character sizes and positions are measured from the figure. The black frame is that of table 1; figure B.23 leaves it out. The lower band names the route: from, via, to. The fine lines in the bands are left out; the coin pattern and the bronze chariot are simplified original drawings. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "pattern",
+        "role": "art",
+        "type": "asset",
+        "asset": "cn-temporary-pattern",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "colors": {
+          "ink": "#DDBFB1",
+          "paper": "#FFFFFF"
+        }
+      },
+      {
+        "id": "carriage",
+        "role": "art",
+        "type": "asset",
+        "asset": "cn-bronze-chariot",
+        "visible": true,
+        "x": 31,
+        "y": 51,
+        "width": 167,
+        "height": 43,
+        "colors": {
+          "ink": "#C79A86",
+          "paper": "#FFFFFF"
+        }
+      },
+      {
+        "id": "band-top",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 21,
+        "fill": "#CDA98F"
+      },
+      {
+        "id": "band-bottom",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 117,
+        "width": 220,
+        "height": 23,
+        "fill": "#CDA98F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 215,
+        "height": 135,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "valid-year",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 8,
+        "width": 12,
+        "size": 8.5,
+        "text": "年",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "valid-month",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 8,
+        "width": 12,
+        "size": 8.5,
+        "text": "月",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "valid-until",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 154,
+        "y": 8,
+        "width": 44,
+        "size": 8.5,
+        "text": "日前有效",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "entry",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 37,
+        "y": 28,
+        "width": 150,
+        "size": 25.5,
+        "text": "临时入境",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "letterSpacing": 11
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 62.3,
+        "width": 26,
+        "size": 48.2,
+        "text": "京",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.9
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 63,
+        "width": 28,
+        "size": 46.8,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 63,
+        "width": 147,
+        "size": 46.8,
+        "text": "00001",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.8,
+        "letterSpacing": 0.1,
+        "stroke": "#111111",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "route-1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 3,
+        "y": 122.5,
+        "width": 28,
+        "size": 8.5,
+        "text": "自",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "route-2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 122.5,
+        "width": 28,
+        "size": 8.5,
+        "text": "途经",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "route-3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 144,
+        "y": 122.5,
+        "width": 28,
+        "size": 8.5,
+        "text": "至",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

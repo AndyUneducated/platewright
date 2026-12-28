@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-1984",
+  "names": {
+    "en": "China · Military (1984 pattern)",
+    "zh": "中国 · 军用汽车（1984 式）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1984-1992",
+  "serial": {
+    "pattern": "午 L NNNNN",
+    "sample": "午 J 60752",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Branch character + letter + 5 digits",
+      "zh": "地支字头 + 字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "午",
+        "sample": "午",
+        "label": {
+          "en": "Branch",
+          "zh": "军种或军区"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "J",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "60752",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX"
+  ],
+  "notes": "White plate with a red branch character and letter, a black dot and a black number; 午 stood for the air force. Layout, colours and proportions follow the photographed plates 午J 60737 and 午E 62757. The dating is uncertain: the collector page calls the series that of 1963, a news report describes a prefix, a prefix number and a serial for the pattern of August 1984 to December 1992, which fits these plates. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 144,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 144,
+        "fill": "#F4F5F3"
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 6.01,
+        "y": 30,
+        "width": 55.98,
+        "size": 92,
+        "text": "午",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C"
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 59.5,
+        "y": 31,
+        "width": 59,
+        "size": 94,
+        "text": "J",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 0.795,
+        "stroke": "#C9242C",
+        "strokeWidth": 2
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 124.5,
+        "y": 67.5,
+        "width": 13,
+        "height": 13,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140.5,
+        "y": 31,
+        "width": 297,
+        "size": 94,
+        "text": "60752",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.831,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": -1.917
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 101,
+        "y": 7,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 331,
+        "y": 7,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

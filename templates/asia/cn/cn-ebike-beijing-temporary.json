@@ -1,0 +1,154 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-ebike-beijing-temporary",
+  "names": {
+    "en": "China · Beijing electric bicycle, temporary mark (2018)",
+    "zh": "中国 · 北京电动自行车临时标识（橙牌）"
+  },
+  "country": "CN",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2018-2021",
+  "serial": {
+    "pattern": "京 临 NNNNNNN",
+    "sample": "京 临 0090046",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "京临 + 7 digits",
+      "zh": "京临 + 7 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "京",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "klass",
+        "pattern": "临",
+        "sample": "临",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNNN",
+        "sample": "0090046",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.bjnews.com.cn/detail/154104135414789.html",
+    "https://media.bjnews.com.cn/image/2018/11/01/4722012545072832996.jpeg"
+  ],
+  "notes": "Orange plate for electric bicycles that did not meet the national standard, handed out in Beijing from 1 November 2018 for a transition of three years. Layout, colours and proportions follow a press photograph of plate 0090029, taken almost straight on. No published size was found: 200 mm is assumed for the width, and the height follows from the proportions of the photograph. Noto Sans SC and Noto Sans stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 100,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 100,
+        "fill": "#DB7C3C"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53.42,
+        "y": 15,
+        "width": 33.17,
+        "size": 28,
+        "text": "京",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.042
+      },
+      {
+        "id": "klass",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 116.42,
+        "y": 15,
+        "width": 33.17,
+        "size": 28,
+        "text": "临",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.042
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 53,
+        "width": 188,
+        "size": 40,
+        "text": "0090046",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.82,
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 46,
+        "y": 6,
+        "width": 15,
+        "height": 7,
+        "radius": 3.5,
+        "fill": "#3A3D42",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 140,
+        "y": 6,
+        "width": 15,
+        "height": 7,
+        "radius": 3.5,
+        "fill": "#3A3D42",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

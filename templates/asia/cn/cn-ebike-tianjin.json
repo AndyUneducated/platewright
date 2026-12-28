@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-ebike-tianjin",
+  "names": {
+    "en": "China · Tianjin electric bicycle",
+    "zh": "中国 · 天津电动自行车"
+  },
+  "country": "CN",
+  "category": "electric",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "天津 电动 NNNNNNN",
+    "sample": "天津 电动 0251046",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "天津电动 + 7 digits",
+      "zh": "天津电动 + 7 位数字"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "天津",
+        "sample": "天津",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "klass",
+        "pattern": "电动",
+        "sample": "电动",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNNN",
+        "sample": "0251046",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "City plate for electric bicycles: 天津 and 电动 in blue, a black number and a blue border. Layout, colours and proportions follow a photograph of plate 0251032 on a collector page, the only source found; it does not say when the plate was issued. No published size was found: 200 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 100,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 100,
+        "fill": "#F2F6FA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 196,
+        "height": 96,
+        "radius": 3,
+        "stroke": "#27347A",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 9,
+        "width": 46,
+        "size": 19,
+        "text": "天津",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C46A0",
+        "scaleX": 1.042,
+        "letterSpacing": 1.208
+      },
+      {
+        "id": "klass",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 9,
+        "width": 46,
+        "size": 19,
+        "text": "电动",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C46A0",
+        "scaleX": 1.042,
+        "letterSpacing": 1.208
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 5.65,
+        "y": 34,
+        "width": 188.9,
+        "size": 55,
+        "text": "0251046",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15181F",
+        "scaleX": 0.587,
+        "stroke": "#15181F",
+        "strokeWidth": 2,
+        "letterSpacing": 1.539
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 29.5,
+        "y": 13.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 159.5,
+        "y": 13.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

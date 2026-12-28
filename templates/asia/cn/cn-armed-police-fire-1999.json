@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-fire-1999",
+  "names": {
+    "en": "China · Armed police, fire service (1999 pattern, 消)",
+    "zh": "中国 · 武警消防部队（1999 式，“消”字）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1999-2007",
+  "serial": {
+    "pattern": "WJ NN 消 NNNN",
+    "sample": "WJ 05 消 0853",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "WJ + 2-digit region code + 消 + 4 digits",
+      "zh": "WJ + 2 位地区代码 + 消 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "05",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "klass",
+        "pattern": "消",
+        "sample": "消",
+        "label": {
+          "en": "Class",
+          "zh": "警种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0853",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://news.ifeng.com/c/7qdjGayLt1n"
+  ],
+  "notes": "Plate of the fire service while it belonged to the armed police: red WJ and 消, black region code (05 is Liaoning) and number, a thin red line along the edge and a pressed, unpainted dash. Layout, colours and proportions follow the photographed plate WJ05 消0836; the border troops had the same plate with 边 (WJ15 边3082). The report calls it the 1999 pattern, in use until 30 April 2007, the collector page the 1995 series. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 115,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 115,
+        "fill": "#EEF0F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 437,
+        "height": 112,
+        "radius": 4,
+        "stroke": "#CC3038",
+        "strokeWidth": 2
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 23,
+        "width": 80,
+        "size": 68,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 0.697,
+        "letterSpacing": 3.96,
+        "stroke": "#C9242C",
+        "strokeWidth": 4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 23,
+        "width": 94,
+        "size": 68,
+        "text": "05",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.849,
+        "stroke": "#111111",
+        "strokeWidth": 4,
+        "letterSpacing": 0.975
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 189,
+        "y": 54,
+        "width": 17,
+        "height": 9,
+        "fill": "#E2E5E8",
+        "stroke": "#C6CBD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "klass",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 209.47,
+        "y": 21,
+        "width": 48.07,
+        "size": 72,
+        "text": "消",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.083
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 254.5,
+        "y": 23,
+        "width": 182,
+        "size": 68,
+        "text": "0853",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.849,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 121.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 316.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

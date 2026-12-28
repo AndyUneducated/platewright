@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-farm-transport-1992",
+  "names": {
+    "en": "China · Farm transport vehicle (1992 series)",
+    "zh": "中国 · 农用运输车（1992 年式）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1992-2007",
+  "serial": {
+    "pattern": "H L NNNNN",
+    "sample": "京 M 00286",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 5 digits",
+      "zh": "省份简称 + 发牌机关字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "M",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "00286",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf"
+  ],
+  "notes": "Size, character sizes and pitch, border and holes follow the dimensioned drawing in section 3.13 of GA 36-92, the colours its table 1. For three- and four-wheeled farm transport vehicles, self-propelled machines and electric carts; the class is now called low-speed vehicle (cn-low-speed), whose plate has a dot in the upper row. No photograph of a real plate was found. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character sizes, and Noto Sans SC stand in for it. Colour shades are approximated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#F5B81C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 159,
+        "radius": 8.5,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66.85,
+        "y": 10,
+        "width": 61.29,
+        "size": 45,
+        "text": "京",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.273
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 169,
+        "y": 11,
+        "width": 67,
+        "size": 43,
+        "text": "M",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 2.093,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6.5,
+        "y": 66,
+        "width": 287,
+        "size": 88,
+        "text": "00286",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 11,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 266,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

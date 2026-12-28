@@ -1,0 +1,144 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-large-1997",
+  "names": {
+    "en": "China · Military, large vehicle (1997 and 2004 patterns)",
+    "zh": "中国 · 军用大型汽车（1997 式、2004 式，双行）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1997-2013",
+  "serial": {
+    "pattern": "广 L NNNNN",
+    "sample": "广 K 51526",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Arm or region + letter + 5 digits",
+      "zh": "军种或军区 + 字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "广",
+        "sample": "广",
+        "label": {
+          "en": "Branch",
+          "zh": "军种或军区"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "K",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "51526",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX"
+  ],
+  "notes": "Two-row plate with a red character for the arm or region and a black letter; 广 is the Guangzhou region. Layout and proportions follow the photographed plate 广K 51516, whose black letter marks a rear plate. A news report dates letters after the character to the pattern of August 1997, followed by that of December 2004; the photograph does not show which it is. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 193,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 193,
+        "fill": "#F4F5F3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 428,
+        "height": 181,
+        "radius": 5,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 106.38,
+        "y": 18,
+        "width": 85.25,
+        "size": 62,
+        "text": "广",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.31
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 243,
+        "y": 24,
+        "width": 92,
+        "size": 51,
+        "text": "K",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 2.197,
+        "stroke": "#111111",
+        "strokeWidth": 8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 92,
+        "width": 412,
+        "size": 80,
+        "text": "51526",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.273,
+        "stroke": "#111111",
+        "strokeWidth": 8,
+        "letterSpacing": 2.543
+      }
+    ]
+  }
+}

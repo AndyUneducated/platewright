@@ -1,0 +1,178 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-embassy-1986",
+  "names": {
+    "en": "China · Embassy (1986 series)",
+    "zh": "中国 · 使馆汽车（1986 年式）"
+  },
+  "country": "CN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1986-1994",
+  "serial": {
+    "pattern": "北京 NNN 使 NNNN",
+    "sample": "北京 121 使 0042",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "北京 + 3-digit mission code + 使 + 4 digits",
+      "zh": "北京 + 3 位使馆编号 + 使 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "北京",
+        "sample": "北京",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "country",
+        "pattern": "NNN",
+        "sample": "121",
+        "label": {
+          "en": "Mission",
+          "zh": "使馆编号"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "使",
+        "sample": "使",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0042",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Black two-row plate, all characters white. Layout and proportions follow a photographed plate of the Canadian mission (121) on a collector page, which calls the series that of 1987. The plate is 1.83 times as wide as it is high, like the car plates of the same period, so their 300 x 165 mm are assumed (cn-small-1986). Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42.5,
+        "y": 11,
+        "width": 106,
+        "size": 44,
+        "text": "北京",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.089,
+        "letterSpacing": 3.083
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 12,
+        "width": 116,
+        "size": 42,
+        "text": "121",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.213,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": -1.728
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 2.95,
+        "y": 65,
+        "width": 57.11,
+        "size": 90,
+        "text": "使",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.044
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 58.5,
+        "y": 66.5,
+        "width": 234,
+        "size": 87,
+        "text": "0042",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.82,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "letterSpacing": 2.38
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 14,
+        "y": 8,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 261,
+        "y": 8,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

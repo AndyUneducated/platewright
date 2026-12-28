@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-airport",
+  "names": {
+    "en": "China · Airport-internal vehicle (民航)",
+    "zh": "中国 · 民航机场场内车辆"
+  },
+  "country": "CN",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "民航 LNNNN",
+    "sample": "民航 B7036",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "民航 + letter + 4 digits",
+      "zh": "民航 + 字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "民航",
+        "sample": "民航",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LNNNN",
+        "sample": "B7036",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C"
+  ],
+  "notes": "Green plate for vehicles that stay inside an airport. Colours, layout and proportions follow the photographed plate 民航-B7023 on a collector page. Chinese Wikipedia describes a longer number, 民航A·A0125; no picture of that version was found. No published size was found: the plate has the proportions of the ordinary 440 x 140 mm car plate. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#12A083"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 435,
+        "height": 135,
+        "radius": 8.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 7.5,
+        "y": 25,
+        "width": 118,
+        "size": 90,
+        "text": "民航",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6.15
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 127,
+        "y": 66,
+        "width": 16,
+        "height": 8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 144.5,
+        "y": 26,
+        "width": 287,
+        "size": 88,
+        "text": "B7036",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

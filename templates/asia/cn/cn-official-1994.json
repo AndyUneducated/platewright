@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-official-1994",
+  "names": {
+    "en": "China · Official vehicle (O series)",
+    "zh": "中国 · 公务车（“O”牌）"
+  },
+  "country": "CN",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1994-2010s",
+  "serial": {
+    "pattern": "H O XNNNN",
+    "sample": "陕 O A8926",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + O + 5 characters",
+      "zh": "省份简称 + O + 5 位"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "陕",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "O",
+        "sample": "O",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "A8926",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf"
+  ],
+  "notes": "Blue plate with O instead of the letter of a city. A collector page shows 陕O A8903 as an official plate of Shaanxi. Mainland China has no separate design for government vehicles: colours and layout are those of the ordinary small-car plate of the 1992 series, whose size and character positions follow section 3.2 of GA 36-92; the standard does not list O. The year in which the series ended was not found. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character sizes, and Noto Sans SC stand in for it. Colour shades are approximated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#1B459A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 134,
+        "radius": 8.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.58,
+        "y": 25,
+        "width": 54.85,
+        "size": 90,
+        "text": "陕",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 65.5,
+        "y": 26,
+        "width": 59,
+        "size": 88,
+        "text": "O",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 129.5,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 144.5,
+        "y": 26,
+        "width": 287,
+        "size": 88,
+        "text": "A8926",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

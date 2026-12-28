@@ -1,0 +1,190 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-consulate-motorcycle-1992",
+  "names": {
+    "en": "China · Consulate motorcycle (1992 series)",
+    "zh": "中国 · 领馆摩托车（1992 年式）"
+  },
+  "country": "CN",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "1992-2018",
+  "serial": {
+    "pattern": "H L XNNN 领",
+    "sample": "沪 A A006 领",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 4 characters + 领",
+      "zh": "省份简称 + 发牌机关字母 + 4 位 + 领"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "沪",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNN",
+        "sample": "A006",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "suffix",
+        "pattern": "领",
+        "sample": "领",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/GA_36-1992.pdf"
+  ],
+  "notes": "Size, character sizes and pitch, border and holes follow the dimensioned drawing in section 3.10 of GA 36-92, the colours its table 1. This is the rear plate; the front plate, 220 x 95 mm, repeated the lower row only. No photograph of a real plate was found. The official typeface is not freely licensed: Gidole with a stroke, scaled to the published character sizes, and Noto Sans SC stand in for it. Colour shades are approximated.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 7,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 41.96,
+        "y": 10,
+        "width": 56.08,
+        "size": 50,
+        "text": "沪",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.042
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 119,
+        "y": 11,
+        "width": 62,
+        "size": 48,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.698,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 71,
+        "width": 162,
+        "size": 58,
+        "text": "A006",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.82,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 2.92
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 171.05,
+        "y": 70,
+        "width": 37.9,
+        "size": 60,
+        "text": "领",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 21.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 191.5,
+        "y": 9,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

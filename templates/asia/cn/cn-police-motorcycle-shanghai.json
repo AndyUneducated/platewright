@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-police-motorcycle-shanghai",
+  "names": {
+    "en": "China · Police motorcycle, Shanghai district traffic police",
+    "zh": "中国 · 上海区交警摩托车（黄浦交警）"
+  },
+  "country": "CN",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1994-2007",
+  "serial": {
+    "pattern": "黄浦交警 NNNN 警",
+    "sample": "黄浦交警 0015 警",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "District + 交警 + 4 digits + 警",
+      "zh": "区名 + 交警 + 4 位数字 + 警"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "黄浦交警",
+        "sample": "黄浦交警",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0015",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "警",
+        "sample": "警",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "White plate with the name of the district traffic police, here Huangpu, a black number and a red 警. Layout, colours and proportions follow the photographed plate 黄浦交警 0011警 on a collector page, the only source found. 220 x 140 mm, the size of motorcycle plates in GA 36-92, is assumed, which fits the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 216,
+        "height": 136,
+        "radius": 6,
+        "stroke": "#2B2D30",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 39,
+        "y": 19,
+        "width": 144,
+        "size": 41,
+        "text": "黄浦交警",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.838,
+        "letterSpacing": 0.625
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 7.5,
+        "y": 72,
+        "width": 166,
+        "size": 58,
+        "text": "0015",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 3.92
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 172.12,
+        "y": 71,
+        "width": 36.77,
+        "size": 60,
+        "text": "警",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 0.967
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 17.5,
+        "y": 5.5,
+        "width": 15,
+        "height": 15
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 187.5,
+        "y": 5.5,
+        "width": 15,
+        "height": 15
+      }
+    ]
+  }
+}

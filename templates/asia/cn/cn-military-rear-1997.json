@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-rear-1997",
+  "names": {
+    "en": "China · Military (1997 and 2004 patterns), rear",
+    "zh": "中国 · 军用汽车后号牌（1997 式、2004 式）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1997-2013",
+  "serial": {
+    "pattern": "军 L NNNNN",
+    "sample": "军 D 28057",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Arm or region + letter + 5 digits",
+      "zh": "军种或军区 + 字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "军",
+        "sample": "军",
+        "label": {
+          "en": "Branch",
+          "zh": "军种或军区"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "D",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "28057",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX"
+  ],
+  "notes": "Rear plate: only the character is red. Layout and proportions follow the photographed plates 军D 28072 and 海H 92396; on real plates 军 has a wider upper part than in the stand-in font. The arms use one character each, for example 军 (general departments), 空 (air force), 海 (navy) and 沈, 北, 济, 广, 成 for the military regions. A news report dates capital letters after the character, and different colours for front and rear, to the pattern of August 1997, and says that the pattern of December 2004 differs by its protective film; the photographs do not show which of the two they are. The collector page calls the series that of 1995. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#F4F5F3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 428,
+        "height": 128,
+        "radius": 5,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.01,
+        "y": 26,
+        "width": 55.98,
+        "size": 89,
+        "text": "军",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.034
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 63.5,
+        "y": 28,
+        "width": 59,
+        "size": 85,
+        "text": "D",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.839,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 132,
+        "y": 64,
+        "width": 12,
+        "height": 12,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 151.5,
+        "y": 28,
+        "width": 277,
+        "size": 85,
+        "text": "28057",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.839,
+        "stroke": "#111111",
+        "strokeWidth": 4,
+        "letterSpacing": -0.62
+      }
+    ]
+  }
+}

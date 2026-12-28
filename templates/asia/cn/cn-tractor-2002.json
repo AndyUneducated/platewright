@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-tractor-2002",
+  "names": {
+    "en": "China · Tractor (2002 series, NJ)",
+    "zh": "中国 · 拖拉机（2002 年式，NJ）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2002-2005",
+  "serial": {
+    "pattern": "H \\NJ NN NNNNN",
+    "sample": "甘 NJ 06 10385",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + NJ + 2-digit code + 5 digits",
+      "zh": "省份简称 + NJ + 2 位代码 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "甘",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "prefix",
+        "pattern": "\\NJ",
+        "sample": "NJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "06",
+        "label": {
+          "en": "Office code",
+          "zh": "发证机关代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "10385",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://www.chinesestandard.net/PDF/English.amp.aspx/NY345-1999"
+  ],
+  "notes": "Green plate with NJ (nong ji, farm machinery) in the upper row; the present plate (cn-tractor) has no NJ. Layout, colours and proportions follow the photographed plate 甘NJ06 10392 on a collector page. 300 x 165 mm, the size of the tractor plate in GA 36-92, is assumed; the photograph has about the same proportions. The last year is that of the standard NY 345.1-2005 and was not confirmed otherwise. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#1D6A49"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.25,
+        "y": 2.25,
+        "width": 295.5,
+        "height": 160.5,
+        "radius": 8.75,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 43.04,
+        "y": 10,
+        "width": 51.92,
+        "size": 45,
+        "text": "甘",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.065
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 11,
+        "width": 86,
+        "size": 43,
+        "text": "NJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.185,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 2.272
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 179,
+        "y": 11,
+        "width": 82,
+        "size": 43,
+        "text": "06",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.185,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "letterSpacing": 0.272
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6.5,
+        "y": 66.5,
+        "width": 287,
+        "size": 87,
+        "text": "10385",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.82,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "letterSpacing": 1.38
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 11,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 266,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

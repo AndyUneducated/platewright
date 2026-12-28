@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-police-1992",
+  "names": {
+    "en": "China · Police (before 2007)",
+    "zh": "中国 · 警用汽车（1992 年式）"
+  },
+  "country": "CN",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1994-2007",
+  "serial": {
+    "pattern": "H L NNNN 警",
+    "sample": "辽 B 2756 警",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + office letter + 4 digits + 警",
+      "zh": "省份简称 + 发牌机关字母 + 4 位数字 + 警"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "辽",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Office letter",
+          "zh": "发牌机关代号"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2756",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "警",
+        "sample": "警",
+        "label": {
+          "en": "Suffix",
+          "zh": "后缀"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "White plate with a thin black edge and a red 警. Unlike on later plates (cn-police) the separator, a dash, stands after the office letter. Layout and colours follow the photographed plate 辽B-2741警; other photographed plates of the same years have the dash after the province (辽-BA026警). GA 36-92 does not cover police plates: 440 x 140 mm is the size of its car plates, which have the same proportions. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 437,
+        "height": 137,
+        "radius": 7,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.58,
+        "y": 25,
+        "width": 54.85,
+        "size": 90,
+        "text": "辽",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 65.5,
+        "y": 26,
+        "width": 59,
+        "size": 88,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 126.5,
+        "y": 67,
+        "width": 16,
+        "height": 8,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 144.5,
+        "y": 26,
+        "width": 230,
+        "size": 88,
+        "text": "2756",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.83,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": 0.056
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 374.57,
+        "y": 25,
+        "width": 54.85,
+        "size": 90,
+        "text": "警",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B"
+      }
+    ]
+  }
+}

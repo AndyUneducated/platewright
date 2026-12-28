@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-tractor-1986",
+  "names": {
+    "en": "China · Agricultural vehicle (1986 series, yellow)",
+    "zh": "中国 · 农用车（1986 年式黄牌）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1986-1994",
+  "serial": {
+    "pattern": "河北 NN NNNNN",
+    "sample": "河北 38 04385",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province in full + 2-digit code + 5 digits",
+      "zh": "省份全称 + 2 位代码 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "河北",
+        "sample": "河北",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "38",
+        "label": {
+          "en": "Office code",
+          "zh": "发证机关代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "04385",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Greenish yellow plate with black characters and no border, which a collector page files under agricultural vehicles. Layout, colours and proportions follow its photograph of 河北38 04392, the only source found. It is laid out like the car plates of the 1986 series, whose assumed size of 300 x 165 mm is used (cn-small-1986). Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 165,
+        "fill": "#D3DA1F"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 11,
+        "width": 124,
+        "size": 44,
+        "text": "河北",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.042,
+        "letterSpacing": 14.167
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 182.5,
+        "y": 12,
+        "width": 72,
+        "size": 42,
+        "text": "38",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.132,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "letterSpacing": -2.08
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 66.5,
+        "width": 287,
+        "size": 87,
+        "text": "04385",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.82,
+        "stroke": "#111111",
+        "strokeWidth": 3,
+        "letterSpacing": 1.38
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 11,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 266,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-moped-1986",
+  "names": {
+    "en": "China · Moped (1986 series)",
+    "zh": "中国 · 轻便摩托车（1986 年式）"
+  },
+  "country": "CN",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1986-1994",
+  "serial": {
+    "pattern": "H NN NNNNN",
+    "sample": "辽 01 51628",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Province + 2-digit code + 5 digits",
+      "zh": "省份简称 + 2 位代码 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "辽",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Office code",
+          "zh": "发证机关代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "51628",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "White plate with red characters and a red edge. Layout, colours and proportions follow the photographed plate 辽01 51615 on a collector page, which calls it a moped plate of 1987. No published size was found: 220 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 120,
+        "fill": "#F6F4F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 217,
+        "height": 117,
+        "radius": 5,
+        "stroke": "#C9242C",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 45.31,
+        "y": 8,
+        "width": 38.38,
+        "size": 33,
+        "text": "辽",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.042
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 9,
+        "width": 62,
+        "size": 31,
+        "text": "01",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.095,
+        "stroke": "#C9242C",
+        "strokeWidth": 2,
+        "letterSpacing": 3.514
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 3.5,
+        "y": 48.5,
+        "width": 212,
+        "size": 63,
+        "text": "51628",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 0.755,
+        "stroke": "#C9242C",
+        "strokeWidth": 3,
+        "letterSpacing": 4.92
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 11,
+        "y": 9,
+        "width": 17.25,
+        "height": 6
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 189,
+        "y": 9,
+        "width": 17.25,
+        "height": 6
+      }
+    ]
+  }
+}

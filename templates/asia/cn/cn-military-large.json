@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-large",
+  "names": {
+    "en": "China · Military, large vehicle, front",
+    "zh": "中国 · 军用大型汽车前号牌"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "L L NNNNN",
+    "sample": "V A 00251",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "V",
+        "label": {
+          "en": "Branch",
+          "zh": "军种或军区"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "letter-2",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "00251",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX",
+    "https://news.ifeng.com/c/7qdjGayLt1n"
+  ],
+  "notes": "Front plate of the 2012 pattern for large vehicles, in two rows: both letters are red. Colours and the layout of the characters follow an illustration on Chinese Wikipedia; a news report confirms that large vehicles have a plate of their own, without separator and with five digits. That illustration is 1.55 times as wide as it is high, while the photographed two-row plates of 1997 (Guangzhou) and 2019 (armed police, same pattern) are 2.2 to 2.3 times as wide; the photographs are followed here. 440 mm is assumed for the width. Gidole with a stroke stands in for the characters.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 200,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 430,
+        "height": 190,
+        "radius": 1,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 19.5,
+        "width": 92,
+        "size": 51,
+        "text": "V",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 2.031,
+        "stroke": "#C9242C",
+        "strokeWidth": 7
+      },
+      {
+        "id": "letter-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 238,
+        "y": 19.5,
+        "width": 92,
+        "size": 51,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 2.031,
+        "stroke": "#C9242C",
+        "strokeWidth": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 91,
+        "width": 402,
+        "size": 78,
+        "text": "00251",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.35,
+        "stroke": "#111111",
+        "strokeWidth": 6,
+        "letterSpacing": -2.105
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 50.5,
+        "y": 11.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 380.5,
+        "y": 11.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}
