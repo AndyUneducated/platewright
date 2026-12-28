@@ -8,12 +8,12 @@
   },
   "country": "XK",
   "category": "passenger",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2010-present",
   "serial": {
     "pattern": "NN NNN￼LL",
     "sample": "01 999￼AD",
-    "letters": "ABCDEFGHIJKLMNOPQRSTUVXYZ",
+    "letters": "ABCDEFGHIJKLMNOPQSUZ",
     "hint": {
       "en": "Region + 3 digits + 2 letters",
       "zh": "地区编号 + 3 位数字 + 2 位字母"
@@ -40,16 +40,17 @@
     ]
   },
   "sources": [
+    "https://mpb.rks-gov.net/Uploads/Documents/Pdf/AL/2657/UDH%C3%8BZIMI%20ADMINISTRATIV%20(MPB)%20NR.04-2023%20P%C3%8BR%20REGJISTRIMIN%20E%20MJETEVE.PDF",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Kosovo",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Kosovo)"
   ],
-  "notes": "Gidole with a stroke stands in for the lettering. The 4 mm black edge and the size are as published; character height, spacing and band are measured from a published drawing. The emblem is a simplified original drawing in which the outline of Kosovo is only suggested. 01 is Pristina. The shades are estimates.",
-  "verified": "2026-12-27",
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. The size, 52 x 11 cm, the 4 mm black frame, the gold RKS on blue and the order of the parts follow article 34 of the administrative instruction of 2023; character height (78 mm), positions, corner radius, band and arms are measured from the scale drawing in its annex 1. The emblem is a simplified original drawing in which the outline of Kosovo is only suggested. The letters R, T, V, W, X and Y are not used on ordinary plates. 01 is Pristina. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
       "height": 110,
-      "cornerRadius": 10
+      "cornerRadius": 8
     },
     "layers": [
       {
@@ -68,11 +69,11 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 44,
-        "height": 102,
-        "fill": "#1B4FA8"
+        "x": 3,
+        "y": 3,
+        "width": 44.7,
+        "height": 104,
+        "fill": "#244383"
       },
       {
         "id": "band-text",
@@ -80,25 +81,26 @@
         "type": "text",
         "visible": true,
         "x": 5,
-        "y": 72,
-        "width": 42,
-        "size": 21,
+        "y": 72.7,
+        "width": 40,
+        "size": 18.2,
         "text": "RKS",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#E9B949"
+        "fill": "#BFA36F",
+        "scaleX": 0.86
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.6,
-        "y": 2.6,
-        "width": 514.8,
-        "height": 104.8,
-        "radius": 9,
+        "x": 2,
+        "y": 2,
+        "width": 516,
+        "height": 106,
+        "radius": 6,
         "stroke": "#111111",
         "strokeWidth": 4
       },
@@ -107,29 +109,29 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 58,
-        "y": 17.8,
-        "width": 96,
-        "size": 74.49,
-        "scaleX": 0.82,
+        "x": 56.6,
+        "y": 19.0,
+        "width": 102.2,
+        "size": 72.0,
+        "scaleX": 0.823,
         "text": "01",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 0.82,
+        "letterSpacing": 12.87,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 2.51
+        "strokeWidth": 6
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 169,
-        "y": 32,
-        "width": 38,
-        "height": 45.6,
+        "x": 172.5,
+        "y": 36,
+        "width": 32,
+        "height": 38.4,
         "viewBox": [
           0,
           0,
@@ -143,27 +145,27 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 209,
-        "y": 17.8,
-        "width": 295,
-        "size": 74.49,
-        "scaleX": 0.82,
+        "x": 213.1,
+        "y": 19.0,
+        "width": 297.3,
+        "size": 72.0,
+        "scaleX": 0.823,
         "text": "999￼AD",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.18,
+        "letterSpacing": 2.08,
         "fit": "squeeze",
         "inline": {
           "asset": "be-dash",
-          "width": 36,
-          "height": 9,
+          "width": 35,
+          "height": 11.6,
           "colors": {
             "fill": "#111111"
           }
         },
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 2.51
+        "strokeWidth": 6
       }
     ]
   }

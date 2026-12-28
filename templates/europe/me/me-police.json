@@ -8,12 +8,12 @@
   },
   "country": "ME",
   "category": "police",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2008-present",
   "serial": {
     "pattern": "\\P LL NNN",
     "sample": "P PG 003",
-    "letters": "ABCDEFGHIJKLMNOPQRSTUVZ",
+    "letters": "ABCDEFGHJKLMNPRSTUVZ",
     "hint": {
       "en": "P + arms + municipality + 3 digits",
       "zh": "P + 国徽 + 市镇代码 + 3 位数字"
@@ -40,15 +40,17 @@
     ]
   },
   "sources": [
+    "https://wapi.gov.me/download-preview/e820de62-a4bf-4365-b8c1-d421983c568b?version=1.0",
+    "https://licenseplatemania.com/landenpaginas/montenegro.htm",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Montenegro",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Montenegro)"
   ],
-  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; character height, spacing and layout are measured from published pictures. The arms and the outline of the country below them are original, simplified drawings. Blue characters: P for the police, then the municipality and three digits, as on a photograph. The shades are estimates.",
-  "verified": "2026-12-27",
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering. Size (520 x 112 mm), P in place of the municipality, blue characters 77 mm high and 45 mm wide, the 4 mm frame 2 mm from the edge in the colour of the characters, the arms on a red ellipse of 40 x 45 mm and the outline of the country below them follow the registration rules of the Ministry of the Interior; the positions and the municipality before the three digits follow a photograph. The arms and the outline are original, simplified drawings. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
-      "height": 110,
+      "height": 112,
       "cornerRadius": 10
     },
     "layers": [
@@ -60,7 +62,7 @@
         "x": 0,
         "y": 0,
         "width": 520,
-        "height": 110,
+        "height": 112,
         "fill": "#FFFFFF"
       },
       {
@@ -68,68 +70,70 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 48,
+        "x": 5,
+        "y": 5,
+        "width": 49,
         "height": 102,
-        "fill": "#14287A"
+        "fill": "#1656C8"
       },
       {
         "id": "band-text",
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 6,
-        "y": 78,
-        "width": 44,
-        "size": 19,
+        "x": 6.5,
+        "y": 64,
+        "width": 46,
+        "size": 27,
         "text": "MNE",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "scaleX": 0.62,
+        "letterSpacing": 1
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 2.2,
-        "y": 2.2,
-        "width": 515.6,
-        "height": 105.6,
-        "radius": 9,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 8,
         "stroke": "#1B4AA0",
-        "strokeWidth": 1.6
+        "strokeWidth": 4
       },
       {
         "id": "municipality",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 62,
-        "y": 18.5,
-        "width": 116,
-        "size": 72.04,
-        "scaleX": 1.02,
+        "x": 80.1,
+        "y": 19.0,
+        "width": 67.9,
+        "size": 74.0,
+        "scaleX": 0.949,
         "text": "P",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -2.08,
+        "letterSpacing": 0.0,
         "fit": "squeeze",
         "fill": "#1B4AA0",
         "stroke": "#1B4AA0",
-        "strokeWidth": 0.96
+        "strokeWidth": 3
       },
       {
         "id": "arms-disc",
         "role": "emblem",
         "type": "ellipse",
         "visible": true,
-        "x": 184,
-        "y": 18,
-        "width": 42,
-        "height": 42,
+        "x": 181,
+        "y": 31.5,
+        "width": 40,
+        "height": 45,
         "fill": "#D8202B",
         "stroke": "#E3B53A",
         "strokeWidth": 1.2
@@ -139,8 +143,8 @@
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 190,
-        "y": 24,
+        "x": 186,
+        "y": 38,
         "width": 30,
         "height": 31.5,
         "viewBox": [
@@ -157,9 +161,9 @@
         "type": "svg",
         "visible": true,
         "x": 188,
-        "y": 64,
-        "width": 34,
-        "height": 30,
+        "y": 79,
+        "width": 26,
+        "height": 22.9,
         "viewBox": [
           0,
           0,
@@ -173,20 +177,20 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 232,
-        "y": 18.6,
-        "width": 274,
-        "size": 71.72,
-        "scaleX": 0.95,
+        "x": 220.2,
+        "y": 19.0,
+        "width": 290.5,
+        "size": 74.0,
+        "scaleX": 0.949,
         "text": "PG 003",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -1.23,
-        "wordSpacing": -15.76,
+        "letterSpacing": -0.89,
+        "wordSpacing": -25.65,
         "fit": "squeeze",
         "fill": "#1B4AA0",
         "stroke": "#1B4AA0",
-        "strokeWidth": 1.28
+        "strokeWidth": 3
       }
     ]
   }

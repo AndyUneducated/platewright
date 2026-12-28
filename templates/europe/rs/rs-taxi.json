@@ -8,7 +8,7 @@
   },
   "country": "RS",
   "category": "commercial",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2011-present",
   "serial": {
     "pattern": "\\B\\G NNNNN￼\\T\\X",
@@ -71,16 +71,18 @@
     ]
   },
   "sources": [
+    "https://www.paragraf.rs/propisi_download/pravilnik_o_registraciji_motornih_i_prikljucnih_vozila.pdf",
+    "https://commons.wikimedia.org/wiki/File:SRB_taksi_tablica.jpg",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Serbia",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Serbien)"
   ],
-  "notes": "Gidole with a stroke stands in for the lettering. The article gives 520.5 x 112.9 mm, rounded here; character height, spacing, band and shield are measured from published drawings. The cross shield is an original, simplified drawing. The small Cyrillic letters repeat the regional code and follow it. Numbers of taxis end in TX. The shades are estimates.",
-  "verified": "2026-12-27",
+  "notes": "Gidole, scaled and with a stroke, stands in for the lettering; the real zero has a slanting gap, which no bundled font has. The registration rules give taxis the ordinary plate with the letters TX at the end: size (520.5 x 112.9 mm), corner radius, frame, blue field, characters 74 mm high, the square, the arms and the Cyrillic code follow the drawings in their annex. These show at most four digits, so the positions with five are measured from a photograph, whose plate also has the national flag above SRB. The Cyrillic code repeats the Latin one and follows it. The cross shield is a simplified original drawing. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 520,
-      "height": 113,
-      "cornerRadius": 10
+      "width": 520.5,
+      "height": 112.9,
+      "cornerRadius": 12
     },
     "layers": [
       {
@@ -90,8 +92,8 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
-        "height": 113,
+        "width": 520.5,
+        "height": 112.9,
         "fill": "#FFFFFF"
       },
       {
@@ -99,10 +101,10 @@
         "role": "band-left",
         "type": "rect",
         "visible": true,
-        "x": 4,
-        "y": 4,
-        "width": 46,
-        "height": 105,
+        "x": 6.5,
+        "y": 6.5,
+        "width": 45,
+        "height": 100,
         "fill": "#0B3FD1"
       },
       {
@@ -110,57 +112,59 @@
         "role": "band-left",
         "type": "text",
         "visible": true,
-        "x": 6,
-        "y": 80,
-        "width": 42,
+        "x": 10.6,
+        "y": 75.5,
+        "width": 36.8,
         "size": 18,
         "text": "SRB",
         "font": "barlow-semi-condensed",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#FFFFFF"
+        "fill": "#FFFFFF",
+        "scaleX": 0.78,
+        "letterSpacing": 0
       },
       {
         "id": "border",
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3,
-        "y": 3,
-        "width": 514,
-        "height": 107,
-        "radius": 9,
+        "x": 4,
+        "y": 4,
+        "width": 512.5,
+        "height": 104.9,
+        "radius": 10,
         "stroke": "#111111",
-        "strokeWidth": 3.6
+        "strokeWidth": 4.6
       },
       {
         "id": "region",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 62,
-        "y": 19,
-        "width": 98,
-        "size": 75.08,
-        "scaleX": 0.83,
+        "x": 50.9,
+        "y": 21.5,
+        "width": 107.7,
+        "size": 70.0,
+        "scaleX": 0.663,
         "text": "BG",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": -0.95,
+        "letterSpacing": 16.91,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.92
+        "strokeWidth": 4
       },
       {
         "id": "arms",
         "role": "emblem",
         "type": "svg",
         "visible": true,
-        "x": 167,
+        "x": 160.8,
         "y": 26,
-        "width": 33,
-        "height": 37.9,
+        "width": 36,
+        "height": 41.4,
         "viewBox": [
           0,
           0,
@@ -174,42 +178,43 @@
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 163,
-        "y": 78,
-        "width": 41,
-        "size": 16,
+        "x": 156.3,
+        "y": 75,
+        "width": 45,
+        "size": 17,
         "text": "БГ",
         "font": "noto-sans",
         "align": "middle",
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "letterSpacing": 1
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 204,
-        "y": 19.3,
-        "width": 306,
-        "size": 74.44,
-        "scaleX": 0.69,
+        "x": 207.3,
+        "y": 21.5,
+        "width": 300.1,
+        "size": 70.0,
+        "scaleX": 0.696,
         "text": "12345￼TX",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 1.25,
+        "letterSpacing": 2.35,
         "fit": "squeeze",
         "inline": {
           "asset": "be-dash",
-          "width": 20,
-          "height": 8,
+          "width": 21,
+          "height": 10.5,
           "colors": {
             "fill": "#111111"
           }
         },
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 2.56
+        "strokeWidth": 4
       }
     ]
   }
