@@ -1,0 +1,325 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-or-salmon",
+  "names": {
+    "en": "Oregon · Salmon",
+    "zh": "俄勒冈州 · 鲑鱼"
+  },
+  "country": "US",
+  "subdivision": "US-OR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1998-2021",
+  "serial": {
+    "pattern": "\\S\\L NNNNN",
+    "sample": "SL 48261",
+    "hint": {
+      "en": "Stacked SL + 5 digits",
+      "zh": "竖排 SL + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\S",
+        "sample": "S",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48261"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ORXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oregon",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "First design of the salmon plate, in aid of the Oregon Watershed Enhancement Board and the state parks; in 2021 a painted sockeye with the prefix SM took its place. The pale fish is an original simplified drawing. Source Serif stands in for the legends and Barlow Condensed for the dies. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#2796A6"
+            },
+            {
+              "offset": 0.17,
+              "color": "#2796A6"
+            },
+            {
+              "offset": 0.24,
+              "color": "#DDEAF0"
+            },
+            {
+              "offset": 0.34,
+              "color": "#EFEFF5"
+            },
+            {
+              "offset": 0.7,
+              "color": "#EFEFF5"
+            },
+            {
+              "offset": 0.8,
+              "color": "#A9D5DE"
+            },
+            {
+              "offset": 0.84,
+              "color": "#2796A6"
+            },
+            {
+              "offset": 1,
+              "color": "#2796A6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fish",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 48,
+        "y": 38,
+        "width": 216,
+        "height": 72,
+        "viewBox": [
+          48,
+          38,
+          216,
+          72
+        ],
+        "markup": "<path d=\"M54 76Q74 58 104 52Q150 44 196 60Q214 66 228 68L256 48Q250 70 258 98L228 80Q206 90 176 95Q130 102 92 94Q66 88 54 76Z\" fill=\"#E6D6DC\"/><path d=\"M54 76Q74 58 104 52Q150 44 196 60Q214 66 228 68Q180 68 140 68Q90 68 54 76Z\" fill=\"#9FBCC9\"/><path d=\"M62 82Q100 78 150 82Q200 84 228 80Q206 90 176 95Q130 102 92 94Q70 89 62 82Z\" fill=\"#EBC4C2\"/><path d=\"M54 76L74 80L62 84M86 58Q98 74 88 92\" fill=\"none\" stroke=\"#7D97A5\" stroke-width=\"1.4\"/><circle cx=\"76\" cy=\"68\" r=\"2.6\" fill=\"#4F6674\"/><path d=\"M140 48L152 36L170 50ZM110 97L122 108L128 98ZM178 95L192 104L194 91Z\" fill=\"#B9CBD3\"/><path d=\"M238 64L254 54M238 72L254 72M238 78L254 90\" stroke=\"#7D97A5\" stroke-width=\"1\"/><g fill=\"#7D97A5\"><circle cx=\"112\" cy=\"58\" r=\"1\"/><circle cx=\"126\" cy=\"55\" r=\"1\"/><circle cx=\"142\" cy=\"57\" r=\"1\"/><circle cx=\"158\" cy=\"57\" r=\"1\"/><circle cx=\"174\" cy=\"60\" r=\"1\"/><circle cx=\"190\" cy=\"63\" r=\"1\"/></g>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.8,
+        "y": 1.8,
+        "width": 301.2,
+        "height": 148.8,
+        "radius": 10.2,
+        "stroke": "#EDEFF1",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 10,
+        "width": 150,
+        "size": 18,
+        "text": "OREGON",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E6F1F3",
+        "letterSpacing": 0.6,
+        "stroke": "#E6F1F3",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 37,
+        "width": 32,
+        "size": 31,
+        "text": "S",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#171C36"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 79,
+        "width": 32,
+        "size": 31,
+        "text": "L",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#171C36"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 37,
+        "width": 204,
+        "size": 74,
+        "text": "48261",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#171C36",
+        "letterSpacing": 5
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 98.4,
+        "y": 126,
+        "width": 108,
+        "size": 14.5,
+        "text": "SALMON",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E6F1F3",
+        "letterSpacing": 0.6,
+        "stroke": "#E6F1F3",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 122,
+        "width": 36,
+        "height": 22,
+        "radius": 1.2,
+        "fill": "#2C4FB0",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 13.5,
+        "y": 126,
+        "width": 33,
+        "size": 14,
+        "text": "11",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 122,
+        "width": 36,
+        "height": 22,
+        "radius": 1.2,
+        "fill": "#2C4FB0",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.5,
+        "y": 128,
+        "width": 33,
+        "size": 10,
+        "text": "03",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

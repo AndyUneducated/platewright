@@ -1,0 +1,299 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-id-dealer",
+  "names": {
+    "en": "Idaho · Dealer",
+    "zh": "爱达荷州 · 经销商"
+  },
+  "country": "US",
+  "subdivision": "US-ID",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1997-present",
+  "serial": {
+    "pattern": "\\D\\L\\R NNNN-NN",
+    "sample": "DLR 4826-17",
+    "hint": {
+      "en": "Stacked DLR + dealer number and plate number",
+      "zh": "竖排 DLR + 经销商号与牌照序号"
+    },
+    "segments": [
+      {
+        "layer": "class-1",
+        "pattern": "\\D",
+        "sample": "D",
+        "label": {
+          "en": "Class letter 1",
+          "zh": "类别字母 1"
+        }
+      },
+      {
+        "layer": "class-2",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "Class letter 2",
+          "zh": "类别字母 2"
+        }
+      },
+      {
+        "layer": "class-3",
+        "pattern": "\\R",
+        "sample": "R",
+        "label": {
+          "en": "Class letter 3",
+          "zh": "类别字母 3"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN-NN",
+        "sample": "4826-17"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_IDXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Idaho",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Dealer number, a dash and the number of the plate, with DLR stacked in thin letters at the left. Sky, mountains and forest are the original simplified drawing of the general-issue template. Barlow Condensed stands in for the dies, Source Serif and Yellowtail for the legends. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "scenery",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#C4202C\"/><stop offset=\"0.2\" stop-color=\"#CF3A40\"/><stop offset=\"0.42\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#FFFFFF\"/></linearGradient><linearGradient id=\"mt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#A9CDF0\"/><stop offset=\"1\" stop-color=\"#5E95DA\"/></linearGradient><linearGradient id=\"fo\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1E2F86\"/><stop offset=\"1\" stop-color=\"#141C5C\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"304.8\" height=\"152.4\" fill=\"url(#sky)\"/><path d=\"M0 96L11.4 93.4L23.9 97L36.1 96.6L43.3 88.4L56.9 91.7L70.2 82L80.5 84.4L91.3 90.3L98.4 83.9L107.4 96.5L119.7 82.9L132.3 82.5L143.6 82.3L150.6 95.7L159.1 83.9L173 87.7L182 89.3L192.8 84.2L201.2 88.9L213 89.4L226.3 77.4L235.8 75L243.8 81.2L253 90.9L260 92.2L269.3 85.6L282.1 88.7L291.3 88.7L303.2 81L306.8 80.4L306.8 140L0 140Z\" fill=\"url(#mt)\"/><path d=\"M11.4 93.4L18.3 95.3L13.4 97.4L11.4 102.4L8.9 97.9L5.1 94.8Z\" fill=\"#FFFFFF\"/><path d=\"M43.3 88.4L50.8 90.2L45.3 92.4L43.3 97.4L40.8 92.9L39.3 92.9Z\" fill=\"#FFFFFF\"/><path d=\"M70.2 82L75.9 83.4L72.2 86L70.2 91L67.7 86.5L62.9 87.3Z\" fill=\"#FFFFFF\"/><path d=\"M98.4 83.9L103.3 90.8L100.4 87.9L98.4 92.9L95.9 88.4L94.5 87.4Z\" fill=\"#FFFFFF\"/><path d=\"M143.6 82.3L147.5 89.7L145.6 86.3L143.6 91.3L141.1 86.8L137.4 82.4Z\" fill=\"#FFFFFF\"/><path d=\"M159.1 83.9L166.7 86L161.1 87.9L159.1 92.9L156.6 88.4L154.4 90.4Z\" fill=\"#FFFFFF\"/><path d=\"M192.8 84.2L197.4 86.8L194.8 88.2L192.8 93.2L190.3 88.7L186.8 87Z\" fill=\"#FFFFFF\"/><path d=\"M235.8 75L240.2 78.4L237.8 79L235.8 84L233.3 79.5L230.6 76.3Z\" fill=\"#FFFFFF\"/><path d=\"M269.3 85.6L276.3 87.3L271.3 89.6L269.3 94.6L266.8 90.1L264.2 89.2Z\" fill=\"#FFFFFF\"/><path d=\"M0 152.4L0 122L2.1 115.4L1.5 115.4L3.5 107.3L5.5 115.4L4.9 115.4L7 122L8.4 118.2L8 118.2L9.3 113.6L10.5 118.2L10.2 118.2L11.5 122L13.4 115.8L12.9 115.8L14.7 108.2L16.5 115.8L16 115.8L17.9 122L19.4 116.3L19 116.3L20.5 109.3L21.9 116.3L21.5 116.3L23 122L24.8 116.5L24.4 116.5L26 109.8L27.7 116.5L27.2 116.5L29.1 122L30.5 116.6L30.1 116.6L31.4 109.9L32.7 116.6L32.3 116.6L33.7 122L35.3 117L34.9 117L36.4 111L37.9 117L37.5 117L39.1 122L41.3 116.1L40.7 116.1L42.7 108.9L44.7 116.1L44.1 116.1L46.3 122L48 115.4L47.6 115.4L49.2 107.4L50.8 115.4L50.4 115.4L52.1 122L53.6 117L53.2 117L54.6 110.9L56 117L55.6 117L57.1 122L58.4 118.3L58.1 118.3L59.3 113.7L60.5 118.3L60.1 118.3L61.4 122L63 116.9L62.5 116.9L64 110.7L65.4 116.9L65 116.9L66.6 122L68.6 117.2L68.1 117.2L70 111.3L71.9 117.2L71.4 117.2L73.4 122L75.2 116.7L74.7 116.7L76.4 110.3L78 116.7L77.6 116.7L79.3 122L80.6 117.7L80.3 117.7L81.5 112.3L82.7 117.7L82.3 117.7L83.6 122L85 117.4L84.6 117.4L85.9 111.7L87.2 117.4L86.8 117.4L88.2 122L90.4 116.8L89.8 116.8L91.8 110.4L93.8 116.8L93.2 116.8L95.4 122L96.8 116.3L96.4 116.3L97.8 109.3L99.1 116.3L98.7 116.3L100.1 122L102.1 115.6L101.6 115.6L103.4 107.7L105.3 115.6L104.8 115.6L106.7 122L108.8 116.1L108.3 116.1L110.2 108.9L112.1 116.1L111.6 116.1L113.7 122L115.6 116L115.1 116L116.9 108.7L118.8 116L118.3 116L120.2 122L122.4 117.3L121.8 117.3L123.8 111.5L125.8 117.3L125.2 117.3L127.4 122L128.8 115.4L128.4 115.4L129.7 107.3L131 115.4L130.6 115.4L132.1 122L134 116L133.4 116L135.2 108.7L137 116L136.5 116L138.4 122L140.1 116.9L139.7 116.9L141.3 110.8L142.9 116.9L142.5 116.9L144.2 122L146.3 116.9L145.7 116.9L147.7 110.6L149.6 116.9L149.1 116.9L151.2 122L153.2 116.8L152.6 116.8L154.5 110.5L156.4 116.8L155.8 116.8L157.9 122L159.9 117.3L159.4 117.3L161.3 111.5L163.2 117.3L162.7 117.3L164.7 122L166.4 115.6L165.9 115.6L167.5 107.7L169.1 115.6L168.6 115.6L170.3 122L172.4 116.6L171.8 116.6L173.8 110L175.7 116.6L175.2 116.6L177.3 122L178.9 116.1L178.5 116.1L180.1 108.9L181.7 116.1L181.2 116.1L182.9 122L184.5 117.7L184 117.7L185.5 112.4L186.9 117.7L186.5 117.7L188.1 122L189.5 116.2L189.1 116.2L190.4 109.1L191.7 116.2L191.4 116.2L192.8 122L194.3 115.5L193.9 115.5L195.3 107.6L196.7 115.5L196.3 115.5L197.8 122L199.3 115.5L198.9 115.5L200.4 107.6L201.8 115.5L201.4 115.5L202.9 122L204.8 115.4L204.3 115.4L206.1 107.3L207.8 115.4L207.3 115.4L209.2 122L211 116.8L210.5 116.8L212.1 110.5L213.7 116.8L213.3 116.8L215 122L216.8 116.3L216.3 116.3L218 109.4L219.6 116.3L219.2 116.3L221 122L222.4 117.4L222 117.4L223.4 111.8L224.7 117.4L224.3 117.4L225.8 122L227.9 116.8L227.3 116.8L229.3 110.4L231.2 116.8L230.7 116.8L232.8 122L234.1 116.4L233.8 116.4L235 109.6L236.2 116.4L235.9 116.4L237.2 122L239.1 115.8L238.6 115.8L240.4 108.3L242.2 115.8L241.7 115.8L243.6 122L245 115.5L244.6 115.5L246 107.6L247.3 115.5L246.9 115.5L248.4 122L249.7 116.1L249.3 116.1L250.5 108.8L251.8 116.1L251.4 116.1L252.7 122L254.2 116.3L253.8 116.3L255.2 109.4L256.6 116.3L256.2 116.3L257.8 122L259.8 117.7L259.3 117.7L261.2 112.4L263.1 117.7L262.5 117.7L264.6 122L266.3 118.1L265.8 118.1L267.5 113.3L269.1 118.1L268.6 118.1L270.3 122L271.8 115.7L271.4 115.7L272.8 108L274.2 115.7L273.8 115.7L275.3 122L277.3 117.7L276.8 117.7L278.7 112.5L280.6 117.7L280.1 117.7L282.1 122L284 117.1L283.5 117.1L285.3 111L287.1 117.1L286.6 117.1L288.5 122L290.1 118.3L289.6 118.3L291.1 113.8L292.6 118.3L292.2 118.3L293.8 122L295.6 117.9L295.1 117.9L296.9 112.8L298.6 117.9L298.1 117.9L300 122L302.1 118.1L301.5 118.1L303.5 113.4L305.5 118.1L304.9 118.1L307 122L304.8 152.4Z\" fill=\"url(#fo)\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.7,
+        "y": 1.7,
+        "width": 301.4,
+        "height": 149,
+        "radius": 10.3,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "scenic",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 14,
+        "width": 68,
+        "size": 15.5,
+        "text": "Scenic",
+        "font": "yellowtail",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 12,
+        "width": 100,
+        "size": 18,
+        "text": "IDAHO",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "class-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 45,
+        "width": 22,
+        "size": 16,
+        "text": "D",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "scaleX": 1.05
+      },
+      {
+        "id": "class-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 67.6,
+        "width": 22,
+        "size": 16,
+        "text": "L",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "scaleX": 1.05
+      },
+      {
+        "id": "class-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 90.2,
+        "width": 22,
+        "size": 16,
+        "text": "R",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "scaleX": 1.05
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 45,
+        "width": 228,
+        "size": 66,
+        "text": "4826-17",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 133.5,
+        "width": 150,
+        "size": 9.5,
+        "text": "FAMOUS POTATOES",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 248,
+        "y": 122,
+        "width": 43,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#D9402F",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 249.5,
+        "y": 126.5,
+        "width": 40,
+        "size": 11,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 12.2,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 59.8,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 237.6,
+        "y": 132.8,
+        "width": 7.4,
+        "height": 7.4,
+        "asset": "hole"
+      }
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-az-government",
+  "names": {
+    "en": "Arizona · Government",
+    "zh": "亚利桑那州 · 政府"
+  },
+  "country": "US",
+  "subdivision": "US-AZ",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "\\G-NNNLL",
+    "sample": "G-482FJ",
+    "letters": "ABCDEFGHJKLMNPRSTVWXYZ",
+    "hint": {
+      "en": "G + 3 digits and 2 letters",
+      "zh": "G + 3 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_AZXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Arizona",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Vehicles of the state, counties and cities. The serial format is read from the photographed plate G-763FJ; the Wikipedia page does not list this class. Barlow Condensed stands in for the state's serial dies (screened since 2008). The desert scene is an original simplified drawing, without the large saguaro that the general issue gained in 2021; colours are read from photographs. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "desert",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3FB3CC\"/><stop offset=\"0.14\" stop-color=\"#7CCBDB\"/><stop offset=\"0.36\" stop-color=\"#FFFFFF\"/><stop offset=\"0.55\" stop-color=\"#FFFDF2\"/><stop offset=\"0.78\" stop-color=\"#FBE08A\"/><stop offset=\"1\" stop-color=\"#F6C23C\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"304.8\" height=\"152.4\" fill=\"url(#sky)\"/><circle cx=\"128\" cy=\"120\" r=\"11\" fill=\"#FFFFFF\"/><path d=\"M0 138L14 132L24 131L34 124L44 121L50 115L56 118L62 112L68 109L74 114L80 110L87 112L92 116L97 111L102 115L108 119L114 122L122 127L136 129L160 131L200 132L250 134L304.8 133L304.8 152.4L0 152.4Z\" fill=\"#4A1D70\"/><path d=\"M151 133V113M151 125.4H147.6V118.6M151 127H154.4V119.8\" stroke=\"#4A1D70\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M143 132V123M143 128.6H141.5V125.5M143 129.3H144.5V126.1\" stroke=\"#4A1D70\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M170 133V125M170 130H168.6V127.2M170 130.6H171.4V127.7\" stroke=\"#4A1D70\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M205 134V127M205 131.3H203.8V129M205 131.9H206.2V129.4\" stroke=\"#4A1D70\" stroke-width=\"0.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M292 136V117M292 128.8H288.8V122.3M292 130.3H295.2V123.5\" stroke=\"#4A1D70\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/><path d=\"M281 136V128M281 133H279.6V130.2M281 133.6H282.4V130.7\" stroke=\"#4A1D70\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 301.8,
+        "height": 149.4,
+        "radius": 10.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "state-outline",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82.4,
+        "y": 13,
+        "width": 140,
+        "size": 13,
+        "text": "ARIZONA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82.4,
+        "y": 13,
+        "width": 140,
+        "size": 13,
+        "text": "ARIZONA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3D86B4",
+        "letterSpacing": 5,
+        "stroke": "#3D86B4",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 27.4,
+        "y": 38,
+        "width": 250,
+        "size": 68,
+        "text": "G-482FJ",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#173F42",
+        "letterSpacing": 4.5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 173,
+        "y": 119,
+        "width": 104,
+        "size": 9.5,
+        "text": "GRAND CANYON STATE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F6A6C",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "year-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 262,
+        "y": 13,
+        "width": 30,
+        "height": 20,
+        "stroke": "#5B9BA8",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "year-label",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 267,
+        "y": 21,
+        "width": 20,
+        "size": 4.5,
+        "text": "YEAR",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4C8D9B"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wa-volunteer-firefighter",
+  "names": {
+    "en": "Washington · Volunteer Firefighter",
+    "zh": "华盛顿州 · 志愿消防员"
+  },
+  "country": "US",
+  "subdivision": "US-WA",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\V\\F NNNNN",
+    "sample": "VF 48261",
+    "hint": {
+      "en": "Stacked VF + 5 digits",
+      "zh": "竖排 VF + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\V",
+        "sample": "V",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\F",
+        "sample": "F",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48261"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_WAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington_(state)",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Special plate for volunteer firefighters: a crew in front of a fire at the left edge of a yellow plate. The scene is an original simplified drawing and the badge an original generic fire service cross. Barlow Semi Condensed stands in for the lower legend. Overpass stands in for the state name, Barlow Condensed for the serial characters. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#E9DE4C"
+      },
+      {
+        "id": "crew",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 72,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          72,
+          152.4
+        ],
+        "markup": "<path d=\"M0 0H8Q14 14 10 26Q22 34 16 48Q30 60 22 76Q34 86 26 100L0 110Z\" fill=\"#D8492B\"/><path d=\"M0 8Q8 22 4 36Q14 46 8 60Q18 74 10 90L0 100Z\" fill=\"#F29A35\"/><g fill=\"#17130F\"><path d=\"M11 96Q11 88 17 88Q23 88 23 96L26 98.4H8Z\"/><circle cx=\"17\" cy=\"100\" r=\"4.6\"/><path d=\"M14 103H20L27 108Q30 120 28 132L26 152.4H7L6 130Q4 118 7 108Z\"/><path d=\"M37 104Q37 96 43 96Q49 96 49 104L52 106.4H34Z\"/><circle cx=\"43\" cy=\"108\" r=\"4.6\"/><path d=\"M40 111H46L53 116Q56 128 54 140L52 152.4H33L32 138Q30 126 33 116Z\"/><path d=\"M24 112L48 88L50 90L30 116Z\"/><path d=\"M0 128H20V152.4H0Z\"/></g>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 300.8,
+        "height": 148.4,
+        "radius": 10,
+        "stroke": "#F1ECC2",
+        "strokeWidth": 4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 22.5,
+        "width": 150,
+        "size": 15,
+        "text": "WASHINGTON",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "us-west-fire-cross",
+        "visible": true,
+        "x": 37,
+        "y": 46,
+        "width": 40,
+        "height": 40,
+        "colors": {
+          "fill": "#C8313A",
+          "line": "#3A1412",
+          "disc": "#F4F1E2"
+        }
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 79,
+        "y": 51,
+        "width": 28,
+        "size": 22,
+        "text": "V",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 79,
+        "y": 84,
+        "width": 28,
+        "size": 22,
+        "text": "F",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 103,
+        "y": 46,
+        "width": 188,
+        "size": 68,
+        "text": "48261",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 7,
+        "scaleX": 0.88
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 73,
+        "y": 129.5,
+        "width": 162,
+        "size": 11.5,
+        "text": "VOLUNTEER FIREFIGHTER",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 196,
+        "y": 21,
+        "width": 38,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#15171A",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 197.5,
+        "y": 25,
+        "width": 35,
+        "size": 11,
+        "text": "2",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 236,
+        "y": 21,
+        "width": 40,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#15171A",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 237.5,
+        "y": 25.75,
+        "width": 37,
+        "size": 9.5,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

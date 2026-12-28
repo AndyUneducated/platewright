@@ -1,0 +1,220 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-hi-volcanoes",
+  "names": {
+    "en": "Hawaii · Hawaii Volcanoes National Park",
+    "zh": "夏威夷州 · 夏威夷火山国家公园"
+  },
+  "country": "US",
+  "subdivision": "US-HI",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2017-present",
+  "serial": {
+    "pattern": "\\N\\PNNN",
+    "sample": "NP482",
+    "hint": {
+      "en": "NP + 3 digits",
+      "zh": "NP + 3 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_HIXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Hawaii",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Special plate for Hawaii Volcanoes National Park: a red eruption over a dark volcano against a green and orange sky. The scene is an original simplified drawing; the small park emblem at the left is reduced to a plain outlined shield without an emblem of its own. Barlow Condensed stands in for the serial characters and Overpass for the legends. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#5FA468"
+      },
+      {
+        "id": "volcano",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#3EA35C\"/><stop offset=\"0.42\" stop-color=\"#83A263\"/><stop offset=\"0.62\" stop-color=\"#C98A4E\"/><stop offset=\"1\" stop-color=\"#DB9450\"/></linearGradient></defs><rect width=\"304.8\" height=\"152.4\" fill=\"url(#sky)\"/><path d=\"M0 0H90Q70 24 40 30T0 48Z\" fill=\"#6FBF7E\" opacity=\"0.5\"/><path d=\"M0 120L30 114L60 108L96 98L124 88L144 82H186L210 88L246 98L280 108L304.8 112V152.4H0Z\" fill=\"#20282A\"/><path d=\"M146 84L150 62L146 48L154 38L158 22L164 30L170 24L172 40L180 50L176 64L184 84Z\" fill=\"#E8432C\"/><path d=\"M158 80L160 58L164 44L168 60L172 80Z\" fill=\"#F58E4A\"/><path d=\"M146 82H184L178 92Q174 100 186 108Q206 116 204 124Q200 132 220 140L236 152.4H200Q190 142 180 134Q170 126 178 118Q164 108 164 98Q164 92 146 90Q120 98 92 106Q60 116 24 118Q50 108 90 98Q126 86 146 82Z\" fill=\"#E8432C\"/><path d=\"M0 152.4V122L6 128L4 114L12 128L14 112L18 128L26 118L24 132L34 128L40 152.4ZM304.8 152.4V116L298 128L296 114L290 130L284 120L282 134L272 130L262 152.4Z\" fill=\"#141A1B\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 300.8,
+        "height": 148.4,
+        "radius": 10,
+        "stroke": "#D7E4EA",
+        "strokeWidth": 4
+      },
+      {
+        "id": "shield",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 28,
+        "y": 50,
+        "width": 44,
+        "height": 52,
+        "viewBox": [
+          28,
+          50,
+          44,
+          52
+        ],
+        "markup": "<path d=\"M50 52C58 52 60 57 66 59Q69 74 62 86L50 99L38 86Q31 74 34 59C40 57 42 52 50 52Z\" fill=\"none\" stroke=\"#DCEBE0\" stroke-width=\"1.6\"/><path d=\"M30 67H70V82H30Z\" fill=\"#5AA766\"/><path d=\"M30 67H70M30 82H70\" stroke=\"#DCEBE0\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "since",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 31,
+        "y": 71.3,
+        "width": 38,
+        "size": 6.4,
+        "text": "SINCE 1916",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9F3EC",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 99.9,
+        "y": 13,
+        "width": 105,
+        "size": 15,
+        "text": "HAWAII",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EDF1F2",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 44,
+        "width": 196,
+        "size": 70,
+        "text": "NP482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DDE6F2",
+        "letterSpacing": 5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 115.4,
+        "y": 123.5,
+        "width": 74,
+        "size": 7.2,
+        "text": "ALOHA STATE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F6F7",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "park",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 73.4,
+        "y": 134.6,
+        "width": 158,
+        "size": 6.4,
+        "text": "HAWAIʻI VOLCANOES NATL. PARK",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F6F7",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

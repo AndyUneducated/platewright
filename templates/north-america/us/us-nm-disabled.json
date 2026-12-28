@@ -1,0 +1,309 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nm-disabled",
+  "names": {
+    "en": "New Mexico · Disabled",
+    "zh": "新墨西哥州 · 残障人士"
+  },
+  "country": "US",
+  "subdivision": "US-NM",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1999-2010",
+  "serial": {
+    "pattern": "NNNN\\H\\P",
+    "sample": "4826HP",
+    "hint": {
+      "en": "4 digits + stacked HP",
+      "zh": "4 位数字 + 竖排 HP"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4826"
+      },
+      {
+        "layer": "suffix-1",
+        "pattern": "\\H",
+        "sample": "H",
+        "label": {
+          "en": "Suffix, top",
+          "zh": "后缀（上）"
+        }
+      },
+      {
+        "layer": "suffix-2",
+        "pattern": "\\P",
+        "sample": "P",
+        "label": {
+          "en": "Suffix, bottom",
+          "zh": "后缀（下）"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_NMXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Mexico",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "On the balloon base. Yellow and turquoise versions exist too. Wheelchair and balloon are original drawings. The years are those of the balloon base. Barlow Condensed stands in for the dies and Barlow Semi Condensed for the state name. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#E8EDF2"
+            },
+            {
+              "offset": 0.35,
+              "color": "#F6F3DC"
+            },
+            {
+              "offset": 0.6,
+              "color": "#F4DE62"
+            },
+            {
+              "offset": 0.82,
+              "color": "#E98B3A"
+            },
+            {
+              "offset": 1,
+              "color": "#CF4527"
+            }
+          ]
+        }
+      },
+      {
+        "id": "balloon",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><linearGradient id=\"env\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B9D25A\"/><stop offset=\"0.28\" stop-color=\"#F3DE3A\"/><stop offset=\"0.6\" stop-color=\"#F0C43A\"/></linearGradient></defs><path d=\"M0 0H66Q88 22 84 50Q82 66 70 80L34 110H10L0 100Z\" fill=\"url(#env)\"/><path d=\"M0 62Q30 46 84 54Q82 68 70 82L36 110H8L0 100Z\" fill=\"#E9915A\"/><path d=\"M0 78Q30 64 76 74\" fill=\"none\" stroke=\"#D97C48\" stroke-width=\"2\"/><path d=\"M12 110L16 121M34 110L30 121\" stroke=\"#7A4A2A\" stroke-width=\"1\"/><path d=\"M14 121H32L30 134H16Z\" fill=\"#8A5630\"/><g stroke=\"#C6402E\" stroke-width=\"1.4\" fill=\"none\"><circle cx=\"38\" cy=\"24\" r=\"6.4\"/><path d=\"M34 16.6V9M36.7 16V6M39.3 16V6M42 16.6V9M34 31.4V39M36.7 32V42M39.3 32V42M42 31.4V39M30.6 20H23M30 22.7H20M30 25.3H20M30.6 28H23M45.4 20H53M46 22.7H56M46 25.3H56M45.4 28H53\"/></g>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.5,
+        "stroke": "#E9E2D6",
+        "strokeWidth": 1
+      },
+      {
+        "id": "symbol",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "us-west-wheelchair",
+        "visible": true,
+        "x": 25,
+        "y": 45,
+        "width": 57,
+        "height": 65.6,
+        "colors": {
+          "fill": "#A3201D"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 87,
+        "y": 45,
+        "width": 162,
+        "size": 67,
+        "text": "4826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3201D",
+        "letterSpacing": 7
+      },
+      {
+        "id": "suffix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 47,
+        "width": 24,
+        "size": 28,
+        "text": "H",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3201D"
+      },
+      {
+        "id": "suffix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 82,
+        "width": 24,
+        "size": 28,
+        "text": "P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3201D"
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100.4,
+        "y": 119,
+        "width": 104,
+        "size": 7,
+        "text": "Land of Enchantment",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7D85A",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 75.4,
+        "y": 129.5,
+        "width": 154,
+        "size": 12.5,
+        "text": "NEW MEXICO USA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F9DE5C",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 258,
+        "y": 121,
+        "width": 38,
+        "height": 25,
+        "fill": "#EDEFF2",
+        "radius": 1,
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "sticker-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 272.5,
+        "y": 125,
+        "width": 21,
+        "size": 8.2,
+        "text": "DEC",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 260.65,
+        "y": 131,
+        "width": 9.5,
+        "size": 7.4,
+        "text": "27",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

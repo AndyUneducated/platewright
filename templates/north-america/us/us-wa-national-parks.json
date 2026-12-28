@@ -1,0 +1,264 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wa-national-parks",
+  "names": {
+    "en": "Washington · National Parks",
+    "zh": "华盛顿州 · 国家公园"
+  },
+  "country": "US",
+  "subdivision": "US-WA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\N\\P NNNNN",
+    "sample": "NP 48261",
+    "hint": {
+      "en": "Stacked NP + 5 digits",
+      "zh": "竖排 NP + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\N",
+        "sample": "N",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\P",
+        "sample": "P",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48261"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_WAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington_(state)",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Special plate for the national parks, showing the North Cascades in mist. The layered ridges are an original simplified drawing. Source Serif italic stands in for the lower legend. Overpass stands in for the state name, Barlow Condensed for the serial characters. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#E9A7A6"
+            },
+            {
+              "offset": 0.2,
+              "color": "#F0D3D6"
+            },
+            {
+              "offset": 0.36,
+              "color": "#E8E4EA"
+            },
+            {
+              "offset": 1,
+              "color": "#C9C3CC"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ridges",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<defs><linearGradient id=\"m1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#A9AEB9\"/><stop offset=\"1\" stop-color=\"#DCD5DB\"/></linearGradient><linearGradient id=\"m2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6F8A94\"/><stop offset=\"1\" stop-color=\"#D3CDD5\"/></linearGradient><linearGradient id=\"m3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7E929B\"/><stop offset=\"1\" stop-color=\"#A49EA8\"/></linearGradient></defs><path d=\"M0 72L30 64L58 58L78 66L100 70L118 60L134 50L150 46L168 44L186 50L200 60L226 62L248 56L268 64L286 70L304.8 78V116H0Z\" fill=\"url(#m1)\"/><path d=\"M0 58L10 50L20 54L30 48L42 60L52 66L60 78L72 84L92 98L110 112L120 120H0Z\" fill=\"url(#m2)\"/><path d=\"M0 108L20 100L36 96L52 102L70 100L92 110L118 116L142 122L170 118L200 112L232 110L262 116L304.8 108V152.4H0Z\" fill=\"url(#m3)\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 300.8,
+        "height": 148.4,
+        "radius": 10,
+        "stroke": "#F4F0F2",
+        "strokeWidth": 4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 22.5,
+        "width": 150,
+        "size": 15,
+        "text": "WASHINGTON",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 51,
+        "width": 28,
+        "size": 22,
+        "text": "N",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 84,
+        "width": 28,
+        "size": 22,
+        "text": "P",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 103,
+        "y": 46,
+        "width": 188,
+        "size": 68,
+        "text": "48261",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 7,
+        "scaleX": 0.88
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 75.4,
+        "y": 132.5,
+        "width": 154,
+        "size": 8,
+        "text": "Preserve Our National Parks",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 0.5
+      },
+      {
+        "id": "tab-boxes",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 196,
+        "y": 18,
+        "width": 84,
+        "height": 24,
+        "viewBox": [
+          196,
+          18,
+          84,
+          24
+        ],
+        "markup": "<path d=\"M202 22H238V40H202ZM238 22H274V40H238Z\" fill=\"none\" stroke=\"#1D2B3A\" stroke-width=\".7\"/>"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

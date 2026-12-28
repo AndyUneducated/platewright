@@ -1,0 +1,278 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ca-disabled",
+  "names": {
+    "en": "California · Disabled Person",
+    "zh": "加利福尼亚州 · 残障人士"
+  },
+  "country": "US",
+  "subdivision": "US-CA",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1995-present",
+  "serial": {
+    "pattern": "NNNNN\\D\\P",
+    "sample": "48261DP",
+    "hint": {
+      "en": "5 digits + stacked DP",
+      "zh": "5 位数字 + 竖排 DP"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48261"
+      },
+      {
+        "layer": "suffix-1",
+        "pattern": "\\D",
+        "sample": "D",
+        "label": {
+          "en": "Suffix, top",
+          "zh": "后缀（上）"
+        }
+      },
+      {
+        "layer": "suffix-2",
+        "pattern": "\\P",
+        "sample": "P",
+        "label": {
+          "en": "Suffix, bottom",
+          "zh": "后缀（下）"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_CAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_California",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Issued since 1995; before that the state gave only placards. The wheelchair is an original drawing. Yellowtail stands in for the script state name and Barlow Condensed for the dies. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FDFDFE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#D5D9DE",
+        "strokeWidth": 1
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 10,
+        "width": 150,
+        "size": 24,
+        "text": "California",
+        "font": "yellowtail",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CF2333"
+      },
+      {
+        "id": "symbol-panel",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 57,
+        "width": 56,
+        "height": 69,
+        "fill": "#1F55C8",
+        "radius": 7
+      },
+      {
+        "id": "symbol",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "us-west-wheelchair",
+        "visible": true,
+        "x": 19.5,
+        "y": 68,
+        "width": 42,
+        "height": 48.3,
+        "colors": {
+          "fill": "#FFFFFF"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 58,
+        "width": 184,
+        "size": 66,
+        "text": "48261",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B",
+        "letterSpacing": 6
+      },
+      {
+        "id": "suffix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 265,
+        "y": 60,
+        "width": 22,
+        "size": 27,
+        "text": "D",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B",
+        "scaleX": 1.05
+      },
+      {
+        "id": "suffix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 265,
+        "y": 95,
+        "width": 22,
+        "size": 27,
+        "text": "P",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B",
+        "scaleX": 1.05
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 12,
+        "width": 34,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14.5,
+        "y": 16.5,
+        "width": 31,
+        "size": 11,
+        "text": "JUN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 257,
+        "y": 12,
+        "width": 35,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#D9343B",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258.5,
+        "y": 17.25,
+        "width": 32,
+        "size": 9.5,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

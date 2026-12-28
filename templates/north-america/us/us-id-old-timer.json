@@ -1,0 +1,188 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-id-old-timer",
+  "names": {
+    "en": "Idaho · Old Timer",
+    "zh": "爱达荷州 · 老爷车"
+  },
+  "country": "US",
+  "subdivision": "US-ID",
+  "category": "historic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "4826",
+    "hint": {
+      "en": "1 to 4 digits",
+      "zh": "1 至 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_IDXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Idaho",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Bare metal plate with black embossing for old vehicles. The touring car at the left is an original drawing after the embossed one. Overpass stands in for the legends and Barlow Condensed for the dies. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 75,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#C9CACF"
+            },
+            {
+              "offset": 0.45,
+              "color": "#DEDFE3"
+            },
+            {
+              "offset": 0.7,
+              "color": "#B9BBC1"
+            },
+            {
+              "offset": 1,
+              "color": "#CDCED3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.6,
+        "height": 145.2,
+        "radius": 9,
+        "stroke": "#9DA0A8",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110.4,
+        "y": 13.5,
+        "width": 84,
+        "size": 18,
+        "text": "IDAHO",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 2.6
+      },
+      {
+        "id": "car",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "us-west-touring-car",
+        "visible": true,
+        "x": 17,
+        "y": 40,
+        "width": 98,
+        "height": 76,
+        "colors": {
+          "fill": "#101010"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 139,
+        "y": 42,
+        "width": 148,
+        "size": 68,
+        "text": "4826",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 6
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 91.4,
+        "y": 120,
+        "width": 122,
+        "size": 17.5,
+        "text": "OLD TIMER",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 11,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 11,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 134.2,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 134.2,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nv-electric",
+  "names": {
+    "en": "Nevada · Electric Vehicle",
+    "zh": "内华达州 · 电动车"
+  },
+  "country": "US",
+  "subdivision": "US-NV",
+  "category": "electric",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\E\\C NNNN",
+    "sample": "EC 4826",
+    "hint": {
+      "en": "Stacked EC + 4 digits",
+      "zh": "竖排 EC + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\E",
+        "sample": "E",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\C",
+        "sample": "C",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4826"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_NVXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Nevada",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Special plate for electric vehicles: a green field with a charging post, a blue lightning bolt and the words IT'S ELECTRIC. The artwork is an original simplified drawing. Barlow Italic stands in for the state name, Barlow Condensed for the legend and Barlow Semi Condensed for the dies. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#C9DBF1"
+      },
+      {
+        "id": "charger",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M0 0H76L70 62L88 60L80 100L78 152.4H0Z\" fill=\"#33B04A\"/><path d=\"M76 0L66 78H80L76 152.4L92 58H78L84 0Z\" fill=\"#4A8FE0\"/><path d=\"M80 6L72 72H86L79 124L89 62H75Z\" fill=\"#8CC0F2\"/><path d=\"M27 56Q27 50 33 50H49Q55 50 55 56V116H59V121H23V116H27ZM32 56V74H50V56Z\" fill=\"#10171A\" fill-rule=\"evenodd\"/><path d=\"M33.5 87H48.5V113H33.5ZM38 84H44V87H38Z\" fill=\"#E9F4F0\"/><path d=\"M35.4 90H46.6V94H35.4ZM35.4 96H46.6V100H35.4ZM35.4 102H46.6V106H35.4ZM35.4 108H46.6V111H35.4Z\" fill=\"#2F6FB8\"/><path d=\"M13 78V108Q13 114 18 113Q22 112 22 104V78Q22 74 27 74\" fill=\"none\" stroke=\"#10171A\" stroke-width=\"2\"/><path d=\"M7 62H19V69Q19 75 13 78Q7 75 7 69ZM9 55H11.4V62H9ZM14.6 55H17V62H14.6Z\" fill=\"#10171A\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.8,
+        "y": 1.8,
+        "width": 301.2,
+        "height": 148.8,
+        "radius": 10.2,
+        "stroke": "#F0F4F8",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 11,
+        "width": 136,
+        "size": 21,
+        "text": "NEVADA",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15171C",
+        "letterSpacing": 1.6,
+        "stroke": "#15171C",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 50,
+        "width": 22,
+        "size": 29,
+        "text": "E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15171C"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 85,
+        "width": 22,
+        "size": 28,
+        "text": "C",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15171C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 49,
+        "width": 154,
+        "size": 64,
+        "text": "4826",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#15171C",
+        "letterSpacing": 8,
+        "scaleX": 0.86
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 127,
+        "width": 106,
+        "size": 12.5,
+        "text": "IT'S ELECTRIC",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#15171C"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 13,
+        "width": 36,
+        "height": 21,
+        "radius": 1.2,
+        "fill": "#EBD93A",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.5,
+        "y": 18,
+        "width": 33,
+        "size": 11,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

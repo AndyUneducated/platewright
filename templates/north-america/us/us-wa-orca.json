@@ -1,0 +1,305 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wa-orca",
+  "names": {
+    "en": "Washington · Endangered Wildlife",
+    "zh": "华盛顿州 · 濒危野生动物（虎鲸）"
+  },
+  "country": "US",
+  "subdivision": "US-WA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\E\\W NNNNN",
+    "sample": "EW 48261",
+    "hint": {
+      "en": "Stacked EW + 5 digits",
+      "zh": "竖排 EW + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\E",
+        "sample": "E",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\W",
+        "sample": "W",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48261"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_WAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington_(state)",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Special plate for endangered species with a breaching killer whale. Whale, sea and cliffs are an original simplified drawing. Source Serif italic stands in for the lower legend. Overpass stands in for the state name, Barlow Condensed for the serial characters. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#DDF0F6"
+            },
+            {
+              "offset": 0.35,
+              "color": "#B9E2EC"
+            },
+            {
+              "offset": 0.75,
+              "color": "#8CCFDD"
+            },
+            {
+              "offset": 1,
+              "color": "#5FB3C6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "scene",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "viewBox": [
+          0,
+          0,
+          304.8,
+          152.4
+        ],
+        "markup": "<path d=\"M0 104H304.8V152.4H0Z\" fill=\"#6DB9CB\"/><path d=\"M200 104Q230 96 262 98T304.8 90V106H200Z\" fill=\"#8FB9BE\"/><path d=\"M0 112Q60 106 120 112T240 111T304.8 113M0 126Q70 120 140 126T304.8 126M0 142Q80 136 160 142T304.8 141\" fill=\"none\" stroke=\"#A9DBE5\" stroke-width=\"1.6\"/><path d=\"M16 118Q22 102 34 108Q42 98 50 108Q62 102 70 116Q80 118 76 124H10Q8 120 16 118Z\" fill=\"#F2FAFB\"/><path d=\"M34 114Q28 98 34 82Q40 62 56 50Q66 44 75 47Q79 50 74 56Q70 60 71 68Q70 86 58 100Q48 112 44 116Z\" fill=\"#12181E\"/><path d=\"M37 72Q26 66 12 66Q24 72 32 82ZM60 84L72 98Q62 100 54 92Z\" fill=\"#12181E\"/><path d=\"M73 57Q64 58 60 68Q58 80 48 92Q42 102 41 113L46 114Q58 100 66 82Q70 70 71 62Z\" fill=\"#F4F8F9\"/><path d=\"M61 52Q66 48 69 51Q66 55 60 56Z\" fill=\"#F4F8F9\"/><path d=\"M36 98Q30 106 24 110Q34 112 40 106Z\" fill=\"#12181E\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 300.8,
+        "height": 148.4,
+        "radius": 10,
+        "stroke": "#EEF4F7",
+        "strokeWidth": 4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 22.5,
+        "width": 150,
+        "size": 15,
+        "text": "WASHINGTON",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 51,
+        "width": 28,
+        "size": 22,
+        "text": "E",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 84,
+        "width": 28,
+        "size": 22,
+        "text": "W",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 103,
+        "y": 46,
+        "width": 188,
+        "size": 68,
+        "text": "48261",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101114",
+        "letterSpacing": 7,
+        "scaleX": 0.88
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 74.4,
+        "y": 127.5,
+        "width": 156,
+        "size": 11.5,
+        "text": "Endangered Wildlife",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D4A63",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 196,
+        "y": 21,
+        "width": 38,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#2C6FC4",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 197.5,
+        "y": 25,
+        "width": 35,
+        "size": 11,
+        "text": "6",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 236,
+        "y": 21,
+        "width": 40,
+        "height": 19,
+        "radius": 1.2,
+        "fill": "#2F9A8A",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 237.5,
+        "y": 25.75,
+        "width": 37,
+        "size": 9.5,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

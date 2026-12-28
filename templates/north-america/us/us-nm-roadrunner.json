@@ -1,0 +1,276 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-nm-roadrunner",
+  "names": {
+    "en": "New Mexico · Share With Wildlife Roadrunner",
+    "zh": "新墨西哥州 · 野生动物（走鹃）"
+  },
+  "country": "US",
+  "subdivision": "US-NM",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "LLNNN\\W\\L",
+    "sample": "RX482WL",
+    "letters": "ABCDFGHJKLMNPRSTWXYZ",
+    "hint": {
+      "en": "2 letters + 3 digits + stacked WL",
+      "zh": "2 位字母 + 3 位数字 + 竖排 WL"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLNNN",
+        "sample": "RX482"
+      },
+      {
+        "layer": "suffix-1",
+        "pattern": "\\W",
+        "sample": "W",
+        "label": {
+          "en": "Suffix, top",
+          "zh": "后缀（上）"
+        }
+      },
+      {
+        "layer": "suffix-2",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "Suffix, bottom",
+          "zh": "后缀（下）"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_NMXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_Mexico",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "One of the Share With Wildlife plates. The roadrunner, the state bird, is an original simplified drawing. Serial letters are assumed to follow the general issue. Barlow Condensed stands in for the dies and Overpass for the legends. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#EFCB7E"
+            },
+            {
+              "offset": 0.5,
+              "color": "#E7B55C"
+            },
+            {
+              "offset": 1,
+              "color": "#DDA048"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 298.8,
+        "height": 146.4,
+        "radius": 9.2,
+        "stroke": "#7E2A22",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "roadrunner",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 8,
+        "y": 18,
+        "width": 78,
+        "height": 98,
+        "viewBox": [
+          8,
+          18,
+          78,
+          98
+        ],
+        "markup": "<path d=\"M14 20L20 42L30 62L38 74L44 66L36 52L24 32Z\" fill=\"#26303F\"/><path d=\"M12 32L20 52L32 70L36 74\" stroke=\"#F1E7D2\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M28 60Q38 52 46 48Q50 38 50 32Q50 22 60 22Q68 22 70 29L82 32L70 34Q66 40 66 48Q68 64 60 76Q50 86 40 84Q30 78 28 60Z\" fill=\"#5B4636\"/><path d=\"M52 44Q58 40 66 44Q68 62 60 76Q54 82 48 80Q56 64 52 44Z\" fill=\"#D9B895\"/><path d=\"M50 30Q48 20 56 18Q66 16 70 28L62 25Z\" fill=\"#1E2734\"/><circle cx=\"63.6\" cy=\"28.4\" r=\"1.6\" fill=\"#F6E08A\"/><circle cx=\"63.6\" cy=\"28.4\" r=\".8\" fill=\"#111\"/><path d=\"M66 28.4L70 29\" stroke=\"#C4483A\" stroke-width=\"1.6\"/><g stroke=\"#F1E7D2\" stroke-width=\"1.2\"><path d=\"M34 60L42 64M36 66L44 70M40 56L47 60M42 74L48 76M56 50L57 54M60 48L61 52M57 58L58 62\"/></g><path d=\"M42 83L38 104L30 108M38 104L44 109M52 82L56 102L50 108M56 102L64 106\" stroke=\"#3C4653\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M16 100Q40 95 74 99\" stroke=\"#7B5232\" stroke-width=\"2.6\" fill=\"none\"/>"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 75.4,
+        "y": 14,
+        "width": 154,
+        "size": 9.4,
+        "text": "SHARE WITH WILDLIFE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FAF2DC",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 91,
+        "y": 31,
+        "width": 166,
+        "size": 71,
+        "text": "RX482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#86241F",
+        "letterSpacing": 3.5,
+        "scaleX": 0.8
+      },
+      {
+        "id": "suffix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 263,
+        "y": 33,
+        "width": 26,
+        "size": 29,
+        "text": "W",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#86241F"
+      },
+      {
+        "id": "suffix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 263,
+        "y": 71,
+        "width": 26,
+        "size": 29,
+        "text": "L",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#86241F"
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 49.4,
+        "y": 110,
+        "width": 206,
+        "size": 14,
+        "text": "NEW MEXICO USA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FAF2DC",
+        "letterSpacing": 0.6,
+        "stroke": "#FAF2DC",
+        "strokeWidth": 0.8,
+        "scaleX": 1.05
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 75.4,
+        "y": 130.5,
+        "width": 154,
+        "size": 8.6,
+        "text": "LAND OF ENCHANTMENT",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#86241F",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 260,
+        "y": 121,
+        "width": 31,
+        "height": 18,
+        "fill": "#E7B55C",
+        "stroke": "#F4E3BC",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

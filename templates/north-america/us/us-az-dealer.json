@@ -1,0 +1,211 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-az-dealer",
+  "names": {
+    "en": "Arizona · Vehicle Dealer",
+    "zh": "亚利桑那州 · 车辆经销商"
+  },
+  "country": "US",
+  "subdivision": "US-AZ",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\D\\LNLNN",
+    "sample": "DL4R82",
+    "hint": {
+      "en": "DL + 4 letters and digits",
+      "zh": "DL + 4 位字母与数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_AZXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Arizona",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Blue dealer plate, white lettering. The serial format is read from the photographed plate DLOR25, whose third character may be a zero or a letter O; the pattern assumes a digit. Barlow Condensed stands in for the dies and Overpass for the state name. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#232C78"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 301.6,
+        "height": 149.2,
+        "radius": 10.4,
+        "stroke": "#E9EAEE",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 82.4,
+        "y": 14,
+        "width": 140,
+        "size": 13,
+        "text": "ARIZONA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F6",
+        "letterSpacing": 3,
+        "scaleX": 1.1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46.4,
+        "y": 38,
+        "width": 212,
+        "size": 70,
+        "text": "DL4R82",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F6",
+        "letterSpacing": 5
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 119,
+        "width": 150,
+        "size": 18,
+        "text": "VEHICLE DEALER",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F6",
+        "letterSpacing": 1
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 13,
+        "width": 17,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.5,
+        "y": 20,
+        "width": 14,
+        "size": 6,
+        "text": "SEP",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 274,
+        "y": 13,
+        "width": 18,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#1B1C1F",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 275.5,
+        "y": 18,
+        "width": 15,
+        "size": 10,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

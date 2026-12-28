@@ -1,0 +1,346 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ca-dealer",
+  "names": {
+    "en": "California · Dealer",
+    "zh": "加利福尼亚州 · 经销商"
+  },
+  "country": "US",
+  "subdivision": "US-CA",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1998-present",
+  "serial": {
+    "pattern": "\\D\\L\\R NNN NNL",
+    "sample": "DLR 482 21A",
+    "hint": {
+      "en": "3 to 5 digits between DLR and a stacked code",
+      "zh": "DLR 与竖排代码之间为数字"
+    },
+    "segments": [
+      {
+        "layer": "dealer-1",
+        "pattern": "\\D",
+        "sample": "D",
+        "label": {
+          "en": "DLR, top",
+          "zh": "DLR（上）"
+        }
+      },
+      {
+        "layer": "dealer-2",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "DLR, middle",
+          "zh": "DLR（中）"
+        }
+      },
+      {
+        "layer": "dealer-3",
+        "pattern": "\\R",
+        "sample": "R",
+        "label": {
+          "en": "DLR, bottom",
+          "zh": "DLR（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482"
+      },
+      {
+        "layer": "plate-1",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Plate code, top",
+          "zh": "牌照代码（上）"
+        }
+      },
+      {
+        "layer": "plate-2",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Plate code, middle",
+          "zh": "牌照代码（中）"
+        }
+      },
+      {
+        "layer": "plate-3",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Plate code, bottom",
+          "zh": "牌照代码（下）"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_CAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_California",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Dealer number in the middle, DLR stacked at the left and the number of the individual plate stacked at the right (here 21A). The photograph shows the 1998 sesquicentennial slogan; it is left out here, as on later plates, which were not seen for this class. The year sticker box is drawn as on other plates. Yellowtail stands in for the script state name and Barlow Condensed for the dies. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FDFDFE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#D5D9DE",
+        "strokeWidth": 1
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 10,
+        "width": 150,
+        "size": 24,
+        "text": "California",
+        "font": "yellowtail",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CF2333"
+      },
+      {
+        "id": "dealer-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 59,
+        "width": 26,
+        "size": 18,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "dealer-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 83.5,
+        "width": 26,
+        "size": 18,
+        "text": "L",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "dealer-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 108,
+        "width": 26,
+        "size": 18,
+        "text": "R",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 58,
+        "width": 150,
+        "size": 66,
+        "text": "482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B",
+        "letterSpacing": 8
+      },
+      {
+        "id": "plate-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 259,
+        "y": 59,
+        "width": 26,
+        "size": 18,
+        "text": "2",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "plate-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 259,
+        "y": 83.5,
+        "width": 26,
+        "size": 18,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "plate-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 259,
+        "y": 108,
+        "width": 26,
+        "size": 18,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 12,
+        "width": 34,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14.5,
+        "y": 16.5,
+        "width": 31,
+        "size": 11,
+        "text": "APR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 257,
+        "y": 12,
+        "width": 35,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#D9343B",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258.5,
+        "y": 17.25,
+        "width": 32,
+        "size": 9.5,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

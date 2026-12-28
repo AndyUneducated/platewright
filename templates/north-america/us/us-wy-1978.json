@@ -1,0 +1,309 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-wy-1978",
+  "names": {
+    "en": "Wyoming · Fence 1978",
+    "zh": "怀俄明州 · 1978 年围栏款"
+  },
+  "country": "US",
+  "subdivision": "US-WY",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1978-1982",
+  "serial": {
+    "pattern": "4 NNNLL",
+    "sample": "4 482BH",
+    "hint": {
+      "en": "County number + 3 digits + stacked letters",
+      "zh": "县编号 + 3 位数字 + 竖排 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "county",
+        "pattern": "4",
+        "sample": "4",
+        "label": {
+          "en": "County number",
+          "zh": "县编号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482"
+      },
+      {
+        "layer": "suffix-1",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Suffix, top",
+          "zh": "后缀（上）"
+        }
+      },
+      {
+        "layer": "suffix-2",
+        "pattern": "L",
+        "sample": "H",
+        "label": {
+          "en": "Suffix, bottom",
+          "zh": "后缀（下）"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_WYXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Wyoming",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Brown on white with a rail fence at the bottom and the state name on a wooden sign. 4 is Sweetwater County. Smaller counties had plain numbers. Fence and sign are original simplified drawings. Rye stands in for the western lettering and Barlow Condensed for the dies. The bucking horse and rider is an original drawing, not the registered Bucking Horse and Rider mark. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F3EFE6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298,
+        "height": 145.6,
+        "radius": 9,
+        "stroke": "#D9D0C0",
+        "strokeWidth": 1
+      },
+      {
+        "id": "sign",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 8,
+        "width": 304.8,
+        "height": 30,
+        "viewBox": [
+          0,
+          8,
+          304.8,
+          30
+        ],
+        "markup": "<path d=\"M112 12L292 10L290 15L296 18L291 22L295 27L288 33L114 34L118 29L110 26L116 21L109 17Z\" fill=\"#B97A5C\"/><path d=\"M116 17L286 15M120 24L290 22M116 30L284 28\" stroke=\"#A0623F\" stroke-width=\".8\"/><path d=\"M8 14L52 12L54 32L10 33Z\" fill=\"#B97A5C\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 139,
+        "y": 14,
+        "width": 130,
+        "size": 14.5,
+        "text": "WYOMING",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F0E4",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "year",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14,
+        "width": 30,
+        "size": 14.5,
+        "text": "78",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F0E4"
+      },
+      {
+        "id": "fence",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 112,
+        "width": 304.8,
+        "height": 34,
+        "viewBox": [
+          0,
+          112,
+          304.8,
+          34
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#A65A3A\" stroke-width=\"2.4\"><path d=\"M20 140L62 128M24 134L64 133M58 124V142\"/><path d=\"M122 126L180 124L236 126L290 124M124 133L178 131L238 133L292 131M126 139L182 138L236 140L290 138\"/><path d=\"M126 121V143M176 119V143M232 121V144M286 119V143\" stroke-width=\"3\"/><path d=\"M12 144Q80 140 150 145T294 143\" stroke-width=\"1.6\"/></g>"
+      },
+      {
+        "id": "county",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 43,
+        "width": 32,
+        "size": 66,
+        "text": "4",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B3A20"
+      },
+      {
+        "id": "horse",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "us-wy-sep",
+        "visible": true,
+        "x": 50,
+        "y": 31,
+        "width": 60.04,
+        "height": 92,
+        "colors": {
+          "fill": "#6B3A20"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 43,
+        "width": 116,
+        "size": 66,
+        "text": "482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B3A20",
+        "letterSpacing": 6
+      },
+      {
+        "id": "suffix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 42,
+        "width": 26,
+        "size": 28,
+        "text": "B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B3A20"
+      },
+      {
+        "id": "suffix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 79,
+        "width": 26,
+        "size": 28,
+        "text": "H",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B3A20"
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 20,
+        "y": 12,
+        "width": 32,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#F4F4F0",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "sticker-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 21.5,
+        "y": 17,
+        "width": 29,
+        "size": 10,
+        "text": "82",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 11.2,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 11.2,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 134,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 134,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ut-highway-patrol",
+  "names": {
+    "en": "Utah · Highway Patrol",
+    "zh": "犹他州 · 公路巡警"
+  },
+  "country": "US",
+  "subdivision": "US-UT",
+  "category": "police",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\U\\H\\P NNN",
+    "sample": "UHP 482",
+    "hint": {
+      "en": "UHP + 3 digits",
+      "zh": "UHP + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\U\\H\\P",
+        "sample": "UHP",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "482"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_UTXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Utah",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Marked vehicles of the Utah Highway Patrol. The golden beehive, the badge of the patrol and a symbol of the state, stands between letters and digits under a band with red rock scenery; both are original simplified drawings. EX on the sticker means exempt. Source Serif italic stands in for the state name, Barlow Condensed for the dies and Barlow Semi Condensed for the lettering on the beehive. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#EFF1F4"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 298,
+        "height": 145.6,
+        "radius": 9,
+        "stroke": "#CDD3DA",
+        "strokeWidth": 1
+      },
+      {
+        "id": "scenery",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 6,
+        "width": 304.8,
+        "height": 44,
+        "viewBox": [
+          0,
+          6,
+          304.8,
+          44
+        ],
+        "markup": "<path d=\"M0 6H304.8V48H0Z\" fill=\"#5E9CE0\"/><path d=\"M0 44V26Q12 14 30 14Q50 14 60 30L70 40H92L98 44Z\" fill=\"#C06A3C\"/><path d=\"M14 34Q18 20 32 21Q42 23 42 34Q30 38 14 34Z\" fill=\"#5E9CE0\"/><path d=\"M190 44L200 36L222 40L240 28L250 36L260 24L270 36L282 22L290 34L304.8 24V44Z\" fill=\"#C98463\"/><path d=\"M0 40Q70 40 84 34L88 14H104L108 32Q124 42 150 42Q196 42 208 32L214 18L222 13H250L254 26L262 36L304.8 41V48H0Z\" fill=\"#6E2F2A\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.8,
+        "y": 1.8,
+        "width": 301.2,
+        "height": 148.8,
+        "radius": 10.2,
+        "stroke": "#EFF1F4",
+        "strokeWidth": 7
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 13,
+        "width": 60,
+        "size": 19,
+        "text": "Utah!",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2A6A",
+        "scaleX": 0.9
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 62,
+        "width": 92,
+        "size": 50,
+        "text": "UHP",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181C",
+        "letterSpacing": 3
+      },
+      {
+        "id": "beehive",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 98,
+        "y": 60,
+        "width": 108,
+        "height": 84,
+        "viewBox": [
+          98,
+          60,
+          108,
+          84
+        ],
+        "markup": "<path d=\"M112 132Q104 100 122 82Q136 66 152 66Q168 66 182 82Q200 100 192 132Z\" fill=\"#E9B32B\" stroke=\"#7A5A24\" stroke-width=\"2.4\"/><path d=\"M118 88Q152 78 186 88M110 102Q152 92 194 102M109 116Q152 108 195 116M124 78Q152 70 180 78\" fill=\"none\" stroke=\"#C08A1C\" stroke-width=\"1.4\"/><path d=\"M147 132V126Q152 121 157 126V132Z\" fill=\"#3A2414\"/><path d=\"M106 129H198L206 138V142H98V138Z\" fill=\"#5B3420\"/><path d=\"M98 138H206V142H98Z\" fill=\"#8A7A6C\"/>"
+      },
+      {
+        "id": "hive-1",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 79,
+        "width": 40,
+        "size": 8.6,
+        "text": "UTAH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1B0E",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "hive-2",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 93,
+        "width": 68,
+        "size": 9.6,
+        "text": "HIGHWAY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1B0E",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "hive-3",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 108,
+        "width": 60,
+        "size": 9.6,
+        "text": "PATROL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1B0E",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 62,
+        "width": 80,
+        "size": 50,
+        "text": "482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181C",
+        "letterSpacing": 3.4
+      },
+      {
+        "id": "county",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 122,
+        "width": 22,
+        "size": 13,
+        "text": "SL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8E2532"
+      },
+      {
+        "id": "exempt",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 40,
+        "y": 115,
+        "width": 37,
+        "height": 25,
+        "radius": 1.2,
+        "fill": "#C93A40",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "exempt-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 41.5,
+        "y": 120,
+        "width": 34,
+        "size": 15,
+        "text": "EX",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 12.3,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 132.9,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

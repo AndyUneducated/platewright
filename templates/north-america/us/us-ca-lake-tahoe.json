@@ -1,0 +1,257 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-ca-lake-tahoe",
+  "names": {
+    "en": "California · Lake Tahoe",
+    "zh": "加利福尼亚州 · 太浩湖"
+  },
+  "country": "US",
+  "subdivision": "US-CA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "\\1\\U\\ELNNN",
+    "sample": "1UET482",
+    "hint": {
+      "en": "1UE and a letter + 3 digits",
+      "zh": "1UE 加 1 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_CAXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_California",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Second design of the Lake Tahoe plate, sold to protect the lake: an orange sky over snowy mountains and blue water. The year comes from the commercial version in the Wikipedia table; the scene is an original simplified drawing. Yellowtail stands in for the script state name and Barlow Condensed for the dies. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#EDA63A"
+            },
+            {
+              "offset": 0.24,
+              "color": "#F6D9A0"
+            },
+            {
+              "offset": 0.36,
+              "color": "#FBF6EA"
+            },
+            {
+              "offset": 0.55,
+              "color": "#F4F8FA"
+            },
+            {
+              "offset": 0.8,
+              "color": "#8CC4E6"
+            },
+            {
+              "offset": 1,
+              "color": "#2C86C8"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mountains",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 38,
+        "width": 304.8,
+        "height": 44,
+        "viewBox": [
+          0,
+          38,
+          304.8,
+          44
+        ],
+        "markup": "<path d=\"M0 60L12 54L26 50L40 57L54 48L68 54L84 51L100 59L118 50L132 56L150 47L166 55L184 50L200 58L218 48L236 56L252 45L268 54L284 49L304.8 57V82H0Z\" fill=\"#A7D0E8\"/><path d=\"M26 50L40 57L34 66L26 58L18 68L12 62ZM54 48L68 54L62 64L54 56L46 66L42 58ZM118 50L132 56L126 66L118 58L108 68L104 60ZM150 47L166 55L160 64L150 56L142 66L138 56ZM218 48L236 56L230 66L218 57L210 68L204 60ZM252 45L268 54L264 64L252 55L244 66L240 56Z\" fill=\"#F3F8FB\"/><path d=\"M0 76H304.8V82H0Z\" fill=\"#CFE5F0\"/>"
+      },
+      {
+        "id": "rim",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 300.8,
+        "height": 148.4,
+        "radius": 10,
+        "stroke": "#F5F3EE",
+        "strokeWidth": 4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 77.4,
+        "y": 10,
+        "width": 150,
+        "size": 24,
+        "text": "California",
+        "font": "yellowtail",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CF2333"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 21.4,
+        "y": 58,
+        "width": 262,
+        "size": 66,
+        "text": "1UET482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14204E",
+        "letterSpacing": 7
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 89.4,
+        "y": 133,
+        "width": 126,
+        "size": 7.6,
+        "text": "PROTECT LAKE TAHOE",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CFE5F3",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 12,
+        "width": 34,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 14.5,
+        "y": 16.5,
+        "width": 31,
+        "size": 11,
+        "text": "OCT",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F2A6B"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 257,
+        "y": 12,
+        "width": 35,
+        "height": 20,
+        "radius": 1.2,
+        "fill": "#D9343B",
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 258.5,
+        "y": 17.25,
+        "width": 32,
+        "size": 9.5,
+        "text": "2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

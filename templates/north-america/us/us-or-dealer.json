@@ -1,0 +1,209 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-or-dealer",
+  "names": {
+    "en": "Oregon · Dealer 1977",
+    "zh": "俄勒冈州 · 1977 年经销商款"
+  },
+  "country": "US",
+  "subdivision": "US-OR",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1977-1983",
+  "serial": {
+    "pattern": "\\D\\A NNNNL",
+    "sample": "DA 4826C",
+    "hint": {
+      "en": "Stacked DA + 4 digits + 1 letter",
+      "zh": "竖排 DA + 4 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\D",
+        "sample": "D",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNL",
+        "sample": "4826C"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ORXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oregon",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Dealer plate with the last two digits of the year embossed at the lower right, here 83. Current plates have OREGON at the top and DEALER at the bottom; no picture of one was found. Barlow Condensed stands in for the dies and Overpass for the legends. Gold and blue are read from photographs, which vary from yellow to orange. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F0AC1B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.2,
+        "y": 5.2,
+        "width": 294.4,
+        "height": 142,
+        "radius": 8,
+        "stroke": "#1C2140",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 24,
+        "width": 36,
+        "size": 34,
+        "text": "D",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 67,
+        "width": 36,
+        "size": 34,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 69,
+        "y": 24,
+        "width": 218,
+        "size": 74,
+        "text": "4826C",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 6
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 113,
+        "width": 232,
+        "size": 19,
+        "text": "OREGON DEALER",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 2.6
+      },
+      {
+        "id": "year",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 260,
+        "y": 113,
+        "width": 32,
+        "size": 19,
+        "text": "83",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 11.4,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 11.4,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 133.8,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 133.8,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

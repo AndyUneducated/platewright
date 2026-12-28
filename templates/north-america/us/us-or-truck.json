@@ -1,0 +1,247 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-or-truck",
+  "names": {
+    "en": "Oregon · Truck",
+    "zh": "俄勒冈州 · 卡车"
+  },
+  "country": "US",
+  "subdivision": "US-OR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1974-present",
+  "serial": {
+    "pattern": "\\TNNNNNN",
+    "sample": "T482617",
+    "hint": {
+      "en": "T + 6 digits",
+      "zh": "T + 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\T",
+        "sample": "T",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNN",
+        "sample": "482617"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ORXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oregon",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Trucks of up to 26,000 lb that work only within Oregon. The T is smaller than the digits and the stickers sit in an embossed box at the bottom. Barlow Condensed stands in for the dies and Overpass for the legends. Gold and blue are read from photographs, which vary from yellow to orange. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F0AC1B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.2,
+        "y": 5.2,
+        "width": 294.4,
+        "height": 142,
+        "radius": 8,
+        "stroke": "#1C2140",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "sticker-box",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 82,
+        "y": 108,
+        "width": 142,
+        "height": 40,
+        "viewBox": [
+          82,
+          108,
+          142,
+          40
+        ],
+        "markup": "<path d=\"M83 147V118Q83 110 91 110H215Q223 110 223 118V147\" fill=\"none\" stroke=\"#1C2140\" stroke-width=\"2.4\"/>"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 94.4,
+        "y": 14,
+        "width": 116,
+        "size": 17,
+        "text": "OREGON",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 2.6,
+        "scaleX": 0.95
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 50,
+        "width": 32,
+        "size": 40,
+        "text": "T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "scaleX": 1.25
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 38,
+        "width": 236,
+        "size": 66,
+        "text": "482617",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 4.5
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 88,
+        "y": 115,
+        "width": 130,
+        "height": 29,
+        "fill": "#F3F3F1",
+        "radius": 1,
+        "stroke": "#00000033",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "sticker-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 91,
+        "y": 122,
+        "width": 42,
+        "size": 15,
+        "text": "SEP.",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-state",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 147,
+        "y": 131,
+        "width": 32,
+        "size": 6,
+        "text": "OREGON",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 190,
+        "y": 122,
+        "width": 24,
+        "size": 15,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 11.4,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 11.4,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 133.8,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 133.8,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}

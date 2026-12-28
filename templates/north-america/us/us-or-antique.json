@@ -1,0 +1,210 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "us-or-antique",
+  "names": {
+    "en": "Oregon · Antique Vehicle",
+    "zh": "俄勒冈州 · 古董车"
+  },
+  "country": "US",
+  "subdivision": "US-OR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "late 1990s-present",
+  "serial": {
+    "pattern": "\\A\\Q NNNNN",
+    "sample": "AQ 48261",
+    "hint": {
+      "en": "Stacked AQ + 5 digits",
+      "zh": "竖排 AQ + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix-1",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Prefix, top",
+          "zh": "前缀（上）"
+        }
+      },
+      {
+        "layer": "prefix-2",
+        "pattern": "\\Q",
+        "sample": "Q",
+        "label": {
+          "en": "Prefix, bottom",
+          "zh": "前缀（下）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48261"
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/usa/US_ORXX.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Oregon",
+    "https://aamva.org/getmedia/7ffefe23-e5d7-4e7b-9393-744be0d25be2/License-Plate-Standard-Edition-3_final.pdf"
+  ],
+  "notes": "Antique vehicles; no validation stickers. Older plates carry ANTIQUE VEHICLE at the top. Barlow Condensed stands in for the dies and Overpass for the legends. Gold and blue are read from photographs, which vary from yellow to orange. Plate size is the AAMVA standard 12 x 6 in; character heights are estimated from photographs. Kept at likeness: layout and colours were compared with a photograph only about 170 px wide.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F0AC1B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.2,
+        "y": 5.2,
+        "width": 294.4,
+        "height": 142,
+        "radius": 8,
+        "stroke": "#1C2140",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 94.4,
+        "y": 14,
+        "width": 116,
+        "size": 17,
+        "text": "OREGON",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 2.6,
+        "scaleX": 0.95
+      },
+      {
+        "id": "prefix-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 36,
+        "width": 32,
+        "size": 35,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140"
+      },
+      {
+        "id": "prefix-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 79,
+        "width": 32,
+        "size": 35,
+        "text": "Q",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 38,
+        "width": 192,
+        "size": 72,
+        "text": "48261",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 6
+      },
+      {
+        "id": "class",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 33.4,
+        "y": 121,
+        "width": 238,
+        "size": 13.5,
+        "text": "ANTIQUE  VEHICLE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2140",
+        "letterSpacing": 2.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 11.4,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 11.4,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 59.9,
+        "y": 133.8,
+        "width": 7.2,
+        "height": 7.2
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 237.7,
+        "y": 133.8,
+        "width": 7.2,
+        "height": 7.2
+      }
+    ]
+  }
+}
