@@ -8,7 +8,7 @@
   },
   "country": "CL",
   "category": "motorcycle",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "2014-present",
   "serial": {
     "pattern": "LLL.NN",
@@ -20,17 +20,20 @@
     }
   },
   "sources": [
+    "https://www.bcn.cl/leychile/navegar?idNorma=133287",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014_BJH%E2%80%A261_motocicleta_con_FE-Schrift.jpg",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Chile_2014_FLB.49_motocicleta_con_FE-Schrift.jpg",
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Chile",
     "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Chile",
     "http://www.worldlicenseplates.com/world/SA_CHIL.html"
   ],
-  "notes": "The size of 145 x 120 mm is documented. A photograph shows a plain white plate without a printed frame, CHILE above and a low dot between letters and digits; character height and positions are measured from it. Share Tech, thickened, stands in for FE-Schrift.",
-  "verified": "2026-12-27",
+  "notes": "Supreme Decree 53 of 1984 of the transport ministry, as amended, sets 145 x 120 mm, letters 34 mm and digits 32 mm high, a dot of 5 mm and CHILE 10 mm high, all with a tolerance of 5 percent; the serial is drawn 33 mm high throughout, which is within both tolerances. Positions, spacing and the thin frame are measured on a straight-on photograph (BJH 61) and compared with a second one (FLB 49). The dot is at half height on early plates and on the baseline, as here, on later ones. Share Tech, widened and thickened, stands in for FE-Schrift. The faint marks of the civil registry are left out.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 145,
       "height": 120,
-      "cornerRadius": 8
+      "cornerRadius": 9
     },
     "layers": [
       {
@@ -45,39 +48,55 @@
         "fill": "#FFFFFF"
       },
       {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 138.6,
+        "height": 113.6,
+        "radius": 6.5,
+        "stroke": "#111111",
+        "strokeWidth": 1.1
+      },
+      {
         "id": "country",
         "role": "legend-top",
         "type": "text",
         "visible": true,
-        "x": 29,
-        "y": 15.6,
-        "width": 87,
-        "size": 14.4,
+        "x": 36,
+        "y": 20.6,
+        "width": 73,
+        "size": 9.4,
         "text": "CHILE",
-        "font": "overpass",
+        "font": "share-tech-mono",
         "align": "middle",
-        "letterSpacing": 3.5,
+        "letterSpacing": 6.2,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "scaleX": 1.25,
+        "strokeWidth": 0.9,
+        "stroke": "#111111"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 7,
+        "x": 9,
         "y": 48.6,
-        "width": 131,
-        "size": 42.76,
-        "scaleX": 0.82,
+        "width": 127,
+        "size": 31.6,
+        "scaleX": 1.18,
         "text": "KDT.48",
         "font": "share-tech",
         "align": "middle",
-        "letterSpacing": -1.9,
+        "letterSpacing": 0.6,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.24
+        "strokeWidth": 1.4
       }
     ]
   }
