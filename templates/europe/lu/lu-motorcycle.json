@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lu-motorcycle",
+  "names": {
+    "en": "Luxembourg · Motorcycle",
+    "zh": "卢森堡 · 摩托车"
+  },
+  "country": "LU",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "FU 2610",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters above, 4 digits below",
+      "zh": "上行 2 位字母，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-top",
+        "pattern": "LL",
+        "sample": "FU",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2610",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Luxembourg",
+    "https://commons.wikimedia.org/wiki/File:Luxembourg_motorcycle_plate.jpg",
+    "https://commons.wikimedia.org/wiki/File:Luxembourg,_plaque_d'immatriculation,_mod%C3%A8le_MC-2-3.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/luxemburg.htm",
+    "https://www.cartegrise.com/plaque-immatriculation-siv/pays/luxembourg"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. The size, 200 x 140 mm, comes from a commercial guide; a single-row plate of 270 x 80 mm exists as well. A straight-on photograph and the published drawing have the same proportions; character height, rows and band are measured from the photograph. The security code that the maker adds is left out. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 140,
+        "fill": "#FBB80F"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 31,
+        "height": 61,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 10,
+        "width": 23,
+        "height": 23,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 43,
+        "width": 29,
+        "size": 16,
+        "scaleX": 1,
+        "text": "L",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 194.8,
+        "height": 134.8,
+        "radius": 7.5,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 18.5,
+        "width": 71,
+        "size": 47,
+        "scaleX": 0.77,
+        "text": "FU",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 9,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 29,
+        "y": 78.5,
+        "width": 142,
+        "size": 47,
+        "scaleX": 0.92,
+        "text": "2610",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

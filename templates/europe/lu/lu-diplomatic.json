@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lu-diplomatic",
+  "names": {
+    "en": "Luxembourg · Diplomatic",
+    "zh": "卢森堡 · 外交牌照"
+  },
+  "country": "LU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "\\C\\D NN-NN",
+    "sample": "CD 25-02",
+    "hint": {
+      "en": "CD + country code + serial number",
+      "zh": "CD + 国家代码 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Corps",
+          "zh": "外交使团"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "25-02",
+        "label": {
+          "en": "Country and number",
+          "zh": "国家与号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Luxembourg",
+    "https://commons.wikimedia.org/wiki/File:Luxembourg,_plaque_d'immatriculation,_mod%C3%A8le_CD-1-1.jpg",
+    "https://commons.wikimedia.org/wiki/File:CD_21_Luxembourg_Vice_Prime_Minister.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/luxemburg.htm",
+    "https://www.matriculasdelmundo.com/en/luxembourg.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. The size is as published; the positions of CD, the seal and the number are measured from the published drawing and compared with two photographs. The first two digits stand for the country, 70 and above for international organisations. The seal of the Ministry of Transport is a simplified original drawing without its lettering; newer plates have a different seal. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FBB80F"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8,
+        "y": 9,
+        "width": 38,
+        "height": 38,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 68,
+        "width": 44,
+        "size": 20,
+        "scaleX": 1,
+        "text": "L",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 19.8,
+        "width": 109,
+        "size": 70.4,
+        "scaleX": 0.87,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 183,
+        "y": 35,
+        "width": 40,
+        "height": 40,
+        "asset": "lu-ministry-seal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 236,
+        "y": 19.8,
+        "width": 270,
+        "size": 70.4,
+        "scaleX": 0.95,
+        "text": "25-02",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

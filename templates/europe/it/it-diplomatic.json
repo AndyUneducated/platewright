@@ -1,0 +1,220 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-diplomatic",
+  "names": {
+    "en": "Italy · Diplomatic",
+    "zh": "意大利 · 外交牌照"
+  },
+  "country": "IT",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1995-2024",
+  "serial": {
+    "pattern": "\\C\\D NNNN \\X\\G",
+    "sample": "CD 0214 XG",
+    "hint": {
+      "en": "CD + 4 digits + 2-letter mission code",
+      "zh": "CD + 4 位数字 + 2 位使团代码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Corps",
+          "zh": "外交使团"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0214",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "country",
+        "pattern": "\\X\\G",
+        "sample": "XG",
+        "label": {
+          "en": "Mission code",
+          "zh": "使团代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://it.wikipedia.org/wiki/Targhe_d%27immatricolazione_dell%27Italia",
+    "https://commons.wikimedia.org/wiki/File:Targa_automobilistica_Italia_1985_CD_063_GE_Corpo_Diplomatico_Taiwan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Italian_license_plates_02.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/italie.htm",
+    "https://rivistagiuridica.aci.it/fileadmin/Documenti/2023/Normativa/Decreti_Ministeriali/targhe_speciali.pdf"
+  ],
+  "notes": "Gidole with a stroke stands in for the Italian dies. Blue CD and mission code, black digits, the state mark and an oval I at the top follow photographs. XG is the code of the Holy See; consular plates begin with CC. No source gives the size of this issue: 340 x 109 mm is that of the civilian front plate of 1985 and has the proportions of the photographs, from which the characters are measured. Plates of 1985 to 1995 had three digits and no dots. Since 2024 a new issue has five blue digits and no mission code; no picture of it was found. State mark and shades are approximations.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 109,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 109,
+        "fill": "#FBFBFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 107.8,
+        "radius": 5.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 9,
+        "width": 13,
+        "height": 13,
+        "asset": "it-state-mark",
+        "colors": {
+          "line": "#111111"
+        }
+      },
+      {
+        "id": "oval",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 256,
+        "y": 6,
+        "width": 30,
+        "height": 20,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "oval-text",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 261,
+        "y": 10,
+        "width": 20,
+        "size": 12,
+        "scaleX": 1,
+        "text": "I",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 37.3,
+        "width": 70,
+        "size": 59.4,
+        "scaleX": 0.65,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#2C80C4",
+        "stroke": "#2C80C4",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "dot-1",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 88,
+        "y": 63,
+        "width": 7,
+        "height": 7,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 101,
+        "y": 37.3,
+        "width": 137,
+        "size": 59.4,
+        "scaleX": 0.73,
+        "text": "0214",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "dot-2",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 244,
+        "y": 63,
+        "width": 7,
+        "height": 7,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 37.3,
+        "width": 71,
+        "size": 59.4,
+        "scaleX": 0.67,
+        "text": "XG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#2C80C4",
+        "stroke": "#2C80C4",
+        "strokeWidth": 2.6
+      }
+    ]
+  }
+}

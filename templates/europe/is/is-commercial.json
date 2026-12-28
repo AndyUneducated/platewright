@@ -17,14 +17,37 @@
     "hint": {
       "en": "2 letters + letter or digit + 2 digits",
       "zh": "2 位字母 + 1 位字母或数字 + 2 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LNN",
+        "sample": "C12",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Iceland",
-    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Island)"
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Island)",
+    "https://commons.wikimedia.org/wiki/File:Iceland_red_license_plate_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Iceland_red_license_plate_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Iceland_commercial_plate.jpg"
   ],
-  "notes": "Overpass stands in for the Icelandic lettering, which resembles Helvetica. The size is as published; the character height and all positions are measured from a photograph. Red characters and a red lozenge at the left mark commercial vehicles; the lozenge and its place are estimates, because no photograph was found. The shades are estimates.",
-  "verified": "2026-12-27",
+  "notes": "Overpass stands in for the Icelandic lettering, which resembles Helvetica. The size is as published; the red lozenge at the left, the characters, the sticker and the thin red edge are measured from three photographs. There is no flag on this plate. The third character has been a letter or a digit since 2007. The inspection sticker shows the year; its colour changes. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 520,
@@ -44,38 +67,6 @@
         "fill": "#FFFFFF"
       },
       {
-        "id": "flag",
-        "role": "band-left",
-        "type": "svg",
-        "visible": true,
-        "x": 12,
-        "y": 18,
-        "width": 40,
-        "height": 28.8,
-        "viewBox": [
-          0,
-          0,
-          25,
-          18
-        ],
-        "markup": "<rect width=\"25\" height=\"18\" fill=\"#02529C\"/><path d=\"M7 0h4v18H7z M0 7h25v4H0z\" fill=\"#FFFFFF\"/><path d=\"M8 0h2v18H8z M0 8h25v2H0z\" fill=\"#DC1E35\"/>"
-      },
-      {
-        "id": "band-text",
-        "role": "band-left",
-        "type": "text",
-        "visible": true,
-        "x": 12,
-        "y": 60,
-        "width": 40,
-        "size": 24,
-        "text": "IS",
-        "font": "overpass",
-        "align": "middle",
-        "fit": "squeeze",
-        "fill": "#111111"
-      },
-      {
         "id": "border",
         "role": "border",
         "type": "rect",
@@ -85,67 +76,113 @@
         "width": 513.2,
         "height": 103.2,
         "radius": 8,
-        "stroke": "#C9CED4",
-        "strokeWidth": 0.8
+        "stroke": "#D92E26",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "lozenge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 20,
+        "width": 40,
+        "height": 70,
+        "viewBox": [
+          0,
+          0,
+          40,
+          70
+        ],
+        "markup": "<path d=\"M20 0 L40 35 L20 70 L0 35 Z\" fill=\"#D92E26\"/>"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 20,
+        "width": 144,
+        "size": 70,
+        "scaleX": 0.94,
+        "text": "AB",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#D92E26"
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 66,
+        "x": 293,
         "y": 20,
-        "width": 440,
+        "width": 213,
         "size": 70,
-        "scaleX": 0.99,
-        "text": "AB C12",
+        "scaleX": 1.13,
+        "text": "C12",
         "font": "overpass",
         "align": "middle",
-        "letterSpacing": -4.57,
-        "wordSpacing": 60.71,
+        "letterSpacing": 3,
         "fit": "squeeze",
-        "fill": "#C8202F"
+        "fill": "#D92E26"
       },
       {
         "id": "sticker",
         "role": "sticker",
         "type": "rect",
         "visible": true,
-        "x": 246,
-        "y": 20,
-        "width": 36,
-        "height": 48,
-        "fill": "#F2D21B",
-        "stroke": "#B79B10",
-        "strokeWidth": 0.6
+        "x": 234,
+        "y": 22,
+        "width": 38,
+        "height": 46.2,
+        "fill": "#B8322F"
+      },
+      {
+        "id": "sticker-foot",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 234,
+        "y": 68.2,
+        "width": 38,
+        "height": 19.8,
+        "fill": "#E9A08F"
       },
       {
         "id": "sticker-year",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 249,
-        "y": 29,
-        "width": 30,
-        "size": 17,
+        "x": 237,
+        "y": 35.2,
+        "width": 32,
+        "size": 22.44,
+        "scaleX": 1,
         "text": "27",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#FFFFFF"
       },
       {
         "id": "sticker-year-small",
         "role": "sticker",
         "type": "text",
         "visible": true,
-        "x": 249,
-        "y": 54,
+        "x": 238,
+        "y": 72.82,
         "width": 30,
-        "size": 7,
+        "size": 9.24,
+        "scaleX": 1,
         "text": "2027",
         "font": "barlow-semi-condensed",
         "align": "middle",
+        "letterSpacing": 0,
         "fit": "squeeze",
         "fill": "#111111"
       }

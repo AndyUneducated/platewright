@@ -16,13 +16,35 @@
     "hint": {
       "en": "F + up to 5 digits",
       "zh": "F + 最多 5 位数字"
-    }
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\F",
+        "sample": "F",
+        "label": {
+          "en": "Letter",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN NNN",
+        "sample": "11 130",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
   },
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe",
+    "https://commons.wikimedia.org/wiki/File:Car_registration_plate_of_the_Faroe_Islands_before_1996.jpg",
+    "https://www.matriculasdelmundo.com/en/faroe-islands.html"
   ],
-  "notes": "Barlow Semi Condensed stands in for the lettering. The plate was in the Danish style with a black edge, so the Danish size of 504 x 120 mm is assumed; the layout follows a small photograph.",
+  "notes": "Barlow Semi Condensed stands in for the lettering. The F at the left edge, the wide gap and the black edge follow the only photograph found, which is small and taken at an angle, so proportions could not be measured. The plate was in the Danish style, so the Danish size of 504 x 120 mm is assumed.",
   "design": {
     "plate": {
       "width": 504,
@@ -55,20 +77,37 @@
         "strokeWidth": 3
       },
       {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 22,
+        "width": 40,
+        "size": 76,
+        "scaleX": 0.95,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 20,
-        "y": 23,
-        "width": 464,
-        "size": 74,
-        "scaleX": 0.93,
-        "text": "F 11 130",
+        "x": 150,
+        "y": 22,
+        "width": 330,
+        "size": 76,
+        "scaleX": 1.01,
+        "text": "11 130",
         "font": "barlow-semi-condensed",
-        "align": "middle",
-        "letterSpacing": 3.56,
-        "wordSpacing": -1.23,
+        "align": "end",
+        "letterSpacing": 3,
+        "wordSpacing": 14,
         "fit": "squeeze",
         "fill": "#111111"
       }

@@ -1,0 +1,82 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pt-diplomatic",
+  "names": {
+    "en": "Portugal · Diplomatic",
+    "zh": "葡萄牙 · 外交牌照"
+  },
+  "country": "PT",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1985-present",
+  "serial": {
+    "pattern": "NNN-\\C\\DNNN",
+    "sample": "200-CD530",
+    "hint": {
+      "en": "Country code + CD + serial number",
+      "zh": "国家代码 + CD + 序号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Portugal",
+    "https://commons.wikimedia.org/wiki/File:Portugal_diplomatic_license_plate_200-CD530.jpg",
+    "https://commons.wikimedia.org/wiki/File:Portugal_diplomatic_license_plate_024-FM256.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/portugal.htm",
+    "https://www.matriculasdelmundo.com/en/portugal.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering, whose letters are rounder. Red on white without a Euro field. CD stands for diplomats, CC for consular and FM for non-diplomatic staff; the first three digits stand for the country or organisation. The size is the ordinary one; character height, spacing and the red edge are measured from photographs. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FBFBFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#D2332C",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 27,
+        "y": 20.3,
+        "width": 467,
+        "size": 70.4,
+        "scaleX": 0.92,
+        "text": "200-CD530",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#D2332C",
+        "stroke": "#D2332C",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

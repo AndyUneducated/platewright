@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-diplomatic-court",
+  "names": {
+    "en": "Netherlands · International Court of Justice",
+    "zh": "荷兰 · 国际法院"
+  },
+  "country": "NL",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\C\\D\\J-NNN",
+    "sample": "CDJ-253",
+    "hint": {
+      "en": "CDJ + 3 digits",
+      "zh": "CDJ + 3 位数字"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Netherlands_diplomatic_license_plate_CDJ-253.jpg",
+    "https://www.rdw.nl/de-kentekenplaat/soorten-kentekenplaten",
+    "https://nl.wikipedia.org/wiki/Nederlands_kenteken",
+    "https://www.licenseplatemania.com/landenpaginas/nederland.htm"
+  ],
+  "notes": "Overpass stands in for the Dutch plate lettering. Same yellow plate as for cars, 520 x 110 mm according to RDW; the spacing of the characters is measured from a photograph. For judges and diplomatic staff of the International Court of Justice. The photograph shows a bent plate, so its spacing is only roughly measured. The shades are estimates. The maker's mark, laminate code and duplicate code are left out.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F5B800"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 11.2,
+        "y": 8.8,
+        "width": 32.5,
+        "height": 32.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 43,
+        "size": 20,
+        "text": "NL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.1,
+        "y": 3.1,
+        "width": 513.8,
+        "height": 103.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 18.5,
+        "width": 372,
+        "size": 73,
+        "scaleX": 0.84,
+        "text": "CDJ-253",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

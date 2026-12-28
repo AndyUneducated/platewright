@@ -1,0 +1,175 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ie-diplomatic",
+  "names": {
+    "en": "Ireland · Diplomatic",
+    "zh": "爱尔兰 · 外交牌照"
+  },
+  "country": "IE",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "NN￼L￼NNNN \\C\\D",
+    "sample": "06￼D￼5224 CD",
+    "letters": "CDGLTW",
+    "hint": {
+      "en": "Year + county + number + CD",
+      "zh": "年份 + 郡代码 + 序号 + CD"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN￼L￼NNNN",
+        "sample": "06￼D￼5224",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "corps",
+        "pattern": "\\C\\D",
+        "sample": "CD",
+        "label": {
+          "en": "Corps",
+          "zh": "外交使团"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Republic_of_Ireland",
+    "https://www.licenseplatemania.com/landenpaginas/ierland.htm"
+  ],
+  "notes": "Ordinary Irish plate with a smaller CD after the number. Barlow Condensed stands in for the usual condensed sans serif. The size is the ordinary one; the height and place of CD are measured from a photograph of a Wicklow plate of 2006, the rest follows the ordinary plate. The article says that CD stands before the number and is not always shown; both photographed plates have it at the end. Since 2013 the year has a third digit. The county name is that of Dublin and has to be changed together with the code. The shades are estimates.",
+  "verified": "2026-12-28",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 40,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.5,
+        "y": 12.5,
+        "width": 35,
+        "height": 35,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 66,
+        "width": 38,
+        "size": 19,
+        "text": "IRL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 514.4,
+        "height": 104.4,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "county",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 10,
+        "width": 322,
+        "size": 11,
+        "text": "BAILE ÁTHA CLIATH",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 28,
+        "width": 386,
+        "size": 70,
+        "scaleX": 1.02,
+        "text": "06￼D￼5224",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1.2,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "be-dash",
+          "width": 30,
+          "height": 8,
+          "colors": {
+            "fill": "#111111"
+          }
+        },
+        "fill": "#111111"
+      },
+      {
+        "id": "corps",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 452,
+        "y": 51,
+        "width": 52,
+        "size": 47,
+        "scaleX": 0.81,
+        "text": "CD",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1.5,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

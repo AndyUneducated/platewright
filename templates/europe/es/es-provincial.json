@@ -8,11 +8,11 @@
   },
   "country": "ES",
   "category": "historic",
-  "fidelity": "likeness",
+  "fidelity": "faithful",
   "era": "1971-2000",
   "serial": {
-    "pattern": "\\M-NNNN-LL",
-    "sample": "M-1234-AB",
+    "pattern": "\\M￼NNNN￼LL",
+    "sample": "M￼1234￼AB",
     "letters": "ABCDEFGHIJKLMNOPSTUVWXYZ",
     "hint": {
       "en": "Province + 4 digits + 1-2 letters",
@@ -22,12 +22,16 @@
   "sources": [
     "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826",
     "https://es.wikipedia.org/wiki/Matr%C3%ADculas_automovil%C3%ADsticas_de_Espa%C3%B1a",
-    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain"
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Spain",
+    "https://www.boe.es/boe/dias/1988/04/19/pdfs/A11816-11820.pdf",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Espa%C3%B1a_1971_M-6320-YN.jpg",
+    "https://commons.wikimedia.org/wiki/File:Matr%C3%ADcula_automovil%C3%ADstica_Espa%C3%B1a_1971_B-9215-TH.jpg"
   ],
-  "notes": "Gidole stands in for the thin lettering used until 1986; later plates have heavier characters. M is the code of Madrid; the hyphens follow the article, while photographs show small raised dots. The sources give no measurements for this issue, so size and character height are those of the 1999 regulation.",
+  "notes": "Gidole with a stroke stands in for the lettering of the regulation. Size and characters follow table I of royal decree 341/1988: plate 110 x 500 mm with a surface of 100 x 490 mm inside the raised edge, characters 77 mm high, 45 mm wide and 10 mm thick, 10 mm between characters, 30 mm between groups with a hyphen 10 mm long. Photographs show the hyphen as a small square. Plates made before the reform have thinner lettering. M is the code of Madrid. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
-      "width": 520,
+      "width": 500,
       "height": 110,
       "cornerRadius": 10
     },
@@ -39,7 +43,7 @@
         "visible": true,
         "x": 0,
         "y": 0,
-        "width": 520,
+        "width": 500,
         "height": 110,
         "fill": "#FFFFFF"
       },
@@ -48,10 +52,10 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 4.7,
-        "y": 4.7,
-        "width": 510.6,
-        "height": 100.6,
+        "x": 5,
+        "y": 5,
+        "width": 490,
+        "height": 100,
         "radius": 6,
         "stroke": "#C3C7CC",
         "strokeWidth": 0.6
@@ -61,19 +65,27 @@
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 8,
-        "y": 17.5,
-        "width": 504,
-        "size": 75.02,
-        "scaleX": 0.94,
-        "text": "M-1234-AB",
+        "x": 10,
+        "y": 18.2,
+        "width": 480,
+        "size": 73.6,
+        "scaleX": 0.87,
+        "text": "M￼1234￼AB",
         "font": "gidole",
         "align": "middle",
-        "letterSpacing": 0.56,
+        "letterSpacing": 5,
         "fit": "squeeze",
         "fill": "#111111",
         "stroke": "#111111",
-        "strokeWidth": 1.98
+        "strokeWidth": 3.4,
+        "inline": {
+          "asset": "square",
+          "width": 10,
+          "height": 9,
+          "colors": {
+            "fill": "#111111"
+          }
+        }
       }
     ]
   }

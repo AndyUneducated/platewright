@@ -14,14 +14,14 @@
     "sample": "AB 12 345",
     "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
     "hint": {
-      "en": "2 letters above, 5 digits below",
-      "zh": "上行 2 位字母，下行 5 位数字"
+      "en": "2 letters + 2 digits above, 3 digits below",
+      "zh": "上行 2 位字母 + 2 位数字，下行 3 位数字"
     },
     "segments": [
       {
         "layer": "serial-top",
-        "pattern": "LL",
-        "sample": "AB",
+        "pattern": "LL NN",
+        "sample": "AB 12",
         "label": {
           "en": "Upper row",
           "zh": "上行"
@@ -29,8 +29,8 @@
       },
       {
         "layer": "serial",
-        "pattern": "NN NNN",
-        "sample": "12 345",
+        "pattern": "NNN",
+        "sample": "345",
         "label": {
           "en": "Lower row",
           "zh": "下行"
@@ -41,13 +41,16 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Denmark",
     "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Dänemark)",
-    "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)"
+    "https://da.wikipedia.org/wiki/Nummerplade_(Danmark)",
+    "https://commons.wikimedia.org/wiki/File:Denmark_motorcycle_plate.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/denemarken.htm"
   ],
-  "notes": "Barlow Semi Condensed stands in for the Danish plate lettering. The pages read say that motorcycles have the same number format (formerly 10 000 to 18 999) but give neither a size nor a picture, so the size and the whole layout are estimates.",
+  "notes": "Barlow Semi Condensed, widened, stands in for the Danish plate lettering. Two letters and two digits stand above three digits; the blue band at the bottom left has been optional since 2009. Layout, character height, spacing and band are measured from a straight-on photograph and compared with two others. The size, 240 x 165 mm, was only seen quoted in search results from a Danish regulation; its proportions agree with the photograph. The shades are estimates.",
+  "verified": "2026-12-28",
   "design": {
     "plate": {
       "width": 240,
-      "height": 185,
+      "height": 165,
       "cornerRadius": 10
     },
     "layers": [
@@ -59,7 +62,46 @@
         "x": 0,
         "y": 0,
         "width": 240,
-        "height": 185,
+        "height": 165,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 11,
+        "y": 82,
+        "width": 32,
+        "height": 70,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 89,
+        "width": 26,
+        "height": 26,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 128,
+        "width": 28,
+        "size": 14,
+        "scaleX": 1,
+        "text": "DK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
         "fill": "#FFFFFF"
       },
       {
@@ -67,48 +109,52 @@
         "role": "border",
         "type": "rect",
         "visible": true,
-        "x": 3.7,
-        "y": 3.7,
-        "width": 232.6,
-        "height": 177.6,
-        "radius": 10,
+        "x": 4.2,
+        "y": 4.2,
+        "width": 231.6,
+        "height": 156.6,
+        "radius": 7,
         "stroke": "#D4202E",
-        "strokeWidth": 3.4
+        "strokeWidth": 2.6
       },
       {
         "id": "serial-top",
         "role": "serial-2",
         "type": "text",
         "visible": true,
-        "x": 50,
-        "y": 24,
-        "width": 140,
-        "size": 62,
-        "scaleX": 1,
-        "text": "AB",
+        "x": 26,
+        "y": 18.4,
+        "width": 186,
+        "size": 57.2,
+        "scaleX": 0.98,
+        "text": "AB 12",
         "font": "barlow-semi-condensed",
         "align": "middle",
-        "letterSpacing": 6.36,
+        "letterSpacing": 6,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "wordSpacing": -6,
+        "stroke": "#111111",
+        "strokeWidth": 0.8
       },
       {
         "id": "serial",
         "role": "serial",
         "type": "text",
         "visible": true,
-        "x": 12,
-        "y": 100,
-        "width": 216,
-        "size": 62,
-        "scaleX": 0.85,
-        "text": "12 345",
+        "x": 56,
+        "y": 88.4,
+        "width": 128,
+        "size": 57.2,
+        "scaleX": 0.9,
+        "text": "345",
         "font": "barlow-semi-condensed",
         "align": "middle",
-        "letterSpacing": 0.57,
-        "wordSpacing": -6.56,
+        "letterSpacing": 9,
         "fit": "squeeze",
-        "fill": "#111111"
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.8
       }
     ]
   }
