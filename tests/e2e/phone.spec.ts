@@ -152,7 +152,7 @@ test.describe("a phone on its side", () => {
         expect(tabs.x, name).toBeGreaterThanOrEqual(side.x - 1);
         expect(tabs.y + tabs.height, name).toBeLessThanOrEqual(side.y + 1);
       }
-      for (const chrome of [".crumb", ".zoom", ".tool-only-d", ".top-export"]) await expect(page.locator(chrome).first()).toBeHidden();
+      for (const chrome of [".zoom", ".tool-only-d", ".top-export"]) await expect(page.locator(chrome).first()).toBeHidden();
       expect(await page.locator(".top").evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
     });
   }
@@ -197,7 +197,7 @@ test.describe("the notch and the home indicator", () => {
         });
         await expect.poll(end, name).toBeLessThanOrEqual(height - (isPhone(page) && height > width ? 0 : bottom) + 1);
       }
-      for (const name of ["Templates", "Saved"] as const) {
+      for (const name of ["Templates", "Mine"] as const) {
         await view(page, name);
         await expect.poll(covered, name).toEqual([]);
       }
@@ -342,7 +342,7 @@ test.describe("sharing", () => {
     expect(file.suggestedFilename()).toMatch(/\.plate\.svg$/);
     expect(await shared(page)).toHaveLength(3);
     await save(page);
-    await view(page, "Saved");
+    await view(page, "Mine");
     await page.getByRole("button", { name: "Export file" }).click();
     await expect.poll(async () => (await shared(page)).length).toBe(4);
     await page.getByRole("button", { name: "Export collection" }).click();
@@ -394,33 +394,3 @@ test.describe("sharing", () => {
     expect(await shared(page)).toEqual([]);
   });
 });
-
-test.describe("the caption above the plate", () => {
-  for (const letters of ["", ", wide letters"]) {
-    test(`never touches the line with the width${letters}`, async ({ page }) => {
-      // Two plates at twelve window sizes: WebKit on the CI machines needs more than 30 s for the 24 resizes alone.
-      test.slow();
-      await open(page);
-      if (letters) await page.addStyleTag({ content: ':root { --font: Verdana, "DejaVu Sans", sans-serif !important; } body, button, input, select { letter-spacing: 0.06em; }' });
-      for (const id of ["ca-ab-1973", "cn-passenger-blue"]) {
-        await page.setViewportSize({ width: 1440, height: 900 });
-        // The panels of a computer are all there; a phone's tabs are not.
-        await page.getByTestId(`template-${id}`).click();
-        await expect(page.getByTestId("opening")).toHaveCount(0);
-        for (const [width, height] of [[320, 568], [390, 844], [780, 360], [844, 390], [768, 1024], [860, 700], [861, 700], [874, 402], [1000, 380], [1100, 520], [1440, 900], [2560, 1300]] as const) {
-          await page.setViewportSize({ width, height });
-          await expect.poll(() => page.evaluate(() => {
-            const rects = (s: string) => {
-              const range = document.createRange();
-              range.selectNodeContents(document.querySelector(s)!);
-              return [...range.getClientRects()].filter((r) => r.width > 0);
-            };
-            const line = document.querySelector(".dim.w")!.getBoundingClientRect();
-            return rects(".crumb").filter((a) => [line, ...rects(".dim.h")].some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)).length;
-          }), `${id} ${width} x ${height}`).toBe(0);
-        }
-      }
-    });
-  }
-});
-

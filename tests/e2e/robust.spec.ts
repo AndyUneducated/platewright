@@ -190,7 +190,7 @@ test.describe("damaged storage", () => {
     await store(page, "template:broken", "nonsense");
     await page.reload();
     await expect(page.getByText("2 saved items are damaged")).toBeVisible();
-    await view(page, "Saved");
+    await view(page, "Mine");
     await expect(page.getByTestId("saved-card")).toHaveCount(1);
     expect(await storedKeys(page)).toEqual(expect.arrayContaining(["design:broken", "template:broken"]));
   });

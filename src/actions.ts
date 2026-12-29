@@ -6,6 +6,7 @@ import { PngTooLargeError } from "./export/png";
 import { t } from "./i18n";
 import { LoadError, loadTwice } from "./load";
 import { collectionFileName, makeCollection, planMerge } from "./model/collection";
+import { hasUnsavedChanges } from "./model/changes";
 import { MAX_MARKUP } from "./model/limits";
 import { addLayer, designFromTemplate, templateFromDesign } from "./model/ops";
 import { newId } from "./model/ids";
@@ -17,20 +18,18 @@ import { renderOptions } from "./services";
 import { useEditor } from "./state/editor";
 import { libraryWritten, useLibrary } from "./state/library";
 import { useSettings } from "./state/settings";
-import { confirmDialog, promptDialog, toast, useUi } from "./state/ui";
+import { chooseDialog, confirmDialog, promptDialog, toast, useUi } from "./state/ui";
 import { saveDraft } from "./storage/db";
 import { builtIn, loadTemplate, type TemplateMeta } from "./templates/library";
 import { siteUpdated } from "./updates";
 
-export function go(view: "design" | "templates" | "saved") {
+export function go(view: "design" | "templates" | "mine") {
   location.hash = `#/${view}`;
 }
 
 export function currentDesign(): Design | null {
   return useEditor.getState().history?.present ?? null;
 }
-
-export const isSaved = (design: Design, designs: Design[]) => designs.find((d) => d.id === design.id)?.updatedAt === design.updatedAt;
 
 /** Reloads the page with the open design in storage. Undo history is lost, the design is not. */
 async function reloadKeepingDraft() {
@@ -62,18 +61,60 @@ let openRequest = 0;
 /** Told whether something was opened, as soon as no template is on its way any more. */
 const waiting: ((opened: boolean) => void)[] = [];
 
+/** The design the user chose not to save. Not asked about again until something is open or the request has failed. */
+let leftUnsaved: Design | null = null;
+
 function endOpening(opened: boolean) {
+  leftUnsaved = null;
   useUi.setState({ opening: null });
   for (const go of waiting.splice(0)) go(opened);
 }
 
-/** Opens a copy of a template. Resolves to false when it failed or something else was opened meanwhile. */
-export async function chooseTemplate(meta: TemplateMeta): Promise<boolean> {
+/** Runs a request to open something. Resolves to false when it failed, was cancelled, or something else was opened meanwhile. */
+async function opening(name: string, run: (request: number) => Promise<boolean>): Promise<boolean> {
   const request = ++openRequest;
-  useUi.setState({ opening: meta.names[useSettings.getState().language] });
-  const opened = await openTemplate(meta, request);
+  useUi.setState({ opening: name });
+  const opened = await run(request);
   if (request === openRequest) endOpening(opened);
   return opened;
+}
+
+/**
+ * Asks what to do with changes that are not in the collection before something takes the place of
+ * the open design. Resolves to true when it may. `id` is that of the design to be opened: another
+ * state of the open design is not worth a question, `replaceCurrent` offers the way back.
+ */
+async function mayReplace(request: number, id?: string): Promise<boolean> {
+  // A save that is still being written counts, whether the button or this dialog asked for it.
+  await libraryWritten();
+  if (request !== openRequest) return false;
+  const design = currentDesign();
+  if (!design || design === leftUnsaved || design.id === id || !hasUnsavedChanges(design, useLibrary.getState().designs)) return true;
+  const answer = await chooseDialog({
+    title: t("leave.title"),
+    message: t("leave.text", { name: shorten(design.name) }),
+    confirmLabel: t("action.save"),
+    otherLabel: t("leave.discard"),
+    cancelLabel: t("action.cancel"),
+  });
+  if (answer === null) return false;
+  if (answer === "other") leftUnsaved = design;
+  else if (!(await storeDesign(design))) return false;
+  return request === openRequest;
+}
+
+/** Puts a design in the place of the open one. Changes that are not in the collection stay one undo away, and a message says so. */
+function replaceCurrent(design: Design) {
+  const { history, open, undo } = useEditor.getState();
+  const unsaved = history !== null && hasUnsavedChanges(history.present, useLibrary.getState().designs);
+  open(design);
+  if (unsaved) toast(t("leave.undo"), { action: { label: t("action.undo"), run: undo } });
+}
+
+/** Opens a copy of a template. `left` is a design the user has already chosen not to save. */
+export function chooseTemplate(meta: TemplateMeta, left: Design | null = null): Promise<boolean> {
+  leftUnsaved ??= left;
+  return opening(meta.names[useSettings.getState().language], (request) => openTemplate(meta, request));
 }
 
 /**
@@ -86,29 +127,28 @@ async function wantedDesign(): Promise<Design | null> {
 }
 
 async function openTemplate(meta: TemplateMeta, request: number): Promise<boolean> {
+  if (!(await mayReplace(request))) return false;
   let template: Template;
   try {
     template = await loadTemplate(meta, useLibrary.getState().templates);
   } catch {
+    const left = leftUnsaved;
     // Awaited: until the user has been told, an export would silently take the previous plate.
-    await reportLoadFailure(t("templates.failed"), () => void chooseTemplate(meta).then((opened) => opened && go("design")), { wanted: () => request === openRequest });
+    await reportLoadFailure(t("templates.failed"), () => void chooseTemplate(meta, left).then((opened) => opened && go("design")), { wanted: () => request === openRequest });
     return false;
   }
-  if (request !== openRequest) return false;
-  const name = meta.names[useSettings.getState().language];
-  const { history, open, undo } = useEditor.getState();
-  // Only mention the previous design when it holds work that is not saved anywhere.
-  const unsaved = history !== null && history.past.length > 0 && !isSaved(history.present, useLibrary.getState().designs);
-  open(designFromTemplate(template, name));
-  if (unsaved) toast(t("templates.replaced", { name: shorten(name) }), { action: { label: t("action.undo"), run: undo } });
+  // Asked again only if the plate was edited while the file was on its way.
+  if (!(await mayReplace(request))) return false;
+  replaceCurrent(designFromTemplate(template, meta.names[useSettings.getState().language]));
   return true;
 }
 
-export function openDesign(design: Design) {
-  openRequest++;
-  useEditor.getState().open(design);
-  endOpening(true);
-}
+export const openDesign = (design: Design) =>
+  opening(design.name, async (request) => {
+    if (!(await mayReplace(request, design.id))) return false;
+    replaceCurrent(design);
+    return true;
+  });
 
 const FIRST_TEMPLATE = "cn-passenger-blue";
 
@@ -124,15 +164,21 @@ export async function openDefaultTemplate() {
   }
 }
 
-export async function saveCurrent() {
-  const design = await wantedDesign();
-  if (!design) return;
+/** Puts a design into the collection and says how that went. */
+async function storeDesign(design: Design): Promise<boolean> {
   try {
     await useLibrary.getState().putDesigns([design]);
     toast(t(useLibrary.getState().memoryOnly ? "save.memoryOnly" : "save.done"));
+    return true;
   } catch {
     toast(t("save.failed"), { kind: "error" });
+    return false;
   }
+}
+
+export async function saveCurrent() {
+  const design = await wantedDesign();
+  if (design) await storeDesign(design);
 }
 
 /** Without a design: the open one. */
@@ -231,12 +277,28 @@ export async function importFile(file: File) {
     toast(t(`import.${known ? error.code : "not-recognised"}`, { detail: known ? error.detail : "" }), { kind: "error" });
     return;
   }
-  const incoming =
-    imported.kind === "design"
-      ? { designs: [imported.design], templates: [] }
-      : imported.kind === "template"
-        ? { designs: [], templates: [imported.template] }
-        : imported.collection;
+  if (imported.kind === "design") {
+    const { design } = imported;
+    await opening(design.name, (request) => openImported(design, request));
+    return;
+  }
+  const n = await addToLibrary(imported.kind === "template" ? { designs: [], templates: [imported.template] } : imported.collection);
+  if (n !== null) toast(n > 0 ? t("import.done", { n }) : t("import.nothing"));
+}
+
+/** An imported design is stored and opened. Whoever cancels the question about the open design gets neither. */
+async function openImported(design: Design, request: number): Promise<boolean> {
+  if (!(await mayReplace(request, design.id))) return false;
+  if ((await addToLibrary({ designs: [design], templates: [] })) === null || request !== openRequest) return false;
+  const stored = useLibrary.getState().designs.find((d) => d.id === design.id) ?? design;
+  replaceCurrent(stored);
+  go("design");
+  toast(t("import.opened", { name: shorten(stored.name) }));
+  return true;
+}
+
+/** Merges imported items into the collection, asking before it replaces newer ones. Returns how many were written, or null when that failed. */
+async function addToLibrary(incoming: { designs: Design[]; templates: Template[] }): Promise<number | null> {
   // A rename or save that is still being written must not be mistaken for an older item.
   await libraryWritten();
   const library = useLibrary.getState();
@@ -262,17 +324,9 @@ export async function importFile(file: File) {
     if (templates.length > 0) await library.putTemplates(templates);
   } catch {
     toast(t("save.failed"), { kind: "error" });
-    return;
+    return null;
   }
-  if (imported.kind === "design") {
-    const design = useLibrary.getState().designs.find((d) => d.id === imported.design.id) ?? imported.design;
-    openDesign(design);
-    go("design");
-    toast(t("import.opened", { name: shorten(design.name) }));
-    return;
-  }
-  const n = designs.length + templates.length;
-  toast(n > 0 ? t("import.done", { n }) : t("import.nothing"));
+  return designs.length + templates.length;
 }
 
 /** Longest side of an embedded picture, in pixels: enough for 600 DPI on most of a plate. */

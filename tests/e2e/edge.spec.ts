@@ -3,7 +3,7 @@
 import { open as openFile, rm } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import type { Design, Layer } from "../../src/model/types";
-import { choose, drag, draftText, exported, importFile, isPhone, noShareSheet, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
+import { answerLeave, choose, drag, draftText, exported, importFile, isPhone, noShareSheet, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
 
 /** The template that the tests of failed downloads ask for, and its file. */
 const WANTED = "es-standard";
@@ -35,6 +35,7 @@ test.describe("files that cannot be loaded", () => {
     await panel(page, "Text");
     await expect(serial(page)).toHaveValue("KEPT 1");
     await choose(page, WANTED);
+    await answerLeave(page, "Don’t save");
     await panel(page, "Text");
     await expect(serial(page)).toHaveValue("1234 BCD");
   });
@@ -234,7 +235,7 @@ test.describe("text", () => {
     expect(letters!.right).toBeLessThanOrEqual(plate!.right);
     await save(page);
     expect((await exported(page)).layers.find((l) => l.role === "serial")).toMatchObject({ text: long });
-    await view(page, "Saved");
+    await view(page, "Mine");
     await expect(page.getByTestId("saved-card").locator("img")).toBeVisible();
     await view(page, "Design");
     // A wider plate helps, as the message says, and so do fewer characters.
@@ -505,6 +506,7 @@ test.describe("layers", () => {
     await panel(page, "Text");
     await serial(page).fill("FIRST");
     await choose(page, "es-standard");
+    await answerLeave(page, "Don’t save");
     await panel(page, "Text");
     await expect(serial(page)).toHaveValue("1234 BCD");
     await page.locator(".toast .act").click(); // the message offers the same step
@@ -620,7 +622,7 @@ test.describe("files and backups", () => {
       await importDesign(page, design());
       await expect(page).toHaveURL(/#\/design$/);
     }
-    await view(page, "Saved");
+    await view(page, "Mine");
     await expect(page.getByTestId("saved-card")).toHaveCount(1);
     const twice = [design({ id: "twin", name: "Older" }), design({ id: "twin", name: "Newer", updatedAt: "2026-05-01T00:00:00Z" }), design({ id: "twin", name: "Oldest", updatedAt: "2025-05-01T00:00:00Z" })];
     await importFile(page, { name: "b.json", content: JSON.stringify({ format: "platewright-collection", version: 1, exportedAt: "2026-01-01T00:00:00Z", designs: twice, templates: [] }) });
@@ -644,13 +646,13 @@ test.describe("files and backups", () => {
     await open(page);
     await importDesign(page, design());
     await expect(page.getByText("Opened Edge")).toBeVisible();
-    await view(page, "Saved");
+    await view(page, "Mine");
     await page.getByRole("button", { name: "Rename" }).click();
     await page.getByRole("dialog").getByRole("textbox").fill("Newer name");
     await page.getByRole("dialog").getByRole("button", { name: "Rename" }).click();
     await importFile(page, { name: "d.json", content: JSON.stringify(design()) });
     await page.getByRole("dialog").getByRole("button", { name: "Keep mine" }).click();
-    await view(page, "Saved");
+    await view(page, "Mine");
     await expect(page.getByRole("heading", { name: "Newer name" })).toBeVisible();
   });
 
@@ -697,7 +699,7 @@ test.describe("the collection", () => {
   test("names may be long or equal, but not empty", async ({ page }) => {
     await open(page);
     await save(page);
-    await view(page, "Saved");
+    await view(page, "Mine");
     const card = page.getByTestId("saved-card");
     await card.getByRole("button", { name: "Rename" }).click();
     const dialog = page.getByRole("dialog");
@@ -759,7 +761,7 @@ test.describe("the collection", () => {
         await page.getByRole("button", { name: "Save to my collection" }).click();
       } else await page.getByTestId("save-button").click();
       await expect(page.getByText("Saved until you close this page.")).toBeVisible();
-      await view(page, "Saved");
+      await view(page, "Mine");
       await expect(page.getByTestId("saved-card")).toHaveCount(1);
       await expect(page.locator(".lead")).toContainText("does not let Platewright store anything");
       await page.getByRole("button", { name: "Switch language" }).click();
@@ -786,7 +788,7 @@ test.describe("the collection", () => {
     } else await page.getByTestId("save-button").click();
     await expect(page.getByText("Could not save.")).toBeVisible();
     await expect(page.getByText("Your changes are not being kept")).toHaveCount(0);
-    await view(page, "Saved");
+    await view(page, "Mine");
     await expect(page.getByTestId("saved-card")).toHaveCount(0);
   });
 });
@@ -812,7 +814,7 @@ test.describe("search and navigation", () => {
   test("an unknown address shows the editor; back and forward work", async ({ page }) => {
     await page.goto("./#/nowhere");
     await expect(page.getByTestId("stage")).toBeVisible();
-    await view(page, "Saved");
+    await view(page, "Mine");
     await view(page, "Templates");
     await page.goBack();
     await expect(page.getByTestId("saved-view")).toBeVisible();
@@ -871,7 +873,7 @@ test.describe("sizes of window", () => {
       await pick(page, "Country", "US");
       for (const language of ["en", "zh"]) {
         if (language === "zh") await page.getByRole("button", { name: "Switch language" }).click();
-        for (const hash of ["templates", "saved", "design"]) {
+        for (const hash of ["templates", "mine", "design"]) {
           await page.evaluate((h) => void (location.hash = `#/${h}`), hash);
           expect(await sideways(page), `${language} ${hash}`).toBeLessThanOrEqual(0);
           expect(await page.locator(".top").evaluate((e) => e.scrollWidth - e.clientWidth), `${language} ${hash} header`).toBeLessThanOrEqual(0);

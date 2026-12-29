@@ -127,7 +127,7 @@ function TemplateThumb({ meta }: { meta: TemplateMeta }) {
   );
 }
 
-const Tile = memo(function Tile({ meta, current, onChosen, removable }: { meta: TemplateMeta; current: boolean; onChosen?: () => void; removable?: boolean }) {
+export const Tile = memo(function Tile({ meta, current, onChosen, removable }: { meta: TemplateMeta; current: boolean; onChosen?: () => void; removable?: boolean }) {
   const { t, language } = useT();
   const name = meta.names[language];
   const remove = async () => {
@@ -218,7 +218,8 @@ function useFlags(wanted: boolean): Record<string, string> {
   return flags;
 }
 
-function openChosen() {
+/** Where a tile outside the editor leads. */
+export function openChosen() {
   useUi.getState().setTab("text");
   go("design");
 }

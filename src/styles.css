@@ -177,11 +177,6 @@ aside { background: var(--panel); overflow: auto; min-height: 0; overscroll-beha
 .handle.e, .handle.w { cursor: ew-resize; }
 .handle.nw, .handle.se { cursor: nwse-resize; }
 .handle.ne, .handle.sw { cursor: nesw-resize; }
-.crumb { position: absolute; top: 16px; left: 20px; right: 230px; color: var(--muted); pointer-events: none; }
-.crumb b { color: var(--ink); overflow-wrap: anywhere; }
-.crumb small { font-size: 12px; }
-.crumb.low { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.crumb.low br, .crumb.low small { display: none; }
 .font-note { position: absolute; left: 20px; bottom: 26px; font-size: 12px; color: var(--muted); }
 .zoom { position: absolute; top: 13px; right: 16px; display: flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
 .zoom button { padding: 4px 11px; }
@@ -294,7 +289,7 @@ select {
 .mini { width: 25px; height: 30px; display: grid; place-items: center; color: var(--muted); border-radius: 4px; flex: none; }
 .mini:hover:not(:disabled) { color: var(--ink); background: var(--soft); }
 
-/* ---------- Templates and Saved pages ---------- */
+/* ---------- Templates and Mine pages ---------- */
 .page { overflow: auto; overscroll-behavior: contain; }
 .page { padding: 0 var(--safe-right) var(--safe-bottom) var(--safe-left); }
 .page-in { max-width: 1240px; margin: 0 auto; padding: 24px 24px 60px; }
@@ -322,7 +317,7 @@ select {
 .wide-tiles .tile-plate { height: 62px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; min-width: 0; }
-.card h2 { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card h3 { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card .tile-sub { margin: 2px 0 11px; font-size: 12px; }
 .card .btns { grid-template-columns: repeat(3, 1fr); }
 .card .btns button { font-size: 12.5px; padding: 7px 4px; }
@@ -335,7 +330,7 @@ dialog form { display: grid; gap: 12px; }
 dialog h2 { font-size: 16px; }
 dialog p { overflow-wrap: anywhere; }
 dialog input { width: 100%; padding: 9px 11px; }
-.dialog-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.dialog-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .toasts { position: fixed; left: 50%; bottom: calc(84px + var(--safe-bottom)); transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; z-index: 20; width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }
 .toast { display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 15px; border-radius: var(--r-lg); background: var(--ink); color: var(--panel); box-shadow: 0 8px 26px rgba(0, 0, 0, .35); pointer-events: auto; }
 /* Most templates are there sooner, and need no message. */
@@ -352,7 +347,6 @@ dialog input { width: 100%; padding: 9px 11px; }
 /* ---------- Small window: the side columns give the plate some of their width ---------- */
 @media (min-width: 861px) and (max-width: 1080px) {
   .bench { grid-template-columns: 210px minmax(0, 1fr) 282px; }
-  .crumb { right: 200px; }
   .top { gap: 14px; }
   .logo span, .theme-menu .menu-now { display: none; }
   .tile { padding: 9px 5px 7px; }
@@ -373,7 +367,7 @@ dialog input { width: 100%; padding: 9px 11px; }
 @media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
   .app.view-design { grid-template-rows: var(--head) minmax(0, 1fr) calc(58px + var(--safe-bottom)); }
   .top { gap: 6px; padding: var(--safe-top) calc(9px + var(--safe-right)) 0 calc(9px + var(--safe-left)); }
-  .logo span, .top > .ghost, .top-export, .theme-menu .menu-now, .crumb, .zoom, .tool-only-d, .tool-text, .dim.h, .font-note { display: none; }
+  .logo span, .top > .ghost, .top-export, .theme-menu .menu-now, .zoom, .tool-only-d, .tool-text, .dim.h, .font-note { display: none; }
   .logo { min-width: 44px; min-height: 44px; justify-content: center; }
   /* The links share what the text leaves of the row, so a wider system font does not push the buttons out. */
   .top nav { flex: 0 1 236px; }

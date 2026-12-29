@@ -42,6 +42,13 @@ export async function choose(page: Page, id: string) {
   await page.getByTestId(`template-${id}`).click();
 }
 
+/** The question that comes before something takes the place of a plate with unsaved changes. */
+export const leaveDialog = (page: Page) => page.getByRole("dialog", { name: "Save this plate first?" });
+export const answerLeave = async (page: Page, answer: "Save" | "Don’t save" | "Cancel") => {
+  await leaveDialog(page).getByRole("button", { name: answer, exact: true }).click();
+  await expect(leaveDialog(page)).toHaveCount(0);
+};
+
 /** Opens a menu, such as "Theme" or "Country", and picks an entry by its code. */
 export async function pick(page: Page, menu: string, value: string) {
   await menuButton(page, menu).click();
@@ -65,7 +72,7 @@ export async function save(page: Page) {
     await panel(page, "Export");
     await page.getByRole("button", { name: "Save to my collection" }).click();
   } else await page.getByTestId("save-button").click();
-  await expect(page.getByText("Saved on this device")).toBeVisible();
+  await expect(page.getByText("Saved to Mine")).toBeVisible();
 }
 
 export async function drag(page: Page, from: Locator, dx: number, dy: number) {
@@ -79,7 +86,7 @@ export async function drag(page: Page, from: Locator, dx: number, dy: number) {
   await page.mouse.up();
 }
 
-export const view = (page: Page, name: "Design" | "Templates" | "Saved") =>
+export const view = (page: Page, name: "Design" | "Templates" | "Mine") =>
   page.getByRole("navigation", { name: "Views" }).getByRole("link", { name }).click();
 
 /**
@@ -126,9 +133,9 @@ export async function storedKeys(page: Page): Promise<string[]> {
   );
 }
 
-/** Imports a file through the Saved page. A string is a path on disk. */
+/** Imports a file through the Mine page. A string is a path on disk. */
 export async function importFile(page: Page, file: string | { name: string; content: string }) {
-  await view(page, "Saved");
+  await view(page, "Mine");
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByRole("button", { name: "Import a file" }).click()]);
   await chooser.setFiles(typeof file === "string" ? file : { name: file.name, mimeType: "application/octet-stream", buffer: Buffer.from(file.content) });
 }

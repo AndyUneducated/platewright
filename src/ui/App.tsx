@@ -14,12 +14,19 @@ import { useKeyboardRoom } from "./phone";
 import { SavedView } from "./SavedView";
 import { TemplateColumn, TemplatesView } from "./TemplateList";
 
-export type View = "design" | "templates" | "saved";
+export type View = "design" | "templates" | "mine";
 
-const readView = (): View => (location.hash === "#/templates" ? "templates" : location.hash === "#/saved" ? "saved" : "design");
+/** What the address of the Mine page was called at first. Old links keep working. */
+const OLD_MINE = "#/saved";
+const readView = (): View => (location.hash === "#/templates" ? "templates" : location.hash === "#/mine" || location.hash === OLD_MINE ? "mine" : "design");
 const subscribeHash = (run: () => void) => {
-  addEventListener("hashchange", run);
-  return () => removeEventListener("hashchange", run);
+  const onChange = () => {
+    if (location.hash === OLD_MINE) history.replaceState(history.state, "", "#/mine");
+    run();
+  };
+  onChange();
+  addEventListener("hashchange", onChange);
+  return () => removeEventListener("hashchange", onChange);
 };
 
 export function App() {
@@ -38,7 +45,7 @@ export function App() {
   return (
     <div className={`app view-${view}`}>
       <Header view={view} />
-      {view === "templates" ? <TemplatesView /> : view === "saved" ? <SavedView /> : <Editor />}
+      {view === "templates" ? <TemplatesView /> : view === "mine" ? <SavedView /> : <Editor />}
       <DialogHost />
       <Toasts />
     </div>

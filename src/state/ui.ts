@@ -58,29 +58,35 @@ export interface DialogRequest {
   /** Present for a text prompt. */
   input?: string;
   confirmLabel: string;
+  /** Present for a choice of two ways to go on. Such a dialog starts on the first, and a click outside cancels it. */
+  otherLabel?: string;
   cancelLabel?: string;
   danger?: boolean;
-  resolve(value: string | null): void;
+  resolve(answer: DialogAnswer): void;
 }
+
+/** Null when cancelled. `value` is the text of a prompt. */
+type DialogAnswer = { button: "confirm" | "other"; value: string } | null;
 
 export const useDialog = create<{ request: DialogRequest | null }>()(() => ({ request: null }));
 
 type DialogOptions = Omit<DialogRequest, "resolve">;
 
-function ask(options: DialogOptions): Promise<string | null> {
+function ask(options: DialogOptions): Promise<DialogAnswer> {
   useDialog.getState().request?.resolve(null);
   return new Promise((resolve) => {
     useDialog.setState({
       request: {
         ...options,
-        resolve(value) {
+        resolve(answer) {
           useDialog.setState({ request: null });
-          resolve(value);
+          resolve(answer);
         },
       },
     });
   });
 }
 
-export const confirmDialog = async (options: Omit<DialogOptions, "input">) => (await ask(options)) !== null;
-export const promptDialog = async (options: DialogOptions & { input: string }) => (await ask(options))?.trim() || null;
+export const confirmDialog = async (options: Omit<DialogOptions, "input" | "otherLabel">) => (await ask(options)) !== null;
+export const promptDialog = async (options: Omit<DialogOptions, "otherLabel"> & { input: string }) => (await ask(options))?.value.trim() || null;
+export const chooseDialog = async (options: Omit<DialogOptions, "input"> & { otherLabel: string }) => (await ask(options))?.button ?? null;

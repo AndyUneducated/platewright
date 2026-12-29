@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { isSaved, runExport, saveCurrent } from "../actions";
+import { runExport, saveCurrent } from "../actions";
 import { useT } from "../i18n";
+import { isSaved } from "../model/changes";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { THEMES, useSettings, type Theme } from "../state/settings";
@@ -34,9 +35,9 @@ export function Header({ view }: { view: View }) {
     <header className="top">
       <a className="logo" href="#/design" aria-label="Platewright"><i aria-hidden="true" /><span>Platewright</span></a>
       <nav aria-label={t("nav.views")}>
-        {(["design", "templates", "saved"] as View[]).map((v) => (
+        {(["design", "templates", "mine"] as View[]).map((v) => (
           <a key={v} href={`#/${v}`} className={v === view ? "on" : ""} aria-current={v === view ? "page" : undefined}>
-            <span>{t(`nav.${v}`)}</span>{v === "saved" && designs.length > 0 ? <span className="badge">{designs.length}</span> : null}
+            <span>{t(`nav.${v}`)}</span>{v === "mine" && designs.length > 0 ? <span className="badge">{designs.length}</span> : null}
           </a>
         ))}
       </nav>

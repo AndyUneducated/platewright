@@ -3,7 +3,7 @@ import { inflateSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import type { Design } from "../../src/model/types";
-import { choose, drag, draftText, exported, isPhone, noShareSheet, open, panel, pick, save, serial, store, view } from "./helpers";
+import { answerLeave, choose, drag, draftText, exported, isPhone, noShareSheet, open, panel, pick, save, serial, store, view } from "./helpers";
 
 test("loads, uses a template and edits its text", async ({ page }) => {
   const problems = await open(page);
@@ -17,6 +17,7 @@ test("loads, uses a template and edits its text", async ({ page }) => {
   await expect(serial(page)).toHaveValue(/^\d{4} [A-Z]{3}$/);
   // The template itself is unchanged: choosing it again starts from the original.
   await choose(page, "es-standard");
+  await answerLeave(page, "Don’t save");
   await panel(page, "Text");
   await expect(serial(page)).toHaveValue("1234 BCD");
   expect(problems).toEqual([]);
@@ -72,7 +73,7 @@ test("changes colours with a swatch and with the colour picker", async ({ page }
   expect(design.layers.find((l) => l.role === "serial")).toMatchObject({ fill: "#123456" });
 });
 
-test("saves, survives a reload and shows up in Saved", async ({ page }) => {
+test("saves, survives a reload and shows up on the Mine page", async ({ page }) => {
   await open(page);
   await panel(page, "Text");
   await serial(page).fill("KEEP ME");
@@ -84,7 +85,7 @@ test("saves, survives a reload and shows up in Saved", async ({ page }) => {
   await page.reload();
   await panel(page, "Text");
   await expect(serial(page)).toHaveValue("DRAFT");
-  await view(page, "Saved");
+  await view(page, "Mine");
   const card = page.getByTestId("saved-card");
   await expect(card).toHaveCount(1);
 
@@ -160,7 +161,7 @@ test("an exported file opens again as the same design, also on a clean device", 
 
   const other = await (await browser.newContext({ viewport: page.viewportSize(), locale: "en-US" })).newPage();
   await noShareSheet(other);
-  await other.goto(new URL("#/saved", page.url()).href);
+  await other.goto(new URL("#/mine", page.url()).href);
   const [chooser] = await Promise.all([other.waitForEvent("filechooser"), other.getByRole("button", { name: "Import a file" }).click()]);
   await chooser.setFiles({ name: "x.plate.svg", mimeType: "image/svg+xml", buffer: Buffer.from(text) });
   await expect(other.getByText("Opened Brazil · Mercosur")).toBeVisible();
@@ -175,7 +176,7 @@ test("an exported file opens again as the same design, also on a clean device", 
 test("backs up and restores the whole collection, asking before replacing newer work", async ({ page }) => {
   await open(page);
   await save(page);
-  await view(page, "Saved");
+  await view(page, "Mine");
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export collection" }).click()]);
   expect(file.suggestedFilename()).toMatch(/^platewright-collection-\d{4}-\d\d-\d\d\.json$/);
   const backup = await readFile(await file.path());
@@ -213,6 +214,7 @@ test("turns a design into a personal template", async ({ page }) => {
   await view(page, "Templates");
   await page.getByRole("button", { name: "My templates" }).click();
   await page.getByRole("button", { name: "Use House style" }).click();
+  await answerLeave(page, "Don’t save"); // the design it was made from is only a draft
   await panel(page, "Text");
   await expect(serial(page)).toHaveValue("MINE 1");
 });
@@ -276,11 +278,11 @@ test("adds a picture and sanitises an SVG file", async ({ page }) => {
 
 test("nothing overflows sideways", async ({ page }) => {
   await open(page);
-  for (const name of ["Design", "Templates", "Saved"] as const) {
+  for (const name of ["Design", "Templates", "Mine"] as const) {
     await view(page, name);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
-  // Letters as wide as those of common Linux systems, on a narrow phone, with a number next to "Saved".
+  // Letters as wide as those of common Linux systems, on a narrow phone, with a number next to "Mine".
   await view(page, "Design");
   await save(page);
   await page.addStyleTag({ content: ":root { --font: Verdana, 'DejaVu Sans', sans-serif !important; }" });
@@ -388,7 +390,7 @@ const lettered = {
 
 test("edits a serial on two layers with a symbol, and its letter shape", async ({ page }) => {
   const problems = await open(page);
-  await view(page, "Saved");
+  await view(page, "Mine");
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByRole("button", { name: "Import a file" }).click()]);
   await chooser.setFiles({ name: "lettered.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(lettered)) });
   await expect(page.getByText("Imported 1 items")).toBeVisible();
