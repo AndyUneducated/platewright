@@ -21,6 +21,13 @@ const readTemplate = (file: string) => JSON.parse(readFileSync(path.join(import.
 async function reloadWithDraft(page: Page, text: string, design: unknown) {
   await expect.poll(() => draftText(page)).toBe(text);
   await store(page, "draft", { design });
+  // While closing, the app may keep a copy of its own draft, which it reads first at the next start
+  // (src/storage/db.ts). That copy would win over the draft planted here, so the next page drops it, once.
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("planted")) return;
+    sessionStorage.setItem("planted", "1");
+    localStorage.removeItem("platewright-draft");
+  });
   await page.reload();
 }
 

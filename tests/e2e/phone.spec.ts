@@ -228,6 +228,8 @@ test.describe("the notch and the home indicator", () => {
 
 test.describe("touch", () => {
   test("no field is so small that Safari zooms into it", async ({ page }) => {
+    // Three window sizes with every panel each: more than 30 s on the CI machines.
+    test.slow();
     await open(page);
     test.skip(!(await coarse(page)), "touch screens only");
     const small = () =>
