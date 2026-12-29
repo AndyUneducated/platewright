@@ -110,10 +110,19 @@ test.describe("choosing a template", () => {
     if (isPhone(page)) await panel(page, "Templates");
     // The choice and the stray second click in one step in the page: on a slow machine two steps of the
     // test can lie more than the half second apart in which the dialog ignores clicks beside it.
+    // The clock stands still meanwhile: on a CI machine the one frame between the dialog opening and
+    // this click has taken longer than the half second, and the click then counted as a real one.
     await page.evaluate(async (id) => {
-      document.querySelector<HTMLElement>(`[data-testid="template-${id}"]`)!.click();
-      while (!document.querySelector("dialog[open]")) await new Promise(requestAnimationFrame);
-      document.querySelector("dialog")!.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 1, clientY: 1 }));
+      const now = performance.now.bind(performance);
+      const frozen = now();
+      performance.now = () => frozen;
+      try {
+        document.querySelector<HTMLElement>(`[data-testid="template-${id}"]`)!.click();
+        while (!document.querySelector("dialog[open]")) await new Promise(requestAnimationFrame);
+        document.querySelector("dialog[open]")!.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 1, clientY: 1 }));
+      } finally {
+        performance.now = now;
+      }
     }, DUTCH);
     await expect(leaveDialog(page)).toBeVisible();
     await page.waitForTimeout(600);

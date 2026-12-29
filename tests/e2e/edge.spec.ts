@@ -8,6 +8,9 @@ import { answerLeave, choose, drag, draftText, exported, importFile, isPhone, no
 /** The template that the tests of failed downloads ask for, and its file. */
 const WANTED = "es-standard";
 const WANTED_FILE = /\/assets\/es-standard-[^/]+\.js/;
+// A failed download is tried twice and then the site is asked whether it was updated: on a CI machine the
+// message has come later than the usual 5 s.
+const SLOW = { timeout: 20_000 };
 const NETWORK = "The template could not be loaded. Check your connection and try again.";
 const UPDATED = "Platewright was updated after you opened this page.";
 
@@ -46,7 +49,7 @@ test.describe("files that cannot be loaded", () => {
     await page.route(WANTED_FILE, (route) => (requests++, route.abort()));
     await page.route(/\/platewright\/$/, (route) => route.abort());
     await choose(page, WANTED);
-    await expect(page.getByText(NETWORK)).toBeVisible();
+    await expect(page.getByText(NETWORK)).toBeVisible(SLOW);
     expect(requests).toBe(2); // tried again before complaining
     await expect(page.getByText(UPDATED)).toHaveCount(0);
     await page.unrouteAll();
@@ -68,7 +71,7 @@ test.describe("files that cannot be loaded", () => {
     await view(page, "Templates");
     await page.getByRole("searchbox").fill(WANTED);
     await page.getByTestId(`template-${WANTED}`).click();
-    await expect(page.getByText(NETWORK)).toBeVisible();
+    await expect(page.getByText(NETWORK)).toBeVisible(SLOW);
     await page.unrouteAll();
     await page.getByRole("button", { name: "Try again" }).click();
     await expect(page.getByTestId("stage")).toBeVisible();
@@ -77,7 +80,7 @@ test.describe("files that cannot be loaded", () => {
   test("a first visit that gets no template can still go on", async ({ page }) => {
     await page.route(/\/assets\/cn-passenger-blue-[^/]+\.js/, (route) => route.abort());
     await page.goto("./");
-    await expect(page.getByText(NETWORK)).toBeVisible();
+    await expect(page.getByText(NETWORK)).toBeVisible(SLOW);
     await page.unrouteAll();
     await page.getByRole("button", { name: "Try again" }).click();
     await expect(page.getByTestId("plate").locator("svg")).toBeVisible();
@@ -172,7 +175,7 @@ test.describe("a template that takes its time", () => {
     await exportNow(page);
     await expect(page.getByTestId("export-button")).toBeDisabled();
     fail();
-    await expect(page.getByText(NETWORK)).toBeVisible();
+    await expect(page.getByText(NETWORK)).toBeVisible(SLOW);
     await expect(page.getByTestId("export-button")).toBeEnabled();
     expect(files).toHaveLength(1);
   });
