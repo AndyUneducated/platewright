@@ -1,7 +1,7 @@
 /** Makes a stored or imported document safe to use: sanitised artwork, only fonts that exist, every layer with an id of its own. */
 
 import { DEFAULT_FONT, isFontId } from "../fonts/registry";
-import type { Design, Layer, Template } from "../model/types";
+import type { Design, Layer } from "../model/types";
 import { cleanMarkup } from "./sanitize";
 
 function cleanLayers(layers: Layer[]): Layer[] {
@@ -18,7 +18,3 @@ function cleanLayers(layers: Layer[]): Layer[] {
 }
 
 export const cleanDesign = (design: Design): Design => ({ ...design, layers: cleanLayers(design.layers) });
-export const cleanTemplate = (template: Template): Template => ({
-  ...template,
-  design: { ...template.design, layers: cleanLayers(template.design.layers) },
-});

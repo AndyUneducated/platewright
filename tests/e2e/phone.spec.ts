@@ -120,10 +120,22 @@ test.describe("with the keyboard of an iPhone open", () => {
     expect(await scrolled(page)).toEqual([0, 0]);
   });
 
+  test("a button in the panel does not close it", async ({ page }) => {
+    await panel(page, "Text");
+    const field = page.getByTestId("serial-input").or(page.getByTestId("segment-serial"));
+    await field.focus();
+    await keyboard(page, HEIGHT);
+    const before = await field.inputValue();
+    await page.getByRole("button", { name: "Random" }).click();
+    await expect(field).not.toHaveValue(before);
+    await expect(field).toBeFocused();
+  });
+
   test("a dialog stays above it", async ({ page }) => {
-    await panel(page, "Export");
-    await page.getByRole("button", { name: "Save as template" }).click();
-    await page.getByRole("textbox", { name: "Name this template" }).focus();
+    await save(page);
+    await view(page, "Mine");
+    await page.getByRole("button", { name: "Rename" }).click();
+    await page.getByRole("textbox", { name: "Name this plate" }).focus();
     await keyboard(page, HEIGHT);
     const dialog = await box(page, "dialog");
     expect(dialog.y).toBeGreaterThanOrEqual(0);
@@ -233,8 +245,9 @@ test.describe("touch", () => {
       await expect(page.getByTestId("layer-panel")).toBeVisible();
       expect(await small(), `${size.width} layer`).toEqual([]);
       await page.getByRole("button", { name: "Done", exact: true }).click();
-      if (phone) await tab(page, "Export");
-      await page.getByRole("button", { name: "Save as template" }).click();
+      await save(page);
+      await view(page, "Mine");
+      await page.getByRole("button", { name: "Rename" }).first().click();
       expect(await small(), `${size.width} dialog`).toEqual([]);
       await page.getByRole("button", { name: "Cancel" }).click();
       await view(page, "Templates");
@@ -345,7 +358,7 @@ test.describe("sharing", () => {
     await view(page, "Mine");
     await page.getByRole("button", { name: "Export file" }).click();
     await expect.poll(async () => (await shared(page)).length).toBe(4);
-    await page.getByRole("button", { name: "Export collection" }).click();
+    await page.getByRole("button", { name: "Export all" }).click();
     await expect.poll(async () => (await shared(page)).at(-1)?.type).toBe("application/json");
   });
 

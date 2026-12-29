@@ -59,7 +59,7 @@ test.describe("choosing a template", () => {
     await expect(page.getByText("was not saved")).toHaveCount(0);
     await view(page, "Mine");
     await expect(cards(page)).toHaveCount(1);
-    await cards(page).getByRole("button", { name: "Open", exact: true }).click();
+    await cards(page).getByRole("button", { name: "Continue editing", exact: true }).click();
     await says(page, "EDITED");
     // Saved and unchanged: no question.
     await choose(page, DUTCH);
@@ -231,20 +231,16 @@ test.describe("a template that takes its time", () => {
 });
 
 test.describe("opening something else", () => {
-  test("a saved design and a personal template from the Mine page", async ({ page }) => {
+  test("a plate from the Mine page, itself or as the start of another", async ({ page }) => {
     await edited(page, "SAVED");
     await save(page);
-    await panel(page, "Export");
-    await page.getByRole("button", { name: "Save as template" }).click();
-    await page.getByRole("dialog").getByRole("textbox").fill("House style");
-    await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
     await choose(page, DUTCH);
     await chosen(page, DUTCH);
     await expect(leaveDialog(page)).toHaveCount(0);
     await panel(page, "Text");
     await serial(page).fill("DUTCH");
 
-    const openCard = () => cards(page).getByRole("button", { name: "Open", exact: true }).click();
+    const openCard = (how = "Continue editing") => cards(page).last().getByRole("button", { name: how, exact: true }).click();
     await view(page, "Mine");
     await openCard();
     await answerLeave(page, "Cancel");
@@ -256,11 +252,22 @@ test.describe("opening something else", () => {
     await says(page, "DUTCH");
 
     await view(page, "Mine");
-    await page.getByRole("button", { name: "Use House style" }).click();
+    await openCard("New from this");
+    await answerLeave(page, "Cancel");
+    await expect(page.getByTestId("saved-view")).toBeVisible();
+    await openCard("New from this");
     await answerLeave(page, "Save");
     await says(page, "SAVED");
     await view(page, "Mine");
-    await expect(cards(page)).toHaveCount(2);
+    await expect(cards(page)).toHaveCount(2); // the new one is not stored yet
+    await view(page, "Design");
+    await says(page, "SAVED");
+    await serial(page).fill("SAVED 2");
+    await save(page);
+    await view(page, "Mine");
+    await expect(cards(page)).toHaveCount(3);
+    await openCard();
+    await says(page, "SAVED"); // untouched by the plate made from it
   });
 
   test("the saved state of the open design needs no question, only a way back", async ({ page }) => {
@@ -269,7 +276,7 @@ test.describe("opening something else", () => {
     await panel(page, "Text");
     await serial(page).fill("LATER");
     await view(page, "Mine");
-    await cards(page).getByRole("button", { name: "Open", exact: true }).click();
+    await cards(page).getByRole("button", { name: "Continue editing", exact: true }).click();
     await expect(leaveDialog(page)).toHaveCount(0);
     await says(page, "SAVED");
     await page.locator(".toast .act").click();
@@ -294,7 +301,7 @@ test.describe("opening something else", () => {
   test("a file, without saving; and a backup, which opens nothing and asks nothing", async ({ page }) => {
     await edited(page);
     const file = await foreignFile(page);
-    const backup = JSON.stringify({ format: "platewright-collection", version: 1, exportedAt: "2026-01-01T00:00:00Z", designs: [{ ...(JSON.parse(file.content) as Design), id: "backup" }], templates: [] });
+    const backup = JSON.stringify({ format: "platewright-collection", version: 2, exportedAt: "2026-01-01T00:00:00Z", designs: [{ ...(JSON.parse(file.content) as Design), id: "backup" }] });
     await importFile(page, { name: "b.json", content: backup });
     await expect(page.getByText("Imported 1 items")).toBeVisible();
     await expect(leaveDialog(page)).toHaveCount(0);
@@ -338,37 +345,28 @@ test("the dialog fits a small phone, upright and on its side, in both languages"
 });
 
 test.describe("the Mine page", () => {
-  test("has a section for plates and one for templates", async ({ page }) => {
+  test("has one list of plates, with the actions in order", async ({ page }) => {
     await open(page);
     await view(page, "Mine");
     await expect(page).toHaveURL(/#\/mine$/);
     await expect(page.getByRole("heading", { level: 1, name: "Mine" })).toBeVisible();
-    const [plates, templates] = [page.getByTestId("my-plates"), page.getByTestId("my-templates")];
-    await expect(plates.getByRole("heading", { level: 2 })).toHaveText("My plates 0");
-    await expect(plates.getByText("No plates yet.")).toBeVisible();
-    await expect(templates.getByRole("heading", { level: 2 })).toHaveText("My templates 0");
-    await expect(templates.getByText("No templates yet.")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Export collection" })).toBeDisabled();
+    await expect(page.locator(".empty")).toHaveText("No plates yet. Press Save in the editor.");
+    await expect(page.getByRole("button", { name: "Export all" })).toBeDisabled();
 
     await view(page, "Design");
-    await panel(page, "Export");
-    await page.getByRole("button", { name: "Save as template" }).click();
-    await page.getByRole("dialog").getByRole("textbox").fill("House style");
-    await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
     await save(page);
     await view(page, "Mine");
-    await expect(plates.getByRole("heading", { level: 2 })).toHaveText("My plates 1");
-    await expect(templates.getByRole("heading", { level: 2 })).toHaveText("My templates 1");
-    await expect(page.getByText(/yet\./)).toHaveCount(0);
-    await templates.getByRole("button", { name: "Use House style" }).scrollIntoViewIfNeeded(); // pictures are drawn when they come into view
-    await expect(templates.getByRole("button", { name: "Use House style" }).locator("img")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Export collection" })).toBeEnabled();
-    await templates.getByRole("button", { name: "Delete: House style" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
-    await expect(templates.getByRole("heading", { level: 2 })).toHaveText("My templates 0");
+    await expect(page.getByRole("link", { name: "Mine 1" })).toBeAttached();
+    await expect(page.locator(".empty, .lead")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(0);
+    await expect(cards(page).locator("img")).toBeVisible();
+    await expect(cards(page).getByRole("group").getByRole("button")).toHaveText(["Continue editing", "New from this", "Rename", "Export file", "Delete"]);
+    await expect(page.getByRole("button", { name: "Export all" })).toBeEnabled();
     await page.getByRole("button", { name: "Switch language" }).click();
-    await expect(page.getByRole("link", { name: "我的" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText(["我的车牌 1", "我的模板 0"]);
+    await expect(cards(page).getByRole("group").getByRole("button")).toHaveText(["继续编辑", "以此新建", "重命名", "导出文件", "删除"]);
+    await expect(page.getByRole("button", { name: "全部导出" })).toBeEnabled();
+    const cut = await cards(page).getByRole("button").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent));
+    expect(cut).toEqual([]);
   });
 
   test("the old address still leads there", async ({ page }) => {

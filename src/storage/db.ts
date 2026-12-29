@@ -1,7 +1,8 @@
 /** Local storage in IndexedDB. One entry per item, so saving one design never rewrites the others. */
 
-import { createStore, del, entries, get, promisifyRequest, set, setMany, type UseStore } from "idb-keyval";
-import type { Design, Template } from "../model/types";
+import { createStore, del, delMany, entries, get, promisifyRequest, set, setMany, type UseStore } from "idb-keyval";
+import { isOutdated } from "../model/precheck";
+import type { Design } from "../model/types";
 
 let store: UseStore | undefined;
 /** Always answers with a promise. Where storage is blocked, opening the database can throw at once. */
@@ -19,21 +20,23 @@ export interface Settings {
   collapsed?: string[];
 }
 
-/** Whatever is stored, unchecked: the caller decides what is usable. */
-export async function loadLibrary(): Promise<{ designs: unknown[]; templates: unknown[] }> {
+/**
+ * Whatever is stored, unchecked: the caller decides what is usable. Designs of version 1 and
+ * personal templates, which came before designs carried their own serial rules, are deleted.
+ */
+export async function loadLibrary(): Promise<unknown[]> {
   const designs: unknown[] = [];
-  const templates: unknown[] = [];
+  const outdated: string[] = [];
   for (const [key, value] of await entries<string, unknown>(db())) {
-    if (key.startsWith("design:")) designs.push(value);
-    else if (key.startsWith("template:")) templates.push(value);
+    if (key.startsWith("template:") || (key.startsWith("design:") && isOutdated(value))) outdated.push(key);
+    else if (key.startsWith("design:")) designs.push(value);
   }
-  return { designs, templates };
+  if (outdated.length > 0) await delMany(outdated, db()).catch(() => {}); // next time, then
+  return designs;
 }
 
 export const putDesigns = (list: Design[]) => setMany(list.map((d) => [`design:${d.id}`, d]), db());
-export const putTemplates = (list: Template[]) => setMany(list.map((t) => [`template:${t.id}`, t]), db());
 export const deleteDesign = (id: string) => del(`design:${id}`, db());
-export const deleteTemplate = (id: string) => del(`template:${id}`, db());
 
 /** Key in localStorage of a draft that was written while the page was closing. */
 const LAST_DRAFT = "platewright-draft";

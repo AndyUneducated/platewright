@@ -11,7 +11,7 @@ import { shapeLayer } from "../text/shaper";
 import { SYMBOL_MARK, showSymbols } from "./labels";
 
 /** Edits the text of a layer. The place of its symbol appears as a sign that can be moved or deleted. */
-export function LayerTextInput({ layer, onChange, label, testId, id, className, capitals }: {
+export function LayerTextInput({ layer, onChange, label, testId, id, className, capitals, disabled }: {
   layer: TextLayer;
   onChange(text: string): void;
   /** Accessible name, for a field without a <label>. */
@@ -21,11 +21,13 @@ export function LayerTextInput({ layer, onChange, label, testId, id, className, 
   className?: string;
   /** Asks a phone keyboard for capitals. */
   capitals?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <input
       id={id}
       className={className}
+      disabled={disabled}
       data-testid={testId}
       aria-label={label}
       value={layer.inline ? showSymbols(layer.text) : layer.text}
@@ -90,11 +92,10 @@ export function TextNotices({ layer, plate, name }: { layer: TextLayer; plate: P
   );
 }
 
-/** Explains the sign, or offers to put the symbol back after it was deleted. */
-export function SymbolHint({ layer, onChange }: { layer: TextLayer; onChange(text: string): void }) {
+/** Offers to put the symbol of a text back after it was deleted. */
+export function AddSymbol({ layer, onChange }: { layer: TextLayer; onChange(text: string): void }) {
   const { t } = useT();
-  if (!layer.inline) return null;
-  if (layer.text.includes(PLACEHOLDER)) return <p className="hint">{t("text.symbol", { mark: SYMBOL_MARK })}</p>;
+  if (!layer.inline || layer.text.includes(PLACEHOLDER)) return null;
   return (
     <button type="button" className="ghost wide" onClick={() => onChange(layer.text + PLACEHOLDER)}>{t("text.addSymbol", { mark: SYMBOL_MARK })}</button>
   );
@@ -113,6 +114,7 @@ export function FeaturesField({ value, onChange }: { value: string[] | undefined
       <input
         id={id}
         value={draft ?? shown}
+        placeholder="tnum frac"
         spellCheck={false}
         autoCorrect="off"
         autoComplete="off"

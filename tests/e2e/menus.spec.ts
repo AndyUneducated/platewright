@@ -1,7 +1,7 @@
 /** Collapsible sections, the menus above the template list and the theme menu. */
 
 import { expect, test, type Page } from "@playwright/test";
-import { choose, exported, isPhone, menuButton, open, panel, pick, serial, store, view } from "./helpers";
+import { choose, exported, isPhone, menuButton, open, panel, pick, save, serial, store, view } from "./helpers";
 
 const section = (page: Page, id: string) => page.locator(`[data-section="${id}"]`);
 const header = (page: Page, id: string) => section(page, id).locator("h2 button");
@@ -42,6 +42,18 @@ test.describe("sections of the inspector", () => {
     }
     // Everything in the right column belongs to such a section.
     expect(await page.locator(".right .sec").evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.section))).toEqual(["text", "plate", "parts", "own", "export", "about", "layers"]);
+  });
+
+  test("no standing sentence explains how things work", async ({ page }) => {
+    await open(page);
+    await choose(page, "sa-standard"); // two scripts
+    await expect(page.locator(".hint")).toHaveCount(0);
+    // Beside a title stands only what is a fact about the plate.
+    await expect(page.locator(".right h2 small")).toHaveText([/digits/, /^\d+$/]);
+    await panel(page, "Parts");
+    await page.getByRole("button", { name: "+ Text" }).click();
+    await page.getByRole("button", { name: "Lock", exact: true }).click();
+    await expect(page.locator(".hint")).toHaveCount(0);
   });
 
   test("the properties of a layer collapse as well", async ({ page }) => {
@@ -372,17 +384,25 @@ test("with the on-screen keyboard open, the sheet ends above it", async ({ page 
   await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: Spain");
 });
 
-test("a personal template that is deleted takes its group with it", async ({ page }) => {
+test("the last plate that is deleted takes the Mine chip with it", async ({ page }) => {
   await open(page);
-  await panel(page, "Export");
-  await page.getByRole("button", { name: "Save as template" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
+  await expect(chip(page, "Mine")).toHaveCount(0);
+  await save(page);
   await view(page, "Templates");
-  await chip(page, "My templates").click();
+  await chip(page, "Mine").click();
   await expect(tiles(page)).toHaveCount(1);
   await expect(page.locator(".menus")).toHaveCount(0);
-  await page.locator(".tile-x").click();
+  await expect(page.locator(".count")).toHaveCount(0);
+  await expect(page.getByLabel("Accuracy")).toBeDisabled();
+  // A name that nothing in the collection has: the message leads to the templates.
+  await page.getByRole("searchbox").fill("de-standard");
+  await expect(page.locator(".empty")).toContainText("Nothing in Mine matches.");
+  await page.getByRole("searchbox").fill("");
+  await view(page, "Mine");
+  await page.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  await view(page, "Templates");
+  await expect(chip(page, "Mine")).toHaveCount(0);
   await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("template-de-standard")).toBeAttached();
 });

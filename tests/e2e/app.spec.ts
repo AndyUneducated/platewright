@@ -93,12 +93,7 @@ test("saves, survives a reload and shows up on the Mine page", async ({ page }) 
   await page.getByRole("dialog").getByRole("textbox").fill("My first");
   await page.getByRole("dialog").getByRole("button", { name: "Rename" }).click();
   await expect(card.getByRole("heading", { name: "My first" })).toBeVisible();
-  await card.getByRole("button", { name: "Duplicate" }).click();
-  await expect(card).toHaveCount(2);
-  await card.filter({ hasText: "My first copy" }).getByRole("button", { name: "Delete" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
-  await expect(card).toHaveCount(1);
-  await card.getByRole("button", { name: "Open", exact: true }).click();
+  await card.getByRole("button", { name: "Continue editing", exact: true }).click();
   await panel(page, "Text");
   await expect(serial(page)).toHaveValue("KEEP ME");
 });
@@ -177,7 +172,7 @@ test("backs up and restores the whole collection, asking before replacing newer 
   await open(page);
   await save(page);
   await view(page, "Mine");
-  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export collection" }).click()]);
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export all" }).click()]);
   expect(file.suggestedFilename()).toMatch(/^platewright-collection-\d{4}-\d\d-\d\d\.json$/);
   const backup = await readFile(await file.path());
   const restore = async () => {
@@ -201,22 +196,39 @@ test("backs up and restores the whole collection, asking before replacing newer 
   await expect(card).toHaveCount(1);
 });
 
-test("turns a design into a personal template", async ({ page }) => {
+test("a plate of the collection serves as a template, in both lists", async ({ page }) => {
   await open(page);
   await panel(page, "Text");
   await serial(page).fill("MINE 1");
-  await panel(page, "Export");
-  await page.getByRole("button", { name: "Save as template" }).click();
-  await page.getByRole("dialog").getByRole("textbox").fill("House style");
-  await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText("Added to My templates")).toBeVisible();
-  await page.reload();
-  await view(page, "Templates");
-  await page.getByRole("button", { name: "My templates" }).click();
-  await page.getByRole("button", { name: "Use House style" }).click();
-  await answerLeave(page, "Don’t save"); // the design it was made from is only a draft
-  await panel(page, "Text");
-  await expect(serial(page)).toHaveValue("MINE 1");
+  await save(page);
+  const { id } = await exported(page);
+  const chips = page.locator(".chip");
+  for (const where of ["Design", "Templates"] as const) {
+    await view(page, where);
+    if (where === "Design") await panel(page, "Templates");
+    await expect(chips.nth(1)).toHaveText("Mine");
+    await expect(chips.first()).toHaveText("All");
+    const tile = page.getByRole("button", { name: /^New from this: / });
+    await chips.first().click();
+    await expect(tile).toHaveCount(0); // with All only a search finds it
+    await page.getByRole("searchbox").fill("small vehicle");
+    await expect(tile).toHaveCount(where === "Design" ? 1 : 2);
+    await page.getByRole("searchbox").fill("");
+    await chips.nth(1).click();
+    await expect(page.locator(".tile")).toHaveCount(where === "Design" ? 1 : 2);
+    await expect(tile.first().locator("img")).toBeVisible();
+    await tile.last().click();
+    await panel(page, "Text");
+    await expect(serial(page)).toHaveValue("MINE 1");
+    const copy = await exported(page);
+    expect(copy.id).not.toBe(id);
+    await panel(page, "Text");
+    await serial(page).fill(where);
+    await save(page); // another plate, not a change of the first
+  }
+  await view(page, "Mine");
+  await expect(page.getByTestId("saved-card")).toHaveCount(3);
+  expect(((await store(page, `design:${id}`)) as Design).layers.find((l) => l.role === "serial")).toMatchObject({ text: "MINE 1" });
 });
 
 test("the template browser searches and filters", async ({ page }) => {
@@ -366,9 +378,9 @@ test.describe("phone only", () => {
   });
 });
 
-/** A template with everything the built-in ones may use only rarely. */
-const lettered = {
-  format: "platewright-template", version: 1, id: "my-lettered", names: { en: "Lettered", zh: "字形" }, country: "XB", category: "other", fidelity: "fictional",
+/** A plate with everything the built-in templates may use only rarely. It names a template that does not exist: its rules are its own. */
+const lettered: Design = {
+  format: "platewright-design", version: 2, id: "lettered", name: "Lettered", templateId: "gone", createdAt: "2026-01-01T00:00:00Z", updatedAt: "2026-01-01T00:00:00Z",
   serial: {
     pattern: "LL LL\uFFFCNNN", sample: "AB CD\uFFFC123", hint: { en: "Two layers", zh: "两层" }, letters: "XYZ",
     segments: [
@@ -376,16 +388,13 @@ const lettered = {
       { layer: "serial", pattern: "LL\uFFFCNNN", sample: "CD\uFFFC123" },
     ],
   },
-  sources: [],
-  design: {
-    plate: { width: 300, height: 150, cornerRadius: 10 },
-    layers: [
-      { id: "base", role: "base", type: "rect", visible: true, x: 0, y: 0, width: 300, height: 150, fill: "#FFFFFF" },
-      { id: "state", role: "legend-top", type: "text", visible: true, x: 60, y: 12, width: 180, size: 16, text: "ARIZONA ไทย", font: "cinzel", align: "middle", arc: 9, fill: "#1D2C6B" },
-      { id: "prefix", role: "serial-2", type: "text", visible: true, x: 10, y: 60, width: 60, size: 40, text: "AB", font: "overpass", align: "middle", fit: "squeeze", fill: "#111111" },
-      { id: "serial", role: "serial", type: "text", visible: true, x: 80, y: 50, width: 210, size: 60, text: "CD\uFFFC123", font: "bebas-neue", align: "middle", letterSpacing: 3, fit: "squeeze", skew: 8, inline: { asset: "diamond", width: 14, height: 14, colors: { fill: "#C8102E" } }, fill: "#111111" },
-    ],
-  },
+  plate: { width: 300, height: 150, cornerRadius: 10 },
+  layers: [
+    { id: "base", role: "base", type: "rect", visible: true, x: 0, y: 0, width: 300, height: 150, fill: "#FFFFFF" },
+    { id: "state", role: "legend-top", type: "text", visible: true, x: 60, y: 12, width: 180, size: 16, text: "ARIZONA ไทย", font: "cinzel", align: "middle", arc: 9, fill: "#1D2C6B" },
+    { id: "prefix", role: "serial-2", type: "text", visible: true, x: 10, y: 60, width: 60, size: 40, text: "AB", font: "overpass", align: "middle", fit: "squeeze", fill: "#111111" },
+    { id: "serial", role: "serial", type: "text", visible: true, x: 80, y: 50, width: 210, size: 60, text: "CD\uFFFC123", font: "bebas-neue", align: "middle", letterSpacing: 3, fit: "squeeze", skew: 8, inline: { asset: "diamond", width: 14, height: 14, colors: { fill: "#C8102E" } }, fill: "#111111" },
+  ],
 };
 
 test("edits a serial on two layers with a symbol, and its letter shape", async ({ page }) => {
@@ -393,9 +402,7 @@ test("edits a serial on two layers with a symbol, and its letter shape", async (
   await view(page, "Mine");
   const [chooser] = await Promise.all([page.waitForEvent("filechooser"), page.getByRole("button", { name: "Import a file" }).click()]);
   await chooser.setFiles({ name: "lettered.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(lettered)) });
-  await expect(page.getByText("Imported 1 items")).toBeVisible();
-  await view(page, "Design");
-  await choose(page, "my-lettered");
+  await expect(page.getByText("Opened Lettered")).toBeVisible();
   await panel(page, "Text");
   const prefix = page.getByLabel("Province", { exact: true });
   const number = page.getByTestId("segment-serial");

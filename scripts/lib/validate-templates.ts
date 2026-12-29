@@ -131,7 +131,7 @@ function checkLetter(t: Template, add: Add) {
   const { check, pattern, sample, digits } = t.serial;
   const last = t.serial.segments ? segmentsOf(t.serial).find((s) => s.check)?.pattern : pattern;
   if (!last?.endsWith("L")) add(`check "${check}" needs a pattern that ends in L`);
-  const right = wrongCheck(t.design as Design, t.serial);
+  const right = wrongCheck({ ...t.design, serial: t.serial } as Design);
   if (right) add(`the check letter of "${sample}" should be ${right}`);
   // Any other last letter must be seen as wrong; otherwise the rule does not know this kind of registration.
   const readable = CHECKS[check as CheckId](sampleSerial(pattern, sample, () => 0, "A", digits).replace(/\s/g, ""));

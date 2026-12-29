@@ -1,4 +1,4 @@
-import type { Design, Layer } from "../../src/model/types";
+import type { Design, Layer, Template } from "../../src/model/types";
 
 export const NOW = "2026-01-02T03:04:05.000Z";
 
@@ -14,7 +14,15 @@ export function sampleDesign(): Design {
     { id: "pic", type: "image", visible: true, x: 60, y: 70, width: 10, height: 10, href: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" },
   ];
   return {
-    format: "platewright-design", version: 1, id: "11111111-1111-4111-8111-111111111111", name: "Sample ]]> & <b>\"name\"</b> 京",
+    format: "platewright-design", version: 2, id: "11111111-1111-4111-8111-111111111111", name: "Sample ]]> & <b>\"name\"</b> 京",
     plate: { width: 200, height: 100, cornerRadius: 8 }, layers, createdAt: NOW, updatedAt: NOW,
+  };
+}
+
+/** A template with the plate of `sampleDesign`, or another one, and without rules for its text. */
+export function sampleTemplate(design = sampleDesign(), serial: Partial<Template["serial"]> = {}): Template {
+  return {
+    format: "platewright-template", version: 1, id: "xb-sample", names: { en: "Sample", zh: "样板" }, country: "XB", category: "other", fidelity: "fictional",
+    serial: { pattern: "", sample: "AB 12", hint: { en: "Anything goes", zh: "随意填写" }, ...serial }, sources: [], design: { plate: design.plate, layers: design.layers },
   };
 }

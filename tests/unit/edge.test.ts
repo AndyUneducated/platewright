@@ -9,7 +9,7 @@ import { planMerge } from "../../src/model/collection";
 import { clip, MAX_LAYERS, MAX_TEXT, withinLimits } from "../../src/model/limits";
 import { localName, numbered, shorten } from "../../src/model/names";
 import { parseNumber, readNumber } from "../../src/model/numbers";
-import { addLayer, designFromTemplate, duplicateDesign, duplicateLayer, editText, findLayer, moveLayer, removeLayer, resizeLayer, resizePlate, setText, templateFromDesign, updateLayer } from "../../src/model/ops";
+import { addLayer, copyDesign, designFromTemplate, duplicateLayer, editText, findLayer, moveLayer, removeLayer, resizeLayer, resizePlate, setText, updateLayer } from "../../src/model/ops";
 import { fitInside, togglePart, TOGGLE_ROLES } from "../../src/model/parts";
 import { validateDesign } from "../../src/model/schema";
 import type { Design, Layer, TextLayer } from "../../src/model/types";
@@ -23,7 +23,7 @@ import { HarfBuzzShaper } from "../../src/text/harfbuzz-shaper";
 import { LEGIBLE, textProblems } from "../../src/text/problems";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, nodeFontSource, readTemplates, renderNode, shaper } from "../../scripts/lib/node";
-import { sampleDesign } from "./helpers";
+import { sampleDesign, sampleTemplate } from "./helpers";
 
 const serialOf = (d: Design) => findLayer(d, "serial") as TextLayer;
 
@@ -57,16 +57,16 @@ describe("limits while editing", () => {
     }
   });
   it("hold for a text that grows in its second script", () => {
-    const serial = { pattern: "", sample: "", hint: { en: "", zh: "" }, segments: [{ layer: "serial", pattern: "", sample: "" }, { layer: "second", pattern: "", sample: "", mirror: { of: "serial", letters: { B: "هـ" }, separator: " " } }] };
-    const d = { ...sampleDesign(), layers: [serialOf(sampleDesign()), { ...serialOf(sampleDesign()), id: "second", role: "serial-2" as const }] };
-    const edited = editText(d, "serial", "B".repeat(MAX_TEXT), serial);
+    const serial = { pattern: "", sample: "", hint: { en: "x", zh: "x" }, segments: [{ layer: "serial", pattern: "", sample: "" }, { layer: "second", pattern: "", sample: "", mirror: { of: "serial", letters: { B: "هـ" }, separator: " " } }] };
+    const d = { ...sampleDesign(), serial, layers: [serialOf(sampleDesign()), { ...serialOf(sampleDesign()), id: "second", role: "serial-2" as const }] };
+    const edited = editText(d, "serial", "B".repeat(MAX_TEXT));
     expect(validateDesign(edited).ok).toBe(false);
     expect(validateDesign(withinLimits(edited))).toMatchObject({ ok: true });
   });
   it("hold for names", () => {
     const long = "x".repeat(200);
-    expect(validateDesign(duplicateDesign({ ...sampleDesign(), name: long }, `${long} copy`))).toMatchObject({ ok: true });
-    expect(validateDesign(designFromTemplate(templateFromDesign(sampleDesign(), "y".repeat(300)), "y".repeat(300)))).toMatchObject({ ok: true });
+    expect(validateDesign(copyDesign({ ...sampleDesign(), name: long }))).toMatchObject({ ok: true });
+    expect(validateDesign(designFromTemplate(sampleTemplate(), "y".repeat(300)))).toMatchObject({ ok: true });
   });
   it("hold after any series of edits, so that no design is taken for damaged later", () => {
     let seed = 7;
@@ -212,8 +212,8 @@ describe("odd files", () => {
   });
   it("that hold a design twice bring in the newer one", () => {
     const at = (updatedAt: string, name: string) => ({ ...sampleDesign(), updatedAt, name });
-    const incoming = { designs: [at("2026-02-01T00:00:00Z", "old"), at("2026-03-01T00:00:00Z", "new"), at("2026-01-01T00:00:00Z", "oldest")], templates: [] };
-    expect(planMerge({ designs: [], templates: [] }, incoming).designs.map((d) => d.name)).toEqual(["new"]);
+    const incoming = [at("2026-02-01T00:00:00Z", "old"), at("2026-03-01T00:00:00Z", "new"), at("2026-01-01T00:00:00Z", "oldest")];
+    expect(planMerge([], incoming).safe.map((d) => d.name)).toEqual(["new"]);
   });
   it("get a name that keeps whole characters", () => {
     expect(safeFileName(`${"a".repeat(79)}𠮷𠮷`)).toBe(`${"a".repeat(79)}𠮷`);
@@ -233,7 +233,7 @@ describe("downloads", () => {
 
 // Before any other test of storage: an open connection would not ask to be opened.
 describe("a browser that stores nothing", () => {
-  beforeEach(() => useLibrary.setState({ designs: [], templates: [], memoryOnly: false }));
+  beforeEach(() => useLibrary.setState({ designs: [], memoryOnly: false }));
   it("keeps the collection until the page is closed", async () => {
     const blocked = vi.spyOn(indexedDB, "open").mockImplementation(() => {
       throw new DOMException("blocked", "SecurityError");

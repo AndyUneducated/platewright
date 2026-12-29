@@ -20,8 +20,9 @@ A normal SVG 1.1 file. The size is in millimetres and all text is outlined, so a
 - The JSON is a complete `Design`. `<` and `>` inside it are written as `\u003c` and `\u003e`, so it can never end the CDATA section.
 - On import only the metadata is read. Changes made to the drawing in another program are ignored.
 - Import also accepts the JSON as escaped text, because some editors rewrite CDATA that way. An editor that removes unknown metadata makes the file an ordinary picture.
+- `serial` in the design holds the rules of its registration (pattern, segments, mirrors, check letter). Random and the fields for its parts work on another device without anything else.
 
-A `Design` saved as a bare `.json` file can be imported too, and so can a single template file; it is added to "My templates".
+A `Design` saved as a bare `.json` file can be imported too. A template file cannot.
 
 ## Plain exports
 
@@ -38,18 +39,17 @@ Very large PNGs can exceed what a browser can draw, above all on a phone. The ex
 ```json
 {
   "format": "platewright-collection",
-  "version": 1,
+  "version": 2,
   "exportedAt": "2026-12-26T12:00:00.000Z",
-  "designs": [],
-  "templates": []
+  "designs": []
 }
 ```
 
-`templates` holds the user's own templates. On import, items are matched by `id`:
+On import, designs are matched by `id`:
 
 - identical: skipped
 - not on this device, or older here: written
-- newer here, or a template that differs: the user chooses between the file and their own version
+- newer here: the user chooses between the file and their own version
 
 ## Size
 
@@ -61,4 +61,4 @@ Every imported document is validated against its schema, which rejects unknown p
 
 ## Versions
 
-`version` is 1. A file with a higher version is refused with a clear message instead of being half read. A future version 2 must bring a migration from version 1, because designs are meant to stay editable forever.
+`version` is 2 for designs and collections. Version 1, used until 2026-12-28, did not hold the rules of the registration and is not read. A file with another version is refused with a message that says whether it is older or newer, instead of being half read. From version 2 on, a new version must bring a migration, because designs are meant to stay editable forever.

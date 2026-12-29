@@ -138,13 +138,16 @@ export interface Plate {
 
 export interface Design {
   format: "platewright-design";
-  version: 1;
+  version: 2;
   id: string;
   name: string;
+  /** Where it came from. A record only: nothing depends on that template. */
   templateId?: string;
   plate: Plate;
   /** Bottom to top. */
   layers: Layer[];
+  /** The rules of the registration, copied from the template: a design needs nothing but itself. */
+  serial?: SerialFormat;
   createdAt: string;
   updatedAt: string;
 }
@@ -253,8 +256,7 @@ export interface Template {
 
 export interface Collection {
   format: "platewright-collection";
-  version: 1;
+  version: 2;
   exportedAt: string;
   designs: Design[];
-  templates: Template[];
 }

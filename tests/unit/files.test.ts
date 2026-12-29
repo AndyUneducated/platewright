@@ -6,12 +6,14 @@ import { ImportError, parseImport } from "../../src/export/import";
 import { largestDpi, pixelSize, pngChunks, withPixelSize, withResolution } from "../../src/export/png";
 import { exportSvg, extractDesignJson, PW_NAMESPACE } from "../../src/export/svg";
 import { makeCollection } from "../../src/model/collection";
-import { templateFromDesign } from "../../src/model/ops";
+import { designFromTemplate, editText, randomSerial, wrongCheck } from "../../src/model/ops";
+import { matchesPattern, mirrorText } from "../../src/model/serial";
 import { validateDesign } from "../../src/model/schema";
 import { cleanMarkup } from "../../src/render/sanitize";
 import { ensureFonts } from "../../src/text/shaper";
-import { assets, renderNode, shaper } from "../../scripts/lib/node";
-import { sampleDesign } from "./helpers";
+import type { Design, TextLayer } from "../../src/model/types";
+import { assets, readTemplates, renderNode, shaper } from "../../scripts/lib/node";
+import { sampleDesign, sampleTemplate } from "./helpers";
 
 const options = { shaper, assets };
 async function editable() {
@@ -53,14 +55,51 @@ describe("editable SVG", () => {
   });
 });
 
+describe("a plate on another device", () => {
+  /** What arrives there: nothing but the file. */
+  async function sent(id: string): Promise<Design> {
+    const design = designFromTemplate(readTemplates().find((t) => t.id === id)!, id);
+    await ensureFonts(design.layers, shaper);
+    const back = parseImport(exportSvg(design, options, true));
+    if (back.kind !== "design") throw new Error("expected a design");
+    expect(back.design).toEqual(design);
+    return back.design;
+  }
+  const textOf = (d: Design, id: string) => (d.layers.find((l) => l.id === id) as TextLayer).text;
+
+  it("brings the parts of its registration and their second script along", async () => {
+    const design = await sent("sa-standard");
+    const segments = design.serial!.segments!;
+    const mirrors = segments.filter((s) => s.mirror);
+    expect(mirrors.length).toBeGreaterThan(0);
+    for (const d of [randomSerial(design), editText(design, "serial", "1205")]) {
+      expect(d.layers).not.toEqual(design.layers);
+      for (const s of segments.filter((x) => x.pattern)) expect(matchesPattern(s.pattern, textOf(d, s.layer), { ...design.serial, ...s })).toBe(true);
+      for (const s of mirrors) expect(textOf(d, s.layer)).toBe(mirrorText(s.mirror!, textOf(d, s.mirror!.of)));
+    }
+  });
+  it("brings the rule for its check letter along", async () => {
+    const design = await sent("sg-standard");
+    expect(design.serial).toMatchObject({ check: "sg" });
+    expect(wrongCheck(design)).toBeNull();
+    for (let i = 0; i < 20; i++) expect(wrongCheck(randomSerial(design))).toBeNull();
+    const last = design.serial!.segments?.findLast((s) => !s.mirror)?.layer ?? design.layers.find((l) => l.role === "serial")!.id;
+    const right = textOf(design, last).at(-1)!;
+    expect(wrongCheck(editText(design, last, textOf(design, last).replace(/.$/, right === "A" ? "B" : "A")))).toBe(right);
+  });
+});
+
 describe("import", () => {
   it("explains what is wrong", () => {
     expect(errorOf("hello")).toBe("not-recognised");
     expect(errorOf("[]")).toBe("not-recognised");
     expect(errorOf("null")).toBe("not-recognised");
     expect(errorOf('{"format":"platewright-other","version":1}')).toBe("not-recognised");
-    expect(errorOf('{"format":"platewright-design","version":2}')).toBe("newer-version");
-    expect(errorOf('{"format":"platewright-design","version":1}')).toBe("invalid");
+    expect(errorOf('{"format":"platewright-design","version":3}')).toBe("newer-version");
+    expect(errorOf(JSON.stringify({ ...sampleDesign(), version: 1 }))).toBe("older-version");
+    expect(errorOf('{"format":"platewright-collection","version":1,"designs":[],"templates":[]}')).toBe("older-version");
+    expect(errorOf('{"format":"platewright-design","version":2}')).toBe("invalid");
+    expect(errorOf(JSON.stringify(sampleTemplate()))).toBe("not-recognised");
   });
   it("rejects values outside the schema", () => {
     const bad = (change: (d: ReturnType<typeof sampleDesign>) => void) => {
@@ -86,8 +125,10 @@ describe("import", () => {
     expect(back.design.layers[2]).toMatchObject({ font: "barlow-condensed" });
   });
   it("reads a collection backup back unchanged", () => {
-    const c = makeCollection([sampleDesign()], [templateFromDesign(sampleDesign(), "Mine")]);
-    expect(parseImport(JSON.stringify(c))).toEqual({ kind: "collection", collection: c });
+    const designs = [sampleDesign(), { ...designFromTemplate(sampleTemplate(), "From a template"), name: "京" }];
+    const c = makeCollection(designs);
+    expect(Object.keys(c)).toEqual(["format", "version", "exportedAt", "designs"]);
+    expect(parseImport(JSON.stringify(c))).toEqual({ kind: "collection", designs });
   });
   it("does not change markup that is already clean", () => {
     const art = sampleDesign().layers[5]!;

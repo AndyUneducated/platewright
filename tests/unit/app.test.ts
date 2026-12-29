@@ -5,7 +5,7 @@ import { en } from "../../src/i18n/en";
 import { zh } from "../../src/i18n/zh";
 import { translate } from "../../src/i18n";
 import { ROLES } from "../../src/model/types";
-import { moveLayer, setText, templateFromDesign } from "../../src/model/ops";
+import { moveLayer, setText } from "../../src/model/ops";
 import { useEditor } from "../../src/state/editor";
 import { useLibrary } from "../../src/state/library";
 import { useSettings } from "../../src/state/settings";
@@ -63,15 +63,13 @@ describe("editor state", () => {
 });
 
 describe("storage", () => {
-  it("keeps designs, templates, settings and the draft", async () => {
+  it("keeps designs, settings and the draft", async () => {
     const lib = useLibrary.getState();
     await lib.putDesigns([sampleDesign(), { ...sampleDesign(), id: "b", updatedAt: "2026-05-01T00:00:00.000Z" }]);
-    await lib.putTemplates([templateFromDesign(sampleDesign(), "Mine")]);
     await saveDraft({ design: sampleDesign() });
-    useLibrary.setState({ designs: [], templates: [] });
+    useLibrary.setState({ designs: [] });
     await useLibrary.getState().load();
     expect(useLibrary.getState().designs.map((d) => d.id)).toEqual(["b", sampleDesign().id]);
-    expect(useLibrary.getState().templates).toHaveLength(1);
     expect(await loadDraft()).toEqual({ design: sampleDesign() });
     await useLibrary.getState().removeDesign("b");
     await useLibrary.getState().load();

@@ -186,14 +186,34 @@ test.describe("damaged storage", () => {
   test("a saved design that is damaged is left out, and kept", async ({ page }) => {
     await open(page);
     await save(page);
-    await store(page, "design:broken", { format: "platewright-design", version: 1, id: "broken" });
-    await store(page, "template:broken", "nonsense");
+    await store(page, "design:broken", { format: "platewright-design", version: 2, id: "broken" });
+    await store(page, "design:nonsense", "nonsense");
     await page.reload();
-    await expect(page.getByText("2 saved items are damaged")).toBeVisible();
+    await expect(page.getByText("2 saved plates are damaged")).toBeVisible();
     await view(page, "Mine");
     await expect(page.getByTestId("saved-card")).toHaveCount(1);
-    expect(await storedKeys(page)).toEqual(expect.arrayContaining(["design:broken", "template:broken"]));
+    expect(await storedKeys(page)).toEqual(expect.arrayContaining(["design:broken", "design:nonsense"]));
   });
+});
+
+test("what version 1 left in storage is dropped without a word", async ({ page }) => {
+  await open(page);
+  const text = await defaultText(page);
+  await save(page);
+  const old = { ...(await exported(page)), version: 1, name: "Old" };
+  await storageChecked(page);
+  await store(page, "design:old", { ...old, id: "old" });
+  await store(page, "template:my-old", { format: "platewright-template", version: 1 });
+  await panel(page, "Text");
+  await serial(page).fill("OLD");
+  await reloadWithDraft(page, "OLD", old as unknown as Design);
+  await storageChecked(page);
+  await expect(page.locator(".toast")).toHaveCount(0);
+  await panel(page, "Text");
+  await expect(serial(page)).toHaveValue(text);
+  await view(page, "Mine");
+  await expect(page.getByTestId("saved-card")).toHaveCount(1);
+  expect((await storedKeys(page)).filter((k) => /old|damaged/.test(k))).toEqual([]);
 });
 
 test.describe("importing", () => {
@@ -201,8 +221,10 @@ test.describe("importing", () => {
     await open(page);
     await importFile(page, { name: "notes.json", content: '{"hello":"world"}' });
     await expect(page.getByText("This is not a Platewright file.")).toBeVisible();
-    await importFile(page, { name: "new.json", content: '{"format":"platewright-design","version":2}' });
+    await importFile(page, { name: "new.json", content: '{"format":"platewright-design","version":3}' });
     await expect(page.getByText("made by a newer version")).toBeVisible();
+    await importFile(page, { name: "old.json", content: '{"format":"platewright-design","version":1}' });
+    await expect(page.getByText("made by an older version")).toBeVisible();
     await importFile(page, { name: "logo.svg", content: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>' });
     await expect(page.getByText("no editable design inside")).toBeVisible();
   });

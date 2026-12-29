@@ -20,7 +20,6 @@ export function LayerList({ design }: { design: Design }) {
   const names = numbered(list.map(({ layer }) => layerLabel(layer, t, language)));
   return (
     <Section id="layers" tab="parts" title={t("layers.title")} aside={design.layers.length}>
-      <p className="hint">{t("layers.hint")}</p>
       <ul className="layers" data-testid="layer-list">
         {list.map(({ layer, index }, i) => (
           <LayerRow key={layer.id} layer={layer} name={names[i] as string} index={index} selected={layer.id === selectedId} first={index >= design.layers.length - 1} last={index <= lowest} />

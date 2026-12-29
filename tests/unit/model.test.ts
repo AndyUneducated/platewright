@@ -3,16 +3,16 @@ import { hitsLayer, layerBox, resizeBox, rotatedBounds } from "../../src/model/g
 import { createHistory, HISTORY_LIMIT, push, redo, undo } from "../../src/model/history";
 import {
   addLayer, designFromTemplate, duplicateLayer, editText, findLayer, moveLayer, randomSerial, removeLayer, reorderLayer, resizeLayer, resizePlate,
-  setRoleVisible, setText, templateFromDesign, updateLayer, wrongCheck,
+  setRoleVisible, setText, updateLayer, wrongCheck,
 } from "../../src/model/ops";
 import { defaultPart, newShapeElement, newTextElement, TOGGLE_ROLES, togglePart } from "../../src/model/parts";
 import { CHECKS } from "../../src/model/check";
 import { matchesPattern, mirrorText, NUMERALS, randomText, sampleSerial, segmentsOf } from "../../src/model/serial";
 import { validateDesign, validateTemplate } from "../../src/model/schema";
-import { makeCollection, planMerge } from "../../src/model/collection";
-import templateSchema from "../../src/model/schemas/template.schema.json";
+import { planMerge } from "../../src/model/collection";
+import designSchema from "../../src/model/schemas/design.schema.json";
 import type { Design, TextLayer } from "../../src/model/types";
-import { sampleDesign } from "./helpers";
+import { sampleDesign, sampleTemplate } from "./helpers";
 
 function frozen(): Design {
   const freeze = (o: unknown): unknown => {
@@ -104,13 +104,14 @@ describe("editing operations", () => {
     expect(defaultPart(d, "base")).toHaveLength(1);
   });
 
-  it("copies a template instead of editing it, and turns a design into a valid template", () => {
-    const template = templateFromDesign(sampleDesign(), "Mine");
+  it("copies a template instead of editing it, with the rules of its registration", () => {
+    const template = sampleTemplate(sampleDesign(), { pattern: "LL NN", segments: [{ layer: "serial", pattern: "LL NN", sample: "AB 12" }] });
     expect(validateTemplate(template)).toMatchObject({ ok: true });
     const before = JSON.stringify(template);
     const copy = designFromTemplate(template, "Copy");
     (copy.layers[2] as { text: string }).text = "CHANGED";
     copy.plate.width = 1;
+    copy.serial!.segments![0]!.pattern = "";
     expect(JSON.stringify(template)).toBe(before);
     expect(copy.templateId).toBe(template.id);
   });
@@ -230,12 +231,19 @@ describe("new text properties and serial segments", () => {
     expect(randomText(format, "XY99")).toMatch(/^[A-Z]{2}\d{2}$/);
     expect(randomText(format, "")).toContain("\uFFFC");
   });
-  it("go into a personal template while their layers exist", () => {
-    const d = setText(sampleDesign(), "serial", "77");
-    const origin = { ...templateFromDesign(d, "A"), serial: { pattern: "L NN", sample: "A 12", hint: { en: "x", zh: "x" }, segments: [{ layer: "gone", pattern: "L", sample: "A" }, { layer: "serial", pattern: "NN", sample: "12" }] } };
-    const t = templateFromDesign(d, "B", origin);
-    expect(t.serial.segments).toEqual([{ layer: "serial", pattern: "NN", sample: "77" }]);
-    expect(validateTemplate(t)).toMatchObject({ ok: true });
+  it("leave with their layers, and come back with undo", () => {
+    const main = findLayer(sampleDesign(), "serial") as TextLayer;
+    const segments = [{ layer: "prefix", pattern: "L", sample: "A" }, { layer: "serial", pattern: "NN", sample: "12" }];
+    const d = { ...sampleDesign(), serial: { pattern: "L NN", sample: "A 12", hint: { en: "x", zh: "x" }, segments }, layers: [...sampleDesign().layers, { ...main, id: "prefix", role: "serial-2" as const }] };
+    const cut = removeLayer(d, "prefix");
+    expect(cut.serial!.segments).toEqual([segments[1]]);
+    expect(validateDesign(cut)).toMatchObject({ ok: true });
+    const none = removeLayer(cut, "serial");
+    expect(none.serial).not.toHaveProperty("segments");
+    expect(validateDesign(none)).toMatchObject({ ok: true });
+    expect(d.serial.segments).toHaveLength(2);
+    expect(removeLayer(d, "dot").serial).toEqual(d.serial);
+    expect(removeLayer(sampleDesign(), "serial")).not.toHaveProperty("serial");
   });
 });
 
@@ -267,7 +275,7 @@ describe("mirrored segments", () => {
   const design = () => {
     const d = sampleDesign();
     const main = findLayer(d, "serial") as TextLayer;
-    return { ...d, layers: [{ ...main, text: "7653" }, ...serial.segments.slice(1).map((s) => ({ ...main, id: s.layer, role: "serial-2" as const, text: s.sample }))] };
+    return { ...d, serial, layers: [{ ...main, text: "7653" }, ...serial.segments.slice(1).map((s) => ({ ...main, id: s.layer, role: "serial-2" as const, text: s.sample }))] };
   };
   const texts = (d: Design) => d.layers.map((l) => (l as TextLayer).text);
 
@@ -286,33 +294,31 @@ describe("mirrored segments", () => {
     expect([1, 2, 3, 4].map(run)).toEqual(["٢٣٤", "ج", "٥٦", ""]);
   });
   it("follow the text they repeat, but not the other way round", () => {
-    const typed = editText(design(), "letters", "HJ", serial);
+    const typed = editText(design(), "letters", "HJ");
     expect(texts(typed)).toEqual(["7653", "HJ", "٧٦٥٣", "ح هـ"]);
-    expect(texts(editText(typed, "letters-ar", "ن", serial))).toEqual(["7653", "HJ", "٧٦٥٣", "ن"]);
-    expect(texts(editText(typed, "serial", "12"))).toEqual(["12", "HJ", "٧٦٥٣", "ح هـ"]);
+    expect(texts(editText(typed, "letters-ar", "ن"))).toEqual(["7653", "HJ", "٧٦٥٣", "ن"]);
+    expect(texts(editText({ ...typed, serial: undefined }, "serial", "12"))).toEqual(["12", "HJ", "٧٦٥٣", "ح هـ"]);
   });
   it("are derived from the random text", () => {
     for (let i = 0; i < 20; i++) {
-      const [digits, latin, digitsAr, lettersAr] = texts(randomSerial(design(), serial)) as [string, string, string, string];
+      const [digits, latin, digitsAr, lettersAr] = texts(randomSerial(design())) as [string, string, string, string];
       expect(matchesPattern("NNNN", digits)).toBe(true);
       expect(digitsAr).toBe(mirrorText({ of: "", numerals: "arab" }, digits));
       expect(lettersAr).toBe([...latin].reverse().map((c) => letters[c as keyof typeof letters]).join(" "));
     }
   });
-  it("survive in a personal template while their source does", () => {
-    const origin = { ...templateFromDesign(design(), "A"), serial };
-    const kept = templateFromDesign(design(), "B", origin);
-    expect(kept.serial).toMatchObject({ sample: "7653 TNJ", segments: serial.segments });
-    expect(validateTemplate(kept)).toMatchObject({ ok: true });
-    const cut = templateFromDesign(removeLayer(design(), "letters"), "C", origin);
-    expect(cut.serial.segments!.at(-1)).toEqual({ layer: "letters-ar", pattern: "", sample: "ح ن ط" });
-    expect(cut.serial.segments![1]).toHaveProperty("mirror");
+  it("become ordinary segments when their source is removed", () => {
+    expect(validateDesign(design())).toMatchObject({ ok: true });
+    const cut = removeLayer(design(), "letters");
+    expect(cut.serial!.segments!.at(-1)).toEqual({ layer: "letters-ar", pattern: "", sample: "ح ن ط" });
+    expect(cut.serial!.segments![1]).toHaveProperty("mirror");
+    expect(validateDesign(cut)).toMatchObject({ ok: true });
   });
 });
 
 describe("check letters", () => {
   const serial = { pattern: "SLL NNNN L", sample: "SNB 4827 D", letters: "BCD", check: "sg" as const, hint: { en: "x", zh: "x" } };
-  const withText = (text: string) => setText(sampleDesign(), "serial", text);
+  const withText = (text: string, rules: Design["serial"] = serial) => ({ ...setText(sampleDesign(), "serial", text), serial: rules });
 
   it("follow the Singapore rule", () => {
     // SBS 9889 U is the worked example of Wikipedia; the others are named on photographs of real plates in Wikimedia Commons.
@@ -324,30 +330,30 @@ describe("check letters", () => {
     for (const other of ["", "SBS", "SBS9889", "ABCD1234A", "SBS12345A", "S B1A"]) expect(CHECKS.sg(other), other).toBeNull();
   });
   it("are reported only when they are wrong", () => {
-    expect(wrongCheck(withText("SBS 9889 U"), serial)).toBeNull();
-    expect(wrongCheck(withText("sbs 9889 u"), serial)).toBeNull();
-    expect(wrongCheck(withText("SBS 9889 A"), serial)).toBe("U");
-    expect(wrongCheck(withText("HELLO"), serial)).toBeNull();
-    expect(wrongCheck(withText("SBS 9889 A"), { ...serial, check: undefined })).toBeNull();
+    expect(wrongCheck(withText("SBS 9889 U"))).toBeNull();
+    expect(wrongCheck(withText("sbs 9889 u"))).toBeNull();
+    expect(wrongCheck(withText("SBS 9889 A"))).toBe("U");
+    expect(wrongCheck(withText("HELLO"))).toBeNull();
+    expect(wrongCheck(withText("SBS 9889 A", { ...serial, check: undefined }))).toBeNull();
   });
   it("are right in random texts, also outside the template's letters and across layers", () => {
     for (let i = 0; i < 50; i++) {
-      const d = randomSerial(withText("SNB 4827 D"), serial);
+      const d = randomSerial(withText("SNB 4827 D"));
       const { text } = findLayer(d, "serial") as TextLayer;
-      expect(wrongCheck(d, serial)).toBeNull();
+      expect(wrongCheck(d)).toBeNull();
       expect(text).toMatch(/^S[BCD]{2} \d{4} [A-Z]$/);
       expect(matchesPattern(serial.pattern, text, serial)).toBe(true);
     }
     const split = { ...serial, segments: [{ layer: "prefix", pattern: "SLL", sample: "SNB" }, { layer: "serial", pattern: "NNNN L", sample: "4827 D" }] };
     const main = findLayer(sampleDesign(), "serial") as TextLayer;
-    const two = { ...sampleDesign(), layers: [{ ...main, id: "prefix", role: "serial-2" as const, text: "SNB" }, { ...main, text: "4827 D" }] };
-    expect(wrongCheck(two, split)).toBeNull();
-    expect(wrongCheck(editText(two, "prefix", "SNC", split), split)).not.toBeNull();
-    for (let i = 0; i < 20; i++) expect(wrongCheck(randomSerial(two, split), split)).toBeNull();
+    const two = { ...sampleDesign(), serial: split, layers: [{ ...main, id: "prefix", role: "serial-2" as const, text: "SNB" }, { ...main, text: "4827 D" }] };
+    expect(wrongCheck(two)).toBeNull();
+    expect(wrongCheck(editText(two, "prefix", "SNC"))).not.toBeNull();
+    for (let i = 0; i < 20; i++) expect(wrongCheck(randomSerial(two))).toBeNull();
     expect(segmentsOf(split).map((s) => s.check)).toEqual([undefined, "sg"]);
   });
   it("and numeral systems are the ones the schema knows", () => {
-    const { check, segments } = templateSchema.properties.serial.properties;
+    const { check, segments } = designSchema.$defs.serial.properties;
     expect(check.enum).toEqual(Object.keys(CHECKS));
     expect(segments.items.properties.mirror.properties.numerals.enum).toEqual(Object.keys(NUMERALS));
   });
@@ -356,17 +362,10 @@ describe("check letters", () => {
 describe("merging a collection", () => {
   const at = (id: string, updatedAt: string) => ({ ...sampleDesign(), id, updatedAt });
   it("asks only about items that are newer here", () => {
-    const local = { designs: [at("same", "2026-01-01T00:00:00Z"), at("old", "2026-01-01T00:00:00Z"), at("new", "2026-03-01T00:00:00Z")], templates: [] };
-    const incoming = { designs: [at("same", "2026-01-01T00:00:00Z"), at("old", "2026-02-01T00:00:00Z"), at("new", "2026-02-01T00:00:00Z"), at("extra", "2026-02-01T00:00:00Z")], templates: [] };
+    const local = [at("same", "2026-01-01T00:00:00Z"), at("old", "2026-01-01T00:00:00Z"), at("new", "2026-03-01T00:00:00Z")];
+    const incoming = [at("same", "2026-01-01T00:00:00Z"), at("old", "2026-02-01T00:00:00Z"), at("new", "2026-02-01T00:00:00Z"), at("extra", "2026-02-01T00:00:00Z")];
     const plan = planMerge(local, incoming);
-    expect(plan.designs.map((d) => d.id)).toEqual(["old", "extra"]);
-    expect(plan.conflictingDesigns.map((d) => d.id)).toEqual(["new"]);
-  });
-  it("asks about templates that differ", () => {
-    const t = templateFromDesign(sampleDesign(), "A");
-    const plan = planMerge({ designs: [], templates: [t] }, { designs: [], templates: [{ ...t, names: { en: "B", zh: "B" } }, { ...t, id: "my-other" }] });
-    expect(plan.conflictingTemplates).toHaveLength(1);
-    expect(plan.templates.map((x) => x.id)).toEqual(["my-other"]);
-    expect(makeCollection([], [t]).format).toBe("platewright-collection");
+    expect(plan.safe.map((d) => d.id)).toEqual(["old", "extra"]);
+    expect(plan.conflicts.map((d) => d.id)).toEqual(["new"]);
   });
 });

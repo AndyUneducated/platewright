@@ -44,7 +44,7 @@ export function Menu<T extends string>({ label, value, options, onChange, classN
 
   const close = () => {
     setOpen(false);
-    button.current?.focus();
+    button.current?.focus({ preventScroll: true });
   };
   return (
     <div

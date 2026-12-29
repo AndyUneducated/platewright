@@ -62,14 +62,20 @@ export function useKeyboardRoom() {
     const onFocus = (e: FocusEvent) => {
       if (isOpen()) reveal(e.target as Element);
     };
+    // A button that takes the focus closes the keyboard, and then moves away with the rest of the panel. In Safari it never does.
+    const keepOpen = (e: MouseEvent) => {
+      if (isOpen() && (e.target as Element).closest("aside button")) e.preventDefault();
+    };
     seen.addEventListener("resize", fit);
     seen.addEventListener("scroll", fit);
     addEventListener("scroll", fit);
+    addEventListener("mousedown", keepOpen);
     addEventListener("focusin", onFocus);
     return () => {
       seen.removeEventListener("resize", fit);
       seen.removeEventListener("scroll", fit);
       removeEventListener("scroll", fit);
+      removeEventListener("mousedown", keepOpen);
       removeEventListener("focusin", onFocus);
     };
   }, []);

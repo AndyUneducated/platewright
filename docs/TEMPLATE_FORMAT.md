@@ -122,7 +122,7 @@ A segment with a `mirror` repeats another segment. It follows when the user type
 |---|---|
 | `sg` | Singapore: last two prefix letters as A = 1 to Z = 26 (0 first when there is only one) and the number padded to four digits, times 9 4 5 4 3 2; the sum modulo 19 picks from `AZYXUTSRPMLKJHGEDCB` |
 
-The rules are in `src/model/check.ts`. A new one is a function in `CHECKS` plus its name in `template.schema.json`, with real plates as tests.
+The rules are in `src/model/check.ts`. A new one is a function in `CHECKS` plus its name in `design.schema.json`, whose definition of `serial` templates and designs share, with real plates as tests.
 
 ## Roles
 

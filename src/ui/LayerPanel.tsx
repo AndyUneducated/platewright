@@ -9,8 +9,7 @@ import { assets } from "../services";
 import { useEditor } from "../state/editor";
 import { ColorField, HexInput, NumberField, PaintField, Row, Section, Segmented, SWATCHES, Toggle } from "./fields";
 import { layerLabel } from "./labels";
-import { AttentionMark, FeaturesField, LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
-import { useTemplateMeta } from "./useTemplate";
+import { AddSymbol, AttentionMark, FeaturesField, LayerTextInput, TextNotices } from "./TextInput";
 
 export function deleteSelected() {
   const { selectedId, apply, history } = useEditor.getState();
@@ -45,8 +44,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
   const index = design.layers.findIndex((l) => l.id === layer.id);
   const isBase = layer.role === "base";
   const set = (patch: LayerPatch, key?: string) => apply((d) => updateLayer(d, layer.id, patch), key && `${layer.id}:${key}`);
-  const serial = useTemplateMeta(design)?.serial;
-  const setContent = (text: string) => apply((d) => editText(d, layer.id, text, serial), `${layer.id}:text`);
+  const setContent = (text: string) => apply((d) => editText(d, layer.id, text), `${layer.id}:text`);
   const reorder = (to: number) => apply((d) => reorderLayer(d, layer.id, to));
   // The base stays at the bottom, so nothing goes below it.
   const lowest = design.layers[0]?.role === "base" ? 1 : 0;
@@ -62,7 +60,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
         <Section id="layer-content" tab="layer" title={t("layer.content")} attention={<AttentionMark layers={[layer]} plate={design.plate} />}>
           <LayerTextInput id="layer-text" className="big" label={t("layer.content")} layer={layer} onChange={setContent} />
           <TextNotices layer={layer} plate={design.plate} />
-          <SymbolHint layer={layer} onChange={setContent} />
+          <AddSymbol layer={layer} onChange={setContent} />
           <Row label={t("layer.font")}><FontSelect value={layer.font} onChange={(font) => set({ font })} /></Row>
           <Row label={t("layer.align")}>
             <Segmented
@@ -89,7 +87,6 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
             <NumberField label={t("layer.arc")} unit="mm" value={clamp(layer.arc ?? 0, -layer.width / 2, layer.width / 2)} min={-layer.width / 2} max={layer.width / 2} onChange={(arc) => set({ arc: arc || undefined }, "arc")} />
             <FeaturesField value={layer.features} onChange={(features) => set({ features }, "features")} />
           </div>
-          <p className="hint">{t("layer.arcHint")} {t("layer.featuresHint")}</p>
         </Section>
       ) : null}
       {layer.type === "text" && layer.inline ? <InlineSection inline={layer.inline} set={set} /> : null}
@@ -124,7 +121,6 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
 
       {isBase ? null : (
         <Section id="layer-position" tab="layer" title={t("layer.position")}>
-          {layer.locked ? <p className="hint">{t("layer.locked")}</p> : null}
           <div className="nums">
             <NumberField label={t("layer.x")} unit="mm" value={layer.x} min={-5000} max={5000} onChange={(x) => set({ x }, "x")} />
             <NumberField label={t("layer.y")} unit="mm" value={layer.y} min={-5000} max={5000} onChange={(y) => set({ y }, "y")} />

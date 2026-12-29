@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUnsavedChanges, isSaved } from "../../src/model/changes";
-import { designFromTemplate, duplicateDesign, setText, templateFromDesign } from "../../src/model/ops";
+import { copyDesign, designFromTemplate, setText } from "../../src/model/ops";
 import type { Design } from "../../src/model/types";
 import { useEditor } from "../../src/state/editor";
-import { sampleDesign } from "./helpers";
+import { sampleDesign, sampleTemplate } from "./helpers";
 
 const editor = () => useEditor.getState();
 const present = () => editor().history!.present;
@@ -12,7 +12,7 @@ const type = (text: string) => {
   vi.advanceTimersByTime(1000); // each edit is an undo step of its own
   editor().apply((d) => setText(d, "serial", text), "serial:text");
 };
-const fresh = () => designFromTemplate(templateFromDesign(sampleDesign(), "House"), "House");
+const fresh = () => designFromTemplate(sampleTemplate(), "House");
 
 describe("unsaved changes", () => {
   beforeEach(() => {
@@ -50,11 +50,22 @@ describe("unsaved changes", () => {
   });
   it("holds for each design when undo leads from one to another", () => {
     type("A");
-    const other = duplicateDesign(sampleDesign(), "Other");
+    const other = copyDesign(sampleDesign());
     editor().open(other);
     expect(hasUnsavedChanges(present(), [other])).toBe(false);
     editor().undo();
     expect(hasUnsavedChanges(present(), [other])).toBe(true);
+  });
+  it("a plate made from one of the collection has none until it is edited, whatever happens to that one", () => {
+    type("A");
+    const stored = present();
+    editor().open(copyDesign(stored));
+    expect(present()).toMatchObject({ name: stored.name, layers: stored.layers });
+    expect(present().id).not.toBe(stored.id);
+    expect([isSaved(present(), [stored]), hasUnsavedChanges(present(), [stored])]).toEqual([false, false]);
+    type("AB");
+    expect(hasUnsavedChanges(present(), [stored])).toBe(true);
+    expect(hasUnsavedChanges(present(), [stored, present()])).toBe(false);
   });
   it("survives storage, where only the design itself is kept", () => {
     const reload = (d: Design) => JSON.parse(JSON.stringify(d)) as Design;

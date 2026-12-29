@@ -8,7 +8,7 @@ import { LoadError, loadTwice } from "./load";
 import { collectionFileName, makeCollection, planMerge } from "./model/collection";
 import { hasUnsavedChanges } from "./model/changes";
 import { MAX_MARKUP } from "./model/limits";
-import { addLayer, designFromTemplate, templateFromDesign } from "./model/ops";
+import { addLayer, copyDesign, designFromTemplate } from "./model/ops";
 import { newId } from "./model/ids";
 import { shorten } from "./model/names";
 import { fitInside, newImageElement } from "./model/parts";
@@ -18,7 +18,7 @@ import { renderOptions } from "./services";
 import { useEditor } from "./state/editor";
 import { libraryWritten, useLibrary } from "./state/library";
 import { useSettings } from "./state/settings";
-import { chooseDialog, confirmDialog, promptDialog, toast, useUi } from "./state/ui";
+import { chooseDialog, confirmDialog, toast, useUi } from "./state/ui";
 import { saveDraft } from "./storage/db";
 import { builtIn, loadTemplate, type TemplateMeta } from "./templates/library";
 import { siteUpdated } from "./updates";
@@ -130,7 +130,7 @@ async function openTemplate(meta: TemplateMeta, request: number): Promise<boolea
   if (!(await mayReplace(request))) return false;
   let template: Template;
   try {
-    template = await loadTemplate(meta, useLibrary.getState().templates);
+    template = await loadTemplate(meta);
   } catch {
     const left = leftUnsaved;
     // Awaited: until the user has been told, an export would silently take the previous plate.
@@ -143,10 +143,19 @@ async function openTemplate(meta: TemplateMeta, request: number): Promise<boolea
   return true;
 }
 
+/** Opens a design of the collection. Saving updates it there. */
 export const openDesign = (design: Design) =>
   opening(design.name, async (request) => {
     if (!(await mayReplace(request, design.id))) return false;
     replaceCurrent(design);
+    return true;
+  });
+
+/** Opens a new plate that starts out like one of the collection. Saving adds it there. */
+export const newFromDesign = (design: Design) =>
+  opening(design.name, async (request) => {
+    if (!(await mayReplace(request))) return false;
+    replaceCurrent(copyDesign(design));
     return true;
   });
 
@@ -157,7 +166,7 @@ export async function openDefaultTemplate() {
   const meta = builtIn.find((m) => m.id === FIRST_TEMPLATE) ?? builtIn[0];
   if (!meta) return;
   try {
-    const template = await loadTemplate(meta, []);
+    const template = await loadTemplate(meta);
     if (useEditor.getState().history === null) useEditor.getState().reset(designFromTemplate(template, meta.names[useSettings.getState().language]));
   } catch {
     void reportLoadFailure(t("templates.failed"), () => void openDefaultTemplate(), { stay: true, wanted: () => useEditor.getState().history === null });
@@ -179,23 +188,6 @@ async function storeDesign(design: Design): Promise<boolean> {
 export async function saveCurrent() {
   const design = await wantedDesign();
   if (design) await storeDesign(design);
-}
-
-/** Without a design: the open one. */
-export async function saveAsTemplate(given?: Design) {
-  const design = given ?? (await wantedDesign());
-  if (!design) return;
-  const name = await promptDialog({ title: t("save.templateTitle"), input: design.name, confirmLabel: t("action.save"), cancelLabel: t("action.cancel") });
-  if (!name) return;
-  const { templates, putTemplates } = useLibrary.getState();
-  const origin = builtIn.find((m) => m.id === design.templateId) ?? templates.find((x) => x.id === design.templateId);
-  const base = origin ? { ...origin, format: "platewright-template" as const, version: 1 as const } : undefined;
-  try {
-    await putTemplates([templateFromDesign(design, name, base)]);
-    toast(t("save.templateDone"));
-  } catch {
-    toast(t("save.failed"), { kind: "error" });
-  }
 }
 
 /**
@@ -241,8 +233,7 @@ export async function runExport(given?: Design, how: "share" | "download" = "sha
 }
 
 export function exportCollection() {
-  const { designs, templates } = useLibrary.getState();
-  const json = JSON.stringify(makeCollection(designs, templates), null, 1);
+  const json = JSON.stringify(makeCollection(useLibrary.getState().designs), null, 1);
   const blob = new Blob([json], { type: "application/json" });
   if (sharesFiles(blob.type, collectionFileName())) void deliver(blob, collectionFileName(), "share");
   else download(blob, collectionFileName());
@@ -282,14 +273,14 @@ export async function importFile(file: File) {
     await opening(design.name, (request) => openImported(design, request));
     return;
   }
-  const n = await addToLibrary(imported.kind === "template" ? { designs: [], templates: [imported.template] } : imported.collection);
+  const n = await addToLibrary(imported.designs);
   if (n !== null) toast(n > 0 ? t("import.done", { n }) : t("import.nothing"));
 }
 
 /** An imported design is stored and opened. Whoever cancels the question about the open design gets neither. */
 async function openImported(design: Design, request: number): Promise<boolean> {
   if (!(await mayReplace(request, design.id))) return false;
-  if ((await addToLibrary({ designs: [design], templates: [] })) === null || request !== openRequest) return false;
+  if ((await addToLibrary([design])) === null || request !== openRequest) return false;
   const stored = useLibrary.getState().designs.find((d) => d.id === design.id) ?? design;
   replaceCurrent(stored);
   go("design");
@@ -297,36 +288,30 @@ async function openImported(design: Design, request: number): Promise<boolean> {
   return true;
 }
 
-/** Merges imported items into the collection, asking before it replaces newer ones. Returns how many were written, or null when that failed. */
-async function addToLibrary(incoming: { designs: Design[]; templates: Template[] }): Promise<number | null> {
+/** Merges imported designs into the collection, asking before it replaces newer ones. Returns how many were written, or null when that failed. */
+async function addToLibrary(incoming: Design[]): Promise<number | null> {
   // A rename or save that is still being written must not be mistaken for an older item.
   await libraryWritten();
   const library = useLibrary.getState();
-  const plan = planMerge(library, incoming);
-  const designs = [...plan.designs];
-  const templates = [...plan.templates];
-  const conflicts = [...plan.conflictingDesigns.map((d) => d.name), ...plan.conflictingTemplates.map((x) => x.names[useSettings.getState().language])];
+  const { safe, conflicts } = planMerge(library.designs, incoming);
+  const designs = [...safe];
   if (conflicts.length > 0) {
-    const names = conflicts.slice(0, 4).map(shorten).join(", ") + (conflicts.length > 4 ? "…" : "");
+    const names = conflicts.slice(0, 4).map((d) => shorten(d.name)).join(", ") + (conflicts.length > 4 ? "…" : "");
     const replace = await confirmDialog({
       title: t("import.conflictTitle"),
       message: t("import.conflictText", { n: conflicts.length, names }),
       confirmLabel: t("import.replace"),
       cancelLabel: t("import.keep"),
     });
-    if (replace) {
-      designs.push(...plan.conflictingDesigns);
-      templates.push(...plan.conflictingTemplates);
-    }
+    if (replace) designs.push(...conflicts);
   }
   try {
     if (designs.length > 0) await library.putDesigns(designs);
-    if (templates.length > 0) await library.putTemplates(templates);
   } catch {
     toast(t("save.failed"), { kind: "error" });
     return null;
   }
-  return designs.length + templates.length;
+  return designs.length;
 }
 
 /** Longest side of an embedded picture, in pixels: enough for 600 DPI on most of a plate. */

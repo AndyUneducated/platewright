@@ -5,12 +5,12 @@
  * The check has two steps, so that the validator does not delay the first plate:
  * 1. src/model/precheck.ts, at once. What passes can be drawn.
  * 2. The full JSON Schema, in the background after the plate is on screen.
- * What fails either step stays in storage but is not used.
+ * What fails either step stays in storage but is not used. A design of version 1 is not damaged: it is dropped without a word.
  */
 
 import { openDefaultTemplate } from "./actions";
 import { t } from "./i18n";
-import { looksLikeDesign } from "./model/precheck";
+import { isOutdated, looksLikeDesign } from "./model/precheck";
 import { cleanDesign } from "./render/clean";
 import { useEditor } from "./state/editor";
 import { useLibrary } from "./state/library";
@@ -73,7 +73,7 @@ async function openAndCheck() {
   const untouched = useEditor.getState().history === null;
   if (usable) {
     if (untouched) useEditor.getState().reset(cleanDesign(stored));
-  } else if (draft !== undefined) await replaceDamagedDraft(draft);
+  } else if (draft !== undefined && !isOutdated(stored)) await replaceDamagedDraft(draft);
   else await openDefaultTemplate();
 
   await new Promise((resolve) => setTimeout(resolve, 500));

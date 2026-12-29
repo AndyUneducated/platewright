@@ -204,7 +204,7 @@ const undo = (page: Page) => page.getByRole("button", { name: "Undo" });
 const PIXEL = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
 
 const design = (patch: Partial<Design> = {}): Design => ({
-  format: "platewright-design", version: 1, id: "11111111-1111-4111-8111-111111111111", name: "Edge",
+  format: "platewright-design", version: 2, id: "11111111-1111-4111-8111-111111111111", name: "Edge",
   plate: { width: 440, height: 140, cornerRadius: 10 },
   layers: [
     { id: "base", role: "base", type: "rect", visible: true, x: 0, y: 0, width: 440, height: 140, fill: "#FFFFFF" },
@@ -627,7 +627,7 @@ test.describe("files and backups", () => {
     await view(page, "Mine");
     await expect(page.getByTestId("saved-card")).toHaveCount(1);
     const twice = [design({ id: "twin", name: "Older" }), design({ id: "twin", name: "Newer", updatedAt: "2026-05-01T00:00:00Z" }), design({ id: "twin", name: "Oldest", updatedAt: "2025-05-01T00:00:00Z" })];
-    await importFile(page, { name: "b.json", content: JSON.stringify({ format: "platewright-collection", version: 1, exportedAt: "2026-01-01T00:00:00Z", designs: twice, templates: [] }) });
+    await importFile(page, { name: "b.json", content: JSON.stringify({ format: "platewright-collection", version: 2, exportedAt: "2026-01-01T00:00:00Z", designs: twice }) });
     await expect(page.getByText("Imported 1 items")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Newer" })).toBeVisible();
     await expect(page.getByTestId("saved-card")).toHaveCount(2);
@@ -709,7 +709,10 @@ test.describe("the collection", () => {
     await expect(dialog.getByRole("button", { name: "Rename" })).toBeDisabled();
     await dialog.getByRole("textbox").fill(LONG.padEnd(200, "z"));
     await dialog.getByRole("button", { name: "Rename" }).click();
-    await card.getByRole("button", { name: "Duplicate" }).click();
+    await card.getByRole("button", { name: "New from this" }).click();
+    await expect(page.getByTestId("stage")).toBeVisible();
+    await save(page);
+    await view(page, "Mine");
     await expect(card).toHaveCount(2);
     expect(await sideways(page)).toBeLessThanOrEqual(0);
     await card.first().getByRole("button", { name: "Export file" }).click();
@@ -717,21 +720,19 @@ test.describe("the collection", () => {
     const toast = (await page.locator(".toast").last().boundingBox())!;
     expect(toast.x).toBeGreaterThanOrEqual(0);
     expect(toast.x + toast.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-    await card.first().getByRole("button", { name: "To template" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
-    // The copy, whose name grew, is not taken for damaged on the next visit.
+    // Neither is taken for damaged on the next visit.
     await page.reload();
     await storageChecked(page);
     await expect(page.getByText("damaged")).toHaveCount(0);
     await expect(card).toHaveCount(2);
-    await card.first().getByRole("button", { name: "Open", exact: true }).click();
+    await card.first().getByRole("button", { name: "Continue editing", exact: true }).click();
     expect(await sideways(page)).toBeLessThanOrEqual(0);
   });
 
   test("300 saved designs open quickly", async ({ page }) => {
     await open(page);
     const designs = Array.from({ length: 300 }, (_, i) => design({ id: `d-${i}`, name: `Plate ${i % 50}` }));
-    await importFile(page, { name: "b.json", content: JSON.stringify({ format: "platewright-collection", version: 1, exportedAt: "2026-01-01T00:00:00Z", designs, templates: [] }) });
+    await importFile(page, { name: "b.json", content: JSON.stringify({ format: "platewright-collection", version: 2, exportedAt: "2026-01-01T00:00:00Z", designs }) });
     await expect(page.getByText("Imported 300 items")).toBeVisible({ timeout: 10_000 });
     await page.reload();
     const start = Date.now();

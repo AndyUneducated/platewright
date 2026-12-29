@@ -6,7 +6,7 @@
 
 import { isCheckId } from "./check";
 import { NUMERALS } from "./serial";
-import type { Design, Template } from "./types";
+import type { Design } from "./types";
 
 type Fields = Record<string, unknown>;
 
@@ -53,18 +53,16 @@ const isSegment = (v: unknown) =>
   isObject(v) && [v.layer, v.pattern, v.sample].every(isText) && [v.letters, v.digits].every((s) => optional(s, isText)) &&
   optional(v.label, isNames) && optional(v.mirror, isMirror);
 
-export function looksLikeDesign(v: unknown): v is Design {
-  return isObject(v) && v.format === "platewright-design" && v.version === 1 && [v.id, v.name, v.createdAt, v.updatedAt].every(isText) && isDrawable(v);
-}
+const isSerial = (v: unknown) =>
+  isObject(v) && isText(v.pattern) && isText(v.sample) && isNames(v.hint) && [v.letters, v.digits].every((s) => optional(s, isText)) &&
+  optional(v.check, isCheckId) && optional(v.segments, (s) => Array.isArray(s) && s.every(isSegment));
 
-export function looksLikeTemplate(v: unknown): v is Template {
+export function looksLikeDesign(v: unknown): v is Design {
   return (
-    isObject(v) && v.format === "platewright-template" && v.version === 1 &&
-    [v.id, v.category, v.fidelity].every(isText) && isNames(v.names) &&
-    // Intl.DisplayNames throws on anything that is not shaped like a country code.
-    isText(v.country) && /^[A-Z]{2}$/.test(v.country) && optional(v.subdivision, isText) &&
-    isObject(v.serial) && isText(v.serial.pattern) && isText(v.serial.sample) && isNames(v.serial.hint) && optional(v.serial.letters, isText) &&
-    optional(v.serial.digits, isText) && optional(v.serial.check, isCheckId) && optional(v.serial.segments, (s) => Array.isArray(s) && s.every(isSegment)) &&
-    Array.isArray(v.sources) && isObject(v.design) && isDrawable(v.design)
+    isObject(v) && v.format === "platewright-design" && v.version === 2 &&
+    [v.id, v.name, v.createdAt, v.updatedAt].every(isText) && isDrawable(v) && optional(v.serial, isSerial)
   );
 }
+
+/** Written before designs were self-contained. Such an item is dropped, not reported as damaged. */
+export const isOutdated = (v: unknown) => isObject(v) && v.format === "platewright-design" && v.version === 1;

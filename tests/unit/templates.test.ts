@@ -7,7 +7,8 @@ import { CONTINENTS, coverageOf, folderFor, qualityOf, readPlan, subdivisionsOf 
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
-import { builtIn, countryName, EVERYWHERE, filterTemplates, groupTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
+import { builtIn, countryName, EVERYWHERE, filterDesigns, filterTemplates, groupTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
+import { sampleDesign } from "./helpers";
 
 const files = readTemplateFiles();
 const plan = readPlan();
@@ -262,16 +263,9 @@ describe("the menus of the template list", () => {
     expect([found("homeworld"), found("ranova"), found("拉诺瓦"), found("虚构"), found("fictional")]).toEqual([3, 2, 2, 4, 4]);
   });
   it("drops a choice that does not exist", () => {
-    expect(menus({ group: "mine", country: "DE" }).place).toEqual(EVERYWHERE);
+    expect(menus({ group: "mine", country: "DE" }).place).toEqual(EVERYWHERE); // the collection has no menus
     expect(menus({ group: "asia", country: "DE", subdivision: "US-CA" }).place).toEqual({ ...EVERYWHERE, group: "asia" });
     expect(menus({ group: "europe", country: "CH", subdivision: "US-CA" }).place).toEqual({ group: "europe", country: "CH", subdivision: "all" });
-  });
-  it("personal templates get a country menu only when there are several countries", () => {
-    const mine = (country: string) => ({ ...builtIn[0]!, id: `my-${country}`, country, continent: "mine" as const });
-    const one = [mine("DE"), ...builtIn];
-    expect(menus({ group: "mine" }, one, one).countries).toEqual([]);
-    const two = [mine("DE"), mine("FR"), ...builtIn];
-    expect(menus({ group: "mine" }, two, two).countries.map((c) => c.code)).toEqual(["FR", "DE"]);
   });
   it("every subdivision has a name in both languages", () => {
     for (const code of new Set(builtIn.flatMap((t) => t.subdivision ?? []))) {
@@ -293,6 +287,15 @@ describe("country flags", () => {
 });
 
 describe("search", () => {
+  it("finds the plates of the collection by name", () => {
+    const named = (name: string) => ({ ...sampleDesign(), id: name, name });
+    const designs = ["São Paulo taxi", "My taxi", "京A"].map(named);
+    const found = (query: string) => filterDesigns(designs, query).map((d) => d.name);
+    expect(found("sao TAXI")).toEqual(["São Paulo taxi"]);
+    expect(found("taxi")).toEqual(["São Paulo taxi", "My taxi"]);
+    expect(found("京")).toEqual(["京A"]);
+    expect(found(" ")).toHaveLength(3);
+  });
   const ids = (query: string) => filterTemplates(builtIn, { query }).map((m) => m.id);
   it("finds by name, country, state and code, in both languages, ignoring accents and case", () => {
     expect(ids("calif")).toContain("us-ca-standard"); // Baja California plates match too

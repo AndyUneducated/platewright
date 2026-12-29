@@ -12,6 +12,7 @@ import { deleteSelected, duplicateSelected } from "./LayerPanel";
 import { DialogHost, Toasts } from "./overlays";
 import { useKeyboardRoom } from "./phone";
 import { SavedView } from "./SavedView";
+import { useStillControls } from "./still";
 import { TemplateColumn, TemplatesView } from "./TemplateList";
 
 export type View = "design" | "templates" | "mine";
@@ -34,6 +35,7 @@ export function App() {
   const theme = useSettings((s) => s.theme);
   const language = useSettings((s) => s.language);
   useKeyboardRoom();
+  useStillControls();
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     // The browser colours its own bars like the header.

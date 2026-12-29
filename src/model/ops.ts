@@ -30,8 +30,16 @@ export function addLayer(design: Design, layer: Layer, index = design.layers.len
   return withLayers(design, layers);
 }
 
+/** Removes a layer, and with it the rules for its part of the registration. */
 export function removeLayer(design: Design, id: string): Design {
-  return withLayers(design, design.layers.filter((l) => l.id !== id));
+  const rest = withLayers(design, design.layers.filter((l) => l.id !== id));
+  return design.serial?.segments ? { ...rest, serial: withoutSegment(design.serial, id) } : rest;
+}
+
+/** What repeated the removed segment becomes an ordinary one. */
+function withoutSegment({ segments = [], ...serial }: SerialFormat, id: string): SerialFormat {
+  const left = segments.filter((s) => s.layer !== id).map(({ mirror, ...s }) => (mirror && mirror.of !== id ? { ...s, mirror } : s));
+  return left.length > 0 ? { ...serial, segments: left } : serial;
 }
 
 /** Applies a patch. A key set to undefined removes that property. */
@@ -111,15 +119,17 @@ export function setText(design: Design, id: string, text: string): Design {
 }
 
 /** Changes the text of a layer, and of the layers that repeat it in another script. */
-export function editText(design: Design, id: string, text: string, serial?: SerialFormat): Design {
-  return (serial?.segments ?? []).reduce(
+export function editText(design: Design, id: string, text: string): Design {
+  return (design.serial?.segments ?? []).reduce(
     (d, { layer, mirror }) => (mirror?.of === id ? setText(d, layer, mirrorText(mirror, text)) : d),
     setText(design, id, text),
   );
 }
 
-/** The parts of the registration whose layers the design still has; otherwise the serial layer, if there is one. */
-export function serialParts(design: Design, serial: SerialFormat): { part: SerialPart; layer: TextLayer }[] {
+/** The parts of the registration; of one without segments, the serial layer. Empty when the design has no rules or no such layer. */
+export function serialParts(design: Design): { part: SerialPart; layer: TextLayer }[] {
+  const { serial } = design;
+  if (!serial) return [];
   const texts = design.layers.filter((l) => l.type === "text");
   const parts = segmentsOf(serial).flatMap((part) => {
     const layer = texts.find((l) => l.id === part.layer);
@@ -132,21 +142,22 @@ export function serialParts(design: Design, serial: SerialFormat): { part: Seria
 }
 
 /** The right check character when the registration ends in a wrong one; null when all is well or there is no rule. */
-export function wrongCheck(design: Design, serial: SerialFormat): string | null {
-  if (!isCheckId(serial.check)) return null;
-  const parts = serialParts(design, serial).filter(({ part }) => !part.mirror);
+export function wrongCheck(design: Design): string | null {
+  const check = design.serial?.check;
+  if (!isCheckId(check)) return null;
+  const parts = serialParts(design).filter(({ part }) => !part.mirror);
   const registration = parts.map(({ layer }) => layer.text).join("").replaceAll(PLACEHOLDER, "").replace(/\s/g, "").toUpperCase();
-  const right = CHECKS[serial.check](registration);
+  const right = CHECKS[check](registration);
   return right === null || registration.endsWith(right) ? null : right;
 }
 
 /** Fills the registration at random, with a valid check character, and then the segments that repeat it. */
-export function randomSerial(design: Design, serial: SerialFormat, random?: () => number): Design {
-  const parts = serialParts(design, serial).filter(({ part }) => part.pattern && !part.mirror);
-  const filled = parts.reduce((d, { part, layer }) => editText(d, layer.id, randomText(part, layer.text, random), serial), design);
-  const right = wrongCheck(filled, serial);
+export function randomSerial(design: Design, random?: () => number): Design {
+  const parts = serialParts(design).filter(({ part }) => part.pattern && !part.mirror);
+  const filled = parts.reduce((d, { part, layer }) => editText(d, layer.id, randomText(part, layer.text, random)), design);
+  const right = wrongCheck(filled);
   const last = findLayer(filled, parts.at(-1)?.layer.id ?? null);
-  return right !== null && last?.type === "text" ? editText(filled, last.id, last.text.replace(/\p{L}(\P{L}*)$/u, `${right}$1`), serial) : filled;
+  return right !== null && last?.type === "text" ? editText(filled, last.id, last.text.replace(/\p{L}(\P{L}*)$/u, `${right}$1`)) : filled;
 }
 
 /** Shows or hides every layer with the given role. */
@@ -185,56 +196,19 @@ export function resizePlate(design: Design, plate: Plate): Design {
 export function designFromTemplate(template: Template, name: string, now = new Date()): Design {
   return {
     format: "platewright-design",
-    version: 1,
+    version: 2,
     id: newId(),
     name: clip(name, MAX_NAME),
     templateId: template.id,
     plate: structuredClone(template.design.plate),
     layers: structuredClone(template.design.layers),
+    serial: structuredClone(template.serial),
     createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
   };
 }
 
-/** A personal template made from a design. Metadata comes from the template it started from, if known. */
-export function templateFromDesign(design: Design, name: string, origin?: Omit<Template, "design" | "sources" | "notes">): Template {
-  const serial = design.layers.find((l) => l.role === "serial" && l.type === "text");
-  const textOf = (id: string) => {
-    const layer = findLayer(design, id);
-    return layer?.type === "text" ? layer.text : undefined;
-  };
-  // Segments survive as long as their layers do.
-  const segments = (origin?.serial.segments ?? []).flatMap((s) => {
-    const text = textOf(s.layer);
-    if (text === undefined) return [];
-    const { mirror, ...rest } = s;
-    return [{ ...rest, ...(mirror && textOf(mirror.of) !== undefined ? { mirror } : {}), sample: text }];
-  });
-  const own = segments.filter((s) => !s.mirror);
-  const sample = own.length > 0 ? own.map((s) => s.sample).join(" ") : serial?.type === "text" ? serial.text : "";
-  return {
-    format: "platewright-template",
-    version: 1,
-    id: `my-${newId()}`,
-    names: { en: name, zh: name },
-    country: origin?.country ?? "XB",
-    ...(origin?.subdivision ? { subdivision: origin.subdivision } : {}),
-    category: origin?.category ?? "other",
-    fidelity: "fictional",
-    serial: {
-      pattern: origin?.serial.pattern ?? "",
-      sample,
-      hint: origin?.serial.hint ?? { en: "Anything goes", zh: "随意填写" },
-      ...(origin?.serial.letters ? { letters: origin.serial.letters } : {}),
-      ...(origin?.serial.digits ? { digits: origin.serial.digits } : {}),
-      ...(origin?.serial.check ? { check: origin.serial.check } : {}),
-      ...(segments.length > 0 ? { segments } : {}),
-    },
-    sources: [],
-    design: { plate: structuredClone(design.plate), layers: structuredClone(design.layers) },
-  };
-}
-
-export function duplicateDesign(design: Design, name: string, now = new Date()): Design {
-  return { ...structuredClone(design), id: newId(), name: clip(name, MAX_NAME), createdAt: now.toISOString(), updatedAt: now.toISOString() };
+/** Another plate that starts out like this one. It has the same name, and nothing links the two. */
+export function copyDesign(design: Design, now = new Date()): Design {
+  return { ...structuredClone(design), id: newId(), createdAt: now.toISOString(), updatedAt: now.toISOString() };
 }
