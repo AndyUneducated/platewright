@@ -398,6 +398,8 @@ test.describe("sharing", () => {
 test.describe("the caption above the plate", () => {
   for (const letters of ["", ", wide letters"]) {
     test(`never touches the line with the width${letters}`, async ({ page }) => {
+      // Two plates at twelve window sizes: WebKit on the CI machines needs more than 30 s for the 24 resizes alone.
+      test.slow();
       await open(page);
       if (letters) await page.addStyleTag({ content: ':root { --font: Verdana, "DejaVu Sans", sans-serif !important; } body, button, input, select { letter-spacing: 0.06em; }' });
       for (const id of ["ca-ab-1973", "cn-passenger-blue"]) {
