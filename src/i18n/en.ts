@@ -65,6 +65,8 @@ export const en = {
   "templates.collection": "Collection",
   "templates.allCountries": "All countries",
   "templates.allCollections": "All collections",
+  "templates.place": "Place",
+  "templates.allPlaces": "All places",
   "templates.subdivision": "State or province",
   "templates.allSubdivisions": "All states/provinces",
   "templates.national": "National plates",

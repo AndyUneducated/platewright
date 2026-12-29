@@ -1,0 +1,229 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ilmara",
+  "names": {
+    "en": "Ilmaran Union",
+    "zh": "伊尔马拉联盟"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "UD NNN LL",
+    "sample": "UD 482 TK",
+    "hint": {
+      "en": "UD, 3 digits, 2 letters",
+      "zh": "UD，3 位数字，2 位字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The main plate of the Union is that of the Union District, which belongs to no member state. It turns the Union's colours about as the district's flag does, gold field and blue disc; the small blue crown at the hoist and the Crown Point lighthouse record that the land was the royal house of Vellamaa's own. The format, the disc of four oars and the lettering are shared with the four national plates. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFD043"
+            },
+            {
+              "offset": 1.0,
+              "color": "#F2B705"
+            }
+          ]
+        }
+      },
+      {
+        "id": "crown-band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 30,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "crown",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4,
+        "y": 43,
+        "width": 22,
+        "height": 18,
+        "asset": "xw-vellamaa-crown",
+        "colors": {
+          "fill": "#1466A8",
+          "pearl": "#FFFFFF",
+          "line": "#FFFFFF"
+        }
+      },
+      {
+        "id": "sea",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 30,
+        "y": 96,
+        "width": 490,
+        "height": 14,
+        "viewBox": [
+          0,
+          0,
+          490,
+          14
+        ],
+        "markup": "<path d=\"M0 6Q5 1.6 10 6Q15 10.4 20 6Q25 1.6 30 6Q35 10.4 40 6Q45 1.6 50 6Q55 10.4 60 6Q65 1.6 70 6Q75 10.4 80 6Q85 1.6 90 6Q95 10.4 100 6Q105 1.6 110 6Q115 10.4 120 6Q125 1.6 130 6Q135 10.4 140 6Q145 1.6 150 6Q155 10.4 160 6Q165 1.6 170 6Q175 10.4 180 6Q185 1.6 190 6Q195 10.4 200 6Q205 1.6 210 6Q215 10.4 220 6Q225 1.6 230 6Q235 10.4 240 6Q245 1.6 250 6Q255 10.4 260 6Q265 1.6 270 6Q275 10.4 280 6Q285 1.6 290 6Q295 10.4 300 6Q305 1.6 310 6Q315 10.4 320 6Q325 1.6 330 6Q335 10.4 340 6Q345 1.6 350 6Q355 10.4 360 6Q365 1.6 370 6Q375 10.4 380 6Q385 1.6 390 6Q395 10.4 400 6Q405 1.6 410 6Q415 10.4 420 6Q425 1.6 430 6Q435 10.4 440 6Q445 1.6 450 6Q455 10.4 460 6Q465 1.6 470 6Q475 10.4 480 6Q485 1.6 490 6V14H0Z\" fill=\"#1466A8\"/>"
+      },
+      {
+        "id": "disc-ground",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 33,
+        "y": 1,
+        "width": 102,
+        "height": 102,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<g fill=\"#1466A8\" stroke=\"#1466A8\" stroke-width=\"5\" stroke-linejoin=\"round\"><path d=\"M46.6 28V23C46.6 17 40.6 15.5 40.6 9.5V5.5Q40.6 2 44 2H56Q59.4 2 59.4 5.5V9.5C59.4 15.5 53.4 17 53.4 23V28Z\" transform=\"rotate(0 50 50)\"/><path d=\"M46.6 28V23C46.6 17 40.6 15.5 40.6 9.5V5.5Q40.6 2 44 2H56Q59.4 2 59.4 5.5V9.5C59.4 15.5 53.4 17 53.4 23V28Z\" transform=\"rotate(90 50 50)\"/><path d=\"M46.6 28V23C46.6 17 40.6 15.5 40.6 9.5V5.5Q40.6 2 44 2H56Q59.4 2 59.4 5.5V9.5C59.4 15.5 53.4 17 53.4 23V28Z\" transform=\"rotate(180 50 50)\"/><path d=\"M46.6 28V23C46.6 17 40.6 15.5 40.6 9.5V5.5Q40.6 2 44 2H56Q59.4 2 59.4 5.5V9.5C59.4 15.5 53.4 17 53.4 23V28Z\" transform=\"rotate(270 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"20\"/></g>"
+      },
+      {
+        "id": "oars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 33,
+        "y": 1,
+        "width": 102,
+        "height": 102,
+        "asset": "xw-ilmara-oars",
+        "colors": {
+          "blade": "#FFFFFF",
+          "disc": "#1466A8"
+        }
+      },
+      {
+        "id": "district-code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 45,
+        "width": 32,
+        "size": 14,
+        "text": "UD",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2B705",
+        "letterSpacing": 0
+      },
+      {
+        "id": "point",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 424,
+        "y": 0,
+        "width": 96,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          96,
+          110
+        ],
+        "markup": "<path d=\"M66 19L0 4V15Z\" fill=\"#FFF3C4\"/><path d=\"M66 8H78L81 16H63Z\" fill=\"#1466A8\"/><rect x=\"65\" y=\"16\" width=\"14\" height=\"10\" fill=\"#FFFFFF\" stroke=\"#1466A8\" stroke-width=\"2\"/><rect x=\"61\" y=\"26\" width=\"22\" height=\"4\" fill=\"#1466A8\"/><path d=\"M65 30H79L84 84H60Z\" fill=\"#FFFFFF\"/><path d=\"M64 41H80L81.100 53H62.900ZM61.900 64H82.100L83.200 76H60.800Z\" fill=\"#1466A8\"/><path d=\"M34 110C36 94 48 84 62 82H86L96 86V110Z\" fill=\"#1466A8\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 24,
+        "width": 316,
+        "size": 56,
+        "text": "UD 482 TK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C4678",
+        "letterSpacing": 2
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 10,
+        "width": 292,
+        "size": 7.5,
+        "text": "ILMARAN LIIT · UNIE VAN ILMARA · ILMARAN UNION",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C4678",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 84.5,
+        "width": 292,
+        "size": 7,
+        "text": "FOUR OARS · ONE BOAT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C4678",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 5,
+        "stroke": "#1466A8",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

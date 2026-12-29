@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ambohara-parish",
+  "names": {
+    "en": "Christian Federation of Ambohara · Parish",
+    "zh": "安博哈拉基督教联邦 · 教区车辆"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLN NNN NLL",
+    "sample": "RNM1 207 4PB",
+    "hint": {
+      "en": "City code + district + 3 digits, digit, 2 letters",
+      "zh": "城市代码 + 区县号 + 3 位数字、1 位数字与 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "LLLN",
+        "sample": "RNM1",
+        "letters": "ABDEFGHKLMNPRSTVZ",
+        "digits": "123456789",
+        "label": {
+          "en": "City and district",
+          "zh": "城市与区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NLL",
+        "sample": "207 4PB"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "For the buses of parish schools and the cars of the clergy: the Council of Churches carries great weight in the federation's schools and welfare. A leaded window shows the red cross rising over the highlands and the sea, on ivory with Roman capitals. The series is our invention; its number follows the federal rule. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 160,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 160,
+        "fill": "#F8F1DF"
+      },
+      {
+        "id": "window",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 6,
+        "y": 0,
+        "width": 100,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          100,
+          160
+        ],
+        "markup": "<defs><clipPath id=\"win\"><path d=\"M10 150V62C10 34 28 16 50 8C72 16 90 34 90 62V150Z\"/></clipPath></defs><g clip-path=\"url(#win)\"><rect width=\"100\" height=\"160\" fill=\"#7FB2E0\"/><path d=\"M50 72L168.97 56.34L168.97 87.66L50 72Z\" fill=\"#F4C95D\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L168.97 87.66L160.87 117.92L50 72Z\" fill=\"#F09A3E\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L160.87 117.92L145.2 145.05L50 72Z\" fill=\"#F7DC8A\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L145.2 145.05L123.05 167.2L50 72Z\" fill=\"#E8743B\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L123.05 167.2L95.92 182.87L50 72Z\" fill=\"#F4C95D\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L95.92 182.87L65.66 190.97L50 72Z\" fill=\"#F09A3E\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L65.66 190.97L34.34 190.97L50 72Z\" fill=\"#F7DC8A\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L34.34 190.97L4.08 182.87L50 72Z\" fill=\"#E8743B\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L4.08 182.87L-23.05 167.2L50 72Z\" fill=\"#F4C95D\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-23.05 167.2L-45.2 145.05L50 72Z\" fill=\"#F09A3E\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-45.2 145.05L-60.87 117.92L50 72Z\" fill=\"#F7DC8A\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-60.87 117.92L-68.97 87.66L50 72Z\" fill=\"#E8743B\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-68.97 87.66L-68.97 56.34L50 72Z\" fill=\"#F4C95D\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-68.97 56.34L-60.87 26.08L50 72Z\" fill=\"#F09A3E\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-60.87 26.08L-45.2 -1.05L50 72Z\" fill=\"#F7DC8A\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-45.2 -1.05L-23.05 -23.2L50 72Z\" fill=\"#E8743B\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L-23.05 -23.2L4.08 -38.87L50 72Z\" fill=\"#F4C95D\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L4.08 -38.87L34.34 -46.97L50 72Z\" fill=\"#F09A3E\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L34.34 -46.97L65.66 -46.97L50 72Z\" fill=\"#F7DC8A\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L65.66 -46.97L95.92 -38.87L50 72Z\" fill=\"#E8743B\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L95.92 -38.87L123.05 -23.2L50 72Z\" fill=\"#F4C95D\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L123.05 -23.2L145.2 -1.05L50 72Z\" fill=\"#F09A3E\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L145.2 -1.05L160.87 26.08L50 72Z\" fill=\"#F7DC8A\" stroke=\"#2B2B33\" stroke-width=\"1\"/><path d=\"M50 72L160.87 26.08L168.97 56.34L50 72Z\" fill=\"#E8743B\" stroke=\"#2B2B33\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"72\" r=\"27\" fill=\"#FCEFC2\" stroke=\"#2B2B33\" stroke-width=\"1.6\"/><path d=\"M0 118L22 98L38 112L60 92L80 110L100 98V160H0Z\" fill=\"#4E9A62\" stroke=\"#2B2B33\" stroke-width=\"1.6\"/><path d=\"M22 98L30 160M60 92L56 160M80 110L78 160\" fill=\"none\" stroke=\"#2B2B33\" stroke-width=\"1.2\"/><path d=\"M0 130C18 122 34 138 52 130S86 124 100 131V160H0Z\" fill=\"#1F5FA8\" stroke=\"#2B2B33\" stroke-width=\"1.6\"/><path d=\"M0 141C18 134 34 148 52 141S86 135 100 142V160H0Z\" fill=\"#0B3A75\" stroke=\"#2B2B33\" stroke-width=\"1.2\"/><path d=\"M43 32H57V55H74V69H57V118H43V69H26V55H43Z\" fill=\"#C8102E\" stroke=\"#2B2B33\" stroke-width=\"2\"/><path d=\"M50 32V118M43 62H57\" fill=\"none\" stroke=\"#2B2B33\" stroke-width=\".9\"/></g><path d=\"M10 150V62C10 34 28 16 50 8C72 16 90 34 90 62V150Z\" fill=\"none\" stroke=\"#2B2B33\" stroke-width=\"4\"/>"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 16,
+        "width": 174,
+        "size": 9.5,
+        "text": "COUNCIL OF CHURCHES",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1420",
+        "letterSpacing": 1
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 36,
+        "width": 174,
+        "size": 40,
+        "text": "RNM1",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B3A75",
+        "letterSpacing": 5
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 126,
+        "y": 82.5,
+        "width": 146,
+        "height": 1.2,
+        "fill": "#C9A24A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 91,
+        "width": 174,
+        "size": 40,
+        "text": "207 4PB",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B3A75",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 140,
+        "width": 174,
+        "size": 7.5,
+        "text": "PARISH SERVICE",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1420",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 294,
+        "height": 154,
+        "radius": 6,
+        "stroke": "#7A1420",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

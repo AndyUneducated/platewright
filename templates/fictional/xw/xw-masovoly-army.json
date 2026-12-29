@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-masovoly-army",
+  "names": {
+    "en": "Democratic People's Republic of Masovoly · People's Army",
+    "zh": "马索沃利民主主义人民共和国 · 人民军"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "military",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "PA NNNNN",
+    "sample": "PA 00412",
+    "hint": {
+      "en": "PA + 5 digits",
+      "zh": "PA + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The People's Army has its own PA series. Red banners stream from the great star across the olive plate, as in the parades of the capital, and the small sun in the star is the founder's: the army swears to the family before the state. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 150,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#46583A"
+            },
+            {
+              "offset": 1,
+              "color": "#2B3823"
+            }
+          ]
+        }
+      },
+      {
+        "id": "banners",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          360,
+          150
+        ],
+        "markup": "<path d=\"M70 78C130 88 170 128 240 110S330 90 360 102V126C330 114 300 116 240 134S120 118 70 86Z\" fill=\"#7E1119\" /><path d=\"M70 84C130 94 170 134 240 116S330 96 360 108V132C330 120 300 122 240 140S120 124 70 92Z\" fill=\"#D9A93A\" /><path d=\"M70 86.5C130 96.5 170 136.5 240 118.5S330 98.5 360 110.5V134.5C330 122.5 300 124.5 240 142.5S120 126.5 70 94.5Z\" fill=\"#B3171F\" />"
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          360,
+          150
+        ],
+        "markup": "<path d=\"M70 14L83.47 55.46L127.06 55.46L91.8 81.08L105.27 122.54L70 96.92L34.73 122.54L48.2 81.08L12.94 55.46L56.53 55.46Z\" fill=\"#D9A93A\" /><path d=\"M70 19L82.35 57L122.31 57L89.98 80.49L102.33 118.5L70 95.01L37.67 118.5L50.02 80.49L17.69 57L57.65 57Z\" fill=\"#B3171F\" /><path d=\"M70 19L70 74L57.6 57ZM122.3 57L70 74L91 74ZM102.3 118.5L70 74L70 92ZM37.7 118.5L70 74L53 79.5ZM17.7 57L70 74L57.6 57Z\" fill=\"#8E1018\" /><path d=\"M79.9 72.61L88.99 73.5L88.99 74.5L79.9 75.39ZM79.27 77.75L86.7 83.07L86.2 83.93L77.88 80.16ZM76.16 81.88L79.93 90.2L79.07 90.7L73.75 83.27ZM71.39 83.9L70.5 92.99L69.5 92.99L68.61 83.9ZM66.25 83.27L60.93 90.7L60.07 90.2L63.84 81.88ZM62.12 80.16L53.8 83.93L53.3 83.07L60.73 77.75ZM60.1 75.39L51.01 74.5L51.01 73.5L60.1 72.61ZM60.73 70.25L53.3 64.93L53.8 64.07L62.12 67.84ZM63.84 66.12L60.07 57.8L60.93 57.3L66.25 64.73ZM68.61 64.1L69.5 55.01L70.5 55.01L71.39 64.1ZM73.75 64.73L79.07 57.3L79.93 57.8L76.16 66.12ZM77.88 67.84L86.2 64.07L86.7 64.93L79.27 70.25Z\" fill=\"#F2C230\" /><circle cx=\"70\" cy=\"74\" r=\"10.5\" fill=\"#F2C230\" />"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 33,
+        "width": 206,
+        "size": 54,
+        "text": "PA 00412",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 14,
+        "width": 206,
+        "size": 9,
+        "text": "PEOPLE'S ARMY",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9C96A",
+        "letterSpacing": 4
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 354,
+        "height": 144,
+        "radius": 4,
+        "stroke": "#C9A24A",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

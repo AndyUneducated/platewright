@@ -196,7 +196,7 @@ for (const where of ["Design", "Templates"] as const) {
       await expect(page.getByRole("button", { name: /^Search all templates/ })).toHaveCount(0);
     });
 
-    test("blank plates come in collections, invented ones without a menu", async ({ page }) => {
+    test("blank plates come in collections", async ({ page }) => {
       await start(page);
       await chip(page, "Blank").click();
       const menu = menuButton(page, "Collection");
@@ -213,8 +213,44 @@ for (const where of ["Design", "Templates"] as const) {
         await expect(menu).toHaveAccessibleName(`Collection: ${name}`);
         await expect(tiles(page)).toHaveCount(count);
       }
+    });
+
+    test("fictional plates come in collections, those of Homeworld by place", async ({ page }) => {
+      const problems = await start(page);
       await chip(page, "Fictional").click();
-      await expect(page.locator(".menus")).toHaveCount(0);
+      const menu = menuButton(page, "Collection");
+      await menu.click();
+      await expect(list(page).locator(".menu-name")).toHaveText(["All collections", "Invented lands", "Homeworld (World Atlas)"]);
+      await expect(list(page).locator(".flag")).toHaveCount(0);
+      const [all, lands, homeworld] = [await countOf(page, "all"), await countOf(page, "XF"), await countOf(page, "XW")];
+      expect(lands + homeworld).toBe(all);
+      await expect(tiles(page)).toHaveCount(all);
+      if (where === "Templates") await expect(page.locator(".country h3")).toHaveText(["Invented lands", "Homeworld (World Atlas)"]);
+      await option(page, "XF").click();
+      await expect(tiles(page)).toHaveCount(lands);
+      await expect(menuButton(page, "Place")).toHaveCount(0);
+      await pick(page, "Collection", "XW");
+      await expect(tiles(page)).toHaveCount(homeworld);
+
+      const place = menuButton(page, "Place");
+      await expect(place).toHaveAccessibleName("Place: All places");
+      const names: Record<string, string> = { "XW-CN": "China's overseas territories", "XW-IL": "Ilmara", "XW-RA": "Ranova", "XW-US": "California", "XW-VE": "Vedra" };
+      await place.click();
+      const codes = await list(page).getByRole("option").evaluateAll((entries) => entries.map((e) => (e as HTMLElement).dataset.value!).slice(1));
+      await page.keyboard.press("Escape");
+      expect(codes.toSorted()).toEqual(Object.keys(names));
+      let sum = 0;
+      for (const code of codes) {
+        await place.click();
+        const count = await countOf(page, code);
+        expect(count).toBeGreaterThan(0);
+        sum += count;
+        await option(page, code).click();
+        await expect(place).toHaveAccessibleName(`Place: ${names[code]}`);
+        await expect(tiles(page)).toHaveCount(count);
+      }
+      expect(sum).toBe(homeworld);
+      expect(problems).toEqual([]);
     });
   });
 }

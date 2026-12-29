@@ -6,7 +6,7 @@ import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import { matchesPattern, mirrorText } from "../../src/model/serial";
-import type { Design, Template } from "../../src/model/types";
+import { PSEUDO_COUNTRIES, type Design, type Template } from "../../src/model/types";
 import { choose, draftText, exported, importFile, isPhone, open, panel, pick, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
 
 const ARABIC = /\p{Script=Arabic}/u;
@@ -89,9 +89,9 @@ test("country headings carry a flag, other sections do not", async ({ page }) =>
   const all = page.getByTestId("templates-view");
   // The accessible name does not mention the flag.
   await expect(all.getByRole("heading", { name: "Taiwan TW", exact: true }).locator(".flag img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
-  const seen = await all.evaluate(async (view) => {
-    // Collections of blank plates are no countries; their codes start with X, like those of ISO 3166 for private use.
-    const isCountry = (c: HTMLElement) => !["XB", "XR", "XV"].includes(c.dataset.country!);
+  const seen = await all.evaluate(async (view, collections) => {
+    // Collections of blank and fictional plates are no countries; their codes start with X, like those of ISO 3166 for private use.
+    const isCountry = (c: HTMLElement) => !collections.includes(c.dataset.country!);
     const flags = [...view.querySelectorAll<HTMLElement>(".flag")];
     const pictures = flags.map((f) => f.querySelector("img"));
     return {
@@ -102,7 +102,7 @@ test("country headings carry a flag, other sections do not", async ({ page }) =>
       drawn: (await Promise.all(pictures.map((i) => i?.decode().then(() => i.naturalWidth > 0, () => false)))).filter(Boolean).length,
       sizes: [...new Set(flags.map((f) => getComputedStyle(f)).map((c) => `${c.width} ${c.height}`))],
     };
-  });
+  }, PSEUDO_COUNTRIES);
   expect(seen.headings).toBeGreaterThan(200);
   expect(seen).toEqual({ headings: seen.headings, misplaced: 0, flags: seen.headings, inHeadings: seen.headings, drawn: seen.headings, sizes: ["21px 14px"] });
   // One file with all of them.

@@ -1,15 +1,15 @@
 /**
  * npm run new-template -- <id> [--subdivision US-CA] [--from <template id>]
  * Creates templates/<continent>/<country>/<id>.json. The country is the first part of the id:
- * "us-ca-standard" is a United States plate; "xf-...", "blank-...", "xr-..." (blank, from a
- * real plate) and "xv-..." (blank, from an invented one) go to those collections.
+ * "us-ca-standard" is a United States plate; "xf-..." and "xw-..." (invented),
+ * "blank-...", "xr-..." (blank, from a real plate) and "xv-..." (blank, from an invented one) go to those collections.
  */
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { BLANK_COUNTRIES, type Template } from "../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Template } from "../src/model/types";
 import { readTemplates, ROOT, TEMPLATES_DIR } from "./lib/node";
-import { folderFor, readPlan } from "./lib/plan";
+import { folderFor, readPlan, subdivisionsOf } from "./lib/plan";
 
 function fail(message: string): never {
   console.error(message);
@@ -34,13 +34,14 @@ const templates = readTemplates();
 if (templates.some((t) => t.id === id)) fail(`Template ${id} already exists`);
 
 const entry = plan.countries.find((c) => c.code === country);
+const subdivisions = subdivisionsOf(country, plan);
 if (!subdivision) {
   // "us-ca-standard" names its subdivision in the second part.
   const guess = `${country}-${id.split("-")[1]?.toUpperCase()}`;
-  if (entry?.subdivisions?.some((s) => s.code === guess)) subdivision = guess;
+  if (subdivisions?.some((s) => s.code === guess)) subdivision = guess;
 }
-const place = entry?.subdivisions?.find((s) => s.code === subdivision)?.names ?? entry?.names ?? { en: "New plate", zh: "新号牌" };
-const fidelity = country === "XF" ? "fictional" : BLANK_COUNTRIES.includes(country) ? "blank" : "likeness";
+const place = subdivisions?.find((s) => s.code === subdivision)?.names ?? entry?.names ?? { en: "New plate", zh: "新号牌" };
+const fidelity = FICTIONAL_COUNTRIES.includes(country) ? "fictional" : BLANK_COUNTRIES.includes(country) ? "blank" : "likeness";
 
 const source = from ? (templates.find((t) => t.id === from) ?? fail(`No template with id ${from}`)) : undefined;
 const northAmerica = entry?.continent === "north-america";

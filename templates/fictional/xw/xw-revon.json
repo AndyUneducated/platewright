@@ -1,0 +1,173 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-revon",
+  "names": {
+    "en": "Confederation of Revon",
+    "zh": "雷冯邦联"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "REV￼NNN LL",
+    "sample": "REV￼507 PA",
+    "hint": {
+      "en": "City code (REV Revontor, KDS, KEL …), 3 digits, 2 letters",
+      "zh": "城市代码（REV 雷冯托尔、KDS、KEL 等），3 位数字，2 位字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Union's common format, taken up after the referendum that brought Revon in. Its end is a true square because Revon's flag is the only square one on the island: fourteen white discs for the fourteen cantons, all one size, round the hand of the oath of 1356. The green light along the foot is what the name means, the northern lights. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFDFB"
+      },
+      {
+        "id": "home-panel",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 410,
+        "y": 0,
+        "width": 110,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          110,
+          110
+        ],
+        "markup": "<rect width=\"110\" height=\"110\" fill=\"#1E5B3A\"/><g fill=\"#FFFFFF\"><circle cx=\"55\" cy=\"10\" r=\"4.6\"/><circle cx=\"74.5\" cy=\"14.5\" r=\"4.6\"/><circle cx=\"90.2\" cy=\"26.9\" r=\"4.6\"/><circle cx=\"98.9\" cy=\"45\" r=\"4.6\"/><circle cx=\"98.9\" cy=\"65\" r=\"4.6\"/><circle cx=\"90.2\" cy=\"83.1\" r=\"4.6\"/><circle cx=\"74.5\" cy=\"95.5\" r=\"4.6\"/><circle cx=\"55\" cy=\"100\" r=\"4.6\"/><circle cx=\"35.5\" cy=\"95.5\" r=\"4.6\"/><circle cx=\"19.8\" cy=\"83.1\" r=\"4.6\"/><circle cx=\"11.1\" cy=\"65\" r=\"4.6\"/><circle cx=\"11.1\" cy=\"45\" r=\"4.6\"/><circle cx=\"19.8\" cy=\"26.9\" r=\"4.6\"/><circle cx=\"35.5\" cy=\"14.5\" r=\"4.6\"/></g>"
+      },
+      {
+        "id": "aurora",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 96,
+        "y": 88,
+        "width": 314,
+        "height": 22,
+        "viewBox": [
+          0,
+          0,
+          314,
+          22
+        ],
+        "markup": "<path d=\"M0 22C50 2 110 22 160 10C210 -2 260 18 314 6V22Z\" fill=\"#CFE6D8\"/><path d=\"M0 22C60 12 110 24 170 16C220 10 270 22 314 14V22Z\" fill=\"#8FC0A2\"/>"
+      },
+      {
+        "id": "union-band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 110,
+        "fill": "#1466A8"
+      },
+      {
+        "id": "union-oars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4,
+        "y": 9,
+        "width": 92,
+        "height": 92,
+        "asset": "xw-ilmara-oars",
+        "colors": {
+          "blade": "#FFFFFF",
+          "disc": "#F2B705"
+        }
+      },
+      {
+        "id": "state-code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 48.5,
+        "width": 28,
+        "size": 13,
+        "text": "RV",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1466A8",
+        "letterSpacing": 0
+      },
+      {
+        "id": "hand",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 443,
+        "y": 26,
+        "width": 46.4,
+        "height": 58,
+        "asset": "xw-revon-hand"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 20,
+        "width": 297,
+        "size": 60,
+        "text": "REV￼507 PA",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14181D",
+        "letterSpacing": 3,
+        "inline": {
+          "asset": "dot",
+          "width": 12,
+          "height": 12,
+          "colors": {
+            "fill": "#C6362C"
+          }
+        }
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 8,
+        "width": 300,
+        "size": 7.5,
+        "text": "REVONIN LIIT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1E5B3A",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

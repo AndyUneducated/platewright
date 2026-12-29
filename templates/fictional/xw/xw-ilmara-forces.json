@@ -1,0 +1,207 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ilmara-forces",
+  "names": {
+    "en": "Ilmaran Union · Joint forces",
+    "zh": "伊尔马拉联盟 · 联合部队"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "military",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "UF L NNNN",
+    "sample": "UF A 2281",
+    "hint": {
+      "en": "UF, a branch letter (A army, F fleet, L air) and 4 digits",
+      "zh": "UF，军种字母（A 陆军、F 舰队、L 空军），4 位数字"
+    },
+    "letters": "AFL",
+    "segments": [
+      {
+        "layer": "force",
+        "pattern": "UF",
+        "sample": "UF",
+        "label": {
+          "en": "Joint forces",
+          "zh": "联合部队"
+        }
+      },
+      {
+        "layer": "branch",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Branch",
+          "zh": "军种"
+        },
+        "letters": "AFL"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2281",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The four states keep their own guards and pay for one joint force, so its plate carries the four oars and no state code. White on matt black as the atlas gives it, in a tall two-row size for trucks, with the gold of the disc dulled to grey and recovery hatching at the edges. The meaning of the branch letters is read from the atlas's samples, not stated there. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 200,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 200,
+        "fill": "#1B1D1F"
+      },
+      {
+        "id": "hatch",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          300,
+          200
+        ],
+        "markup": "<g fill=\"#2A2E31\"><path d=\"M0 200L64 136V100L0 164ZM0 140L64 76V40L0 104ZM0 80L64 16V0H44L0 44ZM300 0L236 64V100L300 36ZM300 60L236 124V160L300 96ZM300 120L236 184V200H256L300 156Z\"/></g>"
+      },
+      {
+        "id": "panel",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 34,
+        "y": 0,
+        "width": 232,
+        "height": 200,
+        "fill": "#1B1D1F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 290,
+        "height": 190,
+        "radius": 9,
+        "stroke": "#F4F5F5",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "force",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 26,
+        "width": 82,
+        "size": 52,
+        "text": "UF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "oars",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 122,
+        "y": 23,
+        "width": 56,
+        "height": 56,
+        "asset": "xw-ilmara-oars",
+        "colors": {
+          "blade": "#FFFFFF",
+          "disc": "#8D9499"
+        }
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 188,
+        "y": 26,
+        "width": 66,
+        "size": 52,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 34,
+        "y": 90,
+        "width": 232,
+        "height": 1.6,
+        "fill": "#8D9499"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 100,
+        "width": 240,
+        "size": 64,
+        "text": "2281",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 8
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 172,
+        "width": 200,
+        "size": 8,
+        "text": "ILMARAN UNION · JOINT FORCES",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B9BFC3",
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}

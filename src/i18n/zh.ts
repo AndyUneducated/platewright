@@ -67,6 +67,8 @@ export const zh: Record<keyof typeof en, string> = {
   "templates.collection": "分类",
   "templates.allCountries": "全部国家和地区",
   "templates.allCollections": "全部分类",
+  "templates.place": "地区",
+  "templates.allPlaces": "全部地区",
   "templates.subdivision": "州或省",
   "templates.allSubdivisions": "全部州省",
   "templates.national": "全国性车牌",

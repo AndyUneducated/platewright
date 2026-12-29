@@ -1,0 +1,217 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-north-viking-free-trade",
+  "names": {
+    "en": "Territory of North Viking Island · Beckerle Free Trade Zone",
+    "zh": "北维京岛领地 · 贝克勒自由贸易区"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NV·K NNNNN",
+    "sample": "NV·K 58806",
+    "hint": {
+      "en": "NV·K (Beckerle) and 5 digits",
+      "zh": "NV·K（贝克勒）加 5 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An imagined plate for lorries in bond between the container terminal and the warehouses of the island's free port. The device is Beckerle's own banner of arms, Mirror Island over its reflection with the colours changed about and three ripples across the water. Around it the plate is all business: stacked containers, a striped customs edge, and DUTY FREE in the language the zone uses most. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 170,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "sea",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 100,
+        "width": 360,
+        "height": 70,
+        "fill": "#12397A"
+      },
+      {
+        "id": "island",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 60,
+        "width": 98,
+        "height": 40,
+        "viewBox": [
+          0,
+          0,
+          98,
+          40
+        ],
+        "markup": "<path d=\"M0 40C8 38 14 30 24 27C30 25 32 18 38 14C43 10 47 12 51 17C55 21 60 20 65 24C73 30 82 31 90 36L98 40Z\" fill=\"#12397A\"/><path d=\"M60 21V9H64V22ZM68 25V13H72V27Z\" fill=\"#12397A\"/>"
+      },
+      {
+        "id": "reflection",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 100,
+        "width": 98,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          98,
+          42
+        ],
+        "markup": "<g transform=\"translate(0 40) scale(1 -1)\"><path d=\"M0 40C8 38 14 30 24 27C30 25 32 18 38 14C43 10 47 12 51 17C55 21 60 20 65 24C73 30 82 31 90 36L98 40Z\" fill=\"#FFFFFF\"/><path d=\"M60 21V9H64V22ZM68 25V13H72V27Z\" fill=\"#FFFFFF\"/></g><path d=\"M0 9.500H98M0 17.500H98M0 25.500H98\" stroke=\"#12397A\" stroke-width=\"2.2\"/>"
+      },
+      {
+        "id": "zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 150,
+        "size": 14,
+        "text": "贝克勒自由贸易区",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#12397A",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 17,
+        "width": 174,
+        "size": 8.5,
+        "text": "BECKERLE FREE TRADE ZONE",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#12397A",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 40,
+        "width": 232,
+        "size": 52,
+        "text": "NV·K 58806",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12397A",
+        "letterSpacing": 2.4
+      },
+      {
+        "id": "trade",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 108,
+        "width": 140,
+        "size": 20,
+        "text": "DUTY FREE",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "words",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 136,
+        "width": 140,
+        "size": 8,
+        "text": "北维京岛领地 · 保税货运",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F2D680",
+        "letterSpacing": 1
+      },
+      {
+        "id": "containers",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 268,
+        "y": 104,
+        "width": 80,
+        "height": 46,
+        "viewBox": [
+          0,
+          0,
+          80,
+          46
+        ],
+        "markup": "<rect x=\"0\" y=\"31\" width=\"25\" height=\"13\" fill=\"#FFFFFF\"/><path d=\"M4 33V42M8.5 33V42M13 33V42M17.5 33V42M21.5 33V42\" stroke=\"#12397A\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/><rect x=\"27\" y=\"31\" width=\"25\" height=\"13\" fill=\"#F2C230\"/><path d=\"M31 33V42M35.5 33V42M40 33V42M44.5 33V42M48.5 33V42\" stroke=\"#12397A\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/><rect x=\"54\" y=\"31\" width=\"25\" height=\"13\" fill=\"#6F9BDB\"/><path d=\"M58 33V42M62.5 33V42M67 33V42M71.5 33V42M75.5 33V42\" stroke=\"#12397A\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/><rect x=\"13.5\" y=\"16\" width=\"25\" height=\"13\" fill=\"#6F9BDB\"/><path d=\"M17.5 18V27M22.0 18V27M26.5 18V27M31.0 18V27M35.0 18V27\" stroke=\"#12397A\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/><rect x=\"40.5\" y=\"16\" width=\"25\" height=\"13\" fill=\"#FFFFFF\"/><path d=\"M44.5 18V27M49.0 18V27M53.5 18V27M58.0 18V27M62.0 18V27\" stroke=\"#12397A\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/><rect x=\"27\" y=\"1\" width=\"25\" height=\"13\" fill=\"#F2C230\"/><path d=\"M31 3V12M35.5 3V12M40 3V12M44.5 3V12M48.5 3V12\" stroke=\"#12397A\" stroke-opacity=\"0.45\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "customs-edge",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 160,
+        "width": 360,
+        "height": 10,
+        "viewBox": [
+          0,
+          0,
+          360,
+          10
+        ],
+        "markup": "<rect width=\"360\" height=\"10\" fill=\"#F2C230\"/><path d=\"M-10 10L0 0H10L0 10ZM10 10L20 0H30L20 10ZM30 10L40 0H50L40 10ZM50 10L60 0H70L60 10ZM70 10L80 0H90L80 10ZM90 10L100 0H110L100 10ZM110 10L120 0H130L120 10ZM130 10L140 0H150L140 10ZM150 10L160 0H170L160 10ZM170 10L180 0H190L180 10ZM190 10L200 0H210L200 10ZM210 10L220 0H230L220 10ZM230 10L240 0H250L240 10ZM250 10L260 0H270L260 10ZM270 10L280 0H290L280 10ZM290 10L300 0H310L300 10ZM310 10L320 0H330L320 10ZM330 10L340 0H350L340 10ZM350 10L360 0H370L360 10Z\" fill=\"#12397A\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 354,
+        "height": 164,
+        "radius": 8,
+        "stroke": "#12397A",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

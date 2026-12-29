@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-north-viking",
+  "names": {
+    "en": "Territory of North Viking Island",
+    "zh": "北维京岛领地"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NV·A XNNNN",
+    "sample": "NV·A K6208",
+    "hint": {
+      "en": "NV·A (A for the capital, Freedom City), then a 5-place serial whose first place may be a letter",
+      "zh": "NV·A（A 为首府自由市），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The flag's Nordic cross becomes the layout. Its long white arm is the field the number is written on, its short arm stands to the left, and the gold eight-pointed star sits where they meet, one ray for every direction the islanders came from. In the blue quarters are the northern sea, the snow peaks of the interior, the name and the motto. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 132,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 132,
+        "fill": "#12397A"
+      },
+      {
+        "id": "cross",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          480,
+          132
+        ],
+        "markup": "<path d=\"M68 0H128V36H480V96H128V132H68V96H0V36H68Z\" fill=\"#FFFFFF\"/><path d=\"M74 0V42H0M122 0V42H480M74 132V90H0M122 132V90H480\" fill=\"none\" stroke=\"#B9CBE6\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 62,
+        "y": 30,
+        "width": 72,
+        "height": 72,
+        "viewBox": [
+          0,
+          0,
+          72,
+          72
+        ],
+        "markup": "<path d=\"M36 1L41.5 22.6L60.7 11.3L49.4 30.5L71 36L49.4 41.5L60.7 60.7L41.5 49.4L36 71L30.5 49.4L11.3 60.7L22.6 41.5L1 36L22.6 30.5L11.3 11.3L30.5 22.6Z\" fill=\"#12397A\"/><path d=\"M36 5L40.8 24.5L57.9 14.1L47.5 31.2L67 36L47.5 40.8L57.9 57.9L40.8 47.5L36 67L31.2 47.5L14.1 57.9L24.5 40.8L5 36L24.5 31.2L14.1 14.1L31.2 24.5Z\" fill=\"#F2C230\"/><path d=\"M36 36L36 5L40.8 24.5ZM36 36L57.9 14.1L47.5 31.2ZM36 36L67 36L47.5 40.8ZM36 36L57.9 57.9L40.8 47.5ZM36 36L36 67L31.2 47.5ZM36 36L14.1 57.9L24.5 40.8ZM36 36L5 36L24.5 31.2ZM36 36L14.1 14.1L31.2 24.5Z\" fill=\"#C9951A\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 43,
+        "width": 328,
+        "size": 46,
+        "text": "NV·A K6208",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12397A",
+        "letterSpacing": 2
+      },
+      {
+        "id": "zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 13,
+        "width": 120,
+        "size": 12,
+        "text": "北维京岛领地",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 266,
+        "y": 14.5,
+        "width": 200,
+        "size": 9.5,
+        "text": "NORTH VIKING ISLAND",
+        "font": "overpass",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "motto-zh",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 107,
+        "width": 120,
+        "size": 10,
+        "text": "自由，平等，博爱",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F2D680",
+        "letterSpacing": 1
+      },
+      {
+        "id": "motto-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 266,
+        "y": 108.5,
+        "width": 200,
+        "size": 8,
+        "text": "LIBERTY, EQUALITY, FRATERNITY",
+        "font": "overpass",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#F2D680",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "mountains",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 96,
+        "width": 68,
+        "height": 36,
+        "viewBox": [
+          0,
+          0,
+          68,
+          36
+        ],
+        "markup": "<path d=\"M0 36L20 10L30 22L42 4L68 36Z\" fill=\"#2A5AA6\"/><path d=\"M20 10L30 22L22 20L15 17ZM42 4L52 16L43 14L34 15Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "sea",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 68,
+        "height": 36,
+        "viewBox": [
+          0,
+          0,
+          68,
+          36
+        ],
+        "markup": "<path d=\"M0 12Q4.2 7.2 8.5 12Q12.8 16.8 17 12Q21.2 7.2 25.5 12Q29.8 16.8 34 12Q38.2 7.2 42.5 12Q46.8 16.8 51 12Q55.2 7.2 59.5 12Q63.8 16.8 68 12M0 20Q4.2 15.2 8.5 20Q12.8 24.8 17 20Q21.2 15.2 25.5 20Q29.8 24.8 34 20Q38.2 15.2 42.5 20Q46.8 24.8 51 20Q55.2 15.2 59.5 20Q63.8 24.8 68 20M0 28Q4.2 23.2 8.5 28Q12.8 32.8 17 28Q21.2 23.2 25.5 28Q29.8 32.8 34 28Q38.2 23.2 42.5 28Q46.8 32.8 51 28Q55.2 23.2 59.5 28Q63.8 32.8 68 28\" fill=\"none\" stroke=\"#4E7CC2\" stroke-width=\"2\"/>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-sahiliya",
+  "names": {
+    "en": "Islamic Republic of Sahiliya",
+    "zh": "萨希利亚伊斯兰共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLN NNNNN",
+    "sample": "SA1 48213",
+    "hint": {
+      "en": "City code + district + 5 digits, repeated in Eastern Arabic numerals",
+      "zh": "城市代码 + 区县号 + 5 位数字，并以东阿拉伯数字重复"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "LL",
+        "sample": "SA",
+        "letters": "SABMJKZ",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "district",
+        "pattern": "N",
+        "sample": "1",
+        "digits": "1234567",
+        "label": {
+          "en": "District",
+          "zh": "区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48213"
+      },
+      {
+        "layer": "digits-ar",
+        "pattern": "",
+        "sample": "٤٨٢١٣",
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab"
+        },
+        "label": {
+          "en": "Arabic digits",
+          "zh": "阿拉伯文数字"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "White on the green of Islam in two rows, the upper one for readers of Arabic script with the city's name, Sahil, and Eastern Arabic numerals. A dhow runs before the monsoon under the crescent and eight-pointed star of the flag, for the Kasiri merchants who made this coast, and the flag's blue wave with its white line runs under everything. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "fill": "#00704A"
+      },
+      {
+        "id": "waves",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          400,
+          150
+        ],
+        "markup": "<path d=\"M0 127q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0V150H0Z\" fill=\"#FFFFFF\" /><path d=\"M0 130q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0q12.5 -9 25 0t25 0V150H0Z\" fill=\"#1F5FA8\" /><path d=\"M0 141q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0q12.5 -7 25 0t25 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "dhow",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          400,
+          150
+        ],
+        "markup": "<path d=\"M20 112C44 120 84 120 112 106L122 100C116 122 104 131 88 132H42C30 131 23 124 20 112Z\" fill=\"#FFFFFF\" /><path d=\"M60 112L68 24\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M30 104C44 74 66 44 104 16C100 52 104 80 112 100C84 106 56 107 30 104Z\" fill=\"#FFFFFF\" /><path d=\"M26 107L108 12\" fill=\"none\" stroke=\"#005236\" stroke-width=\"1.6\"/><path d=\"M46 101C58 78 76 56 98 38M66 104C76 88 88 74 100 63\" fill=\"none\" stroke=\"#00704A\" stroke-width=\"1.3\"/><path d=\"M28 118C50 125 86 124 112 113\" fill=\"none\" stroke=\"#00704A\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "crescent-star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          400,
+          150
+        ],
+        "markup": "<path d=\"M40 16A17 17 0 1 0 47 46A14 14 0 1 1 40 16Z\" fill=\"#FFFFFF\" /><path d=\"M44 23.5L45.78 26.7L49.3 25.7L48.3 29.22L51.5 31L48.3 32.78L49.3 36.3L45.78 35.3L44 38.5L42.22 35.3L38.7 36.3L39.7 32.78L36.5 31L39.7 29.22L38.7 25.7L42.22 26.7Z\" fill=\"#FFFFFF\" />"
+      },
+      {
+        "id": "city-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 286,
+        "y": 18,
+        "width": 94,
+        "size": 25,
+        "text": "الساحل",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "digits-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 18,
+        "width": 126,
+        "size": 28,
+        "text": "٤٨٢١٣",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          400,
+          150
+        ],
+        "markup": "<path d=\"M140 58.5H252M276 58.5H388\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.3\"/><path d=\"M264 51.5L265.88 53.97L268.95 53.55L268.53 56.62L271 58.5L268.53 60.38L268.95 63.45L265.88 63.03L264 65.5L262.12 63.03L259.05 63.45L259.47 60.38L257 58.5L259.47 56.62L259.05 53.55L262.12 53.97Z\" fill=\"#F2C94C\" />"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 70,
+        "width": 60,
+        "size": 46,
+        "text": "SA",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 201,
+        "y": 70,
+        "width": 22,
+        "size": 46,
+        "text": "1",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2C94C",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 240,
+        "y": 70,
+        "width": 148,
+        "size": 46,
+        "text": "48213",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 394,
+        "height": 144,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

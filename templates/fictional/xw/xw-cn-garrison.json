@@ -1,0 +1,190 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-garrison",
+  "names": {
+    "en": "China's Overseas Territories · Garrison",
+    "zh": "中国海外领地 · 驻军"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "military",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "JNNNNN",
+    "sample": "J30417",
+    "hint": {
+      "en": "J and 5 digits",
+      "zh": "J 加 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "J",
+        "sample": "J",
+        "label": {
+          "en": "Garrison",
+          "zh": "驻军"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "30417",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The garrisons answer to the central government and not to any of the territories, so one series, J, serves all four. The letter stands inside the star; map contours run under the number, and the four small tiles at the foot are the plate colours of the Viking Islands, North Viking Island, the Everlong Summer Islands and the Arctic Ocean. It is an invented design and copies no real military plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#2F4637"
+            },
+            {
+              "offset": 1.0,
+              "color": "#1E2C23"
+            }
+          ]
+        }
+      },
+      {
+        "id": "contours",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          440,
+          140
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#3C5646\" stroke-width=\"1.6\"><path d=\"M250 0C240 30 270 50 310 46C360 40 380 70 440 60M214 0C210 50 250 76 320 70C370 66 390 96 440 88M180 0C184 70 240 104 320 96C370 92 390 120 440 114M146 0C150 90 220 132 320 122C360 118 380 134 400 140M112 0C112 80 150 124 200 140\"/></g>"
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 8,
+        "width": 124,
+        "height": 124,
+        "viewBox": [
+          0,
+          0,
+          124,
+          124
+        ],
+        "markup": "<path d=\"M62 5L76.7 45.8L120 47.1L85.8 73.7L97.9 115.4L62 91L26.1 115.4L38.2 73.7L4 47.1L47.3 45.8Z\" fill=\"#F2C230\"/><path d=\"M62 17L73.8 49.8L108.6 50.9L81 72.2L90.8 105.6L62 86L33.2 105.6L43 72.2L15.4 50.9L50.2 49.8Z\" fill=\"#C8102E\"/>"
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 55,
+        "width": 44,
+        "size": 38,
+        "text": "J",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 40,
+        "width": 288,
+        "size": 62,
+        "text": "30417",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 7
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 17,
+        "width": 288,
+        "size": 11,
+        "text": "中国海外领地 · 驻军",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2C230",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "territories",
+        "role": "legend-bottom",
+        "type": "svg",
+        "visible": true,
+        "x": 212,
+        "y": 113,
+        "width": 140,
+        "height": 12,
+        "viewBox": [
+          0,
+          0,
+          140,
+          12
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"32\" height=\"12\" fill=\"#B22234\" stroke=\"#FFFFFF\" stroke-width=\"0.8\"/><rect x=\"36\" y=\"0\" width=\"32\" height=\"12\" fill=\"#1F4E9A\" stroke=\"#FFFFFF\" stroke-width=\"0.8\"/><rect x=\"72\" y=\"0\" width=\"32\" height=\"12\" fill=\"#D9541E\" stroke=\"#FFFFFF\" stroke-width=\"0.8\"/><rect x=\"108\" y=\"0\" width=\"32\" height=\"12\" fill=\"#0E2F4F\" stroke=\"#FFFFFF\" stroke-width=\"0.8\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433,
+        "height": 133,
+        "radius": 8,
+        "stroke": "#F2C230",
+        "strokeWidth": 1.8
+      }
+    ]
+  }
+}

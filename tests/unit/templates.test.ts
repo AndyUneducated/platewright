@@ -3,10 +3,10 @@ import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../scripts/lib/node";
-import { CONTINENTS, coverageOf, qualityOf, readPlan } from "../../scripts/lib/plan";
+import { CONTINENTS, coverageOf, folderFor, qualityOf, readPlan, subdivisionsOf } from "../../scripts/lib/plan";
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
-import { BLANK_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
 import { builtIn, countryName, EVERYWHERE, filterTemplates, groupTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
 
 const files = readTemplateFiles();
@@ -40,6 +40,37 @@ describe("the validator", () => {
     expect(await check(`blank/${country.toLowerCase()}/blank-x.json`)).toEqual([]);
     expect((await check("blank/zz/blank-x.json")).join()).toContain(`templates/blank/${country.toLowerCase()}/`);
     expect((await check(`blank/${country.toLowerCase()}/blank-x.json`, { fidelity: "fictional" })).join()).toContain("go together");
+  });
+  describe("fictional templates", () => {
+    const { json } = files.find((f) => f.file.endsWith("/xf-neon-city.json"))!;
+    const check = async (change: object, file?: string) => {
+      const t = Object.assign(structuredClone(json) as Template, change);
+      return (await validateTemplates([{ file: file ?? `${folderFor(t.country, plan)}/${t.id}.json`, json: t }], plan)).filter((p) => p.level === "error").map((p) => p.message).join("\n");
+    };
+    const places = ["XW-CN", "XW-IL", "XW-RA", "XW-US", "XW-VE"];
+    it.each(FICTIONAL_COUNTRIES)("are accepted in the collection %s, and only there", async (country) => {
+      const code = country.toLowerCase();
+      const good = { id: `${code}-x`, country };
+      expect(await check(good, `fictional/${code}/${code}-x.json`)).toBe("");
+      expect(await check(good, `fictional/zz/${code}-x.json`)).toContain(`templates/fictional/${code}/`);
+      expect(await check({ ...good, id: "other-x" })).toContain(`id must start with "${code}-"`);
+      expect(await check({ ...good, fidelity: "blank" })).toContain("go together");
+      expect(await check({ ...good, country: "DE", id: "de-x" })).toContain("go together");
+    });
+    it.each(places)("may belong to %s on Homeworld", async (subdivision) => expect(await check({ id: "xw-x", country: "XW", subdivision })).toBe(""));
+    it("may not belong to a place that does not exist, or that is elsewhere", async () => {
+      expect(await check({ id: "xw-x", country: "XW", subdivision: "XW-ZZ" })).toContain("is not in src/templates/subdivisions.ts");
+      expect(await check({ id: "xw-x", country: "XW", subdivision: "US-CA" })).toContain("does not belong to XW");
+      expect(await check({ subdivision: "XF-RA" })).toContain("is not in src/templates/subdivisions.ts");
+    });
+    it("every place has a name in both languages", () => {
+      const known = subdivisionsOf("XW", plan)!;
+      expect(known.map((s) => s.code).sort()).toEqual(places);
+      for (const { code } of known) {
+        expect(subdivisionName(code).en, code).not.toBe(code);
+        expect(subdivisionName(code).zh, code).toMatch(/\p{Script=Han}/u);
+      }
+    });
   });
   it("accepts the original", async () => expect(await problemsOf(() => {})).toBe(""));
   it.each<[string, (t: Template) => void, RegExp]>([
@@ -212,11 +243,23 @@ describe("the menus of the template list", () => {
     expect(countries.length).toBeGreaterThan(40);
     expect(countries.filter((c) => c.count > 0).map((c) => c.code)).toEqual(["DE"]);
   });
-  it("shows the blank collections in their own order, and no menu for a single invented country", () => {
+  it("shows the blank collections in their own order", () => {
     const { countries } = menus({ group: "blank" });
     expect(countries.map((c) => c.code)).toEqual(BLANK_COUNTRIES.filter((code) => builtIn.some((t) => t.country === code)));
     expect(countries[0]?.name).toBe("Standard sizes");
-    expect(menus({ group: "fictional" }).countries).toEqual([]);
+  });
+  it("shows the fictional collections in their own order, then the places of Homeworld", () => {
+    const base = builtIn.find((t) => t.country === "XF")!;
+    const plate = (country: string, subdivision?: string) => ({ ...base, id: `${country}-${subdivision}`, country, subdivision });
+    const all = [plate("XW", "XW-VE"), plate("XW", "XW-RA"), plate("XW", "XW-RA"), plate("XF")];
+    const names = (language: "en" | "zh") => placeMenus(all, all, { ...EVERYWHERE, group: "fictional" }, language).countries.map((c) => [c.name, c.count]);
+    expect(names("en")).toEqual([["Invented lands", 1], ["Homeworld (World Atlas)", 3]]);
+    expect(names("zh")).toEqual([["虚构国度", 1], ["Homeworld（世界地图）", 3]]);
+    expect(menus({ group: "fictional", country: "XW" }, all, all).subdivisions.map((s) => [s.name, s.count])).toEqual([["Ranova", 2], ["Vedra", 1]]);
+    expect(menus({ group: "fictional", country: "XF" }, all, all).subdivisions).toEqual([]);
+    expect(groupTemplates(all, "en").map((g) => [g.group, g.countries.map((c) => c.code)])).toEqual([["fictional", ["XF", "XW"]]]);
+    const found = (query: string) => filterTemplates(all, { query }).length;
+    expect([found("homeworld"), found("ranova"), found("拉诺瓦"), found("虚构"), found("fictional")]).toEqual([3, 2, 2, 4, 4]);
   });
   it("drops a choice that does not exist", () => {
     expect(menus({ group: "mine", country: "DE" }).place).toEqual(EVERYWHERE);

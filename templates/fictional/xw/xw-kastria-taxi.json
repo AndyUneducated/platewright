@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-kastria-taxi",
+  "names": {
+    "en": "Republic of Kastria · Taxi",
+    "zh": "卡斯特里亚共和国 · 出租车"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL·N NNNN \\T\\X",
+    "sample": "KA·1 3057 TX",
+    "hint": {
+      "en": "2 letters for the province + city digit, 4 digits, TX",
+      "zh": "2 位省份字母 + 城市数字，4 位数字，TX"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "LL·N",
+        "sample": "KA·1",
+        "label": {
+          "en": "Province and city",
+          "zh": "省份与城市"
+        },
+        "digits": "123456"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN \\T\\X",
+        "sample": "3057 TX",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The taxi drivers of Kastra say: \"Everything here is fine, as long as you say nothing but that.\" The cab plate prints the first half of the joke as its official slogan and leaves the second half to the camera eye above it. The gold is that of the national sun, the chequers are crimson and white, and the TX series is the designer's own. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 160,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 160,
+        "fill": "#D9A93A"
+      },
+      {
+        "id": "chequers",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          330,
+          26
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"15\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"30\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"45\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"60\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"75\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"90\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"105\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"120\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"135\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"150\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"165\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"180\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"195\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"210\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"225\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"240\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"255\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"270\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"285\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"300\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"315\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"0\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"15\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"30\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"45\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"60\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"75\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"90\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"105\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"120\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"135\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"150\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"165\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"180\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"195\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"210\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"225\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"240\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"255\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"270\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"285\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"300\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"315\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "chequers-foot",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 134,
+        "width": 330,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          330,
+          26
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"15\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"30\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"45\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"60\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"75\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"90\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"105\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"120\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"135\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"150\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"165\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"180\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"195\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"210\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"225\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"240\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"255\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"270\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"285\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"300\" y=\"0\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"315\" y=\"0\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"0\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"15\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"30\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"45\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"60\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"75\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"90\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"105\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"120\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"135\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"150\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"165\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"180\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"195\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"210\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"225\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"240\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"255\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"270\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"285\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/><rect x=\"300\" y=\"13\" width=\"15\" height=\"13\" fill=\"#8C2F39\"/><rect x=\"315\" y=\"13\" width=\"15\" height=\"13\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "eye",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 133,
+        "y": 31,
+        "width": 64,
+        "height": 50,
+        "viewBox": [
+          0,
+          0,
+          64,
+          50
+        ],
+        "markup": "<path d=\"M2 25 Q32 -5 62 25 Q32 55 2 25 Z\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2.6\"/><circle cx=\"32\" cy=\"25\" r=\"13.4\" fill=\"#8C2F39\"/><path d=\"M30.9 18.1 L32 12.6 L33.1 18.1 Z M34.5 18.5 L38.2 14.3 L36.4 19.6 Z M37.4 20.6 L42.7 18.8 L38.5 22.5 Z M38.9 23.9 L44.4 25 L38.9 26.1 Z M38.5 27.5 L42.7 31.2 L37.4 29.4 Z M36.4 30.4 L38.2 35.7 L34.5 31.5 Z M33.1 31.9 L32 37.4 L30.9 31.9 Z M29.5 31.5 L25.8 35.7 L27.6 30.4 Z M26.6 29.4 L21.3 31.2 L25.5 27.5 Z M25.1 26.1 L19.6 25 L25.1 23.9 Z M25.5 22.5 L21.3 18.8 L26.6 20.6 Z M27.6 19.6 L25.8 14.3 L29.5 18.5 Z\" fill=\"#D9A93A\"/><circle cx=\"32\" cy=\"25\" r=\"6.4\" fill=\"#111111\"/><circle cx=\"34.4\" cy=\"22.6\" r=\"1.9\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 36,
+        "width": 108,
+        "size": 34,
+        "text": "KA·1",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "taxi",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 38,
+        "width": 108,
+        "size": 30,
+        "text": "TAXI",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#8C2F39"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 83,
+        "width": 298,
+        "size": 32,
+        "text": "3057 TX",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 122.6,
+        "width": 298,
+        "size": 7,
+        "text": "EVERYTHING HERE IS FINE",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#8C2F39"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 326.8,
+        "height": 156.8,
+        "radius": 6.4,
+        "stroke": "#111111",
+        "strokeWidth": 2.6
+      }
+    ]
+  }
+}

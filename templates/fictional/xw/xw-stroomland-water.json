@@ -1,0 +1,183 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-stroomland-water",
+  "names": {
+    "en": "Republic of Stroomland · National Water Authority",
+    "zh": "斯特罗姆兰共和国 · 水利总署"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "WIT NNN LL",
+    "sample": "WIT 164 KW",
+    "hint": {
+      "en": "City code (WIT Witteduun …), 3 digits, 2 letters",
+      "zh": "城市代码（WIT 维特丁等），3 位数字，2 位字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An imagined series for the dike service: in flood season the National Water Authority may give orders over the heads of the ministries, and the roads it closes stay closed even to the minister-president. The plate is a cross-section of the country, sea on the left, brick dike, polder and pumping mill below sea level on the right, with a tide gauge and its red alarm mark. The serial keeps the Union's order. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#17685D"
+            },
+            {
+              "offset": 1.0,
+              "color": "#1F7A6D"
+            }
+          ]
+        }
+      },
+      {
+        "id": "section",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 82,
+        "width": 440,
+        "height": 68,
+        "viewBox": [
+          0,
+          0,
+          440,
+          68
+        ],
+        "markup": "<path d=\"M0 18Q10 11.2 20 18Q30 24.8 40 18Q50 11.2 60 18Q70 24.8 80 18Q90 11.2 100 18Q110 24.8 120 18Q130 11.2 140 18Q150 24.8 160 18Q170 11.2 180 18Q190 24.8 200 18Q210 11.2 220 18V68H0Z\" fill=\"#2F6FB0\"/><path d=\"M0 30Q10 24 20 30Q30 36 40 30Q50 24 60 30Q70 36 80 30Q90 24 100 30Q110 36 120 30Q130 24 140 30Q150 36 160 30Q170 24 180 30Q190 36 200 30\" fill=\"none\" stroke=\"#7FB0DC\" stroke-width=\"1.600\"/><rect x=\"270\" y=\"54\" width=\"170\" height=\"14\" fill=\"#7FB45B\"/><path d=\"M270 62H440\" stroke=\"#2F6FB0\" stroke-width=\"2.500\"/><path d=\"M168 68L214 6H244L306 68Z\" fill=\"#B5452C\"/><path d=\"M199 26H264M184 46H284M214 6V26M229 6V26M244 6V26M206 26V46M221 26V46M236 26V46M251 26V46M192 46V68M207 46V68M222 46V68M237 46V68M252 46V68M267 46V68\" stroke=\"#E9B9A8\" stroke-width=\"1.1\"/>"
+      },
+      {
+        "id": "mill",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 384,
+        "y": 52,
+        "width": 46,
+        "height": 86,
+        "viewBox": [
+          0,
+          0,
+          46,
+          86
+        ],
+        "markup": "<path d=\"M15 40H31L35 84H11Z\" fill=\"#FFFFFF\"/><path d=\"M14 40L23 28L32 40Z\" fill=\"#E3B23C\"/><rect x=\"20\" y=\"70\" width=\"6\" height=\"14\" fill=\"#17685D\"/><g stroke=\"#E3B23C\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M23 38L4 16M23 38L45 19M23 38L42 60M23 38L1 57\"/></g><path d=\"M20 35L4 16L1 19L17 38M26 35L45 19L42 16L23 32M26 41L42 60L45 57L29 38M20 41L1 57L4 60L23 44\" fill=\"#FFFFFF\" fill-opacity=\"0.75\"/>"
+      },
+      {
+        "id": "gauge-ground",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 10,
+        "width": 22,
+        "height": 106,
+        "fill": "#0F4F47",
+        "radius": 2
+      },
+      {
+        "id": "gauge",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 12,
+        "width": 14,
+        "height": 102,
+        "viewBox": [
+          0,
+          0,
+          14,
+          102
+        ],
+        "markup": "<path d=\"M0 6H12\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M5 10.6H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 15.2H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 19.8H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 24.4H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M0 29H12\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M5 33.6H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 38.2H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 42.8H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 47.4H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M0 52H12\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M5 56.6H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 61.2H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 65.8H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 70.4H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M0 75H12\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M5 79.6H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 84.2H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 88.8H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M5 93.4H12\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><path d=\"M0 98H12\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M0 29H14\" stroke=\"#FF5A3C\" stroke-width=\"3.4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 28,
+        "width": 336,
+        "size": 54,
+        "text": "WIT 164 KW",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 12,
+        "width": 336,
+        "size": 9,
+        "text": "NATIONAL WATER AUTHORITY · STROOMLAND",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3D27A",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 133,
+        "width": 154,
+        "size": 8,
+        "text": "THE WATER FALLS, THE PEOPLE STAND",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 144,
+        "radius": 7,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

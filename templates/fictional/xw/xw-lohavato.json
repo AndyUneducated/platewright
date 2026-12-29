@@ -1,0 +1,239 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-lohavato",
+  "names": {
+    "en": "Kingdom of Lohavato",
+    "zh": "洛哈瓦托王国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL N NNNNN",
+    "sample": "LO 3 40718",
+    "hint": {
+      "en": "City, district, then 5 digits",
+      "zh": "城市、区县，后接 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "LL",
+        "sample": "LO",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "district",
+        "pattern": "N",
+        "sample": "3",
+        "label": {
+          "en": "District",
+          "zh": "区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "40718",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "A plate laid out like a shrine: the white wheel of the law rises from the lotus on the axis, with the city code on one side and the district on the other and the number as the step below. Saffron is the monks' robe, the crimson frame the royal house, and the row along the foot stands for the thousands of butter lamps lit in Lohavato at the Festival of the Wheel. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 190,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "fill": "#8E1B1B"
+      },
+      {
+        "id": "robe",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 9,
+        "y": 9,
+        "width": 282,
+        "height": 172,
+        "radius": 6,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFC23A"
+            },
+            {
+              "offset": 1,
+              "color": "#F09A00"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 12.5,
+        "y": 12.5,
+        "width": 275.0,
+        "height": 165.0,
+        "radius": 4,
+        "stroke": "#8E1B1B",
+        "strokeWidth": 1
+      },
+      {
+        "id": "escarpment",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          300,
+          190
+        ],
+        "markup": "<path d=\"M13.5 104 V84 L30 78 L44 80 L58 64 L74 62 L86 48 L98 46 L108 40 H192 L202 46 L214 48 L226 62 L242 64 L256 80 L270 78 L286.5 84 V104 Z\" fill=\"#DB8200\" fill-opacity=\"0.45\"/>"
+      },
+      {
+        "id": "halo",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          300,
+          190
+        ],
+        "markup": "<circle cx=\"150\" cy=\"50\" r=\"34\" fill=\"#8E1B1B\"/><circle cx=\"150\" cy=\"50\" r=\"36.5\" fill=\"none\" stroke=\"#8E1B1B\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "wheel",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "xw-lohavato-wheel",
+        "visible": true,
+        "x": 122,
+        "y": 22,
+        "width": 56,
+        "height": 56
+      },
+      {
+        "id": "lotus",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          300,
+          190
+        ],
+        "markup": "<path d=\"M0 0 C-10 -7 -10 -20 0 -30 C10 -20 10 -7 0 0 Z\" fill=\"#FFFFFF\" transform=\"translate(150 99) rotate(-66) scale(0.86)\" stroke=\"#8E1B1B\" stroke-width=\"1.4\"/><path d=\"M0 0 C-10 -7 -10 -20 0 -30 C10 -20 10 -7 0 0 Z\" fill=\"#FFFFFF\" transform=\"translate(150 99) rotate(66) scale(0.86)\" stroke=\"#8E1B1B\" stroke-width=\"1.4\"/><path d=\"M0 0 C-10 -7 -10 -20 0 -30 C10 -20 10 -7 0 0 Z\" fill=\"#FFFFFF\" transform=\"translate(150 99) rotate(-34) scale(0.96)\" stroke=\"#8E1B1B\" stroke-width=\"1.4\"/><path d=\"M0 0 C-10 -7 -10 -20 0 -30 C10 -20 10 -7 0 0 Z\" fill=\"#FFFFFF\" transform=\"translate(150 99) rotate(34) scale(0.96)\" stroke=\"#8E1B1B\" stroke-width=\"1.4\"/><path d=\"M0 0 C-10 -7 -10 -20 0 -30 C10 -20 10 -7 0 0 Z\" fill=\"#FFFFFF\" transform=\"translate(150 99) rotate(0) scale(1)\" stroke=\"#8E1B1B\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 40,
+        "width": 82,
+        "size": 36,
+        "text": "LO",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1010",
+        "letterSpacing": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 194,
+        "y": 40,
+        "width": 82,
+        "size": 36,
+        "text": "3",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1010",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 107,
+        "width": 252,
+        "size": 42,
+        "text": "40718",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1010",
+        "letterSpacing": 12
+      },
+      {
+        "id": "butter-lamps",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          300,
+          190
+        ],
+        "markup": "<path d=\"M21.4 169 H30.6 L28.4 174 H23.6 Z\" fill=\"#8E1B1B\"/><path d=\"M26 158.5 C29.6 163 28.6 168 26 168 C23.4 168 22.4 163 26 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M36.9 169 H46.1 L43.9 174 H39.1 Z\" fill=\"#8E1B1B\"/><path d=\"M41.5 158.5 C45.1 163 44.1 168 41.5 168 C38.9 168 37.9 163 41.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M52.4 169 H61.6 L59.4 174 H54.6 Z\" fill=\"#8E1B1B\"/><path d=\"M57 158.5 C60.6 163 59.6 168 57 168 C54.4 168 53.4 163 57 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M67.9 169 H77.1 L74.9 174 H70.1 Z\" fill=\"#8E1B1B\"/><path d=\"M72.5 158.5 C76.1 163 75.1 168 72.5 168 C69.9 168 68.9 163 72.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M83.4 169 H92.6 L90.4 174 H85.6 Z\" fill=\"#8E1B1B\"/><path d=\"M88 158.5 C91.6 163 90.6 168 88 168 C85.4 168 84.4 163 88 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M98.9 169 H108.1 L105.9 174 H101.1 Z\" fill=\"#8E1B1B\"/><path d=\"M103.5 158.5 C107.1 163 106.1 168 103.5 168 C100.9 168 99.9 163 103.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M114.4 169 H123.6 L121.4 174 H116.6 Z\" fill=\"#8E1B1B\"/><path d=\"M119 158.5 C122.6 163 121.6 168 119 168 C116.4 168 115.4 163 119 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M129.9 169 H139.1 L136.9 174 H132.1 Z\" fill=\"#8E1B1B\"/><path d=\"M134.5 158.5 C138.1 163 137.1 168 134.5 168 C131.9 168 130.9 163 134.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M145.4 169 H154.6 L152.4 174 H147.6 Z\" fill=\"#8E1B1B\"/><path d=\"M150 158.5 C153.6 163 152.6 168 150 168 C147.4 168 146.4 163 150 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M160.9 169 H170.1 L167.9 174 H163.1 Z\" fill=\"#8E1B1B\"/><path d=\"M165.5 158.5 C169.1 163 168.1 168 165.5 168 C162.9 168 161.9 163 165.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M176.4 169 H185.6 L183.4 174 H178.6 Z\" fill=\"#8E1B1B\"/><path d=\"M181 158.5 C184.6 163 183.6 168 181 168 C178.4 168 177.4 163 181 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M191.9 169 H201.1 L198.9 174 H194.1 Z\" fill=\"#8E1B1B\"/><path d=\"M196.5 158.5 C200.1 163 199.1 168 196.5 168 C193.9 168 192.9 163 196.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M207.4 169 H216.6 L214.4 174 H209.6 Z\" fill=\"#8E1B1B\"/><path d=\"M212 158.5 C215.6 163 214.6 168 212 168 C209.4 168 208.4 163 212 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M222.9 169 H232.1 L229.9 174 H225.1 Z\" fill=\"#8E1B1B\"/><path d=\"M227.5 158.5 C231.1 163 230.1 168 227.5 168 C224.9 168 223.9 163 227.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M238.4 169 H247.6 L245.4 174 H240.6 Z\" fill=\"#8E1B1B\"/><path d=\"M243 158.5 C246.6 163 245.6 168 243 168 C240.4 168 239.4 163 243 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M253.9 169 H263.1 L260.9 174 H256.1 Z\" fill=\"#8E1B1B\"/><path d=\"M258.5 158.5 C262.1 163 261.1 168 258.5 168 C255.9 168 254.9 163 258.5 158.5 Z\" fill=\"#FFFFFF\"/><path d=\"M269.4 169 H278.6 L276.4 174 H271.6 Z\" fill=\"#8E1B1B\"/><path d=\"M274 158.5 C277.6 163 276.6 168 274 168 C271.4 168 270.4 163 274 158.5 Z\" fill=\"#FFFFFF\"/>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-nusira-royal",
+  "names": {
+    "en": "Sultanate of Nusira · Royal household",
+    "zh": "努西拉苏丹国 · 王室"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "",
+    "sample": "البلاط السلطاني",
+    "hint": {
+      "en": "No number: the words mean the Sultan's court",
+      "zh": "不编号码，文字意为“苏丹宫廷”"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The royal household's cars carry no number at all, only the sultan's sign: a dhow cradled in the gold crescent, for the Kasiri merchants the house descends from. The six points of the flag hang along the top. Beside it stand the words for the Sultan's court in Arabic, where another car would have its number. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8A2447"
+            },
+            {
+              "offset": 1,
+              "color": "#5A122B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "six-houses",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          520,
+          120
+        ],
+        "markup": "<path d=\"M0 0 H520 V12 L476.7 31 L433.3 12 L390 31 L346.7 12 L303.3 31 L260 12 L216.7 31 L173.3 12 L130 31 L86.7 12 L43.3 31 L0 12 Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 112,
+        "radius": 7,
+        "stroke": "#E9B949",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "sultans-sign",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          520,
+          120
+        ],
+        "markup": "<g transform=\"translate(-6 -6) scale(1.12)\"><path d=\"M66 41 A37 37 0 1 0 128 41 A32 32 0 1 1 66 41 Z\" fill=\"#E9B949\"/><path d=\"M71 77 H126 C122 86 116 89 109 89 H84 C78 87 74 83 71 77 Z\" fill=\"#FFF3CE\"/><path d=\"M97 77 V42\" fill=\"none\" stroke=\"#FFF3CE\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M79 73 C94 66 108 54 115 38 C118 52 118 64 114 73 Z\" fill=\"#FFF3CE\"/><path d=\"M77 74 L117 36\" fill=\"none\" stroke=\"#FFF3CE\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 43,
+        "width": 300,
+        "size": 31,
+        "text": "البلاط السلطاني",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F8E4A6"
+            },
+            {
+              "offset": 1,
+              "color": "#D9A63A"
+            }
+          ]
+        },
+        "letterSpacing": 0
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 99,
+        "width": 300,
+        "size": 8,
+        "text": "THE SULTAN'S COURT",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4DDA0",
+        "letterSpacing": 2.4
+      }
+    ]
+  }
+}

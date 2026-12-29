@@ -1,0 +1,349 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-great-heng",
+  "names": {
+    "en": "Great Heng Dynasty",
+    "zh": "大衡王朝"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LN LNNNN",
+    "sample": "承1 甲4829",
+    "letters": "承稷衡鹿甲乙丙丁戊己庚辛壬癸",
+    "hint": {
+      "en": "Prefecture character, district digit, then a Heavenly Stem + 4 digits",
+      "zh": "府名一字 + 区县数字 + 天干 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefecture",
+        "pattern": "L",
+        "sample": "承",
+        "label": {
+          "en": "Prefecture",
+          "zh": "府"
+        },
+        "letters": "承稷衡鹿"
+      },
+      {
+        "layer": "district",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "District",
+          "zh": "区县"
+        },
+        "digits": "1234"
+      },
+      {
+        "layer": "stem",
+        "pattern": "L",
+        "sample": "甲",
+        "label": {
+          "en": "Heavenly Stem",
+          "zh": "天干"
+        },
+        "letters": "甲乙丙丁戊己庚辛壬癸"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4829",
+        "label": {
+          "en": "Number",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The plate is a hand scroll, as a dynasty ruled by examined scholars would have it: azure brocade mounts and rollers at the ends, rice paper between, the Heng plain and its hills in thin wash and a stand of bamboo at the edge. The characters are in the azurite of heaven, the vermilion seal reads \"Great Heng\", and the gold balance between prefecture and serial is the heng of the dynasty's name. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 140,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 140,
+        "fill": "#F6F0DF"
+      },
+      {
+        "id": "wash",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 34,
+        "y": 0,
+        "width": 452,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          452,
+          140
+        ],
+        "markup": "<path d=\"M0 118 C60 112 130 124 200 117 C280 110 350 122 452 113 V140 H0 Z\" fill=\"#DCE5DC\"/><g transform=\"translate(150 58) scale(1.15)\"><path d=\"M0 60 C16 30 26 26 36 40 C44 20 54 8 64 30 C74 44 84 30 96 24 C110 18 118 44 132 48 C150 52 160 34 176 40 C196 48 210 52 230 60 Z\" fill=\"#DDE3DD\"/><path d=\"M20 66 C40 46 56 44 74 54 C92 42 108 40 126 56 C150 48 170 52 200 66 Z\" fill=\"#CBD6D2\"/></g><path d=\"M20 124 q30.0 -3 60 0\" fill=\"none\" stroke=\"#B9C9C4\" stroke-width=\"1\"/><path d=\"M96 128 q40.0 -3 80 0\" fill=\"none\" stroke=\"#B9C9C4\" stroke-width=\"1\"/><path d=\"M200 123 q35.0 -3 70 0\" fill=\"none\" stroke=\"#B9C9C4\" stroke-width=\"1\"/><path d=\"M290 127 q45.0 -3 90 0\" fill=\"none\" stroke=\"#B9C9C4\" stroke-width=\"1\"/><path d=\"M330 119 q30.0 -3 60 0\" fill=\"none\" stroke=\"#B9C9C4\" stroke-width=\"1\"/><path d=\"M150 134 q35.0 -3 70 0\" fill=\"none\" stroke=\"#B9C9C4\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "bamboo",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 34,
+        "y": 0,
+        "width": 60,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          60,
+          140
+        ],
+        "markup": "<g transform=\"translate(9 128) rotate(3)\"><rect x=\"-1.1\" y=\"-21.7\" width=\"2.2\" height=\"21.4\" fill=\"#9DB8A2\"/><rect x=\"-1.1\" y=\"-44.1\" width=\"2.2\" height=\"21.4\" fill=\"#9DB8A2\"/><rect x=\"-1.1\" y=\"-66.5\" width=\"2.2\" height=\"21.4\" fill=\"#9DB8A2\"/><rect x=\"-1.1\" y=\"-88.9\" width=\"2.2\" height=\"21.4\" fill=\"#9DB8A2\"/><rect x=\"-1.1\" y=\"-111.3\" width=\"2.2\" height=\"21.4\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -61.6) rotate(-35)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -61.6) rotate(215)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -84) rotate(-20)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -84) rotate(200)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -106.4) rotate(-60)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -106.4) rotate(240)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -106.4) rotate(-10)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/><path transform=\"translate(0 -44.8) rotate(20)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#9DB8A2\"/></g><g transform=\"translate(21 128) rotate(-4)\"><rect x=\"-1.1\" y=\"-16.1\" width=\"2.2\" height=\"15.8\" fill=\"#B7CBB8\"/><rect x=\"-1.1\" y=\"-32.9\" width=\"2.2\" height=\"15.8\" fill=\"#B7CBB8\"/><rect x=\"-1.1\" y=\"-49.7\" width=\"2.2\" height=\"15.8\" fill=\"#B7CBB8\"/><rect x=\"-1.1\" y=\"-66.5\" width=\"2.2\" height=\"15.8\" fill=\"#B7CBB8\"/><rect x=\"-1.1\" y=\"-83.3\" width=\"2.2\" height=\"15.8\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -46.2) rotate(-35)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -46.2) rotate(215)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -63) rotate(-20)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -63) rotate(200)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -79.8) rotate(-60)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -79.8) rotate(240)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -79.8) rotate(-10)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/><path transform=\"translate(0 -33.6) rotate(20)\" d=\"M0 0 Q6.5 -2.4 13 0 Q6.5 2.4 0 0 Z\" fill=\"#B7CBB8\"/></g>"
+      },
+      {
+        "id": "brocade-left",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 0,
+        "width": 22,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          22,
+          140
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"22\" height=\"140\" fill=\"#1D4F7A\"/><path d=\"M11 2 L18 9 L11 16 L4 9 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"9\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 19.5 L18 26.5 L11 33.5 L4 26.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"26.5\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 37 L18 44 L11 51 L4 44 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"44\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 54.5 L18 61.5 L11 68.5 L4 61.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"61.5\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 72 L18 79 L11 86 L4 79 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"79\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 89.5 L18 96.5 L11 103.5 L4 96.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"96.5\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 107 L18 114 L11 121 L4 114 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"114\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 124.5 L18 131.5 L11 138.5 L4 131.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"131.5\" r=\"2\" fill=\"#E3A82B\"/><rect x=\"20.4\" y=\"0\" width=\"1.6\" height=\"140\" fill=\"#C8402F\"/>"
+      },
+      {
+        "id": "roller-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 140,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#3E2114"
+            },
+            {
+              "offset": 0.45,
+              "color": "#8A5632"
+            },
+            {
+              "offset": 1,
+              "color": "#3E2114"
+            }
+          ]
+        }
+      },
+      {
+        "id": "brocade-right",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 486,
+        "y": 0,
+        "width": 22,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          22,
+          140
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"22\" height=\"140\" fill=\"#1D4F7A\"/><path d=\"M11 2 L18 9 L11 16 L4 9 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"9\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 19.5 L18 26.5 L11 33.5 L4 26.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"26.5\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 37 L18 44 L11 51 L4 44 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"44\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 54.5 L18 61.5 L11 68.5 L4 61.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"61.5\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 72 L18 79 L11 86 L4 79 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"79\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 89.5 L18 96.5 L11 103.5 L4 96.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"96.5\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 107 L18 114 L11 121 L4 114 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"114\" r=\"2\" fill=\"#E3A82B\"/><path d=\"M11 124.5 L18 131.5 L11 138.5 L4 131.5 Z\" fill=\"none\" stroke=\"#E3A82B\" stroke-width=\"1\"/><circle cx=\"11\" cy=\"131.5\" r=\"2\" fill=\"#E3A82B\"/><rect x=\"0\" y=\"0\" width=\"1.6\" height=\"140\" fill=\"#C8402F\"/>"
+      },
+      {
+        "id": "roller-right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 508,
+        "y": 0,
+        "width": 12,
+        "height": 140,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#3E2114"
+            },
+            {
+              "offset": 0.45,
+              "color": "#8A5632"
+            },
+            {
+              "offset": 1,
+              "color": "#3E2114"
+            }
+          ]
+        }
+      },
+      {
+        "id": "prefecture",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 35,
+        "width": 74,
+        "size": 70,
+        "text": "承",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1D4F7A"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 134,
+        "y": 35,
+        "width": 34,
+        "size": 70,
+        "text": "1",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1D4F7A"
+      },
+      {
+        "id": "balance",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 172,
+        "y": 43,
+        "width": 48,
+        "height": 54,
+        "viewBox": [
+          -1,
+          -1,
+          46,
+          51.75
+        ],
+        "markup": "<path d=\"M4 12 H40\" fill=\"none\" stroke=\"#C98A12\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><rect x=\"20.7\" y=\"4\" width=\"2.6\" height=\"40\" fill=\"#C98A12\"/><circle cx=\"22\" cy=\"5\" r=\"3.2\" fill=\"#C98A12\"/><path d=\"M14 46 H30 L26 42 H18 Z\" fill=\"#C98A12\"/><path d=\"M6 12 L1 27 M6 12 L11 27\" fill=\"none\" stroke=\"#C98A12\" stroke-width=\"0.9\"/><path d=\"M-0.40000000000000036 27 H12.4 Q6 36 -0.40000000000000036 27 Z\" fill=\"#C98A12\"/><path d=\"M38 12 L33 27 M38 12 L43 27\" fill=\"none\" stroke=\"#C98A12\" stroke-width=\"0.9\"/><path d=\"M31.6 27 H44.4 Q38 36 31.6 27 Z\" fill=\"#C98A12\"/>"
+      },
+      {
+        "id": "stem",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 226,
+        "y": 35,
+        "width": 64,
+        "size": 70,
+        "text": "甲",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1D4F7A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 292,
+        "y": 35,
+        "width": 144,
+        "size": 70,
+        "text": "4829",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#1D4F7A"
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 444,
+        "y": 46,
+        "width": 34,
+        "height": 48,
+        "radius": 3,
+        "fill": "#C8402F"
+      },
+      {
+        "id": "seal-line",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 446,
+        "y": 48,
+        "width": 30,
+        "height": 44,
+        "radius": 2,
+        "stroke": "#F6F0DF",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "seal-da",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 448,
+        "y": 51,
+        "width": 26,
+        "size": 18,
+        "text": "大",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F6F0DF"
+      },
+      {
+        "id": "seal-heng",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 448,
+        "y": 72,
+        "width": 26,
+        "size": 18,
+        "text": "衡",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F6F0DF"
+      }
+    ]
+  }
+}

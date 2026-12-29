@@ -2,7 +2,8 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { BLANK_COUNTRIES, type Category, type LocalText, type Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Category, type LocalText, type Template } from "../../src/model/types";
+import { moreSubdivisions } from "../../src/templates/subdivisions";
 import { TEMPLATES_DIR } from "./node";
 
 export const CONTINENTS = ["africa", "asia", "europe", "north-america", "oceania", "south-america"] as const;
@@ -36,10 +37,16 @@ export function readPlan(): Plan {
 
 /** Folder a template belongs in, relative to templates/. */
 export function folderFor(country: string, plan: Plan): string | null {
-  if (country === "XF") return "fictional/xf";
+  if (FICTIONAL_COUNTRIES.includes(country)) return `fictional/${country.toLowerCase()}`;
   if (BLANK_COUNTRIES.includes(country)) return `blank/${country.toLowerCase()}`;
   const entry = plan.countries.find((c) => c.code === country);
   return entry?.continent ? `${entry.continent}/${country.toLowerCase()}` : null;
+}
+
+/** The subdivisions a template of this country may name, or undefined when the plan does not list them. */
+export function subdivisionsOf(country: string, plan: Plan): { code: string; names: LocalText }[] | undefined {
+  if (!FICTIONAL_COUNTRIES.includes(country)) return plan.countries.find((c) => c.code === country)?.subdivisions;
+  return Object.entries(moreSubdivisions).flatMap(([code, names]) => (code.startsWith(`${country}-`) ? { code, names } : []));
 }
 
 export interface CountryCoverage {

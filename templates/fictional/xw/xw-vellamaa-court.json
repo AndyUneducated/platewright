@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-vellamaa-court",
+  "names": {
+    "en": "Kingdom of Vellamaa · Royal household",
+    "zh": "韦拉马王国 · 王室"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN",
+    "sample": "03",
+    "hint": {
+      "en": "The crown and 2 digits",
+      "zh": "王冠加 2 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An imagined plate for the cars of Queen Helvi II's household; the atlas names no such series. The state keeps the crown for itself alone, so the crown stands in the place of a city code, with a low number after it. The white edge is the hoist of the national flag, the ice meeting the fjord. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 130,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#255C9E"
+            },
+            {
+              "offset": 1.0,
+              "color": "#163E70"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fjord",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          360,
+          130
+        ],
+        "markup": "<path d=\"M0 130V0H62C44 18 46 32 60 48C74 64 74 76 58 92C46 106 48 118 58 130Z\" fill=\"#FFFFFF\"/><path d=\"M0 130V96L16 82L26 90L42 72L58 92C50 102 47 112 52 122L56 130Z\" fill=\"#D5E4F0\"/><path d=\"M200 130L246 98L262 108L292 84L318 106L334 96L360 112V130Z\" fill=\"#1A4A84\"/>"
+      },
+      {
+        "id": "crown",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 88,
+        "y": 24,
+        "width": 96,
+        "height": 79,
+        "asset": "xw-vellamaa-crown"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 38,
+        "width": 136,
+        "size": 56,
+        "text": "03",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E8C872",
+        "letterSpacing": 4
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 198,
+        "y": 17,
+        "width": 140,
+        "size": 8.5,
+        "text": "HELMILINN",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 111,
+        "width": 256,
+        "size": 8,
+        "text": "VELLAMAAN KUNINRIIK",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E8C872",
+        "letterSpacing": 4
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 352,
+        "height": 122,
+        "radius": 8,
+        "stroke": "#E8C872",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "border-inner",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 7.4,
+        "y": 7.4,
+        "width": 345.2,
+        "height": 115.2,
+        "radius": 6,
+        "stroke": "#E8C872",
+        "strokeWidth": 0.7
+      }
+    ]
+  }
+}

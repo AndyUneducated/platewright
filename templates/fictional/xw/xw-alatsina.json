@@ -1,0 +1,191 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-alatsina",
+  "names": {
+    "en": "Alatsina Indigenous Confederacy",
+    "zh": "阿拉齐纳原住民邦联"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLN NNNNN",
+    "sample": "AL1 48213",
+    "hint": {
+      "en": "Town code + district + 5 digits",
+      "zh": "城镇代码 + 区乡号 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "town",
+        "pattern": "LLN",
+        "sample": "AL1",
+        "letters": "AFIMLT",
+        "digits": "12345",
+        "label": {
+          "en": "Town and district",
+          "zh": "城镇与区乡"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48213"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Evening on the southern grassland: baobabs and a herd stand dark against ochre, over the brown earth of the flag. The great sun is the council itself, the white fire at the middle and nine white dots round it, one for each clan that sits there, so the plate names no clan above the others; each clan's own totem belongs on its own plates. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 160,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F3D08A"
+            },
+            {
+              "offset": 0.55,
+              "color": "#E3A544"
+            },
+            {
+              "offset": 1,
+              "color": "#C98A2B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sun",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "markup": "<circle cx=\"66\" cy=\"68\" r=\"53\" fill=\"#B9572A\" /><circle cx=\"66\" cy=\"68\" r=\"53\" fill=\"none\" stroke=\"#5A3B1E\" stroke-width=\"2\"/><circle cx=\"66\" cy=\"27\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"92.35\" cy=\"36.59\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"106.38\" cy=\"60.88\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"101.51\" cy=\"88.5\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"80.02\" cy=\"106.53\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"51.98\" cy=\"106.53\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"30.49\" cy=\"88.5\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"25.62\" cy=\"60.88\" r=\"5.2\" fill=\"#FFFFFF\" /><circle cx=\"39.65\" cy=\"36.59\" r=\"5.2\" fill=\"#FFFFFF\" /><g transform=\"translate(66 68)\"><path d=\"M0 -26C4 -16 16 -9 16 6C16 18 8 25 0 25S-16 18 -16 6C-16 -1 -12 -6 -9 -12C-8 -7 -6 -5 -4 -4C-6 -13 -4 -20 0 -26Z\" fill=\"#FFFFFF\" /><path d=\"M0 -4C3 2 8 5 8 12C8 18 4 21 0 21S-8 18 -8 12C-8 7 -3 3 0 -4Z\" fill=\"#E08A2B\" /></g>"
+      },
+      {
+        "id": "grassland",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "markup": "<path d=\"M0 160V132C60 124 120 136 180 130S290 124 340 131V160Z\" fill=\"#3F6B35\" /><path d=\"M0 160V140C70 134 130 144 200 138S300 134 340 139V160Z\" fill=\"#5A3B1E\" /><g transform=\"translate(146 84) scale(0.4 0.4)\"><path d=\"M34 130C40 112 38 92 37 74C36 62 30 54 18 48L20 45C30 48 36 50 40 56C40 44 36 34 26 26L29 24C38 30 44 38 47 48C48 36 47 24 44 14L48 13C52 24 53 36 53 48C56 38 62 30 71 24L74 26C64 34 60 44 60 56C64 50 70 48 80 45L82 48C70 54 64 62 63 74C62 92 60 112 66 130Z\" fill=\"#5A3B1E\" /><ellipse cx=\"16\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#5A3B1E\"/><ellipse cx=\"27\" cy=\"24\" rx=\"16\" ry=\"7.5\" fill=\"#5A3B1E\"/><ellipse cx=\"47\" cy=\"12\" rx=\"18\" ry=\"8\" fill=\"#5A3B1E\"/><ellipse cx=\"73\" cy=\"23\" rx=\"16\" ry=\"7.5\" fill=\"#5A3B1E\"/><ellipse cx=\"84\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#5A3B1E\"/></g><g transform=\"translate(186 97) scale(0.29 0.29)\"><path d=\"M34 130C40 112 38 92 37 74C36 62 30 54 18 48L20 45C30 48 36 50 40 56C40 44 36 34 26 26L29 24C38 30 44 38 47 48C48 36 47 24 44 14L48 13C52 24 53 36 53 48C56 38 62 30 71 24L74 26C64 34 60 44 60 56C64 50 70 48 80 45L82 48C70 54 64 62 63 74C62 92 60 112 66 130Z\" fill=\"#5A3B1E\" /><ellipse cx=\"16\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#5A3B1E\"/><ellipse cx=\"27\" cy=\"24\" rx=\"16\" ry=\"7.5\" fill=\"#5A3B1E\"/><ellipse cx=\"47\" cy=\"12\" rx=\"18\" ry=\"8\" fill=\"#5A3B1E\"/><ellipse cx=\"73\" cy=\"23\" rx=\"16\" ry=\"7.5\" fill=\"#5A3B1E\"/><ellipse cx=\"84\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#5A3B1E\"/></g><g transform=\"translate(293 84) scale(0.4 0.4)\"><path d=\"M34 130C40 112 38 92 37 74C36 62 30 54 18 48L20 45C30 48 36 50 40 56C40 44 36 34 26 26L29 24C38 30 44 38 47 48C48 36 47 24 44 14L48 13C52 24 53 36 53 48C56 38 62 30 71 24L74 26C64 34 60 44 60 56C64 50 70 48 80 45L82 48C70 54 64 62 63 74C62 92 60 112 66 130Z\" fill=\"#5A3B1E\" /><ellipse cx=\"16\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#5A3B1E\"/><ellipse cx=\"27\" cy=\"24\" rx=\"16\" ry=\"7.5\" fill=\"#5A3B1E\"/><ellipse cx=\"47\" cy=\"12\" rx=\"18\" ry=\"8\" fill=\"#5A3B1E\"/><ellipse cx=\"73\" cy=\"23\" rx=\"16\" ry=\"7.5\" fill=\"#5A3B1E\"/><ellipse cx=\"84\" cy=\"44\" rx=\"15\" ry=\"7\" fill=\"#5A3B1E\"/></g><g transform=\"translate(216 115) scale(0.62 0.62)\"><path d=\"M0 10C1 5 6 4 9 4C10 0 14 0 15 4C22 4 27 4 31 5L34 1L35 4C39 4 41 7 41 10L37 11C35 13 34 14 33 15L32 25H30L29 17H11L10 25H8L7 16L4 14L3 21L1 20Z\" fill=\"#5A3B1E\" /></g><g transform=\"translate(243 119) scale(0.5 0.5)\"><path d=\"M0 10C1 5 6 4 9 4C10 0 14 0 15 4C22 4 27 4 31 5L34 1L35 4C39 4 41 7 41 10L37 11C35 13 34 14 33 15L32 25H30L29 17H11L10 25H8L7 16L4 14L3 21L1 20Z\" fill=\"#5A3B1E\" /></g><g transform=\"translate(290 118) scale(-0.52 0.52)\"><path d=\"M0 10C1 5 6 4 9 4C10 0 14 0 15 4C22 4 27 4 31 5L34 1L35 4C39 4 41 7 41 10L37 11C35 13 34 14 33 15L32 25H30L29 17H11L10 25H8L7 16L4 14L3 21L1 20Z\" fill=\"#5A3B1E\" /></g>"
+      },
+      {
+        "id": "town",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 31,
+        "width": 68,
+        "size": 42,
+        "text": "AL1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A2E15",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 31,
+        "width": 114,
+        "size": 42,
+        "text": "48213",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A2E15",
+        "letterSpacing": 0
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 13,
+        "width": 198,
+        "size": 8.5,
+        "text": "ALATSINA INDIGENOUS CONFEDERACY",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A2E15",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 146.5,
+        "width": 260,
+        "size": 7.5,
+        "text": "WE BELONG TO THE LAND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3D08A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 154,
+        "radius": 10,
+        "stroke": "#5A3B1E",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

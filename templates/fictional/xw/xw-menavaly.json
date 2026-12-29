@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-menavaly",
+  "names": {
+    "en": "Salvation Republic of Menavaly",
+    "zh": "梅纳瓦利国家拯救共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "MN NNNNN",
+    "sample": "M1 48213",
+    "hint": {
+      "en": "Military district + 5 digits",
+      "zh": "军区号 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "MN",
+        "sample": "M1",
+        "digits": "12",
+        "label": {
+          "en": "Military district",
+          "zh": "军区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48213"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Even a family car carries a military district here, because the military police register vehicles: M1 is the capital's. The plate is an army lorry's side, olive with the white band of 'order and peace' and the soldiers' star from the flag, and along the foot the red earth cliffs that gave Menavaly, 'red coast', its name. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 130,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "fill": "#4B5320"
+      },
+      {
+        "id": "camouflage",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<path d=\"M0 0H70C60 14 30 10 24 22C16 34 6 28 0 34Z\" fill=\"#3C4319\" /><path d=\"M190 0H300C290 16 262 8 246 18C230 26 204 18 190 0Z\" fill=\"#3C4319\" /><path d=\"M360 0H420V26C402 30 396 14 378 14C366 14 360 8 360 0Z\" fill=\"#3C4319\" />"
+      },
+      {
+        "id": "cliffs",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<path d=\"M0 130V108L26 106L34 112L58 104L92 103L100 110L132 107L150 101L188 103L196 110L230 106L262 100L300 103L310 110L342 105L380 101L420 104V130Z\" fill=\"#A8432B\" /><path d=\"M0 130V119L40 116L70 121L110 114L160 119L205 115L250 120L300 113L352 119L420 114V130Z\" fill=\"#C65B38\" /><path d=\"M16 109V116\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M44 109V117\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M66 109V113\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M84 109V118\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M118 109V113\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M142 109V116\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M172 109V112\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M214 109V115\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M246 109V111\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M278 109V115\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M292 109V112\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M326 109V115\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M366 109V112\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M396 109V114\" fill=\"none\" stroke=\"#7E2E1D\" stroke-width=\"1.1\"/><path d=\"M0 127H420\" fill=\"none\" stroke=\"#2F7A8C\" stroke-width=\"6\"/>"
+      },
+      {
+        "id": "band",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 24,
+        "width": 420,
+        "height": 72,
+        "fill": "#C9A24A"
+      },
+      {
+        "id": "band-white",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 27,
+        "width": 420,
+        "height": 66,
+        "fill": "#F6F4EA"
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<path d=\"M136 38L141.61 55.27L159.78 55.27L145.08 65.95L150.69 83.23L136 72.55L121.31 83.23L126.92 65.95L112.22 55.27L130.39 55.27Z\" fill=\"#C8102E\" stroke=\"#C9A24A\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "district-block",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 27,
+        "width": 102,
+        "height": 66,
+        "fill": "#343A15"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 37,
+        "width": 82,
+        "size": 46,
+        "text": "M1",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F4EA",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 168,
+        "y": 34,
+        "width": 240,
+        "size": 52,
+        "text": "48213",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#343A15",
+        "letterSpacing": 5
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 10,
+        "width": 340,
+        "size": 7.5,
+        "text": "NATIONAL SALVATION COMMITTEE",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F4EA",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

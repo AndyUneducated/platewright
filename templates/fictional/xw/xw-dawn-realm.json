@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-dawn-realm",
+  "names": {
+    "en": "Most Holy Millennial Realm of the Dawn",
+    "zh": "最神圣的黎明千年国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\M3-NNNN",
+    "sample": "M3-4071",
+    "hint": {
+      "en": "Third sacred millennium, then 4 digits",
+      "zh": "圣历第三个千年，后接 4 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The plate runs from the night of the old world on the left to the last dawn on the right, which is the east: a white half sun with the eleven rays of the state pennant stands at that edge, built of twelve rings like the twelve concentric districts of the holy city Mazava. The number opens with the sacred calendar, M3 for the third millennium, and names no place, because the Realm has only one city. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 150,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#2B0818"
+            },
+            {
+              "offset": 0.36,
+              "color": "#8E1B3A"
+            },
+            {
+              "offset": 0.72,
+              "color": "#E0662A"
+            },
+            {
+              "offset": 1,
+              "color": "#F6C343"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rays",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "markup": "<polygon points=\"332.9,136.6 300.1,452.9 261.1,446.7 327.8,135.8\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"316,132.1 196.3,426.8 160.6,410 311.3,130\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"301,123.2 103.9,372.7 74.2,346.6 297.1,119.8\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"289.1,110.4 30.2,295 9,261.7 286.3,106\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"281.2,94.8 -18.9,199.8 -29.9,161.9 279.8,89.8\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"278.1,77.6 -39.5,94.8 -39.5,55.2 278.1,72.4\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"279.8,60.2 -29.9,-11.9 -18.9,-49.8 281.2,55.2\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"286.3,44 9,-111.7 30.2,-145 289.1,39.6\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"297.1,30.2 74.2,-196.6 103.9,-222.7 301,26.8\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"311.3,20 160.6,-260 196.3,-276.8 316,17.9\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/><polygon points=\"327.8,14.2 261.1,-296.7 300.1,-302.9 332.9,13.4\" fill=\"#FFE7A8\" fill-opacity=\"0.2\"/>"
+      },
+      {
+        "id": "sun-city",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "markup": "<circle cx=\"340\" cy=\"75\" r=\"58\" fill=\"#FFFFFF\"/><circle cx=\"340\" cy=\"75\" r=\"54.5\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"49.9\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"45.3\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"40.7\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"36.1\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"31.5\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"26.9\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"22.3\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"17.7\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"13.1\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"8.5\" fill=\"none\" stroke=\"#E0662A\" stroke-width=\"1.1\"/><circle cx=\"340\" cy=\"75\" r=\"5.4\" fill=\"#F6C343\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 332,
+        "height": 142,
+        "radius": 5,
+        "stroke": "#FBE3A6",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 16,
+        "width": 258,
+        "size": 8,
+        "text": "MOST HOLY MILLENNIAL REALM OF THE DAWN",
+        "font": "cinzel",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFF1CF",
+        "letterSpacing": 0.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 46,
+        "width": 258,
+        "size": 54,
+        "text": "M3-4071",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 121,
+        "width": 230,
+        "size": 10,
+        "text": "The dawn is coming",
+        "font": "source-serif-italic",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFE2A0",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

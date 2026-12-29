@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-varona",
+  "names": {
+    "en": "Merchant Republic of Varona",
+    "zh": "瓦罗纳商业共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLN LLLL NN",
+    "sample": "VA1 GOLD 88",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "City and district, then any wording bought at auction",
+      "zh": "城市与区县代码，后接竞拍所得的任意字样"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "LLN",
+        "sample": "VA1",
+        "label": {
+          "en": "City and district",
+          "zh": "城市与区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLLL NN",
+        "sample": "GOLD 88",
+        "label": {
+          "en": "Auctioned wording",
+          "zh": "竞拍字样"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The crimson banner of the merchant republic flies across the plate, its three gold-edged tongues for the three great merchant houses and the ship's wheel at the hoist. Everything after the city and district is sold at auction in any wording, so the word is the plate, set like a shop sign, and the takings go to the treasury. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 130,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FBF3DC"
+            },
+            {
+              "offset": 1,
+              "color": "#EBD9AE"
+            }
+          ]
+        }
+      },
+      {
+        "id": "banner",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<path d=\"M0 9 H346 L412 24 L352 44 L416 65 L352 86 L412 106 L346 121 H0 Z\" fill=\"#6E0F20\" transform=\"translate(3 4)\" fill-opacity=\"0.35\"/><path d=\"M0 9 H346 L412 24 L352 44 L416 65 L352 86 L412 106 L346 121 H0 Z\" fill=\"#9B1B30\"/><path d=\"M0 14 H345 L396 25 L338 44 L397 65 L338 86 L396 105 L345 116 H0\" fill=\"none\" stroke=\"#E9B949\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "ships-wheel",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<g transform=\"translate(56 65) rotate(0)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(45)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(90)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(135)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(180)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(225)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(270)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><g transform=\"translate(56 65) rotate(315)\"><path d=\"M-1.8 -10 L-1.4 -40 H1.4 L1.8 -10 Z\" fill=\"#E9B949\"/><path d=\"M-1.6 -38 C-4 -42 -3 -49 0 -51 C3 -49 4 -42 1.6 -38 Z\" fill=\"#E9B949\"/></g><circle cx=\"56\" cy=\"65\" r=\"31\" fill=\"none\" stroke=\"#E9B949\" stroke-width=\"8\"/><circle cx=\"56\" cy=\"65\" r=\"31\" fill=\"none\" stroke=\"#9B1B30\" stroke-width=\"1.4\"/><circle cx=\"56\" cy=\"65\" r=\"12\" fill=\"#E9B949\"/><circle cx=\"56\" cy=\"65\" r=\"5\" fill=\"#9B1B30\"/>"
+      },
+      {
+        "id": "code-box",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 116,
+        "y": 22,
+        "width": 48,
+        "height": 23,
+        "radius": 2,
+        "fill": "#E9B949"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 119,
+        "y": 26,
+        "width": 42,
+        "size": 15,
+        "text": "VA1",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1022",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 30,
+        "width": 152,
+        "size": 7,
+        "text": "MERCHANT REPUBLIC OF VARONA",
+        "font": "cinzel",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F6E3B0",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 53,
+        "width": 212,
+        "size": 46,
+        "text": "GOLD 88",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FBE9B4"
+            },
+            {
+              "offset": 0.55,
+              "color": "#E3B23C"
+            },
+            {
+              "offset": 1,
+              "color": "#F3D480"
+            }
+          ]
+        },
+        "letterSpacing": 2
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 105,
+        "width": 212,
+        "size": 6,
+        "text": "HONEST TRADE, FREE NAVIGATION",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6E3B0",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

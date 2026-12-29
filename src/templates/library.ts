@@ -3,7 +3,7 @@
 import { subdivisionNames, templateIndex } from "virtual:template-index";
 import { loadTwice } from "../load";
 import { moreSubdivisions } from "./subdivisions";
-import { BLANK_COUNTRIES, type LocalText, type Plate, type Template } from "../model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type LocalText, type Plate, type Template } from "../model/types";
 
 export type Group = "blank" | "asia" | "europe" | "north-america" | "south-america" | "africa" | "oceania" | "fictional" | "mine";
 
@@ -44,7 +44,8 @@ const PSEUDO_NAMES: Record<string, LocalText> = {
   XB: { en: "Standard sizes", zh: "标准尺寸" },
   XR: { en: "From real plates", zh: "取自真实车牌" },
   XV: { en: "From invented plates", zh: "取自虚构车牌" },
-  XF: { en: "Fictional", zh: "虚构" },
+  XF: { en: "Invented lands", zh: "虚构国度" },
+  XW: { en: "Homeworld (World Atlas)", zh: "Homeworld（世界地图）" },
 };
 
 const regions = new Map<string, Intl.DisplayNames>();
@@ -70,7 +71,7 @@ function haystack(t: TemplateMeta): string {
   if (text === undefined) {
     const place = t.subdivision ? subdivisionName(t.subdivision) : undefined;
     text = fold(
-      [t.id, t.names.en, t.names.zh, t.country, countryName(t.country, "en"), countryName(t.country, "zh"), t.subdivision, place?.en, place?.zh, t.category, BLANK_COUNTRIES.includes(t.country) && "blank 空白"].filter(Boolean).join(" "),
+      [t.id, t.names.en, t.names.zh, t.country, countryName(t.country, "en"), countryName(t.country, "zh"), t.subdivision, place?.en, place?.zh, t.category, BLANK_COUNTRIES.includes(t.country) && "blank 空白", FICTIONAL_COUNTRIES.includes(t.country) && "fictional 虚构"].filter(Boolean).join(" "),
     );
     haystacks.set(t, text);
   }
@@ -130,8 +131,9 @@ export interface PlaceEntry {
   search: string;
 }
 
-/** Blank collections have an order of their own, countries go by name. */
-const blankOrder = (code: string) => BLANK_COUNTRIES.indexOf(code);
+/** Groups that consist of collections instead of countries: no flags, and an order of their own instead of by name. */
+export const hasCollections = (group: Group | "all") => group === "blank" || group === "fictional";
+const collectionOrder = (code: string) => PSEUDO_COUNTRIES.indexOf(code);
 
 /**
  * The second and third menu for a place. `all` decides which entries there are, `found` (what
@@ -153,8 +155,8 @@ export function placeMenus(all: TemplateMeta[], found: TemplateMeta[], wanted: P
       .sort((a, b) => compare(a.name, b.name));
   };
   const countries = entries(inGroup, (t) => t.country, (code) => ({ en: countryName(code, "en"), zh: countryName(code, "zh") }));
-  if (group === "blank") countries.sort((a, b) => blankOrder(a.code) - blankOrder(b.code));
-  const menu = countries.length > 1 || (group !== "mine" && group !== "fictional") ? countries : [];
+  if (hasCollections(group)) countries.sort((a, b) => collectionOrder(a.code) - collectionOrder(b.code));
+  const menu = group !== "mine" || countries.length > 1 ? countries : [];
   const country = countries.some((c) => c.code === wanted.country) ? wanted.country : "all";
   const inCountry = country === "all" ? [] : inGroup.filter((t) => t.country === country);
   const subdivisions = inCountry.some((t) => t.subdivision)
@@ -179,7 +181,7 @@ export function groupTemplates(list: TemplateMeta[], language: "en" | "zh"): { g
         name: countryName(code, language),
         metas: metas.sort((a, b) => compare(place(a), place(b)) || compare(a.names[language], b.names[language])),
       }))
-      .sort((a, b) => (group === "blank" ? blankOrder(a.code) - blankOrder(b.code) : compare(a.name, b.name)));
+      .sort((a, b) => (hasCollections(group) ? collectionOrder(a.code) - collectionOrder(b.code) : compare(a.name, b.name)));
     return [{ group, count: items.length, countries }];
   });
 }

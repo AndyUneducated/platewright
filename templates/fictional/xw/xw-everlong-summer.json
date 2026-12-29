@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-everlong-summer",
+  "names": {
+    "en": "Everlong Summer Islands Territory",
+    "zh": "长夏群岛领地"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "ES·A XNNNN",
+    "sample": "ES·A M3517",
+    "hint": {
+      "en": "ES·A (A for the capital, Mirelan), then a 5-place serial whose first place may be a letter",
+      "zh": "ES·A（A 为首府米雷兰），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The flag's nine-rayed sun comes up behind the number and its rays fill the plate, from the crimson of the old Ivuran royal banner to the orange the atlas gives the territory. Below are the rice terraces of the Tirakesu Mountains and frangipani, the territory's flower. The name stands in the three official languages, and the foot carries the Ivuran saying behind the motto: summer is long, and home belongs to everyone. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 160,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 160,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#B40D2A"
+            },
+            {
+              "offset": 0.7,
+              "color": "#DB2A2C"
+            },
+            {
+              "offset": 1.0,
+              "color": "#EE5A28"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rays",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          440,
+          160
+        ],
+        "markup": "<path d=\"M220 138L629.6 44.9L606 -27.5ZM220 138L580.8 -77.1L536 -138.6ZM220 138L496.6 -178L435.1 -222.8ZM220 138L385.5 -248L313.1 -271.6ZM220 138L258.1 -280.3L181.9 -280.3ZM220 138L126.9 -271.6L54.5 -248ZM220 138L4.9 -222.8L-56.6 -178ZM220 138L-96 -138.6L-140.8 -77.1ZM220 138L-166 -27.5L-189.6 44.9Z\" fill=\"#F2A02A\" fill-opacity=\"0.34\"/>"
+      },
+      {
+        "id": "sun",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 166,
+        "y": 84,
+        "width": 108,
+        "height": 54,
+        "viewBox": [
+          0,
+          0,
+          108,
+          54
+        ],
+        "markup": "<path d=\"M0 54A54 54 0 0 1 108 54Z\" fill=\"#F7B51B\"/><path d=\"M12 54A42 42 0 0 1 96 54Z\" fill=\"#FFD04A\"/>"
+      },
+      {
+        "id": "terraces",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 107,
+        "width": 440,
+        "height": 53,
+        "viewBox": [
+          0,
+          0,
+          440,
+          53
+        ],
+        "markup": "<path d=\"M0 6C60 -4 110 14 176 21.0C230 25.0 290 19.0 330 10C370 0 410 0 440 6V53H0Z\" fill=\"#2F7A46\"/><path d=\"M0 12C60 4 110 20 176 26.0C230 29.2 290 24.4 330 16C370 8 410 8 440 12V53H0Z\" fill=\"#E9B92C\"/><path d=\"M0 18C60 12 110 26 176 31.0C230 33.4 290 29.8 330 22C370 16 410 16 440 18V53H0Z\" fill=\"#4F9A52\"/><path d=\"M0 24C60 20 110 32 176 35.9C230 37.6 290 35.2 330 28C370 24 410 24 440 24V53H0Z\" fill=\"#F2C230\"/>"
+      },
+      {
+        "id": "flowers",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 96,
+        "width": 440,
+        "height": 64,
+        "viewBox": [
+          0,
+          0,
+          440,
+          64
+        ],
+        "markup": "<path d=\"M28 38C15.4 24 21.6 12.5 31.6 17.3C34.8 22.7 30.9 30.1 28 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M28 38C37.5 21.6 50.3 24.1 48.8 35.1C44.7 39.8 36.4 38.3 28 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M28 38C46.5 41.9 48.1 54.9 37.2 56.9C31.5 54.4 30.3 46.1 28 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M28 38C30 56.8 18.2 62.3 12.9 52.6C13.5 46.4 21 42.7 28 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M28 38C10.7 45.7 1.8 36.2 9.5 28.1C15.5 26.8 21.4 32.8 28 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><circle cx=\"28\" cy=\"38\" r=\"6.3\" fill=\"#F7B51B\"/><path d=\"M58 50C50.2 41.3 54.1 34.2 60.3 37.2C62.2 40.5 59.8 45.1 58 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M58 50C63.9 39.9 71.8 41.4 70.9 48.2C68.3 51.1 63.2 50.2 58 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M58 50C69.4 52.4 70.4 60.4 63.7 61.7C60.2 60.2 59.4 55 58 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M58 50C59.2 61.6 51.9 65.1 48.6 59C49 55.2 53.7 52.9 58 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M58 50C47.3 54.8 41.8 48.9 46.5 43.9C50.3 43 53.9 46.8 58 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><circle cx=\"58\" cy=\"50\" r=\"3.9\" fill=\"#F7B51B\"/><path d=\"M412 38C399.4 24 405.6 12.5 415.6 17.3C418.8 22.7 414.9 30.1 412 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M412 38C421.4 21.6 434.3 24.1 432.8 35.1C428.7 39.8 420.4 38.3 412 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M412 38C430.5 41.9 432.1 54.9 421.2 56.9C415.5 54.4 414.3 46.1 412 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M412 38C414 56.8 402.2 62.3 396.9 52.6C397.5 46.4 405 42.7 412 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M412 38C394.7 45.7 385.8 36.2 393.5 28.1C399.5 26.8 405.4 32.8 412 38Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><circle cx=\"412\" cy=\"38\" r=\"6.3\" fill=\"#F7B51B\"/><path d=\"M383 50C375.2 41.3 379.1 34.2 385.3 37.2C387.2 40.5 384.8 45.1 383 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M383 50C388.9 39.9 396.8 41.4 395.9 48.2C393.3 51.1 388.2 50.2 383 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M383 50C394.4 52.4 395.4 60.4 388.7 61.7C385.2 60.2 384.4 55 383 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M383 50C384.2 61.6 376.9 65.1 373.6 59C374 55.2 378.7 52.9 383 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><path d=\"M383 50C372.3 54.8 366.8 48.9 371.5 43.9C375.3 43 378.9 46.8 383 50Z\" fill=\"#FFFFFF\" stroke=\"#E9B2A0\" stroke-width=\"0.7\"/><circle cx=\"383\" cy=\"50\" r=\"3.9\" fill=\"#F7B51B\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 38,
+        "width": 360,
+        "size": 60,
+        "text": "ES·A M3517",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2,
+        "stroke": "#7E0A1E",
+        "strokeWidth": 1
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 14,
+        "width": 380,
+        "size": 11.5,
+        "text": "长夏群岛 · EVERLONG SUMMER · IMIMU SELOVARU",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE08A",
+        "letterSpacing": 1
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 147.5,
+        "width": 256,
+        "size": 8,
+        "text": "SELO IMIMU, TOLA EVU · 长夏不尽，人人有家",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7E0A1E",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

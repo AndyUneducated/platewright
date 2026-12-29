@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-miraka-rear",
+  "names": {
+    "en": "Kingdom of Miraka · Rear plate",
+    "zh": "米拉卡王国 · 后牌"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLN LLNN LLL",
+    "sample": "MI1 KT48 RSO",
+    "hint": {
+      "en": "City and district, then 2 letters, 2 digits and 3 letters",
+      "zh": "城市与区县代码，后接 2 位字母、2 位数字、3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "LLN",
+        "sample": "MI1",
+        "label": {
+          "en": "City and district",
+          "zh": "城市与区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLNN LLL",
+        "sample": "KT48 RSO",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The yellow plate for the back of the car, in the squarer two-row size. A humpback whale, the kingdom's animal, dives into the sea along the foot between two red hibiscus, its flower. The same number is on the white plate in front. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 200,
+        "fill": "#F2C230"
+      },
+      {
+        "id": "sea",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          280,
+          200
+        ],
+        "markup": "<path d=\"M-20 168 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 q10 -7.2 20 0 q10 7.2 20 0 V200 H-20 Z\" fill=\"#1F4E99\"/><path d=\"M-34 178 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-20 189 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0 q10 -6 20 0 q10 6 20 0\" fill=\"none\" stroke=\"#6E97D0\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "fluke",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          280,
+          200
+        ],
+        "markup": "<g transform=\"translate(212 25) scale(.82)\"><path d=\"M-9 50 C-7 36 -8 27 -16 21 C-28 14 -44 14 -56 2 C-42 -4 -22 -4 -8 5 C-4 8 -2 10 0 14 C2 10 4 8 8 5 C22 -4 42 -4 56 2 C44 14 28 14 16 21 C8 27 7 36 9 50 Z\" fill=\"#1B2B4A\"/></g><circle cx=\"196\" cy=\"63\" r=\"1.7\" fill=\"#1F4E99\"/><circle cx=\"228\" cy=\"63\" r=\"1.7\" fill=\"#1F4E99\"/><circle cx=\"191\" cy=\"56\" r=\"1.7\" fill=\"#1F4E99\"/><circle cx=\"233\" cy=\"57\" r=\"1.7\" fill=\"#1F4E99\"/><path d=\"M190 68 q5 -4 11 0 t11 0 t11 0 t11 0\" fill=\"none\" stroke=\"#1F4E99\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "hibiscus",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          280,
+          200
+        ],
+        "markup": "<g transform=\"translate(26 174) scale(.95)\"><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(0)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(72)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(144)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(216)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(288)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 L13 -13\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"-13\" r=\"1.3\" fill=\"#F2C230\"/><circle cx=\"11.2\" cy=\"-10.6\" r=\"1.3\" fill=\"#F2C230\"/><circle cx=\"13.4\" cy=\"-14.2\" r=\"1.3\" fill=\"#F2C230\"/></g><g transform=\"translate(254 174) scale(.95) rotate(20)\"><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(0)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(72)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(144)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(216)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 C-9 -6 -10 -17 -3 -20 C0 -18 0 -18 3 -20 C10 -17 9 -6 0 0 Z\" fill=\"#C8102E\" transform=\"rotate(288)\" stroke=\"#8E0B20\" stroke-width=\"0.7\"/><path d=\"M0 0 L13 -13\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"-13\" r=\"1.3\" fill=\"#F2C230\"/><circle cx=\"11.2\" cy=\"-10.6\" r=\"1.3\" fill=\"#F2C230\"/><circle cx=\"13.4\" cy=\"-14.2\" r=\"1.3\" fill=\"#F2C230\"/></g>"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 22,
+        "width": 126,
+        "size": 54,
+        "text": "MI1",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 92,
+        "width": 244,
+        "size": 56,
+        "text": "KT48 RSO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

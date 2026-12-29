@@ -1,0 +1,273 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-california",
+  "names": {
+    "en": "California Autonomous State",
+    "zh": "加利福尼亚自治州"
+  },
+  "country": "XW",
+  "subdivision": "XW-US",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "CA·B NLLLNNN",
+    "sample": "CA·B 7KXR204",
+    "hint": {
+      "en": "CA and a city letter (B Lost Angeles), then a digit, 3 letters and 3 digits",
+      "zh": "CA 和城市字母（B 失落天使），后接 1 位数字、3 位字母、3 位数字"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "CA·B",
+        "sample": "CA·B",
+        "label": {
+          "en": "State and city",
+          "zh": "州和城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NLLLNNN",
+        "sample": "7KXR204",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An invented design for the atlas's satirical California, not a copy of any real plate. Blue on white and the state and city letters are the atlas's; the red star, the stripe, the grass and the bear laced with gold circuits come from its flag, and here the circuits run out of the bear across the plate. The bear has four legs, as restored by the recall campaign, and the foot carries the state motto. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 0.62,
+              "color": "#F5F7FB"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E6ECF6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "traces",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "viewBox": [
+          0,
+          0,
+          305,
+          152
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#D9A21B\" stroke-width=\"1.4\"><path d=\"M116 112H88L80 104H40\"/><path d=\"M114 118H70L64 112H22\"/><path d=\"M190 112H214L222 104H264\"/><path d=\"M192 118H232L238 112H284\"/><path d=\"M118 106H102L98 101H92\"/><path d=\"M188 106H200L205 101H212\"/></g><g fill=\"#D9A21B\"><circle cx=\"38\" cy=\"104\" r=\"2.3\"/><circle cx=\"20\" cy=\"112\" r=\"2.3\"/><circle cx=\"266\" cy=\"104\" r=\"2.3\"/><circle cx=\"286\" cy=\"112\" r=\"2.3\"/><circle cx=\"90\" cy=\"101\" r=\"2.3\"/><circle cx=\"214\" cy=\"101\" r=\"2.3\"/></g>"
+      },
+      {
+        "id": "grass",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 100,
+        "y": 122,
+        "width": 105,
+        "height": 9,
+        "viewBox": [
+          0,
+          0,
+          105,
+          9
+        ],
+        "markup": "<path d=\"M0 9C10 3 30 1 52 1C76 1 94 3 105 9Z\" fill=\"#4C9A4A\"/>"
+      },
+      {
+        "id": "stripe",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 130,
+        "width": 305,
+        "height": 22,
+        "fill": "#C0392B"
+      },
+      {
+        "id": "bear",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 116,
+        "y": 88,
+        "width": 70,
+        "height": 39.2,
+        "asset": "xw-california-bear"
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 11,
+        "width": 17,
+        "height": 17,
+        "asset": "star",
+        "colors": {
+          "fill": "#C0392B"
+        }
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 11,
+        "width": 178,
+        "size": 17,
+        "text": "CALIFORNIA",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#C0392B",
+        "letterSpacing": 6
+      },
+      {
+        "id": "english",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 12,
+        "width": 78,
+        "size": 6,
+        "text": "AUTONOMOUS STATE",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1F3A93",
+        "letterSpacing": 0.5
+      },
+      {
+        "id": "spanish",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 21.5,
+        "width": 78,
+        "size": 6,
+        "text": "ESTADO AUTÓNOMO",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1F3A93",
+        "letterSpacing": 0.5
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 45,
+        "width": 62,
+        "size": 30,
+        "text": "CA·B",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3A93",
+        "letterSpacing": 0.5
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 80,
+        "y": 40,
+        "width": 1.4,
+        "height": 42,
+        "fill": "#9FB0DA"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 38,
+        "width": 206,
+        "size": 46,
+        "text": "7KXR204",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3A93",
+        "letterSpacing": 2.4
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 136.5,
+        "width": 273,
+        "size": 8.5,
+        "text": "SHIP FIRST, APOLOGIZE LATER",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2.4
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 300,
+        "height": 147,
+        "radius": 8,
+        "stroke": "#1F3A93",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

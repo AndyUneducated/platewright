@@ -1,0 +1,255 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-nusira",
+  "names": {
+    "en": "Sultanate of Nusira",
+    "zh": "努西拉苏丹国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LN NNNNN",
+    "sample": "N2 48213",
+    "letters": "NMD",
+    "hint": {
+      "en": "City letter and district, then 5 digits, repeated in Arabic",
+      "zh": "城市字母与区县代码，后接 5 位数字，并以阿拉伯文重复"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "LN",
+        "sample": "N2",
+        "label": {
+          "en": "City and district",
+          "zh": "城市与区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "48213",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "prefix-ar",
+        "pattern": "",
+        "sample": "ن٢",
+        "label": {
+          "en": "Arabic city and district",
+          "zh": "阿拉伯文城市与区县"
+        },
+        "mirror": {
+          "of": "prefix",
+          "numerals": "arab",
+          "letters": {
+            "N": "ن",
+            "M": "م",
+            "D": "د"
+          }
+        }
+      },
+      {
+        "layer": "serial-ar",
+        "pattern": "",
+        "sample": "٤٨٢١٣",
+        "label": {
+          "en": "Arabic digits",
+          "zh": "阿拉伯文数字"
+        },
+        "mirror": {
+          "of": "serial",
+          "numerals": "arab"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Maroon and white meet in the six points of the flag, one for each of the great houses that swore allegiance to the Sultan, turned here to run down the side of the plate around the gold crescent. The number stands in Eastern Arabic and in Western numerals, as on the plates of real Gulf states: the islands share the Kasiri language, once written in Arabic letters, and Islam. One letter is enough for the city, since there are only three. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "six-houses",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "markup": "<path d=\"M0 0 H62 L88 13.3 L62 26.7 L88 40 L62 53.3 L88 66.7 L62 80 L88 93.3 L62 106.7 L88 120 L62 133.3 L88 146.7 L62 160 H0 Z\" fill=\"#7A1F3D\"/>"
+      },
+      {
+        "id": "lattice",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "markup": "<g opacity=\"0.14\"><polygon points=\"120,20 106,34 92,20 106,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"115.9,29.9 96.1,29.9 96.1,10.1 115.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"160,20 146,34 132,20 146,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"155.9,29.9 136.1,29.9 136.1,10.1 155.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"200,20 186,34 172,20 186,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"195.9,29.9 176.1,29.9 176.1,10.1 195.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"240,20 226,34 212,20 226,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"235.9,29.9 216.1,29.9 216.1,10.1 235.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"280,20 266,34 252,20 266,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"275.9,29.9 256.1,29.9 256.1,10.1 275.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"320,20 306,34 292,20 306,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"315.9,29.9 296.1,29.9 296.1,10.1 315.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"360,20 346,34 332,20 346,6\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"355.9,29.9 336.1,29.9 336.1,10.1 355.9,10.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"120,60 106,74 92,60 106,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"115.9,69.9 96.1,69.9 96.1,50.1 115.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"160,60 146,74 132,60 146,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"155.9,69.9 136.1,69.9 136.1,50.1 155.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"200,60 186,74 172,60 186,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"195.9,69.9 176.1,69.9 176.1,50.1 195.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"240,60 226,74 212,60 226,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"235.9,69.9 216.1,69.9 216.1,50.1 235.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"280,60 266,74 252,60 266,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"275.9,69.9 256.1,69.9 256.1,50.1 275.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"320,60 306,74 292,60 306,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"315.9,69.9 296.1,69.9 296.1,50.1 315.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"360,60 346,74 332,60 346,46\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"355.9,69.9 336.1,69.9 336.1,50.1 355.9,50.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"120,100 106,114 92,100 106,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"115.9,109.9 96.1,109.9 96.1,90.1 115.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"160,100 146,114 132,100 146,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"155.9,109.9 136.1,109.9 136.1,90.1 155.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"200,100 186,114 172,100 186,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"195.9,109.9 176.1,109.9 176.1,90.1 195.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"240,100 226,114 212,100 226,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"235.9,109.9 216.1,109.9 216.1,90.1 235.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"280,100 266,114 252,100 266,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"275.9,109.9 256.1,109.9 256.1,90.1 275.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"320,100 306,114 292,100 306,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"315.9,109.9 296.1,109.9 296.1,90.1 315.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"360,100 346,114 332,100 346,86\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"355.9,109.9 336.1,109.9 336.1,90.1 355.9,90.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"120,140 106,154 92,140 106,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"115.9,149.9 96.1,149.9 96.1,130.1 115.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"160,140 146,154 132,140 146,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"155.9,149.9 136.1,149.9 136.1,130.1 155.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"200,140 186,154 172,140 186,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"195.9,149.9 176.1,149.9 176.1,130.1 195.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"240,140 226,154 212,140 226,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"235.9,149.9 216.1,149.9 216.1,130.1 235.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"280,140 266,154 252,140 266,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"275.9,149.9 256.1,149.9 256.1,130.1 275.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"320,140 306,154 292,140 306,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"315.9,149.9 296.1,149.9 296.1,130.1 315.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"360,140 346,154 332,140 346,126\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/><polygon points=\"355.9,149.9 336.1,149.9 336.1,130.1 355.9,130.1\" fill=\"none\" stroke=\"#7A1F3D\" stroke-width=\"0.8\"/></g>"
+      },
+      {
+        "id": "crescent",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          340,
+          160
+        ],
+        "markup": "<path d=\"M46 22 A25 25 0 1 0 46 66 A20 20 0 1 1 46 22 Z\" fill=\"#E9B949\"/>"
+      },
+      {
+        "id": "band-ar",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 92,
+        "width": 54,
+        "size": 12,
+        "text": "نوسيرا",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "band-en",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 122,
+        "width": 54,
+        "size": 10.5,
+        "text": "NUSIRA",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "rule-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 157,
+        "y": 14,
+        "width": 1.6,
+        "height": 132,
+        "fill": "#E9B949"
+      },
+      {
+        "id": "prefix-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 21,
+        "width": 54,
+        "size": 40,
+        "text": "ن٢",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1F3D",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial-ar",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 168,
+        "y": 21,
+        "width": 160,
+        "size": 40,
+        "text": "٤٨٢١٣",
+        "font": "noto-sans-arabic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1F3D",
+        "letterSpacing": 4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 96,
+        "width": 54,
+        "size": 46,
+        "text": "N2",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1F3D",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 168,
+        "y": 96,
+        "width": 160,
+        "size": 46,
+        "text": "48213",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A1F3D",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

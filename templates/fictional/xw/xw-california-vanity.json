@@ -1,0 +1,229 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-california-vanity",
+  "names": {
+    "en": "California Autonomous State · Vanity plate",
+    "zh": "加利福尼亚自治州 · 个性化车牌"
+  },
+  "country": "XW",
+  "subdivision": "XW-US",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "",
+    "sample": "SORRY2U",
+    "hint": {
+      "en": "Up to 8 letters and digits of your own",
+      "zh": "自选字母和数字，最多 8 位"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The atlas says vanity plates earn the state tens of millions of dollars a year, so this one is sold like software: a price tag with a tier and a monthly bill, over a synthetic sunset, the Sierra Valuation and a field of poppies, the state flower. The sample answers the state motto, 'Ship First, Apologize Later'. The design is invented and copies no real Californian plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#241B5E"
+            },
+            {
+              "offset": 0.45,
+              "color": "#B2417C"
+            },
+            {
+              "offset": 0.75,
+              "color": "#F48B4A"
+            },
+            {
+              "offset": 1.0,
+              "color": "#FFD27A"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sun",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 92,
+        "y": 42,
+        "width": 120,
+        "height": 82,
+        "viewBox": [
+          0,
+          0,
+          120,
+          82
+        ],
+        "markup": "<clipPath id=\"v\"><circle cx=\"60\" cy=\"60\" r=\"58\"/></clipPath><g clip-path=\"url(#v)\"><path d=\"M0 0H120V46H0ZM0 50H120V58H0ZM0 63H120V69H0ZM0 75H120V79H0Z\" fill=\"#FFE08A\" fill-opacity=\"0.75\"/></g>"
+      },
+      {
+        "id": "hills",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 96,
+        "width": 305,
+        "height": 56,
+        "viewBox": [
+          0,
+          0,
+          305,
+          56
+        ],
+        "markup": "<path d=\"M0 26L34 12L60 22L96 6L132 24L176 10L214 24L250 8L286 20L305 14V56H0Z\" fill=\"#6A2A63\"/><path d=\"M0 34C50 22 100 36 152 32C210 26 250 36 305 28V56H0Z\" fill=\"#2F6B3C\"/>"
+      },
+      {
+        "id": "poppies",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "viewBox": [
+          0,
+          0,
+          305,
+          152
+        ],
+        "markup": "<g stroke=\"#1E4A2A\" stroke-width=\"1.8\"><path d=\"M24 124V152\"/><path d=\"M50 130V152\"/><path d=\"M74 124V152\"/><path d=\"M98 132V152\"/><path d=\"M236 132V152\"/><path d=\"M262 124V152\"/><path d=\"M282 132V152\"/><path d=\"M212 126V152\"/><path d=\"M126 128V152\"/></g><path d=\"M13 113.4C9.7 103.5 19.6 101.3 24 107.9C28.4 101.3 38.3 103.5 35 113.4C33.9 122.2 28.4 125.5 24 125.5C19.6 125.5 14.1 122.2 13 113.4Z\" fill=\"#F28C1E\"/><path d=\"M18.5 109C16.3 117.8 19.6 124.4 24 125.5C28.4 124.4 31.7 117.8 29.5 109C27.3 111.2 20.7 111.2 18.5 109Z\" fill=\"#D9680F\"/><path d=\"M41 122.6C38.3 114.5 46.4 112.7 50 118.1C53.6 112.7 61.7 114.5 59 122.6C58.1 129.8 53.6 132.5 50 132.5C46.4 132.5 41.9 129.8 41 122.6Z\" fill=\"#F28C1E\"/><path d=\"M45.5 119C43.7 126.2 46.4 131.6 50 132.5C53.6 131.6 56.3 126.2 54.5 119C52.7 120.8 47.3 120.8 45.5 119Z\" fill=\"#D9680F\"/><path d=\"M66 115.2C63.6 108 70.8 106.4 74 111.2C77.2 106.4 84.4 108 82 115.2C81.2 121.6 77.2 124 74 124C70.8 124 66.8 121.6 66 115.2Z\" fill=\"#F28C1E\"/><path d=\"M70 112C68.4 118.4 70.8 123.2 74 124C77.2 123.2 79.6 118.4 78 112C76.4 113.6 71.6 113.6 70 112Z\" fill=\"#D9680F\"/><path d=\"M88 124C85 115 94 113 98 119C102 113 111 115 108 124C107 132 102 135 98 135C94 135 89 132 88 124Z\" fill=\"#F28C1E\"/><path d=\"M93 120C91 128 94 134 98 135C102 134 105 128 103 120C101 122 95 122 93 120Z\" fill=\"#D9680F\"/><path d=\"M226.5 124.3C223.7 115.8 232.2 113.8 236 119.5C239.8 113.8 248.3 115.8 245.5 124.3C244.6 131.9 239.8 134.8 236 134.8C232.2 134.8 227.4 131.9 226.5 124.3Z\" fill=\"#F28C1E\"/><path d=\"M231.2 120.5C229.3 128.1 232.2 133.8 236 134.8C239.8 133.8 242.7 128.1 240.8 120.5C238.8 122.4 233.2 122.4 231.2 120.5Z\" fill=\"#D9680F\"/><path d=\"M254 116.2C251.6 109 258.8 107.4 262 112.2C265.2 107.4 272.4 109 270 116.2C269.2 122.6 265.2 125 262 125C258.8 125 254.8 122.6 254 116.2Z\" fill=\"#F28C1E\"/><path d=\"M258 113C256.4 119.4 258.8 124.2 262 125C265.2 124.2 267.6 119.4 266 113C264.4 114.6 259.6 114.6 258 113Z\" fill=\"#D9680F\"/><path d=\"M271 122.4C267.7 112.5 277.6 110.3 282 116.9C286.4 110.3 296.3 112.5 293 122.4C291.9 131.2 286.4 134.5 282 134.5C277.6 134.5 272.1 131.2 271 122.4Z\" fill=\"#F28C1E\"/><path d=\"M276.5 118C274.3 126.8 277.6 133.4 282 134.5C286.4 133.4 289.7 126.8 287.5 118C285.3 120.2 278.7 120.2 276.5 118Z\" fill=\"#D9680F\"/><path d=\"M205 119.8C202.9 113.5 209.2 112.1 212 116.3C214.8 112.1 221.1 113.5 219 119.8C218.3 125.4 214.8 127.5 212 127.5C209.2 127.5 205.7 125.4 205 119.8Z\" fill=\"#F28C1E\"/><path d=\"M208.5 117C207.1 122.6 209.2 126.8 212 127.5C214.8 126.8 216.9 122.6 215.5 117C214.1 118.4 209.9 118.4 208.5 117Z\" fill=\"#D9680F\"/><path d=\"M119 121.8C116.9 115.5 123.2 114.1 126 118.3C128.8 114.1 135.1 115.5 133 121.8C132.3 127.4 128.8 129.5 126 129.5C123.2 129.5 119.7 127.4 119 121.8Z\" fill=\"#F28C1E\"/><path d=\"M122.5 119C121.1 124.6 123.2 128.8 126 129.5C128.8 128.8 130.9 124.6 129.5 119C128.1 120.4 123.9 120.4 122.5 119Z\" fill=\"#D9680F\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14,
+        "width": 172,
+        "size": 15,
+        "text": "CALIFORNIA",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFE08A",
+        "letterSpacing": 4
+      },
+      {
+        "id": "tag",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 204,
+        "y": 9,
+        "width": 90,
+        "height": 25,
+        "viewBox": [
+          0,
+          0,
+          90,
+          25
+        ],
+        "markup": "<path d=\"M12 0H86Q90 0 90 4V21Q90 25 86 25H12L0 12.500Z\" fill=\"#FFFFFF\"/><circle cx=\"12\" cy=\"12.500\" r=\"2.8\" fill=\"#B2417C\"/>"
+      },
+      {
+        "id": "tier",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 221,
+        "y": 13.5,
+        "width": 68,
+        "size": 8,
+        "text": "PREMIUM TIER",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F3A93",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "billing",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 221,
+        "y": 25,
+        "width": 68,
+        "size": 5,
+        "text": "BILLED MONTHLY · NO REFUNDS",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C0392B",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 44,
+        "width": 277,
+        "size": 54,
+        "text": "SORRY2U",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3,
+        "stroke": "#241B5E",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 139.5,
+        "width": 74,
+        "size": 6,
+        "text": "YOUR TEXT HERE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 146,
+        "radius": 8,
+        "stroke": "#FFE08A",
+        "strokeWidth": 2
+      }
+    ]
+  }
+}

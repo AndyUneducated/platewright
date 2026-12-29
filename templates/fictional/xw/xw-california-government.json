@@ -1,0 +1,233 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-california-government",
+  "names": {
+    "en": "California Autonomous State · State government",
+    "zh": "加利福尼亚自治州 · 州政府"
+  },
+  "country": "XW",
+  "subdivision": "XW-US",
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "CA·A NLLLNNN",
+    "sample": "CA·A 4GVT118",
+    "hint": {
+      "en": "CA·A for the capital, Sacramoney, then a digit, 3 letters and 3 digits",
+      "zh": "CA·A 为首府萨克拉钱托，后接 1 位数字、3 位字母、3 位数字"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "CA·A",
+        "sample": "CA·A",
+        "label": {
+          "en": "State and city",
+          "zh": "州和城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NLLLNNN",
+        "sample": "4GVT118",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An imagined plate for the state's own cars. The golden dome of the Capitol in Sacramoney stands where other states put a seal, with its light falling on everything the state pays for. The foot is a gold strip long enough for one of the eleven departments, whose names are each longer than the last; this car belongs to Algorithms and Civil Affairs. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#24449F"
+            },
+            {
+              "offset": 1.0,
+              "color": "#152A6B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rays",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "viewBox": [
+          0,
+          0,
+          305,
+          152
+        ],
+        "markup": "<g stroke=\"#F2C230\" stroke-opacity=\"0.16\" stroke-width=\"2.4\"><path d=\"M68 70L125.3 -255\"/><path d=\"M68 70L180.9 -240.1\"/><path d=\"M68 70L233 -215.8\"/><path d=\"M68 70L280.1 -182.8\"/><path d=\"M68 70L320.8 -142.1\"/><path d=\"M68 70L353.8 -95\"/><path d=\"M68 70L378.1 -42.9\"/><path d=\"M68 70L393 12.7\"/><path d=\"M68 70L398 70\"/><path d=\"M68 70L393 127.3\"/><path d=\"M68 70L378.1 182.9\"/><path d=\"M68 70L353.8 235\"/><path d=\"M68 70L320.8 282.1\"/><path d=\"M68 70L280.1 322.8\"/><path d=\"M68 70L233 355.8\"/></g>"
+      },
+      {
+        "id": "capitol",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 20,
+        "width": 106,
+        "height": 102.6,
+        "viewBox": [
+          0,
+          0,
+          126,
+          122
+        ],
+        "markup": "<g fill=\"#F2C230\"><path d=\"M60 6L62 0H64L66 6V12H60ZM54 24C54 16 58 12 63 12C68 12 72 16 72 24ZM52 24H74V32H52ZM34 58C34 42 46 32 63 32C80 32 92 42 92 58ZM30 58H96V63H30ZM34 63H40V80H34ZM45 63H51V80H45ZM56 63H62V80H56ZM66 63H72V80H66ZM76 63H82V80H76ZM87 63H93V80H87ZM10 80H116V86H10ZM0 116H126V122H0ZM6 86H120V90H6Z\"/><path d=\"M9 92H16V114H9ZM20 92H27V114H20ZM31 92H38V114H31ZM42 92H49V114H42ZM53 92H60V114H53ZM64 92H71V114H64ZM75 92H82V114H75ZM86 92H93V114H86ZM97 92H104V114H97ZM108 92H115V114H108Z\"/></g><path d=\"M46 57C47 45 53 37 60 34M80 57C79 45 73 37 66 34M63 57V34\" fill=\"none\" stroke=\"#1B3480\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 14,
+        "width": 166,
+        "size": 12,
+        "text": "CALIFORNIA",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2C230",
+        "letterSpacing": 3
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 34,
+        "width": 96,
+        "size": 24,
+        "text": "CA·A",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "kind",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 216,
+        "y": 36,
+        "width": 76,
+        "size": 8,
+        "text": "STATE BUSINESS",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#C9D5F5",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "kind-es",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 216,
+        "y": 49,
+        "width": 76,
+        "size": 7,
+        "text": "ASUNTOS DEL ESTADO",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#C9D5F5",
+        "letterSpacing": 0.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 66,
+        "width": 166,
+        "size": 44,
+        "text": "4GVT118",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "foot",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 130,
+        "width": 305,
+        "height": 22,
+        "fill": "#F2C230"
+      },
+      {
+        "id": "department",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 137,
+        "width": 281,
+        "size": 8,
+        "text": "DEPARTMENT OF ALGORITHMS AND CIVIL AFFAIRS",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#152A6B",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 300,
+        "height": 147,
+        "radius": 8,
+        "stroke": "#F2C230",
+        "strokeWidth": 1.8
+      }
+    ]
+  }
+}

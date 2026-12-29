@@ -1,0 +1,190 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-arctic-ocean",
+  "names": {
+    "en": "Arctic Ocean Territory",
+    "zh": "北冰洋领地"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "AO·A XNNNN",
+    "sample": "AO·A C9406",
+    "hint": {
+      "en": "AO·A (A for the capital, Nuqattaaq), then a 5-place serial whose first place may be a letter",
+      "zh": "AO·A（A 为首府努卡塔克），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Seventy days of polar night on a plate: aurora across a night-blue sky, the pole star, and white ice on which the red four-stone cairn of the flag stands before the number, as it stands on the tundra to show the way. The name is given in Chinese, English and Tavrunaq, and the motto is written dark on the ice. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 144,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 144,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#081530"
+            },
+            {
+              "offset": 0.7,
+              "color": "#0E2F4F"
+            },
+            {
+              "offset": 1.0,
+              "color": "#174A66"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stars",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 144,
+        "viewBox": [
+          0,
+          0,
+          440,
+          144
+        ],
+        "markup": "<g fill=\"#FFFFFF\"><circle cx=\"30\" cy=\"60\" r=\"0.9\"/><circle cx=\"96\" cy=\"18\" r=\"1\"/><circle cx=\"180\" cy=\"12\" r=\"0.8\"/><circle cx=\"206\" cy=\"34\" r=\"0.9\"/><circle cx=\"16\" cy=\"30\" r=\"0.7\"/><circle cx=\"300\" cy=\"10\" r=\"0.8\"/></g>"
+      },
+      {
+        "id": "aurora",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 144,
+        "viewBox": [
+          0,
+          0,
+          440,
+          144
+        ],
+        "markup": "<path d=\"M440 2C380 6 350 46 280 46C220 46 190 22 130 46C90 62 60 74 0 72V94C70 96 100 80 140 66C196 46 220 68 284 68C356 68 384 32 440 28Z\" fill=\"#5EF2C2\" fill-opacity=\"0.3\"/><path d=\"M440 -10C380 -6 350 34 280 34C220 34 190 10 130 34C90 50 60 62 0 60V82C70 84 100 68 140 54C196 34 220 56 284 56C356 56 384 20 440 16Z\" fill=\"#38C99A\" fill-opacity=\"0.55\"/><path d=\"M440 -22C380 -18 350 22 280 22C220 22 190 -2 130 22C90 38 60 50 0 48V70C70 72 100 56 140 42C196 22 220 44 284 44C356 44 384 8 440 4Z\" fill=\"#7CE0E8\" fill-opacity=\"0.3\"/>"
+      },
+      {
+        "id": "pole-star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 12,
+        "width": 28,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          28,
+          28
+        ],
+        "markup": "<path d=\"M14 0L16.1 11.9L28 14L16.1 16.1L14 28L11.9 16.1L0 14L11.9 11.9Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "ice",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 104,
+        "width": 440,
+        "height": 40,
+        "viewBox": [
+          0,
+          0,
+          440,
+          40
+        ],
+        "markup": "<path d=\"M0 14L26 8L60 12L96 4L140 12L190 9L232 14L280 6L326 13L368 5L404 11L440 7V40H0Z\" fill=\"#FFFFFF\"/><path d=\"M96 4L140 12L120 16L104 11L88 15L76 10ZM280 6L326 13L304 17L288 12L268 16L258 11ZM368 5L404 11L386 15L370 11L352 15L346 10ZM0 28L60 22L130 30L210 24L300 31L380 25L440 30V40H0Z\" fill=\"#CFE3EE\"/>"
+      },
+      {
+        "id": "cairn",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 22,
+        "y": 46,
+        "width": 56,
+        "height": 77,
+        "asset": "xw-arctic-ocean-cairn"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 38,
+        "width": 336,
+        "size": 60,
+        "text": "AO·A C9406",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 16,
+        "width": 336,
+        "size": 10,
+        "text": "北冰洋领地 · ARCTIC OCEAN · AQQIMMA TAVRU",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DDF7EE",
+        "letterSpacing": 1
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 127,
+        "width": 336,
+        "size": 9,
+        "text": "冰原之上，万物自由 · ABOVE THE ICE, ALL ARE FREE",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0E2F4F",
+        "letterSpacing": 0.7
+      }
+    ]
+  }
+}

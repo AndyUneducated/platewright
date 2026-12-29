@@ -172,7 +172,7 @@ interface Template {
   version: 1;
   id: string;                        // kebab-case, globally unique, e.g. "us-ca-standard"
   names: { en: string; zh: string };
-  country: string;                   // ISO 3166-1 alpha-2; "XF" fictional; "XB", "XR", "XV" blank
+  country: string;                   // ISO 3166-1 alpha-2; "XF", "XW" fictional; "XB", "XR", "XV" blank
   subdivision?: string;              // ISO 3166-2, e.g. "US-CA"
   category: string;                  // passenger, commercial, motorcycle, electric, government, diplomatic, police, military, temporary, historic, other
   fidelity: "faithful" | "likeness" | "fictional" | "blank";
@@ -209,6 +209,7 @@ interface SerialMirror {             // this segment repeats another one in a se
 - Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. When several are chosen quickly, only the last one opens. Until its file has arrived the previous plate stays, with a message after 0.3 s; Save, Save as template and Export wait for the new one, and do nothing when it cannot be loaded. The step can be undone, so the previous design is never lost.
 - The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches one template file at a time. Layers, `sources` and `notes` are only in the files: the editor shows notes and sources of the open template under "About this template".
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
+- Fictional templates come in two collections, which take the place of a country: `XF` "Invented lands", and `XW` "Homeworld", the invented planet of the World Atlas project, whose places are its subdivisions (named in `src/templates/subdivisions.ts`). Neither has a flag or counts as a country in the coverage.
 - Blank templates come in three collections, which take the place of a country: `XB` "Standard sizes" covers the common physical sizes and a few layouts (single row, two rows, with band); `XR` "From real plates" and `XV` "From invented plates" keep the size, colours, bands and frame of such a plate with the registration removed. None has a flag or counts as a country in the coverage.
 
 ### Tooling for people and AI agents
@@ -225,7 +226,7 @@ The visual reference is `docs/mockups/workbench.html` (open it in a browser). Fo
 Views
 - **Design**: the editor.
 - **Templates**: full-page browser. Continent, then country, then subdivision. Search by name, country or code. Filter by fidelity and category. The editor's left column is a compact version of the same list.
-  - Above the list, chips choose the group (continent, blank, fictional, my templates). Below them a menu lists the countries of the group, and for a country with subdivisions a second one lists those, with an entry for the national plates. "All" has no menus; fictional and personal templates have one only when they span several countries; for blank plates it lists the three collections.
+  - Above the list, chips choose the group (continent, blank, fictional, my templates). Below them a menu lists the countries of the group, and for a country with subdivisions a second one lists those, with an entry for the national plates. "All" has no menus; personal templates have one only when they span several countries; for blank and fictional plates it lists the collections, and for Homeworld the second one lists its places.
   - Every entry carries the number of tiles it leads to, with search and the other filters applied. A change on one level resets the levels below it.
   - Both lists share the chosen place until the page is closed. Search works inside it. When it finds nothing there but something elsewhere, the message names the place and offers to search all templates.
   - Names of subdivisions come from the coverage plan and, for those it does not require, from `src/templates/subdivisions.ts`.

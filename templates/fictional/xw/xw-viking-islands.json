@@ -1,0 +1,211 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-viking-islands",
+  "names": {
+    "en": "Territory of the Viking Islands",
+    "zh": "维京群岛领地"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "VK·A XNNNN",
+    "sample": "VK·A R7916",
+    "hint": {
+      "en": "VK·A (A for the capital, Longship), then a 5-place serial whose first place may be a letter",
+      "zh": "VK·A（A 为首府长船），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The plate is itself the longship of the flag: the number stands on the striped red sail, the dragon stem and the sternpost rise at the two ends, painted shields hang along the gunwale and the blue and white straits run under the keel. Red ground and white serial are the territory's own in the atlas; its name and motto stand in Chinese and English. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 160,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#7E1322"
+            },
+            {
+              "offset": 1.0,
+              "color": "#A52032"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sail",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 58,
+        "y": 8,
+        "width": 346,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          346,
+          104
+        ],
+        "markup": "<path d=\"M6 0H340C334 34 334 70 346 104H0C12 70 12 34 6 0Z\" fill=\"#C22A3B\"/><clipPath id=\"s\"><path d=\"M6 0H340C334 34 334 70 346 104H0C12 70 12 34 6 0Z\"/></clipPath><g clip-path=\"url(#s)\"><rect x=\"0\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"33\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"66\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"99\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"132\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"165\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"198\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"231\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"264\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"297\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/><rect x=\"330\" y=\"0\" width=\"16.5\" height=\"104\" fill=\"#A81C2E\"/></g><path d=\"M2 0H344\" stroke=\"#F2C230\" stroke-width=\"5\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "hull",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 102,
+        "width": 440,
+        "height": 38,
+        "viewBox": [
+          0,
+          0,
+          440,
+          38
+        ],
+        "markup": "<path d=\"M0 0H440V20C420 34 380 38 330 38H110C60 38 20 34 0 20Z\" fill=\"#7A4A1E\"/>"
+      },
+      {
+        "id": "dragon",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 4,
+        "y": 6,
+        "width": 74,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          74,
+          132
+        ],
+        "markup": "<path d=\"M34 128C20 112 14 92 18 70C21 54 32 48 32 38C32 33 28 31 24 32L8 36C3 36 2 31 5 29L12 26L3 25C1 20 4 17 8 17L20 14C24 6 34 4 42 8L48 2L48 12C54 20 54 32 48 44C40 58 38 68 42 84C46 100 58 112 72 118Z\" fill=\"#F2C230\"/><circle cx=\"29\" cy=\"16\" r=\"2.8\" fill=\"#7E1322\"/><path d=\"M8 24.500L24 23M45 16C48 24 47 34 42 44M36 54C32 64 30 76 34 92M36 50L46 53M31 62L41 66M29 76L40 78M32 90L43 89\" stroke=\"#7E1322\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "stern",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 388,
+        "y": 20,
+        "width": 48,
+        "height": 118,
+        "viewBox": [
+          0,
+          0,
+          48,
+          118
+        ],
+        "markup": "<path d=\"M0 104C18 98 30 82 32 60C33 44 26 34 28 20C30 8 42 6 45 14C47 21 39 25 36 20C34 32 42 42 43 60C44 84 34 108 14 118Z\" fill=\"#F2C230\"/><path d=\"M36 40C39 60 37 84 20 104\" stroke=\"#7E1322\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "shields",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 104,
+        "width": 440,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          440,
+          34
+        ],
+        "markup": "<circle cx=\"50\" cy=\"17\" r=\"12.2\" fill=\"#F2C230\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M50 5V29M38 17H62\" fill=\"none\" stroke=\"#8F1A29\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"78.3\" cy=\"17\" r=\"12.2\" fill=\"#FFFFFF\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M89.3 17L81.1 19.8L78.3 28L75.5 19.8L67.3 17L75.5 14.2L78.3 6L81.1 14.2Z\" fill=\"#8F1A29\"/><circle cx=\"78.3\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"106.6\" cy=\"17\" r=\"12.2\" fill=\"#1F5F9E\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M98.1 8.500L115.1 25.500M98.1 25.500L115.1 8.500\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"3\"/><circle cx=\"106.6\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"134.9\" cy=\"17\" r=\"12.2\" fill=\"#F2C230\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M134.9 5V29M122.9 17H146.9\" fill=\"none\" stroke=\"#8F1A29\" stroke-width=\"3\"/><circle cx=\"134.9\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"163.2\" cy=\"17\" r=\"12.2\" fill=\"#FFFFFF\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M174.2 17L166 19.8L163.2 28L160.4 19.8L152.2 17L160.4 14.2L163.2 6L166 14.2Z\" fill=\"#8F1A29\"/><circle cx=\"163.2\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"191.5\" cy=\"17\" r=\"12.2\" fill=\"#1F5F9E\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M183 8.500L200 25.500M183 25.500L200 8.500\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"3\"/><circle cx=\"191.5\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"219.8\" cy=\"17\" r=\"12.2\" fill=\"#F2C230\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M219.8 5V29M207.8 17H231.8\" fill=\"none\" stroke=\"#8F1A29\" stroke-width=\"3\"/><circle cx=\"219.8\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"248.1\" cy=\"17\" r=\"12.2\" fill=\"#FFFFFF\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M259.1 17L250.9 19.8L248.1 28L245.3 19.8L237.1 17L245.3 14.2L248.1 6L250.9 14.2Z\" fill=\"#8F1A29\"/><circle cx=\"248.1\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"276.4\" cy=\"17\" r=\"12.2\" fill=\"#1F5F9E\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M267.9 8.500L284.9 25.500M267.9 25.500L284.9 8.500\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"3\"/><circle cx=\"276.4\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"304.7\" cy=\"17\" r=\"12.2\" fill=\"#F2C230\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M304.7 5V29M292.7 17H316.7\" fill=\"none\" stroke=\"#8F1A29\" stroke-width=\"3\"/><circle cx=\"304.7\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"333\" cy=\"17\" r=\"12.2\" fill=\"#FFFFFF\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M344 17L335.8 19.8L333 28L330.2 19.8L322 17L330.2 14.2L333 6L335.8 14.2Z\" fill=\"#8F1A29\"/><circle cx=\"333\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"361.3\" cy=\"17\" r=\"12.2\" fill=\"#1F5F9E\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M352.8 8.500L369.8 25.500M352.8 25.500L369.8 8.500\" fill=\"none\" stroke=\"#F2C230\" stroke-width=\"3\"/><circle cx=\"361.3\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/><circle cx=\"389.6\" cy=\"17\" r=\"12.2\" fill=\"#F2C230\" stroke=\"#4A2A10\" stroke-width=\"1.6\"/><path d=\"M389.6 5V29M377.6 17H401.6\" fill=\"none\" stroke=\"#8F1A29\" stroke-width=\"3\"/><circle cx=\"389.6\" cy=\"17\" r=\"3.6\" fill=\"#4A2A10\"/>"
+      },
+      {
+        "id": "waves",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 132,
+        "width": 440,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          440,
+          28
+        ],
+        "markup": "<path d=\"M0 7Q10 2.2 20 7Q30 11.8 40 7Q50 2.2 60 7Q70 11.8 80 7Q90 2.2 100 7Q110 11.8 120 7Q130 2.2 140 7Q150 11.8 160 7Q170 2.2 180 7Q190 11.8 200 7Q210 2.2 220 7Q230 11.8 240 7Q250 2.2 260 7Q270 11.8 280 7Q290 2.2 300 7Q310 11.8 320 7Q330 2.2 340 7Q350 11.8 360 7Q370 2.2 380 7Q390 11.8 400 7Q410 2.2 420 7Q430 11.8 440 7V28H0Z\" fill=\"#FFFFFF\"/><path d=\"M0 10.5Q10 5.7 20 10.5Q30 15.3 40 10.5Q50 5.7 60 10.5Q70 15.3 80 10.5Q90 5.7 100 10.5Q110 15.3 120 10.5Q130 5.7 140 10.5Q150 15.3 160 10.5Q170 5.7 180 10.5Q190 15.3 200 10.5Q210 5.7 220 10.5Q230 15.3 240 10.5Q250 5.7 260 10.5Q270 15.3 280 10.5Q290 5.7 300 10.5Q310 15.3 320 10.5Q330 5.7 340 10.5Q350 15.3 360 10.5Q370 5.7 380 10.5Q390 15.3 400 10.5Q410 5.7 420 10.5Q430 15.3 440 10.5V28H0Z\" fill=\"#1F5F9E\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 36,
+        "width": 308,
+        "size": 58,
+        "text": "VK·A R7916",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4,
+        "stroke": "#7E1322",
+        "strokeWidth": 1
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 17.5,
+        "width": 256,
+        "size": 10,
+        "text": "维京群岛 · VIKING ISLANDS",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE9A8",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 148.5,
+        "width": 240,
+        "size": 7.6,
+        "text": "向海而生 · BORN OF THE SEA",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

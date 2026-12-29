@@ -1,0 +1,162 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-katora",
+  "names": {
+    "en": "Katora Chartered Territory",
+    "zh": "卡托拉特许领"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "KC NNNNN",
+    "sample": "KC 40718",
+    "hint": {
+      "en": "Company code KC, then 5 digits",
+      "zh": "公司代码 KC，后接 5 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Territory is a company, its flag a logo and every vehicle an entry in its books, so the plate is an asset tag: orange type on black, the hexagon on the orange diagonal, a barcode and the name of the division that wants it back. KC is the code of the chartered company; there are no citizens and no district to name. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 130,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "fill": "#141414"
+      },
+      {
+        "id": "diagonal",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<polygon points=\"0,130 0,96 96,0 148,0 18,130\" fill=\"#F28C28\"/>"
+      },
+      {
+        "id": "logo",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          420,
+          130
+        ],
+        "markup": "<polygon points=\"98,62 79.5,94 42.5,94 24,62 42.5,30 79.5,30\" fill=\"#141414\" stroke=\"#FFFFFF\" stroke-width=\"6.3\" stroke-linejoin=\"round\"/><circle cx=\"61\" cy=\"62\" r=\"15.5\" fill=\"#F28C28\"/>"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 13,
+        "width": 254,
+        "size": 9,
+        "text": "KATORA SECURITY GROUP",
+        "font": "saira-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 33,
+        "width": 272,
+        "size": 50,
+        "text": "KC 40718",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F28C28",
+        "letterSpacing": 1,
+        "stroke": "#F28C28",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "barcode",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 266,
+        "y": 95,
+        "width": 142,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          142,
+          26
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"142\" height=\"26\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"7.4\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"10.6\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"14.4\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"16.4\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"18.4\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"23\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"25.6\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"28.8\" y=\"3\" width=\"3.2\" height=\"20\" fill=\"#141414\"/><rect x=\"33.4\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"36\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"38.4\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"40.4\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"43.4\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"45.4\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"48.4\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"51\" y=\"3\" width=\"3.2\" height=\"20\" fill=\"#141414\"/><rect x=\"55.6\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"60.2\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"62.2\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"64.6\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"67.2\" y=\"3\" width=\"3.2\" height=\"20\" fill=\"#141414\"/><rect x=\"71.8\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"74.2\" y=\"3\" width=\"3.2\" height=\"20\" fill=\"#141414\"/><rect x=\"79.6\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"83.4\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"85.8\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"90.4\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"93.4\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"96.8\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"99.2\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"101.8\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"103.8\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"108.4\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"112.2\" y=\"3\" width=\"3.2\" height=\"20\" fill=\"#141414\"/><rect x=\"117.6\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"122.2\" y=\"3\" width=\"1.6\" height=\"20\" fill=\"#141414\"/><rect x=\"124.8\" y=\"3\" width=\"1\" height=\"20\" fill=\"#141414\"/><rect x=\"126.8\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/><rect x=\"130.2\" y=\"3\" width=\"2.4\" height=\"20\" fill=\"#141414\"/>"
+      },
+      {
+        "id": "asset-tag",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 98,
+        "width": 158,
+        "size": 7.6,
+        "text": "COMPANY ASSET",
+        "font": "saira-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F28C28",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "return-to",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 112,
+        "width": 158,
+        "size": 6,
+        "text": "RETURN TO FACILITIES AND LOGISTICS",
+        "font": "saira-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.3
+      }
+    ]
+  }
+}

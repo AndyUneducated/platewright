@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-stroomland",
+  "names": {
+    "en": "Republic of Stroomland",
+    "zh": "斯特罗姆兰共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "OST￼NNN LL",
+    "sample": "OST￼219 KM",
+    "hint": {
+      "en": "City code (OST Oostermond, LIC, KOP …), 3 digits, 2 letters",
+      "zh": "城市代码（OST 奥斯特蒙德、LIC、KOP 等），3 位数字，2 位字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Union's common format with Stroomland's own end: the teal, white and brick-red bands of the flag of 1846 with the river Vloet through the white, and a heron, the republic's bird. A brick dike runs along the foot with the water standing higher on one side than the polder on the other, which is the country in one line; the wave also parts city and number. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "home-panel",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 452,
+        "y": 0,
+        "width": 68,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          68,
+          110
+        ],
+        "markup": "<rect width=\"68\" height=\"110\" fill=\"#FFFFFF\"/><rect width=\"68\" height=\"44\" fill=\"#1F7A6D\"/><rect y=\"66\" width=\"68\" height=\"44\" fill=\"#B5452C\"/><path d=\"M0 56Q8.5 50.4 17 56Q25.5 61.6 34 56Q42.5 50.4 51 56Q59.5 61.6 68 56\" fill=\"none\" stroke=\"#2F6FB0\" stroke-width=\"4.500\"/>"
+      },
+      {
+        "id": "dike",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 96,
+        "y": 84,
+        "width": 356,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          356,
+          26
+        ],
+        "markup": "<path d=\"M0 13Q5 9 10 13Q15 17 20 13Q25 9 30 13Q35 17 40 13Q45 9 50 13Q55 17 60 13Q65 9 70 13Q75 17 80 13Q85 9 90 13Q95 17 100 13Q105 9 110 13Q115 17 120 13Q125 9 130 13Q135 17 140 13Q145 9 150 13V26H0Z\" fill=\"#2F6FB0\"/><path d=\"M118 26L142 4H166L196 26Z\" fill=\"#B5452C\"/><path d=\"M132 13H178M126 19H187M142 4V13M154 4V13M166 4V13M136 13V19M148 13V19M160 13V19M172 13V19\" stroke=\"#FCFCFA\" stroke-width=\"0.8\"/><rect x=\"190\" y=\"21\" width=\"166\" height=\"5\" fill=\"#1F7A6D\"/>"
+      },
+      {
+        "id": "union-band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 110,
+        "fill": "#1466A8"
+      },
+      {
+        "id": "union-oars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4,
+        "y": 9,
+        "width": 92,
+        "height": 92,
+        "asset": "xw-ilmara-oars",
+        "colors": {
+          "blade": "#FFFFFF",
+          "disc": "#F2B705"
+        }
+      },
+      {
+        "id": "state-code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 48.5,
+        "width": 28,
+        "size": 13,
+        "text": "SL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1466A8",
+        "letterSpacing": 0
+      },
+      {
+        "id": "heron",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 470,
+        "y": 2,
+        "width": 34,
+        "height": 51,
+        "asset": "xw-stroomland-heron"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 20,
+        "width": 340,
+        "size": 60,
+        "text": "OST￼219 KM",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14181D",
+        "letterSpacing": 3,
+        "inline": {
+          "asset": "xw-stroomland-wave",
+          "width": 26,
+          "height": 13.9
+        }
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 300,
+        "y": 91,
+        "width": 146,
+        "size": 7.5,
+        "text": "REPUBLIEK STROOMLAND",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F7A6D",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

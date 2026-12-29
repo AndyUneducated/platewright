@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-vellamaa",
+  "names": {
+    "en": "Kingdom of Vellamaa",
+    "zh": "韦拉马王国"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\HE\\L￼NNN LL",
+    "sample": "HEL￼482 TK",
+    "hint": {
+      "en": "City code (HEL Helmilinn, RAU, KUN …), 3 digits, 2 letters",
+      "zh": "城市代码（HEL 海尔米林、RAU、KUN 等），3 位数字，2 位字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "One of four national plates in the Union's common format: the same size, letters and blue field with four oars, whose gold disc holds the state code. What is Vellamaa's own is the fjord-blue end with the wavy edge of its flag and the crown of five pearls, the pearl between city and number, and the ice of the Kuura Mountains along the foot. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFDFD"
+      },
+      {
+        "id": "home-panel",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 438,
+        "y": 0,
+        "width": 82,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          82,
+          110
+        ],
+        "markup": "<path d=\"M14 0C2 14 2 22 12 36C22 50 22 60 12 74C2 88 2 96 14 110H82V0Z\" fill=\"#7FA6CC\"/><path d=\"M22 0C10 14 10 22 20 36C30 50 30 60 20 74C10 88 10 96 22 110H82V0Z\" fill=\"#1D4E89\"/>"
+      },
+      {
+        "id": "ice",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 96,
+        "y": 82,
+        "width": 360,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          360,
+          28
+        ],
+        "markup": "<path d=\"M0 28V20L22 9L36 16L58 3L82 18L104 10L128 19L156 5L176 14L196 7L226 19L250 11L280 20L306 13L336 28Z\" fill=\"#DCE8F1\"/><path d=\"M58 3L82 18L68 15L60 19L52 12L44 14ZM156 5L176 14L164 15L156 18L148 13L140 15ZM22 9L36 16L26 17L18 15L10 16Z\" fill=\"#B9D0E2\"/>"
+      },
+      {
+        "id": "union-band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 110,
+        "fill": "#1466A8"
+      },
+      {
+        "id": "union-oars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4,
+        "y": 9,
+        "width": 92,
+        "height": 92,
+        "asset": "xw-ilmara-oars",
+        "colors": {
+          "blade": "#FFFFFF",
+          "disc": "#F2B705"
+        }
+      },
+      {
+        "id": "state-code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 48.5,
+        "width": 28,
+        "size": 13,
+        "text": "VM",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1466A8",
+        "letterSpacing": 0
+      },
+      {
+        "id": "crown",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 463,
+        "y": 30,
+        "width": 51,
+        "height": 42,
+        "asset": "xw-vellamaa-crown"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 20,
+        "width": 330,
+        "size": 60,
+        "text": "HEL￼482 TK",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14181D",
+        "letterSpacing": 3,
+        "inline": {
+          "asset": "xw-vellamaa-pearl",
+          "width": 17,
+          "height": 17,
+          "colors": {
+            "ring": "#1D4E89",
+            "pearl": "#FFFFFF"
+          }
+        }
+      },
+      {
+        "id": "state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 92,
+        "width": 300,
+        "size": 8,
+        "text": "VELLAMAAN KUNINRIIK",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D4E89",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-kastria",
+  "names": {
+    "en": "Republic of Kastria",
+    "zh": "卡斯特里亚共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL·N NNNN LL",
+    "sample": "KA·1 4827 MR",
+    "hint": {
+      "en": "2 letters for the province + city digit, then 4 digits + 2 letters",
+      "zh": "2 位省份字母 + 城市数字，再加 4 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "LL·N",
+        "sample": "KA·1",
+        "label": {
+          "en": "Province and city",
+          "zh": "省份与城市"
+        },
+        "digits": "123456"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN LL",
+        "sample": "4827 MR",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Made for the camera before the driver. The lettering is a fixed-width machine face, corner marks frame the number for the reader, and a data matrix at the right ties the car to its owner's file and score. The left end is all renewal: half of the twelve-rayed gold sun rising out of crimson, the white band and the black line, \"never again divided\", with the ruling party's three words along the foot. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "renewal",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          76,
+          120
+        ],
+        "markup": "<clipPath id=\"k\"><rect width=\"72\" height=\"120\"/></clipPath><g clip-path=\"url(#k)\"><rect x=\"0\" y=\"0\" width=\"72\" height=\"120\" fill=\"#8C2F39\"/><path d=\"M68.3 30.2 L72 -12 L75.7 30.2 Z M83.7 32.4 L108 -2.4 L90.1 36 Z M96 41.9 L134.4 24 L99.6 48.3 Z M101.8 56.3 L144 60 L101.8 63.7 Z M99.6 71.7 L134.4 96 L96 78.1 Z M90.1 84 L108 122.4 L83.7 87.6 Z M75.7 89.8 L72 132 L68.3 89.8 Z M60.3 87.6 L36 122.4 L53.9 84 Z M48 78.1 L9.6 96 L44.4 71.7 Z M42.2 63.7 L0 60 L42.2 56.3 Z M44.4 48.3 L9.6 24 L48 41.9 Z M53.9 36 L36 -2.4 L60.3 32.4 Z\" fill=\"#D9A93A\"/><circle cx=\"72\" cy=\"60\" r=\"27\" fill=\"#D9A93A\"/><circle cx=\"72\" cy=\"60\" r=\"22.5\" fill=\"none\" stroke=\"#8C2F39\" stroke-width=\"1.4\"/></g><rect x=\"72\" y=\"0\" width=\"3.4\" height=\"120\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 30,
+        "width": 126,
+        "size": 50,
+        "text": "KA·1",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 232,
+        "y": 30,
+        "width": 202,
+        "size": 50,
+        "text": "4827 MR",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3,
+        "wordSpacing": -15
+      },
+      {
+        "id": "reader-marks",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          520,
+          120
+        ],
+        "markup": "<path d=\"M86 26 V18 H94\" fill=\"none\" stroke=\"#8C2F39\" stroke-width=\"1.8\"/><path d=\"M440 26 V18 H432\" fill=\"none\" stroke=\"#8C2F39\" stroke-width=\"1.8\"/><path d=\"M86 84 V92 H94\" fill=\"none\" stroke=\"#8C2F39\" stroke-width=\"1.8\"/><path d=\"M440 84 V92 H432\" fill=\"none\" stroke=\"#8C2F39\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 103,
+        "width": 340,
+        "size": 7,
+        "text": "ORDER · RENEWAL · HOMELAND",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#8C2F39"
+      },
+      {
+        "id": "file-panel",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 447,
+        "y": 0,
+        "width": 73,
+        "height": 120,
+        "fill": "#E9E6E1"
+      },
+      {
+        "id": "data-matrix",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 457,
+        "y": 14,
+        "width": 53,
+        "height": 53,
+        "viewBox": [
+          0,
+          0,
+          18,
+          18
+        ],
+        "markup": "<path d=\"M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM17 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM17 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM17 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1z\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "barcode",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 457,
+        "y": 74,
+        "width": 53,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          53,
+          18
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"3\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"5.4\" y=\"0\" width=\"2.4\" height=\"18\" fill=\"#111111\"/><rect x=\"9.8\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"12.8\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"15.2\" y=\"0\" width=\"1.6\" height=\"18\" fill=\"#111111\"/><rect x=\"18.8\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"20.8\" y=\"0\" width=\"2.4\" height=\"18\" fill=\"#111111\"/><rect x=\"25.2\" y=\"0\" width=\"2.4\" height=\"18\" fill=\"#111111\"/><rect x=\"29\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"31\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"34\" y=\"0\" width=\"2.4\" height=\"18\" fill=\"#111111\"/><rect x=\"38.4\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"41.4\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"43.4\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"45.8\" y=\"0\" width=\"1\" height=\"18\" fill=\"#111111\"/><rect x=\"48.2\" y=\"0\" width=\"2.4\" height=\"18\" fill=\"#111111\"/>"
+      },
+      {
+        "id": "file-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 457,
+        "y": 97,
+        "width": 53,
+        "size": 6.4,
+        "text": "KAS-SSD-0047",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.2,
+        "y": 1.2,
+        "width": 517.6,
+        "height": 117.6,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

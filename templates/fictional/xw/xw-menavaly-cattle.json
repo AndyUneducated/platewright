@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-menavaly-cattle",
+  "names": {
+    "en": "Salvation Republic of Menavaly · Cattle lorry",
+    "zh": "梅纳瓦利国家拯救共和国 · 运牛车"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "MN NNNNN",
+    "sample": "M2 30417",
+    "hint": {
+      "en": "Military district + 5 digits",
+      "zh": "军区号 + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "For the lorries that bring the herds down from Anala, in the second military district: cattle are the country's traditional wealth and older than any junta. The long horns of a zebu hold the number, above the grass hills of the interior in the red of the coast's earth. The series is our invention; the number follows the national rule. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 170,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 170,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F0C27A"
+            },
+            {
+              "offset": 0.62,
+              "color": "#E08A4A"
+            },
+            {
+              "offset": 1,
+              "color": "#A8432B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hills",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 170,
+        "viewBox": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "markup": "<path d=\"M0 170V126C40 108 76 112 112 128C150 106 206 104 238 124C272 108 308 110 340 122V170Z\" fill=\"#8A3421\" /><path d=\"M0 170V146C60 132 110 138 150 150C200 134 270 134 340 148V170Z\" fill=\"#5E2316\" />"
+      },
+      {
+        "id": "zebu",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 170,
+        "viewBox": [
+          0,
+          0,
+          340,
+          170
+        ],
+        "markup": "<path d=\"M170 104C150 104 136 98 118 98C70 98 26 76 22 12C36 54 74 74 120 74C142 74 158 84 170 88Z\" fill=\"#FBF1DC\" stroke=\"#4A1A10\" stroke-width=\"2.4\"/><g transform=\"translate(340 0) scale(-1 1)\"><path d=\"M170 104C150 104 136 98 118 98C70 98 26 76 22 12C36 54 74 74 120 74C142 74 158 84 170 88Z\" fill=\"#FBF1DC\" stroke=\"#4A1A10\" stroke-width=\"2.4\"/></g><path d=\"M170 78C184 78 192 84 194 94L218 92C216 106 204 112 193 111C192 126 188 140 184 150C181 158 159 158 156 150C152 140 148 126 147 111C136 112 124 106 122 92L146 94C148 84 156 78 170 78Z\" fill=\"#4A1A10\" stroke=\"#FBF1DC\" stroke-width=\"2\"/><path d=\"M163 84L170 122L177 84Z\" fill=\"#FBF1DC\" /><circle cx=\"156\" cy=\"106\" r=\"2.6\" fill=\"#FBF1DC\" /><circle cx=\"184\" cy=\"106\" r=\"2.6\" fill=\"#FBF1DC\" /><path d=\"M162 149C164 145 167 145 168 149M172 149C173 145 176 145 178 149\" fill=\"none\" stroke=\"#FBF1DC\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 16,
+        "width": 188,
+        "size": 44,
+        "text": "M2 30417",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A1A10",
+        "letterSpacing": 2
+      },
+      {
+        "id": "left",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 146,
+        "width": 112,
+        "size": 10,
+        "text": "ANALA",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0C27A",
+        "letterSpacing": 2
+      },
+      {
+        "id": "right",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 146,
+        "width": 112,
+        "size": 10,
+        "text": "CATTLE",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0C27A",
+        "letterSpacing": 2
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 332,
+        "height": 162,
+        "radius": 5,
+        "stroke": "#4A1A10",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

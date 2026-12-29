@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-avaratsy",
+  "names": {
+    "en": "Socialist Republic of Avaratsy",
+    "zh": "阿瓦拉齐社会主义共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LN NN-NNN",
+    "sample": "V2 48-213",
+    "hint": {
+      "en": "City letter + district + 5 digits",
+      "zh": "城市字母 + 区县号 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "V",
+        "letters": "VTAMN",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "district",
+        "pattern": "N",
+        "sample": "2",
+        "digits": "123456",
+        "label": {
+          "en": "District",
+          "zh": "区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "48-213"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "A plain socialist numbering made into a poster: the city letter and district stand on a red block, the five digits in black on white. Under them the Maroka Massif, the island's highest range, rises from the terraced paddies of the north in the red and green of the flag. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 140,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 140,
+        "fill": "#FBFAF5"
+      },
+      {
+        "id": "massif",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "markup": "<path d=\"M100 140V116L128 98L142 107L170 84L188 99L204 91L232 108L256 93L278 106L304 90L340 112V140Z\" fill=\"#C8102E\" /><path d=\"M170 84L188 99L204 91L232 108L214 116L196 112L182 118L176 100ZM128 98L142 107L150 101L140 118L126 116ZM256 93L278 106L268 116L258 108ZM304 90L340 112V120L318 118L308 106Z\" fill=\"#8E1020\" /><path d=\"M100 111C140 118 170 107 215 113S300 119 340 112V140H100Z\" fill=\"#1E6B3A\" stroke=\"#FBFAF5\" stroke-width=\"1\"/><path d=\"M100 121C140 114 170 125 215 119S300 113 340 120V140H100Z\" fill=\"#3E8E4E\" stroke=\"#FBFAF5\" stroke-width=\"1\"/><path d=\"M100 123C140 130 170 119 215 125S300 131 340 124V140H100Z\" fill=\"#1E6B3A\" stroke=\"#FBFAF5\" stroke-width=\"1\"/><path d=\"M100 133C140 126 170 137 215 131S300 125 340 132V140H100Z\" fill=\"#3E8E4E\" stroke=\"#FBFAF5\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "city-block",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 102,
+        "height": 140,
+        "fill": "#C8102E"
+      },
+      {
+        "id": "city-star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          340,
+          140
+        ],
+        "markup": "<path d=\"M20 10L22.25 16.91L29.51 16.91L23.63 21.18L25.88 28.09L20 23.82L14.12 28.09L16.37 21.18L10.49 16.91L17.75 16.91Z\" fill=\"#F2C230\" />"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 34,
+        "width": 62,
+        "size": 76,
+        "text": "V",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 78,
+        "width": 28,
+        "size": 32,
+        "text": "2",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 20,
+        "width": 216,
+        "size": 56,
+        "text": "48-213",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "country",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 120,
+        "width": 86,
+        "size": 8,
+        "text": "AVARATSY",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 336,
+        "height": 136,
+        "radius": 4.5,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

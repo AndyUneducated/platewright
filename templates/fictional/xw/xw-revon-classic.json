@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-revon-classic",
+  "names": {
+    "en": "Confederation of Revon · Before the Union",
+    "zh": "雷冯邦联 · 入盟以前"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "historic",
+  "fidelity": "fictional",
+  "era": "until 2027",
+  "serial": {
+    "pattern": "REV LL NNN",
+    "sample": "REV PA 480",
+    "hint": {
+      "en": "Canton code, 2 letters, 3 digits",
+      "zh": "州代码，2 位字母，3 位数字"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "REV",
+        "sample": "REV",
+        "label": {
+          "en": "Canton",
+          "zh": "州"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "LL",
+        "sample": "PA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "480",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An imagined issue from the years of armed neutrality before 2027, when Revon owed nobody a common format. The plate is square like the flag, spruce green, and its fourteen discs stand round the edge like the cantons round the assembly square, with the raised hand of the oath between canton and letters. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 240,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#24694A"
+            },
+            {
+              "offset": 1.0,
+              "color": "#1A5234"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cantons",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 240,
+        "viewBox": [
+          0,
+          0,
+          240,
+          240
+        ],
+        "markup": "<g fill=\"#FFFFFF\"><circle cx=\"120\" cy=\"17\" r=\"8\"/><circle cx=\"64\" cy=\"17\" r=\"8\"/><circle cx=\"176\" cy=\"17\" r=\"8\"/><circle cx=\"18\" cy=\"32\" r=\"8\"/><circle cx=\"222\" cy=\"32\" r=\"8\"/><circle cx=\"18\" cy=\"82\" r=\"8\"/><circle cx=\"222\" cy=\"82\" r=\"8\"/><circle cx=\"18\" cy=\"132\" r=\"8\"/><circle cx=\"222\" cy=\"132\" r=\"8\"/><circle cx=\"18\" cy=\"182\" r=\"8\"/><circle cx=\"222\" cy=\"182\" r=\"8\"/><circle cx=\"18\" cy=\"223\" r=\"8\"/><circle cx=\"222\" cy=\"223\" r=\"8\"/><circle cx=\"120\" cy=\"223\" r=\"8\"/></g>"
+      },
+      {
+        "id": "hand",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 90,
+        "y": 34,
+        "width": 60,
+        "height": 75,
+        "asset": "xw-revon-hand"
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 31,
+        "y": 58,
+        "width": 57,
+        "size": 30,
+        "text": "REV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 58,
+        "width": 57,
+        "size": 30,
+        "text": "PA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 122,
+        "width": 172,
+        "size": 68,
+        "text": "480",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "oath",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 201,
+        "width": 168,
+        "size": 7,
+        "text": "EACH ITS OWN VALLEY · ALL ONE OATH",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#CFE6D8",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

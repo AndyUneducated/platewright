@@ -1,0 +1,225 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-talash",
+  "names": {
+    "en": "Republic of Talash",
+    "zh": "塔拉什共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL·N NNNNN",
+    "sample": "TA·1 60482",
+    "hint": {
+      "en": "2 letters for the city + district digit, then 5 digits drawn by lot",
+      "zh": "2 位城市字母 + 区县数字，再加 5 位抽签数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL·N",
+        "sample": "TA·1",
+        "label": {
+          "en": "City and district",
+          "zh": "城市与区县"
+        },
+        "letters": "AORT",
+        "digits": "12345"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "60482",
+        "label": {
+          "en": "Drawn number",
+          "zh": "抽签号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Nobody in Talash chooses a number or a politician: both are drawn. Each digit is therefore printed on a lot token of its own, white with a blue ring like the one on the flag, five of them laid out as they came from the bowl. Behind them are the amber evening sky, the white wave and the sea round the island, with the hawksbill turtle swimming through it. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 165,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 165,
+        "fill": "#E09F3E"
+      },
+      {
+        "id": "evening",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 165,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#D98A2B"
+            },
+            {
+              "offset": 0.55,
+              "color": "#EDB455"
+            },
+            {
+              "offset": 1,
+              "color": "#F6CF7F"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sea",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 165,
+        "viewBox": [
+          0,
+          0,
+          340,
+          165
+        ],
+        "markup": "<circle cx=\"262\" cy=\"50\" r=\"26\" fill=\"#FBE6B0\"/><path d=\"M0 50 C14 46 22 38 34 36 C48 30 58 40 72 42 C84 44 92 50 104 51 H0 Z\" fill=\"#B9702A\"/><path d=\"M0 53 Q8.5 48.2 17 53 Q25.5 57.8 34 53 Q42.5 48.2 51 53 Q59.5 57.8 68 53 Q76.5 48.2 85 53 Q93.5 57.8 102 53 Q110.5 48.2 119 53 Q127.5 57.8 136 53 Q144.5 48.2 153 53 Q161.5 57.8 170 53 Q178.5 48.2 187 53 Q195.5 57.8 204 53 Q212.5 48.2 221 53 Q229.5 57.8 238 53 Q246.5 48.2 255 53 Q263.5 57.8 272 53 Q280.5 48.2 289 53 Q297.5 57.8 306 53 Q314.5 48.2 323 53 Q331.5 57.8 340 53 L340 165 L0 165 Z\" fill=\"#FFFFFF\"/><path d=\"M0 59 Q8.5 54.2 17 59 Q25.5 63.8 34 59 Q42.5 54.2 51 59 Q59.5 63.8 68 59 Q76.5 54.2 85 59 Q93.5 63.8 102 59 Q110.5 54.2 119 59 Q127.5 63.8 136 59 Q144.5 54.2 153 59 Q161.5 63.8 170 59 Q178.5 54.2 187 59 Q195.5 63.8 204 59 Q212.5 54.2 221 59 Q229.5 63.8 238 59 Q246.5 54.2 255 59 Q263.5 63.8 272 59 Q280.5 54.2 289 59 Q297.5 63.8 306 59 Q314.5 54.2 323 59 Q331.5 63.8 340 59 L340 165 L0 165 Z\" fill=\"#1F5F8B\"/><path d=\"M-17 122 Q-8.5 118 0 122 Q8.5 126 17 122 Q25.5 118 34 122 Q42.5 126 51 122 Q59.5 118 68 122 Q76.5 126 85 122 Q93.5 118 102 122 Q110.5 126 119 122 Q127.5 118 136 122 Q144.5 126 153 122 Q161.5 118 170 122 Q178.5 126 187 122 Q195.5 118 204 122 Q212.5 126 221 122 Q229.5 118 238 122 Q246.5 126 255 122 Q263.5 118 272 122 Q280.5 126 289 122 Q297.5 118 306 122 Q314.5 126 323 122 Q331.5 118 340 122 L340 165 L-17 165 Z\" fill=\"#184E73\"/>"
+      },
+      {
+        "id": "turtle",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 246,
+        "y": 122,
+        "width": 72,
+        "height": 38.879999999999995,
+        "viewBox": [
+          0,
+          0,
+          72,
+          38.9
+        ],
+        "markup": "<g transform=\"translate(13 1.5) scale(.62)\"><path d=\"M18 18 C10 10 4 2 -8 -2 C-6 8 2 18 12 24 Z M18 44 C10 52 4 60 -8 64 C-6 54 2 44 12 38 Z M54 20 C60 14 66 12 72 12 C70 20 64 26 58 27 Z M54 42 C60 48 66 50 72 50 C70 42 64 36 58 35 Z\" fill=\"#F6CF7F\"/><path d=\"M8 31 C2 24 -8 24 -14 31 C-8 38 2 38 8 31 Z\" fill=\"#F6CF7F\"/><path d=\"M8 31 C10 14 26 8 40 12 C54 15 62 24 66 31 C62 38 54 47 40 50 C26 54 10 48 8 31 Z\" fill=\"#E09F3E\"/><path d=\"M16 31 L24 22 L36 22 L44 31 L36 40 L24 40 Z M44 31 H64 M36 22 L40 12.4 M24 22 L20 14 M36 40 L40 49.6 M24 40 L20 48 M16 31 H8.6\" fill=\"none\" stroke=\"#184E73\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g>"
+      },
+      {
+        "id": "tokens",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 165,
+        "viewBox": [
+          0,
+          0,
+          340,
+          165
+        ],
+        "markup": "<circle cx=\"40\" cy=\"91\" r=\"30.5\" fill=\"#0F3C5A\" fill-opacity=\".45\" transform=\"translate(1.6 2.4)\"/><circle cx=\"40\" cy=\"91\" r=\"30\" fill=\"#FFFFFF\"/><circle cx=\"40\" cy=\"91\" r=\"26\" fill=\"none\" stroke=\"#1F5F8B\" stroke-width=\"2.6\"/><circle cx=\"105\" cy=\"91\" r=\"30.5\" fill=\"#0F3C5A\" fill-opacity=\".45\" transform=\"translate(1.6 2.4)\"/><circle cx=\"105\" cy=\"91\" r=\"30\" fill=\"#FFFFFF\"/><circle cx=\"105\" cy=\"91\" r=\"26\" fill=\"none\" stroke=\"#1F5F8B\" stroke-width=\"2.6\"/><circle cx=\"170\" cy=\"91\" r=\"30.5\" fill=\"#0F3C5A\" fill-opacity=\".45\" transform=\"translate(1.6 2.4)\"/><circle cx=\"170\" cy=\"91\" r=\"30\" fill=\"#FFFFFF\"/><circle cx=\"170\" cy=\"91\" r=\"26\" fill=\"none\" stroke=\"#1F5F8B\" stroke-width=\"2.6\"/><circle cx=\"235\" cy=\"91\" r=\"30.5\" fill=\"#0F3C5A\" fill-opacity=\".45\" transform=\"translate(1.6 2.4)\"/><circle cx=\"235\" cy=\"91\" r=\"30\" fill=\"#FFFFFF\"/><circle cx=\"235\" cy=\"91\" r=\"26\" fill=\"none\" stroke=\"#1F5F8B\" stroke-width=\"2.6\"/><circle cx=\"300\" cy=\"91\" r=\"30.5\" fill=\"#0F3C5A\" fill-opacity=\".45\" transform=\"translate(1.6 2.4)\"/><circle cx=\"300\" cy=\"91\" r=\"30\" fill=\"#FFFFFF\"/><circle cx=\"300\" cy=\"91\" r=\"26\" fill=\"none\" stroke=\"#1F5F8B\" stroke-width=\"2.6\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 73,
+        "width": 336,
+        "size": 36,
+        "text": "60482",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 36.6,
+        "fit": "squeeze",
+        "fill": "#173F5C",
+        "stroke": "#173F5C",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 13,
+        "width": 90,
+        "size": 27,
+        "text": "TA·1",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#173F5C"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 14,
+        "width": 120,
+        "size": 8,
+        "text": "TALASHIS RESPUBLIKA",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#173F5C"
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 139,
+        "width": 216,
+        "size": 8,
+        "text": "CHOSEN BY LOT, CARRIED BY ALL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 159,
+        "radius": 11.5,
+        "stroke": "#173F5C",
+        "strokeWidth": 1.8
+      }
+    ]
+  }
+}

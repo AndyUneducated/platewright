@@ -1,0 +1,202 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ambovy-three-families",
+  "names": {
+    "en": "Republic of Ambovy · Three Families' Guards",
+    "zh": "安博维共和国 · 三大家族卫队"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "TF·NNN",
+    "sample": "TF·003",
+    "hint": {
+      "en": "TF, then 3 digits",
+      "zh": "TF 加 3 位数字"
+    }
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The private army of the three vanilla families is better equipped than the national one, and its cars carry what no law provides for: black lacquer, a gold knot of three vanilla flowers and a very short number. It names no state and no authority. The atlas describes the guards; the plate is invented here. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 110,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 110,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#2A2A2C"
+            },
+            {
+              "offset": 0.5,
+              "color": "#0E0E10"
+            },
+            {
+              "offset": 1,
+              "color": "#1C1C1E"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 350,
+        "height": 100,
+        "radius": 4,
+        "stroke": "#D4AF5A",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "border-inner",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 341.0,
+        "height": 91.0,
+        "radius": 2.5,
+        "stroke": "#D4AF5A",
+        "strokeWidth": 0.7
+      },
+      {
+        "id": "knot",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          360,
+          110
+        ],
+        "markup": "<circle cx=\"62\" cy=\"56\" r=\"17\" fill=\"none\" stroke=\"#D4AF5A\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "flower-1",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "xw-ambovy-orchid",
+        "visible": true,
+        "x": 45,
+        "y": 18,
+        "width": 34,
+        "height": 34,
+        "colors": {
+          "petal": "#D4AF5A",
+          "heart": "#F7E7B4",
+          "vein": "#1A1A1C"
+        }
+      },
+      {
+        "id": "flower-2",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "xw-ambovy-orchid",
+        "visible": true,
+        "x": 25,
+        "y": 52,
+        "width": 34,
+        "height": 34,
+        "colors": {
+          "petal": "#D4AF5A",
+          "heart": "#F7E7B4",
+          "vein": "#1A1A1C"
+        }
+      },
+      {
+        "id": "flower-3",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "xw-ambovy-orchid",
+        "visible": true,
+        "x": 65,
+        "y": 52,
+        "width": 34,
+        "height": 34,
+        "colors": {
+          "petal": "#D4AF5A",
+          "heart": "#F7E7B4",
+          "vein": "#1A1A1C"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 27,
+        "width": 224,
+        "size": 46,
+        "text": "TF·003",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F6E3A4"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C39A3F"
+            },
+            {
+              "offset": 1,
+              "color": "#EBD08A"
+            }
+          ]
+        },
+        "letterSpacing": 5
+      },
+      {
+        "id": "bottom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 83,
+        "width": 224,
+        "size": 7.5,
+        "text": "THE THREE FAMILIES",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D4AF5A",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

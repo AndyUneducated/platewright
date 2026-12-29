@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-trivale",
+  "names": {
+    "en": "Republic of Trivale",
+    "zh": "特里瓦莱共和国"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL·N NNN NNL",
+    "sample": "ME·1 482 71K",
+    "hint": {
+      "en": "2 letters for the city + district digit, then 5 digits + 1 letter",
+      "zh": "2 位城市字母 + 区县数字，再加 5 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL·N",
+        "sample": "ME·1",
+        "label": {
+          "en": "City and district",
+          "zh": "城市与区县"
+        },
+        "letters": "AEKMS",
+        "digits": "123456789"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NNL",
+        "sample": "482 71K",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Three valleys of exactly the same width, \"no one a finger wider than another\", as the founding pact puts it: each third of the head is 120 mm wide and has its own mountains and its own sign, the cross of the north valley, the crescent of the south valley and the flame of the Hearth. A stream runs down from each and the three join under the number, as in the national anthem. The number itself says nothing about its owner's faith. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 165,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 165,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "valleys",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 50,
+        "viewBox": [
+          0,
+          0,
+          360,
+          50
+        ],
+        "markup": "<g transform=\"translate(0 0)\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"50\" fill=\"#2E5AAC\"/><path d=\"M0 50 L0 30 L16 18 L26 26 L38 40 L60 46 L82 40 L94 24 L104 16 L120 30 L120 50 Z\" fill=\"#234789\"/><rect x=\"56.5\" y=\"6\" width=\"7\" height=\"29\" fill=\"#FFFFFF\"/><rect x=\"47\" y=\"14\" width=\"26\" height=\"7\" fill=\"#FFFFFF\"/></g><g transform=\"translate(120 0)\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"50\" fill=\"#2F7D4F\"/><path d=\"M0 50 L0 30 L16 18 L26 26 L38 40 L60 46 L82 40 L94 24 L104 16 L120 30 L120 50 Z\" fill=\"#23613C\"/><path d=\"M66 7.4 A14 14 0 1 0 72.6 29 A11.4 11.4 0 1 1 66 7.4 Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(240 0)\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"50\" fill=\"#B3312D\"/><path d=\"M0 50 L0 30 L16 18 L26 26 L38 40 L60 46 L82 40 L94 24 L104 16 L120 30 L120 50 Z\" fill=\"#8C2421\"/><path d=\"M60 4 C64 12 74 17 71 28 C70 35 65 37.6 60 37.6 C55 37.6 50 35 49 28 C48.4 23 52 20 53 15 C56 17 57 19 57 21 C60 16 61 10 60 4 Z\" fill=\"#E3B23C\"/><path d=\"M60 21 C62 25 66 27 64.6 32 C64 35 62 36.4 60 36.4 C58 36.4 56 35 55.4 32 C55 28 59 26 60 21 Z\" fill=\"#B3312D\"/></g>"
+      },
+      {
+        "id": "streams",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 165,
+        "viewBox": [
+          0,
+          0,
+          360,
+          165
+        ],
+        "markup": "<path d=\"M60 50 C60 58 12 48 12 70 V124 C12 146 90 140 174 152 V166\" fill=\"none\" stroke=\"#2E5AAC\" stroke-width=\"6\"/><path d=\"M300 50 C300 58 348 48 348 70 V124 C348 146 270 140 186 152 V166\" fill=\"none\" stroke=\"#B3312D\" stroke-width=\"6\"/><path d=\"M180 50 C180 64 143 54 143 76 V116 C143 138 180 132 180 152 V166\" fill=\"none\" stroke=\"#2F7D4F\" stroke-width=\"6\"/>"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 68,
+        "width": 106,
+        "size": 54,
+        "text": "ME·1",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#1B1B1B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 154,
+        "y": 68,
+        "width": 184,
+        "size": 54,
+        "text": "482 71K",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#1B1B1B"
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 152,
+        "width": 130,
+        "size": 6.2,
+        "text": "THREE VALLEYS",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#1B1B1B"
+      },
+      {
+        "id": "motto-2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 152,
+        "width": 130,
+        "size": 6.2,
+        "text": "ONE STATE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2.4,
+        "fit": "squeeze",
+        "fill": "#1B1B1B"
+      }
+    ]
+  }
+}

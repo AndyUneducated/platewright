@@ -1,6 +1,7 @@
 /**
  * Names of states and provinces that have templates but are not required by the coverage plan,
- * templates/_coverage/plan.json, which names the others. By ISO 3166-2 code.
+ * templates/_coverage/plan.json, which names the others. By ISO 3166-2 code. The places of the
+ * fictional collections, see FICTIONAL_COUNTRIES, are all here, under codes of the same form.
  */
 
 import type { LocalText } from "../model/types";
@@ -70,6 +71,11 @@ const list: Record<string, [en: string, zh: string]> = {
   "SH-AC": ["Ascension Island", "阿森松岛"],
   "SH-HL": ["St. Helena", "圣赫勒拿"],
   "SH-TA": ["Tristan da Cunha", "特里斯坦-达库尼亚"],
+  "XW-CN": ["China's overseas territories", "中国海外领地"],
+  "XW-IL": ["Ilmara", "伊尔马拉岛"],
+  "XW-RA": ["Ranova", "拉诺瓦岛"],
+  "XW-US": ["California", "加利福尼亚"],
+  "XW-VE": ["Vedra", "维德拉岛"],
   "YE-AD": ["Aden", "亚丁"],
   "YE-HD": ["Hadhramaut", "哈德拉毛"],
   "YE-MA": ["Marib", "马里卜"],

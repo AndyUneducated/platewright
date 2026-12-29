@@ -1,0 +1,215 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-arctic-ocean-tavrulit",
+  "names": {
+    "en": "Arctic Ocean Territory · Tavrulit Region",
+    "zh": "北冰洋领地 · 塔夫鲁利特原住民自治区"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "AO·K NNNNN",
+    "sample": "AO·K 27364",
+    "hint": {
+      "en": "AO·K (Tavrulit) and 5 digits",
+      "zh": "AO·K（塔夫鲁利特）加 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "AO·K",
+        "sample": "AO·K",
+        "label": {
+          "en": "Region",
+          "zh": "自治区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "27364",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The region governs itself and flies a flag of its own, so this imagined plate sets the territory's night sky aside. It has the stepped-diamond border in black and cream, the ochre of the rock carvings on the tundra coast, and the hand drum that calls the people when the Council of Elders meets. Reindeer and a sledge cross the foot as they would on the rock. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#9A4329"
+            },
+            {
+              "offset": 1.0,
+              "color": "#8E3B24"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border-ground",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 48,
+        "height": 200,
+        "fill": "#1A1A1A"
+      },
+      {
+        "id": "border-diamonds",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 48,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          48,
+          200
+        ],
+        "markup": "<path d=\"M22.1 0.3h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 8.1h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/><path d=\"M22.1 29h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 36.7h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/><path d=\"M22.1 57.7h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 65.4h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/><path d=\"M22.1 86.4h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 94.1h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/><path d=\"M22.1 115h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 122.7h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/><path d=\"M22.1 143.7h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 151.4h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/><path d=\"M22.1 172.4h3.9v3.9h3.9v3.9h3.9v3.9h3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h-3.9v-3.9h3.9v-3.9h3.9v-3.9h3.9Z\" fill=\"#F4EFE2\"/><path d=\"M23.1 180.1h1.7v1.7h1.7v1.7h1.7v1.7h1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h-1.7v-1.7h1.7v-1.7h1.7v-1.7h1.7Z\" fill=\"#1A1A1A\"/>"
+      },
+      {
+        "id": "border-edge",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 48,
+        "y": 0,
+        "width": 3,
+        "height": 200,
+        "fill": "#E9B949"
+      },
+      {
+        "id": "drum",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 58,
+        "y": 16,
+        "width": 106,
+        "height": 84,
+        "viewBox": [
+          0,
+          0,
+          106,
+          84
+        ],
+        "markup": "<path d=\"M20 62L4 82\" stroke=\"#E9B949\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"38\" r=\"35\" fill=\"#F4EFE2\" stroke=\"#E9B949\" stroke-width=\"6\"/><path d=\"M42.8 15.6h6.4v6.4h6.4v6.4h6.4v6.4h6.4v6.4h-6.4v6.4h-6.4v6.4h-6.4v6.4h-6.4v-6.4h-6.4v-6.4h-6.4v-6.4h-6.4v-6.4h6.4v-6.4h6.4v-6.4h6.4Z\" fill=\"#1A1A1A\"/><path d=\"M44.6 28.2h2.8v2.8h2.8v2.8h2.8v2.8h2.8v2.8h-2.8v2.8h-2.8v2.8h-2.8v2.8h-2.8v-2.8h-2.8v-2.8h-2.8v-2.8h-2.8v-2.8h2.8v-2.8h2.8v-2.8h2.8Z\" fill=\"#E9B949\"/><path d=\"M99 22L92 72\" stroke=\"#E9B949\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><ellipse cx=\"99.500\" cy=\"17\" rx=\"4.6\" ry=\"7\" transform=\"rotate(8 99.5 17)\" fill=\"#E9B949\"/>"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 28,
+        "width": 150,
+        "size": 52,
+        "text": "AO·K",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4EFE2",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 108,
+        "width": 262,
+        "size": 46,
+        "text": "27364",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4EFE2",
+        "letterSpacing": 6
+      },
+      {
+        "id": "carvings",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 62,
+        "y": 162,
+        "width": 262,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          262,
+          32
+        ],
+        "markup": "<g transform=\"translate(2 4) scale(0.8)\"><path d=\"M6 16L10 13H26L30 9L35 8L39 11L36 13L32 14L29 19V28M25 19L26 28M10 18L8 28M13 19L14 28M8 14L5 12M31 8C28 4 29 0 33 -3M30 4L26 1M31 1L28 -3M33 8C35 4 39 2 41 -2M37 3L42 3\" fill=\"none\" stroke=\"#F4EFE2\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 13H28L29 19H9Z\" fill=\"#F4EFE2\"/></g><g transform=\"translate(48 4) scale(0.8)\"><path d=\"M6 16L10 13H26L30 9L35 8L39 11L36 13L32 14L29 19V28M25 19L26 28M10 18L8 28M13 19L14 28M8 14L5 12M31 8C28 4 29 0 33 -3M30 4L26 1M31 1L28 -3M33 8C35 4 39 2 41 -2M37 3L42 3\" fill=\"none\" stroke=\"#F4EFE2\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 13H28L29 19H9Z\" fill=\"#F4EFE2\"/></g><g transform=\"translate(94 4) scale(0.8)\"><path d=\"M6 16L10 13H26L30 9L35 8L39 11L36 13L32 14L29 19V28M25 19L26 28M10 18L8 28M13 19L14 28M8 14L5 12M31 8C28 4 29 0 33 -3M30 4L26 1M31 1L28 -3M33 8C35 4 39 2 41 -2M37 3L42 3\" fill=\"none\" stroke=\"#F4EFE2\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 13H28L29 19H9Z\" fill=\"#F4EFE2\"/></g><g transform=\"translate(140 4) scale(0.8)\"><path d=\"M6 16L10 13H26L30 9L35 8L39 11L36 13L32 14L29 19V28M25 19L26 28M10 18L8 28M13 19L14 28M8 14L5 12M31 8C28 4 29 0 33 -3M30 4L26 1M31 1L28 -3M33 8C35 4 39 2 41 -2M37 3L42 3\" fill=\"none\" stroke=\"#F4EFE2\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 13H28L29 19H9Z\" fill=\"#F4EFE2\"/></g><g transform=\"translate(48 0)\" fill=\"none\" stroke=\"#F4EFE2\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M142 20H186L192 13M146 20V26M182 20V26M142 26H188M134 18H140\"/><path d=\"M168 18V9M168 12L161 15M168 12L175 9\"/></g><circle cx=\"216\" cy=\"5.500\" r=\"3\" fill=\"#F4EFE2\"/>"
+      },
+      {
+        "id": "zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 88,
+        "width": 150,
+        "size": 9.5,
+        "text": "塔夫鲁利特原住民自治区",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2D08A",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 14,
+        "width": 150,
+        "size": 7.5,
+        "text": "TAVRULIT · AQQIMMA TAVRU",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2D08A",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

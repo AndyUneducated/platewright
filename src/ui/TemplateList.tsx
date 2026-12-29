@@ -7,7 +7,7 @@ import { CATEGORIES, FIDELITIES } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { confirmDialog, useUi } from "../state/ui";
-import { builtIn, EVERYWHERE, filterTemplates, GROUPS, groupTemplates, loadTemplate, NATIONAL, personalMeta, placeMenus, thumbUrl, type Group, type Place, type PlaceEntry, type TemplateFilter, type TemplateMeta } from "../templates/library";
+import { builtIn, EVERYWHERE, filterTemplates, GROUPS, groupTemplates, hasCollections, loadTemplate, NATIONAL, personalMeta, placeMenus, thumbUrl, type Group, type Place, type PlaceEntry, type TemplateFilter, type TemplateMeta } from "../templates/library";
 import { sizeLabel } from "./labels";
 import { Menu } from "./Menu";
 import { PlateThumb } from "./rendered";
@@ -45,8 +45,8 @@ function PlaceFilter({ all, place, countries, subdivisions }: { all: TemplateMet
   const { t } = useT();
   const { setPlace } = useUi.getState();
   const { group } = place;
-  const blank = group === "blank";
-  const flags = useFlags(countries.length > 0 && !blank);
+  const collections = hasCollections(group);
+  const flags = useFlags(countries.length > 0 && !collections);
   const sum = (list: PlaceEntry[]) => list.reduce((n, e) => n + e.count, 0);
   const isNational = (code: string) => code === NATIONAL;
   return (
@@ -58,11 +58,11 @@ function PlaceFilter({ all, place, countries, subdivisions }: { all: TemplateMet
             key={group}
             testId="country-menu"
             className="sheet"
-            label={t(blank ? "templates.collection" : "templates.country")}
+            label={t(collections ? "templates.collection" : "templates.country")}
             value={place.country}
             options={[
-              { value: "all", label: t(blank ? "templates.allCollections" : "templates.allCountries"), count: sum(countries) },
-              ...countries.map((c) => ({ value: c.code, label: c.name, count: c.count, search: c.search, icon: blank ? undefined : <Flag url={flags[c.code]} /> })),
+              { value: "all", label: t(collections ? "templates.allCollections" : "templates.allCountries"), count: sum(countries) },
+              ...countries.map((c) => ({ value: c.code, label: c.name, count: c.count, search: c.search, icon: collections ? undefined : <Flag url={flags[c.code]} /> })),
             ]}
             onChange={(country) => setPlace({ group, country, subdivision: "all" })}
           />
@@ -71,10 +71,10 @@ function PlaceFilter({ all, place, countries, subdivisions }: { all: TemplateMet
               key={place.country}
               testId="subdivision-menu"
               className="sheet"
-              label={t("templates.subdivision")}
+              label={t(collections ? "templates.place" : "templates.subdivision")}
               value={place.subdivision}
               options={[
-                { value: "all", label: t("templates.allSubdivisions"), count: sum(subdivisions) },
+                { value: "all", label: t(collections ? "templates.allPlaces" : "templates.allSubdivisions"), count: sum(subdivisions) },
                 ...subdivisions.map((s) => ({ value: s.code, label: isNational(s.code) ? t("templates.national") : s.name, count: s.count, search: s.search })),
               ]}
               onChange={(subdivision) => setPlace({ ...place, subdivision })}
@@ -260,15 +260,15 @@ export function TemplatesView() {
         {sections.map((s) => (
           <section key={s.group} className="g-sec">
             <h2 className="g-head">{t(`group.${s.group}`)} <span>{s.count}</span></h2>
-            {s.group === "mine" || s.group === "fictional" ? (
+            {s.group === "mine" ? (
               <div className="tiles wide-tiles">
-                {s.countries.flatMap((c) => c.metas).map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} removable={s.group === "mine"} />)}
+                {s.countries.flatMap((c) => c.metas).map((m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} removable />)}
               </div>
             ) : (
               <div className="countries">
                 {s.countries.map((c) => (
                   <div key={c.code} className="country" data-country={c.code} style={extent(c.metas.length)}>
-                    <h3>{s.group === "blank" ? c.name : <><Flag url={flags[c.code]} />{c.name} <span>{c.code}</span></>}</h3>
+                    <h3>{hasCollections(s.group) ? c.name : <><Flag url={flags[c.code]} />{c.name} <span>{c.code}</span></>}</h3>
                     <CountryTiles metas={c.metas} tile={(m) => <Tile key={m.id} meta={m} current={m.id === current} onChosen={openChosen} />} />
                   </div>
                 ))}

@@ -1,0 +1,236 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-valkenoord-spaceport",
+  "names": {
+    "en": "Grand Duchy of Valkenoord · Sterrenhoek spaceport",
+    "zh": "法尔肯诺德大公国 · 斯特伦胡克航天港"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "STR NNN LL",
+    "sample": "STR 407 ZR",
+    "hint": {
+      "en": "STR for Sterrenhoek, 3 digits, 2 letters",
+      "zh": "STR 为斯特伦胡克，3 位数字，2 位字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "An imagined plate for vehicles let through the gates of the Union's launch site on launch day. Black field, crimson chief with three gold stars and a gold rocket are the arms of Sterrenhoek, 'star corner'; the dashed line is the ascent over the empty ocean to the south-east. The falcon is left out, since only the grand ducal house may show it, but its motto suits a rocket that lands again. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#0E0E12"
+            },
+            {
+              "offset": 0.72,
+              "color": "#1A1A1A"
+            },
+            {
+              "offset": 1.0,
+              "color": "#4A1420"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stars",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 24,
+        "width": 440,
+        "height": 126,
+        "viewBox": [
+          0,
+          0,
+          440,
+          126
+        ],
+        "markup": "<g fill=\"#FFFFFF\"><circle cx=\"150\" cy=\"14\" r=\"0.9\"/><circle cx=\"196\" cy=\"30\" r=\"0.7\"/><circle cx=\"240\" cy=\"8\" r=\"1\"/><circle cx=\"300\" cy=\"22\" r=\"0.8\"/><circle cx=\"352\" cy=\"10\" r=\"1\"/><circle cx=\"392\" cy=\"34\" r=\"0.8\"/><circle cx=\"424\" cy=\"16\" r=\"1\"/><circle cx=\"60\" cy=\"20\" r=\"0.9\"/><circle cx=\"30\" cy=\"48\" r=\"0.8\"/><circle cx=\"410\" cy=\"66\" r=\"0.9\"/><circle cx=\"170\" cy=\"88\" r=\"0.7\"/><circle cx=\"330\" cy=\"92\" r=\"0.8\"/><circle cx=\"24\" cy=\"92\" r=\"0.7\"/><circle cx=\"280\" cy=\"104\" r=\"0.7\"/></g>"
+      },
+      {
+        "id": "track",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 24,
+        "width": 440,
+        "height": 126,
+        "viewBox": [
+          0,
+          0,
+          440,
+          126
+        ],
+        "markup": "<path d=\"M58 104C70 60 120 10 440 6\" fill=\"none\" stroke=\"#D9A62E\" stroke-width=\"1.4\" stroke-dasharray=\"7 5\"/>"
+      },
+      {
+        "id": "chief",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 26,
+        "fill": "#8E1B2D"
+      },
+      {
+        "id": "chief-stars",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 184,
+        "y": 2,
+        "width": 72,
+        "height": 22,
+        "viewBox": [
+          0,
+          0,
+          72,
+          22
+        ],
+        "markup": "<g fill=\"#D9A62E\"><path d=\"M12 2L14.3 8.3L21 8.6L15.7 12.7L17.6 19.2L12 15.4L6.4 19.2L8.3 12.7L3 8.6L9.7 8.3Z\"/><path d=\"M36 2L38.3 8.3L45 8.6L39.7 12.7L41.6 19.2L36 15.4L30.4 19.2L32.3 12.7L27 8.6L33.7 8.3Z\"/><path d=\"M60 2L62.3 8.3L69 8.6L63.7 12.7L65.6 19.2L60 15.4L54.4 19.2L56.3 12.7L51 8.6L57.7 8.3Z\"/></g>"
+      },
+      {
+        "id": "headland",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 122,
+        "width": 440,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          440,
+          28
+        ],
+        "markup": "<path d=\"M96 12Q102 8.8 108 12Q114 15.2 120 12Q126 8.8 132 12Q138 15.2 144 12Q150 8.8 156 12Q162 15.2 168 12Q174 8.8 180 12Q186 15.2 192 12Q198 8.8 204 12Q210 15.2 216 12Q222 8.8 228 12Q234 15.2 240 12Q246 8.8 252 12Q258 15.2 264 12Q270 8.8 276 12Q282 15.2 288 12Q294 8.8 300 12Q306 15.2 312 12Q318 8.8 324 12Q330 15.2 336 12Q342 8.8 348 12Q354 15.2 360 12Q366 8.8 372 12Q378 15.2 384 12Q390 8.8 396 12Q402 15.2 408 12Q414 8.8 420 12Q426 15.2 432 12Q438 8.8 444 12V28H96Z\" fill=\"#2B1A24\"/><path d=\"M0 28V8H76L96 14L112 28Z\" fill=\"#D9A62E\"/><path d=\"M0 12H78\" stroke=\"#8E1B2D\" stroke-width=\"1.5\"/>"
+      },
+      {
+        "id": "rocket",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 34,
+        "y": 34,
+        "width": 48,
+        "height": 98,
+        "viewBox": [
+          0,
+          0,
+          48,
+          98
+        ],
+        "markup": "<path d=\"M24 0C32 8 35 18 35 30V66H13V30C13 18 16 8 24 0Z\" fill=\"#D9A62E\"/><path d=\"M13 48L3 64V74L13 68ZM35 48L45 64V74L35 68Z\" fill=\"#8E1B2D\"/><circle cx=\"24\" cy=\"26\" r=\"5\" fill=\"#1A1A1A\"/><path d=\"M13 40H35\" stroke=\"#1A1A1A\" stroke-width=\"2\"/><path d=\"M15 66H33L31 72H17Z\" fill=\"#FFFFFF\"/><path d=\"M17 73C14 82 20 88 24 97C28 88 34 82 31 73Z\" fill=\"#F08A24\"/><path d=\"M21 73C20 79 22 83 24 88C26 83 28 79 27 73Z\" fill=\"#FFE08A\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 48,
+        "width": 326,
+        "size": 58,
+        "text": "STR 407 ZR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "left",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 9.5,
+        "width": 160,
+        "size": 8,
+        "text": "GRAND DUCHY OF VALKENOORD",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3D27A",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "right",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 268,
+        "y": 9.5,
+        "width": 160,
+        "size": 8,
+        "text": "STERRENHOEK SPACEPORT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3D27A",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "foot",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 136,
+        "width": 306,
+        "size": 7.5,
+        "text": "FLY FAR, KNOW THE WAY HOME",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3D27A",
+        "letterSpacing": 2
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 144,
+        "radius": 7,
+        "stroke": "#D9A62E",
+        "strokeWidth": 1.8
+      }
+    ]
+  }
+}

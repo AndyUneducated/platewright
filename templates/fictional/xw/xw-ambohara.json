@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ambohara",
+  "names": {
+    "en": "Christian Federation of Ambohara",
+    "zh": "安博哈拉基督教联邦"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLN NNN NLL",
+    "sample": "AMB1 482 3KL",
+    "hint": {
+      "en": "City code + district + 3 digits, digit, 2 letters",
+      "zh": "城市代码 + 区县号 + 3 位数字、1 位数字与 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "LLL",
+        "sample": "AMB",
+        "letters": "ABDEFGHKLMNPRSTVZ",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "district",
+        "pattern": "N",
+        "sample": "1",
+        "digits": "123456789",
+        "label": {
+          "en": "District",
+          "zh": "区县"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NLL",
+        "sample": "482 3KL"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "A long plate for the island's largest union. The gold-edged red cross stands before the twelve hills of Ambohara in highland mist, ringed by ten blue stars for the ten federal cities, and the deep blue foot is the sea at both ends of the federation, carrying the motto. The city's code leads because each federal city keeps its own register. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "mist",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          520,
+          110
+        ],
+        "markup": "<path d=\"M0 100V72C31.2 38 72.8 38 104 72C135.2 48 176.8 48 208 72C239.2 30 280.8 30 312 72C343.2 44 384.8 44 416 72C447.2 34 488.8 34 520 72V100Z\" fill=\"#E8EEF7\" /><path d=\"M0 100V88C22.29 62 52 62 74.29 88C96.57 70 126.29 70 148.57 88C170.86 58 200.57 58 222.86 88C245.14 66 274.86 66 297.14 88C319.43 60 349.14 60 371.43 88C393.71 71 423.43 71 445.71 88C468 63 497.71 63 520 88V100Z\" fill=\"#D3DFEE\" />"
+      },
+      {
+        "id": "sea",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 95,
+        "width": 520,
+        "height": 15,
+        "fill": "#0B3A75"
+      },
+      {
+        "id": "cross",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          520,
+          110
+        ],
+        "markup": "<path d=\"M15.96 63.1L17.17 66.83L21.09 66.83L17.92 69.14L19.13 72.87L15.96 70.56L12.78 72.87L14 69.14L10.82 66.83L14.74 66.83Z\" fill=\"#0B3A75\" /><path d=\"M11.06 46.75L12.28 50.48L16.2 50.48L13.02 52.79L14.24 56.52L11.06 54.21L7.89 56.52L9.1 52.79L5.93 50.48L9.85 50.48Z\" fill=\"#0B3A75\" /><path d=\"M14.03 29.95L15.24 33.68L19.16 33.68L15.99 35.98L17.2 39.71L14.03 37.41L10.85 39.71L12.06 35.98L8.89 33.68L12.81 33.68Z\" fill=\"#0B3A75\" /><path d=\"M24.22 16.26L25.43 19.99L29.35 19.99L26.18 22.29L27.39 26.03L24.22 23.72L21.04 26.03L22.26 22.29L19.08 19.99L23 19.99Z\" fill=\"#0B3A75\" /><path d=\"M39.47 8.6L40.68 12.33L44.6 12.33L41.43 14.63L42.64 18.37L39.47 16.06L36.29 18.37L37.51 14.63L34.33 12.33L38.25 12.33Z\" fill=\"#0B3A75\" /><path d=\"M56.53 8.6L57.75 12.33L61.67 12.33L58.49 14.63L59.71 18.37L56.53 16.06L53.36 18.37L54.57 14.63L51.4 12.33L55.32 12.33Z\" fill=\"#0B3A75\" /><path d=\"M71.78 16.26L73 19.99L76.92 19.99L73.74 22.29L74.96 26.03L71.78 23.72L68.61 26.03L69.82 22.29L66.65 19.99L70.57 19.99Z\" fill=\"#0B3A75\" /><path d=\"M81.97 29.95L83.19 33.68L87.11 33.68L83.94 35.98L85.15 39.71L81.97 37.41L78.8 39.71L80.01 35.98L76.84 33.68L80.76 33.68Z\" fill=\"#0B3A75\" /><path d=\"M84.94 46.75L86.15 50.48L90.07 50.48L86.9 52.79L88.11 56.52L84.94 54.21L81.76 56.52L82.98 52.79L79.8 50.48L83.72 50.48Z\" fill=\"#0B3A75\" /><path d=\"M80.04 63.1L81.26 66.83L85.18 66.83L82 69.14L83.22 72.87L80.04 70.56L76.87 72.87L78.08 69.14L74.91 66.83L78.83 66.83Z\" fill=\"#0B3A75\" /><path d=\"M42 24H54V38H68V50H54V86H42V50H28V38H42Z\" fill=\"#C8102E\" stroke=\"#E3B23C\" stroke-width=\"2.4\"/>"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 23,
+        "width": 118,
+        "size": 57,
+        "text": "AMB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B3A75",
+        "letterSpacing": 2
+      },
+      {
+        "id": "district-tile",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 219,
+        "y": 23,
+        "width": 32,
+        "height": 57,
+        "radius": 5,
+        "fill": "#0B3A75"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 221,
+        "y": 34,
+        "width": 28,
+        "size": 35,
+        "text": "1",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 262,
+        "y": 23,
+        "width": 244,
+        "size": 57,
+        "text": "482 3KL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B3A75",
+        "letterSpacing": 2
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 98.8,
+        "width": 400,
+        "size": 6.6,
+        "text": "FAITH · FAMILY · FATHERLAND",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 516,
+        "height": 106,
+        "radius": 8.5,
+        "stroke": "#0B3A75",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}
