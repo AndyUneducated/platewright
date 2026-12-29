@@ -1,0 +1,191 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u04-shanghai",
+  "names": {
+    "en": "China · Unified format 4 (mark in the middle) · Shanghai",
+    "zh": "中国 · 统一式 4（中置徽标）· 上海"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "S\\H·L XNNNN",
+    "sample": "SH·A K1524",
+    "hint": {
+      "en": "SH for the place, a city letter, then 5 characters of which the first may be a letter",
+      "zh": "地方代码 SH、1 位城市字母，再加 5 位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "S\\H·",
+        "sample": "SH·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "A",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "K1524",
+        "label": {
+          "en": "Number",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The mark of the place stands large in the middle of a white plate, between the place and city letters and the number, inside a thin frame in its colour with its name below. The national mark is kept small in the upper right corner. Gidole with a stroke gives the lettering. The mark of Shanghai is three towers above a river bend. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 130,
+        "fill": "#FDFDFE"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 120,
+        "radius": 7,
+        "stroke": "#00767D",
+        "strokeWidth": 3
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 193,
+        "y": 16,
+        "width": 78,
+        "height": 78,
+        "asset": "xw-cn-mark-sh",
+        "colors": {
+          "fill": "#00767D",
+          "accent": "#00565B"
+        }
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 184,
+        "y": 100.5,
+        "width": 96,
+        "size": 11.5,
+        "text": "上海",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#00565B"
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 490,
+        "y": 12,
+        "width": 17,
+        "height": 17,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 33,
+        "width": 109,
+        "size": 64,
+        "text": "SH·",
+        "font": "gidole",
+        "align": "end",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#20262E",
+        "scaleX": 0.94,
+        "stroke": "#20262E",
+        "strokeWidth": 3
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 129,
+        "y": 33,
+        "width": 50,
+        "size": 64,
+        "text": "A",
+        "font": "gidole",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#20262E",
+        "scaleX": 0.94,
+        "stroke": "#20262E",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 284,
+        "y": 33,
+        "width": 202,
+        "size": 64,
+        "text": "K1524",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#20262E",
+        "scaleX": 0.96,
+        "stroke": "#20262E",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

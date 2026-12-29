@@ -1,0 +1,203 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-north-viking-launch-night",
+  "names": {
+    "en": "North Viking Island · Launch night",
+    "zh": "北维京岛 · 发射之夜"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NV·\\L XNNNN",
+    "sample": "NV·L 73209",
+    "hint": {
+      "en": "NV·L (L for Maslin Mountain), then a 5-place serial whose first place may be a letter",
+      "zh": "NV·L（L 为马斯林山），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Rockets of the Deep Space Force lift off from West Heath, below the Maslin Range, and this is one of them as a camera with an open shutter sees it: a single bright arc from the pad to the edge of the plate while the stars draw their own short arcs round the pole. The ground is the last strip of sunset behind the snow peaks. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 160,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#090D2B"
+            },
+            {
+              "offset": 0.45,
+              "color": "#2B2566"
+            },
+            {
+              "offset": 0.7,
+              "color": "#A3425A"
+            },
+            {
+              "offset": 0.85,
+              "color": "#F0894E"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stars",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          360,
+          160
+        ],
+        "markup": "<path d=\"M341.7 17.4A9 9 0 0 0 338.6 14.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M326.1 17.7A9 9 0 0 0 325 22.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M331.4 30.6A9 9 0 0 0 335.7 30.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M345.9 11.2A16 16 0 0 0 340.8 7.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M321.5 12A16 16 0 0 0 318.7 17.2\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M337.9 37.5A16 16 0 0 0 344.9 33.7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M343.6 0A24 24 0 0 0 331.6 -1.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M310.8 15.8A24 24 0 0 0 310.7 27.8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M323.9 43.7A24 24 0 0 0 332.1 45.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M358.1 0.9A32 32 0 0 0 343.7 -8.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M306.1 6.3A32 32 0 0 0 302 23.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M326.6 53.1A32 32 0 0 0 340.1 53.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M362.7 -7.3A41 41 0 0 0 346.6 -17\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M299.1 0.4A41 41 0 0 0 293.1 19.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M347.6 60.7A41 41 0 0 0 362.4 51.6\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M374.8 -6.9A50 50 0 0 0 362.1 -19.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M284.4 15.9A50 50 0 0 0 286.7 38.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M331.6 71.9A50 50 0 0 0 359.7 64.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.7\"/><path d=\"M394 22A60 60 0 0 0 389.2 -1.5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M280.7 -5.6A60 60 0 0 0 274.4 29\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M333.5 82A60 60 0 0 0 361.9 75.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M375.6 -34.3A70 70 0 0 0 349.2 -46.3\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/><path d=\"M279.1 -21.4A70 70 0 0 0 267.4 0.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.5\"/><path d=\"M361.1 86.5A70 70 0 0 0 383.1 71.9\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"0.8\" opacity=\"0.3\"/>"
+      },
+      {
+        "id": "range",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          360,
+          160
+        ],
+        "markup": "<path d=\"M0 118L34 96L56 108L92 84L128 110L160 100L206 116L250 104L292 122L360 112V160H0Z\" fill=\"#3A2350\"/><path d=\"M0 136C80 126 200 138 360 130V160H0Z\" fill=\"#130D26\"/>"
+      },
+      {
+        "id": "pad",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          360,
+          160
+        ],
+        "markup": "<path d=\"M310 132V92M316 132V92M310 92H316M310 100L316 108M316 100L310 108M310 112L316 120M316 112L310 120\" fill=\"none\" stroke=\"#130D26\" stroke-width=\"1.6\"/><ellipse cx=\"326\" cy=\"132\" rx=\"26\" ry=\"7\" fill=\"#FFE2A0\" opacity=\"0.8\"/><ellipse cx=\"326\" cy=\"132\" rx=\"40\" ry=\"11\" fill=\"#FF9A4A\" opacity=\"0.3\"/><circle cx=\"306\" cy=\"131\" r=\"6\" fill=\"#F3C9A6\" opacity=\"0.8\"/><circle cx=\"346\" cy=\"131\" r=\"7\" fill=\"#F3C9A6\" opacity=\"0.8\"/><circle cx=\"296\" cy=\"134\" r=\"4\" fill=\"#F3C9A6\" opacity=\"0.8\"/><circle cx=\"356\" cy=\"134\" r=\"5\" fill=\"#F3C9A6\" opacity=\"0.8\"/>"
+      },
+      {
+        "id": "trail",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          360,
+          160
+        ],
+        "markup": "<path d=\"M326 132C325 62 262 22 112 17\" fill=\"none\" stroke=\"#FF8A3C\" stroke-width=\"9\" opacity=\"0.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M326 132C325 62 262 22 112 17\" fill=\"none\" stroke=\"#FFC05A\" stroke-width=\"4.6\" opacity=\"0.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M326 132C325 62 262 22 112 17\" fill=\"none\" stroke=\"#FFF6DC\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "rocket",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 67,
+        "y": 9,
+        "width": 50,
+        "height": 17,
+        "viewBox": [
+          -4,
+          0,
+          50,
+          17
+        ],
+        "markup": "<path d=\"M0 7L22 2C32 1 40 4 46 8C40 12 32 15 22 14L0 9Z\" fill=\"#F4F6FB\"/><path d=\"M34 2.6C39 3.6 43 5.6 46 8C43 10.4 39 12.4 34 13.4Z\" fill=\"#D8402A\"/><path d=\"M4 6L-4 0H8L14 4ZM4 10L-4 16H8L14 12Z\" fill=\"#D8402A\"/><circle cx=\"26\" cy=\"8\" r=\"2.4\" fill=\"#1B2A5C\"/>",
+        "rotation": 182
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 35,
+        "width": 190,
+        "size": 8.6,
+        "text": "北维京岛 · NORTH VIKING ISLAND",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFE2A0",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 55,
+        "width": 268,
+        "size": 54,
+        "text": "NV·L 73209",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2.4,
+        "stroke": "#1A1240",
+        "strokeWidth": 1
+      },
+      {
+        "id": "place",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 144,
+        "width": 328,
+        "size": 8.4,
+        "text": "马斯林山 · 西坪发射场 · MASLIN MOUNTAIN · WEST HEATH",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE2A0",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

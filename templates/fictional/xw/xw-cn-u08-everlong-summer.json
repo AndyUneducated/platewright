@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u08-everlong-summer",
+  "names": {
+    "en": "China · Unified format 8 (landscape) · Everlong Summer Islands",
+    "zh": "中国 · 统一式 8（风景长牌）· 长夏群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\E\\S·L XNNNN",
+    "sample": "ES·B 38264",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "ES for the place, a letter for the city (A is the capital; no I or O), then 5 places of which the first may be a letter",
+      "zh": "ES 为地方代码，一位城市字母（A 为首府，不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\E\\S·",
+        "sample": "ES·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "B",
+        "letters": "ABCDEFGHJKLM",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "38264",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 8 is the long plate with a view: the national band and lettering are common to all, and behind the serial lies a silhouette in pale tints of the colour of the Everlong Summer Islands, showing rice terraces under a large sun, with palms on the shore. The lettering is Gidole with a stroke. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "landscape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 46,
+        "y": 0,
+        "width": 474,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          474,
+          110
+        ],
+        "markup": "<circle cx=\"406\" cy=\"50\" r=\"40\" fill=\"#FAEAE4\"/><path d=\"M0 50C40 22 90 14 140 34C190 54 240 30 290 52C330 70 360 80 474 82V110H0Z\" fill=\"#FAEAE4\"/><path d=\"M0 50C40 22 90 14 140 34C190 54 240 30 290 52C330 70 360 80 474 82\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M0 64C44 38 92 30 140 50C190 68 240 48 290 66C330 80 370 88 474 88V110H0Z\" fill=\"#F9E2D9\"/><path d=\"M0 64C44 38 92 30 140 50C190 68 240 48 290 66C330 80 370 88 474 88\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M0 78C46 54 94 48 142 65C192 82 244 64 292 79C340 91 380 94 474 94V110H0Z\" fill=\"#F7DBD0\"/><path d=\"M0 78C46 54 94 48 142 65C192 82 244 64 292 79C340 91 380 94 474 94\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M0 91C50 72 98 68 146 81C194 94 246 82 296 92C350 100 400 100 474 99V110H0Z\" fill=\"#F6D4C7\"/><path d=\"M0 91C50 72 98 68 146 81C194 94 246 82 296 92C350 100 400 100 474 99\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M418 102Q429.2 58 432 24\" fill=\"none\" stroke=\"#F6D4C7\" stroke-width=\"5\"/><g transform=\"translate(432 24) rotate(-165) scale(1)\"><path d=\"M0 0C10 10 26 9 38 -5C26 -1 12 -4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(432 24) rotate(-200) scale(1)\"><path d=\"M0 0C10 10 26 9 38 -5C26 -1 12 -4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(432 24) rotate(-130) scale(1)\"><path d=\"M0 0C10 10 26 9 38 -5C26 -1 12 -4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(432 24) rotate(-20) scale(1)\"><path d=\"M0 0C10 -10 26 -9 38 5C26 1 12 4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(432 24) rotate(15) scale(1)\"><path d=\"M0 0C10 -10 26 -9 38 5C26 1 12 4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(432 24) rotate(-55) scale(1)\"><path d=\"M0 0C10 -10 26 -9 38 5C26 1 12 4 0 0Z\" fill=\"#F6D4C7\"/></g><path d=\"M404 102Q396 69.8 394 46\" fill=\"none\" stroke=\"#F6D4C7\" stroke-width=\"3.5\"/><g transform=\"translate(394 46) rotate(-165) scale(0.7)\"><path d=\"M0 0C10 10 26 9 38 -5C26 -1 12 -4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(394 46) rotate(-200) scale(0.7)\"><path d=\"M0 0C10 10 26 9 38 -5C26 -1 12 -4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(394 46) rotate(-130) scale(0.7)\"><path d=\"M0 0C10 10 26 9 38 -5C26 -1 12 -4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(394 46) rotate(-20) scale(0.7)\"><path d=\"M0 0C10 -10 26 -9 38 5C26 1 12 4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(394 46) rotate(15) scale(0.7)\"><path d=\"M0 0C10 -10 26 -9 38 5C26 1 12 4 0 0Z\" fill=\"#F6D4C7\"/></g><g transform=\"translate(394 46) rotate(-55) scale(0.7)\"><path d=\"M0 0C10 -10 26 -9 38 5C26 1 12 4 0 0Z\" fill=\"#F6D4C7\"/></g>"
+      },
+      {
+        "id": "band-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 110,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 12,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 78,
+        "width": 36,
+        "size": 17,
+        "text": "CN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 21,
+        "width": 106,
+        "size": 57,
+        "text": "ES·",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 21,
+        "width": 44,
+        "size": 57,
+        "text": "B",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 21,
+        "width": 206,
+        "size": 57,
+        "text": "38264",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 94,
+        "width": 300,
+        "size": 7,
+        "text": "长夏群岛  EVERLONG SUMMER ISLANDS",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#B24317",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

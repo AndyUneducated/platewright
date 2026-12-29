@@ -47,7 +47,7 @@ describe("the validator", () => {
       const t = Object.assign(structuredClone(json) as Template, change);
       return (await validateTemplates([{ file: file ?? `${folderFor(t.country, plan)}/${t.id}.json`, json: t }], plan)).filter((p) => p.level === "error").map((p) => p.message).join("\n");
     };
-    const places = ["XW-CN", "XW-IL", "XW-RA", "XW-US", "XW-VE"];
+    const places = ["XW-CM", "XW-CN", "XW-IL", "XW-RA", "XW-US", "XW-VE"];
     it.each(FICTIONAL_COUNTRIES)("are accepted in the collection %s, and only there", async (country) => {
       const code = country.toLowerCase();
       const good = { id: `${code}-x`, country };

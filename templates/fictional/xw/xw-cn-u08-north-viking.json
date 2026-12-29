@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u08-north-viking",
+  "names": {
+    "en": "China · Unified format 8 (landscape) · North Viking Island",
+    "zh": "中国 · 统一式 8（风景长牌）· 北维京岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\N\\V·L XNNNN",
+    "sample": "NV·C D5716",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "NV for the place, a letter for the city (A is the capital; no I or O), then 5 places of which the first may be a letter",
+      "zh": "NV 为地方代码，一位城市字母（A 为首府，不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\N\\V·",
+        "sample": "NV·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "C",
+        "letters": "ABCDEFGHJKLM",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "D5716",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 8 is the long plate with a view: the national band and lettering are common to all, and behind the serial lies a silhouette in pale tints of the colour of North Viking Island, showing the high peaks above a fjord, with the gabled houses of an old harbour town. The lettering is Gidole with a stroke. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "landscape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 46,
+        "y": 0,
+        "width": 474,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          474,
+          110
+        ],
+        "markup": "<path d=\"M0 94V60L30 34L52 54L84 16L112 48L132 36L160 66L196 26L226 58L250 42L284 72L318 38L346 60L380 40L474 94Z\" fill=\"#E4EAF3\"/><path d=\"M326 96L372 44L384 50L424 4L446 36L456 32L474 52V96Z\" fill=\"#C7D3E6\"/><path d=\"M326 96L372 44L384 50L424 4L446 36L456 32L474 52\" fill=\"none\" stroke=\"#C7D3E6\" stroke-width=\"2\"/><path d=\"M424 6L442 33L437 31L430 40L423 29L414 38L407 26Z\" fill=\"#FFFFFF\"/><path d=\"M0 96V84C40 74 70 88 110 88H474V96Z\" fill=\"#E4EAF3\"/><path d=\"M0 96V85L8 78L16 85V96Z\" fill=\"#C7D3E6\"/><path d=\"M18 96V79L25 72L32 79V96Z\" fill=\"#C7D3E6\"/><path d=\"M34 96V87L43 80L52 87V96Z\" fill=\"#C7D3E6\"/><path d=\"M54 96V81L60.5 74L67 81V96Z\" fill=\"#C7D3E6\"/><path d=\"M69 96V77L77 70L85 77V96Z\" fill=\"#C7D3E6\"/><path d=\"M87 96V86L94.5 79L102 86V96Z\" fill=\"#C7D3E6\"/><path d=\"M104 96V85L112 78L120 85V96Z\" fill=\"#C7D3E6\"/><path d=\"M122 96V79L129 72L136 79V96Z\" fill=\"#C7D3E6\"/><path d=\"M138 96V87L147 80L156 87V96Z\" fill=\"#C7D3E6\"/><path d=\"M158 96V81L164.5 74L171 81V96Z\" fill=\"#C7D3E6\"/><path d=\"M173 96V77L181 70L189 77V96Z\" fill=\"#C7D3E6\"/><path d=\"M191 96V86L198.5 79L206 86V96Z\" fill=\"#C7D3E6\"/><path d=\"M208 96V85L216 78L224 85V96Z\" fill=\"#C7D3E6\"/><path d=\"M226 96V79L233 72L240 79V96Z\" fill=\"#C7D3E6\"/><path d=\"M242 96V87L251 80L260 87V96Z\" fill=\"#C7D3E6\"/><path d=\"M262 96V81L268.5 74L275 81V96Z\" fill=\"#C7D3E6\"/><path d=\"M277 96V77L285 70L293 77V96Z\" fill=\"#C7D3E6\"/><path d=\"M295 96V86L302.5 79L310 86V96Z\" fill=\"#C7D3E6\"/><path d=\"M0 96H474V110H0Z\" fill=\"#C7D3E6\"/>"
+      },
+      {
+        "id": "band-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 110,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 12,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 78,
+        "width": 36,
+        "size": 17,
+        "text": "CN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 21,
+        "width": 106,
+        "size": 57,
+        "text": "NV·",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 21,
+        "width": 44,
+        "size": 57,
+        "text": "C",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 21,
+        "width": 206,
+        "size": 57,
+        "text": "D5716",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 94,
+        "width": 300,
+        "size": 7,
+        "text": "北维京岛  NORTH VIKING ISLAND",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u05-everlong-summer",
+  "names": {
+    "en": "China · Unified format 5 (two bands) · Everlong Summer Islands",
+    "zh": "中国 · 统一式 5（两侧双带）· 长夏群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\E\\S·L XNNNN",
+    "sample": "ES·A T8316",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "ES for the place, a letter for the city (A is the capital; no I or O), then 5 places of which the first may be a letter",
+      "zh": "ES 为地方代码，一位城市字母（A 为首府，不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\E\\S·",
+        "sample": "ES·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "A",
+        "letters": "ABCDEFGHJKLM",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "T8316",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 5 frames the serial between two bands: the graphite one on the left is the same everywhere and says China, the one on the right takes the colour, the mark and the one-character abbreviation of the Everlong Summer Islands, so that nation and place have equal weight. Share Tech with a stroke gives the even, hard-to-alter lettering of a common format. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 120,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 14,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 84,
+        "width": 36,
+        "size": 18,
+        "text": "CN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "band-right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 410,
+        "y": 0,
+        "width": 70,
+        "height": 120,
+        "fill": "#D9541E"
+      },
+      {
+        "id": "band-right-line",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 406,
+        "y": 0,
+        "width": 2,
+        "height": 120,
+        "fill": "#D9541E"
+      },
+      {
+        "id": "place-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 421,
+        "y": 9,
+        "width": 48,
+        "height": 48,
+        "asset": "xw-cn-mark-es",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FCE8DE"
+        }
+      },
+      {
+        "id": "character",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 417,
+        "y": 71,
+        "width": 56,
+        "size": 32,
+        "text": "夏",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 29,
+        "width": 97,
+        "size": 62,
+        "text": "ES·",
+        "font": "share-tech",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.6,
+        "letterSpacing": 2.6,
+        "scaleX": 0.79
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 29,
+        "width": 40,
+        "size": 62,
+        "text": "A",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.6,
+        "letterSpacing": 2.6,
+        "scaleX": 0.79
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 29,
+        "width": 194,
+        "size": 62,
+        "text": "T8316",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.6,
+        "letterSpacing": 2.6,
+        "scaleX": 0.79
+      }
+    ]
+  }
+}

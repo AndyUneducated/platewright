@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-north-viking-mountain-railway",
+  "names": {
+    "en": "North Viking Island · Mountain railway",
+    "zh": "北维京岛 · 山地铁路"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NV·F XNNNN",
+    "sample": "NV·F K3092",
+    "hint": {
+      "en": "NV·F (F for Lorond Mountain), then a 5-place serial whose first place may be a letter",
+      "zh": "NV·F（F 为洛龙山），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Two railways meet at Katirjuaq in the Lorond Range, the barrier everything on the island has to cross. A red train runs along the foot of the plate over a stone viaduct with the gorge full of mist beneath it, the peaks of the icefield behind the number. The cold palette with one red line is meant to be read from far off, like the train. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 132,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 132,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#DCECF6"
+            },
+            {
+              "offset": 1,
+              "color": "#F5FAFD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "peaks",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          440,
+          132
+        ],
+        "markup": "<path d=\"M0 74L46 34L74 56L120 14L168 60L206 36L250 66L300 22L352 64L392 40L440 70V132H0Z\" fill=\"#C2D9EA\"/><path d=\"M120 14L98 34L112 32L120 46L130 34L146 39ZM300 22L278 40L294 40L302 52L312 40L328 45ZM46 34L32 46L46 46L54 54L60 45ZM206 36L194 44L206 46L214 52L220 44ZM392 40L378 49L392 51L400 57L408 49Z\" fill=\"#FFFFFF\"/><path d=\"M120 14L146 39L168 60L150 74L128 70L136 50ZM300 22L328 45L352 64L334 78L312 72L318 52Z\" fill=\"#9FC0D8\" opacity=\"0.6\"/>"
+      },
+      {
+        "id": "gorge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          440,
+          132
+        ],
+        "markup": "<path d=\"M0 84L40 92L70 112L90 132H0ZM440 80L408 90L384 110L366 132H440Z\" fill=\"#5B7E98\"/><path d=\"M0 84L40 92L70 112L60 110L36 98L0 92Z M440 80L408 90L384 110L394 108L412 97L440 88Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "viaduct",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          440,
+          132
+        ],
+        "markup": "<rect x=\"0\" y=\"88.5\" width=\"440\" height=\"5\" fill=\"#6D6259\"/><rect x=\"0\" y=\"87\" width=\"440\" height=\"2\" fill=\"#8C8076\"/><path d=\"M-2.5 93H39.0V104C36.0 98 28 95.5 20 95.5C12 95.5 4.5 98 4.5 106L5.5 132H-3.5L-2.5 106Z\" fill=\"#7D7168\"/><path d=\"M-2.6 106H4.6M-3 114H5M-3.2 122H5.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M35.5 93H77.0V104C74.0 98 66 95.5 58 95.5C50 95.5 42.5 98 42.5 106L43.5 132H34.5L35.5 106Z\" fill=\"#7D7168\"/><path d=\"M35.4 106H42.6M35 114H43M34.8 122H43.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M73.5 93H115.0V104C112.0 98 104 95.5 96 95.5C88 95.5 80.5 98 80.5 106L81.5 132H72.5L73.5 106Z\" fill=\"#7D7168\"/><path d=\"M73.4 106H80.6M73 114H81M72.8 122H81.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M111.5 93H153.0V104C150.0 98 142 95.5 134 95.5C126 95.5 118.5 98 118.5 106L119.5 132H110.5L111.5 106Z\" fill=\"#7D7168\"/><path d=\"M111.4 106H118.6M111 114H119M110.8 122H119.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M149.5 93H191.0V104C188.0 98 180 95.5 172 95.5C164 95.5 156.5 98 156.5 106L157.5 132H148.5L149.5 106Z\" fill=\"#7D7168\"/><path d=\"M149.4 106H156.6M149 114H157M148.8 122H157.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M187.5 93H229.0V104C226.0 98 218 95.5 210 95.5C202 95.5 194.5 98 194.5 106L195.5 132H186.5L187.5 106Z\" fill=\"#7D7168\"/><path d=\"M187.4 106H194.6M187 114H195M186.8 122H195.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M225.5 93H267.0V104C264.0 98 256 95.5 248 95.5C240 95.5 232.5 98 232.5 106L233.5 132H224.5L225.5 106Z\" fill=\"#7D7168\"/><path d=\"M225.4 106H232.6M225 114H233M224.8 122H233.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M263.5 93H305.0V104C302.0 98 294 95.5 286 95.5C278 95.5 270.5 98 270.5 106L271.5 132H262.5L263.5 106Z\" fill=\"#7D7168\"/><path d=\"M263.4 106H270.6M263 114H271M262.8 122H271.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M301.5 93H343.0V104C340.0 98 332 95.5 324 95.5C316 95.5 308.5 98 308.5 106L309.5 132H300.5L301.5 106Z\" fill=\"#7D7168\"/><path d=\"M301.4 106H308.6M301 114H309M300.8 122H309.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M339.5 93H381.0V104C378.0 98 370 95.5 362 95.5C354 95.5 346.5 98 346.5 106L347.5 132H338.5L339.5 106Z\" fill=\"#7D7168\"/><path d=\"M339.4 106H346.6M339 114H347M338.8 122H347.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M377.5 93H419.0V104C416.0 98 408 95.5 400 95.5C392 95.5 384.5 98 384.5 106L385.5 132H376.5L377.5 106Z\" fill=\"#7D7168\"/><path d=\"M377.4 106H384.6M377 114H385M376.8 122H385.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M415.5 93H457.0V104C454.0 98 446 95.5 438 95.5C430 95.5 422.5 98 422.5 106L423.5 132H414.5L415.5 106Z\" fill=\"#7D7168\"/><path d=\"M415.4 106H422.6M415 114H423M414.8 122H423.2\" fill=\"none\" stroke=\"#5E544C\" stroke-width=\"0.8\"/><path d=\"M0 122C60 114 120 126 190 120C260 114 330 126 440 118V132H0Z\" fill=\"#FFFFFF\" opacity=\"0.8\"/>"
+      },
+      {
+        "id": "train",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 132,
+        "viewBox": [
+          0,
+          0,
+          440,
+          132
+        ],
+        "markup": "<rect x=\"60\" y=\"75.5\" width=\"48\" height=\"11\" fill=\"#C8202B\" rx=\"1.5\"/><rect x=\"60\" y=\"82.5\" width=\"48\" height=\"1.3\" fill=\"#FFFFFF\"/><g fill=\"#FFF1C4\"><rect x=\"64\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"71.2\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"78.4\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"85.6\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"92.8\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"100\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/></g><circle cx=\"69\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"99\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><path d=\"M108 85h2\" fill=\"none\" stroke=\"#2A2A2A\" stroke-width=\"1.4\"/><rect x=\"110\" y=\"75.5\" width=\"48\" height=\"11\" fill=\"#C8202B\" rx=\"1.5\"/><rect x=\"110\" y=\"82.5\" width=\"48\" height=\"1.3\" fill=\"#FFFFFF\"/><g fill=\"#FFF1C4\"><rect x=\"114\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"121.2\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"128.4\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"135.6\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"142.8\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"150\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/></g><circle cx=\"119\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"149\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><path d=\"M158 85h2\" fill=\"none\" stroke=\"#2A2A2A\" stroke-width=\"1.4\"/><rect x=\"160\" y=\"75.5\" width=\"48\" height=\"11\" fill=\"#C8202B\" rx=\"1.5\"/><rect x=\"160\" y=\"82.5\" width=\"48\" height=\"1.3\" fill=\"#FFFFFF\"/><g fill=\"#FFF1C4\"><rect x=\"164\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"171.2\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"178.4\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"185.6\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"192.8\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"200\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/></g><circle cx=\"169\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"199\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><path d=\"M208 85h2\" fill=\"none\" stroke=\"#2A2A2A\" stroke-width=\"1.4\"/><rect x=\"210\" y=\"75.5\" width=\"48\" height=\"11\" fill=\"#C8202B\" rx=\"1.5\"/><rect x=\"210\" y=\"82.5\" width=\"48\" height=\"1.3\" fill=\"#FFFFFF\"/><g fill=\"#FFF1C4\"><rect x=\"214\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"221.2\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"228.4\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"235.6\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"242.8\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"250\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/></g><circle cx=\"219\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"249\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><path d=\"M258 85h2\" fill=\"none\" stroke=\"#2A2A2A\" stroke-width=\"1.4\"/><rect x=\"260\" y=\"75.5\" width=\"48\" height=\"11\" fill=\"#C8202B\" rx=\"1.5\"/><rect x=\"260\" y=\"82.5\" width=\"48\" height=\"1.3\" fill=\"#FFFFFF\"/><g fill=\"#FFF1C4\"><rect x=\"264\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"271.2\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"278.4\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"285.6\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"292.8\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"300\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/></g><circle cx=\"269\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"299\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><path d=\"M308 85h2\" fill=\"none\" stroke=\"#2A2A2A\" stroke-width=\"1.4\"/><rect x=\"310\" y=\"75.5\" width=\"48\" height=\"11\" fill=\"#C8202B\" rx=\"1.5\"/><rect x=\"310\" y=\"82.5\" width=\"48\" height=\"1.3\" fill=\"#FFFFFF\"/><g fill=\"#FFF1C4\"><rect x=\"314\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"321.2\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"328.4\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"335.6\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"342.8\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/><rect x=\"350\" y=\"77.5\" width=\"4.6\" height=\"3.6\"/></g><circle cx=\"319\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"349\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><path d=\"M358 85h2\" fill=\"none\" stroke=\"#2A2A2A\" stroke-width=\"1.4\"/><path d=\"M360 75.5H384C394 75.5 401 80 404 86.5H360Z\" fill=\"#C8202B\"/><path d=\"M382 77.5H386C391 77.5 394 79 396 81.5H382Z\" fill=\"#24384A\"/><rect x=\"360\" y=\"82.5\" width=\"41\" height=\"1.3\" fill=\"#FFFFFF\"/><rect x=\"364\" y=\"77.5\" width=\"14\" height=\"3.6\" fill=\"#FFF1C4\"/><circle cx=\"370\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/><circle cx=\"394\" cy=\"87\" r=\"1.6\" fill=\"#2A2A2A\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 8,
+        "width": 200,
+        "size": 9,
+        "text": "北维京岛 · 洛龙山",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#C8202B",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 238,
+        "y": 8.5,
+        "width": 190,
+        "size": 8.4,
+        "text": "NORTH VIKING ISLAND",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#C8202B",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 22,
+        "width": 380,
+        "size": 50,
+        "text": "NV·F K3092",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#14324D",
+        "letterSpacing": 4,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

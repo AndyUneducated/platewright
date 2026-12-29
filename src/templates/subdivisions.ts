@@ -71,6 +71,7 @@ const list: Record<string, [en: string, zh: string]> = {
   "SH-AC": ["Ascension Island", "阿森松岛"],
   "SH-HL": ["St. Helena", "圣赫勒拿"],
   "SH-TA": ["Tristan da Cunha", "特里斯坦-达库尼亚"],
+  "XW-CM": ["China mainland", "中国本土"],
   "XW-CN": ["China's overseas territories", "中国海外领地"],
   "XW-IL": ["Ilmara", "伊尔马拉岛"],
   "XW-RA": ["Ranova", "拉诺瓦岛"],

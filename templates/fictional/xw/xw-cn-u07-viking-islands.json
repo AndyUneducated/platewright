@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u07-viking-islands",
+  "names": {
+    "en": "China · Unified format 7 (two rows) · Viking Islands",
+    "zh": "中国 · 统一式 7（双行）· 维京群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "motorcycle",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\V\\K·L XNNNN",
+    "sample": "VK·B M5820",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "VK for the place, a letter for the city (A is the capital; no I or O), then 5 places of which the first may be a letter",
+      "zh": "VK 为地方代码，一位城市字母（A 为首府，不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\V\\K·",
+        "sample": "VK·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "B",
+        "letters": "ABCDEFGHJKLMNPQRSTUV",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "M5820",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 7 is the squarer issue for motorcycles and off-road vehicles: the place code, city letter and mark of the Viking Islands stand white on its colour in the upper row, and the serial fills the lower row, where the national mark and CN stand small beside it. The lettering is Overpass. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 200,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 91,
+        "fill": "#B22234"
+      },
+      {
+        "id": "field-line",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 88,
+        "width": 280,
+        "height": 4,
+        "fill": "#8F1A29"
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 20,
+        "width": 104,
+        "size": 50,
+        "text": "VK·",
+        "font": "overpass",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5,
+        "scaleX": 0.85
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 20,
+        "width": 46,
+        "size": 50,
+        "text": "B",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.85
+      },
+      {
+        "id": "place-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 194,
+        "y": 10,
+        "width": 68,
+        "height": 68,
+        "asset": "xw-cn-mark-vk",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 12,
+        "y": 113,
+        "width": 30,
+        "height": 30,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 151,
+        "width": 30,
+        "size": 15,
+        "text": "CN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A424E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 109,
+        "width": 222,
+        "size": 70,
+        "text": "M5820",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1.5,
+        "scaleX": 0.65
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 277,
+        "height": 197,
+        "radius": 10.5,
+        "stroke": "#8F1A29",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-viking-islands-puffin-cliffs",
+  "names": {
+    "en": "Viking Islands · Puffin cliffs",
+    "zh": "维京群岛 · 海鹦崖"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "VK·D XNNNN",
+    "sample": "VK·D 60418",
+    "hint": {
+      "en": "VK·D (D for the outer islands of Uviqkut), then a 5-place serial whose first place may be a letter",
+      "zh": "VK·D（D 为外岛乌维克库特），后接五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "VK·D",
+        "sample": "VK·D",
+        "label": {
+          "en": "Territory and city",
+          "zh": "领地与城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "60418"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The territory's bird is the puffin, and hundreds of thousands of them nest on the hundred-metre cliffs of Siqqiqtuuq, in the outer islands whose city letter is D. The bird stands at portrait size on white-streaked basalt, above a foreground of heather, the territory's flower; the ground is the pale light of a northern summer rather than the red of the flag. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 200,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 200,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F3EFE2"
+            },
+            {
+              "offset": 0.45,
+              "color": "#BFDCDD"
+            },
+            {
+              "offset": 1,
+              "color": "#5E9FAE"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sea",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          330,
+          200
+        ],
+        "markup": "<path d=\"M0 96H330V200H0Z\" fill=\"#3F8797\" opacity=\"0.6\"/><path d=\"M140 104q8 -4 16 0t16 0\" fill=\"none\" stroke=\"#E9F5F4\" stroke-width=\"1.2\" opacity=\"0.6\"/><path d=\"M210 112q8 -4 16 0t16 0\" fill=\"none\" stroke=\"#E9F5F4\" stroke-width=\"1.2\" opacity=\"0.6\"/><path d=\"M270 102q8 -4 16 0t16 0\" fill=\"none\" stroke=\"#E9F5F4\" stroke-width=\"1.2\" opacity=\"0.6\"/><path d=\"M150 150q8 -4 16 0t16 0\" fill=\"none\" stroke=\"#E9F5F4\" stroke-width=\"1.2\" opacity=\"0.6\"/><path d=\"M284 154q8 -4 16 0t16 0\" fill=\"none\" stroke=\"#E9F5F4\" stroke-width=\"1.2\" opacity=\"0.6\"/><path d=\"M220 156q8 -4 16 0t16 0\" fill=\"none\" stroke=\"#E9F5F4\" stroke-width=\"1.2\" opacity=\"0.6\"/>"
+      },
+      {
+        "id": "cliff",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          330,
+          200
+        ],
+        "markup": "<path d=\"M0 40L18 30L30 44L52 40L70 60L104 58L118 92L112 120L128 150L124 200H0Z\" fill=\"#34313C\"/><path d=\"M0 78L30 74L58 84M0 112L22 106L40 110M70 60L78 92L74 128M104 58L100 90L110 118M10 150L60 146L110 158\" fill=\"none\" stroke=\"#5A5566\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 70L34 66L60 76L62 79L30 72L0 76Z M62 118L98 112L112 118L98 116L66 122Z\" fill=\"#E8ECEA\"/>"
+      },
+      {
+        "id": "birds",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          330,
+          200
+        ],
+        "markup": "<g transform=\"translate(248 52) scale(0.8)\"><path d=\"M-12 -4C-7 -7 -3 -4 0 0C3 -4 7 -7 12 -4C8 -3 4 0 2 4C0 6 -2 5 -3 3C-5 0 -9 -3 -12 -4Z\" fill=\"#2C2C38\"/><circle cx=\"3\" cy=\"2\" r=\"1.8\" fill=\"#E4482A\"/></g><g transform=\"translate(272 44) scale(0.6)\"><path d=\"M-12 -4C-7 -7 -3 -4 0 0C3 -4 7 -7 12 -4C8 -3 4 0 2 4C0 6 -2 5 -3 3C-5 0 -9 -3 -12 -4Z\" fill=\"#2C2C38\"/><circle cx=\"3\" cy=\"2\" r=\"1.8\" fill=\"#E4482A\"/></g><g transform=\"translate(292 60) scale(1)\"><path d=\"M-12 -4C-7 -7 -3 -4 0 0C3 -4 7 -7 12 -4C8 -3 4 0 2 4C0 6 -2 5 -3 3C-5 0 -9 -3 -12 -4Z\" fill=\"#2C2C38\"/><circle cx=\"3\" cy=\"2\" r=\"1.8\" fill=\"#E4482A\"/></g><g transform=\"translate(316 46) scale(0.7)\"><path d=\"M-12 -4C-7 -7 -3 -4 0 0C3 -4 7 -7 12 -4C8 -3 4 0 2 4C0 6 -2 5 -3 3C-5 0 -9 -3 -12 -4Z\" fill=\"#2C2C38\"/><circle cx=\"3\" cy=\"2\" r=\"1.8\" fill=\"#E4482A\"/></g><g transform=\"translate(228 68) scale(0.5)\"><path d=\"M-12 -4C-7 -7 -3 -4 0 0C3 -4 7 -7 12 -4C8 -3 4 0 2 4C0 6 -2 5 -3 3C-5 0 -9 -3 -12 -4Z\" fill=\"#2C2C38\"/><circle cx=\"3\" cy=\"2\" r=\"1.8\" fill=\"#E4482A\"/></g>"
+      },
+      {
+        "id": "heather",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          330,
+          200
+        ],
+        "markup": "<path d=\"M0 166C60 154 120 168 180 162C240 156 290 168 330 160V200H0Z\" fill=\"#6B2F6E\"/><g fill=\"#E0A5D0\"><circle cx=\"78.5\" cy=\"169.6\" r=\"1.9\"/><circle cx=\"206.5\" cy=\"162.9\" r=\"1.4\"/><circle cx=\"85.6\" cy=\"165.3\" r=\"2.7\"/></g><circle cx=\"178.5\" cy=\"169.7\" r=\"1.9\" fill=\"#CF86BE\"/><circle cx=\"76.5\" cy=\"164.1\" r=\"2.6\" fill=\"#E0A5D0\"/><circle cx=\"244.6\" cy=\"171.4\" r=\"1.5\" fill=\"#B565A7\"/><circle cx=\"99.4\" cy=\"162.4\" r=\"2.5\" fill=\"#E0A5D0\"/><circle cx=\"196.3\" cy=\"174.9\" r=\"1.9\" fill=\"#E0A5D0\"/><circle cx=\"130.3\" cy=\"173.2\" r=\"2\" fill=\"#CF86BE\"/><circle cx=\"290\" cy=\"163.4\" r=\"1.6\" fill=\"#CF86BE\"/><circle cx=\"85.1\" cy=\"171.4\" r=\"2.4\" fill=\"#93478F\"/><circle cx=\"139\" cy=\"173.7\" r=\"2.1\" fill=\"#E0A5D0\"/><circle cx=\"192.8\" cy=\"174.7\" r=\"2.3\" fill=\"#B565A7\"/><circle cx=\"282.6\" cy=\"175.9\" r=\"2.3\" fill=\"#CF86BE\"/><circle cx=\"230.5\" cy=\"166.6\" r=\"2.1\" fill=\"#B565A7\"/><circle cx=\"235.6\" cy=\"165\" r=\"2.5\" fill=\"#93478F\"/><circle cx=\"94\" cy=\"162.9\" r=\"2.5\" fill=\"#E0A5D0\"/><circle cx=\"29.2\" cy=\"173.2\" r=\"1.9\" fill=\"#CF86BE\"/><circle cx=\"6.6\" cy=\"168\" r=\"1.9\" fill=\"#B565A7\"/><circle cx=\"14.6\" cy=\"170.6\" r=\"1.5\" fill=\"#93478F\"/><circle cx=\"181.8\" cy=\"174.9\" r=\"1.8\" fill=\"#CF86BE\"/><circle cx=\"329.5\" cy=\"166.3\" r=\"1.5\" fill=\"#B565A7\"/><circle cx=\"313.1\" cy=\"175.6\" r=\"1.8\" fill=\"#93478F\"/><circle cx=\"51.5\" cy=\"162.6\" r=\"2.5\" fill=\"#93478F\"/><circle cx=\"118.9\" cy=\"163.9\" r=\"2.5\" fill=\"#E0A5D0\"/><circle cx=\"151.9\" cy=\"169.3\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"204.6\" cy=\"175.2\" r=\"2.1\" fill=\"#E0A5D0\"/><circle cx=\"209.3\" cy=\"172\" r=\"2.6\" fill=\"#E0A5D0\"/><circle cx=\"322.7\" cy=\"169.3\" r=\"2.1\" fill=\"#B565A7\"/><circle cx=\"260.2\" cy=\"175.8\" r=\"1.8\" fill=\"#E0A5D0\"/><circle cx=\"203.2\" cy=\"170.9\" r=\"1.5\" fill=\"#93478F\"/><circle cx=\"153.9\" cy=\"171.5\" r=\"1.9\" fill=\"#93478F\"/><circle cx=\"243.6\" cy=\"162.3\" r=\"1.5\" fill=\"#B565A7\"/><circle cx=\"317.9\" cy=\"165.5\" r=\"2\" fill=\"#93478F\"/><circle cx=\"58.5\" cy=\"164.6\" r=\"2.4\" fill=\"#93478F\"/><circle cx=\"99.1\" cy=\"167.3\" r=\"2.4\" fill=\"#B565A7\"/><circle cx=\"320.6\" cy=\"171.6\" r=\"1.6\" fill=\"#CF86BE\"/><circle cx=\"215.7\" cy=\"165.8\" r=\"1.8\" fill=\"#E0A5D0\"/><circle cx=\"214.3\" cy=\"163.4\" r=\"2.2\" fill=\"#93478F\"/><circle cx=\"222.7\" cy=\"165.1\" r=\"2.5\" fill=\"#CF86BE\"/><circle cx=\"26.4\" cy=\"172.4\" r=\"1.7\" fill=\"#E0A5D0\"/><circle cx=\"89.3\" cy=\"173\" r=\"1.4\" fill=\"#CF86BE\"/><g fill=\"#93478F\"><circle cx=\"104\" cy=\"173.7\" r=\"2.1\"/><circle cx=\"112.2\" cy=\"173.6\" r=\"1.5\"/><circle cx=\"194.5\" cy=\"167.9\" r=\"2.1\"/></g><g fill=\"#E0A5D0\"><circle cx=\"153.4\" cy=\"170.9\" r=\"1.8\"/><circle cx=\"11.7\" cy=\"167.8\" r=\"1.7\"/><circle cx=\"311.3\" cy=\"174.3\" r=\"2.7\"/></g><circle cx=\"184.4\" cy=\"175.8\" r=\"2.3\" fill=\"#B565A7\"/><circle cx=\"246\" cy=\"173.7\" r=\"2.3\" fill=\"#93478F\"/><circle cx=\"179.5\" cy=\"174.5\" r=\"2.5\" fill=\"#93478F\"/><circle cx=\"39.6\" cy=\"165.4\" r=\"1.4\" fill=\"#CF86BE\"/><circle cx=\"295.9\" cy=\"174.6\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"158.7\" cy=\"163.7\" r=\"2.1\" fill=\"#CF86BE\"/><circle cx=\"218.8\" cy=\"169.3\" r=\"1.9\" fill=\"#B565A7\"/><circle cx=\"112.6\" cy=\"165.5\" r=\"2.5\" fill=\"#E0A5D0\"/><circle cx=\"267.8\" cy=\"162.9\" r=\"1.7\" fill=\"#B565A7\"/><circle cx=\"176.4\" cy=\"173.4\" r=\"1.6\" fill=\"#93478F\"/><circle cx=\"304.2\" cy=\"173.3\" r=\"2.5\" fill=\"#B565A7\"/><circle cx=\"160.9\" cy=\"170\" r=\"1.9\" fill=\"#93478F\"/><circle cx=\"81.9\" cy=\"170.7\" r=\"2.1\" fill=\"#B565A7\"/><circle cx=\"156.1\" cy=\"172.9\" r=\"1.4\" fill=\"#B565A7\"/><g fill=\"#E0A5D0\"><circle cx=\"255.8\" cy=\"162.6\" r=\"1.5\"/><circle cx=\"321.6\" cy=\"174\" r=\"1.5\"/><circle cx=\"104.2\" cy=\"166.4\" r=\"1.9\"/></g><circle cx=\"193.6\" cy=\"167.1\" r=\"1.6\" fill=\"#93478F\"/><circle cx=\"141.5\" cy=\"163.8\" r=\"1.4\" fill=\"#E0A5D0\"/><circle cx=\"262.4\" cy=\"169.9\" r=\"1.5\" fill=\"#E0A5D0\"/><circle cx=\"199.5\" cy=\"173\" r=\"1.9\" fill=\"#B565A7\"/><circle cx=\"205.6\" cy=\"168\" r=\"1.9\" fill=\"#E0A5D0\"/><circle cx=\"250.8\" cy=\"166.4\" r=\"2.6\" fill=\"#E0A5D0\"/><circle cx=\"152.1\" cy=\"165.4\" r=\"2.1\" fill=\"#B565A7\"/><circle cx=\"265\" cy=\"165.1\" r=\"1.6\" fill=\"#B565A7\"/><circle cx=\"309\" cy=\"167.2\" r=\"2.6\" fill=\"#93478F\"/><circle cx=\"40.1\" cy=\"171.7\" r=\"2.6\" fill=\"#E0A5D0\"/><circle cx=\"220.3\" cy=\"172.3\" r=\"2.1\" fill=\"#B565A7\"/><circle cx=\"267.8\" cy=\"172\" r=\"2\" fill=\"#CF86BE\"/><circle cx=\"255.5\" cy=\"162.6\" r=\"1.5\" fill=\"#B565A7\"/><circle cx=\"217.5\" cy=\"167.3\" r=\"2.5\" fill=\"#93478F\"/><circle cx=\"277.7\" cy=\"163.7\" r=\"2.5\" fill=\"#E0A5D0\"/><circle cx=\"275.9\" cy=\"175.3\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"12\" cy=\"172.7\" r=\"2.1\" fill=\"#CF86BE\"/><circle cx=\"35.2\" cy=\"172.5\" r=\"2.6\" fill=\"#B565A7\"/><circle cx=\"181.5\" cy=\"174.2\" r=\"1.6\" fill=\"#B565A7\"/><g fill=\"#E0A5D0\"><circle cx=\"79.9\" cy=\"164.5\" r=\"1.7\"/><circle cx=\"83.5\" cy=\"170.4\" r=\"2.6\"/><circle cx=\"318.9\" cy=\"167.3\" r=\"1.7\"/><circle cx=\"278.4\" cy=\"175.5\" r=\"1.9\"/></g><circle cx=\"51.5\" cy=\"167.6\" r=\"2.6\" fill=\"#CF86BE\"/><circle cx=\"31.6\" cy=\"172.5\" r=\"2.6\" fill=\"#E0A5D0\"/><circle cx=\"193.5\" cy=\"174\" r=\"1.6\" fill=\"#CF86BE\"/><circle cx=\"48.4\" cy=\"169.2\" r=\"2.6\" fill=\"#93478F\"/><circle cx=\"221.6\" cy=\"174\" r=\"2.2\" fill=\"#93478F\"/><g fill=\"#E0A5D0\"><circle cx=\"293.5\" cy=\"166.3\" r=\"1.7\"/><circle cx=\"66.2\" cy=\"170\" r=\"1.7\"/><circle cx=\"255.5\" cy=\"164\" r=\"2.7\"/></g><circle cx=\"231.5\" cy=\"164.9\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"158.8\" cy=\"172.1\" r=\"2.5\" fill=\"#E0A5D0\"/><circle cx=\"258.4\" cy=\"174.3\" r=\"1.5\" fill=\"#CF86BE\"/><circle cx=\"294\" cy=\"171.1\" r=\"2.4\" fill=\"#B565A7\"/><circle cx=\"316.4\" cy=\"174\" r=\"1.7\" fill=\"#CF86BE\"/><circle cx=\"256\" cy=\"163.9\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"296.9\" cy=\"165.6\" r=\"2.5\" fill=\"#93478F\"/><circle cx=\"60.5\" cy=\"163.3\" r=\"2.4\" fill=\"#B565A7\"/><circle cx=\"30.6\" cy=\"173.7\" r=\"1.8\" fill=\"#93478F\"/><circle cx=\"149.3\" cy=\"172.3\" r=\"1.8\" fill=\"#B565A7\"/><circle cx=\"110.5\" cy=\"168.1\" r=\"2\" fill=\"#CF86BE\"/><circle cx=\"212.6\" cy=\"172.4\" r=\"2\" fill=\"#CF86BE\"/><circle cx=\"179.6\" cy=\"163.7\" r=\"1.8\" fill=\"#E0A5D0\"/><circle cx=\"37.1\" cy=\"174.4\" r=\"2.6\" fill=\"#B565A7\"/><circle cx=\"174.1\" cy=\"171.8\" r=\"2.3\" fill=\"#93478F\"/><circle cx=\"249.9\" cy=\"166.1\" r=\"2.3\" fill=\"#93478F\"/><circle cx=\"35.4\" cy=\"175.2\" r=\"1.8\" fill=\"#B565A7\"/><circle cx=\"220.1\" cy=\"169.1\" r=\"1.5\" fill=\"#93478F\"/><circle cx=\"223.9\" cy=\"169.9\" r=\"1.6\" fill=\"#CF86BE\"/><circle cx=\"59.1\" cy=\"174.5\" r=\"2.3\" fill=\"#B565A7\"/><circle cx=\"35.7\" cy=\"169.8\" r=\"2.6\" fill=\"#E0A5D0\"/><circle cx=\"183.1\" cy=\"171.1\" r=\"2\" fill=\"#93478F\"/><circle cx=\"258.1\" cy=\"171.9\" r=\"1.5\" fill=\"#CF86BE\"/><circle cx=\"249\" cy=\"169.6\" r=\"2.4\" fill=\"#93478F\"/><circle cx=\"33\" cy=\"165.8\" r=\"1.5\" fill=\"#CF86BE\"/><circle cx=\"13.9\" cy=\"169.1\" r=\"1.7\" fill=\"#93478F\"/><circle cx=\"288.8\" cy=\"175.2\" r=\"2\" fill=\"#B565A7\"/><circle cx=\"116.5\" cy=\"173.9\" r=\"1.5\" fill=\"#93478F\"/><circle cx=\"194.7\" cy=\"171.5\" r=\"2.1\" fill=\"#B565A7\"/><circle cx=\"61\" cy=\"164.6\" r=\"1.9\" fill=\"#E0A5D0\"/><circle cx=\"269.2\" cy=\"172.5\" r=\"2.2\" fill=\"#CF86BE\"/><circle cx=\"283.6\" cy=\"173.2\" r=\"2.1\" fill=\"#CF86BE\"/><circle cx=\"187.6\" cy=\"164.8\" r=\"1.7\" fill=\"#93478F\"/><g fill=\"#E0A5D0\"><circle cx=\"9.9\" cy=\"173.2\" r=\"2.6\"/><circle cx=\"104.3\" cy=\"174.7\" r=\"1.8\"/><circle cx=\"322.4\" cy=\"171.6\" r=\"1.8\"/></g><circle cx=\"10\" cy=\"164.7\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"254.3\" cy=\"171.3\" r=\"2\" fill=\"#E0A5D0\"/><circle cx=\"65.6\" cy=\"173\" r=\"1.7\" fill=\"#E0A5D0\"/><circle cx=\"36.8\" cy=\"166\" r=\"2.3\" fill=\"#CF86BE\"/><circle cx=\"44.7\" cy=\"173.1\" r=\"2.2\" fill=\"#B565A7\"/><circle cx=\"8.4\" cy=\"170.7\" r=\"2.1\" fill=\"#E0A5D0\"/><circle cx=\"177.8\" cy=\"175\" r=\"1.8\" fill=\"#93478F\"/><circle cx=\"229.2\" cy=\"163.9\" r=\"2.5\" fill=\"#B565A7\"/><circle cx=\"236.3\" cy=\"172.4\" r=\"1.8\" fill=\"#CF86BE\"/><circle cx=\"307.5\" cy=\"174.1\" r=\"2\" fill=\"#CF86BE\"/><circle cx=\"160.1\" cy=\"163.5\" r=\"1.5\" fill=\"#B565A7\"/><g fill=\"#E0A5D0\"><circle cx=\"278.9\" cy=\"171.9\" r=\"1.9\"/><circle cx=\"230.8\" cy=\"169.5\" r=\"1.9\"/><circle cx=\"100.5\" cy=\"168.5\" r=\"2.4\"/></g><circle cx=\"144.7\" cy=\"168.4\" r=\"1.4\" fill=\"#93478F\"/><circle cx=\"121.1\" cy=\"167.2\" r=\"2.1\" fill=\"#E0A5D0\"/><circle cx=\"73.9\" cy=\"162\" r=\"1.7\" fill=\"#93478F\"/><circle cx=\"47.3\" cy=\"168.4\" r=\"1.7\" fill=\"#CF86BE\"/>"
+      },
+      {
+        "id": "puffin",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 14,
+        "width": 104,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          104,
+          150
+        ],
+        "markup": "<path d=\"M34 136L24 148H34L38 143L44 148H50L44 136Z\" fill=\"#E8702A\"/><path d=\"M56 136L50 148H60L64 143L70 148H76L64 135Z\" fill=\"#E8702A\"/><path d=\"M30 40C14 62 8 96 18 122C24 136 44 142 58 138C76 132 84 108 80 84C78 68 72 56 70 44Z\" fill=\"#17171F\"/><path d=\"M50 56C72 60 82 86 77 110C73 130 58 139 45 134C36 116 36 78 50 56Z\" fill=\"#FFFFFF\"/><path d=\"M26 62C10 88 13 118 26 134C38 114 42 86 38 64Z\" fill=\"#2C2C38\"/><path d=\"M20 100C19 112 22 124 26 132M26 92C25 106 26 118 28 126\" fill=\"none\" stroke=\"#4A4A5A\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"30\" r=\"25\" fill=\"#17171F\"/><ellipse cx=\"56\" cy=\"32\" rx=\"17\" ry=\"15\" fill=\"#F4F4F1\"/><path d=\"M62 24C68 26 72 32 72 40C66 46 56 48 48 46\" fill=\"none\" stroke=\"#D8D8D4\" stroke-width=\"1.2\"/><path d=\"M68 16C86 16 99 28 102 41C92 49 79 51 68 48C72 38 72 27 68 16Z\" fill=\"#E4482A\"/><path d=\"M68 16C74 16 79 17.5 82 19C85 29 85 41 81 50C77 50.5 72 49.5 68 48C72 38 72 27 68 16Z\" fill=\"#50637A\"/><path d=\"M82 19C85 29 85 41 81 50\" fill=\"none\" stroke=\"#F6C343\" stroke-width=\"3\"/><path d=\"M91 24C94 31 94 39 91 46\" fill=\"none\" stroke=\"#F6C343\" stroke-width=\"1.6\"/><path d=\"M71 35L101 41\" fill=\"none\" stroke=\"#2A1A1A\" stroke-width=\"1.2\"/><path d=\"M53 23L64 27L55 31Z\" fill=\"#3C4250\"/><circle cx=\"58\" cy=\"27\" r=\"3.4\" fill=\"#D8402A\"/><circle cx=\"58\" cy=\"27\" r=\"2.1\" fill=\"#111111\"/><circle cx=\"58.7\" cy=\"26.3\" r=\"0.7\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 128,
+        "y": 18,
+        "width": 190,
+        "size": 11,
+        "text": "维京群岛 · VIKING ISLANDS",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C2C38",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 43,
+        "width": 84,
+        "size": 30,
+        "text": "VK·D",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2C2C38",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 82,
+        "width": 194,
+        "size": 68,
+        "text": "60418",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B26",
+        "letterSpacing": 4
+      },
+      {
+        "id": "place",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 182.5,
+        "width": 270,
+        "size": 9,
+        "text": "西基克图克海鸟保护区 · SIQQIQTUUQ SEABIRD RESERVE",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

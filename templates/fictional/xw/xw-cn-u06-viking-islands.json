@@ -1,0 +1,235 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u06-viking-islands",
+  "names": {
+    "en": "China · Unified format 6 (head strip) · Viking Islands",
+    "zh": "中国 · 统一式 6（顶部横条）· 维京群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\V\\K·L XNNNN",
+    "sample": "VK·F 47182",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "VK for the place, a letter for the city (A is the capital; no I or O), then 5 places of which the first may be a letter",
+      "zh": "VK 为地方代码，一位城市字母（A 为首府，不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\V\\K·",
+        "sample": "VK·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "F",
+        "letters": "ABCDEFGHJKLMNPQRSTUV",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "47182",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 6 writes the place out in full: a strip along the top in the colour of the Viking Islands carries its name in Chinese and English between the national mark, on a graphite block, and the mark of the place, and the serial has the white field below to itself. The lettering is Saira Condensed. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "strip",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 42,
+        "fill": "#B22234"
+      },
+      {
+        "id": "national-block",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 42,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "national-line",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 46,
+        "y": 0,
+        "width": 1.5,
+        "height": 42,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 5,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "name-zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 13,
+        "width": 92,
+        "size": 16,
+        "text": "维京群岛",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 15,
+        "width": 188,
+        "size": 12,
+        "text": "VIKING ISLANDS",
+        "font": "barlow-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "place-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 352,
+        "y": 3,
+        "width": 36,
+        "height": 36,
+        "asset": "xw-cn-mark-vk",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 396,
+        "height": 146,
+        "radius": 8,
+        "stroke": "#B22234",
+        "strokeWidth": 4
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 62,
+        "width": 107,
+        "size": 66,
+        "text": "VK·",
+        "font": "saira-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1.8,
+        "scaleX": 0.87
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 117,
+        "y": 62,
+        "width": 46,
+        "size": 66,
+        "text": "F",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1.8,
+        "scaleX": 0.87
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 174,
+        "y": 62,
+        "width": 216,
+        "size": 66,
+        "text": "47182",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1.8,
+        "scaleX": 0.87
+      }
+    ]
+  }
+}

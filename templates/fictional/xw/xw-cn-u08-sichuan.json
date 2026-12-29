@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u08-sichuan",
+  "names": {
+    "en": "China · Unified format 8 (landscape) · Sichuan",
+    "zh": "中国 · 统一式 8（风景长牌）· 四川"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\S\\C·L XNNNN",
+    "sample": "SC·G B2947",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "SC for the place, a letter for the city (no I or O), then 5 places of which the first may be a letter",
+      "zh": "SC 为地方代码，一位城市字母（不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\S\\C·",
+        "sample": "SC·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "G",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "B2947",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 8 is the long plate with a view: the national band and lettering are common to all, and behind the serial lies a silhouette in pale tints of the colour of Sichuan, showing snow mountains, bamboo and a panda. The lettering is Gidole with a stroke. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "landscape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 46,
+        "y": 0,
+        "width": 474,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          474,
+          110
+        ],
+        "markup": "<path d=\"M0 94V62L34 40L58 56L96 18L120 40L134 34L176 66L210 44L236 58L282 14L312 44L326 38L372 72L474 90V94Z\" fill=\"#E8EFE5\"/><path d=\"M96 21L115 38L111 36L104 45L96 35L86 41L81 36ZM282 17L307 41L301 39L293 49L283 36L272 43L265 35Z\" fill=\"#FFFFFF\"/><path d=\"M0 98C60 84 110 96 170 90C240 82 300 98 474 92V110H0Z\" fill=\"#CEDEC8\"/><rect x=\"448.5\" y=\"0\" width=\"7\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"448.5\" y=\"19\" width=\"7\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"448.5\" y=\"38\" width=\"7\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"448.5\" y=\"57\" width=\"7\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"448.5\" y=\"76\" width=\"7\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"461.5\" y=\"0\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"461.5\" y=\"19\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"461.5\" y=\"38\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"461.5\" y=\"57\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"461.5\" y=\"76\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"381.5\" y=\"0\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"381.5\" y=\"19\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"381.5\" y=\"38\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"381.5\" y=\"57\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><rect x=\"381.5\" y=\"76\" width=\"5\" height=\"17.5\" fill=\"#CEDEC8\"/><g transform=\"translate(452 18) rotate(150) scale(1)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(452 18) rotate(200) scale(0.9)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(452 37) rotate(160) scale(0.8)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(464 56) rotate(20) scale(0.6)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(384 18) rotate(20) scale(0.8)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(384 37) rotate(-15) scale(0.9)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(384 18) rotate(-30) scale(0.7)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(384 56) rotate(190) scale(0.8)\"><path d=\"M0 0C6 -6 18 -7 30 0C18 5 8 5 0 0Z\" fill=\"#CEDEC8\"/></g><g transform=\"translate(418 0)\"><ellipse cx=\"0\" cy=\"80\" rx=\"19\" ry=\"17\" fill=\"#FFFFFF\" stroke=\"#ADC7A3\" stroke-width=\"1.4\"/><circle cx=\"-11\" cy=\"38\" r=\"5.500\" fill=\"#ADC7A3\"/><circle cx=\"11\" cy=\"38\" r=\"5.500\" fill=\"#ADC7A3\"/><path d=\"M-19 72C-14 62 14 62 19 72C22 80 16 86 11 82C8 74 -8 74 -11 82C-16 86 -22 80 -19 72Z\" fill=\"#ADC7A3\"/><ellipse cx=\"-13\" cy=\"94\" rx=\"8\" ry=\"6.500\" fill=\"#ADC7A3\"/><ellipse cx=\"13\" cy=\"94\" rx=\"8\" ry=\"6.500\" fill=\"#ADC7A3\"/><ellipse cx=\"0\" cy=\"50\" rx=\"16.500\" ry=\"14.500\" fill=\"#FFFFFF\" stroke=\"#ADC7A3\" stroke-width=\"1.4\"/><ellipse cx=\"-6.500\" cy=\"49\" rx=\"3.600\" ry=\"4.600\" fill=\"#ADC7A3\"/><ellipse cx=\"6.500\" cy=\"49\" rx=\"3.600\" ry=\"4.600\" fill=\"#ADC7A3\"/><ellipse cx=\"0\" cy=\"56\" rx=\"2.600\" ry=\"1.800\" fill=\"#ADC7A3\"/></g>"
+      },
+      {
+        "id": "band-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 110,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 12,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 78,
+        "width": 36,
+        "size": 17,
+        "text": "CN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 21,
+        "width": 106,
+        "size": 57,
+        "text": "SC·",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 21,
+        "width": 44,
+        "size": 57,
+        "text": "G",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 21,
+        "width": 206,
+        "size": 57,
+        "text": "B2947",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 94,
+        "width": 300,
+        "size": 7,
+        "text": "四川  SICHUAN",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#2A5819",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

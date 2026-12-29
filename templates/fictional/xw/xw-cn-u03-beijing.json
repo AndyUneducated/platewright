@@ -1,0 +1,211 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u03-beijing",
+  "names": {
+    "en": "China · Unified format 3 (theme colour) · Beijing",
+    "zh": "中国 · 统一式 3（主题色）· 北京"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "BJ·L XNNNN",
+    "sample": "BJ·A N4286",
+    "hint": {
+      "en": "BJ for the place, a city letter, then 5 characters of which the first may be a letter",
+      "zh": "地方代码 BJ、1 位城市字母，再加 5 位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "BJ·",
+        "sample": "BJ·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "A",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "N4286",
+        "label": {
+          "en": "Number",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The whole plate takes the colour of the place, with the same white Overpass lettering everywhere, the mark of the place as a darker watermark behind the characters, and its name in Chinese and English on a darker foot strip. The mark of Beijing is a round hall with three eaves. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 150,
+        "fill": "#7D5A0A"
+      },
+      {
+        "id": "watermark",
+        "role": "art",
+        "type": "asset",
+        "visible": true,
+        "x": 154,
+        "y": 1,
+        "width": 111,
+        "height": 111,
+        "asset": "xw-cn-mark-bj",
+        "colors": {
+          "fill": "#5C4207",
+          "accent": "#5C4207"
+        },
+        "opacity": 0.6
+      },
+      {
+        "id": "foot",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 114,
+        "width": 420,
+        "height": 36,
+        "fill": "#5C4207"
+      },
+      {
+        "id": "foot-line",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 113,
+        "width": 420,
+        "height": 1.6,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 125,
+        "width": 308,
+        "size": 12,
+        "text": "北京  BEIJING",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 1.4,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "foot-mark-left",
+        "role": "legend-bottom",
+        "type": "asset",
+        "visible": true,
+        "x": 18,
+        "y": 119.5,
+        "width": 26,
+        "height": 26,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "foot-code",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 376,
+        "y": 125,
+        "width": 28,
+        "size": 12,
+        "text": "CN",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 28,
+        "width": 108,
+        "size": 62,
+        "text": "BJ·",
+        "font": "overpass",
+        "align": "end",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.73
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 28,
+        "width": 46,
+        "size": 62,
+        "text": "A",
+        "font": "overpass",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.73
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 28,
+        "width": 216,
+        "size": 62,
+        "text": "N4286",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.73
+      }
+    ]
+  }
+}

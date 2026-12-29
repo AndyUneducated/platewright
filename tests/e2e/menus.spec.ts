@@ -236,7 +236,7 @@ for (const where of ["Design", "Templates"] as const) {
 
       const place = menuButton(page, "Place");
       await expect(place).toHaveAccessibleName("Place: All places");
-      const names: Record<string, string> = { "XW-CN": "China's overseas territories", "XW-IL": "Ilmara", "XW-RA": "Ranova", "XW-US": "California", "XW-VE": "Vedra" };
+      const names: Record<string, string> = { "XW-CM": "China mainland", "XW-CN": "China's overseas territories", "XW-IL": "Ilmara", "XW-RA": "Ranova", "XW-US": "California", "XW-VE": "Vedra" };
       await place.click();
       const codes = await list(page).getByRole("option").evaluateAll((entries) => entries.map((e) => (e as HTMLElement).dataset.value!).slice(1));
       await page.keyboard.press("Escape");

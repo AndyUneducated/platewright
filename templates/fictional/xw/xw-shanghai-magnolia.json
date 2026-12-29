@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-shanghai-magnolia",
+  "names": {
+    "en": "Shanghai · White magnolia",
+    "zh": "上海 · 白玉兰"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "S\\H·F XXXXX",
+    "sample": "SH·F 0N316",
+    "hint": {
+      "en": "SH·F (place and city), then a 5-place serial of letters and digits",
+      "zh": "SH·F（地方与城市），后接五位字母与数字混合的序号"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "S\\H·F",
+        "sample": "SH·F",
+        "label": {
+          "en": "Place and city",
+          "zh": "地方与城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXXXX",
+        "sample": "0N316"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The white magnolia, the city's flower, which opens on bare branches in March, set in the manner of the cinemas and dance halls of the 1930s: stepped gold frame, a fan of rays from the lower corner, light Roman capitals on black-green lacquer. Small, formal and evening-dressed, the opposite of the port plate. The ornament is original. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#0D2A23"
+            },
+            {
+              "offset": 1,
+              "color": "#081A17"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rays",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          300,
+          150
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#7A6A3E\" stroke-width=\"0.8\"><path d=\"M93.6 144.7L474.8 84.3\"/><path d=\"M92.3 139.5L459.4 20.2\"/><path d=\"M90.3 134.6L434.2 -40.7\"/><path d=\"M87.5 130L399.8 -96.9\"/><path d=\"M84 126L357 -147\"/><path d=\"M80 122.5L306.9 -189.8\"/><path d=\"M75.4 119.7L250.7 -224.2\"/><path d=\"M70.5 117.7L189.8 -249.4\"/><path d=\"M65.3 116.4L125.7 -264.8\"/><path d=\"M60 116L60 -270\"/><path d=\"M54.7 116.4L-5.7 -264.8\"/><path d=\"M49.5 117.7L-69.8 -249.4\"/><path d=\"M44.6 119.7L-130.7 -224.2\"/><path d=\"M40 122.5L-186.9 -189.8\"/><path d=\"M36 126L-237 -147\"/><path d=\"M32.5 130L-279.8 -96.9\"/><path d=\"M29.7 134.6L-314.2 -40.7\"/><path d=\"M27.7 139.5L-339.4 20.2\"/><path d=\"M26.4 144.7L-354.8 84.3\"/></g><g fill=\"none\" stroke=\"#8A7643\" stroke-width=\"1\"><circle cx=\"60\" cy=\"150\" r=\"40\"/><circle cx=\"60\" cy=\"150\" r=\"58\"/><circle cx=\"60\" cy=\"150\" r=\"62\"/></g>"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          300,
+          150
+        ],
+        "markup": "<path d=\"M22 6H278L282 10V22H294V128H282V140L278 144H22L18 140V128H6V22H18V10Z\" fill=\"none\" stroke=\"#D9B25A\" stroke-width=\"1.6\"/><path d=\"M26 11H274V26H289V124H274V139H26V124H11V26H26Z\" fill=\"none\" stroke=\"#D9B25A\" stroke-width=\"0.7\"/>"
+      },
+      {
+        "id": "magnolia",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 40,
+        "width": 130,
+        "height": 110,
+        "viewBox": [
+          0,
+          40,
+          130,
+          110
+        ],
+        "markup": "<path d=\"M56 118C54 130 46 140 34 152M56 118C74 128 92 126 110 134\" fill=\"none\" stroke=\"#7A5A2A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(98 130) rotate(70)\"><path d=\"M0 0C-9 -12 -8 -28 0 -38C8 -28 9 -12 0 0Z\" fill=\"#2F6B4B\"/><path d=\"M0 0V-32\" fill=\"none\" stroke=\"#D9B25A\" stroke-width=\"0.8\"/></g><g transform=\"translate(38 140) rotate(-60)\"><path d=\"M0 0C-9 -12 -8 -28 0 -36C8 -28 9 -12 0 0Z\" fill=\"#2F6B4B\"/><path d=\"M0 0V-30\" fill=\"none\" stroke=\"#D9B25A\" stroke-width=\"0.8\"/></g><g transform=\"translate(56 104)\"><g transform=\"rotate(-84)\"><path d=\"M0 0C-15 -13.8 -15 -34.5 0 -46C15 -34.5 15 -13.8 0 0Z\" fill=\"#F1EFE2\" stroke=\"#C9C6B0\" stroke-width=\"0.7\"/><path d=\"M0 -5.5V-36.8\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(-42)\"><path d=\"M0 0C-15 -13.8 -15 -34.5 0 -46C15 -34.5 15 -13.8 0 0Z\" fill=\"#F1EFE2\" stroke=\"#C9C6B0\" stroke-width=\"0.7\"/><path d=\"M0 -5.5V-36.8\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(0)\"><path d=\"M0 0C-15 -13.8 -15 -34.5 0 -46C15 -34.5 15 -13.8 0 0Z\" fill=\"#F1EFE2\" stroke=\"#C9C6B0\" stroke-width=\"0.7\"/><path d=\"M0 -5.5V-36.8\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(42)\"><path d=\"M0 0C-15 -13.8 -15 -34.5 0 -46C15 -34.5 15 -13.8 0 0Z\" fill=\"#F1EFE2\" stroke=\"#C9C6B0\" stroke-width=\"0.7\"/><path d=\"M0 -5.5V-36.8\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(84)\"><path d=\"M0 0C-15 -13.8 -15 -34.5 0 -46C15 -34.5 15 -13.8 0 0Z\" fill=\"#F1EFE2\" stroke=\"#C9C6B0\" stroke-width=\"0.7\"/><path d=\"M0 -5.5V-36.8\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(-62)\"><path d=\"M0 0C-14 -11.1 -14 -27.8 0 -37C14 -27.8 14 -11.1 0 0Z\" fill=\"#FFFFFF\" stroke=\"#D6D3C0\" stroke-width=\"0.7\"/><path d=\"M0 -4.4V-29.6\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(-20)\"><path d=\"M0 0C-14 -11.1 -14 -27.8 0 -37C14 -27.8 14 -11.1 0 0Z\" fill=\"#FFFFFF\" stroke=\"#D6D3C0\" stroke-width=\"0.7\"/><path d=\"M0 -4.4V-29.6\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(20)\"><path d=\"M0 0C-14 -11.1 -14 -27.8 0 -37C14 -27.8 14 -11.1 0 0Z\" fill=\"#FFFFFF\" stroke=\"#D6D3C0\" stroke-width=\"0.7\"/><path d=\"M0 -4.4V-29.6\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(62)\"><path d=\"M0 0C-14 -11.1 -14 -27.8 0 -37C14 -27.8 14 -11.1 0 0Z\" fill=\"#FFFFFF\" stroke=\"#D6D3C0\" stroke-width=\"0.7\"/><path d=\"M0 -4.4V-29.6\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(130)\"><path d=\"M0 0C-11 -7.2 -11 -18.0 0 -24C11 -18.0 11 -7.2 0 0Z\" fill=\"#FFFFFF\" stroke=\"#D6D3C0\" stroke-width=\"0.7\"/><path d=\"M0 -2.9V-19.2\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><g transform=\"rotate(-130)\"><path d=\"M0 0C-11 -7.2 -11 -18.0 0 -24C11 -18.0 11 -7.2 0 0Z\" fill=\"#FFFFFF\" stroke=\"#D6D3C0\" stroke-width=\"0.7\"/><path d=\"M0 -2.9V-19.2\" fill=\"none\" stroke=\"#D6D9C6\" stroke-width=\"0.7\"/></g><ellipse cx=\"0\" cy=\"-3\" rx=\"5\" ry=\"8\" fill=\"#9DB45C\"/><g fill=\"#D9B25A\"><circle cx=\"6.5\" cy=\"2\" r=\"1.3\"/><circle cx=\"5\" cy=\"5.9\" r=\"1.3\"/><circle cx=\"1.1\" cy=\"7.9\" r=\"1.3\"/><circle cx=\"-3.3\" cy=\"7.2\" r=\"1.3\"/><circle cx=\"-6.1\" cy=\"4\" r=\"1.3\"/><circle cx=\"-6.1\" cy=\"-0.1\" r=\"1.3\"/><circle cx=\"-3.2\" cy=\"-3.2\" r=\"1.3\"/><circle cx=\"1.2\" cy=\"-3.9\" r=\"1.3\"/><circle cx=\"5\" cy=\"-1.8\" r=\"1.3\"/></g></g>"
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 20,
+        "width": 232,
+        "size": 14,
+        "text": "SHANGHAI",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9C977",
+        "letterSpacing": 11
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 48,
+        "width": 150,
+        "size": 24,
+        "text": "SH·F",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9C977",
+        "letterSpacing": 5,
+        "stroke": "#E9C977",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 114,
+        "y": 81,
+        "width": 158,
+        "size": 36,
+        "text": "0N316",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "flower",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 125,
+        "width": 110,
+        "size": 8.6,
+        "text": "上海 · 白玉兰",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9C977",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u08-arctic-ocean",
+  "names": {
+    "en": "China · Unified format 8 (landscape) · Arctic Ocean",
+    "zh": "中国 · 统一式 8（风景长牌）· 北冰洋"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\A\\O·L XNNNN",
+    "sample": "AO·K T1409",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "AO for the place, a letter for the city (A is the capital; no I or O), then 5 places of which the first may be a letter",
+      "zh": "AO 为地方代码，一位城市字母（A 为首府，不用 I 和 O），后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\A\\O·",
+        "sample": "AO·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "K",
+        "letters": "ABCDEFGHJK",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "T1409",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 8 is the long plate with a view: the national band and lettering are common to all, and behind the serial lies a silhouette in pale tints of the colour of the Arctic Ocean, showing a stone cairn on the ice under the pole star and a band of aurora. The lettering is Gidole with a stroke. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "landscape",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 46,
+        "y": 0,
+        "width": 474,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          474,
+          110
+        ],
+        "markup": "<path d=\"M0 44C50 48 90 6 150 12C210 18 240 40 300 26C340 16 360 2 474 0V14C380 18 350 36 306 46C240 60 206 40 150 34C96 30 60 70 0 66Z\" fill=\"#E7EAED\"/><path d=\"M0 98V76L24 60L50 66L76 48L104 70L130 74L150 90L200 88L222 70L250 64L276 80L300 90L340 84L474 92V98Z\" fill=\"#E7EAED\"/><path d=\"M0 96L60 90L120 97L190 91L260 97L330 90L400 93L474 88V110H0Z\" fill=\"#CCD3DA\"/><path d=\"M396 94C391 86 394 78 402 76C418 72 438 72 452 76C460 79 460 87 457 94ZM405 72C400 66 403 58 410 56C422 53 435 53 444 56C451 59 451 67 447 72C434 68 418 68 405 72ZM412 51C407 45 409 38 415 36C424 33 433 34 438 37C443 41 443 48 439 52C430 48 421 48 412 51ZM416 31C412 26 414 19 420 17C426 15 433 17 434 23C434 28 432 31 430 32C426 30 421 29 416 31Z\" fill=\"#CCD3DA\"/><path d=\"M392 12L394.6 23.4L406 26L394.6 28.6L392 40L389.4 28.6L378 26L389.400 23.400Z\" fill=\"#CCD3DA\"/>"
+      },
+      {
+        "id": "band-left",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 46,
+        "height": 110,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7,
+        "y": 12,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 78,
+        "width": 36,
+        "size": 17,
+        "text": "CN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53,
+        "y": 21,
+        "width": 106,
+        "size": 57,
+        "text": "AO·",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 21,
+        "width": 44,
+        "size": 57,
+        "text": "K",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 21,
+        "width": 206,
+        "size": 57,
+        "text": "T1409",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 4,
+        "letterSpacing": 3.2,
+        "scaleX": 0.8
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 94,
+        "width": 300,
+        "size": 7,
+        "text": "北冰洋  ARCTIC OCEAN",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#0A243D",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

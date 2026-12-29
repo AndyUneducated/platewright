@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-beijing-central-axis",
+  "names": {
+    "en": "Beijing · Central axis",
+    "zh": "北京 · 中轴线"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "BJ·B XXXXX",
+    "sample": "BJ·B 8M160",
+    "hint": {
+      "en": "BJ·B (place and city) left of the axis, a 5-place serial right of it",
+      "zh": "中轴左侧为 BJ·B（地方与城市），右侧为五位字母与数字混合的序号"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "BJ·B",
+        "sample": "BJ·B",
+        "label": {
+          "en": "Place and city",
+          "zh": "地方与城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXXXX",
+        "sample": "8M160"
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The city was laid out about a line, so the plate is too: a gold-roofed hall stands exactly in the middle of the plate, the roof of the next one showing behind it, and the registration is split into two equal halves like the east and west of the city. It is a generic palace hall on a marble terrace, not a portrait of one building. Palace-wall red, roof-tile gold and the green of the painted eaves. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#6E0F12"
+            },
+            {
+              "offset": 0.5,
+              "color": "#A11C1B"
+            },
+            {
+              "offset": 1,
+              "color": "#6E0F12"
+            }
+          ]
+        }
+      },
+      {
+        "id": "edges",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          520,
+          120
+        ],
+        "markup": "<path d=\"M12 0V120\" fill=\"none\" stroke=\"#F6CC55\" stroke-width=\"0.7\" opacity=\"0.2\"/><path d=\"M16 0V120\" fill=\"none\" stroke=\"#F6CC55\" stroke-width=\"0.7\" opacity=\"0.2\"/><path d=\"M504 0V120\" fill=\"none\" stroke=\"#F6CC55\" stroke-width=\"0.7\" opacity=\"0.2\"/><path d=\"M508 0V120\" fill=\"none\" stroke=\"#F6CC55\" stroke-width=\"0.7\" opacity=\"0.2\"/><rect x=\"0\" y=\"0\" width=\"520\" height=\"4\" fill=\"#E9B93C\"/><rect x=\"0\" y=\"4\" width=\"520\" height=\"2\" fill=\"#1F6E62\"/><rect x=\"0\" y=\"116\" width=\"520\" height=\"4\" fill=\"#E9B93C\"/><rect x=\"0\" y=\"114\" width=\"520\" height=\"2\" fill=\"#1F6E62\"/>"
+      },
+      {
+        "id": "clouds",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          520,
+          120
+        ],
+        "markup": "<g transform=\"translate(20 30) scale(1 1)\"><path d=\"M0 0H26C32 0 32 -8 25 -8C24 -14 14 -15 12 -9C7 -12 2 -8 5 -4M8 5H34\" fill=\"none\" stroke=\"#F6CC55\" stroke-width=\"1.5\" opacity=\"0.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(500 30) scale(-1 1)\"><path d=\"M0 0H26C32 0 32 -8 25 -8C24 -14 14 -15 12 -9C7 -12 2 -8 5 -4M8 5H34\" fill=\"none\" stroke=\"#F6CC55\" stroke-width=\"1.5\" opacity=\"0.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+      },
+      {
+        "id": "halls",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          520,
+          120
+        ],
+        "markup": "<path d=\"M260 0L330 120H190Z\" fill=\"#F6CC55\" opacity=\"0.1\"/><g transform=\"translate(0 0)\"><rect x=\"243.2\" y=\"16.3\" width=\"33.6\" height=\"16.7\" fill=\"#A8201A\"/><g fill=\"#6B100D\"><rect x=\"242.2\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"246.4\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"250.6\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"254.8\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"259\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"263.2\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"267.4\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"271.6\" y=\"16.7\" width=\"2\" height=\"16.3\"/><rect x=\"275.8\" y=\"16.7\" width=\"2\" height=\"16.3\"/></g><path d=\"M234.0 17.2C244.0 15.2 250.0 13.5 248 11H272C270.0 13.5 276.0 15.2 286.0 17.2Z\" fill=\"#B8791F\"/><path d=\"M246 11H274\" fill=\"none\" stroke=\"#B87A14\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M234.0 17.2H286.0\" fill=\"none\" stroke=\"#1F6E62\" stroke-width=\"1.6\"/></g><rect x=\"215.1\" y=\"41.9\" width=\"89.8\" height=\"10.2\" fill=\"#7A1512\"/><path d=\"M199.6 43.2C209.6 41.2 215.6 31.7 227.4 24H292.6C304.4 31.7 310.4 41.2 320.4 43.2Z\" fill=\"#F6CC55\"/><path d=\"M225.4 24H294.6\" fill=\"none\" stroke=\"#B87A14\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M199.6 43.2H320.4\" fill=\"none\" stroke=\"#1F6E62\" stroke-width=\"1.6\"/><rect x=\"202.9\" y=\"61.1\" width=\"114.2\" height=\"26.9\" fill=\"#A8201A\"/><g fill=\"#6B100D\"><rect x=\"201.9\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"216.2\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"230.4\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"244.7\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"259\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"273.3\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"287.6\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"301.8\" y=\"62.4\" width=\"2\" height=\"25.6\"/><rect x=\"316.1\" y=\"62.4\" width=\"2\" height=\"25.6\"/></g><path d=\"M186.0 63.7C196.0 61.7 202.0 52.9 219.2 45.8H300.8C318.0 52.9 324.0 61.7 334.0 63.7Z\" fill=\"#F6CC55\"/><path d=\"M217.2 45.8H302.8\" fill=\"none\" stroke=\"#B87A14\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M186.0 63.7H334.0\" fill=\"none\" stroke=\"#1F6E62\" stroke-width=\"1.6\"/><path d=\"M196 88H324v5H196Z\" fill=\"#FFFFFF\"/><path d=\"M189 93H331v5H189Z\" fill=\"#EDE7DC\"/><path d=\"M182 98H338v5H182Z\" fill=\"#FFFFFF\"/><path d=\"M246 88H274L280 120H240Z\" fill=\"#D9CFBE\"/><path d=\"M255 88H265L268 120H252Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18,
+        "width": 106,
+        "size": 11,
+        "text": "北京中轴",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBE7B0",
+        "letterSpacing": 3
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 352,
+        "y": 18.5,
+        "width": 106,
+        "size": 9.4,
+        "text": "BEIJING AXIS",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBE7B0",
+        "letterSpacing": 1
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 46,
+        "width": 156,
+        "size": 45,
+        "text": "BJ·B",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF6DC",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 342,
+        "y": 46,
+        "width": 156,
+        "size": 45,
+        "text": "8M160",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF6DC",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

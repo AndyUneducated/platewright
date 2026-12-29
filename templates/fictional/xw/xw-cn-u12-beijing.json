@@ -1,0 +1,202 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u12-beijing",
+  "names": {
+    "en": "China · Unified format 12 (corner sash) · Beijing",
+    "zh": "中国 · 统一式 12（斜角色带）· 北京"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "BJ·L XNNNN",
+    "sample": "BJ·C V1958",
+    "hint": {
+      "en": "BJ, a city letter, then 5 places of which the first may be a letter",
+      "zh": "BJ，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "BJ·",
+        "sample": "BJ·",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "C",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        },
+        "letters": "ABCDEFGH"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "V1958",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 12, the modern issue: a corner field in the place's colour with a second sash beside it carries the mark in white, and a small graphite corner opposite carries the national mark. The rest is white with dark characters, and the place's name runs small along the foot. Only code, name, colour and mark change. An invented scheme, not a real Chinese plate; Saira Semi Condensed and Noto Sans SC are the lettering. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 150,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "corner",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          170,
+          150
+        ],
+        "markup": "<path d=\"M0 0H124L0 124Z\" fill=\"#7D5A0A\"/><path d=\"M130 0H147L0 147V130Z\" fill=\"#5C4207\"/>"
+      },
+      {
+        "id": "mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 9,
+        "width": 54,
+        "height": 54,
+        "asset": "xw-cn-mark-bj",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "national-corner",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 366,
+        "y": 96,
+        "width": 54,
+        "height": 54,
+        "viewBox": [
+          0,
+          0,
+          54,
+          54
+        ],
+        "markup": "<path d=\"M54 0V54H0Z\" fill=\"#3A424E\"/>"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 394,
+        "y": 124,
+        "width": 21,
+        "height": 21,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 51,
+        "width": 80,
+        "size": 53,
+        "text": "BJ·",
+        "font": "saira-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 187,
+        "y": 51,
+        "width": 38,
+        "size": 53,
+        "text": "C",
+        "font": "saira-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 240,
+        "y": 51,
+        "width": 164,
+        "size": 53,
+        "text": "V1958",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 124,
+        "width": 250,
+        "size": 10,
+        "text": "北京  BEIJING",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7D5A0A",
+        "letterSpacing": 1.2
+      }
+    ]
+  }
+}

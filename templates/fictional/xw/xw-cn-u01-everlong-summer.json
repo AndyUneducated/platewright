@@ -1,0 +1,192 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u01-everlong-summer",
+  "names": {
+    "en": "China · Unified format 1 (code only) · Everlong Summer Islands",
+    "zh": "中国 · 统一式 1（仅代码）· 长夏群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "ES·L XNNNN",
+    "sample": "ES·B T5163",
+    "hint": {
+      "en": "ES for the place, a city letter, then 5 characters of which the first may be a letter",
+      "zh": "地方代码 ES、1 位城市字母，再加 5 位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "ES·",
+        "sample": "ES·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "B",
+        "letters": "ABCDEFGHJKLM",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "T5163",
+        "label": {
+          "en": "Number",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The sober baseline of the family: a graphite national band with the star mark and CN, and black Saira characters on white. The place shows only in its two letters, so all eight plates of this format are the same but for the registration. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": "#FDFDFE"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 60,
+        "height": 120,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "band-edge",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 60,
+        "y": 0,
+        "width": 3,
+        "height": 120,
+        "fill": "#F2C230"
+      },
+      {
+        "id": "band-mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 18,
+        "width": 44,
+        "height": 44,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "band-code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 75,
+        "width": 48,
+        "size": 25,
+        "text": "CN",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 1.5,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 24,
+        "width": 104,
+        "size": 72,
+        "text": "ES·",
+        "font": "saira-condensed",
+        "align": "end",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#20262E",
+        "scaleX": 0.88
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 177,
+        "y": 24,
+        "width": 46,
+        "size": 72,
+        "text": "B",
+        "font": "saira-condensed",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#20262E",
+        "scaleX": 0.88
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 240,
+        "y": 24,
+        "width": 226,
+        "size": 72,
+        "text": "T5163",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#20262E",
+        "scaleX": 0.88
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 474,
+        "height": 114,
+        "radius": 7,
+        "stroke": "#8A929C",
+        "strokeWidth": 1.2
+      }
+    ]
+  }
+}

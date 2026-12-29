@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u09-north-viking",
+  "names": {
+    "en": "China · Unified format 9 (character tile) · North Viking Island",
+    "zh": "中国 · 统一式 9（字牌）· 北维京岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "北L XNNNN",
+    "sample": "北B T3084",
+    "hint": {
+      "en": "北 for North Viking Island on the tile, a city letter, then 5 places of which the first may be a letter",
+      "zh": "字牌“北”代表北维京岛，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "北",
+        "sample": "北",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        },
+        "letters": "ABCDEFGHJKLM"
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "T3084",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 9: the one character that stands for the place, 北, is cut into a square tile like a seal and takes the place of the two code letters; the ground is a pale tint of the same colour. Only the character and the two colours change from place to place. An invented scheme, not a real Chinese plate; Overpass and Noto Sans SC are the lettering. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 120,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 120,
+        "fill": "#E0E9F6"
+      },
+      {
+        "id": "tile",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 104,
+        "height": 104,
+        "radius": 7,
+        "fill": "#1F4E9A"
+      },
+      {
+        "id": "tile-line",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 13,
+        "width": 94,
+        "height": 94,
+        "radius": 3.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 25,
+        "width": 92,
+        "size": 70,
+        "text": "北",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 29,
+        "width": 54,
+        "size": 62,
+        "text": "B",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#173C78"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 181,
+        "y": 29,
+        "width": 4,
+        "height": 62,
+        "viewBox": [
+          0,
+          0,
+          4,
+          62
+        ],
+        "markup": "<path d=\"M2 0V62\" stroke=\"#1F4E9A\" stroke-width=\"2.4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 29,
+        "width": 214,
+        "size": 62,
+        "text": "T3084",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1.5,
+        "scaleX": 0.86
+      },
+      {
+        "id": "national-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 417,
+        "y": 29,
+        "width": 32,
+        "height": 32,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#1F4E9A"
+        }
+      },
+      {
+        "id": "national-code",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 415,
+        "y": 73,
+        "width": 36,
+        "size": 18,
+        "text": "CN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A424E",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

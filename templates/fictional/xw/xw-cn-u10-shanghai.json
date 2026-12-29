@@ -1,0 +1,229 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u10-shanghai",
+  "names": {
+    "en": "China · Unified format 10 (new energy) · Shanghai",
+    "zh": "中国 · 统一式 10（新能源）· 上海"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "electric",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "S\\H·L LNNNNN",
+    "sample": "SH·G A80463",
+    "hint": {
+      "en": "SH, a city letter, then the 6-place serial of electric vehicles: 1 letter + 5 digits",
+      "zh": "SH，一位城市字母，再加新能源车的六位序号：1 位字母 + 5 位数字"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "S\\H·",
+        "sample": "SH·",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "G",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        },
+        "letters": "ABCDEFGH"
+      },
+      {
+        "layer": "serial",
+        "pattern": "LNNNNN",
+        "sample": "A80463",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 10, for electric vehicles: the plate is drawn as a battery, a bright edge in the place's colour round a pale ground, with a row of charge cells filling along the foot and a bolt at the end. The serial has six places instead of five, as the atlas gives new-energy vehicles. Position and lettering are the same everywhere, only code, colour and mark change. An invented scheme, not a real Chinese plate; Share Tech with a stroke is the lettering. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 24
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "ground",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#DBF0F0"
+            }
+          ]
+        }
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 472,
+        "height": 112,
+        "radius": 20,
+        "stroke": "#00767D",
+        "strokeWidth": 8
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 19,
+        "y": 29,
+        "width": 58,
+        "height": 58,
+        "asset": "xw-cn-mark-sh",
+        "colors": {
+          "fill": "#00767D",
+          "accent": "#00565B"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 28,
+        "width": 75,
+        "size": 52,
+        "text": "SH·",
+        "font": "share-tech",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 162,
+        "y": 28,
+        "width": 34,
+        "size": 52,
+        "text": "G",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 212,
+        "y": 28,
+        "width": 192,
+        "size": 52,
+        "text": "A80463",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.6,
+        "letterSpacing": 2
+      },
+      {
+        "id": "cells",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 100,
+        "y": 93,
+        "width": 296,
+        "height": 9,
+        "viewBox": [
+          0,
+          0,
+          296,
+          9
+        ],
+        "markup": "<path d=\"M3.0 0H22.6L19.6 9H0.0Z\" fill=\"#00767D\"/><path d=\"M27.6 0H47.2L44.2 9H24.6Z\" fill=\"#00767D\"/><path d=\"M52.2 0H71.8L68.8 9H49.2Z\" fill=\"#00767D\"/><path d=\"M76.8 0H96.4L93.4 9H73.8Z\" fill=\"#00767D\"/><path d=\"M101.4 0H121.0L118.0 9H98.4Z\" fill=\"#00767D\"/><path d=\"M126.0 0H145.6L142.6 9H123.0Z\" fill=\"#00767D\"/><path d=\"M150.6 0H170.2L167.2 9H147.6Z\" fill=\"#00767D\"/><path d=\"M175.2 0H194.8L191.8 9H172.2Z\" fill=\"#00767D\"/><path d=\"M199.8 0H219.4L216.4 9H196.8Z\" fill=\"#00767D\"/><path d=\"M224.4 0H244.0L241.0 9H221.4Z\" fill=\"#DBF0F0\"/><path d=\"M249.0 0H268.6L265.6 9H246.0Z\" fill=\"#DBF0F0\"/><path d=\"M273.6 0H293.2L290.2 9H270.6Z\" fill=\"#DBF0F0\"/>"
+      },
+      {
+        "id": "bolt",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 414,
+        "y": 17,
+        "width": 46,
+        "height": 54,
+        "viewBox": [
+          0,
+          0,
+          46,
+          54
+        ],
+        "markup": "<path d=\"M29 0L4 31H20L14 54L42 21H25Z\" fill=\"#00767D\"/>"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 425,
+        "y": 78,
+        "width": 24,
+        "height": 24,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      }
+    ]
+  }
+}

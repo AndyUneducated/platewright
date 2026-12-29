@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u11-sichuan",
+  "names": {
+    "en": "China · Unified format 11 (government) · Sichuan",
+    "zh": "中国 · 统一式 11（政府）· 四川"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "SC·G 00NNN",
+    "sample": "SC·G 00294",
+    "hint": {
+      "en": "SC·G (G for government), then a low 5-digit number",
+      "zh": "SC·G（G 为政府），后接较小的五位数字"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "SC·G",
+        "sample": "SC·G",
+        "label": {
+          "en": "Place and government letter",
+          "zh": "地区与政府字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "00NNN",
+        "sample": "00294",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 11, for the vehicles of the government of Sichuan: red on white inside a double red frame, like an official letterhead, with the government's name in Chinese along the top and in English along the foot. The mark on the left keeps the place's own colour. G stands where the city letter would be and the numbers are low, as in the atlas's government series. An invented scheme, not a real Chinese plate; Bebas Neue and Noto Sans SC are the lettering. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 150,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 431,
+        "height": 141,
+        "radius": 5,
+        "stroke": "#C01F2E",
+        "strokeWidth": 3
+      },
+      {
+        "id": "frame-inner",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8.6,
+        "y": 8.6,
+        "width": 422.8,
+        "height": 132.8,
+        "radius": 2.5,
+        "stroke": "#C01F2E",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "government-name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 17,
+        "width": 260,
+        "size": 18,
+        "text": "四川省政府",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C01F2E",
+        "letterSpacing": 8
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 19,
+        "y": 38,
+        "width": 74,
+        "height": 74,
+        "asset": "xw-cn-mark-sc",
+        "colors": {
+          "fill": "#3C7A24",
+          "accent": "#2A5819"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 47,
+        "width": 114,
+        "size": 60,
+        "text": "SC·G",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C01F2E",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 236,
+        "y": 47,
+        "width": 184,
+        "size": 60,
+        "text": "00294",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C01F2E",
+        "letterSpacing": 4
+      },
+      {
+        "id": "national-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 398,
+        "y": 14,
+        "width": 24,
+        "height": 24,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#C01F2E",
+          "accent": "#C01F2E"
+        }
+      },
+      {
+        "id": "government-name-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 102,
+        "y": 121,
+        "width": 316,
+        "size": 8.5,
+        "text": "GOVERNMENT OF SICHUAN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C01F2E",
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}
