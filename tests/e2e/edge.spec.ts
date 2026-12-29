@@ -87,7 +87,9 @@ test.describe("files that cannot be loaded", () => {
     test(`lettering appears after trying again: ${part}`, async ({ page }) => {
       await page.route(file, (route) => route.abort());
       await page.goto("./");
-      await expect(page.getByText("Some lettering could not be loaded.")).toBeVisible();
+      // Two attempts and a look whether the site was updated come first. A CI machine was seen still at
+      // "Loading lettering…" after the usual 5 s, so this one waits longer.
+      await expect(page.getByText("Some lettering could not be loaded.")).toBeVisible({ timeout: 20_000 });
       await expect(standIns(page)).not.toHaveCount(0);
       // The plate can be edited meanwhile.
       await panel(page, "Text");

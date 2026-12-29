@@ -107,11 +107,16 @@ test.describe("choosing a template", () => {
 
   test("a click on the padding of the dialog, or the second of a double click, does not cancel", async ({ page }) => {
     await edited(page);
-    await choose(page, DUTCH);
-    // In one step, so that a slow machine cannot turn it into a late click.
-    await page.evaluate(() => document.querySelector("dialog")!.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 1, clientY: 1 })));
+    if (isPhone(page)) await panel(page, "Templates");
+    // The choice and the stray second click in one step in the page: on a slow machine two steps of the
+    // test can lie more than the half second apart in which the dialog ignores clicks beside it.
+    await page.evaluate(async (id) => {
+      document.querySelector<HTMLElement>(`[data-testid="template-${id}"]`)!.click();
+      while (!document.querySelector("dialog[open]")) await new Promise(requestAnimationFrame);
+      document.querySelector("dialog")!.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 1, clientY: 1 }));
+    }, DUTCH);
+    await expect(leaveDialog(page)).toBeVisible();
     await page.waitForTimeout(600);
-    // Measured now, not when the dialog opened: its place can still settle while the page behind it loads.
     const box = (await leaveDialog(page).boundingBox())!;
     await page.mouse.click(box.x + 5, box.y + 5);
     await expect(leaveDialog(page)).toBeVisible();
