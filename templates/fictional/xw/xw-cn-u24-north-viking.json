@@ -1,0 +1,220 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u24-north-viking",
+  "names": {
+    "en": "China · Unified format 24 (taxi) · North Viking Island",
+    "zh": "中国 · 统一式 24（出租车）· 北维京岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NV·L NNNN",
+    "sample": "NV·A 2916",
+    "hint": {
+      "en": "NV for the place, then the city letter and a 4-digit taxi number",
+      "zh": "NV 为地方代码，后接城市字母和四位出租车编号"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\NV·",
+        "sample": "NV·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNNN",
+        "sample": "A 2916",
+        "letters": "ABCDEFGHJKLM",
+        "label": {
+          "en": "City letter and taxi number",
+          "zh": "城市字母与编号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 24 marks the licensed taxis of North Viking Island: a chequered band in the place's colour runs along the foot, and a sign shaped like the lamp on a taxi's roof breaks it with the word in Chinese and English. The city letter opens the taxi number, which has four digits. The lettering is Barlow Semi Condensed. The template format has no taxi category, so it is filed as commercial. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "chequer",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 92.5,
+        "width": 400,
+        "height": 37.5,
+        "viewBox": [
+          0,
+          0,
+          400,
+          37.5
+        ],
+        "markup": "<path d=\"M0 0h12.5v12.5h-12.5zM25 0h12.5v12.5h-12.5zM50 0h12.5v12.5h-12.5zM75 0h12.5v12.5h-12.5zM100 0h12.5v12.5h-12.5zM125 0h12.5v12.5h-12.5zM150 0h12.5v12.5h-12.5zM175 0h12.5v12.5h-12.5zM200 0h12.5v12.5h-12.5zM225 0h12.5v12.5h-12.5zM250 0h12.5v12.5h-12.5zM275 0h12.5v12.5h-12.5zM300 0h12.5v12.5h-12.5zM325 0h12.5v12.5h-12.5zM350 0h12.5v12.5h-12.5zM375 0h12.5v12.5h-12.5zM12.5 12.5h12.5v12.5h-12.5zM37.5 12.5h12.5v12.5h-12.5zM62.5 12.5h12.5v12.5h-12.5zM87.5 12.5h12.5v12.5h-12.5zM112.5 12.5h12.5v12.5h-12.5zM137.5 12.5h12.5v12.5h-12.5zM162.5 12.5h12.5v12.5h-12.5zM187.5 12.5h12.5v12.5h-12.5zM212.5 12.5h12.5v12.5h-12.5zM237.5 12.5h12.5v12.5h-12.5zM262.5 12.5h12.5v12.5h-12.5zM287.5 12.5h12.5v12.5h-12.5zM312.5 12.5h12.5v12.5h-12.5zM337.5 12.5h12.5v12.5h-12.5zM362.5 12.5h12.5v12.5h-12.5zM387.5 12.5h12.5v12.5h-12.5zM0 25h12.5v12.5h-12.5zM25 25h12.5v12.5h-12.5zM50 25h12.5v12.5h-12.5zM75 25h12.5v12.5h-12.5zM100 25h12.5v12.5h-12.5zM125 25h12.5v12.5h-12.5zM150 25h12.5v12.5h-12.5zM175 25h12.5v12.5h-12.5zM200 25h12.5v12.5h-12.5zM225 25h12.5v12.5h-12.5zM250 25h12.5v12.5h-12.5zM275 25h12.5v12.5h-12.5zM300 25h12.5v12.5h-12.5zM325 25h12.5v12.5h-12.5zM350 25h12.5v12.5h-12.5zM375 25h12.5v12.5h-12.5z\" fill=\"#1F4E9A\"/>"
+      },
+      {
+        "id": "roof-sign",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 118,
+        "y": 82,
+        "width": 164,
+        "height": 48,
+        "viewBox": [
+          0,
+          0,
+          164,
+          48
+        ],
+        "markup": "<path d=\"M0 48L10 9Q12 0 21 0H143Q152 0 154 9L164 48Z\" fill=\"#FFFFFF\"/><path d=\"M5 48L14 11Q15.5 4 23 4H141Q148.5 4 150 11L159 48Z\" fill=\"#173C78\"/>"
+      },
+      {
+        "id": "taxi-zh",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 99,
+        "width": 58,
+        "size": 18,
+        "text": "出租车",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "taxi-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 99,
+        "width": 56,
+        "size": 18,
+        "text": "TAXI",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 62,
+        "height": 62,
+        "asset": "xw-cn-mark-nv",
+        "colors": {
+          "fill": "#1F4E9A",
+          "accent": "#173C78"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 15,
+        "width": 86,
+        "size": 60,
+        "text": "NV·",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 174,
+        "y": 15,
+        "width": 180,
+        "size": 60,
+        "text": "A 2916",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 1
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 363,
+        "y": 16,
+        "width": 24,
+        "height": 24,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 361,
+        "y": 49,
+        "width": 28,
+        "size": 12,
+        "text": "CN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A424E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.25,
+        "y": 1.25,
+        "width": 397.5,
+        "height": 127.5,
+        "radius": 8.75,
+        "stroke": "#1F4E9A",
+        "strokeWidth": 2.5
+      }
+    ]
+  }
+}

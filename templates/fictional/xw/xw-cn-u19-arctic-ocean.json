@@ -1,0 +1,215 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u19-arctic-ocean",
+  "names": {
+    "en": "China · Unified format 19 (night) · Arctic Ocean",
+    "zh": "中国 · 统一式 19（夜色）· 北冰洋"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "AOL XNNNN",
+    "sample": "AOG M2058",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "AO for Arctic Ocean, a city letter, then 5 characters of which the first may be a letter",
+      "zh": "AO 代表北冰洋，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "AO",
+        "sample": "AO",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "G",
+        "letters": "ABCDEFGHJK",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "M2058",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 19: a graphite plate with characters in the pale tint of the place's colour. The mark, a stone cairn with the pole star, stands on a pale disc like a moon, because the full colour alone would sink into the dark ground; one thin line in the tint (the night blue of this place would not show) runs under the characters. Lettering: Gidole with a stroke. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#171B21"
+      },
+      {
+        "id": "disc",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 13,
+        "y": 13,
+        "width": 84,
+        "height": 84,
+        "fill": "#DCE6EE"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 24,
+        "y": 24,
+        "width": 62,
+        "height": 62,
+        "asset": "xw-cn-mark-ao",
+        "colors": {
+          "fill": "#0E2F4F",
+          "accent": "#0A243D"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 22,
+        "width": 88,
+        "size": 58,
+        "text": "AO",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#DCE6EE",
+        "stroke": "#DCE6EE",
+        "strokeWidth": 2.2,
+        "letterSpacing": 5,
+        "scaleX": 0.8
+      },
+      {
+        "id": "dot",
+        "role": "serial-2",
+        "type": "ellipse",
+        "visible": true,
+        "x": 201,
+        "y": 47,
+        "width": 8,
+        "height": 8,
+        "fill": "#DCE6EE"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 22,
+        "width": 48,
+        "size": 58,
+        "text": "G",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#DCE6EE",
+        "stroke": "#DCE6EE",
+        "strokeWidth": 2.2,
+        "letterSpacing": 0,
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 268,
+        "y": 22,
+        "width": 196,
+        "size": 58,
+        "text": "M2058",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DCE6EE",
+        "stroke": "#DCE6EE",
+        "strokeWidth": 2.2,
+        "letterSpacing": 5,
+        "scaleX": 0.8
+      },
+      {
+        "id": "underline",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 118,
+        "y": 90,
+        "width": 342,
+        "height": 4,
+        "radius": 2,
+        "fill": "#DCE6EE"
+      },
+      {
+        "id": "national-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 476,
+        "y": 24,
+        "width": 28,
+        "height": 28,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#DCE6EE",
+          "accent": "#DCE6EE"
+        }
+      },
+      {
+        "id": "national-code",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 474,
+        "y": 82,
+        "width": 32,
+        "size": 12,
+        "text": "CN",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DCE6EE",
+        "stroke": "#DCE6EE",
+        "strokeWidth": 0.6,
+        "letterSpacing": 1.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u16-viking-islands",
+  "names": {
+    "en": "China · Unified format 16 (edge ribbons) · Viking Islands",
+    "zh": "中国 · 统一式 16（镶边彩条）· 维京群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "VKL XNNNN",
+    "sample": "VKN T4082",
+    "hint": {
+      "en": "VK, a city letter, then 5 places of which the first may be a letter",
+      "zh": "VK，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "VK",
+        "sample": "VK",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "N",
+        "letters": "ABCDEFGHJKLMNPQRSTUV",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "T4082",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Ribbons of graphite, gold and the colour of the place run along the top and bottom edges: the first two are the nation's and the same everywhere, the third belongs to the place. The mark stands small between the place code and the city letter in place of a dot. M PLUS Rounded is the lettering. The mark shows a longship. An invented scheme, not a real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "ribbon-top-graphite",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 7,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "ribbon-foot-graphite",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 123,
+        "width": 440,
+        "height": 7,
+        "fill": "#3A424E"
+      },
+      {
+        "id": "ribbon-top-gold",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 8.5,
+        "width": 440,
+        "height": 4,
+        "fill": "#F2C230"
+      },
+      {
+        "id": "ribbon-foot-gold",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 117.5,
+        "width": 440,
+        "height": 4,
+        "fill": "#F2C230"
+      },
+      {
+        "id": "ribbon-top-theme",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 14.0,
+        "width": 440,
+        "height": 9,
+        "fill": "#B22234"
+      },
+      {
+        "id": "ribbon-foot-theme",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 107.0,
+        "width": 440,
+        "height": 9,
+        "fill": "#B22234"
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 11.5,
+        "y": 38.0,
+        "width": 82,
+        "size": 54,
+        "text": "VK",
+        "font": "mplus-rounded",
+        "align": "end",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 103,
+        "y": 46.5,
+        "width": 37,
+        "height": 37,
+        "asset": "xw-cn-mark-vk",
+        "colors": {
+          "fill": "#B22234",
+          "accent": "#8F1A29"
+        }
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 147,
+        "y": 38.0,
+        "width": 44,
+        "size": 54,
+        "text": "N",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 212,
+        "y": 38.0,
+        "width": 214,
+        "size": 54,
+        "text": "T4082",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      }
+    ]
+  }
+}

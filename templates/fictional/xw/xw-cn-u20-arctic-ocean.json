@@ -1,0 +1,212 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u20-arctic-ocean",
+  "names": {
+    "en": "China · Unified format 20 (name frame) · Arctic Ocean",
+    "zh": "中国 · 统一式 20（名称边框）· 北冰洋"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "AO·L XNNNN",
+    "sample": "AO·H 41763",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "AO for Arctic Ocean, a city letter, then 5 characters of which the first may be a letter",
+      "zh": "AO 代表北冰洋，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "AO·",
+        "sample": "AO·",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "H",
+        "letters": "ABCDEFGHJK",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "41763",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 20: a broad frame in the colour of the place, like a plate holder that has become part of the plate. It carries the name in Chinese above and in English below, the mark of the place, a stone cairn with the pole star, in its left side and the national mark in its right side; the white field holds nothing but the registration. Lettering: Oswald and Noto Sans SC. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 170,
+      "cornerRadius": 18
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 170,
+        "fill": "#0E2F4F"
+      },
+      {
+        "id": "frame-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 472,
+        "height": 162,
+        "radius": 14,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "field",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 62,
+        "y": 40,
+        "width": 356,
+        "height": 92,
+        "radius": 8,
+        "fill": "#FFFFFF",
+        "stroke": "#0A243D",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "name-zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 13,
+        "width": 340,
+        "size": 19,
+        "text": "北冰洋",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 18
+      },
+      {
+        "id": "name-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 143,
+        "width": 340,
+        "size": 13,
+        "text": "ARCTIC OCEAN",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 11,
+        "y": 64,
+        "width": 44,
+        "height": 44,
+        "asset": "xw-cn-mark-ao",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "national-mark",
+        "role": "band-right",
+        "type": "asset",
+        "visible": true,
+        "x": 426,
+        "y": 66,
+        "width": 40,
+        "height": 40,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 55,
+        "width": 92,
+        "size": 62,
+        "text": "AO·",
+        "font": "oswald",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 2
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 162,
+        "y": 55,
+        "width": 40,
+        "size": 62,
+        "text": "H",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 218,
+        "y": 55,
+        "width": 190,
+        "size": 62,
+        "text": "41763",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 4
+      }
+    ]
+  }
+}

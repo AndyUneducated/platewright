@@ -1,0 +1,201 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u13-viking-islands",
+  "names": {
+    "en": "China · Unified format 13 (atlas) · Viking Islands",
+    "zh": "中国 · 统一式 13（地图原式）· 维京群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "VK·L XNNNN",
+    "sample": "VK·A R7916",
+    "hint": {
+      "en": "VK, a city letter, then 5 places of which the first may be a letter",
+      "zh": "VK，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "VK·",
+        "sample": "VK·",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "A",
+        "letters": "ABCDEFGHJKLMNPQRSTUV",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "R7916",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The plate the World Atlas itself draws for China's territories, carried over: the whole ground in the colour of the place, white characters and border, the sign on a darker square tile at the left, and a darker strip along the foot with the name in English capitals. Its sign is the atlas's own drawing, redrawn as a shared asset. The typeface of the atlas is DIN Alternate; Gidole with a stroke stands in for it. The mark shows a longship. An invented scheme, not a real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 450,
+      "height": 120,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 450,
+        "height": 120,
+        "fill": "#B22234"
+      },
+      {
+        "id": "foot",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 90,
+        "width": 450,
+        "height": 30,
+        "fill": "#8F1A29"
+      },
+      {
+        "id": "tile",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 23,
+        "y": 11,
+        "width": 71,
+        "height": 71,
+        "radius": 9.5,
+        "fill": "#8F1A29"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 26.5,
+        "y": 14.5,
+        "width": 64,
+        "height": 64,
+        "asset": "xw-cn-u13-longship",
+        "colors": {
+          "gold": "#F2C230",
+          "cut": "#8F1A29",
+          "wave": "#FFFFFF"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 101,
+        "y": 25.5,
+        "width": 97,
+        "size": 42,
+        "text": "VK·",
+        "font": "gidole",
+        "align": "end",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "scaleX": 0.91
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 207,
+        "y": 25.5,
+        "width": 42,
+        "size": 42,
+        "text": "A",
+        "font": "gidole",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "scaleX": 0.91
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 264,
+        "y": 25.5,
+        "width": 166,
+        "size": 42,
+        "text": "R7916",
+        "font": "gidole",
+        "align": "start",
+        "letterSpacing": 4.5,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "scaleX": 0.91
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 96.5,
+        "width": 410,
+        "size": 11.5,
+        "text": "VIKING ISLANDS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 4.8,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 448,
+        "height": 118,
+        "radius": 11,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

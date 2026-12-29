@@ -1,0 +1,178 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u14-shanghai",
+  "names": {
+    "en": "China · Unified format 14 (split field) · Shanghai",
+    "zh": "中国 · 统一式 14（双色分区）· 上海"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "S\\HL XNNNN",
+    "sample": "SHE 41397",
+    "hint": {
+      "en": "SH, a city letter, then 5 places of which the first may be a letter",
+      "zh": "SH，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "S\\H",
+        "sample": "SH",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "E",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "41397",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Two plain fields: the left third in the colour of the place with its mark and its two-letter code as tall as the number, the right two thirds white with the city letter in the same colour. The national mark sits on a graphite disc over the seam, like a rivet that holds the two together. Oswald is the lettering. The mark shows three towers above a river bend. An invented scheme, not a real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "field",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 196,
+        "height": 110,
+        "fill": "#00767D"
+      },
+      {
+        "id": "mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 11,
+        "y": 26,
+        "width": 58,
+        "height": 58,
+        "asset": "xw-cn-mark-sh",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 77,
+        "y": 23,
+        "width": 85,
+        "size": 64,
+        "text": "SH",
+        "font": "oswald",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "national-disc",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 179,
+        "y": 38,
+        "width": 34,
+        "height": 34,
+        "fill": "#3A424E",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 184.5,
+        "y": 43,
+        "width": 23,
+        "height": 23,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 221,
+        "y": 23,
+        "width": 52,
+        "size": 64,
+        "text": "E",
+        "font": "oswald",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#00767D"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 290,
+        "y": 23,
+        "width": 216,
+        "size": 64,
+        "text": "41397",
+        "font": "oswald",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      }
+    ]
+  }
+}

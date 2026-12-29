@@ -1,0 +1,237 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u17-beijing",
+  "names": {
+    "en": "China · Unified format 17 (stacked code) · Beijing",
+    "zh": "中国 · 统一式 17（竖排代码）· 北京"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "BJL XNNNN",
+    "sample": "BJC K9530",
+    "hint": {
+      "en": "BJ, a city letter, then 5 places of which the first may be a letter",
+      "zh": "BJ，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "code-1",
+        "pattern": "B",
+        "sample": "B",
+        "label": {
+          "en": "Place, first letter",
+          "zh": "地区第一位"
+        }
+      },
+      {
+        "layer": "code-2",
+        "pattern": "J",
+        "sample": "J",
+        "label": {
+          "en": "Place, second letter",
+          "zh": "地区第二位"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "C",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "K9530",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "A narrow column in the colour of the place carries the two code letters one above the other with the mark beneath. The city letter is the largest thing on the plate, and the number stands beside it under a line with the national mark and the place's name. Big Shoulders Display is the lettering. The mark shows a round hall with three eaves. An invented scheme, not a real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "column",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 66,
+        "height": 150,
+        "fill": "#7D5A0A"
+      },
+      {
+        "id": "code-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 11,
+        "width": 46,
+        "size": 37,
+        "text": "B",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.25
+      },
+      {
+        "id": "code-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 55,
+        "width": 46,
+        "size": 37,
+        "text": "J",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.25
+      },
+      {
+        "id": "mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 13,
+        "y": 101,
+        "width": 40,
+        "height": 40,
+        "asset": "xw-cn-mark-bj",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 18,
+        "width": 78,
+        "size": 114,
+        "text": "C",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#7D5A0A",
+        "scaleX": 1.12
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 164,
+        "y": 42,
+        "width": 222,
+        "height": 1.6,
+        "fill": "#7D5A0A"
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 166,
+        "y": 16,
+        "width": 19,
+        "height": 19,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      },
+      {
+        "id": "name-zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 191,
+        "y": 18,
+        "width": 72,
+        "size": 14,
+        "text": "北京",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#5C4207"
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 264,
+        "y": 20.5,
+        "width": 122,
+        "size": 9,
+        "text": "BEIJING",
+        "font": "barlow-condensed",
+        "align": "end",
+        "letterSpacing": 0.8,
+        "fit": "squeeze",
+        "fill": "#5C4207"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 164,
+        "y": 54,
+        "width": 222,
+        "size": 78,
+        "text": "K9530",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "scaleX": 1.12
+      }
+    ]
+  }
+}

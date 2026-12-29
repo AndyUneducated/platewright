@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u21-shanghai",
+  "names": {
+    "en": "China · Unified format 21 (commercial) · Shanghai",
+    "zh": "中国 · 统一式 21（货运）· 上海"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "S\\HL XNNNN",
+    "sample": "SHH R6150",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "SH for Shanghai, a city letter, then 5 characters of which the first may be a letter",
+      "zh": "SH 代表上海，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "S\\H",
+        "sample": "SH",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "H",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "R6150",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 21, for goods vehicles: one yellow ground for the whole country with a heavy dark frame, so that a lorry is known from afar, and a slanted band in the colour of the place with its mark, three towers above a river bend, and its code. The box on the right gives the load class, here class 3, up to 12 tonnes. Lettering: Big Shoulders Display and Noto Sans SC. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 150,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 150,
+        "fill": "#F6C61C"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 150,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          150,
+          150
+        ],
+        "markup": "<path d=\"M0 0H146L112 150H0Z\" fill=\"#1B2027\"/><path d=\"M0 0H138L104 150H0Z\" fill=\"#00767D\"/>"
+      },
+      {
+        "id": "mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 26,
+        "y": 14,
+        "width": 72,
+        "height": 72,
+        "asset": "xw-cn-mark-sh",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "place",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 96,
+        "width": 82,
+        "size": 36,
+        "text": "SH",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 3
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 148,
+        "y": 37,
+        "width": 50,
+        "size": 76,
+        "text": "H",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 37,
+        "width": 196,
+        "size": 76,
+        "text": "R6150",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 4
+      },
+      {
+        "id": "class-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 420,
+        "y": 32,
+        "width": 46,
+        "height": 86,
+        "radius": 4,
+        "fill": "#FFFFFF",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "class-label",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 424,
+        "y": 40,
+        "width": 38,
+        "size": 9.5,
+        "text": "载重",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 2
+      },
+      {
+        "id": "class",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 424,
+        "y": 57,
+        "width": 38,
+        "size": 32,
+        "text": "3",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "class-load",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 424,
+        "y": 99,
+        "width": 38,
+        "size": 11,
+        "text": "12 t",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 474,
+        "height": 144,
+        "radius": 6,
+        "stroke": "#1B2027",
+        "strokeWidth": 6
+      }
+    ]
+  }
+}

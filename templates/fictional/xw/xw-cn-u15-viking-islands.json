@@ -1,0 +1,237 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u15-viking-islands",
+  "names": {
+    "en": "China · Unified format 15 (seal) · Viking Islands",
+    "zh": "中国 · 统一式 15（印章）· 维京群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "VK·L XNNNN",
+    "sample": "VK·J H6351",
+    "hint": {
+      "en": "VK, a city letter, then 5 places of which the first may be a letter",
+      "zh": "VK，一位城市字母，再加五位序号，首位可以是字母"
+    },
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "VK·",
+        "sample": "VK·",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "J",
+        "letters": "ABCDEFGHJKLMNPQRSTUV",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "H6351",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The place signs its plates with a round seal, inked slightly askew as a stamp is: its mark in the middle, the Chinese name around the top and the English name around the foot, all in its own colour. A fine double frame and the slab characters of Alfa Slab One give the rest the look of a certificate. The mark shows a longship. An invented scheme, not a real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 472,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 472,
+        "height": 130,
+        "fill": "#FDFDFB"
+      },
+      {
+        "id": "frame-outer",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 464,
+        "height": 122,
+        "radius": 8,
+        "stroke": "#B22234",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "frame-inner",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8.2,
+        "y": 8.2,
+        "width": 455.6,
+        "height": 113.6,
+        "radius": 5,
+        "stroke": "#B22234",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "seal-ground",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 14,
+        "y": 9,
+        "width": 112,
+        "height": 112,
+        "fill": "#FDFDFB"
+      },
+      {
+        "id": "seal-ring",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 17.5,
+        "y": 12.5,
+        "width": 105.0,
+        "height": 105.0,
+        "stroke": "#B22234",
+        "strokeWidth": 3.2
+      },
+      {
+        "id": "seal-inner",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 35,
+        "y": 30,
+        "width": 70,
+        "height": 70,
+        "stroke": "#B22234",
+        "strokeWidth": 1.1
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 46.0,
+        "y": 41.0,
+        "width": 48,
+        "height": 48,
+        "asset": "xw-cn-mark-vk",
+        "colors": {
+          "fill": "#B22234",
+          "accent": "#B22234"
+        },
+        "rotation": -9
+      },
+      {
+        "id": "seal-name",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 24.66,
+        "y": 16.54,
+        "width": 77.0,
+        "size": 10.5,
+        "text": "维京群岛领地",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "letterSpacing": 5,
+        "fit": "squeeze",
+        "fill": "#8F1A29",
+        "arc": 38.5,
+        "rotation": -9
+      },
+      {
+        "id": "seal-name-en",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 29.27,
+        "y": 104.37,
+        "width": 95.0,
+        "size": 6.8,
+        "text": "VIKING ISLANDS",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 0.8,
+        "fit": "squeeze",
+        "fill": "#8F1A29",
+        "arc": -47.5,
+        "rotation": -9
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 132,
+        "y": 42,
+        "width": 90,
+        "size": 46,
+        "text": "VK·",
+        "font": "alfa-slab-one",
+        "align": "end",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 225,
+        "y": 42,
+        "width": 45,
+        "size": 46,
+        "text": "J",
+        "font": "alfa-slab-one",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 288,
+        "y": 42,
+        "width": 168,
+        "size": 46,
+        "text": "H6351",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      }
+    ]
+  }
+}

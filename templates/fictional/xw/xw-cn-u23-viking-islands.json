@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u23-viking-islands",
+  "names": {
+    "en": "China · Unified format 23 (small motorcycle) · Viking Islands",
+    "zh": "中国 · 统一式 23（小型摩托车）· 维京群岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "motorcycle",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "VK L XNNN",
+    "sample": "VK A R791",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "VK for the place, a letter for the city, then 4 places of which the first may be a letter",
+      "zh": "VK 为地方代码，一位城市字母，后接四位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "VK",
+        "sample": "VK",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "A",
+        "letters": "ABCDEFGHJKLMNPQRSTUV",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNN",
+        "sample": "R791",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 23 is the small plate for motorcycles: a thick top edge in the colour of Viking Islands carries the place code and the city letter, and a tab hanging from its middle holds the mark between them. The serial is only four places long so that it stays large on a small plate. The lettering is M PLUS Rounded, whose round ends suit a small pressed plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 140,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 140,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "top-edge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 66,
+        "viewBox": [
+          0,
+          0,
+          220,
+          66
+        ],
+        "markup": "<path d=\"M0 0H220V36H148V46Q148 64 110 66Q72 64 72 46V36H0Z\" fill=\"#B22234\"/>"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 85,
+        "y": 7,
+        "width": 50,
+        "height": 50,
+        "asset": "xw-cn-mark-vk",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 8,
+        "width": 56,
+        "size": 21,
+        "text": "VK",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 154,
+        "y": 8,
+        "width": 50,
+        "size": 21,
+        "text": "A",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 72,
+        "width": 172,
+        "size": 54,
+        "text": "R791",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "letterSpacing": 3
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 43,
+        "width": 17,
+        "height": 17,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 192,
+        "y": 47,
+        "width": 20,
+        "size": 9,
+        "text": "CN",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A424E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 217,
+        "height": 137,
+        "radius": 12.5,
+        "stroke": "#B22234",
+        "strokeWidth": 3
+      }
+    ]
+  }
+}

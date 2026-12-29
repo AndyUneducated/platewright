@@ -1,0 +1,421 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u22-north-viking",
+  "names": {
+    "en": "China · Unified format 22 (temporary) · North Viking Island",
+    "zh": "中国 · 统一式 22（临时）· 北维京岛"
+  },
+  "country": "XW",
+  "subdivision": "XW-CN",
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NV·L TNNNN",
+    "sample": "NV·B T2619",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "NV for North Viking Island, a city letter, then T for temporary and 4 digits",
+      "zh": "NV 代表北维京岛，一位城市字母，再加T（临时）和四位数字"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "\\NV·",
+        "sample": "NV·",
+        "label": {
+          "en": "Place",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "B",
+        "letters": "ABCDEFGHJKLM",
+        "label": {
+          "en": "City letter",
+          "zh": "城市字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "TNNNN",
+        "sample": "T2619",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 22: a paper permit for a car that has no plate yet, printed in the colour of the place on off-white stock with a dashed cutting line. The mark, a Nordic cross with an eight-pointed star, is printed pale under the number, which starts with T, and boxes give the day the permit ends; the date is invented. Lettering: Share Tech with a stroke and Noto Sans SC. An invented design that follows no real Chinese plate. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 180,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 180,
+        "fill": "#F8F4E8"
+      },
+      {
+        "id": "mark",
+        "role": "art",
+        "type": "asset",
+        "visible": true,
+        "x": 103,
+        "y": 45,
+        "width": 94,
+        "height": 94,
+        "asset": "xw-cn-mark-nv",
+        "colors": {
+          "fill": "#CDD3D8",
+          "accent": "#B7C2D1"
+        }
+      },
+      {
+        "id": "dashes",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 180,
+        "viewBox": [
+          0,
+          0,
+          300,
+          180
+        ],
+        "markup": "<rect x=\"6\" y=\"6\" width=\"288\" height=\"168\" fill=\"none\" stroke=\"#1F4E9A\" stroke-width=\"2\" stroke-dasharray=\"8 4\"/>"
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 15,
+        "y": 14,
+        "width": 22,
+        "height": 22,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#173C78",
+          "accent": "#173C78"
+        }
+      },
+      {
+        "id": "title-zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 15,
+        "width": 110,
+        "size": 12,
+        "text": "临时通行许可",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 2
+      },
+      {
+        "id": "title-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 31,
+        "width": 110,
+        "size": 5.5,
+        "text": "TEMPORARY PERMIT",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "name-zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 15,
+        "width": 108,
+        "size": 12,
+        "text": "北维京岛",
+        "font": "noto-sans-sc",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 2
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 31,
+        "width": 108,
+        "size": 5.5,
+        "text": "NORTH VIKING ISLAND",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 1
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 15,
+        "y": 42,
+        "width": 270,
+        "height": 1,
+        "fill": "#1F4E9A"
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 62,
+        "width": 74,
+        "size": 56,
+        "text": "NV·",
+        "font": "share-tech",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 1.6,
+        "letterSpacing": 1
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 62,
+        "width": 34,
+        "size": 56,
+        "text": "B",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 62,
+        "width": 150,
+        "size": 56,
+        "text": "T2619",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 1.6,
+        "letterSpacing": 3
+      },
+      {
+        "id": "valid-zh",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 144.5,
+        "width": 62,
+        "size": 9,
+        "text": "有效期至",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 1
+      },
+      {
+        "id": "valid-en",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 157.5,
+        "width": 62,
+        "size": 5,
+        "text": "VALID UNTIL",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#173C78",
+        "letterSpacing": 1
+      },
+      {
+        "id": "year-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 88,
+        "y": 143,
+        "width": 52,
+        "height": 20,
+        "fill": "#FFFFFF",
+        "stroke": "#173C78",
+        "strokeWidth": 1
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 147.5,
+        "width": 48,
+        "size": 11,
+        "text": "2031",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 0.4,
+        "letterSpacing": 1
+      },
+      {
+        "id": "year-unit",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 149,
+        "width": 10,
+        "size": 8.5,
+        "text": "年",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#173C78"
+      },
+      {
+        "id": "month-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 160,
+        "y": 143,
+        "width": 40,
+        "height": 20,
+        "fill": "#FFFFFF",
+        "stroke": "#173C78",
+        "strokeWidth": 1
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 162,
+        "y": 147.5,
+        "width": 36,
+        "size": 11,
+        "text": "08",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 0.4,
+        "letterSpacing": 1
+      },
+      {
+        "id": "month-unit",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 202,
+        "y": 149,
+        "width": 10,
+        "size": 8.5,
+        "text": "月",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#173C78"
+      },
+      {
+        "id": "day-box",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 224,
+        "y": 143,
+        "width": 40,
+        "height": 20,
+        "fill": "#FFFFFF",
+        "stroke": "#173C78",
+        "strokeWidth": 1
+      },
+      {
+        "id": "day",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 226,
+        "y": 147.5,
+        "width": 36,
+        "size": 11,
+        "text": "15",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 0.4,
+        "letterSpacing": 1
+      },
+      {
+        "id": "day-unit",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 266,
+        "y": 149,
+        "width": 10,
+        "size": 8.5,
+        "text": "日",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#173C78"
+      }
+    ]
+  }
+}

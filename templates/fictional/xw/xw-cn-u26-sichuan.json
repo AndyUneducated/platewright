@@ -1,0 +1,283 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u26-sichuan",
+  "names": {
+    "en": "China · Unified format 26 (digital) · Sichuan",
+    "zh": "中国 · 统一式 26（数字显示）· 四川"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "SC·L XNNNN",
+    "sample": "SC·C W7140",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "SC for the place, a letter for the city, then 5 places of which the first may be a letter",
+      "zh": "SC 为地方代码，一位城市字母，后接五位序号，首位可以是字母"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "SC·",
+        "sample": "SC·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "C",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "W7140",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 26 is drawn for an electronic display: the pale grey of electronic paper with faint scan lines in a graphite bezel, equal-width characters, a hairline in the colour of Sichuan and the mark on a badge with stepped, pixel-like corners. The matrix on the right is a decorative pattern without any content; it cannot be scanned. The lettering is Share Tech Mono. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#EAEEF0"
+      },
+      {
+        "id": "scan-lines",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          520,
+          110
+        ],
+        "markup": "<path d=\"M0 3H520M0 6H520M0 9H520M0 12H520M0 15H520M0 18H520M0 21H520M0 24H520M0 27H520M0 30H520M0 33H520M0 36H520M0 39H520M0 42H520M0 45H520M0 48H520M0 51H520M0 54H520M0 57H520M0 60H520M0 63H520M0 66H520M0 69H520M0 72H520M0 75H520M0 78H520M0 81H520M0 84H520M0 87H520M0 90H520M0 93H520M0 96H520M0 99H520M0 102H520M0 105H520M0 108H520\" stroke=\"#DFE5E8\" stroke-width=\"0.7\" fill=\"none\"/>"
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 13,
+        "width": 64,
+        "height": 64,
+        "viewBox": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "markup": "<path d=\"M8 0H56V4H60V8H64V56H60V60H56V64H8V60H4V56H0V8H4V4H8Z\" fill=\"#3C7A24\"/>"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 23,
+        "y": 22,
+        "width": 46,
+        "height": 46,
+        "asset": "xw-cn-mark-sc",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 20,
+        "width": 106,
+        "size": 50,
+        "text": "SC·",
+        "font": "share-tech-mono",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 191,
+        "y": 20,
+        "width": 40,
+        "size": 50,
+        "text": "C",
+        "font": "share-tech-mono",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 252,
+        "y": 20,
+        "width": 190,
+        "size": 50,
+        "text": "W7140",
+        "font": "share-tech-mono",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1B2027",
+        "stroke": "#1B2027",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "matrix",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 454,
+        "y": 13,
+        "width": 52,
+        "height": 52,
+        "viewBox": [
+          0,
+          0,
+          52,
+          52
+        ],
+        "markup": "<path d=\"M0 0h4v4h-4zM8 0h4v4h-4zM16 0h4v4h-4zM24 0h4v4h-4zM32 0h4v4h-4zM40 0h4v4h-4zM48 0h4v4h-4zM0 8h4v4h-4zM8 8h4v4h-4zM20 8h8v4h-8zM48 8h4v4h-4zM8 12h4v4h-4zM20 12h8v4h-8zM32 12h12v4h-12zM0 16h4v4h-4zM8 16h8v4h-8zM20 16h4v4h-4zM28 16h8v4h-8zM48 16h4v4h-4zM16 20h4v4h-4zM24 20h8v4h-8zM0 24h4v4h-4zM12 24h8v4h-8zM48 24h4v4h-4zM16 28h20v4h-20zM0 32h4v4h-4zM12 32h4v4h-4zM24 32h8v4h-8zM40 32h4v4h-4zM48 32h4v4h-4zM8 36h4v4h-4zM20 36h8v4h-8zM36 36h4v4h-4zM0 40h4v4h-4zM12 40h4v4h-4zM28 40h12v4h-12zM48 40h4v4h-4zM0 48h4v4h-4zM8 48h4v4h-4zM16 48h4v4h-4zM24 48h4v4h-4zM32 48h4v4h-4zM40 48h4v4h-4zM48 48h4v4h-4z\" fill=\"#3A424E\"/>"
+      },
+      {
+        "id": "hairline",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 83,
+        "width": 492,
+        "height": 1.2,
+        "fill": "#3C7A24"
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 88,
+        "width": 13,
+        "height": 13,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#3A424E",
+          "accent": "#3A424E"
+        }
+      },
+      {
+        "id": "cn",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 90.5,
+        "width": 16,
+        "size": 8,
+        "text": "CN",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A424E",
+        "stroke": "#3A424E",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "name-zh",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 90,
+        "width": 90,
+        "size": 9,
+        "text": "四川",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#2A5819",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "name-en",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 256,
+        "y": 90.5,
+        "width": 250,
+        "size": 8,
+        "text": "SICHUAN",
+        "font": "share-tech-mono",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#2A5819",
+        "letterSpacing": 1.5,
+        "stroke": "#2A5819",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "bezel",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 516,
+        "height": 106,
+        "radius": 5,
+        "stroke": "#262C35",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

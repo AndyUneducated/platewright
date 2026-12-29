@@ -1,0 +1,275 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-cn-u25-beijing",
+  "names": {
+    "en": "China · Unified format 25 (heritage) · Beijing",
+    "zh": "中国 · 统一式 25（老爷车）· 北京"
+  },
+  "country": "XW",
+  "subdivision": "XW-CM",
+  "category": "historic",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "BJ·L XNNNN NNNN",
+    "sample": "BJ·C N2160 1953",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "BJ for the place, a letter for the city, then 5 places of which the first may be a letter; the year is the vehicle's own",
+      "zh": "BJ 为地方代码，一位城市字母，后接五位序号，首位可以是字母；年份为车辆出厂年份"
+    },
+    "segments": [
+      {
+        "layer": "place",
+        "pattern": "BJ·",
+        "sample": "BJ·",
+        "label": {
+          "en": "Place",
+          "zh": "地方"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "L",
+        "sample": "C",
+        "letters": "ABCDEFGH",
+        "label": {
+          "en": "City",
+          "zh": "城市"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XNNNN",
+        "sample": "N2160",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      },
+      {
+        "layer": "year",
+        "pattern": "NNNN",
+        "sample": "1953",
+        "label": {
+          "en": "Year of the vehicle",
+          "zh": "出厂年份"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Unified format 25 is for old vehicles in Beijing and imitates a fired enamel sign: cream ground, serif lettering in the dark shade of the place's colour, a pinstripe with scooped corners, and a round enamel medallion with the mark. The year the vehicle was built stands on a small plaque across the medallion; the years shown are invented. The lettering is Source Serif. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 140,
+      "cornerRadius": 22
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 140,
+        "fill": "#F4EBD3"
+      },
+      {
+        "id": "pinstripe",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          480,
+          140
+        ],
+        "markup": "<path d=\"M19 6H461A13 13 0 0 0 474 19V121A13 13 0 0 0 461 134H19A13 13 0 0 0 6 121V19A13 13 0 0 0 19 6Z\" fill=\"none\" stroke=\"#7D5A0A\" stroke-width=\"2.6\"/><path d=\"M23 11H457A12 12 0 0 0 469 23V117A12 12 0 0 0 457 129H23A12 12 0 0 0 11 117V23A12 12 0 0 0 23 11Z\" fill=\"none\" stroke=\"#7D5A0A\" stroke-width=\"0.9\"/>"
+      },
+      {
+        "id": "medallion",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 354,
+        "y": 15,
+        "width": 102,
+        "height": 102,
+        "viewBox": [
+          0,
+          0,
+          102,
+          102
+        ],
+        "markup": "<circle cx=\"51\" cy=\"51\" r=\"50\" fill=\"#5C4207\"/><circle cx=\"51\" cy=\"51\" r=\"46.5\" fill=\"#F4EBD3\"/><circle cx=\"51\" cy=\"51\" r=\"44\" fill=\"#7D5A0A\"/>"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 376,
+        "y": 30,
+        "width": 58,
+        "height": 58,
+        "asset": "xw-cn-mark-bj",
+        "colors": {
+          "fill": "#F4EBD3",
+          "accent": "#F4EBD3"
+        }
+      },
+      {
+        "id": "year-plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 374,
+        "y": 97,
+        "width": 62,
+        "height": 26,
+        "radius": 4,
+        "fill": "#F4EBD3",
+        "stroke": "#5C4207",
+        "strokeWidth": 2
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 379,
+        "y": 102.5,
+        "width": 52,
+        "size": 15,
+        "text": "1953",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "letterSpacing": 1
+      },
+      {
+        "id": "name-zh",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 21,
+        "width": 100,
+        "size": 13,
+        "text": "北京",
+        "font": "noto-sans-sc",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "letterSpacing": 3
+      },
+      {
+        "id": "name-en",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 22,
+        "width": 206,
+        "size": 11,
+        "text": "BEIJING",
+        "font": "source-serif",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "place",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 43,
+        "width": 102,
+        "size": 46,
+        "text": "BJ·",
+        "font": "source-serif",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "scaleX": 0.8
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 129,
+        "y": 43,
+        "width": 42,
+        "size": 46,
+        "text": "C",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 188,
+        "y": 43,
+        "width": 156,
+        "size": 46,
+        "text": "N2160",
+        "font": "source-serif",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "scaleX": 0.8
+      },
+      {
+        "id": "national-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 30,
+        "y": 105,
+        "width": 16,
+        "height": 16,
+        "asset": "xw-cn-mark-national",
+        "colors": {
+          "fill": "#5C4207",
+          "accent": "#5C4207"
+        }
+      },
+      {
+        "id": "heritage",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 108,
+        "width": 290,
+        "size": 10,
+        "text": "CHINA · HERITAGE VEHICLE",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#5C4207",
+        "letterSpacing": 1.6
+      }
+    ]
+  }
+}
