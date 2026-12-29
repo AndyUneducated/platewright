@@ -15,7 +15,7 @@ Goals
 
 Non-goals
 - Accounts, sync, sharing, printing. The user handles sharing and printing with the exported file.
-- Pixel-exact reproduction of official artwork. "Faithful" means correct size, layout, colours, typeface character and recognisable artwork redrawn by us.
+- Pixel-exact reproduction of official artwork. "Faithful" means correct size, layout, colours, typeface character and recognisable artwork, redrawn by us or copied where the licence permits redistribution.
 
 Anti-goals
 - A template that is silently altered by editing. Templates are read-only; edits happen on a copy.
@@ -114,7 +114,7 @@ One function, `renderDesign(design, options) => SVG string`, in `src/render/`. I
 
 What is outside the window costs no layout or paint: blocks of 60 tiles in the editor's column, and in the full-page browser country sections, with blocks of 60 tiles inside large ones, use `content-visibility: auto`. No tile has a box of its own, because that makes measuring the page quadratic in the number of templates, even when the boxes are nested. With 1236 of them in the column, and later with 1954 in the full-page browser, one trace snapshot in the end-to-end tests took a second in Firefox on a fast computer, and tests timed out on CI. Only Chromium and Firefox get it: in WebKit, on Linux as well as on Apple systems, it can freeze the page for seconds while the list is first laid out.
 
-Country headings in the full-page browser carry a flag, for decoration only. The flags are third-party files (`src/assets/flags/`, MIT), all in one script that only that page loads, so there is no request per flag and the editor does not wait for them. Blank, fictional and personal templates have none.
+Country headings in the full-page browser and the entries of the country menu carry a flag, for decoration only. The flags are third-party files (`src/assets/flags/`, MIT), all in one script that is loaded by that page, or when a continent is chosen in the editor, so there is no request per flag and the editor does not wait for them. Blank, fictional and personal templates have none.
 
 ## 5. Text and fonts
 
@@ -172,7 +172,7 @@ interface Template {
   version: 1;
   id: string;                        // kebab-case, globally unique, e.g. "us-ca-standard"
   names: { en: string; zh: string };
-  country: string;                   // ISO 3166-1 alpha-2; "XF" fictional, "XB" blank
+  country: string;                   // ISO 3166-1 alpha-2; "XF" fictional; "XB", "XR", "XV" blank
   subdivision?: string;              // ISO 3166-2, e.g. "US-CA"
   category: string;                  // passenger, commercial, motorcycle, electric, government, diplomatic, police, military, temporary, historic, other
   fidelity: "faithful" | "likeness" | "fictional" | "blank";
@@ -209,7 +209,7 @@ interface SerialMirror {             // this segment repeats another one in a se
 - Templates are read-only. Choosing one creates a new `Design` copied from `template.design`. When several are chosen quickly, only the last one opens. Until its file has arrived the previous plate stays, with a message after 0.3 s; Save, Save as template and Export wait for the new one, and do nothing when it cannot be loaded. The step can be undone, so the previous design is never lost.
 - The site loads a small index with the metadata of every template (`virtual:template-index`, built by `vite-plugins.ts`) and fetches one template file at a time. Layers, `sources` and `notes` are only in the files: the editor shows notes and sources of the open template under "About this template".
 - The user can promote a design to a personal template ("Save as template"). Personal templates live in IndexedDB, appear under "My templates", behave exactly like built-in ones and are included in backups.
-- Blank templates cover the common physical sizes and a few layouts (single row, two rows, with band).
+- Blank templates come in three collections, which take the place of a country: `XB` "Standard sizes" covers the common physical sizes and a few layouts (single row, two rows, with band); `XR` "From real plates" and `XV` "From invented plates" keep the size, colours, bands and frame of such a plate with the registration removed. None has a flag or counts as a country in the coverage.
 
 ### Tooling for people and AI agents
 - `npm run validate`: schema, sanitiser, unique ids, known fonts and assets, layers inside the plate, bilingual fields present.
@@ -225,12 +225,17 @@ The visual reference is `docs/mockups/workbench.html` (open it in a browser). Fo
 Views
 - **Design**: the editor.
 - **Templates**: full-page browser. Continent, then country, then subdivision. Search by name, country or code. Filter by fidelity and category. The editor's left column is a compact version of the same list.
+  - Above the list, chips choose the group (continent, blank, fictional, my templates). Below them a menu lists the countries of the group, and for a country with subdivisions a second one lists those, with an entry for the national plates. "All" has no menus; fictional and personal templates have one only when they span several countries; for blank plates it lists the three collections.
+  - Every entry carries the number of tiles it leads to, with search and the other filters applied. A change on one level resets the levels below it.
+  - Both lists share the chosen place until the page is closed. Search works inside it. When it finds nothing there but something elsewhere, the message names the place and offers to search all templates.
+  - Names of subdivisions come from the coverage plan and, for those it does not require, from `src/templates/subdivisions.ts`.
 - **Saved**: the collection. Open, rename, duplicate, delete, export, save as template. Import a file; export or import the whole collection.
 
 Editor, computer (three columns)
-- Left: template search, filter chips, tiles.
+- Left: template search, filter chips, place menus, tiles.
 - Centre: canvas with the plate, width and height dimension lines, zoom and fit, and a small toolbar (select, add text, add shape, add image, undo, redo).
-- Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export, notes and sources of the template (folded). With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A collapsible layer list sits at the bottom.
+- Right: inspector. With nothing selected: plate text, plate colours, parts (toggle each role on or off, add a missing part), your own elements, export, notes and sources of the template (folded). With a layer selected: its properties (position, size, rotation, fill, stroke, font, text, alignment), and order, lock, hide, duplicate, delete. A layer list sits at the bottom.
+- Every section of the inspector can be collapsed by its header, which is one button. All start expanded. The ids of collapsed sections are stored with theme and language. Collapsed content is not in the page. When a text inside has a notice (see below), the collapsed header shows a mark; double-clicking a text on the plate expands its section.
 - 100% zoom means the plate fits the canvas. Pinching on a trackpad, or Ctrl/Cmd with the wheel, zooms.
 - Number boxes accept a decimal point or comma. A number out of range is explained while it is typed and becomes the nearest allowed one on leaving the field; anything else gives way to the current value. The corner radius ends at half the shorter side, the arc at a half circle.
 - Next to a text field the editor says, without correcting anything: that the letters are squeezed to less than 0.4 of their width (the tightest template keeps 0.69), that a text without squeezing is longer than the plate, which characters no font can draw, and that the limit of 500 characters is reached.
@@ -244,10 +249,14 @@ Editor, phone (below 860 px)
 - On a phone on its side (up to 480 px high) the plate stands to the left of the panel.
 - With an on-screen keyboard open the app shrinks to the part of the page that can be seen (`visualViewport`), and the tab bar makes room, so plate and field stay in sight.
 - The layout may not depend on the width of the system font: in the header the links are shortened before a button leaves the window, and the toolbar wraps. A test repeats the size checks with wide letters.
-- The header keeps the links to Design, Templates and Saved, because Saved has no other entry point on a phone. To make room, the four theme dots fold into one button, and Export and Save live in the Export tab. Undo and Redo sit in the corner of the canvas.
+- The header keeps the links to Design, Templates and Saved, because Saved has no other entry point on a phone. To make room, the theme button shows only its swatch, and Export and Save live in the Export tab. Undo and Redo sit in the corner of the canvas.
 
 Themes
-- Night (dark), Blue, Cream, White. Tokens are in the mockup. First visit follows `prefers-color-scheme` (dark gives Night, light gives White). The choice is remembered.
+- Night (dark), Blue, Cream, White, chosen from a menu in the header. Its button shows the swatch and name of the current theme; up to 1080 px wide the swatch alone. Tokens are in the mockup. First visit follows `prefers-color-scheme` (dark gives Night, light gives White). The choice is remembered.
+
+Menus (`src/ui/Menu.tsx`)
+- Themes and places use one component: a button that names the current choice, and a listbox. Arrow keys, Home, End, Page Up and Down move, Enter chooses, Escape closes and returns the focus to the button, a click outside closes. From 13 entries on there is a box to filter by typing, in both languages and by code. On a touch screen it does not take the focus, because the keyboard would cover the list.
+- On a phone the lists of places open as a sheet at the bottom, which ends above an on-screen keyboard.
 
 Language
 - English and Simplified Chinese. First visit follows the browser language. A header button switches. All interface strings come from `src/i18n/en.ts` and `src/i18n/zh.ts`; a test fails when the keys differ.

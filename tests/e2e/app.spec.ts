@@ -3,7 +3,7 @@ import { inflateSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import type { Design } from "../../src/model/types";
-import { choose, drag, draftText, exported, isPhone, open, panel, save, serial, store, view } from "./helpers";
+import { choose, drag, draftText, exported, isPhone, open, panel, pick, save, serial, store, view } from "./helpers";
 
 test("loads, uses a template and edits its text", async ({ page }) => {
   const problems = await open(page);
@@ -235,12 +235,11 @@ test("switches theme and language and remembers both", async ({ page }) => {
   await open(page);
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-theme", "white"); // light system
-  if (isPhone(page)) await page.getByRole("button", { name: "Theme" }).click();
-  await page.getByRole("button", { name: "Blue", exact: true }).click();
+  await pick(page, "Theme", "blue");
   await expect(html).toHaveAttribute("data-theme", "blue");
   await page.getByRole("button", { name: "Switch language" }).click();
   await expect(page.getByRole("link", { name: "模板" })).toBeVisible();
-  await expect.poll(() => store(page, "settings")).toEqual({ theme: "blue", language: "zh" });
+  await expect.poll(() => store(page, "settings")).toEqual({ theme: "blue", language: "zh", collapsed: [] });
   await page.reload();
   await expect(html).toHaveAttribute("data-theme", "blue");
   await expect(html).toHaveAttribute("lang", "zh-CN");
@@ -331,7 +330,6 @@ test.describe("computer only", () => {
 
   test("the layer list reorders, hides and locks", async ({ page }) => {
     await open(page);
-    await page.getByRole("button", { name: "Layers" }).click();
     const list = page.getByTestId("layer-list");
     const names = () => list.locator(".name").allTextContents();
     const before = await names();

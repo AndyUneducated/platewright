@@ -15,6 +15,8 @@ export interface Draft {
 export interface Settings {
   theme?: string;
   language?: string;
+  /** Ids of the inspector sections that are collapsed. */
+  collapsed?: string[];
 }
 
 /** Whatever is stored, unchecked: the caller decides what is usable. */

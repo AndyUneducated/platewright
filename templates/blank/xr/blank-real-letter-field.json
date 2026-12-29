@@ -1,0 +1,125 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "blank-real-letter-field",
+  "names": {
+    "en": "Blank · Yellow field behind the first letters",
+    "zh": "空白 · 首字母黄色底块"
+  },
+  "country": "XR",
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "",
+    "sample": "AB 12 345",
+    "hint": {
+      "en": "Anything goes",
+      "zh": "随意填写"
+    }
+  },
+  "sources": [],
+  "notes": "Taken from dk-parrot; the stars, country code and registration were removed.",
+  "design": {
+    "plate": {
+      "width": 504,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 504,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 43,
+        "height": 112,
+        "fill": "#003399",
+        "name": "Band / 色带"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 72,
+        "width": 39,
+        "size": 20,
+        "text": "AB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hologram",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 47,
+        "y": 4,
+        "width": 9,
+        "height": 112,
+        "fill": "#D5DADF",
+        "name": "Band edge / 色带边条"
+      },
+      {
+        "id": "letters-field",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 56,
+        "y": 3,
+        "width": 143,
+        "height": 114,
+        "fill": "#F4B400",
+        "name": "Letter field / 字母底色"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.8,
+        "y": 3.8,
+        "width": 496.4,
+        "height": 112.4,
+        "radius": 10,
+        "stroke": "#111111",
+        "strokeWidth": 3.6,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 23,
+        "width": 434,
+        "size": 74,
+        "scaleX": 0.93,
+        "text": "AB 12 345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.56,
+        "wordSpacing": 9,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "blank-real-end-fields",
+  "names": {
+    "en": "Blank · Red fields at both ends (temporary layout)",
+    "zh": "空白 · 两端红色块（临时牌版式）"
+  },
+  "country": "XR",
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "",
+    "sample": "12345",
+    "hint": {
+      "en": "Anything goes",
+      "zh": "随意填写"
+    }
+  },
+  "sources": [],
+  "notes": "Taken from no-temporary; the expiry month and year and the registration were removed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "field-1",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 45,
+        "height": 105,
+        "fill": "#E0333C",
+        "name": "Left field / 左色块"
+      },
+      {
+        "id": "field-1-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": -7.5,
+        "y": 41,
+        "width": 65,
+        "size": 28,
+        "text": "00",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": -90
+      },
+      {
+        "id": "field-2",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 472.5,
+        "y": 2.5,
+        "width": 45,
+        "height": 105,
+        "fill": "#E0333C",
+        "name": "Right field / 右色块"
+      },
+      {
+        "id": "field-2-text",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 462.5,
+        "y": 41,
+        "width": 65,
+        "size": 28,
+        "text": "00",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": -90
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 19,
+        "width": 408,
+        "size": 72,
+        "scaleX": 0.98,
+        "text": "12345",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.36,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

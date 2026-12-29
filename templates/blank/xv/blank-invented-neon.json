@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "blank-invented-neon",
+  "names": {
+    "en": "Blank · Neon skyline",
+    "zh": "空白 · 霓虹天际线"
+  },
+  "country": "XV",
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "",
+    "sample": "ABC 123",
+    "hint": {
+      "en": "Anything goes",
+      "zh": "随意填写"
+    }
+  },
+  "sources": [],
+  "notes": "Taken from xf-neon-city; the city name and registration were removed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#0C0718"
+      },
+      {
+        "id": "skyline",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 58,
+        "width": 520,
+        "height": 52,
+        "viewBox": [
+          0,
+          0,
+          520,
+          52
+        ],
+        "markup": "<path d=\"M0 52 V30 H22 V18 H44 V34 H60 V10 H84 V28 H110 V20 H128 V36 H150 V14 H170 V30 H200 V6 H214 V26 H244 V34 H262 V16 H288 V30 H312 V8 H330 V24 H356 V34 H380 V12 H402 V28 H428 V20 H446 V34 H470 V14 H492 V26 H520 V52 Z\" fill=\"#23103F\"/>",
+        "name": "Skyline / 天际线"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 100,
+        "radius": 7,
+        "stroke": "#FF2BD6",
+        "strokeWidth": 2,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "border-glow",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 100,
+        "radius": 7,
+        "stroke": "#FF2BD640",
+        "strokeWidth": 7,
+        "name": "Border glow / 边框光晕"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 14,
+        "width": 400,
+        "size": 9,
+        "text": "YOUR TEXT",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#35E6FF",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 31,
+        "width": 450,
+        "size": 64,
+        "text": "ABC 123",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 12,
+        "stroke": "#FF2BD699",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

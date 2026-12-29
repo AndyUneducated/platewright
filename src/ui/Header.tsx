@@ -1,58 +1,26 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { isSaved, runExport, saveCurrent } from "../actions";
 import { useT } from "../i18n";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { THEMES, useSettings, type Theme } from "../state/settings";
 import type { View } from "./App";
+import { Menu } from "./Menu";
 
 const COLORS: Record<Theme, string> = { night: "#161718", blue: "#1744c4", cream: "#ece2cc", white: "#ffffff" };
 
-function ThemeButtons({ onPick }: { onPick?: () => void }) {
-  const { t } = useT();
-  const { theme, setTheme } = useSettings();
-  return THEMES.map((name) => (
-    <button
-      type="button"
-      key={name}
-      className={name === theme ? "on" : ""}
-      style={{ background: COLORS[name] }}
-      title={t(`theme.${name}`)}
-      aria-label={t(`theme.${name}`)}
-      aria-pressed={name === theme}
-      onClick={() => {
-        setTheme(name);
-        onPick?.();
-      }}
-    />
-  ));
-}
-
-/** On a phone the four theme dots fold into one button, which keeps every target large enough. */
+/** The name gives way to the swatch alone where the header is tight, see src/styles.css. */
 function ThemeMenu() {
   const { t } = useT();
-  const theme = useSettings((s) => s.theme);
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
-    };
-    addEventListener("pointerdown", close);
-    addEventListener("keydown", close);
-    return () => {
-      removeEventListener("pointerdown", close);
-      removeEventListener("keydown", close);
-    };
-  }, [open]);
+  const { theme, setTheme } = useSettings();
   return (
-    <div className="theme-menu" ref={box}>
-      <button type="button" className="icon" aria-label={t("theme.label")} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <i style={{ background: COLORS[theme] }} />
-      </button>
-      {open ? <div className="themes pop" role="group" aria-label={t("theme.label")}><ThemeButtons onPick={() => setOpen(false)} /></div> : null}
-    </div>
+    <Menu
+      className="theme-menu"
+      label={t("theme.label")}
+      value={theme}
+      options={THEMES.map((name) => ({ value: name, label: t(`theme.${name}`), icon: <i className="theme-dot" style={{ background: COLORS[name] }} /> }))}
+      onChange={setTheme}
+    />
   );
 }
 
@@ -73,7 +41,6 @@ export function Header({ view }: { view: View }) {
         ))}
       </nav>
       <div className="sp" />
-      <div className="themes" role="group" aria-label={t("theme.label")}><ThemeButtons /></div>
       <ThemeMenu />
       <button type="button" className="icon" aria-label={t("language.switch")} title="English / 中文" onClick={() => useSettings.getState().setLanguage(language === "en" ? "zh" : "en")}>
         {language === "en" ? "中文" : "EN"}

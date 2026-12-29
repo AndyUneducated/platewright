@@ -3,7 +3,7 @@
 import { open as openFile, rm } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import type { Design, Layer } from "../../src/model/types";
-import { choose, drag, draftText, exported, importFile, isPhone, open, panel, save, serial, standIns, storageChecked, store, view } from "./helpers";
+import { choose, drag, draftText, exported, importFile, isPhone, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
 
 /** The template that the tests of failed downloads ask for, and its file. */
 const WANTED = "es-standard";
@@ -458,7 +458,6 @@ test.describe("layers", () => {
     await expect(page.getByText("Opened Edge")).toBeVisible();
     for (let left = 1; left >= 0; left--) {
       await panel(page, "Parts");
-      if (!(await page.getByTestId("layer-list").isVisible())) await page.getByRole("button", { name: /Layers$/ }).click();
       await page.getByTestId("layer-list").locator(".name").first().click();
       await layerPanel(page).getByRole("button", { name: "Delete" }).click();
       await expect(layerPanel(page)).toHaveCount(0);
@@ -865,6 +864,10 @@ test.describe("sizes of window", () => {
       await page.setViewportSize({ width, height });
       await open(page);
       if (letters) await widen(page);
+      // The template list with all of its menus.
+      if (isPhone(page)) await page.locator(".tabs button").first().click();
+      await page.getByRole("button", { name: "North America", exact: true }).click();
+      await pick(page, "Country", "US");
       for (const language of ["en", "zh"]) {
         if (language === "zh") await page.getByRole("button", { name: "Switch language" }).click();
         for (const hash of ["templates", "saved", "design"]) {

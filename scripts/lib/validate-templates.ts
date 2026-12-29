@@ -6,7 +6,7 @@ import { validateTemplate } from "../../src/model/schema";
 import { wrongCheck } from "../../src/model/ops";
 import { matchesPattern, LETTERS as DEFAULT_LETTERS, mirrorText, PLACEHOLDER, sampleSerial, segmentsOf, type SerialPart } from "../../src/model/serial";
 import { CHECKS, type CheckId } from "../../src/model/check";
-import type { Design, Layer, Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, PSEUDO_COUNTRIES, type Design, type Layer, type Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, shaper, type TemplateFile } from "./node";
@@ -54,7 +54,7 @@ function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
   const folder = folderFor(t.country, plan);
   if (!folder) add(`country "${t.country}" is not in templates/_coverage/plan.json`);
   else if (file !== `${folder}/${t.id}.json`) add(`file must be templates/${folder}/${t.id}.json`);
-  if (!["XF", "XB"].includes(t.country) && !t.id.startsWith(`${t.country.toLowerCase()}-`)) add(`id must start with "${t.country.toLowerCase()}-"`);
+  if (!PSEUDO_COUNTRIES.includes(t.country) && !t.id.startsWith(`${t.country.toLowerCase()}-`)) add(`id must start with "${t.country.toLowerCase()}-"`);
   if (t.subdivision) {
     if (!t.subdivision.startsWith(`${t.country}-`)) add(`subdivision "${t.subdivision}" does not belong to ${t.country}`);
     const known = plan.countries.find((c) => c.code === t.country)?.subdivisions;
@@ -64,7 +64,7 @@ function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
 
 function checkMetadata(t: Template, add: Add) {
   if ((t.country === "XF") !== (t.fidelity === "fictional")) add(`fidelity "fictional" and country "XF" go together`);
-  if ((t.country === "XB") !== (t.fidelity === "blank")) add(`fidelity "blank" and country "XB" go together`);
+  if (BLANK_COUNTRIES.includes(t.country) !== (t.fidelity === "blank")) add(`fidelity "blank" and the countries ${BLANK_COUNTRIES.join(", ")} go together`);
   const real = isReal(t);
   if (real && t.sources.length === 0) add("a real plate needs at least one source URL");
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");

@@ -37,6 +37,14 @@ export async function choose(page: Page, id: string) {
   await page.getByTestId(`template-${id}`).click();
 }
 
+/** Opens a menu, such as "Theme" or "Country", and picks an entry by its code. */
+export async function pick(page: Page, menu: string, value: string) {
+  await menuButton(page, menu).click();
+  await page.getByRole("listbox", { name: menu }).locator(`[data-value="${value}"]`).click();
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+}
+export const menuButton = (page: Page, menu: string) => page.getByRole("button", { name: new RegExp(`^${menu}: `) });
+
 export const serial = (page: Page) => page.getByTestId("serial-input");
 
 /** The design as the app exports it: the most direct look at the real state. */

@@ -2,12 +2,16 @@
 
 import { create } from "zustand";
 import type { ExportSettings } from "../export";
+import type { Place } from "../templates/library";
 
 export type PhoneTab = "templates" | "text" | "style" | "parts" | "export";
 
 interface UiState {
   tab: PhoneTab;
   setTab(tab: PhoneTab): void;
+  /** Where the template lists look. Both lists share it, until the page is closed. */
+  place: Place;
+  setPlace(place: Place): void;
   exportSettings: ExportSettings;
   /** Name of the template that is being loaded. */
   opening: string | null;
@@ -18,6 +22,8 @@ export const useUi = create<UiState>()((set) => ({
   tab: "templates",
   setTab: (tab) => set({ tab }),
   opening: null,
+  place: { group: "all", country: "all", subdivision: "all" },
+  setPlace: (place) => set({ place }),
   exportSettings: { format: "svg", dpi: 300, transparent: true, editable: true },
   setExport: (patch) => set((s) => ({ exportSettings: { ...s.exportSettings, ...patch } })),
 }));

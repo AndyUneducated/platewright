@@ -16,7 +16,7 @@ import { ColorField, NumberField, Row, Section, Segmented, Toggle } from "./fiel
 import { FontSelect, LayerPanel } from "./LayerPanel";
 import { LayerList } from "./LayerList";
 import { layerLabel, sizeLabel } from "./labels";
-import { LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
+import { AttentionMark, LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
 import { useFullTemplate, useTemplateMeta } from "./useTemplate";
 
 const BACKGROUNDS = ["#1849A9", "#F9C80E", "#FFFFFF", "#111111", "#2FB765"];
@@ -65,7 +65,7 @@ function TextSection({ design }: { design: Design }) {
     : null;
   const checkLetter = format && wrongCheck(design, format);
   return (
-    <Section tab="text" title={t("text.title")} aside={format?.hint[language]}>
+    <Section id="text" tab="text" title={t("text.title")} aside={format?.hint[language]} attention={<AttentionMark layers={[...segments.map((s) => s.layer), ...(serial && segments.length === 0 ? [serial] : []), ...others]} plate={design.plate} />}>
       {segments.length > 0 ? (
         <>
           <div className="serial">
@@ -126,7 +126,7 @@ function AboutSection({ design }: { design: Design }) {
   const sources = template?.sources.filter((s) => /^https?:\/\//.test(s)) ?? [];
   if (!template?.notes && sources.length === 0) return null;
   return (
-    <Section tab="text" title={t("about.title")}>
+    <Section id="about" tab="text" title={t("about.title")}>
       <details className="about" data-testid="about-template">
         <summary>{t("about.show")}</summary>
         {template?.notes ? <p>{template.notes}</p> : null}
@@ -167,7 +167,7 @@ function PlateSection({ design }: { design: Design }) {
   // Rounder than half the shorter side cannot be drawn.
   const roundest = Math.min(plate.width, plate.height) / 2;
   return (
-    <Section tab="style" title={t("plate.title")}>
+    <Section id="plate" tab="style" title={t("plate.title")}>
       <Row label={t("plate.background")}><ColorField label={t("plate.background")} value={background} swatches={BACKGROUNDS} onChange={setBackground} /></Row>
       {serial ? <Row label={t("plate.characters")}><ColorField label={t("plate.characters")} value={ink} swatches={INKS} onChange={setInk} /></Row> : null}
       {border?.type === "rect" ? (
@@ -194,7 +194,7 @@ function PartsSection({ design }: { design: Design }) {
   const { t } = useT();
   const { apply } = useEditor.getState();
   return (
-    <Section tab="parts" title={t("parts.title")} aside={t("parts.hint")}>
+    <Section id="parts" tab="parts" title={t("parts.title")} aside={t("parts.hint")}>
       {TOGGLE_ROLES.map((role) => (
         <Toggle key={role} label={t(`role.${role}`)} on={design.layers.some((l) => l.role === role && l.visible)} onChange={(on) => apply((d) => togglePart(d, role, on))} />
       ))}
@@ -208,7 +208,7 @@ function OwnElements({ design }: { design: Design }) {
   const own = design.layers.filter((l) => !l.role).reverse();
   const names = numbered(own.map((l) => layerLabel(l, t, language)));
   return (
-    <Section tab="parts" title={t("own.title")}>
+    <Section id="own" tab="parts" title={t("own.title")}>
       {own.length > 0 ? (
         <ul className="own">
           {own.map((l, i) => (
@@ -239,7 +239,7 @@ function ExportSection({ design }: { design: Design }) {
     if (alive.current) setBusy(false);
   };
   return (
-    <Section tab="export" title={t("export.title")} aside={t("export.subtitle")}>
+    <Section id="export" tab="export" title={t("export.title")} aside={t("export.subtitle")}>
       <div className="exp" role="group" aria-label={t("export.format")}>
         {(["svg", "png", "pdf"] as ExportFormat[]).map((f) => (
           <button type="button" key={f} className={s.format === f ? "on" : ""} aria-pressed={s.format === f} onClick={() => setExport({ format: f })}>{f.toUpperCase()}</button>

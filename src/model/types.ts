@@ -164,6 +164,11 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Stand in for a country in blank templates: standard sizes, taken from real plates, taken from invented ones. */
+export const BLANK_COUNTRIES: readonly string[] = ["XB", "XR", "XV"];
+/** Codes in `country` that are no country: they have no flag and do not count towards coverage. */
+export const PSEUDO_COUNTRIES: readonly string[] = [...BLANK_COUNTRIES, "XF"];
+
 export const FIDELITIES = ["faithful", "likeness", "fictional", "blank"] as const;
 export type Fidelity = (typeof FIDELITIES)[number];
 
@@ -229,7 +234,7 @@ export interface Template {
   version: 1;
   id: string;
   names: LocalText;
-  /** ISO 3166-1 alpha-2; "XF" fictional, "XB" blank. */
+  /** ISO 3166-1 alpha-2; "XF" fictional; "XB", "XR" and "XV" blank, see BLANK_COUNTRIES. */
   country: string;
   /** ISO 3166-2, for example "US-CA". */
   subdivision?: string;

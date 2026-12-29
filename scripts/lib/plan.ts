@@ -2,7 +2,7 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { Category, LocalText, Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, type Category, type LocalText, type Template } from "../../src/model/types";
 import { TEMPLATES_DIR } from "./node";
 
 export const CONTINENTS = ["africa", "asia", "europe", "north-america", "oceania", "south-america"] as const;
@@ -37,7 +37,7 @@ export function readPlan(): Plan {
 /** Folder a template belongs in, relative to templates/. */
 export function folderFor(country: string, plan: Plan): string | null {
   if (country === "XF") return "fictional/xf";
-  if (country === "XB") return "blank/xb";
+  if (BLANK_COUNTRIES.includes(country)) return `blank/${country.toLowerCase()}`;
   const entry = plan.countries.find((c) => c.code === country);
   return entry?.continent ? `${entry.continent}/${country.toLowerCase()}` : null;
 }

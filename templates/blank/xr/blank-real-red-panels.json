@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "blank-real-red-panels",
+  "names": {
+    "en": "Blank · Red with centre panel (diplomatic layout)",
+    "zh": "空白 · 红底中央面板（外交牌版式）"
+  },
+  "country": "XR",
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "",
+    "sample": "123",
+    "hint": {
+      "en": "Anything goes",
+      "zh": "随意填写"
+    }
+  },
+  "sources": [],
+  "notes": "Taken from ae-diplomatic; the country names, class code, Arabic lettering and registration were removed.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#E0252B"
+      },
+      {
+        "id": "hexagon",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "viewBox": [
+          0,
+          0,
+          335,
+          155
+        ],
+        "markup": "<path d=\"M108 3 H232 L253 78 L232 152 H108 L80 78 Z\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2\"/>",
+        "name": "Centre panel / 中央面板"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 92,
+        "y": 77,
+        "width": 149,
+        "height": 1.6,
+        "fill": "#111111",
+        "name": "Dividing line / 分隔线"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 23,
+        "width": 133,
+        "size": 36,
+        "text": "ABC",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 97,
+        "width": 133,
+        "size": 36,
+        "text": "123",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "left-text",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 119,
+        "width": 72,
+        "size": 20,
+        "text": "TEXT",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "right-text",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 243,
+        "y": 119,
+        "width": 80,
+        "size": 20,
+        "text": "TEXT",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

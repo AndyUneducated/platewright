@@ -116,7 +116,7 @@ A stroke makes letters taller by its width. Make `size` smaller by the same amou
 
 ## Drawing artwork
 
-- Draw it yourself from simple shapes. Never copy an official file or somebody's vector drawing. A recognisable, simplified version is the goal.
+- Draw it yourself from simple shapes, or copy a file whose licence permits redistribution (public domain, CC0, MIT, CC BY or similar): keep the licence text and an attribution next to the file and name the page in `sources`. A picture with no stated licence is not copied. A recognisable, simplified version is the goal.
 - Put it in an `svg` layer. If several plates need it, add it to `templates/_assets/<name>.svg` with a `viewBox`, and declare replaceable colours: `<svg viewBox="0 0 20 20" data-colors="fill:#111111">`.
 - Keep it small: a few kilobytes, one decimal place.
 - Lettering belongs in `text` layers, not in artwork, so that users can edit it.

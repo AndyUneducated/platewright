@@ -9,7 +9,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `format`, `version` | Always `"platewright-template"` and `1` |
 | `id` | Kebab-case, unique, starts with the country code: `us-tx-standard`. When the coverage plan lists vehicle classes for a country, the id is `<country>-<class id>` |
 | `names` | `{ "en", "zh" }`, both required |
-| `country` | ISO 3166-1 alpha-2, upper case. `XF` for fictional, `XB` for blank |
+| `country` | ISO 3166-1 alpha-2, upper case. `XF` for fictional; for blank plates `XB` (standard sizes), `XR` (a real plate without its registration) or `XV` (the same from an invented plate) |
 | `subdivision` | Optional ISO 3166-2 code, `US-TX` |
 | `category` | `passenger commercial motorcycle electric government diplomatic police military temporary historic other` |
 | `fidelity` | `faithful`: size, layout, colours, typeface character and recognisable artwork all match. `likeness`: recognisable, but something notable is simplified or uncertain. `fictional`, `blank` |
@@ -26,7 +26,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `verified` | Optional date, `"2026-12-27"`: the day you compared the size, colours, lettering, layout and serial format with the pages in `sources`, one by one, and fixed what differed. Leave it out when you could not open the sources or a property could not be checked |
 | `design` | `{ "plate": { "width", "height", "cornerRadius" }, "layers": [] }` |
 
-Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf` and `blank/xb`.
+Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf`, `blank/xb`, `blank/xr` and `blank/xv`.
 
 ## Layers
 

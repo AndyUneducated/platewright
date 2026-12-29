@@ -9,7 +9,7 @@ import { assets } from "../services";
 import { useEditor } from "../state/editor";
 import { ColorField, HexInput, NumberField, PaintField, Row, Section, Segmented, SWATCHES, Toggle } from "./fields";
 import { layerLabel } from "./labels";
-import { FeaturesField, LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
+import { AttentionMark, FeaturesField, LayerTextInput, SymbolHint, TextNotices } from "./TextInput";
 import { useTemplateMeta } from "./useTemplate";
 
 export function deleteSelected() {
@@ -59,7 +59,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
       </div>
 
       {layer.type === "text" ? (
-        <Section tab="layer" title={t("layer.content")}>
+        <Section id="layer-content" tab="layer" title={t("layer.content")} attention={<AttentionMark layers={[layer]} plate={design.plate} />}>
           <LayerTextInput id="layer-text" className="big" label={t("layer.content")} layer={layer} onChange={setContent} />
           <TextNotices layer={layer} plate={design.plate} />
           <SymbolHint layer={layer} onChange={setContent} />
@@ -82,7 +82,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
       ) : null}
 
       {layer.type === "text" ? (
-        <Section tab="layer" title={t("layer.shape")}>
+        <Section id="layer-shape" tab="layer" title={t("layer.shape")}>
           <div className="nums">
             <NumberField label={t("layer.scaleX")} unit="%" value={(layer.scaleX ?? 1) * 100} min={10} max={1000} step={5} onChange={(p) => set({ scaleX: p === 100 ? undefined : p / 100 }, "scaleX")} />
             <NumberField label={t("layer.skew")} unit="°" value={layer.skew ?? 0} min={-60} max={60} onChange={(skew) => set({ skew: skew || undefined }, "skew")} />
@@ -95,7 +95,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
       {layer.type === "text" && layer.inline ? <InlineSection inline={layer.inline} set={set} /> : null}
 
       {layer.type === "rect" || layer.type === "ellipse" || layer.type === "text" ? (
-        <Section tab="layer" title={t("layer.colors")}>
+        <Section id="layer-colors" tab="layer" title={t("layer.colors")}>
           <PaintField label={t("layer.fill")} value={layer.fill} allowNone={layer.type !== "text" && !isBase} onChange={(fill) => set({ fill }, "fill")} />
           {isBase ? null : (
             <>
@@ -117,13 +117,13 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
       ) : null}
 
       {layer.type === "asset" && Object.keys(assets.get(layer.asset)?.colors ?? {}).length > 0 ? (
-        <Section tab="layer" title={t("layer.colors")}>
+        <Section id="layer-colors" tab="layer" title={t("layer.colors")}>
           <AssetColors source={layer} onChange={(colors, name) => set({ colors }, `color-${name}`)} />
         </Section>
       ) : null}
 
       {isBase ? null : (
-        <Section tab="layer" title={t("layer.position")}>
+        <Section id="layer-position" tab="layer" title={t("layer.position")}>
           {layer.locked ? <p className="hint">{t("layer.locked")}</p> : null}
           <div className="nums">
             <NumberField label={t("layer.x")} unit="mm" value={layer.x} min={-5000} max={5000} onChange={(x) => set({ x }, "x")} />
@@ -138,7 +138,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
       )}
 
       {isBase ? null : (
-        <Section tab="layer" title={t("layer.arrange")}>
+        <Section id="layer-arrange" tab="layer" title={t("layer.arrange")}>
           <div className="btns">
             <button type="button" disabled={index >= design.layers.length - 1} onClick={() => reorder(index + 1)}>{t("layer.forward")}</button>
             <button type="button" disabled={index <= lowest} onClick={() => reorder(index - 1)}>{t("layer.backward")}</button>
@@ -158,7 +158,7 @@ export function LayerPanel({ design, layer }: { design: Design; layer: Layer }) 
 function InlineSection({ inline, set }: { inline: InlineSymbol; set(patch: LayerPatch, key?: string): void }) {
   const { t } = useT();
   return (
-    <Section tab="layer" title={t("layer.symbol")}>
+    <Section id="layer-symbol" tab="layer" title={t("layer.symbol")}>
       <div className="nums">
         <NumberField of={t("layer.symbol")} label={t("layer.width")} unit="mm" value={inline.width} min={0.5} max={5000} onChange={(width) => set({ inline: { ...inline, width } }, "inline-width")} />
         <NumberField of={t("layer.symbol")} label={t("layer.height")} unit="mm" value={inline.height} min={0.5} max={5000} onChange={(height) => set({ inline: { ...inline, height } }, "inline-height")} />

@@ -6,14 +6,41 @@ import { round } from "../model/geometry";
 import { clamp } from "../model/limits";
 import { parseNumber, readNumber, type NumberProblem } from "../model/numbers";
 import type { LinearGradient, Paint } from "../model/types";
+import { useSettings } from "../state/settings";
+import { Chevron } from "./Menu";
 
-export function Section({ tab, title, aside, children }: { tab: string; title: ReactNode; aside?: ReactNode; children: ReactNode }) {
+/** A part of the inspector that can be collapsed. The choice is remembered. */
+export function Section({ id, tab, title, aside, attention, children }: {
+  /** Stable, whatever the language: collapsed sections are stored by it. */
+  id: string;
+  tab: string;
+  title: string;
+  aside?: ReactNode;
+  /** Shown in the header while the section is collapsed: an <AttentionMark>. */
+  attention?: ReactNode;
+  children: ReactNode;
+}) {
+  const open = useSettings((s) => !s.collapsed.includes(id));
+  const uid = useId();
   return (
-    <section className="sec" data-tab={tab}>
+    <section className={open ? "sec" : "sec closed"} data-tab={tab} data-section={id}>
       <h2>
-        {title} {aside ? <small>{aside}</small> : null}
+        <button
+          type="button"
+          className="fold"
+          aria-expanded={open}
+          aria-controls={`${uid}-body`}
+          aria-labelledby={`${uid}-title ${uid}-mark`}
+          aria-describedby={aside === undefined ? undefined : `${uid}-aside`}
+          onClick={() => useSettings.getState().setCollapsed(id, open)}
+        >
+          <Chevron />
+          <span id={`${uid}-title`}>{title}</span>
+          <span id={`${uid}-mark`} className="marks">{open ? null : attention}</span>
+          {aside === undefined ? null : <small id={`${uid}-aside`}>{aside}</small>}
+        </button>
       </h2>
-      {children}
+      <div id={`${uid}-body`} className="sec-body" hidden={!open}>{open ? children : null}</div>
     </section>
   );
 }

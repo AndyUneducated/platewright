@@ -40,11 +40,8 @@ export function LayerTextInput({ layer, onChange, label, testId, id, className, 
 
 const MAX_NAMED = 6;
 
-/**
- * Says next to a field what is wrong with its text on the plate. Nothing is corrected: what is on
- * the plate is up to the user.
- */
-export function TextNotices({ layer, plate, name }: { layer: TextLayer; plate: Plate; /** Which field it is about, when there are several. */ name?: string }) {
+/** What is wrong with the text of a layer, in words. Looks again when its fonts have arrived. */
+function useTextNotes(layer: TextLayer, plate: Plate): string[] {
   const { t } = useT();
   const [, setArrived] = useState(0);
   const { text, font } = layer;
@@ -57,12 +54,33 @@ export function TextNotices({ layer, plate, name }: { layer: TextLayer; plate: P
     };
   }, [text, font]);
   const { squeezed, cutOff, missing } = textProblems(layer, plate, shapeLayer(shaper, layer));
-  const notes = !layer.visible ? [] : [
+  return !layer.visible ? [] : [
     ...(missing.length > 0 ? [t("text.missing", { chars: missing.slice(0, MAX_NAMED).join(" ") + (missing.length > MAX_NAMED ? " …" : "") })] : []),
     ...(squeezed ? [t("text.squeezed")] : []),
     ...(cutOff ? [t("text.cutOff")] : []),
     ...(text.length >= MAX_TEXT ? [t("text.full", { limit: MAX_TEXT })] : []),
   ];
+}
+
+/** For the header of a collapsed section: shows that one of the texts inside has a notice. */
+export function AttentionMark({ layers, plate }: { layers: TextLayer[]; plate: Plate }) {
+  return layers.map((layer) => <LayerMark key={layer.id} layer={layer} plate={plate} />);
+}
+
+function LayerMark({ layer, plate }: { layer: TextLayer; plate: Plate }) {
+  const { t } = useT();
+  const notes = useTextNotes(layer, plate);
+  if (notes.length === 0) return null;
+  // The style sheet shows only the first of several.
+  return <span className="mark" data-testid="attention" title={notes.join("\n")}><i aria-hidden="true">!</i><span className="sr">{t("section.attention")}</span></span>;
+}
+
+/**
+ * Says next to a field what is wrong with its text on the plate. Nothing is corrected: what is on
+ * the plate is up to the user.
+ */
+export function TextNotices({ layer, plate, name }: { layer: TextLayer; plate: Plate; /** Which field it is about, when there are several. */ name?: string }) {
+  const notes = useTextNotes(layer, plate);
   // The element is always there: a screen reader announces changes only inside one it knows.
   return (
     <div role="status" className="notes" data-testid="text-notice">

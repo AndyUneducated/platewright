@@ -9,7 +9,7 @@ import { moveLayer, setText, templateFromDesign } from "../../src/model/ops";
 import { useEditor } from "../../src/state/editor";
 import { useLibrary } from "../../src/state/library";
 import { useSettings } from "../../src/state/settings";
-import { loadDraft, saveDraft } from "../../src/storage/db";
+import { loadDraft, saveDraft, saveSettings } from "../../src/storage/db";
 import { sampleDesign } from "./helpers";
 
 describe("translations", () => {
@@ -88,5 +88,21 @@ describe("storage", () => {
     useSettings.setState({ theme: "white", language: "zh" });
     await useSettings.getState().load();
     expect(useSettings.getState()).toMatchObject({ theme: "cream", language: "en" });
+  });
+  it("remembers collapsed sections, and ignores nonsense in their place", async () => {
+    const { setCollapsed, load } = useSettings.getState();
+    setCollapsed("plate", true);
+    setCollapsed("parts", true);
+    setCollapsed("plate", true);
+    setCollapsed("parts", false);
+    await new Promise((r) => setTimeout(r, 50));
+    useSettings.setState({ collapsed: [] });
+    await load();
+    expect(useSettings.getState().collapsed).toEqual(["plate"]);
+    for (const [stored, read] of [["plate", []], [[1, "own", null], ["own"]], [undefined, []]] as const) {
+      await saveSettings({ theme: "cream", collapsed: stored as unknown as string[] });
+      await load();
+      expect(useSettings.getState().collapsed).toEqual(read);
+    }
   });
 });

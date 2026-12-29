@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import { matchesPattern, mirrorText } from "../../src/model/serial";
 import type { Design, Template } from "../../src/model/types";
-import { choose, draftText, exported, importFile, isPhone, open, panel, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
+import { choose, draftText, exported, importFile, isPhone, open, panel, pick, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
 
 const ARABIC = /\p{Script=Arabic}/u;
 /** What the plate of a first visit says. */
@@ -90,10 +90,13 @@ test("country headings carry a flag, other sections do not", async ({ page }) =>
   // The accessible name does not mention the flag.
   await expect(all.getByRole("heading", { name: "Taiwan TW", exact: true }).locator(".flag img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
   const seen = await all.evaluate(async (view) => {
+    // Collections of blank plates are no countries; their codes start with X, like those of ISO 3166 for private use.
+    const isCountry = (c: HTMLElement) => !["XB", "XR", "XV"].includes(c.dataset.country!);
     const flags = [...view.querySelectorAll<HTMLElement>(".flag")];
     const pictures = flags.map((f) => f.querySelector("img"));
     return {
-      headings: view.querySelectorAll(".country h3").length,
+      headings: [...view.querySelectorAll<HTMLElement>(".country")].filter(isCountry).length,
+      misplaced: flags.filter((f) => !isCountry(f.closest<HTMLElement>(".country")!)).length,
       flags: flags.length,
       inHeadings: flags.filter((f) => f.matches(".country h3 > .flag[aria-hidden=true]:first-child")).length,
       drawn: (await Promise.all(pictures.map((i) => i?.decode().then(() => i.naturalWidth > 0, () => false)))).filter(Boolean).length,
@@ -101,7 +104,7 @@ test("country headings carry a flag, other sections do not", async ({ page }) =>
     };
   });
   expect(seen.headings).toBeGreaterThan(200);
-  expect(seen).toEqual({ headings: seen.headings, flags: seen.headings, inHeadings: seen.headings, drawn: seen.headings, sizes: ["21px 14px"] });
+  expect(seen).toEqual({ headings: seen.headings, misplaced: 0, flags: seen.headings, inHeadings: seen.headings, drawn: seen.headings, sizes: ["21px 14px"] });
   // One file with all of them.
   expect(requests.filter((url) => /flags/.test(url))).toHaveLength(1);
   if (isPhone(page)) await page.setViewportSize({ width: 320, height: 640 });
@@ -390,8 +393,7 @@ test("a plain SVG holds only the drawing, an editable one opens again", async ({
 test("the header is readable in every theme", async ({ page }) => {
   await open(page);
   for (const theme of ["Night", "Blue", "Cream", "White"]) {
-    if (isPhone(page)) await page.getByRole("button", { name: "Theme" }).click();
-    await page.getByRole("button", { name: theme, exact: true }).click();
+    await pick(page, "Theme", theme.toLowerCase());
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme.toLowerCase());
     const ratios = await page.getByRole("navigation", { name: "Views" }).getByRole("link").evaluateAll((links) => {
       const rgb = (css: string) => (css.match(/[\d.]+/g) ?? []).map(Number);

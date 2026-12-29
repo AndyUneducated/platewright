@@ -1,82 +1,77 @@
 /** Collapsible list of every layer, front first, with order, visibility and lock controls. */
 
-import { useState, type DragEvent } from "react";
+import { memo, useState, type DragEvent } from "react";
 import { useT } from "../i18n";
 import { numbered } from "../model/names";
 import { reorderLayer, updateLayer } from "../model/ops";
-import type { Design } from "../model/types";
+import type { Design, Layer } from "../model/types";
 import { useEditor } from "../state/editor";
+import { Section } from "./fields";
 import { layerLabel } from "./labels";
+
+/** The layer that is being dragged. Only one can be. */
+let dragged: string | null = null;
 
 export function LayerList({ design }: { design: Design }) {
   const { t, language } = useT();
-  const [open, setOpen] = useState(false);
-  const [dragged, setDragged] = useState<string | null>(null);
-  const [over, setOver] = useState<string | null>(null);
   const selectedId = useEditor((s) => s.selectedId);
-  const { apply, select } = useEditor.getState();
   const lowest = design.layers[0]?.role === "base" ? 1 : 0;
   const list = design.layers.map((layer, index) => ({ layer, index })).reverse();
   const names = numbered(list.map(({ layer }) => layerLabel(layer, t, language)));
-
-  const drop = (e: DragEvent, index: number) => {
-    e.preventDefault();
-    if (dragged) apply((d) => reorderLayer(d, dragged, Math.max(lowest, index)));
-    setDragged(null);
-    setOver(null);
-  };
-
   return (
-    <section className="sec" data-tab="parts">
-      <h2>
-        <button type="button" className="fold" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <i aria-hidden="true">{open ? "▾" : "▸"}</i> {t("layers.title")}
-        </button>
-        <small>{design.layers.length}</small>
-      </h2>
-      {open ? (
-        <>
-          <p className="hint">{t("layers.hint")}</p>
-          <ul className="layers" data-testid="layer-list">
-            {list.map(({ layer, index }, i) => {
-              const name = names[i] as string;
-              const base = layer.role === "base";
-              return (
-                <li
-                  key={layer.id}
-                  className={`layer${layer.id === selectedId ? " on" : ""}${layer.visible ? "" : " off"}${over === layer.id ? " over" : ""}`}
-                  draggable={!base}
-                  onDragStart={() => setDragged(layer.id)}
-                  onDragEnd={() => setDragged(null)}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setOver(layer.id);
-                  }}
-                  onDragLeave={() => setOver(null)}
-                  onDrop={(e) => drop(e, index)}
-                >
-                  <button type="button" className="name" aria-pressed={layer.id === selectedId} onClick={() => select(layer.id)}>{name}</button>
-                  {base ? null : (
-                    <>
-                      <button type="button" className="mini" disabled={index >= design.layers.length - 1} aria-label={t("layer.forwardOf", { name })} onClick={() => apply((d) => reorderLayer(d, layer.id, index + 1))}>↑</button>
-                      <button type="button" className="mini" disabled={index <= lowest} aria-label={t("layer.backwardOf", { name })} onClick={() => apply((d) => reorderLayer(d, layer.id, index - 1))}>↓</button>
-                      <button type="button" className="mini" aria-label={t(layer.locked ? "layer.unlock" : "layer.lock", { name })} onClick={() => apply((d) => updateLayer(d, layer.id, { locked: layer.locked ? undefined : true }))}>
-                        <Icon name={layer.locked ? "lock" : "unlock"} />
-                      </button>
-                      <button type="button" className="mini" aria-label={t(layer.visible ? "layer.hide" : "layer.show", { name })} onClick={() => apply((d) => updateLayer(d, layer.id, { visible: !layer.visible }))}>
-                        <Icon name={layer.visible ? "eye" : "eye-off"} />
-                      </button>
-                    </>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      ) : null}
-    </section>
+    <Section id="layers" tab="parts" title={t("layers.title")} aside={design.layers.length}>
+      <p className="hint">{t("layers.hint")}</p>
+      <ul className="layers" data-testid="layer-list">
+        {list.map(({ layer, index }, i) => (
+          <LayerRow key={layer.id} layer={layer} name={names[i] as string} index={index} selected={layer.id === selectedId} first={index >= design.layers.length - 1} last={index <= lowest} />
+        ))}
+      </ul>
+    </Section>
   );
 }
+
+/** Remembered, so that an edit of one layer does not draw the rows of 2000 others again. */
+const LayerRow = memo(function LayerRow({ layer, name, index, selected, first, last }: { layer: Layer; name: string; index: number; selected: boolean; first: boolean; last: boolean }) {
+  const { t } = useT();
+  const [over, setOver] = useState(false);
+  const { apply, select } = useEditor.getState();
+  const base = layer.role === "base";
+  const drop = (e: DragEvent) => {
+    e.preventDefault();
+    const id = dragged;
+    if (id) apply((d) => reorderLayer(d, id, Math.max(d.layers[0]?.role === "base" ? 1 : 0, index)));
+    dragged = null;
+    setOver(false);
+  };
+  return (
+    <li
+      className={`layer${selected ? " on" : ""}${layer.visible ? "" : " off"}${over ? " over" : ""}`}
+      draggable={!base}
+      onDragStart={() => (dragged = layer.id)}
+      onDragEnd={() => (dragged = null)}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={drop}
+    >
+      <button type="button" className="name" aria-pressed={selected} onClick={() => select(layer.id)}>{name}</button>
+      {base ? null : (
+        <>
+          <button type="button" className="mini" disabled={first} aria-label={t("layer.forwardOf", { name })} onClick={() => apply((d) => reorderLayer(d, layer.id, index + 1))}>↑</button>
+          <button type="button" className="mini" disabled={last} aria-label={t("layer.backwardOf", { name })} onClick={() => apply((d) => reorderLayer(d, layer.id, index - 1))}>↓</button>
+          <button type="button" className="mini" aria-label={t(layer.locked ? "layer.unlock" : "layer.lock", { name })} onClick={() => apply((d) => updateLayer(d, layer.id, { locked: layer.locked ? undefined : true }))}>
+            <Icon name={layer.locked ? "lock" : "unlock"} />
+          </button>
+          <button type="button" className="mini" aria-label={t(layer.visible ? "layer.hide" : "layer.show", { name })} onClick={() => apply((d) => updateLayer(d, layer.id, { visible: !layer.visible }))}>
+            <Icon name={layer.visible ? "eye" : "eye-off"} />
+          </button>
+        </>
+      )}
+    </li>
+  );
+});
 
 const ICONS = {
   lock: "M4 7V5a4 4 0 0 1 8 0v2h1v7H3V7Zm1.6 0h4.8V5a2.4 2.4 0 0 0-4.8 0Z",

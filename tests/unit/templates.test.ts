@@ -6,8 +6,8 @@ import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../script
 import { CONTINENTS, coverageOf, qualityOf, readPlan } from "../../scripts/lib/plan";
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
-import type { Template, TextLayer } from "../../src/model/types";
-import { countryName, filterTemplates, groupTemplates, builtIn } from "../../src/templates/library";
+import { BLANK_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
+import { builtIn, countryName, EVERYWHERE, filterTemplates, groupTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
 
 const files = readTemplateFiles();
 const plan = readPlan();
@@ -33,6 +33,14 @@ describe("the validator", () => {
     return (await validateTemplates([{ file, json }], plan)).filter((p) => p.level === "error").map((p) => p.message).join("\n");
   };
   const serial = (t: Template) => t.design.layers.find((l) => l.role === "serial")!;
+  it.each(BLANK_COUNTRIES)("accepts a blank template in the collection %s, and only there", async (country) => {
+    const blank = (t: Template) => Object.assign(t, { id: "blank-x", country, fidelity: "blank", sources: [], notes: undefined, verified: undefined });
+    const { json } = files.find((f) => f.file.endsWith("/blank-440.json"))!;
+    const check = async (file: string, change = {}) => (await validateTemplates([{ file, json: Object.assign(JSON.parse(JSON.stringify(blank(structuredClone(json) as Template))), change) }], plan)).filter((p) => p.level === "error").map((p) => p.message);
+    expect(await check(`blank/${country.toLowerCase()}/blank-x.json`)).toEqual([]);
+    expect((await check("blank/zz/blank-x.json")).join()).toContain(`templates/blank/${country.toLowerCase()}/`);
+    expect((await check(`blank/${country.toLowerCase()}/blank-x.json`, { fidelity: "fictional" })).join()).toContain("go together");
+  });
   it("accepts the original", async () => expect(await problemsOf(() => {})).toBe(""));
   it.each<[string, (t: Template) => void, RegExp]>([
     ["a missing Chinese name", (t) => void delete (t.names as Partial<Template["names"]>).zh, /zh/],
@@ -183,11 +191,58 @@ describe("the template browser", () => {
   });
 });
 
+describe("the menus of the template list", () => {
+  const menus = (place: Partial<Place>, found = builtIn, all = builtIn) => placeMenus(all, found, { ...EVERYWHERE, ...place }, "en");
+  it("lists nothing below All, and countries by name below a continent", () => {
+    expect(menus({})).toEqual({ place: EVERYWHERE, countries: [], subdivisions: [] });
+    const { countries, subdivisions } = menus({ group: "europe" });
+    expect(countries.length).toBeGreaterThan(40);
+    expect(countries.map((c) => c.name)).toEqual(countries.map((c) => c.name).sort(new Intl.Collator("en").compare));
+    expect(countries.reduce((n, c) => n + c.count, 0)).toBe(builtIn.filter((t) => t.continent === "europe").length);
+    expect(subdivisions).toEqual([]);
+  });
+  it("counts what each choice leaves", () => {
+    const { subdivisions } = menus({ group: "north-america", country: "US" });
+    expect(subdivisions[0]?.code).toBe(NATIONAL);
+    expect(subdivisions.length).toBeGreaterThan(51);
+    for (const s of subdivisions) expect(filterTemplates(builtIn, { group: "north-america", country: "US", subdivision: s.code }), s.code).toHaveLength(s.count);
+  });
+  it("keeps entries that a search empties, with a count of 0", () => {
+    const { countries } = menus({ group: "europe" }, filterTemplates(builtIn, { query: "de-standard" }));
+    expect(countries.length).toBeGreaterThan(40);
+    expect(countries.filter((c) => c.count > 0).map((c) => c.code)).toEqual(["DE"]);
+  });
+  it("shows the blank collections in their own order, and no menu for a single invented country", () => {
+    const { countries } = menus({ group: "blank" });
+    expect(countries.map((c) => c.code)).toEqual(BLANK_COUNTRIES.filter((code) => builtIn.some((t) => t.country === code)));
+    expect(countries[0]?.name).toBe("Standard sizes");
+    expect(menus({ group: "fictional" }).countries).toEqual([]);
+  });
+  it("drops a choice that does not exist", () => {
+    expect(menus({ group: "mine", country: "DE" }).place).toEqual(EVERYWHERE);
+    expect(menus({ group: "asia", country: "DE", subdivision: "US-CA" }).place).toEqual({ ...EVERYWHERE, group: "asia" });
+    expect(menus({ group: "europe", country: "CH", subdivision: "US-CA" }).place).toEqual({ group: "europe", country: "CH", subdivision: "all" });
+  });
+  it("personal templates get a country menu only when there are several countries", () => {
+    const mine = (country: string) => ({ ...builtIn[0]!, id: `my-${country}`, country, continent: "mine" as const });
+    const one = [mine("DE"), ...builtIn];
+    expect(menus({ group: "mine" }, one, one).countries).toEqual([]);
+    const two = [mine("DE"), mine("FR"), ...builtIn];
+    expect(menus({ group: "mine" }, two, two).countries.map((c) => c.code)).toEqual(["FR", "DE"]);
+  });
+  it("every subdivision has a name in both languages", () => {
+    for (const code of new Set(builtIn.flatMap((t) => t.subdivision ?? []))) {
+      expect(subdivisionName(code).en, code).not.toBe(code);
+      expect(subdivisionName(code).zh, code).toMatch(/\p{Script=Han}/u);
+    }
+  });
+});
+
 describe("country flags", () => {
   it("has a small file for every country with templates, and no others", () => {
     const dir = path.join(ROOT, "src/assets/flags");
     const files = readdirSync(dir).filter((f) => f.endsWith(".svg")).sort();
-    const countries = new Set(builtIn.map((m) => m.country).filter((c) => c !== "XB" && c !== "XF"));
+    const countries = new Set(builtIn.map((m) => m.country).filter((c) => !PSEUDO_COUNTRIES.includes(c)));
     expect(files).toEqual([...countries].map((c) => `${c.toLowerCase()}.svg`).sort());
     // They are loaded together, so a detailed coat of arms has no place here.
     for (const f of files) expect(statSync(path.join(dir, f)).size, f).toBeLessThan(5000);
@@ -207,10 +262,12 @@ describe("search", () => {
     expect(ids("zzzz")).toEqual([]);
   });
   it("filters by group, accuracy and class", () => {
-    expect(filterTemplates(builtIn, { group: "blank" }).every((m) => m.country === "XB")).toBe(true);
+    expect(filterTemplates(builtIn, { group: "blank" }).every((m) => BLANK_COUNTRIES.includes(m.country))).toBe(true);
     expect(filterTemplates(builtIn, { category: "electric" }).map((m) => m.id)).toContain("cn-new-energy-small");
     expect(filterTemplates(builtIn, { fidelity: "fictional" }).length).toBeGreaterThanOrEqual(3);
     expect(countryName("HK", "en")).toBe("Hong Kong");
+    expect(countryName("XR", "zh")).toBe("取自真实车牌");
+    expect(ids("空白").length).toBe(builtIn.filter((m) => m.continent === "blank").length);
   });
 });
 

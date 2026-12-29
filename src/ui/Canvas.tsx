@@ -1,6 +1,7 @@
 /** The plate on its stage: dimensions, zoom, selection, dragging and resizing. */
 
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type WheelEvent } from "react";
+import { flushSync } from "react-dom";
 import { pickImage } from "../actions";
 import { useT } from "../i18n";
 import { HANDLES, hitsLayer, layerBox, resizeBox, rotatedBounds, type Handle, type Point } from "../model/geometry";
@@ -9,6 +10,7 @@ import { newShapeElement, newTextElement } from "../model/parts";
 import type { Design, Layer } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
+import { useSettings } from "../state/settings";
 import { builtIn } from "../templates/library";
 import { mm } from "./labels";
 import { useRendered } from "./rendered";
@@ -19,6 +21,13 @@ const ZOOM_MAX = 8;
 const DRAG_START = 3;
 /** Distance in pixels at which a dragged layer clicks onto the plate's centre lines. */
 const SNAP = 6;
+
+/** Moves to the text field of the selected layer, and expands its section if need be. */
+function editSelectedText() {
+  // At once: iOS opens the keyboard only for a focus that is part of the tap.
+  if (useSettings.getState().collapsed.includes("layer-content")) flushSync(() => useSettings.getState().setCollapsed("layer-content", false));
+  document.getElementById("layer-text")?.focus();
+}
 
 interface Drag {
   pointerId: number;
@@ -196,7 +205,7 @@ export function Canvas({ design }: { design: Design }) {
               onPointerMove={onPointerMove}
               onPointerUp={(e) => endDrag(e, false)}
               onPointerCancel={(e) => endDrag(e, true)}
-              onDoubleClick={() => document.getElementById("layer-text")?.focus()}
+              onDoubleClick={editSelectedText}
             >
               {/* The markup comes from renderDesign, which escapes or sanitises everything in it. */}
               <div className="plate" data-testid="plate" dangerouslySetInnerHTML={{ __html: svg }} />
