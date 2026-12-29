@@ -1,6 +1,7 @@
 /** What buttons do: the steps that touch storage, files or more than one store. */
 
-import { download, exportDesign } from "./export";
+import { exportDesign } from "./export";
+import { download, shareFile, sharesFiles } from "./export/deliver";
 import { PngTooLargeError } from "./export/png";
 import { t } from "./i18n";
 import { LoadError, loadTwice } from "./load";
@@ -151,14 +152,33 @@ export async function saveAsTemplate(given?: Design) {
   }
 }
 
-/** Without a design: the open one. */
-export async function runExport(given?: Design): Promise<void> {
+/**
+ * Shares the file on a touch device, or downloads it. When making it took so long that the browser
+ * wants another tap before it opens the share sheet, a message offers one.
+ */
+async function deliver(blob: Blob, fileName: string, how: "share" | "download") {
+  const save = () => {
+    download(blob, fileName);
+    toast(t("export.done", { name: shorten(fileName) }));
+  };
+  if (how === "download" || !sharesFiles(blob.type, fileName)) return save();
+  const file = new File([blob], fileName, { type: blob.type });
+  const share = async () => {
+    const result = await shareFile(file);
+    if (result === "late") toast(t("export.ready", { name: shorten(fileName) }), { action: { label: t("action.share"), run: () => void share() }, stay: true });
+    else if (result === "failed") save();
+  };
+  await share();
+}
+
+/** Without a design: the open one. On a touch device the file is shared, unless a download is asked for. */
+export async function runExport(given?: Design, how: "share" | "download" = "share"): Promise<void> {
   const design = given ?? (await wantedDesign());
   if (!design) return;
   try {
     const { blob, fileName } = await exportDesign(design, useUi.getState().exportSettings, renderOptions);
-    download(blob, fileName);
-    toast(t("export.done", { name: shorten(fileName) }));
+    // Not awaited: the export is finished, however long the share sheet stays open.
+    void deliver(blob, fileName, how);
   } catch (error) {
     if (error instanceof PngTooLargeError) {
       const { dpi, best } = error;
@@ -166,7 +186,7 @@ export async function runExport(given?: Design): Promise<void> {
       return;
     }
     if (error instanceof LoadError) {
-      void reportLoadFailure(t("app.loadFailed"), () => void runExport(design));
+      void reportLoadFailure(t("app.loadFailed"), () => void runExport(design, how));
       return;
     }
     console.error(error);
@@ -177,7 +197,9 @@ export async function runExport(given?: Design): Promise<void> {
 export function exportCollection() {
   const { designs, templates } = useLibrary.getState();
   const json = JSON.stringify(makeCollection(designs, templates), null, 1);
-  download(new Blob([json], { type: "application/json" }), collectionFileName());
+  const blob = new Blob([json], { type: "application/json" });
+  if (sharesFiles(blob.type, collectionFileName())) void deliver(blob, collectionFileName(), "share");
+  else download(blob, collectionFileName());
 }
 
 /**

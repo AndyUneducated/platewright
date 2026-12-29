@@ -157,6 +157,8 @@ for (const where of ["Design", "Templates"] as const) {
     });
 
     test("a change on one level resets those below", async ({ page }) => {
+      // Six picks on the page of every template: 17 to 27 s on a loaded machine, against a limit of 30 s.
+      test.slow();
       await start(page);
       await chip(page, "North America").click();
       await pick(page, "Country", "US");

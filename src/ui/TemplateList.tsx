@@ -174,7 +174,7 @@ export function TemplateColumn() {
   const blocks = useMemo(() => inBlocks(list), [list]);
   return (
     <div className="lbody">
-      <input type="search" className="search" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
+      <input type="search" className="search" autoCorrect="off" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
       <PlaceFilter all={all} place={place} countries={countries} subdivisions={subdivisions} />
       <div className="tile-blocks">
         {blocks.map((metas, i) => (
@@ -246,7 +246,7 @@ export function TemplatesView() {
           <span className="count">{t("templates.count", { n: list.length })}</span>
         </header>
         <div className="filters">
-          <input type="search" className="search" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input type="search" className="search" autoCorrect="off" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
           <select aria-label={t("templates.fidelity")} value={fidelity} onChange={(e) => setFidelity(e.target.value)}>
             <option value="all">{t("fidelity.all")}</option>
             {FIDELITIES.map((f) => <option key={f} value={f}>{t(`fidelity.${f}`)}</option>)}

@@ -45,6 +45,7 @@ export const en = {
   "action.done": "Done",
   "action.dismiss": "Dismiss",
   "action.retry": "Try again",
+  "action.share": "Share",
 
   "group.all": "All",
   "group.blank": "Blank",
@@ -243,6 +244,9 @@ export const en = {
   "export.editable": "Keep editable",
   "export.editableHint": "The file opens in any viewer, and Platewright can open it again with every layer.",
   "export.button": "Export {format}",
+  "export.share": "Share or save {format}",
+  "export.download": "Download {format}",
+  "export.ready": "{name} is ready.",
   "export.busy": "Exporting…",
   "export.done": "Exported {name}",
   "export.failed": "Export failed. Try a lower resolution, or check your connection.",

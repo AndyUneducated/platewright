@@ -13,6 +13,7 @@ import { useLibrary } from "../state/library";
 import { useSettings } from "../state/settings";
 import { builtIn } from "../templates/library";
 import { mm } from "./labels";
+import { isPhoneLayout } from "./phone";
 import { useRendered } from "./rendered";
 
 const ZOOM_MIN = 0.5;
@@ -21,6 +22,10 @@ const ZOOM_MAX = 8;
 const DRAG_START = 3;
 /** Distance in pixels at which a dragged layer clicks onto the plate's centre lines. */
 const SNAP = 6;
+/** Below this height in pixels the canvas has no room for the whole caption. */
+const LOW = 420;
+/** Where the caption starts, as in src/styles.css. */
+const CAPTION_TOP = 16;
 
 /** Moves to the text field of the selected layer, and expands its section if need be. */
 function editSelectedText() {
@@ -42,13 +47,16 @@ interface Drag {
   moved: boolean;
 }
 
-function useSize() {
-  const ref = useRef<HTMLDivElement>(null);
+function useSize<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () => setSize({ width: el.clientWidth, height: el.clientHeight });
+    const measure = () => {
+      const { paddingLeft, paddingBottom } = getComputedStyle(el); // room for a notch and the home indicator
+      setSize({ width: el.clientWidth - parseFloat(paddingLeft), height: el.clientHeight - parseFloat(paddingBottom) });
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
@@ -71,7 +79,8 @@ export function addShape(design: Design, shape: "rect" | "ellipse" = "rect") {
 
 export function Canvas({ design }: { design: Design }) {
   const { t, language } = useT();
-  const { ref, size } = useSize();
+  const { ref, size } = useSize<HTMLDivElement>();
+  const caption = useSize<HTMLDivElement>();
   const [zoom, setZoom] = useState(1);
   const [guides, setGuides] = useState({ x: false, y: false });
   const drag = useRef<Drag | null>(null);
@@ -84,8 +93,15 @@ export function Canvas({ design }: { design: Design }) {
   const { svg, loading } = useRendered(design, "canvas-");
   const { width, height } = design.plate;
 
-  const phone = matchMedia("(max-width: 860px)").matches; // re-read whenever the stage is measured
-  const margin = phone ? { x: 26, top: 36, bottom: 16 } : { x: size.width < 480 ? 86 : 104, top: 84, bottom: 84 };
+  // Both are re-read whenever the stage is measured.
+  const phone = isPhoneLayout();
+  const typing = document.documentElement.dataset.keyboard !== undefined;
+  // In a low window the caption is one short line, see .low in src/styles.css.
+  const low = size.height < LOW;
+  const margin = phone
+    ? typing ? { x: 12, top: 8, bottom: 8 } : { x: 26, top: 36, bottom: 16 }
+    // The caption may take several lines; the line with the width stands clear of it.
+    : { x: size.width < 480 ? 86 : 104, top: Math.max(84, CAPTION_TOP + caption.size.height + 42), bottom: 84 };
   const room = { width: Math.max(60, size.width - margin.x * 2), height: Math.max(40, size.height - margin.top - margin.bottom) };
   const fit = Math.min(room.width / width, room.height / height, phone ? Infinity : 860 / width);
   const scale = fit * zoom;
@@ -216,7 +232,7 @@ export function Canvas({ design }: { design: Design }) {
           </div>
         </div>
       </div>
-      <div className="crumb">
+      <div className={low ? "crumb low" : "crumb"} ref={caption.ref}>
         {template ? <span>{t("canvas.copyOf")} </span> : <span>{t("canvas.own")} </span>}
         <b>{template ? template.names[language] : design.name}</b>
         {template ? (

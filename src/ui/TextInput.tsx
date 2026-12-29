@@ -31,6 +31,7 @@ export function LayerTextInput({ layer, onChange, label, testId, id, className, 
       value={layer.inline ? showSymbols(layer.text) : layer.text}
       maxLength={MAX_TEXT}
       spellCheck={false}
+      autoCorrect="off"
       autoComplete="off"
       autoCapitalize={capitals ? "characters" : undefined}
       onChange={(e) => onChange(layer.inline ? e.target.value.replaceAll(SYMBOL_MARK, PLACEHOLDER) : e.target.value)}
@@ -113,6 +114,7 @@ export function FeaturesField({ value, onChange }: { value: string[] | undefined
         id={id}
         value={draft ?? shown}
         spellCheck={false}
+        autoCorrect="off"
         autoComplete="off"
         autoCapitalize="none"
         maxLength={120}

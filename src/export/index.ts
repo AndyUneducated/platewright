@@ -8,6 +8,7 @@ import { exportSvg } from "./svg";
 import { canvasFits, largestDpi, pixelSize, PngTooLargeError, rasterize } from "./png";
 
 export type ExportFormat = "svg" | "png" | "pdf";
+export const MIME: Record<ExportFormat, string> = { svg: "image/svg+xml", png: "image/png", pdf: "application/pdf" };
 export const DPIS = [150, 300, 600] as const;
 
 export interface ExportSettings {
@@ -31,7 +32,7 @@ export async function exportDesign(design: Design, settings: ExportSettings, opt
   switch (settings.format) {
     case "svg": {
       const svg = exportSvg(design, options, settings.editable);
-      return { blob: new Blob([svg], { type: "image/svg+xml" }), fileName: `${name}${settings.editable ? ".plate" : ""}.svg` };
+      return { blob: new Blob([svg], { type: MIME.svg }), fileName: `${name}${settings.editable ? ".plate" : ""}.svg` };
     }
     case "png": {
       const px = pixelSize(width, height, settings.dpi);
@@ -40,23 +41,11 @@ export async function exportDesign(design: Design, settings: ExportSettings, opt
       const svg = renderDesign(design, settings.transparent ? options : { ...options, background: "#FFFFFF" });
       const png = await rasterize(svg, px.width, px.height, settings.dpi, !settings.transparent || isPlateOpaque(design));
       if (!png) throw tooLarge();
-      return { blob: new Blob([png], { type: "image/png" }), fileName: `${name}.png` };
+      return { blob: new Blob([png], { type: MIME.png }), fileName: `${name}.png` };
     }
     case "pdf": {
       const { svgToPdf } = await loadTwice(() => import("./pdf"));
-      return { blob: new Blob([await svgToPdf(renderDesign(design, options), width, height, design.name)], { type: "application/pdf" }), fileName: `${name}.pdf` };
+      return { blob: new Blob([await svgToPdf(renderDesign(design, options), width, height, design.name)], { type: MIME.pdf }), fileName: `${name}.pdf` };
     }
   }
-}
-
-export function download(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = fileName;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  // Safari still reads the URL shortly after the click.
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }

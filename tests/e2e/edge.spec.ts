@@ -3,7 +3,7 @@
 import { open as openFile, rm } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import type { Design, Layer } from "../../src/model/types";
-import { choose, drag, draftText, exported, importFile, isPhone, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
+import { choose, drag, draftText, exported, importFile, isPhone, noShareSheet, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
 
 /** The template that the tests of failed downloads ask for, and its file. */
 const WANTED = "es-standard";
@@ -176,6 +176,7 @@ test.describe("a template that takes its time", () => {
 
   test("the start-up plate does not replace a template chosen before it arrived", async ({ page }) => {
     const release = await hold(page, /\/assets\/cn-passenger-blue-[^/]+\.js/);
+    await noShareSheet(page);
     await page.goto("./#/templates");
     await page.getByRole("searchbox").fill(WANTED);
     await page.getByTestId(`template-${WANTED}`).click();

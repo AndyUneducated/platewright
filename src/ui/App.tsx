@@ -10,6 +10,7 @@ import { Header } from "./Header";
 import { Inspector } from "./Inspector";
 import { deleteSelected, duplicateSelected } from "./LayerPanel";
 import { DialogHost, Toasts } from "./overlays";
+import { useKeyboardRoom } from "./phone";
 import { SavedView } from "./SavedView";
 import { TemplateColumn, TemplatesView } from "./TemplateList";
 
@@ -28,6 +29,8 @@ export function App() {
   useKeyboardRoom();
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // The browser colours its own bars like the header.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--panel").trim());
   }, [theme]);
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
@@ -40,40 +43,6 @@ export function App() {
       <Toasts />
     </div>
   );
-}
-
-/**
- * An on-screen keyboard covers the lower half of a phone. Browsers leave the page as it is and push
- * the plate off the screen, so the app shrinks to the part that can be seen. Where a browser makes
- * the page itself smaller, nothing is covered and nothing is left to do.
- */
-function useKeyboardRoom() {
-  useEffect(() => {
-    const seen = window.visualViewport;
-    if (!seen) return;
-    const { style, dataset } = document.documentElement;
-    const fit = () => {
-      const covered = innerHeight - seen.height;
-      // Zooming in with two fingers makes the visible part smaller too.
-      if (seen.scale < 1.05 && covered > 120 && matchMedia("(max-width: 860px)").matches) {
-        style.setProperty("--app-height", `${seen.height}px`);
-        style.setProperty("--app-top", `${seen.offsetTop}px`);
-        const opened = dataset.keyboard === undefined;
-        dataset.keyboard = "";
-        if (opened) document.activeElement?.scrollIntoView({ block: "nearest" });
-      } else {
-        style.removeProperty("--app-height");
-        style.removeProperty("--app-top");
-        delete dataset.keyboard;
-      }
-    };
-    seen.addEventListener("resize", fit);
-    seen.addEventListener("scroll", fit);
-    return () => {
-      seen.removeEventListener("resize", fit);
-      seen.removeEventListener("scroll", fit);
-    };
-  }, []);
 }
 
 const TABS: { id: PhoneTab; icon: string; label: "nav.templates" | "action.text" | "layer.colors" | "parts.title" | "export.title" }[] = [

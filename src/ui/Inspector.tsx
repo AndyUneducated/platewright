@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { pickImage, runExport, saveAsTemplate, saveCurrent } from "../actions";
-import { DPIS, type ExportFormat } from "../export";
+import { DPIS, MIME, type ExportFormat } from "../export";
+import { sharesFiles } from "../export/deliver";
 import { pixelSize } from "../export/png";
 import { useT } from "../i18n";
 import { addLayer, editText, findLayer, randomSerial, resizePlate, serialParts, updateRole, wrongCheck } from "../model/ops";
@@ -233,9 +234,11 @@ function ExportSection({ design }: { design: Design }) {
   const [busy, setBusy] = useState(false);
   const px = pixelSize(design.plate.width, design.plate.height, s.dpi);
   const alive = useAlive();
-  const run = async () => {
+  const share = sharesFiles(MIME[s.format], `plate.${s.format}`);
+  const format = s.format.toUpperCase();
+  const run = async (how: "share" | "download") => {
     setBusy(true);
-    await runExport();
+    await runExport(undefined, how);
     if (alive.current) setBusy(false);
   };
   return (
@@ -261,9 +264,10 @@ function ExportSection({ design }: { design: Design }) {
           <Toggle label={t("export.transparent")} on={s.transparent} onChange={(transparent) => setExport({ transparent })} />
         </>
       ) : null}
-      <button type="button" className="primary wide" data-testid="export-button" disabled={busy} onClick={() => void run()}>
-        {busy ? t("export.busy") : t("export.button", { format: s.format.toUpperCase() })}
+      <button type="button" className="primary wide" data-testid="export-button" disabled={busy} onClick={() => void run("share")}>
+        {busy ? t("export.busy") : t(share ? "export.share" : "export.button", { format })}
       </button>
+      {share ? <button type="button" className="ghost wide" data-testid="download-button" disabled={busy} onClick={() => void run("download")}>{t("export.download", { format })}</button> : null}
       <button type="button" className="ghost wide only-m" onClick={() => void saveCurrent()}>☆ {t("export.saveCollection")}</button>
       <button type="button" className="ghost wide" onClick={() => void saveAsTemplate()}>{t("export.saveTemplate")}</button>
       <p className="notice">{t("export.notice")}</p>

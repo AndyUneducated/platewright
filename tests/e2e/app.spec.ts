@@ -3,7 +3,7 @@ import { inflateSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import type { Design } from "../../src/model/types";
-import { choose, drag, draftText, exported, isPhone, open, panel, pick, save, serial, store, view } from "./helpers";
+import { choose, drag, draftText, exported, isPhone, noShareSheet, open, panel, pick, save, serial, store, view } from "./helpers";
 
 test("loads, uses a template and edits its text", async ({ page }) => {
   const problems = await open(page);
@@ -159,6 +159,7 @@ test("an exported file opens again as the same design, also on a clean device", 
   expect(original.layers.find((l) => l.role === "serial")).toMatchObject({ text: "ABC1D23" });
 
   const other = await (await browser.newContext({ viewport: page.viewportSize(), locale: "en-US" })).newPage();
+  await noShareSheet(other);
   await other.goto(new URL("#/saved", page.url()).href);
   const [chooser] = await Promise.all([other.waitForEvent("filechooser"), other.getByRole("button", { name: "Import a file" }).click()]);
   await chooser.setFiles({ name: "x.plate.svg", mimeType: "image/svg+xml", buffer: Buffer.from(text) });

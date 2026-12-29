@@ -169,6 +169,7 @@ function Popup<T extends string>({ id, label, value, options, onPick, onClose }:
           value={query}
           autoComplete="off"
           spellCheck={false}
+          autoCorrect="off"
           onChange={(e) => {
             setQuery(e.target.value);
             setActive(0);

@@ -125,6 +125,7 @@ export function NumberField({ label, of, value, onChange, min, max, step = 1, un
         // The number pad of an iPhone has no minus sign.
         inputMode={min < 0 ? "text" : "decimal"}
         autoComplete="off"
+        autoCorrect="off"
         maxLength={20}
         value={draft ?? shown}
         onChange={(e) => type(e.target.value)}
@@ -206,6 +207,7 @@ export function HexInput({ label, value, onChange }: { label: string; value: str
       aria-label={`${label}: ${t("paint.hex")}`}
       value={draft}
       spellCheck={false}
+      autoCorrect="off"
       maxLength={9}
       onChange={(e) => {
         setDraft(e.target.value);

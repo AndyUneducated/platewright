@@ -21,10 +21,15 @@ async function showPanel(page: Page, name: Tab) {
   else if (await page.getByRole("button", { name: "Done", exact: true }).isVisible()) await page.getByRole("button", { name: "Done", exact: true }).click();
 }
 
-export async function open(page: Page) {
+/** Files arrive as downloads, which a test can read; no test can operate a share sheet. For that see phone.spec.ts. */
+export const noShareSheet = (page: Page) =>
+  page.addInitScript(() => Object.defineProperty(Navigator.prototype, "canShare", { value: undefined, configurable: true }));
+
+export async function open(page: Page, { share = false } = {}) {
   const problems: string[] = [];
   page.on("pageerror", (e) => problems.push(e.message));
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+  if (!share) await noShareSheet(page);
   await page.goto("./");
   await expect(page.getByTestId("plate").locator("svg")).toBeVisible();
   await expect(page.getByText("Loading lettering…")).toHaveCount(0);

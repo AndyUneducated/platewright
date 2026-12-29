@@ -142,6 +142,7 @@ The portable, editable format, in the spirit of a PSD but openable anywhere.
 - **PNG**: rendered at a chosen DPI (300 by default; 150 and 600 offered). The file carries a `pHYs` chunk so its physical size is correct in print software. Optional transparent background outside the plate shape.
   Browsers limit the size of a canvas, and iOS Safari draws an empty picture beyond 4096 x 4096 pixels of area instead of failing. Sizes up to that are used as they are, larger ones are tried out on an empty canvas first, and more than 128 megapixels or 16384 pixels on a side is refused. After drawing, a plate that must be opaque is checked for being blank. The message names the highest resolution that works, or points to SVG and PDF.
 - **PDF**: vector, one page exactly the size of the plate.
+- **Sharing** (`src/export/deliver.ts`). On a touch device whose browser can share files, the main button opens the system's share sheet, where a picture can be saved to the photos; "Download" is the second button. Everything else downloads. Browsers allow the sheet only for some seconds after a tap (Safari: more than 3 and less than 7), so a file that took longer is announced with a Share button. Closing the sheet is no error; a sheet that fails gives way to a download.
 - Colours are sRGB. In PDF they are written as plain device RGB without an embedded profile, so a colour-managed viewer may show them slightly differently.
 
 ### Collection backup: `platewright-collection-<date>.json`
@@ -241,14 +242,18 @@ Editor, computer (three columns)
 - Number boxes accept a decimal point or comma. A number out of range is explained while it is typed and becomes the nearest allowed one on leaving the field; anything else gives way to the current value. The corner radius ends at half the shorter side, the arc at a half circle.
 - Next to a text field the editor says, without correcting anything: that the letters are squeezed to less than 0.4 of their width (the tightest template keeps 0.69), that a text without squeezing is longer than the plate, which characters no font can draw, and that the limit of 500 characters is reached.
 - Text fields are labelled by the segment or the layer's `name` ("English / 中文" shows the half in the language of the interface), otherwise by role. Equal labels are numbered.
+- The caption above the plate never touches the line with the width: that line starts below the caption, and in a canvas lower than 420 px the caption is one short line.
 - Between 861 and 1080 px the side columns are narrower, so that the plate keeps a useful size.
 - A dragged layer snaps to the centre lines of the plate; Alt turns that off, Shift keeps the drag straight.
 - Direct manipulation: click to select, drag to move, handles to resize, arrow keys nudge 1 mm (Shift 10 mm, Alt 0.1 mm), Delete removes, Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z, Cmd/Ctrl+D duplicates. Pointer events, so the same code serves touch.
 
 Editor, phone (below 860 px)
 - Plate fixed at the top, one panel at a time below it, a five-item tab bar at the bottom: Templates, Text, Colours, Parts, Export. Touch targets at least 44 px. Selecting a layer on the plate opens its properties in the panel.
-- On a phone on its side (up to 480 px high) the plate stands to the left of the panel.
-- With an on-screen keyboard open the app shrinks to the part of the page that can be seen (`visualViewport`), and the tab bar makes room, so plate and field stay in sight.
+- A phone on its side is recognised by a window up to 500 px high, with a touch screen or up to 860 px wide; recent iPhones are 874 px wide and more. Header and plate stand on the left, tabs and panel on the right. The condition for the phone layout is in `src/styles.css` and in `src/ui/phone.ts`.
+- With an on-screen keyboard open the app shrinks to the part of the page that can be seen (`visualViewport`). Header, tab bar, dimension line and Undo make room, so a small plate stays above the field, and the panel alone scrolls the field into view. Safari scrolls the window as well and then reports an `innerHeight` without the keyboard, so the covered part is measured against `clientHeight` and the window is scrolled back. On its side, Safari's own bars and the keyboard leave 50 to 100 px, and with a row of tabs nothing; there the app keeps at least 64 px.
+- `viewport-fit=cover`, with `env(safe-area-inset-*)` on every edge in every layout (`--safe-top` and so on in `src/styles.css`): no control lies under a notch, a rounded corner or the home indicator.
+- On a touch screen text in fields is at least 16 px, or Safari zooms in and stays there; a double tap does not zoom, and the page does not bounce. The keyboard's autocorrection is off in every field for plate text, numbers and searches.
+- The browser's bars take the colour of the header, from `theme-color` and the background of the page. A manifest and an icon let the site be added to the home screen.
 - The layout may not depend on the width of the system font: in the header the links are shortened before a button leaves the window, and the toolbar wraps. A test repeats the size checks with wide letters.
 - The header keeps the links to Design, Templates and Saved, because Saved has no other entry point on a phone. To make room, the theme button shows only its swatch, and Export and Save live in the Export tab. Undo and Redo sit in the corner of the canvas.
 

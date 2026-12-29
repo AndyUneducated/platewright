@@ -47,6 +47,7 @@ export const zh: Record<keyof typeof en, string> = {
   "action.done": "完成",
   "action.dismiss": "关闭",
   "action.retry": "重试",
+  "action.share": "分享",
 
   "group.all": "全部",
   "group.blank": "空白",
@@ -245,6 +246,9 @@ export const zh: Record<keyof typeof en, string> = {
   "export.editable": "保留可编辑性",
   "export.editableHint": "文件可以用任何看图软件打开，也能在 Platewright 里带着全部图层重新编辑。",
   "export.button": "导出 {format}",
+  "export.share": "分享或存储 {format}",
+  "export.download": "下载 {format}",
+  "export.ready": "{name} 已就绪。",
   "export.busy": "正在导出…",
   "export.done": "已导出 {name}",
   "export.failed": "导出失败。请降低分辨率，或检查网络。",
