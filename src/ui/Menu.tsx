@@ -109,6 +109,9 @@ function Popup<T extends string>({ id, label, value, options, onPick, onClose }:
   }, [options, query]);
   const [active, setActive] = useState(() => Math.max(0, options.findIndex((o) => o.value === value)));
   const list = useRef<HTMLUListElement>(null);
+  // Where the pointer last was. A list that scrolls under a resting pointer reports a move in some browsers,
+  // and that must not take the place away from the keyboard.
+  const pointer = useRef<{ x: number; y: number } | null>(null);
   const filter = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -181,7 +184,11 @@ function Popup<T extends string>({ id, label, value, options, onPick, onClose }:
             aria-selected={o.value === value}
             data-value={o.value}
             className={i === active ? "active" : undefined}
-            onPointerMove={() => i !== active && setActive(i)}
+            onPointerMove={(e) => {
+              const was = pointer.current;
+              pointer.current = { x: e.clientX, y: e.clientY };
+              if (was && (was.x !== e.clientX || was.y !== e.clientY) && i !== active) setActive(i);
+            }}
             onClick={() => onPick(o.value)}
           >
             {o.icon}

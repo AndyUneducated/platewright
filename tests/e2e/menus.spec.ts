@@ -413,3 +413,21 @@ test("templates can be chosen from a narrowed list", async ({ page }) => {
   await expect(serial(page)).toHaveValue("1234 BCD");
   expect((await exported(page)).templateId).toBe("es-standard");
 });
+
+test("the pointer picks an entry only when it really moves", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no pointer that rests over the list on a phone");
+  await open(page);
+  await chip(page, "Europe").click();
+  await menuButton(page, "Country").click();
+  const options = list(page).getByRole("option");
+  const box = (await options.nth(3).boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + box.height / 2);
+  await page.mouse.move(box.x + 24, box.y + box.height / 2);
+  await expect(options.nth(3)).toHaveClass(/active/);
+  // The list scrolls under the resting pointer; the keyboard keeps the place.
+  await page.keyboard.press("End");
+  const last = (await options.count()) - 1;
+  await expect(options.nth(last)).toHaveClass(/active/);
+  await page.keyboard.press("ArrowUp");
+  await expect(options.nth(last - 1)).toHaveClass(/active/);
+});
