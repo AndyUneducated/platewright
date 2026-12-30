@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-diplomatic-square",
+  "names": {
+    "en": "India · Diplomatic, two rows",
+    "zh": "印度 · 外交，双排"
+  },
+  "country": "IN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1989-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "NN CD NNN",
+    "sample": "77 CD 106",
+    "hint": {
+      "en": "Number of the mission + CD + number of the vehicle",
+      "zh": "使团编号 + CD + 车辆号码"
+    },
+    "segments": [
+      {
+        "layer": "mission",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Mission",
+          "zh": "使团"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "CD NNN",
+        "sample": "CD 106",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Overpass stands in for the lettering. Rule 77 allows the mark in two rows, with the number allotted to the vehicle below. 77 is the United States. Drawn after a photographed plate about 170 px wide; its size is assumed. The rules give 410 x 140 mm for these plates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 172,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 172,
+        "fill": "#1D5E93"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.4,
+        "y": 2.4,
+        "width": 335.2,
+        "height": 167.2,
+        "radius": 0.6000000000000001,
+        "stroke": "#B9C7CC",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "mission",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 116,
+        "y": 16,
+        "width": 112,
+        "size": 64,
+        "text": "77",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E4E8E6",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 94,
+        "width": 308,
+        "size": 62,
+        "text": "CD 106",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E4E8E6",
+        "letterSpacing": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 18.0,
+        "y": 130.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 312.0,
+        "y": 130.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

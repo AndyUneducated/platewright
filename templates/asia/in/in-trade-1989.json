@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-trade-1989",
+  "names": {
+    "en": "India · Trade certificate (1989)",
+    "zh": "印度 · 经销商试车牌（1989 年）"
+  },
+  "country": "IN",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1989-2022",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "UP NN TC NNN/N",
+    "sample": "UP 16 TC 020/1",
+    "hint": {
+      "en": "State + office number + TC + holder number / vehicle number",
+      "zh": "邦代码 + 交通局编号 + TC + 持证人编号 / 车辆编号"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "UP NN TC",
+        "sample": "UP 16 TC",
+        "label": {
+          "en": "Office",
+          "zh": "交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN/N",
+        "sample": "020/1",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://commons.wikimedia.org/wiki/File:Trade_Registration_number_plate_of_Uttar_Pradesh,_India.jpg",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Overpass stands in for the lettering. Rule 35 of the Central Motor Vehicles Rules left the end of the mark to the states; this is the form of Noida in Uttar Pradesh. Compared with a photograph about 460 px wide; the size is assumed to be that of the ordinary plate.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 122,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 122,
+        "fill": "#EC2B28"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 497.0,
+        "height": 119.0,
+        "radius": 0.5,
+        "stroke": "#2A1A1A",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 36,
+        "width": 260,
+        "size": 52,
+        "text": "UP 16 TC",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "scaleX": 0.72,
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 314,
+        "y": 36,
+        "width": 150,
+        "size": 52,
+        "text": "020/1",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "scaleX": 0.72
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 22.5,
+        "y": 58.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 470.5,
+        "y": 56.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

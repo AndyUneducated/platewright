@@ -1,0 +1,158 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-py-1947-dealer",
+  "names": {
+    "en": "Puducherry, dealer, 1947 series",
+    "zh": "本地治里，经销商，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-PY",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "PYL NNN-D",
+    "sample": "PYS 727-D",
+    "hint": {
+      "en": "PY + letter + number + D",
+      "zh": "PY + 字母 + 号码 + D"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "PYL",
+        "sample": "PYS",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-D",
+        "sample": "727-D",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the heavy lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 195,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 195,
+        "fill": "#A3201F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 9,
+        "y": 9,
+        "width": 482,
+        "height": 177,
+        "radius": 0,
+        "stroke": "#EBDAD5",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 42,
+        "width": 180,
+        "size": 106,
+        "text": "PYS",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6EFEB",
+        "scaleX": 0.66
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 42,
+        "width": 276,
+        "size": 106,
+        "text": "727-D",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6EFEB",
+        "scaleX": 0.66,
+        "letterSpacing": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.0,
+        "y": 12.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 480.0,
+        "y": 12.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.0,
+        "y": 175.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 480.0,
+        "y": 175.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

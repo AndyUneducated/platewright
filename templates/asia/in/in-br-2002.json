@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-br-2002",
+  "names": {
+    "en": "Bihar, private (2002)",
+    "zh": "比哈尔邦，私家车（2002 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-BR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2002-2019",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "BR-NNLL NNNN",
+    "sample": "BR-01AQ 8861",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "BR-NNLL",
+        "sample": "BR-01AQ",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8861",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:India_Targa_Bihar.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India"
+  ],
+  "notes": "Overpass, widened, stands in for the very wide numerals and Barlow Condensed for the code. Compared with a large photograph; the width is assumed. Since July 2002 private vehicles have carried black on white; before the national high security plate they were made by any signwriter.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 162,
+      "cornerRadius": 22
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 162,
+        "fill": "#F6F8F8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 488,
+        "height": 150,
+        "radius": 16,
+        "stroke": "#151515",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 18,
+        "width": 156,
+        "size": 42,
+        "text": "BR-01AQ",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 70,
+        "width": 464,
+        "size": 74,
+        "text": "8861",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "scaleX": 1.9,
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 157.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 323.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

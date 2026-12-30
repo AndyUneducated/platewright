@@ -1,0 +1,231 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-dl-taxi",
+  "names": {
+    "en": "Delhi, taxi",
+    "zh": "德里，出租车"
+  },
+  "country": "IN",
+  "subdivision": "IN-DL",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "D\\L NT L NNNN",
+    "sample": "DL 1T A 1234",
+    "hint": {
+      "en": "DL + office number and class letter + series letters + 4 digits",
+      "zh": "DL + 交通局编号与车型字母 + 系列字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "D\\L",
+        "sample": "DL",
+        "label": {
+          "en": "State",
+          "zh": "邦"
+        }
+      },
+      {
+        "layer": "rto",
+        "pattern": "NT",
+        "sample": "1T",
+        "label": {
+          "en": "RTO number",
+          "zh": "交通局编号"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Barlow Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules give 500 x 120 mm, characters 65 mm tall with 10 mm strokes and gaps, an embossed border, corners rounded to about 10 mm, a 20 mm chakra hologram at the top left, IND at a quarter of the character height and a laser number at the bottom left; exact positions are measured from photographs of the national format. Transport vehicles carry black on yellow (rule 50(2)(d)); the shade is approximate. Delhi puts a letter for the class of vehicle after the office number: T is the letter of city taxis. No picture of this series was opened: the national format is drawn with the documented code. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#F6C917"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 22,
+        "y": 14,
+        "width": 20,
+        "height": 20,
+        "asset": "in-chakra",
+        "colors": {
+          "line": "#2F5FA8"
+        }
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 48,
+        "width": 48,
+        "size": 16,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 1
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 98,
+        "width": 52,
+        "size": 5,
+        "text": "AA 000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 27.5,
+        "width": 84,
+        "size": 65,
+        "text": "DL",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "rto",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 27.5,
+        "width": 74,
+        "size": 65,
+        "text": "1T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 27.5,
+        "width": 52,
+        "size": 65,
+        "text": "A",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 322,
+        "y": 27.5,
+        "width": 158,
+        "size": 65,
+        "text": "1234",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 156.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 358.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

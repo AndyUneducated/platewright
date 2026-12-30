@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-1989-temporary",
+  "names": {
+    "en": "Maharashtra, temporary, 1989 series",
+    "zh": "马哈拉施特拉邦，临时，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "1989-2021",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "M\\H NN TRKNNN",
+    "sample": "MH 15 TRK771",
+    "hint": {
+      "en": "MH + office number + TR + letter + number",
+      "zh": "MH + 交通局编号 + TR + 字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "M\\H NN",
+        "sample": "MH 15",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "TRKNNN",
+        "sample": "TRK771",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. TR marks a temporary registration. Notification G.S.R. 240(E) of 31 March 2021 replaced the marks of the states by one national format. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 196,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 196,
+        "fill": "#F3AE1C"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 28,
+        "width": 238,
+        "size": 60,
+        "text": "MH 15",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DB3A2C",
+        "letterSpacing": 9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 108,
+        "width": 272,
+        "size": 60,
+        "text": "TRK771",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DB3A2C",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

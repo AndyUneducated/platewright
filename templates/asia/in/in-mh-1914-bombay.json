@@ -1,0 +1,99 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-1914-bombay",
+  "names": {
+    "en": "Bombay, 1914 to 1939",
+    "zh": "孟买，1914 至 1939 年"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1914-1939",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "L.NNNN",
+    "sample": "W.1567",
+    "hint": {
+      "en": "1 letter + number",
+      "zh": "1 位字母 + 号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the heavy cast lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. There was no national format before the Motor Vehicles Act of 1939; provinces and cities chose their own letters.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 144,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 144,
+        "fill": "#1C1F2A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 491.0,
+        "height": 135.0,
+        "radius": 0,
+        "stroke": "#E6E6E6",
+        "strokeWidth": 9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 20,
+        "width": 460,
+        "size": 104,
+        "text": "W.1567",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1F1F1",
+        "letterSpacing": 0
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 124.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 384.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

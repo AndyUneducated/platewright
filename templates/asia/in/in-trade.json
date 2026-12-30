@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-trade",
+  "names": {
+    "en": "India · Trade certificate",
+    "zh": "印度 · 经销商试车牌"
+  },
+  "country": "IN",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2022-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "T\\N NN L NNNN TC/NNNN",
+    "sample": "TN 19 C 0002 TC/0071",
+    "hint": {
+      "en": "State + office number + class letter A to J + 4-digit holder number + TC + number of up to 4 digits",
+      "zh": "邦代码 + 交通局编号 + 车型字母 A 至 J + 4 位持证人编号 + TC + 最多 4 位号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "T\\N NN L NNNN",
+        "sample": "TN 19 C 0002",
+        "label": {
+          "en": "Holder",
+          "zh": "持有人"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "TC/NNNN",
+        "sample": "TC/0071",
+        "label": {
+          "en": "Vehicle",
+          "zh": "车辆"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://commons.wikimedia.org/wiki/File:Trade_registration_number_test_vehicle_India.jpg",
+    "https://cgtransport.gov.in/GadgetPDF_File/14072020_mark-compressed14-07-2020.pdf"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. White on red for vehicles in the possession of dealers, by notification S.O. 2339(E) of 14 July 2020; the format of notification G.S.R. 703(E) of 14 September 2022 is taken from Wikipedia. Drawn after a small photograph of a test car from Chengalpattu; 500 x 110 mm is assumed. The third part, C, stands for light motor vehicles. Random may give letters beyond A to J.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#C9343B"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 36,
+        "width": 240,
+        "size": 42,
+        "text": "TN 19 C 0002",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F0EE",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 286,
+        "y": 36,
+        "width": 180,
+        "size": 42,
+        "text": "TC/0071",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F0EE",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.0,
+        "y": 50.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 480.0,
+        "y": 50.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

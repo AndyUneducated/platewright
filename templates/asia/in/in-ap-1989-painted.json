@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-ap-1989-painted",
+  "names": {
+    "en": "Andhra Pradesh, hand-painted (1989)",
+    "zh": "安得拉邦，手绘（1989 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-AP",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1989-2019",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "APNNLL NNNN",
+    "sample": "AP31CG 5321",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "APNNLL",
+        "sample": "AP31CG",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5321",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:A_Licensed_Number_Plate_in_Andhra_Pradesh.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India"
+  ],
+  "notes": "Kaushan Script stands in for the brush lettering. Drawn after a black and white photograph of a registration painted by hand on the mudguard of a two-wheeler; hand painting ended for new vehicles when the high security plate became compulsory in April 2019. The rectangle stands for the painted surface, whose size is assumed; 31 is Visakhapatnam.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 130,
+        "fill": "#EFEFEC"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 26,
+        "width": 132,
+        "size": 30,
+        "text": "AP31CG",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 68,
+        "width": 140,
+        "size": 38,
+        "text": "5321",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101010",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-1960",
+  "names": {
+    "en": "Maharashtra, 1960 series",
+    "zh": "马哈拉施特拉邦，1960 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1960-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "MTL NNNN",
+    "sample": "MTB 8111",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "MTL",
+        "sample": "MTB",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8111",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Rye stands in for the ornamental cast lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 224,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 224,
+        "fill": "#1B1516"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 293.0,
+        "height": 217.0,
+        "radius": 0,
+        "stroke": "#A8A29F",
+        "strokeWidth": 7
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 28,
+        "width": 200,
+        "size": 68,
+        "text": "MTB",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8D2CE",
+        "letterSpacing": 8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 128,
+        "width": 200,
+        "size": 68,
+        "text": "8111",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8D2CE",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

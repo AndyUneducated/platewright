@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-up-2002-motorcycle",
+  "names": {
+    "en": "Uttar Pradesh, two-wheeler, rear (2002)",
+    "zh": "北方邦，两轮车后牌（2002 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-UP",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2002-2019",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "UPNN LL  NNNN",
+    "sample": "UP32 NB  4411",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "UPNN",
+        "sample": "UP32",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL  NNNN",
+        "sample": "NB  4411",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Overpass stands in for the lettering. Rule 50 gives 200 x 100 mm; face and layout follow one photographed pressed plastic plate. Since July 2002 private vehicles have carried black on white; before the national high security plate they were made by any signwriter.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 100,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 100,
+        "fill": "#E4E3DE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 192,
+        "height": 92,
+        "radius": 5,
+        "stroke": "#BDBCB6",
+        "strokeWidth": 2
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 14,
+        "width": 88,
+        "size": 32,
+        "text": "UP32",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "letterSpacing": 0,
+        "scaleX": 0.88
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 54,
+        "width": 154,
+        "size": 32,
+        "text": "NB  4411",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "scaleX": 0.8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 12.5,
+        "y": 14.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 177.5,
+        "y": 14.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

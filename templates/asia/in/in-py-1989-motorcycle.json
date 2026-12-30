@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-py-1989-motorcycle",
+  "names": {
+    "en": "Puducherry, 1989 series, two-wheeler",
+    "zh": "本地治里，1989 年系列，两轮车"
+  },
+  "country": "IN",
+  "subdivision": "IN-PY",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "PY-NN L-NNN",
+    "sample": "PY-01 E-352",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "PY-NN",
+        "sample": "PY-01",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L-NNN",
+        "sample": "E-352",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1 July 1989 the two-letter state codes applied; private vehicles kept white on black until 2002.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 158,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 158,
+        "fill": "#111112"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 236,
+        "height": 154,
+        "radius": 8,
+        "stroke": "#6E6E70",
+        "strokeWidth": 2
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 24,
+        "width": 156,
+        "size": 46,
+        "text": "PY-01",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 92,
+        "width": 196,
+        "size": 46,
+        "text": "E-352",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

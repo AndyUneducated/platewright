@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-dl-1947",
+  "names": {
+    "en": "Delhi, 1947 series",
+    "zh": "德里，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-DL",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "DLL NNNN",
+    "sample": "DLV 9358",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "DLL",
+        "sample": "DLV",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "9358",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 174,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 174,
+        "fill": "#15161A"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 40,
+        "width": 138,
+        "size": 96,
+        "text": "DLV",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 34,
+        "width": 228,
+        "size": 98,
+        "text": "9358",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 14.0,
+        "y": 78.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 438.0,
+        "y": 78.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-diplomatic-organisation",
+  "names": {
+    "en": "India · International organisation",
+    "zh": "印度 · 国际组织"
+  },
+  "country": "IN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "current in 2026",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "NN IOD NN",
+    "sample": "12 IOD 34",
+    "hint": {
+      "en": "Number of the mission + IOD + number of the vehicle",
+      "zh": "使团编号 + IOD + 车辆号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://cgtransport.gov.in/GadgetPDF_File/14072020_mark-compressed14-07-2020.pdf"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. IOD stands for the diplomats of international organisations outside the United Nations. The year in which it was introduced is not documented in the sources. Rule 77 of the Central Motor Vehicles Rules gives 410 x 140 mm, letters at least 60 mm and numerals at least 90 mm tall with 20 mm strokes; in practice makers use one height and other proportions, as photographs show. No picture was opened: size and wording follow the rules, and layout is that of the diplomatic plate.",
+  "design": {
+    "plate": {
+      "width": 410,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 410,
+        "height": 140,
+        "fill": "#2C7FD0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 403.2,
+        "height": 133.2,
+        "radius": 5.6,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 34,
+        "width": 362,
+        "size": 74,
+        "text": "12 IOD 34",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6,
+        "wordSpacing": 8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 104.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 298.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

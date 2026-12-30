@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-dealer-1930s",
+  "names": {
+    "en": "India · Dealer (1930s)",
+    "zh": "印度 · 经销商（1930 年代）"
+  },
+  "country": "IN",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1930s-1940s",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "DC NNN",
+    "sample": "DC 345",
+    "hint": {
+      "en": "DC + number",
+      "zh": "DC + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "DC",
+        "sample": "DC",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the lettering. The collector page calls it a dealer plate of the 1930s and 1940s without naming the province. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 264,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 264,
+        "fill": "#EDEBE8"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 22,
+        "width": 104,
+        "size": 50,
+        "text": "DC",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B2322E",
+        "letterSpacing": 10
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 112,
+        "width": 288,
+        "size": 112,
+        "text": "345",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B2322E",
+        "letterSpacing": 8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 18.0,
+        "y": 24.0,
+        "width": 28,
+        "height": 28,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 286.0,
+        "y": 24.0,
+        "width": 28,
+        "height": 28,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-od-2002-orissa",
+  "names": {
+    "en": "Odisha, private, as Orissa (2002)",
+    "zh": "奥里萨邦，私家车，旧码 OR（2002 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-OD",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2002-2012",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "OR-NNL-NNNN",
+    "sample": "OR-15K-0331",
+    "hint": {
+      "en": "OR + office number + series letters + number",
+      "zh": "OR + 交通局编号 + 系列字母 + 号码"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:India_targa_Orissa_pre-2012.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India"
+  ],
+  "notes": "Overpass stands in for the lettering. OR was the code of Orissa until OD replaced it in September 2012, after the state had been renamed Odisha. Compared with a large photograph, whose lines over and under IND are kept; the small map of India below them is left out. The width is assumed. Since July 2002 private vehicles have carried black on white; before the national high security plate they were made by any signwriter.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 132,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 132,
+        "fill": "#F6F7FA"
+      },
+      {
+        "id": "saffron",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 18,
+        "y": 34,
+        "width": 54,
+        "height": 6,
+        "fill": "#E8642A"
+      },
+      {
+        "id": "green",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 18,
+        "y": 54,
+        "width": 54,
+        "height": 6,
+        "fill": "#2E8B63"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 484,
+        "height": 116,
+        "radius": 0,
+        "stroke": "#5A4A34",
+        "strokeWidth": 2
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 42,
+        "width": 54,
+        "size": 10,
+        "text": "IND",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2F8C",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 42,
+        "width": 392,
+        "size": 56,
+        "text": "OR-15K-0331",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16181E",
+        "scaleX": 0.78
+      }
+    ]
+  }
+}

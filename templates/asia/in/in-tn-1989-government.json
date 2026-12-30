@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-tn-1989-government",
+  "names": {
+    "en": "Tamil Nadu, government, 1989 series",
+    "zh": "泰米尔纳德邦，政府公务车，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-TN",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "T\\N-NN G -NNNN",
+    "sample": "TN-59 G -0051",
+    "hint": {
+      "en": "TN + office number + G + number",
+      "zh": "TN + 交通局编号 + G + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "T\\N-NN",
+        "sample": "TN-59",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "G",
+        "sample": "G",
+        "label": {
+          "en": "Government",
+          "zh": "政府"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "-NNNN",
+        "sample": "-0051",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Source Serif Italic stands in for the slanted lettering. The yellow G marks a government vehicle, for which Tamil Nadu keeps that letter; 59 is Madurai North. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1 July 1989 the two-letter state codes applied; private vehicles kept white on black until 2002.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 214,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 214,
+        "fill": "#19191B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 208,
+        "radius": 5,
+        "stroke": "#D6D6D4",
+        "strokeWidth": 2
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 36,
+        "width": 218,
+        "size": 48,
+        "text": "TN-59",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DCDCDA",
+        "letterSpacing": 9
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 134,
+        "width": 50,
+        "size": 48,
+        "text": "G",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0A72C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 134,
+        "width": 214,
+        "size": 48,
+        "text": "-0051",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DCDCDA",
+        "letterSpacing": 12
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-an-1947",
+  "names": {
+    "en": "Andaman and Nicobar Islands, 1947 series",
+    "zh": "安达曼和尼科巴群岛，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-AN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "A\\N NNNN",
+    "sample": "AN 3652",
+    "hint": {
+      "en": "AN + number",
+      "zh": "AN + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "A\\N",
+        "sample": "AN",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3652",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the lettering. The islands never took a third letter. The cut corners of the photographed plate are drawn round. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 188,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 188,
+        "fill": "#15161A"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 24,
+        "width": 108,
+        "size": 42,
+        "text": "AN",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DDF0F4",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 92,
+        "width": 312,
+        "size": 72,
+        "text": "3652",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DDF0F4",
+        "letterSpacing": 14
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 25.5,
+        "y": 79.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 301.5,
+        "y": 77.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

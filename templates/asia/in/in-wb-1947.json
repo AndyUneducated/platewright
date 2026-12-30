@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-wb-1947",
+  "names": {
+    "en": "West Bengal, 1947 series",
+    "zh": "西孟加拉邦，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-WB",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\WBL NNNN",
+    "sample": "WBD 6714",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\WBL",
+        "sample": "WBD",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "6714",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://blog.europlate.org.uk/2012/12/30/indian-plates-using-hindi/",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the lettering. Drawn after a black and white photograph of the rear of a van; the proportions of the plate are assumed, because there it was painted on a larger panel. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 130,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 130,
+        "fill": "#15161A"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 46,
+        "width": 170,
+        "size": 52,
+        "text": "WBD",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 34,
+        "width": 270,
+        "size": 66,
+        "text": "6714",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

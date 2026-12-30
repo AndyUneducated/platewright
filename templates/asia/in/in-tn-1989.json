@@ -1,0 +1,139 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-tn-1989",
+  "names": {
+    "en": "Tamil Nadu, 1989 series",
+    "zh": "泰米尔纳德邦，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-TN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "T\\N NL NNNN",
+    "sample": "TN 3V 5791",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "T\\N NL",
+        "sample": "TN 3V",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5791",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Saira Semi Condensed stands in for the block lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1 July 1989 the two-letter state codes applied; private vehicles kept white on black until 2002.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 188,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 188,
+        "fill": "#17171A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 496,
+        "height": 184,
+        "radius": 5,
+        "stroke": "#8E8E90",
+        "strokeWidth": 2
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 76,
+        "width": 240,
+        "size": 84,
+        "text": "TN 3V",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 1,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 76,
+        "width": 228,
+        "size": 84,
+        "text": "5791",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 2,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 102.5,
+        "y": 27.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 385.5,
+        "y": 23.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

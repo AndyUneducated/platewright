@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-an-1989",
+  "names": {
+    "en": "Andaman and Nicobar Islands, 1989 series",
+    "zh": "安达曼和尼科巴群岛，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-AN",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "A\\N NN L NNNN",
+    "sample": "AN 01 D 0751",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "A\\N NN",
+        "sample": "AN 01",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNNN",
+        "sample": "D 0751",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1 July 1989 the two-letter state codes applied; private vehicles kept white on black until 2002.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 204,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 204,
+        "fill": "#1A161C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 295.0,
+        "height": 199.0,
+        "radius": 7.5,
+        "stroke": "#B9B4BB",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 30,
+        "width": 212,
+        "size": 54,
+        "text": "AN 01",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9D3DB",
+        "letterSpacing": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 118,
+        "width": 256,
+        "size": 56,
+        "text": "D 0751",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9D3DB",
+        "letterSpacing": 7
+      }
+    ]
+  }
+}

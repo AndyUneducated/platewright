@@ -1,0 +1,95 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-rj-2002-taxi",
+  "names": {
+    "en": "Rajasthan, tourist taxi (2002)",
+    "zh": "拉贾斯坦邦，旅游出租车（2002 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-RJ",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2002-2019",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "RJNN  TL  NNNN",
+    "sample": "RJ27  TA  1331",
+    "hint": {
+      "en": "RJ + office number + T series + number",
+      "zh": "RJ + 交通局编号 + T 字头系列 + 号码"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:INDIA_c.2005_-TAXI_LICENSE_PLATE_-_Flickr_-_woody1778a.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Compared with a large photograph of a plate of about 2005; 27 is Udaipur, and in Rajasthan T marks taxis. ALL INDIA PERMIT names the tourist permit. The width is assumed; the other measures follow the photograph. Since February 2002 commercial vehicles have carried black on yellow; before the national high security plate they were made by any signwriter.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#DDAA2A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 9,
+        "y": 9,
+        "width": 482,
+        "height": 102,
+        "radius": 0,
+        "stroke": "#151515",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "permit",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 17,
+        "width": 226,
+        "size": 15,
+        "text": "ALL INDIA PERMIT",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C5372B",
+        "letterSpacing": 1,
+        "skew": -8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 48,
+        "width": 456,
+        "size": 58,
+        "text": "RJ27  TA  1331",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-military-square",
+  "names": {
+    "en": "India · Armed forces, two rows",
+    "zh": "印度 · 军用，双排"
+  },
+  "country": "IN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1989-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "NN L NNNNN L",
+    "sample": "86 B 40511 W",
+    "hint": {
+      "en": "Arrow, year, class letter + number + check letter",
+      "zh": "箭头、年份、车型字母 + 号码 + 校验字母"
+    },
+    "segments": [
+      {
+        "layer": "year",
+        "pattern": "NN L",
+        "sample": "86 B",
+        "label": {
+          "en": "Year and class",
+          "zh": "年份与车型"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN L",
+        "sample": "40511 W",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Rule 74 describes the mark as figures and a letter, a broad arrow, up to six figures and a letter; in practice the arrow stands first. The check letter is not computed. Drawn after a photographed plate of 1986 about 170 px wide; the width is assumed. The arrow is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 220,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 220,
+        "fill": "#1D2A2A"
+      },
+      {
+        "id": "arrow",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "in-broad-arrow",
+        "visible": true,
+        "x": 66,
+        "y": 18,
+        "width": 42,
+        "height": 88,
+        "colors": {
+          "fill": "#F2F2EE"
+        }
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 158,
+        "y": 28,
+        "width": 140,
+        "size": 46,
+        "text": "86 B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 6,
+        "wordSpacing": 10
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 130,
+        "width": 318,
+        "size": 66,
+        "text": "40511 W",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 46.0,
+        "y": 100.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 288.0,
+        "y": 100.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

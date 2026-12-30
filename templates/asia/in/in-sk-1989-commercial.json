@@ -1,0 +1,199 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-sk-1989-commercial",
+  "names": {
+    "en": "Sikkim, commercial, 1989 series",
+    "zh": "锡金邦，营运车辆，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-SK",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "S\\K·NN NNNN",
+    "sample": "SK·02 8281",
+    "hint": {
+      "en": "SK + office number + number",
+      "zh": "SK + 交通局编号 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "S\\K·NN",
+        "sample": "SK·02",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8281",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1989 until 2002 commercial vehicles carried black on white.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 142,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 142,
+        "fill": "#F0F2F3"
+      },
+      {
+        "id": "edge-top",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 3,
+        "width": 500,
+        "height": 2.4,
+        "fill": "#141414"
+      },
+      {
+        "id": "edge-bottom",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 136,
+        "width": 500,
+        "height": 2.4,
+        "fill": "#141414"
+      },
+      {
+        "id": "edge-left",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 0,
+        "width": 3,
+        "height": 142,
+        "fill": "#141414"
+      },
+      {
+        "id": "edge-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 489,
+        "y": 0,
+        "width": 3,
+        "height": 142,
+        "fill": "#141414"
+      },
+      {
+        "id": "dash-1",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 262,
+        "y": 80,
+        "width": 34,
+        "height": 4,
+        "fill": "#141414"
+      },
+      {
+        "id": "dash-2",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 256,
+        "y": 88,
+        "width": 46,
+        "height": 4,
+        "fill": "#141414"
+      },
+      {
+        "id": "dash-3",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 262,
+        "y": 96,
+        "width": 34,
+        "height": 4,
+        "fill": "#141414"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 58,
+        "width": 212,
+        "size": 62,
+        "text": "SK·02",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 316,
+        "y": 58,
+        "width": 168,
+        "size": 62,
+        "text": "8281",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 143.0,
+        "y": 19.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 347.0,
+        "y": 17.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

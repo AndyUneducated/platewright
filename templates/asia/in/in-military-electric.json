@@ -1,0 +1,84 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-military-electric",
+  "names": {
+    "en": "India · Armed forces, electric",
+    "zh": "印度 · 军用电动车"
+  },
+  "country": "IN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2022-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "￼NNL NNNNNN L",
+    "sample": "￼22B 123451 A",
+    "hint": {
+      "en": "Arrow, year, class letter + 6 digits + check letter",
+      "zh": "箭头、年份、车型字母 + 6 位数字 + 校验字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://rushlane.com/tata-nexon-electric-joins-indian-air-force-fleet-official-12453305.html"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. White on green for the electric cars that the Air Force took over in November 2022. The opened photographs show the green plates only at a distance, so the lettering is not legible: the form is that of the black plates, and the size that of the ordinary plate is assumed. The arrow is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#1FA08A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 5.8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 30,
+        "width": 460,
+        "size": 60,
+        "text": "￼22B 123451 A",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2,
+        "inline": {
+          "asset": "in-broad-arrow",
+          "width": 22,
+          "height": 52,
+          "colors": {
+            "fill": "#FFFFFF"
+          }
+        }
+      }
+    ]
+  }
+}

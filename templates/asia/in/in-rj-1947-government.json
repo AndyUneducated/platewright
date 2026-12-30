@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-rj-1947-government",
+  "names": {
+    "en": "Rajasthan, government, 1947 series",
+    "zh": "拉贾斯坦邦，政府公务车，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-RJ",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\RJL NNNN/L",
+    "sample": "RJL 5130/B",
+    "hint": {
+      "en": "RJ + letter, number, stroke and letter",
+      "zh": "RJ + 字母，号码，斜线与字母"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\RJL",
+        "sample": "RJL",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN/L",
+        "sample": "5130/B",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. The collector page files the plate under government; what the letter after the stroke meant is not stated. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 242,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 242,
+        "fill": "#1D2F63"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 38,
+        "width": 210,
+        "size": 62,
+        "text": "RJL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 28
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 122,
+        "width": 292,
+        "size": 88,
+        "text": "5130/B",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

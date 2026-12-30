@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-1989-trade",
+  "names": {
+    "en": "Maharashtra, trade certificate (1989)",
+    "zh": "马哈拉施特拉邦，经销商试车牌（1989 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1989-2022",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "M\\H NN TCL NNN L",
+    "sample": "MH 14 TCF 200 F",
+    "hint": {
+      "en": "MH + office number + TC and letter + number + letter",
+      "zh": "MH + 交通局编号 + TC 与字母 + 号码 + 字母"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "M\\H NN",
+        "sample": "MH 14",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "TCL NNN L",
+        "sample": "TCF 200 F",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.spinny.com/blog/red-number-plate-in-india-how-to-apply-fees-eligibility/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India"
+  ],
+  "notes": "Overpass stands in for the lettering. Drawn after a photograph of a car taken at an angle; the size is assumed to be that of the ordinary plate. 14 is Pimpri-Chinchwad. The final letter varies and its meaning is not documented in the sources.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#D9262A"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 38,
+        "width": 136,
+        "size": 46,
+        "text": "MH 14",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F8F4F2",
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 186,
+        "y": 38,
+        "width": 286,
+        "size": 46,
+        "text": "TCF 200 F",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F8F4F2",
+        "scaleX": 0.8,
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

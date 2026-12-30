@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-1960-temporary",
+  "names": {
+    "en": "Maharashtra, temporary, 1960 series",
+    "zh": "马哈拉施特拉邦，临时，1960 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "1960-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "TEMP NN M\\HL",
+    "sample": "TEMP 60 MHP",
+    "hint": {
+      "en": "TEMP + number + 3 letters",
+      "zh": "TEMP + 号码 + 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "temp",
+        "pattern": "TEMP",
+        "sample": "TEMP",
+        "label": {
+          "en": "Temporary",
+          "zh": "临时"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "NN",
+        "sample": "60",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "M\\HL",
+        "sample": "MHP",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Alfa Slab One stands in for the stencilled lettering. The gaps of the stencil are left out. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 152,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 152,
+        "fill": "#C9B02E"
+      },
+      {
+        "id": "temp",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 24,
+        "width": 118,
+        "size": 34,
+        "text": "TEMP",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B23A2A",
+        "scaleX": 0.8,
+        "letterSpacing": 3
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 14,
+        "width": 84,
+        "size": 50,
+        "text": "60",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B23A2A",
+        "letterSpacing": 8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 78,
+        "width": 210,
+        "size": 58,
+        "text": "MHP",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B23A2A",
+        "letterSpacing": 6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 15.5,
+        "y": 73.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 275.5,
+        "y": 73.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

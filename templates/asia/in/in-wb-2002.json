@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-wb-2002",
+  "names": {
+    "en": "West Bengal, private (2002)",
+    "zh": "西孟加拉邦，私家车（2002 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-WB",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2002-2019",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\WB-NNL NNNN",
+    "sample": "WB-02S 8591",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "\\WB-NNL",
+        "sample": "WB-02S",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8591",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:India_Targa_West_Bengal.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Compared with a large photograph; the coloured corner stripes and the red line before the number are the signwriter's decoration. The width is assumed. Since July 2002 private vehicles have carried black on white; before the national high security plate they were made by any signwriter.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 124,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 124,
+        "fill": "#F2F2F4"
+      },
+      {
+        "id": "corners",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 124,
+        "viewBox": [
+          0,
+          0,
+          500,
+          124
+        ],
+        "markup": "<g fill=\"none\" stroke-width=\"3\"><path d=\"M8 30L34 7\" stroke=\"#141414\"/><path d=\"M8 24L27 7\" stroke=\"#3E77B8\"/><path d=\"M466 117L492 94\" stroke=\"#141414\"/><path d=\"M473 117L492 100\" stroke=\"#3E77B8\"/><path d=\"M275 8V56L282 64V116\" stroke=\"#C03A34\" stroke-width=\"2\"/></g>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 488,
+        "height": 112,
+        "radius": 0,
+        "stroke": "#151515",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 40,
+        "width": 240,
+        "size": 52,
+        "text": "WB-02S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 292,
+        "y": 40,
+        "width": 184,
+        "size": 52,
+        "text": "8591",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151515",
+        "letterSpacing": 6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 168.0,
+        "y": 14.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 326.0,
+        "y": 14.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

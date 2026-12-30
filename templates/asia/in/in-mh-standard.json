@@ -1,0 +1,257 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-standard",
+  "names": {
+    "en": "Maharashtra, private",
+    "zh": "马哈拉施特拉邦，私家车"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "series": {
+    "family": {
+      "id": "in-states",
+      "order": 1,
+      "names": {
+        "en": "States and union territories",
+        "zh": "各邦与中央直辖区"
+      }
+    },
+    "id": "in-states-private",
+    "order": 1,
+    "names": {
+      "en": "Private",
+      "zh": "私家车"
+    },
+    "member": {
+      "id": "maharashtra",
+      "order": 20,
+      "names": {
+        "en": "Maharashtra",
+        "zh": "马哈拉施特拉邦"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "M\\H NN LL NNNN",
+    "sample": "MH 12 AB 1234",
+    "hint": {
+      "en": "State code + 2-digit RTO number + 1 to 3 series letters + 4 digits. 12: Pune",
+      "zh": "邦代码 + 2 位交通局编号 + 1 至 3 位系列字母 + 4 位数字。12：浦那"
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "M\\H",
+        "sample": "MH",
+        "label": {
+          "en": "State",
+          "zh": "邦"
+        }
+      },
+      {
+        "layer": "rto",
+        "pattern": "NN",
+        "sample": "12",
+        "label": {
+          "en": "RTO number",
+          "zh": "交通局编号"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India",
+    "https://www.skoda-storyboard.com/en/india-skoda-license-plate/"
+  ],
+  "notes": "Barlow Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules give 500 x 120 mm, characters 65 mm tall with 10 mm strokes and gaps, an embossed border, corners rounded to about 10 mm, a 20 mm chakra hologram at the top left, IND at a quarter of the character height and a laser number at the bottom left; exact positions are measured from photographs of the national format. Compared with a photographed Maharashtra plate (MH 20). 12 is the office of Pune. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 120,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 493.6,
+        "height": 113.6,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 22,
+        "y": 14,
+        "width": 20,
+        "height": 20,
+        "asset": "in-chakra",
+        "colors": {
+          "line": "#2F5FA8"
+        }
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 48,
+        "width": 48,
+        "size": 16,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 1
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 98,
+        "width": 52,
+        "size": 5,
+        "text": "AA 000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 27.5,
+        "width": 80,
+        "size": 65,
+        "text": "MH",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "rto",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 27.5,
+        "width": 74,
+        "size": 65,
+        "text": "12",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 236,
+        "y": 27.5,
+        "width": 88,
+        "size": 65,
+        "text": "AB",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 334,
+        "y": 27.5,
+        "width": 154,
+        "size": 65,
+        "text": "1234",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4.2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 156.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 358.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

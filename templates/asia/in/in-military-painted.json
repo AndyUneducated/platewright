@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-military-painted",
+  "names": {
+    "en": "India · Armed forces, painted",
+    "zh": "印度 · 军用，手绘"
+  },
+  "country": "IN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "current in 2003",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "￼NNL NNNNNN L",
+    "sample": "￼03D 153871 W",
+    "hint": {
+      "en": "Arrow, year, class letter + 6 digits + check letter",
+      "zh": "箭头、年份、车型字母 + 6 位数字 + 校验字母"
+    },
+    "segments": [
+      {
+        "layer": "arrow",
+        "pattern": "￼NNL",
+        "sample": "￼03D",
+        "label": {
+          "en": "Year and class",
+          "zh": "年份与车型"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNN",
+        "sample": "153871",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "check",
+        "pattern": "L",
+        "sample": "W",
+        "label": {
+          "en": "Check letter",
+          "zh": "校验字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://commons.wikimedia.org/wiki/File:India_Military_registration_plate.jpg",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. Rule 74 describes the mark as figures and a letter, a broad arrow, up to six figures and a letter; in practice the arrow stands first. The check letter is not computed. Painted straight on the olive body of a truck of 2003 and compared with a large photograph; the rectangle stands for the painted surface, whose size is assumed. D is the class of trucks above 3 tonnes. The arrow is an original drawing.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 130,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 130,
+        "fill": "#5F6A52"
+      },
+      {
+        "id": "arrow",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 48,
+        "width": 156,
+        "size": 44,
+        "text": "￼03D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F2",
+        "inline": {
+          "asset": "in-broad-arrow",
+          "width": 32,
+          "height": 60,
+          "colors": {
+            "fill": "#F6F6F2"
+          }
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 178,
+        "y": 32,
+        "width": 224,
+        "size": 66,
+        "text": "153871",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F2",
+        "letterSpacing": 0
+      },
+      {
+        "id": "check",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 406,
+        "y": 56,
+        "width": 58,
+        "size": 40,
+        "text": "W",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F6F2"
+      }
+    ]
+  }
+}

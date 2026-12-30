@@ -1,0 +1,168 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-ka-1973",
+  "names": {
+    "en": "Karnataka, 1973 series",
+    "zh": "卡纳塔克邦，1973 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-KA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1973-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\CAL NNNN",
+    "sample": "CAB 1121",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\CAL",
+        "sample": "CAB",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1121",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the cut-out outlined lettering. The inner lines of the letters are left out. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989. The state took the name Karnataka in 1973.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 212,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 212,
+        "fill": "#15161A"
+      },
+      {
+        "id": "line-top",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 35,
+        "width": 284,
+        "height": 5,
+        "fill": "#C2433F"
+      },
+      {
+        "id": "line-bottom",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 172,
+        "width": 284,
+        "height": 5,
+        "fill": "#C2433F"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 54,
+        "width": 200,
+        "size": 38,
+        "text": "CAB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F0",
+        "letterSpacing": 9,
+        "scaleX": 1.25
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 120,
+        "width": 200,
+        "size": 38,
+        "text": "1121",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F4F0",
+        "letterSpacing": 9,
+        "scaleX": 1.25
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60.5,
+        "y": 13.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 231.5,
+        "y": 13.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 60.5,
+        "y": 187.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 231.5,
+        "y": 187.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

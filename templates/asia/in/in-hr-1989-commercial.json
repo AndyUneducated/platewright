@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-hr-1989-commercial",
+  "names": {
+    "en": "Haryana, commercial, 1989 series",
+    "zh": "哈里亚纳邦，营运车辆，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-HR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\HR NN L NNNN",
+    "sample": "HR 38 A 0510",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "\\HR NN",
+        "sample": "HR 38",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L NNNN",
+        "sample": "A 0510",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1989 until 2002 commercial vehicles carried black on white.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 212,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 212,
+        "fill": "#F2F2F6"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 107,
+        "width": 328,
+        "height": 2,
+        "fill": "#D2404A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 328,
+        "height": 200,
+        "radius": 2,
+        "stroke": "#D2404A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 28,
+        "width": 262,
+        "size": 70,
+        "text": "HR 38",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 124,
+        "width": 312,
+        "size": 72,
+        "text": "A 0510",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

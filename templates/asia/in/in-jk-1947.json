@@ -1,0 +1,130 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-jk-1947",
+  "names": {
+    "en": "Jammu and Kashmir, painted (before 1989)",
+    "zh": "查谟和克什米尔，手绘（1989 年前）"
+  },
+  "country": "IN",
+  "subdivision": "IN-JK",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "J&K NNNN",
+    "sample": "J&K 2371",
+    "hint": {
+      "en": "J&K + number",
+      "zh": "J&K + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "J&K",
+        "sample": "J&K",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2371",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Jammu_Kashmir_INDIA_-_Flickr_-_woody1778a.jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India"
+  ],
+  "notes": "Source Serif Italic stands in for the brush lettering. Compared with a large photograph of an undated painted plate with a zigzag stroke between code and number. According to Wikipedia the territory took a third letter only late; the years are those between the accession of the state and the format of 1989. The width is assumed.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 206,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 206,
+        "fill": "#141414"
+      },
+      {
+        "id": "stroke",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 80,
+        "y": 58,
+        "width": 254,
+        "height": 96,
+        "viewBox": [
+          0,
+          0,
+          254,
+          96
+        ],
+        "markup": "<path d=\"M146 8L246 6L10 88L112 84\" fill=\"none\" stroke=\"#EFEFEA\" stroke-width=\"8\" stroke-linejoin=\"miter\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 471.0,
+        "height": 197.0,
+        "radius": 5.5,
+        "stroke": "#D9D8D2",
+        "strokeWidth": 9
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 30,
+        "width": 180,
+        "size": 54,
+        "text": "J&K",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EFEFEA",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 212,
+        "y": 116,
+        "width": 236,
+        "size": 58,
+        "text": "2371",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EFEFEA",
+        "letterSpacing": 12
+      }
+    ]
+  }
+}

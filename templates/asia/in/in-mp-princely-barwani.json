@@ -1,0 +1,86 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mp-princely-barwani",
+  "names": {
+    "en": "Barwani, princely state",
+    "zh": "巴尔瓦尼土邦"
+  },
+  "country": "IN",
+  "subdivision": "IN-MP",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1960s-1972",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\BARWA\\NI - NN",
+    "sample": "BARWANI - 22",
+    "hint": {
+      "en": "BARWANI + number",
+      "zh": "BARWANI + 号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the heavy lettering. White on red was the usual colour of the princely states. Rulers of the princely states kept cars under the name of the state, at first until 1947 and in practice until their privileges ended in 1971 to 1972. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#EA3A25"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 30,
+        "width": 460,
+        "size": 54,
+        "text": "BARWANI - 22",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBF4F0",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 104.5,
+        "y": 7.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 416.5,
+        "y": 7.5,
+        "width": 7,
+        "height": 7,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

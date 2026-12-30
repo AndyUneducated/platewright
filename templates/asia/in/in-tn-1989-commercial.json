@@ -1,0 +1,146 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-tn-1989-commercial",
+  "names": {
+    "en": "Tamil Nadu, commercial, 1989 series",
+    "zh": "泰米尔纳德邦，营运车辆，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-TN",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "T\\N·NN L·NNNN",
+    "sample": "TN·72 A·5768",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "T\\N·NN",
+        "sample": "TN·72",
+        "label": {
+          "en": "State and office",
+          "zh": "邦与交通局"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L·NNNN",
+        "sample": "A·5768",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1989 until 2002 commercial vehicles carried black on white.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 212,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 212,
+        "fill": "#F1F2F2"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 20,
+        "y": 105,
+        "width": 300,
+        "height": 4,
+        "fill": "#CF3B34"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 336,
+        "height": 208,
+        "radius": 4,
+        "stroke": "#3A3F86",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 18,
+        "width": 244,
+        "size": 72,
+        "text": "TN·72",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 126,
+        "width": 298,
+        "size": 74,
+        "text": "A·5768",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.0,
+        "y": 102.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 321.0,
+        "y": 102.0,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

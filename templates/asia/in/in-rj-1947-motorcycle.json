@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-rj-1947-motorcycle",
+  "names": {
+    "en": "Rajasthan, 1947 series, two-wheeler",
+    "zh": "拉贾斯坦邦，1947 年系列，两轮车"
+  },
+  "country": "IN",
+  "subdivision": "IN-RJ",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\RJL NNNN",
+    "sample": "RJP 1744",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\RJL",
+        "sample": "RJP",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1744",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Rye stands in for the painted serif lettering. The upper corners of the photographed plate were cut off at a slant, which is not drawn; its dark blue ground was the owner's choice. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 146,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 146,
+        "fill": "#1C2D52"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 24,
+        "width": 108,
+        "size": 46,
+        "text": "RJP",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B9E0EE",
+        "letterSpacing": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 84,
+        "width": 180,
+        "size": 46,
+        "text": "1744",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B9E0EE",
+        "letterSpacing": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-bharat-square",
+  "names": {
+    "en": "India · Bharat (BH) series, two rows",
+    "zh": "印度 · 巴拉特（BH）系列，双排"
+  },
+  "country": "IN",
+  "series": {
+    "family": {
+      "id": "in-colour-classes",
+      "order": 2,
+      "names": {
+        "en": "Colour classes and sizes",
+        "zh": "颜色类别与尺寸"
+      }
+    },
+    "id": "in-class-bharat",
+    "order": 7,
+    "names": {
+      "en": "Bharat (BH) series",
+      "zh": "巴拉特（BH）系列"
+    },
+    "member": {
+      "id": "two-row",
+      "order": 2,
+      "names": {
+        "en": "Two rows, 340 x 200 mm",
+        "zh": "双排 340 x 200 毫米"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "NN B\\H NNNN LL",
+    "sample": "24 BH 4567 AC",
+    "hint": {
+      "en": "Year + BH + 4 digits + 1 or 2 letters",
+      "zh": "年份 + BH + 4 位数字 + 1 至 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "year",
+        "pattern": "NN",
+        "sample": "24",
+        "label": {
+          "en": "Year",
+          "zh": "年份"
+        }
+      },
+      {
+        "layer": "bh",
+        "pattern": "B\\H",
+        "sample": "BH",
+        "label": {
+          "en": "Bharat series",
+          "zh": "巴拉特系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4567",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "AC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://transport.py.gov.in/sites/default/files/BH%20series%20notification.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Barlow Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules give 340 x 200 mm, characters 65 mm tall with 10 mm strokes and gaps, the year and BH in the first of two rows, a 20 mm chakra hologram at the top left, IND at a quarter of the character height and a laser number at the bottom left; exact positions are measured from photographs of the national format. The registration follows rule 50(8), added by notification G.S.R. 594(E) of 26 August 2021: the last two digits of the year, BH, four numerals and one or two letters without I and O, black on white for every vehicle of the series. The order in two rows is the rule for ordinary plates applied to this series. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 333.2,
+        "height": 193.2,
+        "radius": 10,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 20,
+        "y": 30,
+        "width": 20,
+        "height": 20,
+        "asset": "in-chakra",
+        "colors": {
+          "line": "#2F5FA8"
+        }
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 66,
+        "width": 50,
+        "size": 16,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 1
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 180,
+        "width": 54,
+        "size": 5,
+        "text": "AA 000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96"
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 28.0,
+        "width": 88,
+        "size": 65,
+        "text": "24",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9
+      },
+      {
+        "id": "bh",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 190,
+        "y": 28.0,
+        "width": 112,
+        "size": 65,
+        "text": "BH",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 110.0,
+        "width": 172,
+        "size": 65,
+        "text": "4567",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 110.0,
+        "width": 112,
+        "size": 65,
+        "text": "AC",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 226.0,
+        "y": 10.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-br-1947",
+  "names": {
+    "en": "Bihar, 1947 series",
+    "zh": "比哈尔邦，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-BR",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\B.\\R.L NNNN",
+    "sample": "B.R.P 7986",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\B.\\R.L",
+        "sample": "B.R.P",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7986",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Overpass stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 200,
+      "cornerRadius": 18
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 200,
+        "fill": "#1A1C24"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 22,
+        "width": 240,
+        "size": 66,
+        "text": "B.R.P",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EFE8C8",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 112,
+        "width": 220,
+        "size": 62,
+        "text": "7986",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EFE8C8",
+        "letterSpacing": 7,
+        "scaleX": 0.95
+      }
+    ]
+  }
+}

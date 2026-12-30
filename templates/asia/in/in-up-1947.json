@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-up-1947",
+  "names": {
+    "en": "Uttar Pradesh, 1947 series",
+    "zh": "北方邦，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-UP",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1989",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "USL NNNN",
+    "sample": "USJ 7447",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "USL",
+        "sample": "USJ",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7447",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html",
+    "https://commons.wikimedia.org/wiki/File:1939-series_Indian_vehicle_registration_format.jpg"
+  ],
+  "notes": "Overpass stands in for the lettering. US stood for the United Provinces, later Uttar Pradesh, and J for Lucknow. Colours, layout and proportions follow a large photograph of a car plate; the smaller letters are typical. Size varied: the width of 500 mm is assumed. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 122,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 122,
+        "fill": "#1B1E22"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 490,
+        "height": 112,
+        "radius": 5,
+        "stroke": "#C9C9C2",
+        "strokeWidth": 3
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 42,
+        "width": 170,
+        "size": 54,
+        "text": "USJ",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0F0EA",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 22,
+        "width": 286,
+        "size": 78,
+        "text": "7447",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0F0EA",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-wb-1989-commercial",
+  "names": {
+    "en": "West Bengal, commercial, 1989 series",
+    "zh": "西孟加拉邦，营运车辆，1989 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-WB",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1989-2002",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\WB￼NN￼L￼NNNN",
+    "sample": "WB￼74￼E￼4841",
+    "hint": {
+      "en": "State code + office number + series letters + number",
+      "zh": "邦代码 + 交通局编号 + 系列字母 + 号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Saira Semi Condensed stands in for the lettering. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. From 1989 until 2002 commercial vehicles carried black on white.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 148,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 148,
+        "fill": "#E4E5E7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 496,
+        "height": 144,
+        "radius": 0,
+        "stroke": "#3A3A3C",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 50,
+        "width": 472,
+        "size": 58,
+        "text": "WB￼74￼E￼4841",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#161616",
+        "letterSpacing": 1.5,
+        "inline": {
+          "asset": "in-triangle",
+          "width": 10,
+          "height": 18,
+          "colors": {
+            "fill": "#161616"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 149.0,
+        "y": 33.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 347.0,
+        "y": 32.0,
+        "width": 8,
+        "height": 8,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

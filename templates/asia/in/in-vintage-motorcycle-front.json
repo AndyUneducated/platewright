@@ -1,0 +1,234 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-vintage-motorcycle-front",
+  "names": {
+    "en": "India · Vintage, two-wheeler, front",
+    "zh": "印度 · 古董车，两轮车前牌"
+  },
+  "country": "IN",
+  "series": {
+    "family": {
+      "id": "in-colour-classes",
+      "order": 2,
+      "names": {
+        "en": "Colour classes and sizes",
+        "zh": "颜色类别与尺寸"
+      }
+    },
+    "id": "in-class-vintage",
+    "order": 8,
+    "names": {
+      "en": "Vintage (VA) series",
+      "zh": "古董车（VA）系列"
+    },
+    "member": {
+      "id": "two-wheeler-front",
+      "order": 4,
+      "names": {
+        "en": "Two-wheeler, front",
+        "zh": "两轮车前牌"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "M\\H VA LL NNNN",
+    "sample": "MH VA AA 0123",
+    "hint": {
+      "en": "State code + VA + 2 letters + 4 digits",
+      "zh": "邦代码 + VA + 2 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "M\\H",
+        "sample": "MH",
+        "label": {
+          "en": "State",
+          "zh": "邦"
+        }
+      },
+      {
+        "layer": "va",
+        "pattern": "VA",
+        "sample": "VA",
+        "label": {
+          "en": "Vintage",
+          "zh": "古董车"
+        }
+      },
+      {
+        "layer": "series",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Series",
+          "zh": "系列"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf",
+    "https://www.shimnit.com/wp-content/uploads/2024/08/August-2019-AIS-159.pdf",
+    "https://commons.wikimedia.org/wiki/Category:License_plates_of_India"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the embossed lettering. Rules 50 and 51 of the Central Motor Vehicles Rules permit 285 x 45 mm on the front of motorcycles, with characters 30 mm tall, 5 mm strokes and 5 mm gaps; positions are measured on a photographed plate from Delhi. For cars and two-wheelers more than 50 years old, registered under the Vintage Motor Vehicle rules of 15 July 2021; some states use one series letter. The hologram is an original drawing, the laser number a dummy, and the INDIA pattern of the hot-stamped film is left out.",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 45,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 45,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 281,
+        "height": 41,
+        "radius": 5,
+        "stroke": "#141414",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "hologram",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "in-chakra",
+        "visible": true,
+        "x": 15,
+        "y": 4.5,
+        "width": 20,
+        "height": 20,
+        "colors": {
+          "line": "#2F5FA8"
+        }
+      },
+      {
+        "id": "ind",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 28,
+        "width": 24,
+        "size": 7.5,
+        "text": "IND",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B3FA8",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "laser-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": -7.5,
+        "y": 20.2,
+        "width": 34,
+        "size": 4.2,
+        "text": "AA0000000000",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A8F96",
+        "rotation": -90
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 7.5,
+        "width": 42,
+        "size": 30,
+        "text": "MH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2.2
+      },
+      {
+        "id": "va",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 7.5,
+        "width": 38,
+        "size": 30,
+        "text": "VA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2.2
+      },
+      {
+        "id": "series",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 7.5,
+        "width": 40,
+        "size": 30,
+        "text": "AA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 194,
+        "y": 7.5,
+        "width": 82,
+        "size": 30,
+        "text": "0123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2.2
+      }
+    ]
+  }
+}

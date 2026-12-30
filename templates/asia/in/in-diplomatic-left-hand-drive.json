@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-diplomatic-left-hand-drive",
+  "names": {
+    "en": "India · Diplomatic, left-hand drive notice",
+    "zh": "印度 · 外交，左舵提示"
+  },
+  "country": "IN",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1989-?",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "NN CD NN",
+    "sample": "77 CD 41",
+    "hint": {
+      "en": "Number of the mission + CD + number of the vehicle",
+      "zh": "使团编号 + CD + 车辆号码"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html",
+    "https://cgtransport.gov.in/Notification/CMVR_1989.pdf"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the lettering. The line LEFT HAND DRIVE, NO SIGNAL warned drivers behind of a car without direction indicators. Drawn after a photographed plate about 170 px wide; its size is assumed and its date is not stated: it is counted as no longer made because cars have indicators today. 77 is the United States.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 172,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 172,
+        "fill": "#1B5B96"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 337.0,
+        "height": 169.0,
+        "radius": 1.5,
+        "stroke": "#1A2B3F",
+        "strokeWidth": 3
+      },
+      {
+        "id": "notice",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 132,
+        "width": 300,
+        "size": 16,
+        "text": "LEFT HAND DRIVE, NO SIGNAL",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F2E4",
+        "scaleX": 0.8,
+        "skew": -2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 40,
+        "width": 304,
+        "size": 68,
+        "text": "77 CD 41",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EDE7B8",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

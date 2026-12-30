@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-mh-1947-bombay",
+  "names": {
+    "en": "Bombay State, 1947 series",
+    "zh": "孟买邦，1947 年系列"
+  },
+  "country": "IN",
+  "subdivision": "IN-MH",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1947-1960",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "\\BYL NNNN",
+    "sample": "BYF 4404",
+    "hint": {
+      "en": "State and district code of 3 letters + number",
+      "zh": "3 位邦与地区代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\BYL",
+        "sample": "BYF",
+        "label": {
+          "en": "Code",
+          "zh": "代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4404",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "http://www.worldlicenseplates.com/world/AS_INDI.html"
+  ],
+  "notes": "Barlow Semi Condensed stands in for the embossed lettering. BY was the code of Bombay State outside the city; the state was divided in 1960. Plates of this time were made by or for the owner, so size, face and layout varied: this is one photographed plate. Its width is assumed, the other measures follow its proportions. The Motor Vehicles Act of 1939 introduced such three-letter codes, in use until 1 July 1989.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 138,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 138,
+        "fill": "#15161A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 491.0,
+        "height": 129.0,
+        "radius": 0,
+        "stroke": "#A9AAA6",
+        "strokeWidth": 9
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 36,
+        "width": 176,
+        "size": 66,
+        "text": "BYF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9D9D4",
+        "letterSpacing": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 214,
+        "y": 20,
+        "width": 262,
+        "size": 98,
+        "text": "4404",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9D9D4",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

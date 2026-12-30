@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "in-dl-2002-tourist",
+  "names": {
+    "en": "Delhi, tourist vehicle (2002)",
+    "zh": "德里，旅游车辆（2002 年）"
+  },
+  "country": "IN",
+  "subdivision": "IN-DL",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2002-2019",
+  "verified": "2026-12-30",
+  "serial": {
+    "pattern": "DL NV  L  NNNN",
+    "sample": "DL 1V  B  1001",
+    "hint": {
+      "en": "DL + office number + V + letter + number",
+      "zh": "DL + 交通局编号 + V + 字母 + 号码"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Yellow_plated_tourist_vehicle_(in_India)_(50515336).jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_India",
+    "https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India"
+  ],
+  "notes": "Barlow Condensed stands in for the lettering. Drawn after a photograph taken at an angle, so proportions are estimated and the width is assumed. In Delhi V marks light buses. ALL INDIA TOURIST PERMIT names the permit. Since February 2002 commercial vehicles have carried black on yellow; before the national high security plate they were made by any signwriter.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 160,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 160,
+        "fill": "#E2A02C"
+      },
+      {
+        "id": "permit",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 122,
+        "width": 210,
+        "size": 14,
+        "text": "ALL INDIA TOURIST PERMIT",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B4352B",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 38,
+        "width": 364,
+        "size": 66,
+        "text": "DL 1V  B  1001",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1E1E20",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}
