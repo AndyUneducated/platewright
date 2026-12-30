@@ -8,7 +8,7 @@ import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
 import { buildCatalogue, captionOf, flatten, longestSet, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, showsSets, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
-import { builtIn, filterDesigns, filterTemplates } from "../templates/library";
+import { filterDesigns, filterTemplates, type Library, type TemplateMeta } from "../templates/library";
 import { useGrid } from "./grid";
 import { Chevron } from "./Menu";
 import { usePhoneLayout } from "./phone";
@@ -17,36 +17,38 @@ import { DesignCell, EmptyCell, NodeLink, plates, ShelfView, TemplateCell } from
 import { scrollHeld } from "./still";
 import { Flag, useFlags } from "./TemplateList";
 import { Tree, useLabel } from "./Tree";
+import { useBuiltIn } from "./useTemplate";
 
 /** Stands for the results of a search where the address of a node is asked for. */
 const RESULTS = "?";
 const NONE: string[] = [];
 const NO_DESIGNS: Design[] = [];
+const NO_TEMPLATES: TemplateMeta[] = [];
 
 /** The tree with its nodes by address. Mine is there when the collection is not empty. */
-function useCatalogue() {
+function useCatalogue(builtIn: TemplateMeta[]) {
   const { language } = useT();
   const mine = useLibrary((s) => s.designs.length > 0);
   return useMemo(() => {
     const places = buildCatalogue(builtIn, language);
     const nodes = mine ? [MINE_NODE, ...places] : places;
     return { places, nodes, byPath: new Map(flatten(nodes).map((n) => [n.path, n])) };
-  }, [language, mine]);
+  }, [builtIn, language, mine]);
 }
 
 /**
  * The node of the address. Without one: the node that was shown last, the place chosen in the
- * editor's list, the country of the open plate, or the blank plates. Undefined until that plate
- * and the collection are there.
+ * editor's list, the country of the open plate, or the blank plates. Undefined until that plate,
+ * the index and the collection are there.
  */
-function useNode(path: string, byPath: ReadonlyMap<string, CatalogueNode>): CatalogueNode | undefined {
+function useNode(path: string, library: Library | null, byPath: ReadonlyMap<string, CatalogueNode>): CatalogueNode | undefined {
   const started = useUi((s) => s.started);
   const place = useUi((s) => s.place);
   const last = useUi((s) => s.catalogue.node);
   const open = useEditor((s) => s.history?.present.templateId);
   const found = nodeAt(byPath, path) ?? (path ? undefined : (nodeAt(byPath, last ?? "") ?? nodeAt(byPath, pathOf(place))));
-  if (found || !started) return found;
-  const meta = builtIn.find((m) => m.id === open);
+  if (found || !started || !library) return found;
+  const meta = open === undefined ? undefined : library.byId.get(open);
   return (meta && byPath.get(`${meta.continent}/${meta.country.toLowerCase()}`)) ?? byPath.get("blank");
 }
 
@@ -54,8 +56,10 @@ export function TemplatesPage({ path }: { path: string }) {
   const { t, language } = useT();
   const labelOf = useLabel();
   const phone = usePhoneLayout();
-  const { places, nodes, byPath } = useCatalogue();
-  const node = useNode(path, byPath);
+  const library = useBuiltIn();
+  const builtIn = library?.list ?? NO_TEMPLATES;
+  const { places, nodes, byPath } = useCatalogue(builtIn);
+  const node = useNode(path, library, byPath);
   const { shelves: openShelves, setsBy } = useUi((s) => s.catalogue);
   const { setCatalogue, setPlace } = useUi.getState();
   const [query, setQuery] = useState("");
@@ -72,7 +76,7 @@ export function TemplatesPage({ path }: { path: string }) {
 
   const designs = useLibrary((s) => s.designs);
   const current = useEditor((s) => s.history?.present.templateId);
-  const found = useMemo(() => filterTemplates(builtIn, { query: search, fidelity, category }), [search, fidelity, category]);
+  const found = useMemo(() => filterTemplates(builtIn, { query: search, fidelity, category }), [builtIn, search, fidelity, category]);
   const foundSet = useMemo(() => new Set(found), [found]);
   const foundDesigns = useMemo(() => filterDesigns(designs, search), [designs, search]);
   const countOf = useCallback(
@@ -154,7 +158,7 @@ export function TemplatesPage({ path }: { path: string }) {
   };
 
   const flags = useFlags(true);
-  const usedCategories = useMemo(() => CATEGORIES.filter((c) => builtIn.some((m) => m.category === c)), []);
+  const usedCategories = useMemo(() => CATEGORIES.filter((c) => builtIn.some((m) => m.category === c)), [builtIn]);
   const [showFilters, setShowFilters] = useState(false);
   const active = [fidelity, category].filter((v) => v !== "all").length;
   const groups = ids.length > 1 ? t(byFormat ? "shelf.sets" : "shelf.groups", { n: ids.length }) : undefined;
@@ -249,7 +253,7 @@ export function TemplatesPage({ path }: { path: string }) {
               />
             )) : null}
           </div>
-          {!node && !searching ? <p className="empty">{t("app.loading")}</p> : total === 0 ? (
+          {!library || (!node && !searching) ? <p className="empty">{t("app.loading")}</p> : total === 0 ? (
             <Nothing place={scope && elsewhere > 0 ? labelOf(scope.label) : undefined} elsewhere={searching ? elsewhere : 0} filtered={filtered && !inMine} onSearchAll={() => setWithin(false)} onClear={clearFilters} />
           ) : null}
         </div>

@@ -8,14 +8,19 @@ import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, SCENES, type Template, type TextLayer } from "../../src/model/types";
 import { countryName, countryNames, isNamed } from "../../src/templates/countries";
-import { builtIn, EVERYWHERE, filterDesigns, filterTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
+import { EVERYWHERE, filterDesigns, filterTemplates, loadFirstTemplate, loadLibrary, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
 import { ERAS } from "../../src/templates/subdivisions";
 import { sampleDesign } from "./helpers";
+
+const { list: builtIn } = await loadLibrary();
 
 const files = readTemplateFiles();
 const plan = readPlan();
 
 describe("template files", () => {
+  it("have the one a new visitor starts with, which is loaded by its path", async () => {
+    expect((await loadFirstTemplate()).id).toBe("cn-passenger-blue");
+  });
   it("are all valid", async () => {
     const problems = await validateTemplates(files, plan);
     expect(problems.filter((p) => p.level === "error")).toEqual([]);

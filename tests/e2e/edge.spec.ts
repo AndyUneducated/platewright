@@ -3,7 +3,7 @@
 import { open as openFile, rm } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import type { Design, Layer } from "../../src/model/types";
-import { answerLeave, choose, drag, draftText, exported, importFile, isPhone, noShareSheet, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
+import { answerLeave, choose, drag, draftText, exported, importFile, isChosen, isPhone, noShareSheet, open, panel, pick, save, serial, standIns, storageChecked, store, view } from "./helpers";
 
 /** The template that the tests of failed downloads ask for, and its file. */
 const WANTED = "es-standard";
@@ -54,14 +54,14 @@ test.describe("files that cannot be loaded", () => {
     await expect(page.getByText(UPDATED)).toHaveCount(0);
     await page.unrouteAll();
     await page.getByRole("button", { name: "Try again" }).click();
-    await expect(page.getByTestId(`template-${WANTED}`)).toHaveClass(/\bon\b/);
+    await isChosen(page, WANTED);
   });
 
   test("one lost request goes unnoticed", async ({ page }) => {
     await open(page);
     await page.route(WANTED_FILE, (route) => route.abort(), { times: 1 });
     await choose(page, WANTED);
-    await expect(page.getByTestId(`template-${WANTED}`)).toHaveClass(/\bon\b/);
+    await isChosen(page, WANTED);
     await expect(page.locator(".toast")).toHaveCount(0);
   });
 
@@ -84,6 +84,22 @@ test.describe("files that cannot be loaded", () => {
     await page.unrouteAll();
     await page.getByRole("button", { name: "Try again" }).click();
     await expect(page.getByTestId("plate").locator("svg")).toBeVisible();
+  });
+
+  test("the plate does not wait for the index of the templates, and the list can be fetched again", async ({ page }) => {
+    const index = /\/assets\/files-[^/]+\.js/;
+    await page.route(index, (route) => route.abort());
+    await open(page);
+    await panel(page, "Text");
+    await serial(page).fill("AB 1");
+    await expect(page.getByText("A part of the app could not be loaded.")).toBeVisible(SLOW);
+    if (isPhone(page)) await panel(page, "Templates");
+    await expect(page.getByText("No template matches.")).toHaveCount(0);
+    await page.unroute(index);
+    await page.getByRole("button", { name: "Try again" }).click();
+    await expect(page.locator(".left .tile").first()).toBeVisible();
+    await panel(page, "Text");
+    await expect(serial(page)).toHaveValue("AB 1");
   });
 
   for (const [part, file] of [["font file", /\/fonts\/.*\.woff/], ["text engine", /harfbuzz.*\.wasm/]] as const) {

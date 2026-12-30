@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import { matchesPattern, mirrorText } from "../../src/model/serial";
 import type { Design, Template } from "../../src/model/types";
-import { choose, draftText, exported, importFile, isPhone, open, panel, pick, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
+import { choose, draftText, exported, importFile, isChosen, isPhone, libraryIds, listed, open, panel, pick, reveal, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
 
 const ARABIC = /\p{Script=Arabic}/u;
 /** What the plate of a first visit says. */
@@ -54,19 +54,40 @@ test.describe("thumbnails", () => {
   });
 });
 
-test("off-screen tiles are skipped in blocks, but not in WebKit, which freezes on that", async ({ page, browserName }) => {
+test("the list beside the editor has only the tiles near the window, and all of them in turn", async ({ page, browserName }) => {
   await open(page);
-  const skipped = await page.getByRole("complementary", { name: "Templates" }).evaluate((column) => {
-    const all = [...column.querySelectorAll("*")].filter((e) => getComputedStyle(e).getPropertyValue("content-visibility") === "auto");
-    return { boxes: all.length, tiles: all.reduce((n, e) => n + e.querySelectorAll(".tile").length, 0), total: column.querySelectorAll(".tile").length };
-  });
-  if (browserName === "webkit") {
-    expect(skipped.boxes).toBe(0);
-    return;
+  const column = page.getByRole("complementary", { name: "Templates" });
+  await expect(column.locator(".tile").first()).toBeVisible();
+  const state = () => column.evaluate((e) => ({ tiles: e.querySelectorAll(".tile").length, height: e.scrollHeight }));
+  // Every tile used to exist: 28 000 elements, laid out at every start and whenever a phone showed the list.
+  const start = await state();
+  expect(start.tiles).toBeLessThanOrEqual(240);
+  expect((await listed(page)).map((id) => id.replace("template-", ""))).toEqual(libraryIds);
+  // Halfway down, tiles have come and gone. The scroll bar has not moved.
+  await reveal(page, "nl-standard");
+  await expect(page.getByTestId("template-nl-standard")).toBeAttached();
+  const middle = await state();
+  expect(middle.tiles).toBeLessThanOrEqual(300);
+  expect(Math.abs(middle.height - start.height)).toBeLessThanOrEqual(2);
+  // Those that exist out of sight are skipped, in blocks and never one by one; not in WebKit, which freezes on that.
+  const skipping = await column.evaluate((e) => [...e.querySelectorAll("*")].filter((x) => getComputedStyle(x).contentVisibility === "auto").map((x) => x.classList.contains("tile-block")));
+  expect(skipping).toEqual(browserName === "webkit" ? [] : Array(Math.ceil(libraryIds.length / 60) - 1).fill(true));
+});
+
+test("Tab goes on from one block of tiles to the next", async ({ page, browserName }) => {
+  test.skip(isPhone(page) || browserName === "webkit", "Safari's Tab leaves out buttons, and a phone has no such key");
+  await open(page);
+  const at = () => page.evaluate(() => (document.activeElement as HTMLElement).dataset.testid);
+  for (const last of [59, 119]) {
+    await reveal(page, libraryIds[last]!);
+    await page.getByTestId(`template-${libraryIds[last]}`).focus();
+    await page.keyboard.press("Tab");
+    await expect.poll(at).toBe(`template-${libraryIds[last + 1]}`);
   }
-  expect(skipped.tiles).toBe(skipped.total);
-  // One box for each tile makes measuring the page take seconds, see src/styles.css.
-  expect(skipped.boxes).toBeLessThanOrEqual(Math.ceil(skipped.total / 60));
+  // The tile with the focus stays when it is scrolled away, so that the next Tab goes on from it.
+  await reveal(page, "nl-standard");
+  await page.keyboard.press("Tab");
+  await expect.poll(at).toBe(`template-${libraryIds[121]}`);
 });
 
 test("the Templates page skips shelves, not single tiles", async ({ page, browserName }) => {
@@ -146,13 +167,13 @@ test("the last template chosen wins, even when an earlier one arrives later", as
   });
   await choose(page, "es-standard");
   await choose(page, "nl-standard");
-  const chosen = page.getByTestId("template-nl-standard");
-  await expect(chosen).toHaveClass(/\bon\b/);
+  await isChosen(page, "nl-standard");
   release();
   await expect.poll(() => file).toBeTruthy();
   // The same module as the app's own import, so when this one is there, the app has it too.
   await page.evaluate((url) => import(url).then(() => new Promise(requestAnimationFrame)), file);
-  await expect(chosen).toHaveClass(/\bon\b/);
+  await isChosen(page, "nl-standard");
+  await reveal(page, "es-standard");
   await expect(page.getByTestId("template-es-standard")).not.toHaveClass(/\bon\b/);
 });
 
@@ -319,7 +340,7 @@ test("word spacing moves words apart", async ({ page }) => {
 test("a right-to-left plate is drawn and can be edited", async ({ page }) => {
   const problems = await open(page);
   await choose(page, "sa-standard");
-  await expect(page.getByTestId("template-sa-standard")).toHaveClass(/\bon\b/);
+  await isChosen(page, "sa-standard");
   await expect(standIns(page)).toHaveCount(0);
   await panel(page, "Text");
   // Digits alone would not test the joining and the direction, so take the field with letters.
@@ -466,11 +487,10 @@ test.describe("a walk through the library", () => {
       test.setTimeout(90_000);
       const problems = await open(page);
       // Every nth template of the list, which is ordered by continent and country.
-      const ids = await page.locator("[data-testid^='template-']").evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.testid!.slice("template-".length)));
-      const sample = Array.from({ length: SAMPLE }, (_, i) => ids[Math.floor((i * ids.length) / SAMPLE)]!);
+      const sample = Array.from({ length: SAMPLE }, (_, i) => libraryIds[Math.floor((i * libraryIds.length) / SAMPLE)]!);
       for (const id of sample.filter((_, i) => i % PARTS === part)) {
         await choose(page, id);
-        await expect(page.getByTestId(`template-${id}`)).toHaveClass(/\bon\b/);
+        await isChosen(page, id);
         await expect(standIns(page), id).toHaveCount(0);
         await expect(page.getByTestId("plate").locator("svg > g").locator("path, rect, ellipse, polygon").first(), id).toBeAttached();
       }

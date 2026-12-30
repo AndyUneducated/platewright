@@ -285,23 +285,23 @@ export function resultShelves(nodes: CatalogueNode[], found: TemplateMeta[], lan
 }
 
 const headOf = (name: string) => name.split(/\s*·\s*/, 1)[0] as string;
-/** By the plates of a country, then by language and place. */
-const heads = new WeakMap<TemplateMeta[], Map<string, string | null>>();
+/** By the plates of a country, then by language, then by place. */
+const heads = new WeakMap<TemplateMeta[], Partial<Record<Language, Map<string | undefined, string | null>>>>();
 
 /** "China" for the plates of China, most of which are called "China · …"; null when there is no such word. */
 function commonHead(country: TemplateMeta[], place: string | undefined, language: Language): string | null {
   let known = heads.get(country);
-  if (!known) heads.set(country, (known = new Map()));
-  const key = `${language} ${place}`;
-  let head = known.get(key);
-  if (head === undefined) {
-    const names = country.filter((m) => m.subdivision === place).map((m) => headOf(m.names[language]));
-    const counts = new Map<string, number>();
-    for (const n of names) counts.set(n, (counts.get(n) ?? 0) + 1);
-    const [first] = [...counts].sort((a, b) => b[1] - a[1]);
-    known.set(key, (head = first && first[1] * 2 >= names.length ? first[0] : null));
-  }
-  return head;
+  if (!known) heads.set(country, (known = {}));
+  // All places in one pass: a country can have as many places as it has plates.
+  const byPlace = (known[language] ??= new Map(
+    [...Map.groupBy(country, (m) => m.subdivision)].map(([code, metas]) => {
+      const counts = new Map<string, number>();
+      for (const m of metas) counts.set(headOf(m.names[language]), (counts.get(headOf(m.names[language])) ?? 0) + 1);
+      const [first] = [...counts].sort((a, b) => b[1] - a[1]);
+      return [code, first && first[1] * 2 >= metas.length ? first[0] : null];
+    }),
+  ));
+  return byPlace.get(place) ?? null;
 }
 
 /**

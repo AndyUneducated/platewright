@@ -88,11 +88,38 @@ export function templateThumbs(): Plugin {
   };
 }
 
+/** In bytes. The entry had 595 kB when this was written, and 3.58 MB while the index was in it. */
+const ENTRY_LIMIT = 700_000;
+
+/**
+ * Fails the build when the first script becomes too large, or contains something that grows with the
+ * number of templates. Every visitor waits for it, whatever they came for.
+ */
+export function entryLimit(): Plugin {
+  return {
+    name: "platewright-entry-limit",
+    apply: "build",
+    generateBundle(_, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== "chunk" || !chunk.isEntry) continue;
+        const parts = [chunk, ...chunk.imports.flatMap((name) => (bundle[name]?.type === "chunk" ? [bundle[name]] : []))];
+        const library = parts.flatMap((c) => c.moduleIds).filter((id) => id.includes(INDEX_ID) || id.endsWith("/src/templates/files.ts"));
+        if (library.length > 0) this.error(`the first download contains the index of all templates; import it only through loadLibrary (${library.join(", ")})`);
+        const size = Buffer.byteLength(chunk.code);
+        if (size > ENTRY_LIMIT) this.error(`${chunk.fileName} has ${size} bytes, more than the ${ENTRY_LIMIT} allowed for the first script`);
+      }
+    },
+  };
+}
+
 const INDEX_ID = "virtual:template-index";
 
 /**
- * Collects the metadata of every template, without layers, notes and sources, into one small module.
- * The rest is loaded one template at a time, so the library can grow without slowing the start.
+ * Collects what the lists need to know of every template into one module, which is loaded after the
+ * start (src/templates/files.ts). The rest is loaded one template at a time.
+ *
+ * The module is a call of JSON.parse and not an object literal: engines read JSON several times
+ * faster than script, which matters at this size.
  */
 export function templateIndex(): Plugin {
   const dir = path.join(ROOT, "templates");
@@ -106,7 +133,7 @@ export function templateIndex(): Plugin {
         const folder = path.join(dir, continent, country);
         if (!statSync(folder).isDirectory()) continue;
         for (const file of readdirSync(folder).filter((f) => f.endsWith(".json")).sort()) {
-          const { design, format: _f, version: _v, sources: _s, notes: _n, ...meta } = JSON.parse(readFileSync(path.join(folder, file), "utf8"));
+          const { design, format: _f, version: _v, sources: _s, notes: _n, serial: _r, verified: _d, ...meta } = JSON.parse(readFileSync(path.join(folder, file), "utf8"));
           entries.push({ ...meta, continent, path: `${continent}/${country}/${file}`, plate: design.plate });
         }
       }
@@ -121,7 +148,8 @@ export function templateIndex(): Plugin {
       const plan = JSON.parse(readFileSync(planFile, "utf8"));
       const subdivisions: Record<string, unknown> = {};
       for (const c of plan.countries) for (const s of c.subdivisions ?? []) subdivisions[s.code] = s.names;
-      return `export const templateIndex = ${JSON.stringify(collect())};\nexport const subdivisionNames = ${JSON.stringify(subdivisions)};`;
+      const data = JSON.stringify({ templateIndex: collect(), subdivisionNames: subdivisions });
+      return `export const { templateIndex, subdivisionNames } = JSON.parse(${JSON.stringify(data)});`;
     },
     configureServer(server) {
       if (existsSync(dir)) server.watcher.add(dir);

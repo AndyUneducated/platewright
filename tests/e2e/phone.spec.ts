@@ -198,11 +198,8 @@ test.describe("the notch and the home indicator", () => {
       for (const name of names) {
         if (isPhone(page)) await tab(page, name);
         await expect.poll(covered, name).toEqual([]);
-        // A short list: the end of all the templates is only known after scrolling through them.
-        // (Oceania was the short one until Australia got 300 plates.)
-        if (name === "Templates") await page.getByRole("button", { name: "South America", exact: true }).click();
         // At its end, a panel shows its last control above the home indicator.
-        // Asked again until it holds: blocks of tiles get their real height only when they come into view.
+        // Asked again until it holds: tiles exist only when they come near the window.
         const end = () => page.locator("aside:visible").last().evaluate((e) => {
           e.scrollTop = e.scrollHeight;
           const shown = [...e.querySelectorAll("button, input, p, summary")].filter((x) => x.matches("summary") || !x.closest("details:not([open])"));

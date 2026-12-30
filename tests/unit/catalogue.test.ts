@@ -4,8 +4,10 @@ import { buildCatalogue, captionOf, flatten, labelText, longestSet, nodeAt, path
 import { SCENES, type Scene } from "../../src/model/types";
 import { ERAS } from "../../src/templates/subdivisions";
 import { byClass, CLASSES, classOf, readEra } from "../../src/templates/classes";
-import { builtIn, EVERYWHERE, filterTemplates, type TemplateMeta } from "../../src/templates/library";
+import { EVERYWHERE, filterTemplates, loadLibrary, type TemplateMeta } from "../../src/templates/library";
 import { gridFor } from "../../src/ui/grid";
+
+const { list: builtIn } = await loadLibrary();
 
 const { compare } = new Intl.Collator("en");
 const tree = buildCatalogue(builtIn, "en");

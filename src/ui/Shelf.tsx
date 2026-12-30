@@ -5,11 +5,12 @@ import { chooseTemplate, newFromDesign } from "../actions";
 import { useT, type Translate } from "../i18n";
 import type { Design } from "../model/types";
 import type { TemplateMeta } from "../templates/library";
+import { BLOCK, inBlocks } from "./Blocks";
 import type { Grid } from "./grid";
 import { sizeLabel } from "./labels";
 import { templatesUrl } from "./route";
 import { scrollHeld } from "./still";
-import { BLOCK, DesignThumb, inBlocks, openChosen, TemplateThumb } from "./TemplateList";
+import { DesignThumb, openChosen, TemplateThumb } from "./TemplateList";
 
 export const plates = (t: Translate, n: number) => (n === 1 ? t("shelf.plate") : t("shelf.plates", { n }));
 

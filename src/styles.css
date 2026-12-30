@@ -102,9 +102,11 @@ aside::after, .page::after, .tree-scroll::after { content: ""; display: block; h
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .tile-blocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 /*
- * What is outside the window is not laid out or painted: blocks of tiles in the editor's column;
- * shelves, and blocks of tiles within long ones, on the Templates page. That also clips them
- * to their box, so --halo leaves room for the outline of the selected or focused tile.
+ * What is outside the window is not laid out or painted: blocks of tiles in the list beside the editor,
+ * which only has those near the window anyway (src/ui/Blocks.tsx, which also says how high they are);
+ * shelves, and blocks of tiles within long ones, on the Templates page. That also clips them to their
+ * box, so --halo leaves room for the outline of the selected or focused tile. The first block of the
+ * list is measured, and so never skipped.
  *
  * Never give every tile such a box, not even inside another one. Measuring anything inside a skipped box costs
  * time that grows with their number, so measuring every element is quadratic. Playwright's traces
@@ -119,9 +121,8 @@ aside::after, .page::after, .tree-scroll::after { content: ""; display: block; h
  * for seconds. Seen in WebKit 27.2. An engine that is not named here merely does more work.
  */
 @supports (-moz-orient: inline) or (-webkit-app-region: drag) {
-  .tile-block, .shelf, .cell-block { content-visibility: auto; }
+  .tile-block:not(:first-child), .shelf, .cell-block { content-visibility: auto; }
 }
-.tile-block { contain-intrinsic-size: auto 274px auto calc(var(--rows) * 113px - 8px); }
 .tile-wrap { min-width: 0; }
 .tile { width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 9px 8px 7px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-align: left; min-width: 0; }
 .tile:hover { border-color: var(--muted); }

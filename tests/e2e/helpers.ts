@@ -1,9 +1,12 @@
 /** Steps shared by the end-to-end tests. */
 
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import type { Design } from "../../src/model/types";
+import { GROUPS } from "../../src/templates/groups";
 
 type Tab = "Templates" | "Text" | "Colours" | "Parts" | "Export";
 
@@ -36,9 +39,76 @@ export async function open(page: Page, { share = false } = {}) {
   return problems;
 }
 
+/** Ids of all built-in templates in the order of the list, read from the disk. */
+export const libraryIds: string[] = GROUPS.flatMap((group) => {
+  const dir = path.join(import.meta.dirname, "../../templates", group);
+  return readdirSync(dir).sort().flatMap((country) => readdirSync(path.join(dir, country)).filter((f) => f.endsWith(".json")).sort().map((f) => path.basename(f, ".json")));
+});
+
+/**
+ * Scrolls the list beside the editor to a template, if it is there. Only tiles near the window
+ * exist, so a test cannot click one that is far away, as a person cannot. The search is binary:
+ * whatever the list is narrowed to, its order stays that of the library.
+ */
+export async function reveal(page: Page, id: string) {
+  const list = page.locator(".left");
+  // The index arrives after the plate. Until then the list says that it is loading, in the place where it otherwise says that nothing matches.
+  await expect(list.locator(".tile, .empty").filter({ hasNotText: /^(Loading|正在加载)…$/ }).first()).toBeAttached();
+  const between = [libraryIds.indexOf(id), libraryIds] as const;
+  await list.evaluate(async (column, [wanted, order]) => {
+    const rank = new Map(order.map((x, i) => [`template-${x}`, i]));
+    const rankOf = (tile: Element | null) => rank.get((tile as HTMLElement).dataset.testid!) ?? -1; // plates of the collection come first
+    const blocks = [...column.querySelectorAll(".tile-block")];
+    for (let from = 0, to = blocks.length - 1; from <= to; ) {
+      const middle = (from + to) >> 1;
+      const block = blocks[middle]!;
+      if (!block.querySelector(".tile")) block.scrollIntoView();
+      for (const end = performance.now() + 10_000; !block.querySelector(".tile"); await new Promise(requestAnimationFrame)) {
+        if (performance.now() > end) throw new Error(`Block ${middle} of the list stays empty`);
+      }
+      const tiles = [...block.querySelectorAll(".tile")];
+      if (wanted < rankOf(tiles[0]!)) to = middle - 1;
+      else if (wanted > rankOf(tiles.at(-1)!)) from = middle + 1;
+      else {
+        // Also when the tile exists already: it may be left over from where the search has just been, and about to go.
+        tiles.find((tile) => rankOf(tile) === wanted)?.scrollIntoView({ block: "center" });
+        for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+        return;
+      }
+    }
+  }, between);
+}
+
+/**
+ * Test ids of all tiles in the list beside the editor, from its top to its end, scrolling through it.
+ * Without the pictures, which take no part in the layout: a walk past thousands of them would mostly
+ * measure how fast they are fetched.
+ */
+export const listed = (page: Page): Promise<string[]> =>
+  page.locator(".left").evaluate(async (column) => {
+    const ids: string[] = [];
+    const style = document.head.appendChild(document.createElement("style"));
+    style.textContent = ".left .thumb img { display: none; }";
+    for (const block of column.querySelectorAll(".tile-block")) {
+      block.scrollIntoView();
+      for (const end = performance.now() + 10_000; !block.querySelector(".tile") && performance.now() < end; ) await new Promise(requestAnimationFrame);
+      ids.push(...[...block.querySelectorAll<HTMLElement>(".tile")].map((e) => e.dataset.testid!));
+    }
+    column.scrollTop = 0;
+    style.remove();
+    return ids;
+  });
+
+/** Waits until a template of the list beside the editor is marked as the open one. */
+export async function isChosen(page: Page, id: string) {
+  await reveal(page, id);
+  await expect(page.getByTestId(`template-${id}`)).toHaveClass(/\bon\b/);
+}
+
 /** Clicks a template. `panel` waits until it is open. */
 export async function choose(page: Page, id: string) {
   await showPanel(page, "Templates");
+  await reveal(page, id);
   await page.getByTestId(`template-${id}`).click();
 }
 
@@ -86,8 +156,12 @@ export async function drag(page: Page, from: Locator, dx: number, dy: number) {
   await page.mouse.up();
 }
 
-export const view = (page: Page, name: "Design" | "Templates" | "Mine") =>
-  page.getByRole("navigation", { name: "Views" }).getByRole("link", { name }).click();
+/** Goes to a page and waits until it is there: the editor and the Templates page both have a search field, and the next step must not find the old one. */
+export async function view(page: Page, name: "Design" | "Templates" | "Mine") {
+  const link = page.getByRole("navigation", { name: "Views" }).getByRole("link", { name });
+  await link.click();
+  await expect(link).toHaveAttribute("aria-current", "page");
+}
 
 /**
  * Text drawn as stand-in blocks because its font has not arrived: see `pending` in

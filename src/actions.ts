@@ -20,7 +20,7 @@ import { libraryWritten, useLibrary } from "./state/library";
 import { useSettings } from "./state/settings";
 import { chooseDialog, confirmDialog, toast, useUi } from "./state/ui";
 import { saveDraft } from "./storage/db";
-import { builtIn, loadTemplate, type TemplateMeta } from "./templates/library";
+import { loadFirstTemplate, loadTemplate, type TemplateMeta } from "./templates/library";
 import { siteUpdated } from "./updates";
 
 export function go(view: "design" | "templates" | "mine") {
@@ -159,15 +159,11 @@ export const newFromDesign = (design: Design) =>
     return true;
   });
 
-const FIRST_TEMPLATE = "cn-passenger-blue";
-
 /** The plate a new visitor starts with. Anything the user has chosen in the meantime stays. */
 export async function openDefaultTemplate() {
-  const meta = builtIn.find((m) => m.id === FIRST_TEMPLATE) ?? builtIn[0];
-  if (!meta) return;
   try {
-    const template = await loadTemplate(meta);
-    if (useEditor.getState().history === null) useEditor.getState().reset(designFromTemplate(template, meta.names[useSettings.getState().language]));
+    const template = await loadFirstTemplate();
+    if (useEditor.getState().history === null) useEditor.getState().reset(designFromTemplate(template, template.names[useSettings.getState().language]));
   } catch {
     void reportLoadFailure(t("templates.failed"), () => void openDefaultTemplate(), { stay: true, wanted: () => useEditor.getState().history === null });
   }

@@ -1,12 +1,14 @@
 /** Collapsible sections, the menus above the template list and the theme menu. */
 
 import { expect, test, type Page } from "@playwright/test";
-import { choose, exported, isPhone, menuButton, open, panel, pick, save, serial, store, view } from "./helpers";
+import { choose, exported, isPhone, libraryIds, listed, menuButton, open, panel, pick, reveal, save, serial, store, view } from "./helpers";
 
 const section = (page: Page, id: string) => page.locator(`[data-section="${id}"]`);
 const header = (page: Page, id: string) => section(page, id).locator("h2 button");
 const chip = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).and(page.locator(".chip"));
 const tiles = (page: Page) => page.locator(".tile");
+/** How many tiles the list has, also those that are out of sight and so do not exist yet. */
+const count = async (page: Page) => new Set(await listed(page)).size;
 const list = (page: Page) => page.getByRole("listbox");
 const option = (page: Page, value: string) => list(page).locator(`[data-value="${value}"]`);
 const countOf = async (page: Page, value: string) => Number(await option(page, value).locator("small").textContent());
@@ -133,7 +135,6 @@ test.describe("places in the template list", () => {
 
   test("continent, country, state: counts match the tiles", async ({ page }) => {
     const problems = await start(page);
-    const total = await tiles(page).count();
     await expect(menuButton(page, "Country")).toHaveCount(0);
     await chip(page, "North America").click();
     const country = menuButton(page, "Country");
@@ -142,22 +143,22 @@ test.describe("places in the template list", () => {
     await country.click();
     await expect(list(page).getByRole("option").first()).toHaveAttribute("data-value", "all");
     const all = await countOf(page, "all");
-    expect(all).toBeLessThan(total);
-    await expect(tiles(page)).toHaveCount(all);
+    expect(all).toBeLessThan(libraryIds.length);
+    await expect.poll(() => count(page)).toBe(all);
     await expect(option(page, "US").locator(".flag img")).toHaveAttribute("src", /^data:image\/svg/);
     const us = await countOf(page, "US");
     await option(page, "US").click();
-    await expect(tiles(page)).toHaveCount(us);
+    await expect.poll(() => count(page)).toBe(us);
     await expect(country).toHaveAccessibleName("Country: United States");
 
     const state = menuButton(page, "State or province");
     await expect(state).toHaveAccessibleName("State or province: All states/provinces");
     for (const [code, name] of [["US-CA", "California"], ["national", "National plates"]] as const) {
       await state.click();
-      const count = await countOf(page, code);
-      expect(count).toBeGreaterThan(0);
+      const wanted = await countOf(page, code);
+      expect(wanted).toBeGreaterThan(0);
       await option(page, code).click();
-      await expect(tiles(page)).toHaveCount(count);
+      await expect.poll(() => count(page)).toBe(wanted);
       await expect(state).toHaveAccessibleName(`State or province: ${name}`);
     }
     // A country without subdivisions has no third level.
@@ -193,7 +194,7 @@ test.describe("places in the template list", () => {
     await search.fill("standard");
     await menuButton(page, "State or province").click();
     const found = await countOf(page, "all");
-    await expect(tiles(page)).toHaveCount(found);
+    await expect.poll(() => count(page)).toBe(found);
     await page.keyboard.press("Escape");
     await search.fill("germany standard");
     await expect(page.getByText("Nothing in United States matches.")).toBeVisible();
@@ -219,11 +220,11 @@ test.describe("places in the template list", () => {
     await page.keyboard.press("Escape");
     for (const [code, name] of [["XB", "Standard sizes"], ["XR", "From real plates"], ["XV", "From invented plates"]] as const) {
       await menu.click();
-      const count = await countOf(page, code);
-      expect(count).toBeGreaterThan(0);
+      const wanted = await countOf(page, code);
+      expect(wanted).toBeGreaterThan(0);
       await option(page, code).click();
       await expect(menu).toHaveAccessibleName(`Collection: ${name}`);
-      await expect(tiles(page)).toHaveCount(count);
+      await expect.poll(() => count(page)).toBe(wanted);
     }
   });
 
@@ -236,16 +237,16 @@ test.describe("places in the template list", () => {
     await expect(list(page).locator(".flag")).toHaveCount(0);
     const [all, lands, homeworld] = [await countOf(page, "all"), await countOf(page, "XF"), await countOf(page, "XW")];
     expect(lands + homeworld).toBe(all);
-    await expect(tiles(page)).toHaveCount(all);
+    await expect.poll(() => count(page)).toBe(all);
     await option(page, "XF").click();
-    await expect(tiles(page)).toHaveCount(lands);
+    await expect.poll(() => count(page)).toBe(lands);
     await menuButton(page, "Era").click();
     await expect(list(page).locator(".menu-name")).toHaveText(["All eras", "Retro", "Modern", "Future", "Far future"]);
     const future = await countOf(page, "XF-NF");
     await option(page, "XF-NF").click();
-    await expect(tiles(page)).toHaveCount(future);
+    await expect.poll(() => count(page)).toBe(future);
     await pick(page, "Collection", "XW");
-    await expect(tiles(page)).toHaveCount(homeworld);
+    await expect.poll(() => count(page)).toBe(homeworld);
 
     const place = menuButton(page, "Place");
     await expect(place).toHaveAccessibleName("Place: All places");
@@ -257,12 +258,12 @@ test.describe("places in the template list", () => {
     let sum = 0;
     for (const code of codes) {
       await place.click();
-      const count = await countOf(page, code);
-      expect(count).toBeGreaterThan(0);
-      sum += count;
+      const wanted = await countOf(page, code);
+      expect(wanted).toBeGreaterThan(0);
+      sum += wanted;
       await option(page, code).click();
       await expect(place).toHaveAccessibleName(`Place: ${names[code]}`);
-      await expect(tiles(page)).toHaveCount(count);
+      await expect.poll(() => count(page)).toBe(wanted);
     }
     expect(sum).toBe(homeworld);
     expect(problems).toEqual([]);
@@ -394,6 +395,7 @@ test("the last plate that is deleted takes the Mine chip with it", async ({ page
   await panel(page, "Templates");
   await expect(chip(page, "Mine")).toHaveCount(0);
   await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "true");
+  await reveal(page, "de-standard");
   await expect(page.getByTestId("template-de-standard")).toBeAttached();
 });
 

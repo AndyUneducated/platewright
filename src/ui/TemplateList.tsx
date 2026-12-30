@@ -1,6 +1,6 @@
 /** The template list beside the editor, and the pictures and flags it shares with the Templates page. */
 
-import { memo, useDeferredValue, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import { chooseTemplate, go, newFromDesign } from "../actions";
 import { useT } from "../i18n";
 import type { Design, Plate } from "../model/types";
@@ -8,10 +8,12 @@ import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
 import { ERAS } from "../templates/subdivisions";
-import { builtIn, EVERYWHERE, filterDesigns, filterTemplates, GROUPS, hasCollections, loadTemplate, NATIONAL, placeMenus, thumbUrl, type Place, type PlaceEntry, type TemplateFilter, type TemplateMeta } from "../templates/library";
+import { EVERYWHERE, filterDesigns, filterTemplates, GROUPS, hasCollections, loadTemplate, NATIONAL, placeMenus, thumbUrl, type Place, type PlaceEntry, type TemplateFilter, type TemplateMeta } from "../templates/library";
+import { Blocks, inBlocks, type Block } from "./Blocks";
 import { sizeLabel } from "./labels";
 import { Menu } from "./Menu";
 import { PlateThumb } from "./rendered";
+import { useBuiltIn } from "./useTemplate";
 
 function Chips({ value, onChange }: { value: Place["group"]; onChange(group: Place["group"]): void }) {
   const { t } = useT();
@@ -26,6 +28,7 @@ function Chips({ value, onChange }: { value: Place["group"]; onChange(group: Pla
   );
 }
 
+const NO_TEMPLATES: TemplateMeta[] = [];
 const MINE: Place = { ...EVERYWHERE, group: "mine" };
 
 /**
@@ -33,13 +36,13 @@ const MINE: Place = { ...EVERYWHERE, group: "mine" };
  * before it. These have a place of their own. Elsewhere only a search finds them: the list of
  * templates would move with every save. The Templates page shares the place, not the search.
  */
-function usePlaces(query: string) {
+function usePlaces(builtIn: TemplateMeta[], query: string) {
   const { language } = useT();
   const wanted = useUi((s) => s.place);
   const designs = useLibrary((s) => s.designs);
   const inMine = wanted.group === "mine" && designs.length > 0;
-  const found = useMemo(() => filterTemplates(builtIn, { query }), [query]);
-  const menus = useMemo(() => placeMenus(builtIn, found, wanted, language), [found, wanted, language]);
+  const found = useMemo(() => filterTemplates(builtIn, { query }), [builtIn, query]);
+  const menus = useMemo(() => placeMenus(builtIn, found, wanted, language), [builtIn, found, wanted, language]);
   const templates = useMemo(() => filterTemplates(found, menus.place as TemplateFilter), [found, menus]);
   const searching = query.trim() !== "" && menus.place.group === "all";
   const plates = useMemo(() => (inMine || searching ? filterDesigns(designs, query) : []), [designs, query, inMine, searching]);
@@ -94,10 +97,10 @@ function PlaceFilter({ place, countries, subdivisions }: { place: Place; countri
 }
 
 /** Says that nothing matches. When only the chosen place is to blame, it offers to look everywhere. */
-function NoTemplates({ query, place, countries, subdivisions }: { query: string; place: Place; countries: PlaceEntry[]; subdivisions: PlaceEntry[] }) {
+function NoTemplates({ builtIn, query, place, countries, subdivisions }: { builtIn: TemplateMeta[]; query: string; place: Place; countries: PlaceEntry[]; subdivisions: PlaceEntry[] }) {
   const { t } = useT();
   const designs = useLibrary((s) => s.designs);
-  const elsewhere = useMemo(() => (place.group === "all" ? 0 : filterTemplates(builtIn, { query }).length + filterDesigns(designs, query).length), [designs, query, place]);
+  const elsewhere = useMemo(() => (place.group === "all" ? 0 : filterTemplates(builtIn, { query }).length + filterDesigns(designs, query).length), [builtIn, designs, query, place]);
   if (place.group === "all" || elsewhere === 0) return <p className="empty">{t("templates.none")}</p>;
   const country = countries.find((c) => c.code === place.country)?.name ?? t(`group.${place.group}`);
   const name = place.subdivision === "all" ? country : place.subdivision === NATIONAL ? `${country} · ${t("templates.national")}` : (subdivisions.find((s) => s.code === place.subdivision)?.name ?? country);
@@ -154,37 +157,25 @@ const DesignTile = memo(function DesignTile({ design }: { design: Design }) {
   return <Tile name={name} label={`${t("saved.newFrom")}: ${name}`} size={design.plate} picture={<DesignThumb design={design} />} testId={`mine-${design.id}`} onClick={() => void newFromDesign(design)} />;
 });
 
-/** Divisible by every number of columns this list can have, so that a block ends with a full row. */
-export const BLOCK = 60;
-export const inBlocks = <T,>(list: T[], size = BLOCK) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
-const blockExtent = (n: number) => ({ "--rows": Math.ceil(n / 2) }) as CSSProperties;
-
 /** Left column on a computer, first tab on a phone. */
 export function TemplateColumn() {
   const { t } = useT();
   const [query, setQuery] = useState("");
   const current = useEditor((s) => s.history?.present.templateId);
   const search = useDeferredValue(query);
-  const { list, plates, place, countries, subdivisions } = usePlaces(search);
-  const plateBlocks = useMemo(() => inBlocks(plates), [plates]);
-  const blocks = useMemo(() => inBlocks(list), [list]);
+  const library = useBuiltIn();
+  const builtIn = library?.list ?? NO_TEMPLATES;
+  const { list, plates, place, countries, subdivisions } = usePlaces(builtIn, search);
+  const blocks = useMemo<Block[]>(() => [
+    ...inBlocks(plates).map((designs, i) => ({ key: `mine-${i}`, size: designs.length, tiles: () => designs.map((d) => <DesignTile key={d.id} design={d} />) })),
+    ...inBlocks(list).map((metas, i) => ({ key: String(i), size: metas.length, tiles: () => metas.map((m) => <TemplateTile key={m.id} meta={m} current={m.id === current} />) })),
+  ], [plates, list, current]);
   return (
     <div className="lbody">
       <input type="search" className="search" autoCorrect="off" placeholder={t("templates.search")} aria-label={t("templates.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
       <PlaceFilter place={place} countries={countries} subdivisions={subdivisions} />
-      <div className="tile-blocks">
-        {plateBlocks.map((designs, i) => (
-          <div key={`mine-${i}`} className="tiles tile-block" style={blockExtent(designs.length)}>
-            {designs.map((d) => <DesignTile key={d.id} design={d} />)}
-          </div>
-        ))}
-        {blocks.map((metas, i) => (
-          <div key={i} className="tiles tile-block" style={blockExtent(metas.length)}>
-            {metas.map((m) => <TemplateTile key={m.id} meta={m} current={m.id === current} />)}
-          </div>
-        ))}
-      </div>
-      {list.length + plates.length === 0 ? <NoTemplates query={search} place={place} countries={countries} subdivisions={subdivisions} /> : null}
+      <Blocks blocks={blocks} />
+      {list.length + plates.length > 0 ? null : library ? <NoTemplates builtIn={builtIn} query={search} place={place} countries={countries} subdivisions={subdivisions} /> : <p className="empty">{t("app.loading")}</p>}
     </div>
   );
 }

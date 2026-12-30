@@ -2,13 +2,14 @@
 
 import { expect, test, type Page } from "@playwright/test";
 import type { Design } from "../../src/model/types";
-import { answerLeave, choose, draftText, exported, importFile, isPhone, leaveDialog, open, panel, save, serial, storageChecked, store, view } from "./helpers";
+import { answerLeave, choose, draftText, exported, importFile, isChosen, isPhone, leaveDialog, libraryIds, open, panel, reveal, save, serial, storageChecked, store, view } from "./helpers";
 
 const SPAIN = "1234 BCD";
 const DUTCH = "nl-standard";
+/** In the list so close to it that both can be pressed at once. */
+const NEXT_TO_DUTCH = libraryIds[libraryIds.indexOf(DUTCH) - 1]!;
 const toasts = (page: Page) => page.locator(".toast:not(.late)");
 const cards = (page: Page) => page.getByTestId("saved-card");
-const chosen = (page: Page, id: string) => expect(page.getByTestId(`template-${id}`)).toHaveClass(/\bon\b/);
 
 /** Opens the Spanish plate and types on it. */
 async function edited(page: Page, text = "EDITED") {
@@ -34,7 +35,7 @@ test.describe("choosing a template", () => {
     await open(page);
     for (const id of ["es-standard", DUTCH, "es-standard"]) {
       await choose(page, id);
-      await chosen(page, id);
+      await isChosen(page, id);
       await expect(leaveDialog(page)).toHaveCount(0);
       await expect(toasts(page)).toHaveCount(0);
     }
@@ -44,7 +45,7 @@ test.describe("choosing a template", () => {
     await page.getByRole("button", { name: "Undo" }).click();
     await expect(serial(page)).toHaveValue(SPAIN);
     await choose(page, DUTCH);
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect(toasts(page)).toHaveCount(0);
   });
 
@@ -54,7 +55,7 @@ test.describe("choosing a template", () => {
     await expect(leaveDialog(page)).toContainText("Spain has changes that are not in your collection.");
     await expect(leaveDialog(page).getByRole("button", { name: "Save", exact: true })).toBeFocused();
     await page.keyboard.press("Enter");
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect(page.getByText("Saved to Mine")).toBeVisible();
     await expect(page.getByText("was not saved")).toHaveCount(0);
     await view(page, "Mine");
@@ -63,7 +64,7 @@ test.describe("choosing a template", () => {
     await says(page, "EDITED");
     // Saved and unchanged: no question.
     await choose(page, DUTCH);
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect(leaveDialog(page)).toHaveCount(0);
   });
 
@@ -71,7 +72,7 @@ test.describe("choosing a template", () => {
     await edited(page);
     await choose(page, DUTCH);
     await answerLeave(page, "Don’t save");
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect(page.getByText("Your previous plate was not saved.")).toBeVisible();
     await view(page, "Mine");
     await expect(cards(page)).toHaveCount(0);
@@ -97,7 +98,8 @@ test.describe("choosing a template", () => {
       await expect(leaveDialog(page)).toBeVisible();
       await cancel();
       await expect(leaveDialog(page)).toHaveCount(0);
-      await chosen(page, "es-standard");
+      await isChosen(page, "es-standard");
+      await reveal(page, DUTCH);
       await expect(page.getByTestId(`template-${DUTCH}`)).not.toHaveClass(/\bon\b/);
       await expect(toasts(page)).toHaveCount(0);
     }
@@ -108,6 +110,7 @@ test.describe("choosing a template", () => {
   test("a click on the padding of the dialog, or the second of a double click, does not cancel", async ({ page }) => {
     await edited(page);
     if (isPhone(page)) await panel(page, "Templates");
+    await reveal(page, DUTCH);
     // The choice and the stray second click in one step in the page: on a slow machine two steps of the
     // test can lie more than the half second apart in which the dialog ignores clicks beside it.
     // The clock stands still meanwhile: on a CI machine the one frame between the dialog opening and
@@ -134,10 +137,11 @@ test.describe("choosing a template", () => {
   test("two quick taps ask once, and the later choice wins", async ({ page }) => {
     await edited(page);
     if (isPhone(page)) await panel(page, "Templates");
-    await page.evaluate((ids) => ids.forEach((id) => document.querySelector<HTMLElement>(`[data-testid="template-${id}"]`)!.click()), ["br-mercosur", DUTCH]);
+    await reveal(page, DUTCH);
+    await page.evaluate((ids) => ids.forEach((id) => document.querySelector<HTMLElement>(`[data-testid="template-${id}"]`)!.click()), [NEXT_TO_DUTCH, DUTCH]);
     await expect(page.locator("dialog")).toHaveCount(1);
     await answerLeave(page, "Don’t save");
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect(page.locator("dialog")).toHaveCount(0);
   });
 
@@ -162,12 +166,12 @@ test.describe("choosing a template", () => {
     await expect(leaveDialog(page)).toHaveCount(0);
     await choose(page, DUTCH);
     await answerLeave(page, "Don’t save");
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect.poll(async () => ((await store(page, "draft")) as { design: Design }).design.templateId).toBe(DUTCH);
     await page.reload();
     await storageChecked(page);
     await choose(page, "es-standard");
-    await chosen(page, "es-standard");
+    await isChosen(page, "es-standard");
     await expect(leaveDialog(page)).toHaveCount(0);
   });
 
@@ -183,7 +187,7 @@ test.describe("choosing a template", () => {
     await choose(page, DUTCH);
     await answerLeave(page, "Save");
     await expect(page.getByText("Could not save.")).toBeVisible();
-    await chosen(page, "es-standard");
+    await isChosen(page, "es-standard");
     await says(page, "EDITED");
     await view(page, "Mine");
     await expect(cards(page)).toHaveCount(0);
@@ -222,7 +226,7 @@ test.describe("a template that takes its time", () => {
     await choose(page, DUTCH);
     await answerLeave(page, "Don’t save");
     await choose(page, "br-mercosur");
-    await chosen(page, "br-mercosur");
+    await isChosen(page, "br-mercosur");
     await expect(leaveDialog(page)).toHaveCount(0);
     release();
   });
@@ -244,7 +248,7 @@ test.describe("opening something else", () => {
     await edited(page, "SAVED");
     await save(page);
     await choose(page, DUTCH);
-    await chosen(page, DUTCH);
+    await isChosen(page, DUTCH);
     await expect(leaveDialog(page)).toHaveCount(0);
     await panel(page, "Text");
     await serial(page).fill("DUTCH");
@@ -347,6 +351,7 @@ test("the dialog fits a small phone, upright and on its side, in both languages"
   }
   await answerLeave(page, "Cancel");
   await page.getByRole("button", { name: "Switch language" }).click();
+  await reveal(page, DUTCH);
   await page.locator(`[data-testid="template-${DUTCH}"]`).click();
   const dialog = page.getByRole("dialog", { name: "先保存这块车牌吗？" });
   await expect(dialog).toContainText("”有尚未保存到“我的”里的修改。");

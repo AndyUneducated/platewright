@@ -1,39 +1,70 @@
-/** The built-in templates: their index, their files, which load one at a time, and finding one by place and name. */
+/** The built-in templates: their index, which is fetched after the start, their files, which load one at a time, and finding one by place and name. */
 
-import { subdivisionNames, templateIndex } from "virtual:template-index";
 import { loadTwice } from "../load";
 import { countryNames, countryWords } from "./countries";
+import { GROUPS, type Group } from "./groups";
 import { ERAS, moreSubdivisions } from "./subdivisions";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Design, type LocalText, type Plate, type Template } from "../model/types";
 
-export type Group = "blank" | "asia" | "europe" | "north-america" | "south-america" | "africa" | "oceania" | "fictional";
+export { GROUPS, type Group };
 
-/** Display order of the groups and filter chips. */
-export const GROUPS: Group[] = ["blank", "asia", "europe", "north-america", "south-america", "africa", "oceania", "fictional"];
+/** What the index holds: what a list shows, sorts by or finds a template by. The rest stays in the template files. */
+export type TemplateMeta = Omit<Template, "design" | "format" | "version" | "sources" | "notes" | "serial" | "verified"> & { continent: Group; path: string; plate: Plate };
 
-/** What the index holds. Notes and sources are long and stay in the template files. */
-export type TemplateMeta = Omit<Template, "design" | "format" | "version" | "sources" | "notes"> & { continent: Group; path: string; plate: Plate };
+export interface Library {
+  /** In group order, so the blank plates come first. */
+  list: TemplateMeta[];
+  byId: ReadonlyMap<string, TemplateMeta>;
+  files: Record<string, () => Promise<Template>>;
+}
 
-const files = import.meta.glob<Template>("/templates/*/*/*.json", { import: "default" });
+let library: Promise<Library> | undefined;
+/** Those of the coverage plan. They arrive with the index, and nothing asks for one before. */
+let planNames: Record<string, LocalText> = {};
+
+/**
+ * Fetches the index. It grows with every template, so it is not part of the first download: the
+ * editor draws its plate without it, and asks for it when that is done.
+ */
+export function loadLibrary(): Promise<Library> {
+  if (!library) {
+    library = loadTwice(() => import("./files")).then(({ templateIndex, subdivisionNames, files }) => {
+      planNames = subdivisionNames;
+      const list = [...templateIndex].sort((a, b) => GROUPS.indexOf(a.continent) - GROUPS.indexOf(b.continent));
+      return { list, byId: new Map(list.map((m) => [m.id, m])), files };
+    });
+    library.catch(() => (library = undefined)); // allow a retry after a network error
+  }
+  return library;
+}
+
 const loaded = new Map<string, Promise<Template>>();
-
-/** In group order, so the blank plates come first. */
-export const builtIn: TemplateMeta[] = [...templateIndex].sort((a, b) => GROUPS.indexOf(a.continent) - GROUPS.indexOf(b.continent));
 
 export function loadTemplate(meta: TemplateMeta): Promise<Template> {
   let task = loaded.get(meta.path);
   if (!task) {
-    const load = files[`/templates/${meta.path}`];
-    if (!load) return Promise.reject(new Error(`Template ${meta.id} not found`));
-    task = loadTwice(load);
+    task = loadLibrary().then(({ files }) => {
+      const load = files[`/templates/${meta.path}`];
+      if (!load) throw new Error(`Template ${meta.id} not found`);
+      return loadTwice(load);
+    });
     task.catch(() => loaded.delete(meta.path)); // allow a retry after a network error
     loaded.set(meta.path, task);
   }
   return task;
 }
 
+// A pattern without a wildcard: the build checks nothing here, a unit test does.
+const first = import.meta.glob<Template>("/templates/asia/cn/cn-passenger-blue.json", { import: "default" });
+
+/** The template a new visitor starts with. It is known by its path, so the first plate does not wait for the index. */
+export function loadFirstTemplate(): Promise<Template> {
+  const [load] = Object.values(first);
+  return load ? loadTwice(load) : Promise.reject(new Error("The first template is missing"));
+}
+
 export function subdivisionName(code: string): LocalText {
-  return subdivisionNames[code] ?? moreSubdivisions[code] ?? { en: code, zh: code };
+  return planNames[code] ?? moreSubdivisions[code] ?? { en: code, zh: code };
 }
 
 /** For comparing what was typed: without accents and capitals, and with the apostrophe of the keyboard. */
