@@ -63,3 +63,14 @@ Started 2026-12-28. Same three measures. The aim is to close what Phase 2 left o
 - **M20 Depth.** Every US state and Canadian province gets earlier issues, vehicle classes (commercial, trailer, dealer, antique, disabled, electric, government, police, temporary) and authority-issued special plates; US national plates (GSA Fleet, agencies, military, diplomatic); mainland China's special-purpose plates (fire and rescue, armed police, military, embassy and consulate, cross-border, police, historical series). No plate built on a third party's mark.
 - **M21 Corrections** found in Phase 4.
 - **M22 Faithful from documents, Tier 2**, by the Phase 4 rule, tightened: an official size document and a comparison with an official drawing or a large photograph.
+
+## Phase 6: the owner's directions (2026-12-30)
+
+In this order. Every real plate keeps the rules of the earlier phases: a picture or official drawing opened in the session, honest `fidelity`, `sources` and `notes`, no plate built on a third party's mark.
+
+- **M23 Australia, complete and deep.** All eight states and territories: every general issue of the reflective era, every vehicle class, the authorities' own slogan, colour and prestige series; the Commonwealth, defence and diplomatic plates; the external territories.
+- **M24 United Kingdom, complete and deep.** Great Britain and Northern Ireland by period and class; the Crown Dependencies (Jersey, Guernsey with Alderney and Sark, Isle of Man); every overseas territory.
+- **M25 Germany, Austria, India in depth.** Classes, seals and state variants; India's states and union territories and its colour classes.
+- **M26 Military, police and other special plates.** China's forces by branch; Japan's Self-Defense Forces; South Korea's military and police; Russia's armed forces and interior ministry; military, police, customs and other state plates across Europe.
+- **M27 Homeworld sets.** Common formats for Ilmara, Vedra and Ranova as was done for China's places, fewer of them, marked with `series`.
+- **M28 The far future.** Invented plates of centuries and millennia ahead, without limits on the idea.
