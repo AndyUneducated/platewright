@@ -1,0 +1,190 @@
+import { describe, expect, it } from "vitest";
+import { buildCatalogue, flatten, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, trail, UNDIVIDED, type CatalogueNode } from "../../src/templates/catalogue";
+import { byClass, CLASSES, classOf, readEra } from "../../src/templates/classes";
+import { builtIn, EVERYWHERE, filterTemplates, type TemplateMeta } from "../../src/templates/library";
+import { gridFor } from "../../src/ui/grid";
+
+const { compare } = new Intl.Collator("en");
+const tree = buildCatalogue(builtIn, "en");
+const byPath = new Map(flatten(tree).map((n) => [n.path, n]));
+const at = (path: string) => byPath.get(path)!;
+const names = (nodes: CatalogueNode[]) => nodes.map((n) => ("text" in n.label ? n.label.text : n.label.key));
+const view = { language: "en", setsBy: "format" } as const;
+const shelves = (path: string, metas = at(path).metas) => shelvesOf(at(path), metas, view);
+const ids = (list: { cells: { meta: TemplateMeta | null }[] }) => list.cells.map((c) => c.meta?.id);
+
+describe("the era of a template", () => {
+  it.each([
+    [undefined, undefined, false, true],
+    ["2011-present", 2011, false, true],
+    ["c. 2010-present", 2010, false, true],
+    ["October 2026-present", 2026, false, true],
+    ["late 1990s-present", 1990, false, true],
+    ["1996-", 1996, false, true],
+    ["present", undefined, false, true],
+    ["1996 series", 1996, false, true],
+    ["current in 2025", 2025, false, true],
+    ["2025 (current design)", 2025, false, true],
+    ["1985-present (current serial format since 2025)", 1985, false, true],
+    ["1992-2023", 1992, true, true],
+    ["c. 1995-c. 2012", 1995, true, true],
+    ["1994-2010s", 1994, true, true],
+    ["1998-2009 (stickers until 2012)", 1998, true, true],
+    ["until October 2026", 2026, true, true],
+    ["until c. 1975", 1975, true, true],
+    ["1970s", 1970, true, true],
+    ["2016", 2016, false, false],
+    ["c. 2022", 2022, false, false],
+  ])("%s", (era, from, ended, clear) => expect(readEra(era)).toEqual({ ...(from === undefined ? {} : { from }), ended, clear }));
+  it("is unclear only for a bare year", () => {
+    const unclear = builtIn.filter((m) => !readEra(m.era).clear);
+    expect(unclear.every((m) => /^(c\. )?\d{4}$/.test(m.era!))).toBe(true);
+    expect(unclear.length).toBeLessThan(builtIn.length / 50);
+  });
+});
+
+describe("classes of a real country", () => {
+  const plate = (id: string, category: string, era?: string) => ({ id, category, era, names: { en: id, zh: id } }) as TemplateMeta;
+  it("follow from category and era", () => {
+    const of = (category: string, era?: string) => classOf(plate("x", category, era));
+    for (const c of ["passenger", "commercial", "motorcycle", "electric", "other"]) expect(of(c), c).toBe("current");
+    expect([of("police"), of("government"), of("military"), of("diplomatic"), of("temporary"), of("historic")]).toEqual(["official", "official", "military", "diplomatic", "temporary", "historic"]);
+    expect([of("police", "1990-2005"), of("passenger", "1990-present"), of("historic", "1990-present")]).toEqual(["historic", "current", "historic"]);
+  });
+  it("begin with the standard plate, then go by category and name; historic ones by age", () => {
+    const list = [
+      plate("b-taxi", "commercial"), plate("a-other", "other"), plate("z-passenger", "passenger"), plate("m-standard", "passenger"), plate("a-taxi", "commercial"), plate("a-bike", "motorcycle"),
+      plate("no-date", "historic"), plate("h-1990", "historic", "1990-2000"), plate("a-1990", "passenger", "1990-1999"), plate("z-1950", "historic", "c. 1950-1960"),
+    ];
+    expect(byClass(list, "en", compare).map((c) => [c.id, c.metas.map((m) => m.id)])).toEqual([
+      ["current", ["m-standard", "z-passenger", "a-taxi", "b-taxi", "a-bike", "a-other"]],
+      ["historic", ["z-1950", "a-1990", "h-1990", "no-date"]],
+    ]);
+  });
+  it("hold every template once", () => {
+    const all = byClass(builtIn, "en", compare);
+    expect(all.map((c) => c.id)).toEqual([...CLASSES]);
+    expect(new Set(all.flatMap((c) => c.metas)).size).toBe(builtIn.length);
+  });
+});
+
+describe("the catalogue", () => {
+  it("has groups, countries by name, and sets and national plates before subdivisions", () => {
+    expect(tree.map((n) => n.path)).toEqual(["blank", "asia", "europe", "north-america", "south-america", "africa", "oceania", "fictional"]);
+    const europe = names(at("europe").children);
+    expect(europe).toEqual([...europe].sort(compare));
+    expect(at("asia/cn").children).toEqual([]);
+    const states = names(at("north-america/us").children);
+    expect(states[0]).toBe("catalogue.national");
+    expect(states).toHaveLength(52);
+    expect(states.slice(1)).toEqual(states.slice(1).sort(compare));
+    expect(names(at("fictional/xw").children)[0]).toBe("catalogue.sets");
+    expect(names(at("blank").children)).toEqual(["Standard sizes", "From real plates", "From invented plates"]);
+  });
+  it("counts every template once at every level, sets aside", () => {
+    expect(tree.reduce((n, g) => n + g.metas.length, 0)).toBe(builtIn.length);
+    for (const node of byPath.values()) {
+      const below = node.children.filter((c) => c.kind !== "sets");
+      if (below.length > 0) expect(below.reduce((n, c) => n + c.metas.length, 0), node.path).toBe(node.metas.length);
+    }
+  });
+  it("finds an address, or the nearest one above it", () => {
+    expect(nodeAt(byPath, "north-america/us/us-tx")).toBe(at("north-america/us/us-tx"));
+    expect(nodeAt(byPath, "north-america/us/us-zz")).toBe(at("north-america/us"));
+    expect(nodeAt(byPath, "asia/zz/zz-1")).toBe(at("asia"));
+    expect(nodeAt(byPath, "nowhere")).toBeUndefined();
+    expect(nodeAt(byPath, "")).toBeUndefined();
+    expect(trail(at("fictional/xw/sets")).map((n) => n.path)).toEqual(["fictional", "fictional/xw", "fictional/xw/sets"]);
+  });
+  it("shares places with the editor's list, which knows no sets", () => {
+    for (const node of byPath.values()) expect(pathOf(placeOf(node))).toBe(node.kind === "sets" ? node.parent!.path : node.path);
+    expect(pathOf(EVERYWHERE)).toBe("");
+    expect(pathOf({ ...EVERYWHERE, group: "mine" })).toBe("mine");
+  });
+});
+
+describe("shelves", () => {
+  it("of every node hold its plates, each once", () => {
+    for (const node of byPath.values()) {
+      const cells = shelves(node.path).flatMap((s) => ids(s));
+      expect(cells.length, node.path).toBe(node.metas.length);
+      expect(new Set(cells).size, node.path).toBe(node.metas.length);
+    }
+  });
+  it("of a group are its countries, with a flag unless they are collections", () => {
+    expect(shelves("oceania").map((s) => s.path)).toEqual(at("oceania").children.map((n) => n.path));
+    expect(shelves("oceania").every((s) => s.flag)).toBe(true);
+    expect(shelves("blank").some((s) => s.flag)).toBe(false);
+  });
+  it("of a country are its classes, unless it is small", () => {
+    expect(shelves("asia/cn").map((s) => s.id)).toEqual([...CLASSES]);
+    expect(ids(shelves("asia/cn")[0]!)[0]).toBe("cn-passenger-blue");
+    const small = [...byPath.values()].filter((n) => n.kind === "country" && n.flag && n.children.length === 0 && n.metas.length <= UNDIVIDED);
+    expect(small.length).toBeGreaterThan(100);
+    for (const n of small) expect(shelves(n.path).map((s) => s.id), n.path).toEqual(["all"]);
+  });
+  it("of a country stay divided when a filter leaves few plates", () => {
+    const few = at("asia/cn").metas.slice(0, 2);
+    expect(shelves("asia/cn", few).map((s) => s.id)).not.toContain("all");
+    expect(shelves("asia/cn", [])).toEqual([]);
+  });
+  it("of a country with states are the states, national plates first", () => {
+    const list = shelves("north-america/us");
+    expect(list).toHaveLength(52);
+    expect(list[0]).toMatchObject({ title: { key: "catalogue.national" }, path: "north-america/us/national", count: at("north-america/us/national").metas.length });
+    expect(shelves("north-america/us/us-tx")[0]).toMatchObject({ id: "current" });
+  });
+  it("of a place of Homeworld are its own plates, then its sets", () => {
+    const [own, sets] = shelves("fictional/xw/xw-cm");
+    expect(own!.cells.some((c) => c.meta?.series)).toBe(false);
+    expect(sets).toMatchObject({ title: { key: "catalogue.sets" }, path: "fictional/xw/sets", count: 104 });
+    expect(shelves("fictional/xw/xw-ra")).toHaveLength(1);
+  });
+  it("name a plate without the place that the shelf names", () => {
+    const caption = (path: string, id: string) => shelves(path).flatMap((s) => s.cells).find((c) => c.meta?.id === id)!.caption;
+    expect(caption("north-america/us/us-ak", "us-ak-dealer")).toBe("Dealer");
+    expect(caption("north-america/us", "us-ak-dealer")).toBe("Dealer");
+    expect(caption("north-america", "us-ak-dealer")).toBe("Alaska · Dealer");
+    expect(caption("europe/de", "de-ddr")).toBe("East Germany · 1953 format");
+    expect(caption("oceania", "wf-standard")).toBe("Wallis and Futuna");
+    expect(caption("fictional/xw/xw-cm", "xw-cn-u03-beijing")).toBe("Beijing · Unified format 3 (theme colour)");
+  });
+  it("of a search are the countries it finds something in", () => {
+    const found = filterTemplates(builtIn, { query: "standard" });
+    const list = resultShelves(tree, found, "en");
+    expect(list.reduce((n, s) => n + s.count, 0)).toBe(found.length);
+    expect(resultShelves(tree, filterTemplates(builtIn, { query: "es-standard" }), "en").map((s) => s.path)).toEqual(["europe/es"]);
+  });
+});
+
+describe("shelves of sets", () => {
+  const all = at("fictional/xw/sets").metas;
+  it("are 26 formats of 8 places, or 8 places of 26 formats", () => {
+    expect(seriesShelves(all, "format", "en").map((s) => s.count)).toEqual(Array(26).fill(8));
+    const places = seriesShelves(all, "place", "zh");
+    expect(places.map((s) => s.count)).toEqual(Array(8).fill(26));
+    expect(places[4]!.title).toEqual({ text: "北京" });
+    expect(places[4]!.cells[2]!.caption).toBe("统一式 3（主题色）");
+  });
+  it("keep a place in the row for what a series lacks", () => {
+    const missing = new Set(["xw-cn-u02-north-viking", "xw-cn-u02-sichuan"]);
+    const some = all.filter((m) => [1, 2].includes(m.series!.order) && !missing.has(m.id));
+    const [first, second] = seriesShelves(some, "format", "en");
+    expect(ids(first!)).toHaveLength(8);
+    expect(second!.cells.map((c) => c.meta === null)).toEqual([false, true, false, false, false, false, false, true]);
+    expect(second!.count).toBe(6);
+    // Every column is one place.
+    expect(second!.cells.map((c) => c.caption)).toEqual(first!.cells.map((c) => c.caption));
+    const viking = seriesShelves(some, "place", "en")[1]!;
+    expect(ids(viking)).toEqual(["xw-cn-u01-north-viking", undefined]);
+    expect(viking.count).toBe(1);
+  });
+});
+
+describe("the number of tiles in a row", () => {
+  it.each([
+    [false, 1094, 1440, 900, 6, 1], [false, 515, 861, 700, 3, 1], [false, 60, 861, 700, 1, 1],
+    [true, 340, 390, 844, 2, 2], [true, 550, 600, 900, 3, 2], [true, 700, 760, 1100, 4, 2], [true, 770, 820, 1180, 4, 2],
+    [true, 620, 667, 331, 4, 2], [true, 800, 874, 402, 5, 2],
+  ])("phone %s, %i px of a window of %i x %i: %i in %i rows", (phone, width, w, h, columns, rows) => expect(gridFor(phone, width, { width: w, height: h })).toEqual({ columns, rows }));
+});

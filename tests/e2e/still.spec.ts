@@ -1,7 +1,7 @@
 /** Where one presses, nothing moves: see src/ui/still.ts. */
 
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { choose, exported, importFile, isPhone, open, panel, save, view } from "./helpers";
+import { choose, exported, importFile, isPhone, open, panel, save } from "./helpers";
 
 type How = "click" | "tap";
 type Place = "start" | "center" | "end";
@@ -18,6 +18,7 @@ async function scrollTo(control: Locator, place: Place) {
   await control.evaluate((e, block) => {
     const scroller = e.closest("aside, .page")!;
     e.scrollIntoView({ block });
+    // The head of a shelf stays at the top too, but only over the plates of that shelf.
     const head = scroller.querySelector(".panel-head");
     const hidden = head ? head.getBoundingClientRect().bottom - e.getBoundingClientRect().top : 0;
     if (hidden > 0 && !head!.contains(e)) scroller.scrollTop -= hidden + 4;
@@ -201,24 +202,61 @@ test("adding a text leads to its name, and leaving or deleting it back to the sa
   expect((await exported(page)).layers.filter((l) => !l.role)).toHaveLength(PLACES.length);
 });
 
-test("chips above the lists of templates", async ({ page, hasTouch }) => {
+test("chips above the list of templates", async ({ page, hasTouch }) => {
   test.slow();
   await open(page);
   await save(page);
-  for (const where of ["Design", "Templates"] as const) {
-    await view(page, where);
-    if (where === "Design") await panel(page, "Templates");
-    const scroller = page.locator(where === "Design" ? ".left" : ".page");
-    for (const how of presses(hasTouch)) {
-      // From the longest list to the shortest and back, with the chips at the top edge.
-      for (const name of ["Mine", "All", "Fictional", "Mine", "Blank"]) {
-        const chip = page.locator(".chip").filter({ hasText: new RegExp(`^${name}$`) });
-        await chip.evaluate((e) => e.scrollIntoView({ block: "nearest", inline: "center" }));
-        await scroller.evaluate((e) => (e.scrollTop += e.querySelector(".chips")!.getBoundingClientRect().top - e.getBoundingClientRect().top - 2));
-        await page.evaluate(() => new Promise(requestAnimationFrame));
-        expect(await press(page, chip, how), `${where} ${how} ${name}`).toBeLessThanOrEqual(1);
-        await expect(chip).toHaveAttribute("aria-pressed", "true");
-      }
+  await panel(page, "Templates");
+  for (const how of presses(hasTouch)) {
+    // From the longest list to the shortest and back, with the chips at the top edge.
+    for (const name of ["Mine", "All", "Fictional", "Mine", "Blank"]) {
+      const chip = page.locator(".chip").filter({ hasText: new RegExp(`^${name}$`) });
+      await chip.evaluate((e) => e.scrollIntoView({ block: "nearest", inline: "center" }));
+      await page.locator(".left").evaluate((e) => (e.scrollTop += e.querySelector(".chips")!.getBoundingClientRect().top - e.getBoundingClientRect().top - 2));
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+      expect(await press(page, chip, how), `${how} ${name}`).toBeLessThanOrEqual(1);
+      await expect(chip).toHaveAttribute("aria-pressed", "true");
+    }
+  }
+});
+
+test("the controls of the Templates page", async ({ page, hasTouch }) => {
+  test.slow();
+  await page.goto("./#/templates/fictional/xw/sets");
+  await expect(page.locator(".shelf")).toHaveCount(26);
+  const top = page.locator(".page-head button");
+  for (const how of presses(hasTouch)) {
+    // With all shelves open or closed the page is long or short, and the controls are at any height.
+    for (const _ of [1, 2]) expect(await moved(page, top, how), how).toEqual([]);
+    if (isPhone(page)) expect(await moved(page, page.locator(".filters > button"), how), how).toEqual([]);
+    await page.getByRole("button", { name: "By format" }).click();
+    const some = page.locator('.shelf[data-shelf$="-02"] .shelf-more, .shelf[data-shelf$="-26"] .shelf-more');
+    for (const _ of [1, 2]) expect(await moved(page, some, how), how).toEqual([]);
+  }
+});
+
+test("the rows of the catalogue", async ({ page, hasTouch }) => {
+  test.slow();
+  await page.goto("./#/templates/north-america/us");
+  await expect(page.locator(".shelf")).toHaveCount(52);
+  const row = (path: string) => page.locator(`[data-path="${path}"]`);
+  if (isPhone(page)) await page.locator(".path-bar .menu-button").click();
+  const place = async (path: string) => (await row(path).boundingBox())!.y;
+  for (const how of presses(hasTouch)) {
+    // Closing the longest branch from its last row on, where the tree becomes much shorter.
+    for (const _ of ["close", "open"]) {
+      await row("north-america/us").evaluate((e) => e.scrollIntoView({ block: "end" }));
+      const before = await place("north-america/us");
+      await row("north-america/us").locator(".twist")[how]();
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+      expect(Math.abs((await place("north-america/us")) - before), how).toBeLessThanOrEqual(1);
+    }
+    for (const path of ["fictional", "south-america", "north-america/us"]) {
+      await row(path).evaluate((e) => e.scrollIntoView({ block: "nearest" }));
+      const before = await place(path);
+      await row(path)[how]();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      expect(Math.abs((await place(path)) - before), `${how} ${path}`).toBeLessThanOrEqual(1);
     }
   }
 });

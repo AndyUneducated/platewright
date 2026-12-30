@@ -1,4 +1,4 @@
-import { Component, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { Component, useEffect, type ReactNode } from "react";
 import { t as translateNow, useT } from "../i18n";
 import { moveLayer } from "../model/ops";
 import { startFresh } from "../startup";
@@ -11,27 +11,14 @@ import { Inspector } from "./Inspector";
 import { deleteSelected, duplicateSelected } from "./LayerPanel";
 import { DialogHost, Toasts } from "./overlays";
 import { useKeyboardRoom } from "./phone";
+import { useRoute } from "./route";
 import { SavedView } from "./SavedView";
 import { useStillControls } from "./still";
-import { TemplateColumn, TemplatesView } from "./TemplateList";
-
-export type View = "design" | "templates" | "mine";
-
-/** What the address of the Mine page was called at first. Old links keep working. */
-const OLD_MINE = "#/saved";
-const readView = (): View => (location.hash === "#/templates" ? "templates" : location.hash === "#/mine" || location.hash === OLD_MINE ? "mine" : "design");
-const subscribeHash = (run: () => void) => {
-  const onChange = () => {
-    if (location.hash === OLD_MINE) history.replaceState(history.state, "", "#/mine");
-    run();
-  };
-  onChange();
-  addEventListener("hashchange", onChange);
-  return () => removeEventListener("hashchange", onChange);
-};
+import { TemplateColumn } from "./TemplateList";
+import { TemplatesPage } from "./TemplatesPage";
 
 export function App() {
-  const view = useSyncExternalStore(subscribeHash, readView);
+  const { view, path, hash } = useRoute();
   const theme = useSettings((s) => s.theme);
   const language = useSettings((s) => s.language);
   useKeyboardRoom();
@@ -46,8 +33,8 @@ export function App() {
   }, [language]);
   return (
     <div className={`app view-${view}`}>
-      <Header view={view} />
-      {view === "templates" ? <TemplatesView /> : view === "mine" ? <SavedView /> : <Editor />}
+      <Header view={view} hash={hash} />
+      {view === "templates" ? <TemplatesPage path={path} /> : view === "mine" ? <SavedView /> : <Editor />}
       <DialogHost />
       <Toasts />
     </div>

@@ -124,164 +124,151 @@ test.describe("sections of the inspector", () => {
   });
 });
 
-for (const where of ["Design", "Templates"] as const) {
-  test.describe(`places in the template list: ${where}`, () => {
-    const start = async (page: Page) => {
-      const problems = await open(page);
-      if (where === "Templates") await view(page, "Templates");
-      await expect(tiles(page).first()).toBeAttached();
-      return problems;
-    };
+test.describe("places in the template list", () => {
+  const start = async (page: Page) => {
+    const problems = await open(page);
+    await expect(tiles(page).first()).toBeAttached();
+    return problems;
+  };
 
-    test("continent, country, state: counts match the tiles", async ({ page }) => {
-      const problems = await start(page);
-      const total = await tiles(page).count();
-      await expect(menuButton(page, "Country")).toHaveCount(0);
-      await chip(page, "North America").click();
-      const country = menuButton(page, "Country");
-      await expect(country).toHaveAccessibleName("Country: All countries");
-      await expect(menuButton(page, "State or province")).toHaveCount(0);
-      await country.click();
-      await expect(list(page).getByRole("option").first()).toHaveAttribute("data-value", "all");
-      const all = await countOf(page, "all");
-      expect(all).toBeLessThan(total);
-      await expect(tiles(page)).toHaveCount(all);
-      await expect(option(page, "US").locator(".flag img")).toHaveAttribute("src", /^data:image\/svg/);
-      const us = await countOf(page, "US");
-      await option(page, "US").click();
-      await expect(tiles(page)).toHaveCount(us);
-      await expect(country).toHaveAccessibleName("Country: United States");
+  test("continent, country, state: counts match the tiles", async ({ page }) => {
+    const problems = await start(page);
+    const total = await tiles(page).count();
+    await expect(menuButton(page, "Country")).toHaveCount(0);
+    await chip(page, "North America").click();
+    const country = menuButton(page, "Country");
+    await expect(country).toHaveAccessibleName("Country: All countries");
+    await expect(menuButton(page, "State or province")).toHaveCount(0);
+    await country.click();
+    await expect(list(page).getByRole("option").first()).toHaveAttribute("data-value", "all");
+    const all = await countOf(page, "all");
+    expect(all).toBeLessThan(total);
+    await expect(tiles(page)).toHaveCount(all);
+    await expect(option(page, "US").locator(".flag img")).toHaveAttribute("src", /^data:image\/svg/);
+    const us = await countOf(page, "US");
+    await option(page, "US").click();
+    await expect(tiles(page)).toHaveCount(us);
+    await expect(country).toHaveAccessibleName("Country: United States");
 
-      const state = menuButton(page, "State or province");
-      await expect(state).toHaveAccessibleName("State or province: All states/provinces");
-      for (const [code, name] of [["US-CA", "California"], ["national", "National plates"]] as const) {
-        await state.click();
-        const count = await countOf(page, code);
-        expect(count).toBeGreaterThan(0);
-        await option(page, code).click();
-        await expect(tiles(page)).toHaveCount(count);
-        await expect(state).toHaveAccessibleName(`State or province: ${name}`);
-      }
-      // A country without subdivisions has no third level.
-      await pick(page, "Country", "CU");
-      await expect(state).toHaveCount(0);
-      expect(problems).toEqual([]);
-    });
-
-    test("a change on one level resets those below", async ({ page }) => {
-      // Six picks on the page of every template: 17 to 27 s on a loaded machine, against a limit of 30 s.
-      test.slow();
-      await start(page);
-      await chip(page, "North America").click();
-      await pick(page, "Country", "US");
-      await pick(page, "State or province", "US-TX");
-      await pick(page, "Country", "CA");
-      await expect(menuButton(page, "State or province")).toHaveAccessibleName("State or province: All states/provinces");
-      await pick(page, "State or province", "CA-ON");
-      await chip(page, "Europe").click();
-      await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: All countries");
-      await expect(menuButton(page, "State or province")).toHaveCount(0);
-      await chip(page, "North America").click();
-      await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: All countries");
-      await chip(page, "All").click();
-      await expect(menuButton(page, "Country")).toHaveCount(0);
-    });
-
-    test("search stays inside the place, and can leave it", async ({ page }) => {
-      await start(page);
-      await chip(page, "North America").click();
-      await pick(page, "Country", "US");
-      const search = page.getByRole("searchbox");
-      await search.fill("standard");
-      await menuButton(page, "State or province").click();
-      const found = await countOf(page, "all");
-      await expect(tiles(page)).toHaveCount(found);
-      await page.keyboard.press("Escape");
-      await search.fill("germany standard");
-      await expect(page.getByText("Nothing in United States matches.")).toBeVisible();
-      await page.getByRole("button", { name: /^Search all templates/ }).click();
-      await expect(page.getByTestId("template-de-standard")).toBeVisible();
-      await expect(search).toHaveValue("germany standard");
-      await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "true");
-      // What exists nowhere is not promised elsewhere.
-      await chip(page, "Asia").click();
-      await search.fill("zzzz");
-      await expect(page.getByText("No template matches")).toBeVisible();
-      await expect(page.getByRole("button", { name: /^Search all templates/ })).toHaveCount(0);
-    });
-
-    test("blank plates come in collections", async ({ page }) => {
-      await start(page);
-      await chip(page, "Blank").click();
-      const menu = menuButton(page, "Collection");
-      await menu.click();
-      const codes = await list(page).getByRole("option").evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.value!));
-      expect(codes).toEqual(["all", "XB", "XR", "XV"]);
-      await expect(list(page).locator(".flag")).toHaveCount(0);
-      await page.keyboard.press("Escape");
-      for (const [code, name] of [["XB", "Standard sizes"], ["XR", "From real plates"], ["XV", "From invented plates"]] as const) {
-        await menu.click();
-        const count = await countOf(page, code);
-        expect(count).toBeGreaterThan(0);
-        await option(page, code).click();
-        await expect(menu).toHaveAccessibleName(`Collection: ${name}`);
-        await expect(tiles(page)).toHaveCount(count);
-      }
-    });
-
-    test("fictional plates come in collections, those of Homeworld by place", async ({ page }) => {
-      const problems = await start(page);
-      await chip(page, "Fictional").click();
-      const menu = menuButton(page, "Collection");
-      await menu.click();
-      await expect(list(page).locator(".menu-name")).toHaveText(["All collections", "Invented lands", "Homeworld (World Atlas)"]);
-      await expect(list(page).locator(".flag")).toHaveCount(0);
-      const [all, lands, homeworld] = [await countOf(page, "all"), await countOf(page, "XF"), await countOf(page, "XW")];
-      expect(lands + homeworld).toBe(all);
-      await expect(tiles(page)).toHaveCount(all);
-      if (where === "Templates") await expect(page.locator(".country h3")).toHaveText(["Invented lands", "Homeworld (World Atlas)"]);
-      await option(page, "XF").click();
-      await expect(tiles(page)).toHaveCount(lands);
-      await expect(menuButton(page, "Place")).toHaveCount(0);
-      await pick(page, "Collection", "XW");
-      await expect(tiles(page)).toHaveCount(homeworld);
-
-      const place = menuButton(page, "Place");
-      await expect(place).toHaveAccessibleName("Place: All places");
-      const names: Record<string, string> = { "XW-CM": "China mainland", "XW-CN": "China's overseas territories", "XW-IL": "Ilmara", "XW-RA": "Ranova", "XW-US": "California", "XW-VE": "Vedra" };
-      await place.click();
-      const codes = await list(page).getByRole("option").evaluateAll((entries) => entries.map((e) => (e as HTMLElement).dataset.value!).slice(1));
-      await page.keyboard.press("Escape");
-      expect(codes.toSorted()).toEqual(Object.keys(names));
-      let sum = 0;
-      for (const code of codes) {
-        await place.click();
-        const count = await countOf(page, code);
-        expect(count).toBeGreaterThan(0);
-        sum += count;
-        await option(page, code).click();
-        await expect(place).toHaveAccessibleName(`Place: ${names[code]}`);
-        await expect(tiles(page)).toHaveCount(count);
-      }
-      expect(sum).toBe(homeworld);
-      expect(problems).toEqual([]);
-    });
+    const state = menuButton(page, "State or province");
+    await expect(state).toHaveAccessibleName("State or province: All states/provinces");
+    for (const [code, name] of [["US-CA", "California"], ["national", "National plates"]] as const) {
+      await state.click();
+      const count = await countOf(page, code);
+      expect(count).toBeGreaterThan(0);
+      await option(page, code).click();
+      await expect(tiles(page)).toHaveCount(count);
+      await expect(state).toHaveAccessibleName(`State or province: ${name}`);
+    }
+    // A country without subdivisions has no third level.
+    await pick(page, "Country", "CU");
+    await expect(state).toHaveCount(0);
+    expect(problems).toEqual([]);
   });
-}
 
-test("the chosen place is the same in the editor and on the Templates page", async ({ page }) => {
+  test("a change on one level resets those below", async ({ page }) => {
+    // Six picks in the list of every template: 17 to 27 s on a loaded machine, against a limit of 30 s.
+    test.slow();
+    await start(page);
+    await chip(page, "North America").click();
+    await pick(page, "Country", "US");
+    await pick(page, "State or province", "US-TX");
+    await pick(page, "Country", "CA");
+    await expect(menuButton(page, "State or province")).toHaveAccessibleName("State or province: All states/provinces");
+    await pick(page, "State or province", "CA-ON");
+    await chip(page, "Europe").click();
+    await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: All countries");
+    await expect(menuButton(page, "State or province")).toHaveCount(0);
+    await chip(page, "North America").click();
+    await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: All countries");
+    await chip(page, "All").click();
+    await expect(menuButton(page, "Country")).toHaveCount(0);
+  });
+
+  test("search stays inside the place, and can leave it", async ({ page }) => {
+    await start(page);
+    await chip(page, "North America").click();
+    await pick(page, "Country", "US");
+    const search = page.getByRole("searchbox");
+    await search.fill("standard");
+    await menuButton(page, "State or province").click();
+    const found = await countOf(page, "all");
+    await expect(tiles(page)).toHaveCount(found);
+    await page.keyboard.press("Escape");
+    await search.fill("germany standard");
+    await expect(page.getByText("Nothing in United States matches.")).toBeVisible();
+    await page.getByRole("button", { name: /^Search all templates/ }).click();
+    await expect(page.getByTestId("template-de-standard")).toBeVisible();
+    await expect(search).toHaveValue("germany standard");
+    await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "true");
+    // What exists nowhere is not promised elsewhere.
+    await chip(page, "Asia").click();
+    await search.fill("zzzz");
+    await expect(page.getByText("No template matches")).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Search all templates/ })).toHaveCount(0);
+  });
+
+  test("blank plates come in collections", async ({ page }) => {
+    await start(page);
+    await chip(page, "Blank").click();
+    const menu = menuButton(page, "Collection");
+    await menu.click();
+    const codes = await list(page).getByRole("option").evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.value!));
+    expect(codes).toEqual(["all", "XB", "XR", "XV"]);
+    await expect(list(page).locator(".flag")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    for (const [code, name] of [["XB", "Standard sizes"], ["XR", "From real plates"], ["XV", "From invented plates"]] as const) {
+      await menu.click();
+      const count = await countOf(page, code);
+      expect(count).toBeGreaterThan(0);
+      await option(page, code).click();
+      await expect(menu).toHaveAccessibleName(`Collection: ${name}`);
+      await expect(tiles(page)).toHaveCount(count);
+    }
+  });
+
+  test("fictional plates come in collections, those of Homeworld by place", async ({ page }) => {
+    const problems = await start(page);
+    await chip(page, "Fictional").click();
+    const menu = menuButton(page, "Collection");
+    await menu.click();
+    await expect(list(page).locator(".menu-name")).toHaveText(["All collections", "Invented lands", "Homeworld (World Atlas)"]);
+    await expect(list(page).locator(".flag")).toHaveCount(0);
+    const [all, lands, homeworld] = [await countOf(page, "all"), await countOf(page, "XF"), await countOf(page, "XW")];
+    expect(lands + homeworld).toBe(all);
+    await expect(tiles(page)).toHaveCount(all);
+    await option(page, "XF").click();
+    await expect(tiles(page)).toHaveCount(lands);
+    await expect(menuButton(page, "Place")).toHaveCount(0);
+    await pick(page, "Collection", "XW");
+    await expect(tiles(page)).toHaveCount(homeworld);
+
+    const place = menuButton(page, "Place");
+    await expect(place).toHaveAccessibleName("Place: All places");
+    const names: Record<string, string> = { "XW-CM": "China mainland", "XW-CN": "China's overseas territories", "XW-IL": "Ilmara", "XW-RA": "Ranova", "XW-US": "California", "XW-VE": "Vedra" };
+    await place.click();
+    const codes = await list(page).getByRole("option").evaluateAll((entries) => entries.map((e) => (e as HTMLElement).dataset.value!).slice(1));
+    await page.keyboard.press("Escape");
+    expect(codes.toSorted()).toEqual(Object.keys(names));
+    let sum = 0;
+    for (const code of codes) {
+      await place.click();
+      const count = await countOf(page, code);
+      expect(count).toBeGreaterThan(0);
+      sum += count;
+      await option(page, code).click();
+      await expect(place).toHaveAccessibleName(`Place: ${names[code]}`);
+      await expect(tiles(page)).toHaveCount(count);
+    }
+    expect(sum).toBe(homeworld);
+    expect(problems).toEqual([]);
+  });
+});
+
+test("the chosen place does not depend on the language", async ({ page }) => {
   await open(page);
   await chip(page, "Europe").click();
-  await pick(page, "Country", "CH");
-  await pick(page, "State or province", "CH-ZH");
-  const count = await tiles(page).count();
-  await view(page, "Templates");
-  await expect(menuButton(page, "State or province")).toHaveAccessibleName("State or province: Zürich");
-  await expect(tiles(page)).toHaveCount(count);
   await pick(page, "Country", "DE");
-  await view(page, "Design");
-  await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: Germany");
-  // Names follow the language, the choice does not change.
   await page.getByRole("button", { name: "Switch language" }).click();
   await expect(page.getByTestId("country-menu").locator(".menu-button")).toHaveAccessibleName("国家或地区: 德国");
 });
@@ -388,12 +375,10 @@ test("the last plate that is deleted takes the Mine chip with it", async ({ page
   await open(page);
   await expect(chip(page, "Mine")).toHaveCount(0);
   await save(page);
-  await view(page, "Templates");
+  await panel(page, "Templates");
   await chip(page, "Mine").click();
   await expect(tiles(page)).toHaveCount(1);
   await expect(page.locator(".menus")).toHaveCount(0);
-  await expect(page.locator(".count")).toHaveCount(0);
-  await expect(page.getByLabel("Accuracy")).toBeDisabled();
   // A name that nothing in the collection has: the message leads to the templates.
   await page.getByRole("searchbox").fill("de-standard");
   await expect(page.locator(".empty")).toContainText("Nothing in Mine matches.");
@@ -401,7 +386,8 @@ test("the last plate that is deleted takes the Mine chip with it", async ({ page
   await view(page, "Mine");
   await page.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
-  await view(page, "Templates");
+  await view(page, "Design");
+  await panel(page, "Templates");
   await expect(chip(page, "Mine")).toHaveCount(0);
   await expect(chip(page, "All")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("template-de-standard")).toBeAttached();

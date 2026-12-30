@@ -24,27 +24,10 @@
       "const": 1
     },
     "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-      "maxLength": 100
+      "$ref": "#/$defs/slug"
     },
     "names": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "en",
-        "zh"
-      ],
-      "properties": {
-        "en": {
-          "type": "string",
-          "minLength": 1
-        },
-        "zh": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
+      "$ref": "#/$defs/names"
     },
     "country": {
       "type": "string",
@@ -53,6 +36,49 @@
     "subdivision": {
       "type": "string",
       "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+    },
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "order",
+        "names",
+        "member"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "member": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "order",
+            "names"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/slug"
+            },
+            "order": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "names": {
+              "$ref": "#/$defs/names"
+            }
+          }
+        }
+      }
     },
     "category": {
       "enum": [
@@ -111,6 +137,31 @@
         },
         "layers": {
           "$ref": "design.schema.json#/$defs/layers"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "names": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zh": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

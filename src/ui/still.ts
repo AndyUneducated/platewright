@@ -10,8 +10,10 @@
 import { useEffect } from "react";
 
 /** Everything that scrolls and holds controls. Lists in menus are not here: a choice closes them. */
-const PANELS = "aside, .page";
-const CONTROLS = "button, input, select, textarea, summary, label, a";
+const PANELS = "aside, .page, .tree-scroll";
+const CONTROLS = "button, input, select, textarea, summary, label, a, [role=treeitem]";
+/** A shelf of templates: its head sticks to the top of the panel, so the shelf stands for the controls in it. */
+const SHELF = ".shelf";
 /** Set on a panel: blank room at its end, so that it can stay scrolled when its content becomes shorter. See src/styles.css. */
 const ROOM = "--room";
 /** Set on a panel: blank room below the properties of a layer, when they are too short to reach down to the pressed row of the layer list. */
@@ -26,7 +28,7 @@ interface Held {
 }
 let held: Held | null = null;
 
-const placeOf = (control: Element, panel: HTMLElement) => control.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
+const placeOf = (control: Element, panel: HTMLElement) => (control.closest(SHELF) ?? control).getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
 const blank = (panel: HTMLElement, name: string) => parseFloat(panel.style.getPropertyValue(name)) || 0;
 
 function setBlank(panel: HTMLElement, name: string, size: number) {
@@ -70,6 +72,14 @@ function keep() {
   held.place = placeOf(control, panel);
   held.scroll = panel.scrollTop;
   observer?.takeRecords(); // the changes made here
+}
+
+/** Scrolls a panel from inside the app, so that a pressed control does not bring it back. */
+export function scrollHeld(panel: HTMLElement, to: number) {
+  scrollPanel(panel, to);
+  if (held?.panel !== panel) return;
+  held.place = placeOf(held.control, panel);
+  held.scroll = panel.scrollTop;
 }
 
 /** For a panel whose content is replaced by something that has nothing to do with a pressed control. */

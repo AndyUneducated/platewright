@@ -202,20 +202,25 @@ test("a plate of the collection serves as a template, in both lists", async ({ p
   await serial(page).fill("MINE 1");
   await save(page);
   const { id } = await exported(page);
-  const chips = page.locator(".chip");
+  const tile = page.getByRole("button", { name: /^New from this: / });
+  const search = page.getByRole("searchbox");
   for (const where of ["Design", "Templates"] as const) {
     await view(page, where);
-    if (where === "Design") await panel(page, "Templates");
-    await expect(chips.nth(1)).toHaveText("Mine");
-    await expect(chips.first()).toHaveText("All");
-    const tile = page.getByRole("button", { name: /^New from this: / });
-    await chips.first().click();
-    await expect(tile).toHaveCount(0); // with All only a search finds it
-    await page.getByRole("searchbox").fill("small vehicle");
-    await expect(tile).toHaveCount(where === "Design" ? 1 : 2);
-    await page.getByRole("searchbox").fill("");
-    await chips.nth(1).click();
-    await expect(page.locator(".tile")).toHaveCount(where === "Design" ? 1 : 2);
+    const count = where === "Design" ? 1 : 2;
+    if (where === "Design") {
+      await panel(page, "Templates");
+      const chips = page.locator(".chip");
+      await expect(chips.nth(1)).toHaveText("Mine");
+      await expect(chips.first()).toHaveText("All");
+      await expect(tile).toHaveCount(0); // with All only a search finds it
+    } else await page.goto("./#/templates/asia");
+    await search.fill("small vehicle");
+    await expect(tile).toHaveCount(count);
+    await search.fill("");
+    await expect(tile).toHaveCount(0);
+    if (where === "Design") await page.locator(".chip").nth(1).click();
+    else await page.goto("./#/templates/mine");
+    await expect(page.locator(".tile")).toHaveCount(count);
     await expect(tile.first().locator("img")).toBeVisible();
     await tile.last().click();
     await panel(page, "Text");
@@ -239,9 +244,10 @@ test("the template browser searches and filters", async ({ page }) => {
   await expect(all.locator(".tile")).toHaveCount(1);
   await expect(all.locator(".tile img")).toBeVisible();
   await all.getByRole("searchbox").fill("");
+  if (isPhone(page)) await all.getByRole("button", { name: "Filters" }).click();
   await all.getByLabel("Vehicle class").selectOption("electric");
   await expect(all.getByTestId("template-cn-new-energy-small")).toBeVisible();
-  await expect(all.getByTestId("template-de-standard")).toHaveCount(0);
+  await expect(all.getByTestId("template-cn-passenger-blue")).toHaveCount(0);
   await all.getByLabel("Accuracy").selectOption("blank");
   await expect(all.getByText("No template matches")).toBeVisible();
 });

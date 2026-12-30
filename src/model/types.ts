@@ -234,6 +234,17 @@ export interface SerialFormat {
   segments?: SerialSegment[];
 }
 
+/**
+ * A set of plates of one design system, and which plate of it this is. All templates with the same
+ * `id` agree on `order` and `names`; the members mean the same in every series of a country.
+ */
+export interface Series {
+  id: string;
+  order: number;
+  names: LocalText;
+  member: { id: string; order: number; names: LocalText };
+}
+
 export interface Template {
   format: "platewright-template";
   version: 1;
@@ -243,6 +254,8 @@ export interface Template {
   country: string;
   /** ISO 3166-2, for example "US-CA". */
   subdivision?: string;
+  /** Set when the plate belongs to a set of one design system. */
+  series?: Series;
   category: Category;
   fidelity: Fidelity;
   era?: string;

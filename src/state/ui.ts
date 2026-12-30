@@ -2,16 +2,34 @@
 
 import { create } from "zustand";
 import type { ExportSettings } from "../export";
+import type { SetsBy } from "../templates/catalogue";
 import type { Place } from "../templates/library";
 
 export type PhoneTab = "templates" | "text" | "style" | "parts" | "export";
 
+export interface CatalogueState {
+  /** Address of the node shown last. Null when the editor's list has been set to another place since. */
+  node: string | null;
+  /** Addresses of the open branches of the tree. */
+  branches: string[];
+  /** Ids of the open shelves, by the address of the node they are on. */
+  shelves: Record<string, string[]>;
+  setsBy: SetsBy;
+  /** How far the page of each node is scrolled, and the tree. */
+  scroll: Record<string, number>;
+}
+
 interface UiState {
   tab: PhoneTab;
   setTab(tab: PhoneTab): void;
-  /** Where the template lists look. Both lists share it, until the page is closed. */
+  /** Where the list beside the editor looks. The Templates page sets it too, and starts from it. Until the page is closed. */
   place: Place;
   setPlace(place: Place): void;
+  /** The Templates page, until the page is closed. */
+  catalogue: CatalogueState;
+  setCatalogue(patch: Partial<CatalogueState>): void;
+  /** Set when the draft or the first plate has been opened, or could not be. */
+  started: boolean;
   exportSettings: ExportSettings;
   /** Name of the template that is being loaded. */
   opening: string | null;
@@ -23,7 +41,10 @@ export const useUi = create<UiState>()((set) => ({
   setTab: (tab) => set({ tab }),
   opening: null,
   place: { group: "all", country: "all", subdivision: "all" },
-  setPlace: (place) => set({ place }),
+  setPlace: (place) => set((s) => ({ place, catalogue: { ...s.catalogue, node: null } })),
+  catalogue: { node: null, branches: [], shelves: {}, setsBy: "format", scroll: {} },
+  setCatalogue: (patch) => set((s) => ({ catalogue: { ...s.catalogue, ...patch } })),
+  started: false,
   exportSettings: { format: "svg", dpi: 300, transparent: true, editable: true },
   setExport: (patch) => set((s) => ({ exportSettings: { ...s.exportSettings, ...patch } })),
 }));

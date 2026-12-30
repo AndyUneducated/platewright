@@ -6,7 +6,7 @@ import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
 import { matchesPattern, mirrorText } from "../../src/model/serial";
-import { PSEUDO_COUNTRIES, type Design, type Template } from "../../src/model/types";
+import type { Design, Template } from "../../src/model/types";
 import { choose, draftText, exported, importFile, isPhone, open, panel, pick, save, serial, standIns, storageChecked, store, storedKeys, view } from "./helpers";
 
 const ARABIC = /\p{Script=Arabic}/u;
@@ -35,7 +35,7 @@ test.describe("thumbnails", () => {
   test("are ready-made pictures", async ({ page }) => {
     const files: string[] = [];
     page.on("request", (r) => files.push(new URL(r.url()).pathname));
-    await page.goto("./#/templates");
+    await page.goto("./#/templates/north-america/us");
     const pictures = page.getByTestId("templates-view").locator(".tile img");
     await expect
       .poll(() => pictures.evaluateAll((all) => (all as HTMLImageElement[]).filter((i) => i.complete && i.naturalHeight > 0 && /\/thumbs\/[a-z0-9-]+\.svg$/.test(i.src)).length))
@@ -48,7 +48,7 @@ test.describe("thumbnails", () => {
 
   test("are drawn in the page when the picture is missing", async ({ page }) => {
     await page.route("**/thumbs/blank-440.svg", (route) => route.abort());
-    await page.goto("./#/templates");
+    await page.goto("./#/templates/blank");
     // Drawing takes about 0.1 s; a starved CI machine with tracing on has taken over 5 s, so the usual limit is too tight here.
     await expect(page.getByTestId("template-blank-440").locator("img")).toHaveAttribute("src", /^data:image\/svg\+xml/, { timeout: 15_000 });
   });
@@ -69,53 +69,69 @@ test("off-screen tiles are skipped in blocks, but not in WebKit, which freezes o
   expect(skipped.boxes).toBeLessThanOrEqual(Math.ceil(skipped.total / 60));
 });
 
-test("the full-page browser skips countries, not single tiles", async ({ page, browserName }) => {
-  await page.goto("./#/templates");
-  await expect(page.locator(".country").first()).toBeAttached();
-  const { boxes, countries, blocks, stray } = await page.getByTestId("templates-view").evaluate((view) => {
+test("the Templates page skips shelves, not single tiles", async ({ page, browserName }) => {
+  await page.goto("./#/templates/north-america");
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(page.locator(".shelf .tile").nth(700)).toBeAttached();
+  const { boxes, shelves, blocks, largest, stray } = await page.getByTestId("templates-view").evaluate((view) => {
     const all = [...view.querySelectorAll("*")].filter((e) => getComputedStyle(e).getPropertyValue("content-visibility") === "auto");
-    const sizes = [...view.querySelectorAll(".country")].map((c) => c.querySelectorAll(".tile").length);
+    const parts = [...view.querySelectorAll(".cell-block")];
     return {
       boxes: all.length,
-      countries: sizes.length,
-      blocks: sizes.reduce((n, size) => n + (size > 60 ? Math.ceil(size / 60) : 0), 0),
-      stray: [...view.querySelectorAll(".country .tile")].filter((t) => !all.some((box) => box.contains(t))).length,
+      shelves: view.querySelectorAll(".shelf").length,
+      blocks: parts.length,
+      largest: Math.max(...parts.map((b) => b.querySelectorAll(".tile").length)),
+      stray: [...view.querySelectorAll(".shelf .tile")].filter((t) => !all.some((box) => box.contains(t))).length,
     };
   });
+  // The United States alone are 502 tiles.
+  expect(blocks).toBeGreaterThan(8);
+  expect(largest).toBeLessThanOrEqual(60);
   // A box for each tile made every trace snapshot quadratic, see src/styles.css.
-  expect(boxes).toBe(browserName === "webkit" ? 0 : countries + blocks);
+  expect(boxes).toBe(browserName === "webkit" ? 0 : shelves + blocks);
   if (browserName !== "webkit") expect(stray).toBe(0);
 });
 
-test("country headings carry a flag, other sections do not", async ({ page }) => {
+test("skipped shelves have the height they will have", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "nothing is skipped there");
+  await page.goto("./#/templates/north-america/us");
+  await expect(page.locator(".shelf")).toHaveCount(52);
+  await page.getByRole("button", { name: "Expand all" }).click();
+  // Otherwise the scroll bar jumps, and a page that is scrolled back to its place misses it.
+  const content = page.locator(".catalogue .page");
+  const guessed = await content.evaluate((e) => e.scrollHeight);
+  await page.addStyleTag({ content: ".shelf, .cell-block { content-visibility: visible !important; }" });
+  expect(Math.abs((await content.evaluate((e) => e.scrollHeight)) - guessed)).toBeLessThanOrEqual(isPhone(page) ? 60 : 2);
+});
+
+test("countries carry a flag on their shelf and in the tree, collections do not", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
   await open(page);
   expect(requests.filter((url) => /flags/.test(url))).toEqual([]); // not needed in the editor
-  await page.goto("./#/templates");
+  await page.goto("./#/templates/asia");
   const all = page.getByTestId("templates-view");
-  // The accessible name does not mention the flag.
-  await expect(all.getByRole("heading", { name: "Taiwan TW", exact: true }).locator(".flag img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
-  const seen = await all.evaluate(async (view, collections) => {
-    // Collections of blank and fictional plates are no countries; their codes start with X, like those of ISO 3166 for private use.
-    const isCountry = (c: HTMLElement) => !collections.includes(c.dataset.country!);
-    const flags = [...view.querySelectorAll<HTMLElement>(".flag")];
-    const pictures = flags.map((f) => f.querySelector("img"));
-    return {
-      headings: [...view.querySelectorAll<HTMLElement>(".country")].filter(isCountry).length,
-      misplaced: flags.filter((f) => !isCountry(f.closest<HTMLElement>(".country")!)).length,
-      flags: flags.length,
-      inHeadings: flags.filter((f) => f.matches(".country h3 > .flag[aria-hidden=true]:first-child")).length,
-      drawn: (await Promise.all(pictures.map((i) => i?.decode().then(() => i.naturalWidth > 0, () => false)))).filter(Boolean).length,
-      sizes: [...new Set(flags.map((f) => getComputedStyle(f)).map((c) => `${c.width} ${c.height}`))],
-    };
-  }, PSEUDO_COUNTRIES);
-  expect(seen.headings).toBeGreaterThan(200);
-  expect(seen).toEqual({ headings: seen.headings, misplaced: 0, flags: seen.headings, inHeadings: seen.headings, drawn: seen.headings, sizes: ["21px 14px"] });
+  // The accessible name does not mention the flag. The code stands beside it.
+  await expect(all.getByRole("heading", { name: "Taiwan", exact: true }).locator(".flag img")).toHaveAttribute("src", /^data:image\/svg\+xml/);
+  await expect(all.locator('.shelf[data-shelf="asia/tw"] .shelf-note')).toHaveText("TW");
+  const flagsIn = (selector: string) =>
+    all.locator(selector).evaluateAll(async (rows) => {
+      const flags = rows.map((r) => r.querySelector<HTMLElement>(".flag[aria-hidden=true]"));
+      const drawn = await Promise.all(flags.map((f) => f?.querySelector("img")?.decode().then(() => true, () => false) ?? false));
+      return { rows: rows.length, drawn: drawn.filter(Boolean).length, sizes: [...new Set(flags.map((f) => f && `${getComputedStyle(f).width} ${getComputedStyle(f).height}`))] };
+    });
+  const shelves = await flagsIn(".shelf");
+  expect(shelves.rows).toBeGreaterThan(40);
+  expect(shelves).toEqual({ rows: shelves.rows, drawn: shelves.rows, sizes: ["21px 14px"] });
+  if (isPhone(page)) await page.locator(".path-bar .menu-button").click();
+  const rows = await flagsIn('[data-path^="asia/"]');
+  expect(rows).toEqual({ rows: shelves.rows, drawn: shelves.rows, sizes: ["21px 14px"] });
+  await expect(all.locator("[role=treeitem][aria-level='1'] .flag")).toHaveCount(0);
+  await page.goto("./#/templates/fictional");
+  await expect(page.locator(".shelf")).toHaveCount(2);
+  await expect(page.locator(".shelf .flag")).toHaveCount(0);
   // One file with all of them.
   expect(requests.filter((url) => /flags/.test(url))).toHaveLength(1);
-  if (isPhone(page)) await page.setViewportSize({ width: 320, height: 640 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test("the last template chosen wins, even when an earlier one arrives later", async ({ page }) => {

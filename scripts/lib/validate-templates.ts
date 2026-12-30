@@ -6,7 +6,7 @@ import { validateTemplate } from "../../src/model/schema";
 import { wrongCheck } from "../../src/model/ops";
 import { matchesPattern, LETTERS as DEFAULT_LETTERS, mirrorText, PLACEHOLDER, sampleSerial, segmentsOf, type SerialPart } from "../../src/model/serial";
 import { CHECKS, type CheckId } from "../../src/model/check";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Design, type Layer, type Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Design, type Layer, type Series, type Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, shaper, type TemplateFile } from "./node";
@@ -24,6 +24,7 @@ const BLEED = 0.5;
 export async function validateTemplates(files: TemplateFile[], plan: Plan, now = new Date()): Promise<Problem[]> {
   const problems: Problem[] = [];
   const ids = new Map<string, string>();
+  const inSeries: SeriesEntry[] = [];
   for (const { file, json, error } of files) {
     const add = (message: string, level: Problem["level"] = "error") => problems.push({ file, level, message });
     if (error) {
@@ -44,11 +45,42 @@ export async function validateTemplates(files: TemplateFile[], plan: Plan, now =
     checkVerified(template, now, add);
     checkLayers(template, add);
     await checkText(template, add);
+    if (template.series) inSeries.push({ template, series: template.series, add });
   }
+  checkSeries(inSeries);
   return problems;
 }
 
 type Add = (message: string, level?: Problem["level"]) => void;
+
+interface SeriesEntry {
+  template: Template;
+  series: Series;
+  add: Add;
+}
+
+/** What the templates of a series have to agree on. The first one read of a series or member sets the measure. */
+function checkSeries(entries: SeriesEntry[]) {
+  const first = new Map<string, SeriesEntry>();
+  /** Compares with the first entry of the same key, which becomes this one when there is none. */
+  const against = (key: string, entry: SeriesEntry) => {
+    const known = first.get(key);
+    if (!known) first.set(key, entry);
+    return known;
+  };
+  const same = (a: Pick<Series, "order" | "names">, b: Pick<Series, "order" | "names">) => a.order === b.order && a.names.en === b.names.en && a.names.zh === b.names.zh;
+  for (const entry of entries) {
+    const { template, series, add } = entry;
+    const { id, member } = series;
+    const leader = against(`series ${id}`, entry);
+    if (leader && leader.template.country !== template.country) add(`series "${id}" is in two countries: ${leader.template.id} belongs to ${leader.template.country}`);
+    if (leader && !same(leader.series, series)) add(`series "${id}" has another order or other names in ${leader.template.id}`);
+    const twin = against(`plate ${id} ${member.id}`, entry);
+    if (twin) add(`series "${id}" already has the member "${member.id}": ${twin.template.id}`);
+    const namesake = against(`member ${template.country} ${member.id}`, entry);
+    if (namesake && !same(namesake.series.member, member)) add(`the series member "${member.id}" has another order or other names in ${namesake.template.id}`);
+  }
+}
 
 function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
   const folder = folderFor(t.country, plan);

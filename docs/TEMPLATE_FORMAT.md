@@ -11,6 +11,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `names` | `{ "en", "zh" }`, both required |
 | `country` | ISO 3166-1 alpha-2, upper case. For fictional plates `XF` (invented lands) or `XW` (Homeworld, the planet of the World Atlas project); for blank plates `XB` (standard sizes), `XR` (a real plate without its registration) or `XV` (the same from an invented plate) |
 | `subdivision` | Optional ISO 3166-2 code, `US-TX`. The places of Homeworld are `XW-RA` (Ranova), `XW-VE` (Vedra), `XW-IL` (Ilmara), `XW-CN` (China's overseas territories) and `XW-US` (California) |
+| `series` | Optional, for a set of plates of one design system. See [below](#sets) |
 | `category` | `passenger commercial motorcycle electric government diplomatic police military temporary historic other` |
 | `fidelity` | `faithful`: size, layout, colours, typeface character and recognisable artwork all match. `likeness`: recognisable, but something notable is simplified or uncertain. `fictional`, `blank` |
 | `era` | Optional: `"2011-present"` |
@@ -27,6 +28,25 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `design` | `{ "plate": { "width", "height", "cornerRadius" }, "layers": [] }` |
 
 Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf`, `fictional/xw`, `blank/xb`, `blank/xr` and `blank/xv`.
+
+## Sets
+
+A series is a set of plates that share one design system, such as one unified format drawn for eight places. Each plate of it names the series, and which of the set it is:
+
+```json
+"series": {
+  "id": "cn-unified-03",
+  "order": 3,
+  "names": { "en": "Unified format 3 (theme colour)", "zh": "统一式 3（主题色）" },
+  "member": { "id": "beijing", "order": 5, "names": { "en": "Beijing", "zh": "北京" } }
+}
+```
+
+The Templates page shows the series of a country under "Sets": one row for each series with the members in their order, or one row for each member with the series in theirs. `id` is in kebab-case, `order` a whole number from 1.
+
+- All templates with one `series.id` belong to one country, have the same `order` and `names`, and have different `member.id`s.
+- One `member.id` has the same `order` and `names` in every series of a country. That is what lines the rows up.
+- A series may lack a member. Its place in the row stays empty.
 
 ## Layers
 
@@ -143,6 +163,6 @@ The Parts panel switches all layers of a role together, so give related layers t
 
 ## What the validator checks
 
-Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
+Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
 
 Warnings: stretched artwork, text squeezed below 70 percent, a Chinese name without Chinese characters.

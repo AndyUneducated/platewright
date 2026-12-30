@@ -1,10 +1,18 @@
 /** What differs on a phone: the layout, and the room an on-screen keyboard leaves. */
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 /** The phone layout. src/styles.css has the same condition: a narrow window, or a phone on its side, which can be wider. */
 export const PHONE = "(max-width: 860px), (max-height: 500px) and (pointer: coarse)";
 export const isPhoneLayout = () => matchMedia(PHONE).matches;
+
+const subscribeLayout = (run: () => void) => {
+  const query = matchMedia(PHONE);
+  query.addEventListener("change", run);
+  return () => query.removeEventListener("change", run);
+};
+/** For what is not only laid out in another way on a phone, but made of other parts. */
+export const usePhoneLayout = () => useSyncExternalStore(subscribeLayout, isPhoneLayout);
 
 /** Less than this is a browser's toolbar, not a keyboard. */
 const KEYBOARD_MIN = 120;

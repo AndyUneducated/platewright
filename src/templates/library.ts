@@ -104,14 +104,8 @@ export function filterDesigns(designs: Design[], query: string): Design[] {
   return designs.filter((d) => words.every((w) => fold(d.name).includes(w)));
 }
 
-export interface CountrySection {
-  code: string;
-  name: string;
-  metas: TemplateMeta[];
-}
-
 const collators = new Map<string, Intl.Collator>();
-const collatorOf = (language: string) => collators.get(language) ?? collators.set(language, new Intl.Collator(language)).get(language) as Intl.Collator;
+export const collatorOf = (language: string) => collators.get(language) ?? collators.set(language, new Intl.Collator(language)).get(language) as Intl.Collator;
 
 /** What the menus above the template list are set to. Every level is a value or "all". "mine" stands for the collection. */
 export interface Place {
@@ -132,7 +126,8 @@ export interface PlaceEntry {
 
 /** Groups that consist of collections instead of countries: no flags, and an order of their own instead of by name. */
 export const hasCollections = (group: Place["group"]) => group === "blank" || group === "fictional";
-const collectionOrder = (code: string) => PSEUDO_COUNTRIES.indexOf(code);
+/** Place of a collection among the collections, -1 for a country. */
+export const collectionOrder = (code: string) => PSEUDO_COUNTRIES.indexOf(code);
 
 /**
  * The second and third menu for a place. `all` decides which entries there are, `found` (what
@@ -162,25 +157,6 @@ export function placeMenus(all: TemplateMeta[], found: TemplateMeta[], wanted: P
   // Without a name, the national plates come first.
   const subdivision = country !== "all" && subdivisions.some((s) => s.code === wanted.subdivision) ? wanted.subdivision : "all";
   return { place: { group, country, subdivision }, countries, subdivisions };
-}
-
-/** The full-page browser: groups in display order, countries by name, national plates before subdivisions. */
-export function groupTemplates(list: TemplateMeta[], language: "en" | "zh"): { group: Group; count: number; countries: CountrySection[] }[] {
-  const { compare } = collatorOf(language);
-  const place = (m: TemplateMeta) => (m.subdivision ? subdivisionName(m.subdivision)[language] : "");
-  const groups = Map.groupBy(list, (m) => m.continent);
-  return GROUPS.flatMap((group) => {
-    const items = groups.get(group);
-    if (!items) return [];
-    const countries = [...Map.groupBy(items, (m) => m.country)]
-      .map(([code, metas]) => ({
-        code,
-        name: countryName(code, language),
-        metas: metas.sort((a, b) => compare(place(a), place(b)) || compare(a.names[language], b.names[language])),
-      }))
-      .sort((a, b) => (hasCollections(group) ? collectionOrder(a.code) - collectionOrder(b.code) : compare(a.name, b.name)));
-    return [{ group, count: items.length, countries }];
-  });
 }
 
 /** Where the build puts the picture of a built-in template. */

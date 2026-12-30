@@ -7,7 +7,7 @@ import { CONTINENTS, coverageOf, folderFor, qualityOf, readPlan, subdivisionsOf 
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
-import { builtIn, countryName, EVERYWHERE, filterDesigns, filterTemplates, groupTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
+import { builtIn, countryName, EVERYWHERE, filterDesigns, filterTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
 import { sampleDesign } from "./helpers";
 
 const files = readTemplateFiles();
@@ -155,6 +155,45 @@ describe("the validator", () => {
   });
 });
 
+describe("series", () => {
+  const { json } = files.find((f) => f.file.endsWith("/xw-cn-u03-beijing.json"))!;
+  const plate = (id: string, change: (t: Template) => void = () => {}) => {
+    const t = structuredClone(json) as Template;
+    t.id = id;
+    change(t);
+    return { file: `${folderFor(t.country, plan)}/${id}.json`, json: t };
+  };
+  const problemsOf = async (...list: ReturnType<typeof plate>[]) => (await validateTemplates(list, plan)).filter((p) => p.level === "error").map((p) => `${p.file}: ${p.message}`).join("\n");
+  const member = (t: Template, id: string, order: number, en = id) => (t.series!.member = { id, order, names: { en, zh: "地方" } });
+  const one = plate("xw-one");
+  it("may have several members, and a member several series", async () => {
+    const other = plate("xw-two", (t) => member(t, "elsewhere", 9));
+    const next = plate("xw-three", (t) => Object.assign(t.series!, { id: "cn-unified-99", order: 99, names: { en: "Next", zh: "下一个" } }));
+    expect(await problemsOf(one, other, next)).toBe("");
+  });
+  it.each<[string, (t: Template) => void, RegExp]>([
+    ["the same member twice", () => {}, /xw-two.json: series "cn-unified-03" already has the member "beijing": xw-one/],
+    ["another order", (t) => (member(t, "elsewhere", 9), Object.assign(t.series!, { order: 4 })), /xw-two.json: series "cn-unified-03" has another order or other names in xw-one/],
+    ["another name", (t) => (member(t, "elsewhere", 9), Object.assign(t.series!.names, { zh: "别的" })), /another order or other names in xw-one/],
+    ["another country", (t) => (member(t, "elsewhere", 9), Object.assign(t, { country: "XF", subdivision: undefined })), /is in two countries/],
+    ["a member that is ordered in another way", (t) => (Object.assign(t.series!, { id: "cn-unified-99" }), (t.series!.member.order = 7)), /the series member "beijing" has another order or other names in xw-one/],
+    ["a member that is called something else", (t) => (Object.assign(t.series!, { id: "cn-unified-99" }), (t.series!.member.names.en = "Peking")), /the series member "beijing" has another order/],
+  ])("may not have %s", async (_, change, message) => expect(await problemsOf(one, plate("xw-two", (t) => {
+    change(t);
+    if (t.subdivision === undefined) delete t.subdivision;
+  }))).toMatch(message));
+  it("are checked by the schema", async () => {
+    expect(await problemsOf(plate("xw-two", (t) => void delete (t.series as Partial<Template["series"] & object>)!.member))).toContain("schema");
+    expect(await problemsOf(plate("xw-two", (t) => Object.assign(t.series!, { order: 0 })))).toContain("schema");
+    expect(await problemsOf(plate("xw-two", (t) => Object.assign(t.series!, { id: "Not a slug" })))).toContain("schema");
+  });
+  it("of Homeworld's China are 26 sets of the same 8 places", () => {
+    const sets = Map.groupBy(builtIn.filter((m) => m.series), (m) => m.series!.id);
+    expect(sets.size).toBe(26);
+    for (const [id, metas] of sets) expect(metas.map((m) => m.series!.member.order).sort(), id).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+});
+
 describe("the coverage plan", () => {
   it("lists every country once, with the required depth", () => {
     const codes = plan.countries.map((c) => c.code);
@@ -207,22 +246,6 @@ describe("thumbnails", () => {
   });
 });
 
-describe("the template browser", () => {
-  it("groups by continent and country, national plates before subdivisions", () => {
-    const groups = groupTemplates(builtIn, "en");
-    expect(groups[0]?.group).toBe("blank");
-    expect(groups.reduce((n, g) => n + g.count, 0)).toBe(builtIn.length);
-    const europe = groups.find((g) => g.group === "europe")!;
-    const names = europe.countries.map((c) => c.name);
-    expect(names).toEqual([...names].sort(new Intl.Collator("en").compare));
-    for (const { metas } of groups.flatMap((g) => g.countries)) {
-      const first = metas.findIndex((m) => m.subdivision);
-      if (first >= 0) expect(metas.slice(first).every((m) => m.subdivision)).toBe(true);
-    }
-    expect(groupTemplates([], "zh")).toEqual([]);
-  });
-});
-
 describe("the menus of the template list", () => {
   const menus = (place: Partial<Place>, found = builtIn, all = builtIn) => placeMenus(all, found, { ...EVERYWHERE, ...place }, "en");
   it("lists nothing below All, and countries by name below a continent", () => {
@@ -258,7 +281,6 @@ describe("the menus of the template list", () => {
     expect(names("zh")).toEqual([["虚构国度", 1], ["Homeworld（世界地图）", 3]]);
     expect(menus({ group: "fictional", country: "XW" }, all, all).subdivisions.map((s) => [s.name, s.count])).toEqual([["Ranova", 2], ["Vedra", 1]]);
     expect(menus({ group: "fictional", country: "XF" }, all, all).subdivisions).toEqual([]);
-    expect(groupTemplates(all, "en").map((g) => [g.group, g.countries.map((c) => c.code)])).toEqual([["fictional", ["XF", "XW"]]]);
     const found = (query: string) => filterTemplates(all, { query }).length;
     expect([found("homeworld"), found("ranova"), found("拉诺瓦"), found("虚构"), found("fictional")]).toEqual([3, 2, 2, 4, 4]);
   });

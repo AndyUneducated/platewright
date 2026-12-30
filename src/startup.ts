@@ -14,7 +14,7 @@ import { isOutdated, looksLikeDesign } from "./model/precheck";
 import { cleanDesign } from "./render/clean";
 import { useEditor } from "./state/editor";
 import { useLibrary } from "./state/library";
-import { toast } from "./state/ui";
+import { toast, useUi } from "./state/ui";
 import { loadDraft, saveDraft, saveDraftAtOnce, setDraftAside } from "./storage/db";
 
 let saving = true;
@@ -75,6 +75,7 @@ async function openAndCheck() {
     if (untouched) useEditor.getState().reset(cleanDesign(stored));
   } else if (draft !== undefined && !isOutdated(stored)) await replaceDamagedDraft(draft);
   else await openDefaultTemplate();
+  useUi.setState({ started: true });
 
   await new Promise((resolve) => setTimeout(resolve, 500));
   await useLibrary.getState().verify().catch(() => {});
