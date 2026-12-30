@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-northern-ireland-rear-uk",
+  "names": {
+    "en": "United Kingdom · Northern Ireland · UK identifier · Rear",
+    "zh": "英国 · 北爱尔兰 · UK 标识 · 后牌"
+  },
+  "country": "GB",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "LLI NNNN",
+    "sample": "TJI 6482",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters with I or Z + up to 4 digits",
+      "zh": "3 位字母（含 I 或 Z）+ 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain10.html",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 79 mm high and 50 mm wide on average with a 14 mm stroke, 11 mm between characters and 33 mm between the groups, as prescribed since September 2001. Marks of Northern Ireland contain I or Z. Seen on the road like this, yet regulation 16(8) keeps the flags and letters for vehicles outside the Northern Ireland part of the register, so the badge is unofficial there. The flag is a simplified original drawing. No regulation gives a plate size: 520 x 111 mm follows common practice, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6,
+        "y": 24,
+        "width": 32,
+        "height": 19.2,
+        "asset": "gb-union-flag"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 60,
+        "width": 36,
+        "size": 17,
+        "text": "UK",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B2A8C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 16,
+        "width": 468,
+        "size": 79,
+        "scaleX": 1.04,
+        "text": "TJI 6482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.95,
+        "wordSpacing": -2.37,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200.0,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 103,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145e",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

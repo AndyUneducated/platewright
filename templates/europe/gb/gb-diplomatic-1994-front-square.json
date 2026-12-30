@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-diplomatic-1994-front-square",
+  "names": {
+    "en": "United Kingdom · Diplomatic · 1994 lettering · Front, two rows",
+    "zh": "英国 · 外交牌照 · 1994 年字体 · 前牌（双行）"
+  },
+  "country": "GB",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1994-2014",
+  "serial": {
+    "pattern": "NNN D NNN",
+    "sample": "246 D 873",
+    "hint": {
+      "en": "Upper row: mission code; lower row: D + serial number",
+      "zh": "上行使团代码，下行 D + 序号"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NNN",
+        "sample": "246",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "D NNN",
+        "sample": "D 873",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://www.licenseplatemania.com/landenpaginas/engeland.htm"
+  ],
+  "notes": "Gidole, thickened to a stroke of about 12 mm, stands in for a special lighter typeface, whose D and X are heavier and whose D has serifs. The mark is three digits for the mission, D for diplomats or X for other accredited staff, and three digits: from 101 for diplomats, 400 for staff of international organisations and 700 for consular and other staff. Character height and spacing are measured from the photographs, which show the plate at an angle. One source dates this lettering 1990 to 2014, another says from 1994; the later start is used. The plate size, 305 x 178 mm, is assumed from the proportions; the plate is on a car with a small recess.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 178,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 178,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 17,
+        "width": 296.8,
+        "size": 63.5,
+        "scaleX": 1.05,
+        "text": "246",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 96,
+        "width": 296.8,
+        "size": 63.5,
+        "scaleX": 1.05,
+        "text": "D 873",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "wordSpacing": -14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-northern-ireland-rear-euroband",
+  "names": {
+    "en": "United Kingdom · Northern Ireland · EU band · Rear",
+    "zh": "英国 · 北爱尔兰 · 欧盟蓝条 · 后牌"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1998-2020",
+  "serial": {
+    "pattern": "LLI NNNN",
+    "sample": "XJI 6482",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters with I or Z + up to 4 digits",
+      "zh": "3 位字母（含 I 或 Z）+ 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain11.html",
+    "https://assets.publishing.service.gov.uk/media/5a758474e5274a1622e22662/V796.pdf",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 79 mm high and 50 mm wide on average with a 14 mm stroke, 11 mm between characters and 33 mm between the groups, as prescribed since September 2001. Marks of Northern Ireland contain I or Z. The optional blue band was seen from about 1998 and may stay only on plates fitted before the end of 2020. No regulation gives a plate size: 520 x 111 mm follows common practice, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 42,
+        "height": 111,
+        "fill": "#1D4FA3"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6,
+        "y": 14,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 3,
+        "y": 73,
+        "width": 36,
+        "size": 18,
+        "text": "GB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 16,
+        "width": 468,
+        "size": 79,
+        "scaleX": 1.04,
+        "text": "XJI 6482",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.95,
+        "wordSpacing": -2.37,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200.0,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 103,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145d",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-suffix-black-motorcycle",
+  "names": {
+    "en": "United Kingdom · Suffix format · Black · Motorcycle",
+    "zh": "英国 · 1963 年字母后缀格式 · 黑底 · 摩托车"
+  },
+  "country": "GB",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1963-1973",
+  "serial": {
+    "pattern": "LLL NNN L",
+    "sample": "APO 724 C",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "3 letters, 3 digits and year letter in three rows",
+      "zh": "三行：3 位字母、3 位数字、年份字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LLL",
+        "sample": "APO",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "middle",
+        "pattern": "NNN",
+        "sample": "724",
+        "label": {
+          "en": "Middle row",
+          "zh": "中行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L",
+        "sample": "C",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain4.html",
+    "https://www.licenseplatemania.com/landenpaginas/engeland.htm",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht",
+    "https://www.dorsetroadsafe.org.uk/media/zh0daliw/number-plate-advice.pdf"
+  ],
+  "notes": "Overpass, slightly narrowed, stands in for the Charles Wright face. Characters are 64 mm high and 44 mm wide with 13 mm between the rows, the motorcycle size of the regulations. Three rows are allowed only for vehicles first registered before 1973 and for those in the historic tax class. The plate size, 192 x 248 mm, is worked out from the character height and the proportions of a straight-on photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 192,
+      "height": 248,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 192,
+        "height": 248,
+        "fill": "#111111"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 15,
+        "width": 188,
+        "size": 64,
+        "scaleX": 0.92,
+        "text": "APO",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -0.3,
+        "fit": "squeeze",
+        "fill": "#EEF0F2"
+      },
+      {
+        "id": "middle",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 92,
+        "width": 188,
+        "size": 64,
+        "scaleX": 0.92,
+        "text": "724",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -0.3,
+        "fit": "squeeze",
+        "fill": "#EEF0F2"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 169,
+        "width": 188,
+        "size": 64,
+        "scaleX": 0.92,
+        "text": "C",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -0.3,
+        "fit": "squeeze",
+        "fill": "#EEF0F2"
+      }
+    ]
+  }
+}

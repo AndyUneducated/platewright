@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-1903-motorcycle",
+  "names": {
+    "en": "United Kingdom · 1903 format · Motorcycle",
+    "zh": "英国 · 1903 年格式 · 摩托车"
+  },
+  "country": "GB",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1903-1932",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "WD 3718",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 2 letters; lower row: up to 4 digits",
+      "zh": "上行 2 位字母，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LL",
+        "sample": "WD",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3718",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain3.html",
+    "https://www.oldclassiccar.co.uk/library/numberplates.htm",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Overpass, slightly narrowed, stands in for the maker's characters. Characters are 64 mm high and 44 mm wide, the motorcycle size of the regulations. Colours, border and layout follow a photograph of a rear plate on an old motorcycle, whose lamps cover its right side. The plate size, 254 x 178 mm, is the 10 x 7 inch rear plate of a period maker's leaflet. The curved front plates on the mudguard, compulsory until 1975, are not rectangular and are not drawn.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 254,
+      "height": 177.8,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 254,
+        "height": 177.8,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 248,
+        "height": 171.8,
+        "radius": 7,
+        "stroke": "#C9CCD1",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 20,
+        "width": 246,
+        "size": 64,
+        "scaleX": 0.92,
+        "text": "WD",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -0.3,
+        "fit": "squeeze",
+        "fill": "#D7D9DD"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 95,
+        "width": 246,
+        "size": 64,
+        "scaleX": 0.92,
+        "text": "3718",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -0.3,
+        "fit": "squeeze",
+        "fill": "#D7D9DD"
+      }
+    ]
+  }
+}

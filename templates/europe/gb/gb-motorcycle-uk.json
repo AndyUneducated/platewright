@@ -1,0 +1,130 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-motorcycle-uk",
+  "names": {
+    "en": "United Kingdom · UK identifier · Motorcycle",
+    "zh": "英国 · UK 标识 · 摩托车"
+  },
+  "country": "GB",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "LLNN LLL",
+    "sample": "EG24 KDN",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 2 letters + 2 digits; lower row: 3 letters",
+      "zh": "上行 2 位字母 + 2 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LLNN",
+        "sample": "EG24",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "KDN",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain.html",
+    "https://www.dorsetroadsafe.org.uk/media/zh0daliw/number-plate-advice.pdf",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 64 mm high and 44 mm wide with a 10 mm stroke, 10 mm between them and 13 mm between the rows, as prescribed for motorcycles. Flag and letters stand beside the lower row, after a straight-on photograph 440 px wide; the flag is a simplified original drawing. The regulations set only the margins; 229 x 178 mm is the usual size, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 229,
+      "height": 178,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 229,
+        "height": 178,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6,
+        "y": 96,
+        "width": 34,
+        "height": 20.4,
+        "asset": "gb-union-flag"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 132,
+        "width": 36,
+        "size": 19,
+        "text": "UK",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B2A8C"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 17.5,
+        "width": 221,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "EG24",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 94.5,
+        "width": 179,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "KDN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

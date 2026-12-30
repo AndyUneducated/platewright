@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-q-motorcycle",
+  "names": {
+    "en": "United Kingdom · Q mark, age unknown · Motorcycle",
+    "zh": "英国 · Q 字头（车龄不明）· 摩托车"
+  },
+  "country": "GB",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "\\QNNN LLL",
+    "sample": "Q274 RGT",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: Q + 3 digits; lower row: 3 letters",
+      "zh": "上行 Q + 3 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "\\QNNN",
+        "sample": "Q274",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "RGT",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain10.html",
+    "https://www.dorsetroadsafe.org.uk/media/zh0daliw/number-plate-advice.pdf",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 64 mm high and 44 mm wide with a 10 mm stroke, 10 mm between them and as prescribed; the rows are 18 mm apart instead of 13 because the tail of the stand-in Q hangs lower for motorcycles. Q is given to vehicles whose age cannot be established, such as kit cars and some imports, since 1983. The regulations set only the margins; 229 x 178 mm is the usual size, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 229,
+      "height": 178,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 229,
+        "height": 178,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 15,
+        "width": 221,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "Q274",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 97,
+        "width": 221,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "RGT",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

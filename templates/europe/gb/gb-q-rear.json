@@ -1,0 +1,99 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-q-rear",
+  "names": {
+    "en": "United Kingdom · Q mark, age unknown · Rear",
+    "zh": "英国 · Q 字头（车龄不明）· 后牌"
+  },
+  "country": "GB",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "\\QNNN LLL",
+    "sample": "Q519 YUX",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Q + 3 digits + 3 letters",
+      "zh": "Q + 3 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain10.html",
+    "https://www.dorsetroadsafe.org.uk/media/zh0daliw/number-plate-advice.pdf",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the size that the regulations keep for plates fitted before September 2001. Q is given to vehicles whose age cannot be established, such as kit cars and some imports, since 1983. Drawn as a plate from before September 2001, like the one photographed. No regulation gives a plate size: 520 x 111 mm follows common practice, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 16,
+        "width": 512,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "Q519 YUX",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -3.56,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200.0,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 103,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145a",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

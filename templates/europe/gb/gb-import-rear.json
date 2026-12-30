@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-import-rear",
+  "names": {
+    "en": "United Kingdom · Imported vehicle · Rear",
+    "zh": "英国 · 进口车小牌照 · 后牌"
+  },
+  "country": "GB",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2002-present",
+  "serial": {
+    "pattern": "LLNN LLL",
+    "sample": "HY58 KDN",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 2 letters + 2 digits; lower row: 3 letters",
+      "zh": "上行 2 位字母 + 2 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LLNN",
+        "sample": "HY58",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "KDN",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain.html",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face. Regulation 14A lets an imported vehicle without European type approval, whose plate recess is too small, use characters 64 mm high and 44 mm wide with 10 mm between them, 5 mm between the rows, a margin of at least 5 mm at the top and sides and 13 mm at the bottom. The regulation gives no plate size: 305 x 152 mm (12 x 6 inches) is the recess of American vehicles and matches a straight-on photograph of the front version.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 6,
+        "width": 296.8,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "HY58",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 75,
+        "width": 296.8,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "KDN",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92.4,
+        "y": 145.9,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 242.8,
+        "y": 145.9,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145e",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

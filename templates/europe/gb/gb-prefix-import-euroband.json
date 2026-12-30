@@ -1,0 +1,169 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-prefix-import-euroband",
+  "names": {
+    "en": "United Kingdom · Prefix format · Imported vehicle · EU band",
+    "zh": "英国 · 1983 年字母前缀格式 · 进口车小牌照 · 欧盟蓝条"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1998-2001",
+  "serial": {
+    "pattern": "LNNN LLL",
+    "sample": "N538 FKU",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: year letter + up to 3 digits; lower row: 3 letters",
+      "zh": "上行年份字母 + 最多 3 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LNNN",
+        "sample": "N538",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "FKU",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain8.html",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the Charles Wright face. Plate in the American size for an imported vehicle, after a straight-on photograph 440 px wide; the black line frame is that of the photograph. Characters of 64 mm and rows 5 mm apart follow regulation 14A, which was written later (2002) and gives no plate size, so 305 x 152 mm stays an assumption.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 42,
+        "height": 152.4,
+        "fill": "#1D4FA3"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6,
+        "y": 46,
+        "width": 30,
+        "height": 30,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 3,
+        "y": 90,
+        "width": 36,
+        "size": 18,
+        "text": "GB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 44.5,
+        "y": 3.5,
+        "width": 256,
+        "height": 140,
+        "radius": 5,
+        "stroke": "#111111",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 8,
+        "width": 252.8,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "N538",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 48,
+        "y": 77,
+        "width": 252.8,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "FKU",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92.4,
+        "y": 145.9,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

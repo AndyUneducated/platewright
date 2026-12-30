@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-military-1982-rear-square",
+  "names": {
+    "en": "United Kingdom · Armed forces · 1982 K series · Rear, two rows",
+    "zh": "英国 · 武装部队 · 1982 年 K 系列 · 反光后牌（双行）"
+  },
+  "country": "GB",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1982-1994",
+  "serial": {
+    "pattern": "NN KLNN",
+    "sample": "47 KL26",
+    "letters": "ABCDEFGHJKL",
+    "hint": {
+      "en": "Upper row: 2 digits; lower row: 2 letters + 2 digits",
+      "zh": "上行 2 位数字，下行 2 位字母 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NN",
+        "sample": "47",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "KLNN",
+        "sample": "KL26",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain10.html"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the size that the regulations keep for plates fitted before September 2001. Two digits, two letters and two digits served the armed forces from 1949 to 1994. Layout after a photograph of a rear plate. The size is assumed to be that of civilian plates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 203,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 203,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 11,
+        "width": 277,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "47",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 109,
+        "width": 277,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "KL26",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

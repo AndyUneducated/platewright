@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-1903-cast",
+  "names": {
+    "en": "United Kingdom · 1903 format · With hyphen",
+    "zh": "英国 · 1903 年格式 · 带连字符"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1903-1932",
+  "serial": {
+    "pattern": "LL-NNNN",
+    "sample": "TO-4185",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + hyphen + up to 4 digits",
+      "zh": "2 位字母 + 连字符 + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain2.html",
+    "https://olavsplates.com/great_britain3.html",
+    "https://www.oldclassiccar.co.uk/library/numberplates.htm",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the maker's characters; its 1 has a flag where the original is a plain bar. Characters are 89 mm high and 64 mm wide with 13 mm between them, the large size in the regulations. Some early plates had a hyphen between letters and number. Colours, rim and layout follow photographs of three such plates on cars of the 1920s, all small in the picture. The plate size, 533 x 127 mm, is the most common one (21 x 5 inches) in a period maker's catalogue; an early plate may differ.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 533.4,
+      "height": 127,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 533.4,
+        "height": 127,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 526.4,
+        "height": 120.0,
+        "radius": 4,
+        "stroke": "#C9CCD1",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 19.0,
+        "width": 525.4,
+        "size": 89,
+        "scaleX": 0.96,
+        "text": "TO-4185",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.24,
+        "fit": "squeeze",
+        "fill": "#D7D9DD"
+      }
+    ]
+  }
+}

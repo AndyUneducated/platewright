@@ -1,0 +1,119 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-suffix-front-square",
+  "names": {
+    "en": "United Kingdom · Suffix format · Front · Two rows",
+    "zh": "英国 · 1963 年字母后缀格式 · 前牌（双行）"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1973-1983",
+  "serial": {
+    "pattern": "LLL NNNL",
+    "sample": "KGE 527T",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 3 letters; lower row: up to 3 digits + year letter",
+      "zh": "上行 3 位字母，下行最多 3 位数字 + 年份字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LLL",
+        "sample": "KGE",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNL",
+        "sample": "527T",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain6.html",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the size that the regulations keep for plates fitted before September 2001. The rows are 19 mm apart. The photograph used shows the plate on a van, partly covered. No regulation gives a plate size: 285 x 203 mm follows common practice, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 203,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 203,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 11,
+        "width": 277,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "KGE",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 109,
+        "width": 277,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "527T",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 82.5,
+        "y": 196.5,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

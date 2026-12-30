@@ -1,0 +1,97 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-diplomatic-x-front",
+  "names": {
+    "en": "United Kingdom · Diplomatic · Non-diplomatic staff · Front",
+    "zh": "英国 · 外交牌照 · 非外交人员 · 前牌"
+  },
+  "country": "GB",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "NNN \\X NNN",
+    "sample": "903 X 527",
+    "hint": {
+      "en": "Mission code + X + serial number",
+      "zh": "使团代码 + X + 序号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://commons.wikimedia.org/wiki/File:UK_diplomatic_number_plate_for_non-governmental_organization.jpg",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed Charles Wright face; its 1 has a flag where the official one is a plain bar. Characters are 79 mm high and 50 mm wide on average with a 14 mm stroke and 11 mm between characters, as prescribed since September 2001. The gap between the groups is about 25 mm. X stands for accredited staff who are not diplomats; serials from 400 belong to international organisations and from 700 to other staff. No regulation gives a plate size: 520 x 111 mm follows common practice, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 16,
+        "width": 512,
+        "size": 79,
+        "scaleX": 1.04,
+        "text": "903 X 527",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.95,
+        "wordSpacing": -10,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "maker",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200.0,
+        "y": 103,
+        "width": 120,
+        "size": 3.4,
+        "text": "PLATEWRIGHT MOTORS",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0.4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "standard-mark",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 458,
+        "y": 103,
+        "width": 50,
+        "size": 2.6,
+        "text": "BS AU 145e",
+        "font": "noto-sans",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-trailer",
+  "names": {
+    "en": "United Kingdom · Trailer registration",
+    "zh": "英国 · 挂车注册牌照"
+  },
+  "country": "GB",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "LNNN NNNN",
+    "sample": "P418 2607",
+    "letters": "ABDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 1 letter + 3 digits; lower row: 4 digits",
+      "zh": "上行 1 位字母 + 3 位数字，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LNNN",
+        "sample": "P418",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2607",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain2.html",
+    "https://commons.wikimedia.org/wiki/File:UK_trailer_plate.jpg",
+    "https://www.legislation.gov.uk/uksi/2018/1203/data.xht",
+    "https://assets.publishing.service.gov.uk/media/69df60e8a68b527bd9408e8a/trailer-registration-service-guidance-inf291.pdf"
+  ],
+  "notes": "Barlow Semi Condensed, slightly widened, stands in for the prescribed face. For trailers taken abroad, shown besides the plate of the towing vehicle. The Trailer Registration Regulations 2018 prescribe black characters on white, 64 mm high and 44 mm wide with 10 mm between them and 5 mm between the rows. DVLA leaflet INF291 calls the plate the same shape as the standard motorcycle plate without a size; 229 x 178 mm is the usual motorcycle size and matches a straight-on photograph 440 px wide. The first letter is never C.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 229,
+      "height": 178,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 229,
+        "height": 178,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 20,
+        "width": 221,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "P418",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 89,
+        "width": 221,
+        "size": 64,
+        "scaleX": 1.13,
+        "text": "2607",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.16,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

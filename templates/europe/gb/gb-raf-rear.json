@@ -1,0 +1,68 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-raf-rear",
+  "names": {
+    "en": "United Kingdom · Royal Air Force · Rear, reflective",
+    "zh": "英国 · 皇家空军 · 反光后牌"
+  },
+  "country": "GB",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1973-1994",
+  "serial": {
+    "pattern": "NN AL NN",
+    "sample": "32 AY 57",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 digits + 2 letters + 2 digits",
+      "zh": "2 位数字 + 2 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain10.html",
+    "https://www.licenseplatemania.com/landenpaginas/engeland.htm",
+    "https://rafweb.org/Members%20Pages/Vehicles/Vehicle%20Markings.htm"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the size that the regulations keep for plates fitted before September 2001. Two digits, two letters and two digits served the armed forces from 1949 to 1994. Letters beginning with A belonged to the Royal Air Force; AY was for individual purchases. Yellow rear plates were used on vehicles of civilian type from about 1973. The size is assumed to be that of civilian plates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F9C80E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 16,
+        "width": 512,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "32 AY 57",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -3.56,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

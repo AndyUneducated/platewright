@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-1953-square",
+  "names": {
+    "en": "United Kingdom · 1953 reversed format · Two rows",
+    "zh": "英国 · 1953 年倒置格式（双行）"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1953-1963",
+  "serial": {
+    "pattern": "NNNN LL",
+    "sample": "2517 DA",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: 4 digits; lower row: 2 letters",
+      "zh": "上行 4 位数字，下行 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NNNN",
+        "sample": "2517",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL",
+        "sample": "DA",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain3.html",
+    "https://www.oldclassiccar.co.uk/library/numberplates.htm",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the maker's characters; its 1 has a flag where the original is a plain bar. Characters are 89 mm high and 64 mm wide with 13 mm between them, the large size in the regulations. The rows are 19 mm apart. Colours and layout follow a photograph of a rear plate on a car. The plate size, 356 x 241 mm, is model F/P (14 x 9 1/2 inches), made for four characters in a row, in a period maker's catalogue.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 355.6,
+      "height": 241.3,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 355.6,
+        "height": 241.3,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 349.6,
+        "height": 235.3,
+        "radius": 9,
+        "stroke": "#8A8D91",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 22,
+        "width": 347.6,
+        "size": 89,
+        "scaleX": 0.96,
+        "text": "2517",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.24,
+        "fit": "squeeze",
+        "fill": "#C9CBCD"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 130,
+        "width": 347.6,
+        "size": 89,
+        "scaleX": 0.96,
+        "text": "DA",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.24,
+        "fit": "squeeze",
+        "fill": "#C9CBCD"
+      }
+    ]
+  }
+}

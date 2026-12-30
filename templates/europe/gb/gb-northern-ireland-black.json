@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-northern-ireland-black",
+  "names": {
+    "en": "United Kingdom · Northern Ireland · 1966 format · Black",
+    "zh": "英国 · 北爱尔兰 · 1966 年格式 · 黑底"
+  },
+  "country": "GB",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1966-1973",
+  "serial": {
+    "pattern": "LLI NNNN",
+    "sample": "XJI 5264",
+    "letters": "ABCDEFGHJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + I or Z + up to 4 digits",
+      "zh": "2 位字母 + I 或 Z + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://olavsplates.com/great_britain11.html",
+    "https://www.legislation.gov.uk/uksi/2001/561/data.xht"
+  ],
+  "notes": "Overpass, whose stroke and width are close, stands in for the Charles Wright face; its 1 has a flag where the original is a plain bar. Characters are 79 mm high and 57 mm wide with 11 mm between characters and 33 mm between the groups, the size that the regulations keep for plates fitted before September 2001. Marks of Northern Ireland contain I or Z. The pattern has I fixed. Silver characters and rim follow a straight-on photograph 440 px wide. Reflecting plates came in from 1968; the end year is that of the change in the whole country. No regulation gives a plate size: 520 x 111 mm follows common practice, so the plate stays at likeness.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 515.6,
+        "height": 106.6,
+        "radius": 7,
+        "stroke": "#C9CBCD",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 16,
+        "width": 512,
+        "size": 79,
+        "scaleX": 0.97,
+        "text": "XJI 5264",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": -1.68,
+        "wordSpacing": -3.56,
+        "fit": "squeeze",
+        "fill": "#C9CBCD"
+      }
+    ]
+  }
+}

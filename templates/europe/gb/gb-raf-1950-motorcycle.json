@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gb-raf-1950-motorcycle",
+  "names": {
+    "en": "United Kingdom · Royal Air Force · 1950 · Motorcycle",
+    "zh": "英国 · 皇家空军 · 1950 年 · 摩托车"
+  },
+  "country": "GB",
+  "category": "military",
+  "fidelity": "faithful",
+  "era": "1950-1982",
+  "serial": {
+    "pattern": "NN AL NN",
+    "sample": "29 AF 31",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "2 digits, A and 1 letter, 2 digits in three rows",
+      "zh": "三行：2 位数字、A 及 1 位字母、2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NN",
+        "sample": "29",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "middle",
+        "pattern": "AL",
+        "sample": "AF",
+        "label": {
+          "en": "Middle row",
+          "zh": "中行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "31",
+        "label": {
+          "en": "Lower row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://rafweb.org/Members%20Pages/Vehicles/Vehicle%20Markings.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom"
+  ],
+  "notes": "Barlow Semi Condensed, widened, stands in for the drawn characters. Dimensions, colours and the shape of the characters come from Air Ministry Order A212/50, which gives them in inches with a dimensioned drawing: rear plate 5 x 9 1/2, characters 2 1/2 high and 1 3/4 wide with 3/8 strokes, 1/2 between characters and rows and at every edge; white paint on black. The sample is the example of the order.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 127.0,
+      "height": 241.29999999999998,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 127.0,
+        "height": 241.29999999999998,
+        "fill": "#111111"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 12.7,
+        "width": 123.0,
+        "size": 63.5,
+        "scaleX": 1.13,
+        "text": "29",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3.9,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "middle",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 88.9,
+        "width": 123.0,
+        "size": 63.5,
+        "scaleX": 1.13,
+        "text": "AF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3.9,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 2,
+        "y": 165.1,
+        "width": 123.0,
+        "size": 63.5,
+        "scaleX": 1.13,
+        "text": "31",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3.9,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}
