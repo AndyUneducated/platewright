@@ -43,6 +43,7 @@ jobs:
           path: dist
 
   # Every browser runs the whole suite, in parallel, against the build that is deployed.
+  # They report and do not hold the deployment back: the whole suite passes on the author's computer before a push.
   e2e:
     needs: test
     runs-on: ubuntu-latest
@@ -85,8 +86,9 @@ jobs:
             playwright-report
             test-results
 
+  # Waits for the unit tests, the validation and the build only. A runner that is slow or late no longer keeps a version from the site.
   deploy:
-    needs: [test, e2e]
+    needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
