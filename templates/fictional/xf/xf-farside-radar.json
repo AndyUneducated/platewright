@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-farside-radar",
+  "names": {
+    "en": "Far Side Quiet Zone Rover",
+    "zh": "月背静默区月球车"
+  },
+  "country": "XF",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLL",
+    "sample": "KRTV",
+    "hint": {
+      "en": "4 letters; the bars repeat them as radar echoes",
+      "zh": "4 位字母；条纹以雷达回波重复同一编号"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLL",
+        "sample": "KRTV"
+      },
+      {
+        "layer": "pulse",
+        "pattern": "",
+        "sample": "▎▏▌▊███▎",
+        "label": {
+          "en": "Radar echo",
+          "zh": "雷达回波"
+        },
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "A": "▏▏",
+            "B": "▎█",
+            "C": "▎▊",
+            "D": "▌▌",
+            "E": "▎▌",
+            "F": "█▌",
+            "G": "▊▎",
+            "H": "▌█",
+            "J": "▏▊",
+            "K": "▎▏",
+            "L": "▏▎",
+            "M": "▊▌",
+            "N": "▏█",
+            "P": "▊▏",
+            "R": "▌▊",
+            "S": "▏▌",
+            "T": "██",
+            "U": "▊▊",
+            "V": "█▎",
+            "W": "█▏",
+            "X": "▊█",
+            "Y": "▎▎",
+            "Z": "█▊"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2310, in the radio-quiet zone on the far side of the Moon, where telescopes listen and no vehicle may transmit. The reader is a radar two hills away: folded corner reflectors make the plate flash, and the comb of deep and shallow grooves below them returns the registration as a train of echoes. The four stencilled letters are a courtesy to people, and nobody may polish the metal, because that would change its accent.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 300,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 300,
+        "fill": {
+          "type": "linear",
+          "angle": 60,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#A4A9AF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#C3C7CB"
+            },
+            {
+              "offset": 1.0,
+              "color": "#8D9298"
+            }
+          ]
+        }
+      },
+      {
+        "id": "corner-reflectors",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 300,
+        "viewBox": [
+          0,
+          0,
+          300,
+          300
+        ],
+        "markup": "<path d=\"M19 19 L61 19 L40 34.7 Z\" fill=\"#D8DCE0\"/><path d=\"M61 19 L61 61 L40 34.7 Z\" fill=\"#6A7077\"/><path d=\"M61 61 L19 61 L40 34.7 Z\" fill=\"#3F444B\"/><path d=\"M19 61 L19 19 L40 34.7 Z\" fill=\"#AEB4BA\"/><path d=\"M63 19 L105 19 L84 45.3 Z\" fill=\"#D8DCE0\"/><path d=\"M105 19 L105 61 L84 45.3 Z\" fill=\"#6A7077\"/><path d=\"M105 61 L63 61 L84 45.3 Z\" fill=\"#3F444B\"/><path d=\"M63 61 L63 19 L84 45.3 Z\" fill=\"#AEB4BA\"/><path d=\"M107 19 L149 19 L128 34.7 Z\" fill=\"#D8DCE0\"/><path d=\"M149 19 L149 61 L128 34.7 Z\" fill=\"#6A7077\"/><path d=\"M149 61 L107 61 L128 34.7 Z\" fill=\"#3F444B\"/><path d=\"M107 61 L107 19 L128 34.7 Z\" fill=\"#AEB4BA\"/><rect x=\"151\" y=\"19\" width=\"42\" height=\"42\" fill=\"#8B9096\"/><path d=\"M158 40 h28\" fill=\"none\" stroke=\"#7B8086\" stroke-width=\"1.5\"/><path d=\"M195 19 L237 19 L216 34.7 Z\" fill=\"#D8DCE0\"/><path d=\"M237 19 L237 61 L216 34.7 Z\" fill=\"#6A7077\"/><path d=\"M237 61 L195 61 L216 34.7 Z\" fill=\"#3F444B\"/><path d=\"M195 61 L195 19 L216 34.7 Z\" fill=\"#AEB4BA\"/><path d=\"M239 19 L281 19 L260 45.3 Z\" fill=\"#D8DCE0\"/><path d=\"M281 19 L281 61 L260 45.3 Z\" fill=\"#6A7077\"/><path d=\"M281 61 L239 61 L260 45.3 Z\" fill=\"#3F444B\"/><path d=\"M239 61 L239 19 L260 45.3 Z\" fill=\"#AEB4BA\"/><path d=\"M19 63 L61 63 L40 89.3 Z\" fill=\"#D8DCE0\"/><path d=\"M61 63 L61 105 L40 89.3 Z\" fill=\"#6A7077\"/><path d=\"M61 105 L19 105 L40 89.3 Z\" fill=\"#3F444B\"/><path d=\"M19 105 L19 63 L40 89.3 Z\" fill=\"#AEB4BA\"/><path d=\"M63 63 L105 63 L84 78.7 Z\" fill=\"#D8DCE0\"/><path d=\"M105 63 L105 105 L84 78.7 Z\" fill=\"#6A7077\"/><path d=\"M105 105 L63 105 L84 78.7 Z\" fill=\"#3F444B\"/><path d=\"M63 105 L63 63 L84 78.7 Z\" fill=\"#AEB4BA\"/><rect x=\"107\" y=\"63\" width=\"42\" height=\"42\" fill=\"#8B9096\"/><path d=\"M114 84 h28\" fill=\"none\" stroke=\"#7B8086\" stroke-width=\"1.5\"/><path d=\"M151 63 L193 63 L172 78.7 Z\" fill=\"#D8DCE0\"/><path d=\"M193 63 L193 105 L172 78.7 Z\" fill=\"#6A7077\"/><path d=\"M193 105 L151 105 L172 78.7 Z\" fill=\"#3F444B\"/><path d=\"M151 105 L151 63 L172 78.7 Z\" fill=\"#AEB4BA\"/><path d=\"M195 63 L237 63 L216 78.7 Z\" fill=\"#D8DCE0\"/><path d=\"M237 63 L237 105 L216 78.7 Z\" fill=\"#6A7077\"/><path d=\"M237 105 L195 105 L216 78.7 Z\" fill=\"#3F444B\"/><path d=\"M195 105 L195 63 L216 78.7 Z\" fill=\"#AEB4BA\"/><rect x=\"239\" y=\"63\" width=\"42\" height=\"42\" fill=\"#8B9096\"/><path d=\"M246 84 h28\" fill=\"none\" stroke=\"#7B8086\" stroke-width=\"1.5\"/><rect x=\"19\" y=\"107\" width=\"42\" height=\"42\" fill=\"#8B9096\"/><path d=\"M26 128 h28\" fill=\"none\" stroke=\"#7B8086\" stroke-width=\"1.5\"/><path d=\"M63 107 L105 107 L84 133.3 Z\" fill=\"#D8DCE0\"/><path d=\"M105 107 L105 149 L84 133.3 Z\" fill=\"#6A7077\"/><path d=\"M105 149 L63 149 L84 133.3 Z\" fill=\"#3F444B\"/><path d=\"M63 149 L63 107 L84 133.3 Z\" fill=\"#AEB4BA\"/><rect x=\"107\" y=\"107\" width=\"42\" height=\"42\" fill=\"#8B9096\"/><path d=\"M114 128 h28\" fill=\"none\" stroke=\"#7B8086\" stroke-width=\"1.5\"/><path d=\"M151 107 L193 107 L172 133.3 Z\" fill=\"#D8DCE0\"/><path d=\"M193 107 L193 149 L172 133.3 Z\" fill=\"#6A7077\"/><path d=\"M193 149 L151 149 L172 133.3 Z\" fill=\"#3F444B\"/><path d=\"M151 149 L151 107 L172 133.3 Z\" fill=\"#AEB4BA\"/><path d=\"M195 107 L237 107 L216 133.3 Z\" fill=\"#D8DCE0\"/><path d=\"M237 107 L237 149 L216 133.3 Z\" fill=\"#6A7077\"/><path d=\"M237 149 L195 149 L216 133.3 Z\" fill=\"#3F444B\"/><path d=\"M195 149 L195 107 L216 133.3 Z\" fill=\"#AEB4BA\"/><path d=\"M239 107 L281 107 L260 122.7 Z\" fill=\"#D8DCE0\"/><path d=\"M281 107 L281 149 L260 122.7 Z\" fill=\"#6A7077\"/><path d=\"M281 149 L239 149 L260 122.7 Z\" fill=\"#3F444B\"/><path d=\"M239 149 L239 107 L260 122.7 Z\" fill=\"#AEB4BA\"/><path d=\"M19 151 L61 151 L40 177.3 Z\" fill=\"#D8DCE0\"/><path d=\"M61 151 L61 193 L40 177.3 Z\" fill=\"#6A7077\"/><path d=\"M61 193 L19 193 L40 177.3 Z\" fill=\"#3F444B\"/><path d=\"M19 193 L19 151 L40 177.3 Z\" fill=\"#AEB4BA\"/><path d=\"M63 151 L105 151 L84 177.3 Z\" fill=\"#D8DCE0\"/><path d=\"M105 151 L105 193 L84 177.3 Z\" fill=\"#6A7077\"/><path d=\"M105 193 L63 193 L84 177.3 Z\" fill=\"#3F444B\"/><path d=\"M63 193 L63 151 L84 177.3 Z\" fill=\"#AEB4BA\"/><path d=\"M107 151 L149 151 L128 166.7 Z\" fill=\"#D8DCE0\"/><path d=\"M149 151 L149 193 L128 166.7 Z\" fill=\"#6A7077\"/><path d=\"M149 193 L107 193 L128 166.7 Z\" fill=\"#3F444B\"/><path d=\"M107 193 L107 151 L128 166.7 Z\" fill=\"#AEB4BA\"/><path d=\"M151 151 L193 151 L172 166.7 Z\" fill=\"#D8DCE0\"/><path d=\"M193 151 L193 193 L172 166.7 Z\" fill=\"#6A7077\"/><path d=\"M193 193 L151 193 L172 166.7 Z\" fill=\"#3F444B\"/><path d=\"M151 193 L151 151 L172 166.7 Z\" fill=\"#AEB4BA\"/><path d=\"M195 151 L237 151 L216 177.3 Z\" fill=\"#D8DCE0\"/><path d=\"M237 151 L237 193 L216 177.3 Z\" fill=\"#6A7077\"/><path d=\"M237 193 L195 193 L216 177.3 Z\" fill=\"#3F444B\"/><path d=\"M195 193 L195 151 L216 177.3 Z\" fill=\"#AEB4BA\"/><path d=\"M239 151 L281 151 L260 177.3 Z\" fill=\"#D8DCE0\"/><path d=\"M281 151 L281 193 L260 177.3 Z\" fill=\"#6A7077\"/><path d=\"M281 193 L239 193 L260 177.3 Z\" fill=\"#3F444B\"/><path d=\"M239 193 L239 151 L260 177.3 Z\" fill=\"#AEB4BA\"/>"
+      },
+      {
+        "id": "pulse-bed",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 18,
+        "y": 200,
+        "width": 264,
+        "height": 44,
+        "fill": "#2B2F35"
+      },
+      {
+        "id": "pulse",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 211,
+        "width": 252,
+        "size": 22,
+        "text": "▎▏▌▊███▎",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E7EAED"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 256,
+        "width": 150,
+        "size": 24,
+        "text": "KRTV",
+        "font": "share-tech-mono",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#24282D",
+        "letterSpacing": 5,
+        "stroke": "#24282D",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "zone",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 174,
+        "y": 256,
+        "width": 106,
+        "size": 7,
+        "text": "QUIET ZONE 3",
+        "font": "share-tech",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#24282D",
+        "letterSpacing": 1
+      },
+      {
+        "id": "care",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 174,
+        "y": 272,
+        "width": 106,
+        "size": 7,
+        "text": "DO NOT POLISH",
+        "font": "share-tech",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#B23A12",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

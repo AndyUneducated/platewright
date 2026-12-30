@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-singing-gate",
+  "names": {
+    "en": "Antiphon, Plate Sung at the Gate",
+    "zh": "答唱之城歌唱号牌"
+  },
+  "country": "XF",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLLLL",
+    "sample": "GECDAF",
+    "hint": {
+      "en": "Six notes, A to G; the blocks show how high each one is sung",
+      "zh": "六个音符 A–G；色块表示音高"
+    },
+    "letters": "ABCDEFG",
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLLLL",
+        "sample": "GECDAF",
+        "label": {
+          "en": "Notes",
+          "zh": "音符"
+        }
+      },
+      {
+        "layer": "melody",
+        "pattern": "",
+        "sample": "▇▅▃▄▁▆",
+        "label": {
+          "en": "Pitch",
+          "zh": "音高"
+        },
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "A": "▁",
+            "B": "▂",
+            "C": "▃",
+            "D": "▄",
+            "E": "▅",
+            "F": "▆",
+            "G": "▇"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 4400, in Antiphon, where the gates have ears and nobody bothered to give them eyes. A registration is a tune of six notes that the driver sings, or the horn does, and the gate sings the answer back. The blocks on the stave are for those who cannot read music; children learn their family's plate before they learn its name, and a head cold is a recognised defence.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 156,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 156,
+        "fill": "#F0644F"
+      },
+      {
+        "id": "air",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 156,
+        "viewBox": [
+          0,
+          0,
+          460,
+          156
+        ],
+        "markup": "<path d=\"M-20 156 C60 110, 30 50, 110 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M-8 156 C80 102, 54 46, 126 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M4 156 C100 94, 78 42, 142 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M16 156 C120 86, 102 38, 158 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M28 156 C140 78, 126 34, 174 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M40 156 C160 70, 150 30, 190 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M52 156 C180 62, 174 26, 206 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M64 156 C200 54, 198 22, 222 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/><path d=\"M76 156 C220 46, 222 18, 238 0\" fill=\"none\" stroke=\"#F88E78\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "tuning-fork",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 26,
+        "width": 78,
+        "height": 104,
+        "viewBox": [
+          -12,
+          0,
+          78,
+          104
+        ],
+        "markup": "<path d=\"M14 4 V44 C14 60 40 60 40 44 V4\" fill=\"none\" stroke=\"#3A1030\" stroke-width=\"6\"/><path d=\"M27 56 V90\" fill=\"none\" stroke=\"#3A1030\" stroke-width=\"6\"/><path d=\"M4 10 q-5 9 0 18 M-3 6 q-8 13 0 26 M50 10 q5 9 0 18 M57 6 q8 13 0 26\" fill=\"none\" stroke=\"#3A1030\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "stave",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 156,
+        "viewBox": [
+          0,
+          0,
+          460,
+          156
+        ],
+        "markup": "<path d=\"M112 38 H436\" fill=\"none\" stroke=\"#A74243\" stroke-width=\"0.9\"/><path d=\"M112 50.5 H436\" fill=\"none\" stroke=\"#A74243\" stroke-width=\"0.9\"/><path d=\"M112 63 H436\" fill=\"none\" stroke=\"#A74243\" stroke-width=\"0.9\"/><path d=\"M112 75.5 H436\" fill=\"none\" stroke=\"#A74243\" stroke-width=\"0.9\"/><path d=\"M112 88 H436\" fill=\"none\" stroke=\"#A74243\" stroke-width=\"0.9\"/>"
+      },
+      {
+        "id": "melody",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 40,
+        "width": 312,
+        "size": 48,
+        "text": "▇▅▃▄▁▆",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A1030",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 100,
+        "width": 312,
+        "size": 26,
+        "text": "GECDAF",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF3E2",
+        "letterSpacing": 22,
+        "stroke": "#FFF3E2",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "city",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 14,
+        "width": 312,
+        "size": 9.5,
+        "text": "ANTIPHON",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF3E2",
+        "letterSpacing": 8,
+        "stroke": "#FFF3E2",
+        "strokeWidth": 0.3
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 136,
+        "width": 312,
+        "size": 6.6,
+        "text": "SING IT ONCE, CLEARLY, AND THE GATE WILL ANSWER",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF3E2",
+        "letterSpacing": 0.4,
+        "stroke": "#FFF3E2",
+        "strokeWidth": 0.3
+      }
+    ]
+  }
+}

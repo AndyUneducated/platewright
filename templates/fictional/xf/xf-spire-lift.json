@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-spire-lift",
+  "names": {
+    "en": "Thousand-Floor Spire Lift Cab",
+    "zh": "千层塔电梯轿厢"
+  },
+  "country": "XF",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LN NN NN NN 0NNN",
+    "sample": "R7 48 26 03 0880",
+    "hint": {
+      "en": "Shaft, three pairs of digits read downwards, highest floor served",
+      "zh": "井道号、自上而下三组数字、最高服务楼层"
+    },
+    "segments": [
+      {
+        "layer": "shaft",
+        "pattern": "LN",
+        "sample": "R7",
+        "label": {
+          "en": "Shaft",
+          "zh": "井道"
+        }
+      },
+      {
+        "layer": "serial-1",
+        "pattern": "NN",
+        "sample": "48"
+      },
+      {
+        "layer": "serial-2",
+        "pattern": "NN",
+        "sample": "26"
+      },
+      {
+        "layer": "serial-3",
+        "pattern": "NN",
+        "sample": "03"
+      },
+      {
+        "layer": "top",
+        "pattern": "0NNN",
+        "sample": "0880",
+        "label": {
+          "en": "Highest floor",
+          "zh": "最高楼层"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2255, in a tower of a thousand floors where many people have never seen the street and no one owns a car. What they own is a share in a lift cab, and the plate stands upright beside its door because everything here is read from the top down. The last figure is the highest floor the cab may reach, and the most discussed number in the building.",
+  "design": {
+    "plate": {
+      "width": 130,
+      "height": 460,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 130,
+        "height": 460,
+        "fill": "#A3311F"
+      },
+      {
+        "id": "spire",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 130,
+        "height": 460,
+        "viewBox": [
+          0,
+          0,
+          130,
+          460
+        ],
+        "markup": "<rect x=\"0\" y=\"0\" width=\"130\" height=\"460\" fill=\"#A3311F\"/><rect x=\"8\" y=\"128\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"128\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"128\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"128\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"138.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"138.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"138.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"138.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"149.6\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"149.6\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"149.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"149.6\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"160.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"160.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"160.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"160.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"171.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"171.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"171.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"171.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"182\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"182\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"182\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"182\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"192.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"192.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"192.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"192.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"203.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"203.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"203.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"203.6\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"214.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"214.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"214.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"214.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"225.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"225.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"225.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"225.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"236\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"236\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"236\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"236\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"246.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"246.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"246.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"246.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"257.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"257.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"257.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"257.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"268.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"268.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"268.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"268.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"279.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"279.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"279.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"279.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"290\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"290\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"290\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"290\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"300.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"300.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"300.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"300.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"311.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"311.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"311.6\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"311.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"322.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"322.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"322.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"322.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"333.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"333.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"333.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"333.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"344\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"344\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"344\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"344\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"354.8\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"354.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"354.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"354.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"365.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"365.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"365.6\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"114\" y=\"365.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"376.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"376.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"376.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"376.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"387.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"387.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"387.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"387.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"398\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"398\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"398\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"398\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"408.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"408.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"408.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"408.8\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"419.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"419.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"419.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"419.6\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"8\" y=\"430.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"18\" y=\"430.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"104\" y=\"430.4\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"430.4\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"8\" y=\"441.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"18\" y=\"441.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><rect x=\"104\" y=\"441.2\" width=\"7\" height=\"7\" fill=\"#7A2115\" rx=\"0.8\"/><rect x=\"114\" y=\"441.2\" width=\"7\" height=\"7\" fill=\"#FFCF6B\" rx=\"0.8\"/><path d=\"M8 118 V84 H20 V58 H32 V36 H48 V20 H61 V6 H69 V20 H82 V36 H98 V58 H110 V84 H122 V118 Z\" fill=\"#7A2115\"/><path d=\"M8 118 V84 H20 V58 H32 V36 H48 V20 H61 V6 H69 V20 H82 V36 H98 V58 H110 V84 H122 V118 Z\" fill=\"none\" stroke=\"#FFCF6B\" stroke-width=\"1.4\"/><path d=\"M65 32 L50 60 H80 Z\" fill=\"#F8ECD4\"/><path d=\"M65 104 L50 76 H80 Z\" fill=\"#FFCF6B\"/><rect x=\"31\" y=\"128\" width=\"68\" height=\"318\" fill=\"#F8ECD4\" rx=\"3\"/><path d=\"M36 215 H94 M36 372 H94\" fill=\"none\" stroke=\"#A3311F\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "shaft",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 142,
+        "width": 60,
+        "size": 56,
+        "text": "R7",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1410",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial-1",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 228,
+        "width": 60,
+        "size": 40,
+        "text": "48",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3311F",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 276,
+        "width": 60,
+        "size": 40,
+        "text": "26",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3311F",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 324,
+        "width": 60,
+        "size": 40,
+        "text": "03",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3311F",
+        "letterSpacing": 1
+      },
+      {
+        "id": "top-label",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 380,
+        "width": 58,
+        "size": 7,
+        "text": "UP TO",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1410",
+        "letterSpacing": 1
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 393,
+        "width": 58,
+        "size": 24,
+        "text": "0880",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1410",
+        "letterSpacing": 1
+      },
+      {
+        "id": "street",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 427,
+        "width": 58,
+        "size": 7,
+        "text": "NEVER STREET",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3311F",
+        "letterSpacing": 0.2
+      }
+    ]
+  }
+}

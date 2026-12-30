@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-star-coordinate",
+  "names": {
+    "en": "Homeward Star-Coordinate Plate",
+    "zh": "归途恒星坐标号牌"
+  },
+  "country": "XF",
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "2NN.NN −0N.NN NNNN",
+    "sample": "214.07 −03.91 1187",
+    "hint": {
+      "en": "Galactic longitude, latitude and distance of the home star",
+      "zh": "母星的银河经度、纬度与距离"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "2NN.NN",
+        "sample": "214.07",
+        "label": {
+          "en": "Longitude",
+          "zh": "银经"
+        }
+      },
+      {
+        "layer": "lat",
+        "pattern": "−0N.NN",
+        "sample": "−03.91",
+        "label": {
+          "en": "Latitude",
+          "zh": "银纬"
+        }
+      },
+      {
+        "layer": "dist",
+        "pattern": "NNNN",
+        "sample": "1187",
+        "label": {
+          "en": "Distance",
+          "zh": "距离"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 8800, when there are more settled stars than names for them. A vehicle is registered to its star, and the registration is simply where that star is, seen from the old centre: longitude, latitude, distance. The burst of lines on the left says the same without numbers, each line a pulsar with its beat ticked across it, for whoever finds the wreck and has never seen a digit.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 150,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 150,
+        "fill": "#0A1330"
+      },
+      {
+        "id": "pulsar-map",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          500,
+          150
+        ],
+        "markup": "<circle cx=\"190\" cy=\"133.9\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"460.3\" cy=\"48.1\" r=\"0.6\" fill=\"#8C99C4\"/><circle cx=\"22.9\" cy=\"83.9\" r=\"0.4\" fill=\"#5B6A9A\"/><circle cx=\"287\" cy=\"106.6\" r=\"0.4\" fill=\"#3F4C7A\"/><circle cx=\"160\" cy=\"132.8\" r=\"0.7\" fill=\"#3F4C7A\"/><circle cx=\"235.1\" cy=\"20.3\" r=\"1\" fill=\"#3F4C7A\"/><circle cx=\"336.9\" cy=\"88.9\" r=\"0.5\" fill=\"#8C99C4\"/><circle cx=\"98.4\" cy=\"28.2\" r=\"0.6\" fill=\"#5B6A9A\"/><circle cx=\"202.9\" cy=\"15.6\" r=\"0.7\" fill=\"#3F4C7A\"/><circle cx=\"433.1\" cy=\"11.6\" r=\"0.4\" fill=\"#3F4C7A\"/><circle cx=\"113.8\" cy=\"64.5\" r=\"0.7\" fill=\"#8C99C4\"/><circle cx=\"398.7\" cy=\"90.4\" r=\"0.8\" fill=\"#8C99C4\"/><circle cx=\"34.1\" cy=\"118.7\" r=\"0.5\" fill=\"#5B6A9A\"/><circle cx=\"487.7\" cy=\"120.6\" r=\"0.6\" fill=\"#8C99C4\"/><circle cx=\"15\" cy=\"135.4\" r=\"0.6\" fill=\"#3F4C7A\"/><circle cx=\"177\" cy=\"14.9\" r=\"0.4\" fill=\"#5B6A9A\"/><circle cx=\"120.2\" cy=\"31.9\" r=\"0.7\" fill=\"#5B6A9A\"/><circle cx=\"113.1\" cy=\"26.3\" r=\"1\" fill=\"#8C99C4\"/><circle cx=\"108.8\" cy=\"93.1\" r=\"0.9\" fill=\"#3F4C7A\"/><circle cx=\"261.2\" cy=\"57\" r=\"0.6\" fill=\"#8C99C4\"/><circle cx=\"229.3\" cy=\"100\" r=\"0.6\" fill=\"#8C99C4\"/><circle cx=\"251.1\" cy=\"133.9\" r=\"0.9\" fill=\"#8C99C4\"/><circle cx=\"209.6\" cy=\"117.1\" r=\"0.8\" fill=\"#3F4C7A\"/><circle cx=\"401.8\" cy=\"132\" r=\"0.7\" fill=\"#5B6A9A\"/><circle cx=\"370.3\" cy=\"41.7\" r=\"0.4\" fill=\"#8C99C4\"/><circle cx=\"294.4\" cy=\"10.5\" r=\"0.7\" fill=\"#5B6A9A\"/><circle cx=\"354.1\" cy=\"10.5\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"304.9\" cy=\"16.8\" r=\"0.6\" fill=\"#3F4C7A\"/><circle cx=\"348.1\" cy=\"27.4\" r=\"0.6\" fill=\"#8C99C4\"/><circle cx=\"475.7\" cy=\"140.1\" r=\"0.4\" fill=\"#3F4C7A\"/><circle cx=\"111.8\" cy=\"82.2\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"41.6\" cy=\"90.9\" r=\"0.3\" fill=\"#3F4C7A\"/><circle cx=\"87\" cy=\"116.2\" r=\"0.5\" fill=\"#3F4C7A\"/><circle cx=\"51.6\" cy=\"22.9\" r=\"0.3\" fill=\"#3F4C7A\"/><circle cx=\"147.2\" cy=\"117.3\" r=\"0.5\" fill=\"#8C99C4\"/><circle cx=\"32.8\" cy=\"27.8\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"257.8\" cy=\"6.3\" r=\"0.5\" fill=\"#3F4C7A\"/><circle cx=\"300\" cy=\"25.8\" r=\"1\" fill=\"#5B6A9A\"/><circle cx=\"121.3\" cy=\"68.1\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"151.7\" cy=\"49.3\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"181.7\" cy=\"15.7\" r=\"0.3\" fill=\"#5B6A9A\"/><circle cx=\"467.6\" cy=\"120.6\" r=\"0.6\" fill=\"#5B6A9A\"/><circle cx=\"69.4\" cy=\"127.2\" r=\"0.8\" fill=\"#3F4C7A\"/><circle cx=\"422.5\" cy=\"92.8\" r=\"0.5\" fill=\"#3F4C7A\"/><circle cx=\"482.4\" cy=\"131.4\" r=\"0.3\" fill=\"#8C99C4\"/><circle cx=\"486.3\" cy=\"20.7\" r=\"0.9\" fill=\"#3F4C7A\"/><circle cx=\"21.7\" cy=\"103.7\" r=\"0.8\" fill=\"#3F4C7A\"/><circle cx=\"249.9\" cy=\"116.9\" r=\"0.9\" fill=\"#5B6A9A\"/><circle cx=\"103.7\" cy=\"15.1\" r=\"1\" fill=\"#8C99C4\"/><circle cx=\"387.1\" cy=\"129.1\" r=\"0.8\" fill=\"#3F4C7A\"/><circle cx=\"335.8\" cy=\"59.3\" r=\"0.6\" fill=\"#5B6A9A\"/><circle cx=\"35.2\" cy=\"17.1\" r=\"0.8\" fill=\"#3F4C7A\"/><circle cx=\"269.5\" cy=\"80.2\" r=\"0.4\" fill=\"#3F4C7A\"/><circle cx=\"191.7\" cy=\"106.5\" r=\"0.3\" fill=\"#3F4C7A\"/><circle cx=\"457.8\" cy=\"36.5\" r=\"0.4\" fill=\"#5B6A9A\"/><circle cx=\"250.8\" cy=\"44.8\" r=\"0.9\" fill=\"#3F4C7A\"/><circle cx=\"490.5\" cy=\"15\" r=\"0.9\" fill=\"#8C99C4\"/><circle cx=\"198.7\" cy=\"49.1\" r=\"0.5\" fill=\"#5B6A9A\"/><circle cx=\"84.9\" cy=\"110\" r=\"0.5\" fill=\"#3F4C7A\"/><circle cx=\"118.9\" cy=\"34.9\" r=\"0.5\" fill=\"#3F4C7A\"/><circle cx=\"408.8\" cy=\"127.1\" r=\"0.6\" fill=\"#5B6A9A\"/><circle cx=\"428\" cy=\"34.4\" r=\"0.7\" fill=\"#3F4C7A\"/><circle cx=\"28.9\" cy=\"9\" r=\"0.4\" fill=\"#3F4C7A\"/><circle cx=\"197\" cy=\"116.5\" r=\"0.7\" fill=\"#3F4C7A\"/><circle cx=\"391.7\" cy=\"136.5\" r=\"0.6\" fill=\"#8C99C4\"/><circle cx=\"131.4\" cy=\"49.3\" r=\"0.3\" fill=\"#8C99C4\"/><circle cx=\"246.7\" cy=\"40.5\" r=\"0.7\" fill=\"#8C99C4\"/><circle cx=\"194.2\" cy=\"7.1\" r=\"0.3\" fill=\"#8C99C4\"/><circle cx=\"112.3\" cy=\"13.4\" r=\"0.8\" fill=\"#5B6A9A\"/><circle cx=\"24.6\" cy=\"10.9\" r=\"0.4\" fill=\"#3F4C7A\"/><circle cx=\"80\" cy=\"75\" r=\"20\" fill=\"none\" stroke=\"#26345F\" stroke-width=\"0.9\"/><circle cx=\"80\" cy=\"75\" r=\"38\" fill=\"none\" stroke=\"#26345F\" stroke-width=\"0.9\"/><circle cx=\"80\" cy=\"75\" r=\"56\" fill=\"none\" stroke=\"#26345F\" stroke-width=\"0.9\"/><path d=\"M18 75 h124 M80 13 v124\" fill=\"none\" stroke=\"#26345F\" stroke-width=\"0.9\"/><path d=\"M80 75 L125.2 79.4\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M121.4 77.7 L121.1 80.3 M118 77.4 L117.7 79.9 M114.7 75.7 L114.2 80.9 M111.3 75.4 L110.8 80.6 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L125.2 91.9\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M121.9 89.3 L121 91.7 M118.7 88.1 L117.8 90.5 M116 85.7 L114.1 90.6 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L107.4 107.3\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M105.8 103.4 L103.9 105.1 M103.6 100.8 L101.7 102.5 M101.4 98.2 L99.5 99.9 M100.2 94.8 L96.3 98.2 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L89.6 110.7\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M91.1 106.1 L86.1 107.5 M89 103.2 L86.5 103.9 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L72.2 111.7\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M74.3 108 L71.8 107.5 M75 104.7 L72.5 104.2 M75.7 101.4 L73.2 100.8 M76.4 98 L73.9 97.5 M77.1 94.7 L74.6 94.2 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L57.6 97.1\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M61.4 95.2 L59.6 93.4 M63.8 92.8 L62 91 M66.2 90.5 L64.4 88.6 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L37.3 92.2\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M42 93.1 L40.1 88.3 M45.2 91.9 L43.2 87 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L34 74.2\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M38 75.5 L38 72.9 M41.4 75.6 L41.4 73 M44.7 77 L44.8 71.8 M48.1 77 L48.2 71.8 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L32.8 51.7\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M35.8 54.6 L36.9 52.3 M38.8 56.1 L40 53.8 M41.9 57.6 L43 55.3 M44.4 60.3 L46.7 55.6 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L44.5 32.6\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M45.1 37.3 L49.1 34 M48.3 39.1 L50.3 37.4 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L72.8 34\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M72.2 38.2 L74.8 37.8 M71.5 41.8 L76.6 40.9 M72.1 45.1 L77.2 44.2 M72.7 48.5 L77.8 47.6 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L97.3 25.9\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M93.5 28.8 L98.4 30.5 M93.6 32.4 L96.1 33.3 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L113.6 41.2\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M109.9 43.2 L111.7 45 M107.5 45.6 L109.3 47.4 M105.1 48 L106.9 49.8 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M80 75 L122.9 54.8\" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><path d=\"M118.7 55.3 L119.8 57.7 M115.6 56.8 L116.7 59.1 \" fill=\"none\" stroke=\"#E8D9A8\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"75\" r=\"4.4\" fill=\"#FF7B54\"/><circle cx=\"80\" cy=\"75\" r=\"8\" fill=\"none\" stroke=\"#FF7B54\" stroke-width=\"1.2\"/><path d=\"M162 28 V96 M272 28 V96 M382 28 V96\" fill=\"none\" stroke=\"#3A4A7D\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "lon-label",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 30,
+        "width": 92,
+        "size": 8,
+        "text": "LONGITUDE",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#9FB0E0",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 55,
+        "width": 96,
+        "size": 29,
+        "text": "214.07",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#E8D9A8",
+        "letterSpacing": 0,
+        "stroke": "#E8D9A8",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "lat-label",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 282,
+        "y": 30,
+        "width": 92,
+        "size": 8,
+        "text": "LATITUDE",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#9FB0E0",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "lat",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 282,
+        "y": 55,
+        "width": 96,
+        "size": 29,
+        "text": "−03.91",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#E8D9A8",
+        "letterSpacing": 0,
+        "stroke": "#E8D9A8",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "dist-label",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 392,
+        "y": 30,
+        "width": 92,
+        "size": 8,
+        "text": "PARSECS",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#9FB0E0",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "dist",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 392,
+        "y": 55,
+        "width": 96,
+        "size": 29,
+        "text": "1187",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FF7B54",
+        "letterSpacing": 0,
+        "stroke": "#FF7B54",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 112,
+        "width": 312,
+        "size": 8.5,
+        "text": "IF FOUND, THIS IS THE WAY HOME",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#9FB0E0",
+        "letterSpacing": 2.6
+      }
+    ]
+  }
+}

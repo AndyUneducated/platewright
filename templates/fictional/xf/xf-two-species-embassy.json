@@ -1,0 +1,210 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-two-species-embassy",
+  "names": {
+    "en": "Embassy of the Human Commons to the Slow Ones",
+    "zh": "人类共同体驻缓族使馆"
+  },
+  "country": "XF",
+  "category": "diplomatic",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLL NN",
+    "sample": "KRV 27",
+    "hint": {
+      "en": "3 letters + 2 digits for human eyes; the pits repeat the letters in scent",
+      "zh": "3 位字母 + 2 位数字供人类阅读；右侧气味孔重复字母"
+    },
+    "letters": "HKLMRTV",
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "KRV",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "NN",
+        "sample": "27",
+        "label": {
+          "en": "Number",
+          "zh": "数字"
+        }
+      },
+      {
+        "layer": "scent",
+        "pattern": "",
+        "sample": "◎●○●●●",
+        "label": {
+          "en": "Scent pores",
+          "zh": "气味孔"
+        },
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "H": "●○",
+            "K": "◎●",
+            "L": "○◎",
+            "M": "●◎",
+            "R": "○●",
+            "T": "◎○",
+            "V": "●●"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 6180, on a world shared by treaty with a people who have no eyes and find writing funny. The left half is print for humans; the right half is living skin with glands: each letter becomes a pair of pores, open, ringed or closed, and an attaché of the Slow Ones reads it by drifting past. The two halves are cut on a curve that neither side could have drawn alone, which took eleven years to agree.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 150,
+      "cornerRadius": 18
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 150,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFFDF8"
+            },
+            {
+              "offset": 1.0,
+              "color": "#F1EAFB"
+            }
+          ]
+        }
+      },
+      {
+        "id": "skins",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          520,
+          150
+        ],
+        "markup": "<path d=\"M262 0 C300 26 226 48 262 75 C298 102 226 124 262 150 H520 V0 Z\" fill=\"#2A1745\"/><path d=\"M262 0 C300 26 226 48 262 75 C298 102 226 124 262 150\" fill=\"none\" stroke=\"#C9A8F0\" stroke-width=\"3\"/><circle cx=\"292\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"292\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"308\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"308\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"324\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"324\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"340\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"340\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"356\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"356\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"372\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"372\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"388\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"388\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"404\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"404\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"420\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"420\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"436\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"436\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"452\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"452\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"468\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"468\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"484\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"484\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"500\" cy=\"12\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"500\" cy=\"12.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"300\" cy=\"33\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"300\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"316\" cy=\"33\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"316\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"332\" cy=\"33\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"332\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"348\" cy=\"33\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"348\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"364\" cy=\"33\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"364\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"380\" cy=\"33\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"380\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"396\" cy=\"33\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"396\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"412\" cy=\"33\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"412\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"428\" cy=\"33\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"428\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"444\" cy=\"33\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"444\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"460\" cy=\"33\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"460\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"476\" cy=\"33\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"476\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"492\" cy=\"33\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"492\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"508\" cy=\"33\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"508\" cy=\"33.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"300\" cy=\"117\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"300\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"316\" cy=\"117\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"316\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"332\" cy=\"117\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"332\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"348\" cy=\"117\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"348\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"364\" cy=\"117\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"364\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"380\" cy=\"117\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"380\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"396\" cy=\"117\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"396\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"412\" cy=\"117\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"412\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"428\" cy=\"117\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"428\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"444\" cy=\"117\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"444\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"460\" cy=\"117\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"460\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"476\" cy=\"117\" r=\"4\" fill=\"#3F2466\"/><circle cx=\"476\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"492\" cy=\"117\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"492\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"508\" cy=\"117\" r=\"4.6\" fill=\"#3F2466\"/><circle cx=\"508\" cy=\"117.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"292\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"292\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"308\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"308\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"324\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"324\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"340\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"340\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"356\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"356\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"372\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"372\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"388\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"388\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"404\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"404\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"420\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"420\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"436\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"436\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"452\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"452\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"468\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"468\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"484\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"484\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/><circle cx=\"500\" cy=\"138\" r=\"3.4\" fill=\"#3F2466\"/><circle cx=\"500\" cy=\"138.7\" r=\"1.7\" fill=\"#160A28\"/>"
+      },
+      {
+        "id": "double-seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 232,
+        "y": 45,
+        "width": 60,
+        "height": 60,
+        "viewBox": [
+          0,
+          0,
+          60,
+          60
+        ],
+        "markup": "<circle cx=\"30\" cy=\"30\" r=\"30\" fill=\"#FFFFFF\" stroke=\"#2A1745\" stroke-width=\"1.6\"/><path d=\"M30 0 A30 30 0 0 1 30 60 C44 48 16 40 30 30 C44 20 16 12 30 0 Z\" fill=\"#2A1745\"/><circle cx=\"33\" cy=\"30\" r=\"0.8\" fill=\"#FFC3DF\"/><circle cx=\"33.1\" cy=\"31.4\" r=\"0.8\" fill=\"#FFC3DF\"/><circle cx=\"32.5\" cy=\"32.8\" r=\"0.8\" fill=\"#FFC3DF\"/><circle cx=\"31.3\" cy=\"33.9\" r=\"0.9\" fill=\"#FFC3DF\"/><circle cx=\"29.5\" cy=\"34.4\" r=\"0.9\" fill=\"#6E43AE\"/><circle cx=\"27.6\" cy=\"34.2\" r=\"0.9\" fill=\"#6E43AE\"/><circle cx=\"25.8\" cy=\"33\" r=\"0.9\" fill=\"#6E43AE\"/><circle cx=\"24.6\" cy=\"31.1\" r=\"1\" fill=\"#6E43AE\"/><circle cx=\"24.2\" cy=\"28.8\" r=\"1\" fill=\"#6E43AE\"/><circle cx=\"25\" cy=\"26.3\" r=\"1\" fill=\"#6E43AE\"/><circle cx=\"26.7\" cy=\"24.3\" r=\"1\" fill=\"#6E43AE\"/><circle cx=\"29.3\" cy=\"23.1\" r=\"1\" fill=\"#6E43AE\"/><circle cx=\"32.3\" cy=\"23\" r=\"1.1\" fill=\"#FFC3DF\"/><circle cx=\"35.1\" cy=\"24.3\" r=\"1.1\" fill=\"#FFC3DF\"/><circle cx=\"37.3\" cy=\"26.7\" r=\"1.1\" fill=\"#FFC3DF\"/><circle cx=\"38.4\" cy=\"30\" r=\"1.1\" fill=\"#FFC3DF\"/><circle cx=\"38\" cy=\"33.6\" r=\"1.2\" fill=\"#FFC3DF\"/><circle cx=\"36.1\" cy=\"36.8\" r=\"1.2\" fill=\"#FFC3DF\"/><circle cx=\"32.9\" cy=\"39\" r=\"1.2\" fill=\"#FFC3DF\"/><circle cx=\"29\" cy=\"39.8\" r=\"1.2\" fill=\"#6E43AE\"/><circle cx=\"24.9\" cy=\"38.8\" r=\"1.2\" fill=\"#6E43AE\"/><circle cx=\"21.5\" cy=\"36.2\" r=\"1.3\" fill=\"#6E43AE\"/><circle cx=\"19.3\" cy=\"32.3\" r=\"1.3\" fill=\"#6E43AE\"/><circle cx=\"19\" cy=\"27.7\" r=\"1.3\" fill=\"#6E43AE\"/><circle cx=\"20.6\" cy=\"23.2\" r=\"1.3\" fill=\"#6E43AE\"/><circle cx=\"24\" cy=\"19.6\" r=\"1.4\" fill=\"#6E43AE\"/><circle cx=\"28.7\" cy=\"17.7\" r=\"1.4\" fill=\"#6E43AE\"/><circle cx=\"33.9\" cy=\"17.9\" r=\"1.4\" fill=\"#FFC3DF\"/><circle cx=\"38.8\" cy=\"20.3\" r=\"1.4\" fill=\"#FFC3DF\"/><circle cx=\"42.3\" cy=\"24.5\" r=\"1.4\" fill=\"#FFC3DF\"/><circle cx=\"43.8\" cy=\"30\" r=\"1.5\" fill=\"#FFC3DF\"/><circle cx=\"42.9\" cy=\"35.8\" r=\"1.5\" fill=\"#FFC3DF\"/><circle cx=\"39.7\" cy=\"40.8\" r=\"1.5\" fill=\"#FFC3DF\"/><circle cx=\"34.6\" cy=\"44.2\" r=\"1.5\" fill=\"#FFC3DF\"/><circle cx=\"28.4\" cy=\"45.2\" r=\"1.5\" fill=\"#6E43AE\"/><circle cx=\"22.2\" cy=\"43.5\" r=\"1.6\" fill=\"#6E43AE\"/><circle cx=\"17.1\" cy=\"39.4\" r=\"1.6\" fill=\"#6E43AE\"/><circle cx=\"14\" cy=\"33.4\" r=\"1.6\" fill=\"#6E43AE\"/><circle cx=\"13.7\" cy=\"26.5\" r=\"1.6\" fill=\"#6E43AE\"/><circle cx=\"16.2\" cy=\"20\" r=\"1.7\" fill=\"#6E43AE\"/><circle cx=\"21.3\" cy=\"14.9\" r=\"1.7\" fill=\"#6E43AE\"/><circle cx=\"28.1\" cy=\"12.3\" r=\"1.7\" fill=\"#6E43AE\"/><circle cx=\"35.6\" cy=\"12.8\" r=\"1.7\" fill=\"#FFC3DF\"/><circle cx=\"42.4\" cy=\"16.3\" r=\"1.7\" fill=\"#FFC3DF\"/><circle cx=\"47.2\" cy=\"22.3\" r=\"1.8\" fill=\"#FFC3DF\"/><circle cx=\"49.2\" cy=\"30\" r=\"1.8\" fill=\"#FFC3DF\"/><circle cx=\"47.9\" cy=\"38\" r=\"1.8\" fill=\"#FFC3DF\"/><circle cx=\"43.3\" cy=\"44.8\" r=\"1.8\" fill=\"#FFC3DF\"/><circle cx=\"36.3\" cy=\"49.3\" r=\"1.9\" fill=\"#FFC3DF\"/><circle cx=\"27.8\" cy=\"50.5\" r=\"1.9\" fill=\"#6E43AE\"/><circle cx=\"19.5\" cy=\"48.2\" r=\"1.9\" fill=\"#6E43AE\"/><circle cx=\"12.7\" cy=\"42.6\" r=\"1.9\" fill=\"#6E43AE\"/><circle cx=\"8.8\" cy=\"34.5\" r=\"1.9\" fill=\"#6E43AE\"/><circle cx=\"8.4\" cy=\"25.4\" r=\"2\" fill=\"#6E43AE\"/><circle cx=\"11.8\" cy=\"16.8\" r=\"2\" fill=\"#6E43AE\"/><circle cx=\"18.6\" cy=\"10.3\" r=\"2\" fill=\"#6E43AE\"/><circle cx=\"27.6\" cy=\"7\" r=\"2\" fill=\"#6E43AE\"/><circle cx=\"37.3\" cy=\"7.6\" r=\"2.1\" fill=\"#FFC3DF\"/><circle cx=\"46\" cy=\"12.3\" r=\"2.1\" fill=\"#FFC3DF\"/><circle cx=\"52.1\" cy=\"20.1\" r=\"2.1\" fill=\"#FFC3DF\"/><circle cx=\"54.6\" cy=\"30\" r=\"2.1\" fill=\"#FFC3DF\"/><circle cx=\"52.8\" cy=\"40.2\" r=\"2.1\" fill=\"#FFC3DF\"/><circle cx=\"46.9\" cy=\"48.8\" r=\"2.2\" fill=\"#FFC3DF\"/><circle cx=\"37.9\" cy=\"54.4\" r=\"2.2\" fill=\"#FFC3DF\"/>"
+      },
+      {
+        "id": "embassy",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 18,
+        "width": 196,
+        "size": 8.5,
+        "text": "EMBASSY OF THE HUMAN COMMONS",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#2A1745",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 46,
+        "width": 112,
+        "size": 44,
+        "text": "KRV",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#2A1745",
+        "letterSpacing": 2
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 46,
+        "width": 80,
+        "size": 44,
+        "text": "27",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#8B2F6B",
+        "letterSpacing": 2
+      },
+      {
+        "id": "custom",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 112,
+        "width": 196,
+        "size": 7,
+        "text": "Speak softly. Do not bring flowers.",
+        "font": "source-serif-italic",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#5B4480"
+      },
+      {
+        "id": "scent",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 304,
+        "y": 53,
+        "width": 204,
+        "size": 30,
+        "text": "◎●○●●●",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFB8D9",
+        "letterSpacing": 2.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-tethered-dirigible",
+  "names": {
+    "en": "Halsgrave Aloft, Tethered Dirigible",
+    "zh": "哈尔斯格雷夫系留飞艇"
+  },
+  "country": "XF",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL NNN NNNN M",
+    "sample": "HG 418 2400 M",
+    "hint": {
+      "en": "2 letters + 3 digits; on the gondola the length of the mooring cable in metres",
+      "zh": "2 位字母 + 3 位数字；吊舱上为系留缆长度（米）"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LL NNN",
+        "sample": "HG 418"
+      },
+      {
+        "layer": "cable",
+        "pattern": "NNNN \\M",
+        "sample": "2400 M",
+        "label": {
+          "en": "Cable length",
+          "zh": "缆绳长度"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2268. When the valley flooded for good the city of Halsgrave went up on cables, and its cabs are small airships that stay clipped to one. The plate is cut in the outline of the craft so that a winchman a kilometre below knows it from a kite, and the gondola carries the one number he needs, the length of cable that craft may pay out.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 190,
+        "fill": "#00000000"
+      },
+      {
+        "id": "airship",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          480,
+          190
+        ],
+        "markup": "<path d=\"M372 44 L446 4 H474 L452 74 Z M372 120 L446 160 H474 L452 90 Z\" fill=\"#1F5D66\"/><path d=\"M400 38 L452 10 M400 126 L452 154\" fill=\"none\" stroke=\"#6D969C\" stroke-width=\"2\"/><clipPath id=\"e\"><path d=\"M8 82 C30 24 130 10 220 10 C330 10 420 46 452 82 C420 118 330 154 220 154 C130 154 30 140 8 82 Z\"/></clipPath><g clip-path=\"url(#e)\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"170\" fill=\"#F4E8CF\"/><path d=\"M0 96 C120 132 340 132 480 92 V170 H0 Z\" fill=\"#E3D1B1\"/><path d=\"M0 126 C120 139 340 139 480 120 V170 H0 Z\" fill=\"#7C2230\"/><path d=\"M70 0 Q52 82 70 164\" fill=\"none\" stroke=\"#D2BB96\" stroke-width=\"1.1\"/><path d=\"M130 0 Q119 82 130 164\" fill=\"none\" stroke=\"#D2BB96\" stroke-width=\"1.1\"/><path d=\"M310 0 Q321 82 310 164\" fill=\"none\" stroke=\"#D2BB96\" stroke-width=\"1.1\"/><path d=\"M370 0 Q388 82 370 164\" fill=\"none\" stroke=\"#D2BB96\" stroke-width=\"1.1\"/><path d=\"M0 25.5 H480\" fill=\"none\" stroke=\"#7C2230\" stroke-width=\"2\"/></g><path d=\"M8 82 C30 24 130 10 220 10 C330 10 420 46 452 82 C420 118 330 154 220 154 C130 154 30 140 8 82 Z\" fill=\"none\" stroke=\"#7C2230\" stroke-width=\"3\"/><path d=\"M150 152 L160 164 M290 152 L280 164\" fill=\"none\" stroke=\"#7C2230\" stroke-width=\"2.4\"/><rect x=\"148\" y=\"162\" width=\"144\" height=\"24\" fill=\"#7C2230\" rx=\"8\"/><path d=\"M296 174 C360 178 400 182 432 190 M432 190\" fill=\"none\" stroke=\"#5C5A55\" stroke-width=\"1.8\"/><rect x=\"292\" y=\"170\" width=\"8\" height=\"8\" fill=\"#5C5A55\" rx=\"2\"/>"
+      },
+      {
+        "id": "city",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 31,
+        "width": 200,
+        "size": 11,
+        "text": "HALSGRAVE ALOFT",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7C2230",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 52,
+        "width": 302,
+        "size": 54,
+        "text": "HG 418",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5D66",
+        "letterSpacing": 5
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 141,
+        "width": 140,
+        "size": 7,
+        "text": "MOORED, NOT MOVED",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4E8CF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "cable",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 168.5,
+        "width": 120,
+        "size": 11,
+        "text": "2400 M",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4E8CF",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

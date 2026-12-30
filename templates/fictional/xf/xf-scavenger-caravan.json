@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-scavenger-caravan",
+  "names": {
+    "en": "Third Salt Caravan, Cut from Road Signs",
+    "zh": "第三盐路商队（旧路牌改制）"
+  },
+  "country": "XF",
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLL NNN",
+    "sample": "SALT 519",
+    "hint": {
+      "en": "4 letters of the road + 3 digits",
+      "zh": "商路名 4 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLL NNN",
+        "sample": "SALT 519"
+      },
+      {
+        "layer": "serial-paint",
+        "pattern": "",
+        "sample": "SALT 519",
+        "label": {
+          "en": "Paint",
+          "zh": "漆面"
+        },
+        "mirror": {
+          "of": "serial"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2390, sixty years after the last road authority stopped answering. The Salt Caravans cut their plates from the signs of roads that no longer go anywhere, and rivet three to a wagon: one that told people where to go, one that warned them and one that made them stop. The number is painted by hand over all three, and matters only at wells.",
+  "design": {
+    "plate": {
+      "width": 380,
+      "height": 156,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 156,
+        "fill": "#00000000"
+      },
+      {
+        "id": "old-signs",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 156,
+        "viewBox": [
+          0,
+          0,
+          380,
+          156
+        ],
+        "markup": "<path d=\"M6 14 L128 6 L134 146 L10 150 Z\" fill=\"#1E6B45\"/><path d=\"M14 22 L120 15 L125 138 L18 142 Z\" fill=\"none\" stroke=\"#E9EFE6\" stroke-width=\"2.4\"/><path d=\"M26 126 V92 H54 V78 L78 100 L54 122 V108 H42 V126 Z\" fill=\"#3C8260\"/><path d=\"M120 20 L252 4 L262 132 L126 152 Z\" fill=\"#E8B21C\"/><path d=\"M150 152 C150 110 224 120 206 60 L190 66 L212 28 L236 56 L222 56 C240 134 172 128 170 149 Z\" fill=\"#2A251B\"/><path d=\"M244 22 L300 6 L346 10 L374 44 L372 112 L340 146 L264 150 Z\" fill=\"#B3261E\"/><path d=\"M255 30 L303 16 L341 19 L364 48 L362 108 L335 136 L272 140 Z\" fill=\"none\" stroke=\"#F2E9DF\" stroke-width=\"3\"/><path d=\"M118 8 L132 8 L140 148 L124 152 Z\" fill=\"#7C6F5D\"/><path d=\"M246 4 L258 2 L270 150 L256 152 Z\" fill=\"#7C6F5D\"/><circle cx=\"124\" cy=\"20\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"123.4\" cy=\"19.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"127\" cy=\"60\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"126.4\" cy=\"59.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"130\" cy=\"100\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"129.4\" cy=\"99.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"132\" cy=\"138\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"131.4\" cy=\"137.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"252\" cy=\"16\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"251.4\" cy=\"15.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"256\" cy=\"58\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"255.4\" cy=\"57.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"260\" cy=\"100\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"259.4\" cy=\"99.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"264\" cy=\"140\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"263.4\" cy=\"139.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"14\" cy=\"20\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"13.4\" cy=\"19.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"18\" cy=\"140\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"17.4\" cy=\"139.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"364\" cy=\"52\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"363.4\" cy=\"51.2\" r=\"2.2\" fill=\"#A8977C\"/><circle cx=\"340\" cy=\"18\" r=\"3.6\" fill=\"#3B342A\"/><circle cx=\"339.4\" cy=\"17.2\" r=\"2.2\" fill=\"#A8977C\"/><path d=\"M235.1 106.5 L234 111.1 L229.5 110.1 L226.4 108.4 L224.8 103.8 L229.1 101.3 L232.7 103.4 Z\" fill=\"#5E3A1E\"/><path d=\"M245.1 80.7 L243 84.1 L239.4 84.8 L234.7 83.4 L235.5 78.4 L239.1 75.2 L243.6 76.6 Z\" fill=\"#7A4A24\"/><path d=\"M241.7 125.9 L240.3 127.3 L238.8 127.9 L237.5 126.8 L236.9 124.8 L238.7 123.4 L241 123.7 Z\" fill=\"#8E5A2C\"/><path d=\"M316.5 62.5 L316.3 64.4 L314.3 64.3 L312.7 63.4 L312.5 61.4 L314.2 59.9 L316.1 60.7 Z\" fill=\"#7A4A24\"/><path d=\"M23.3 42.4 L22.4 44.8 L19.7 45.9 L18.3 43.5 L18.2 41.3 L20 40.3 L22 40.6 Z\" fill=\"#8E5A2C\"/><path d=\"M73 113.3 L72.4 115.1 L70.5 115.1 L68.9 114.2 L69.2 112.4 L70.5 111.5 L72.2 111.6 Z\" fill=\"#5E3A1E\"/><path d=\"M175.8 32.1 L172.3 36.3 L167.7 37.8 L163 35 L164.7 30.1 L167.8 26.6 L172.7 27.6 Z\" fill=\"#7A4A24\"/><path d=\"M93.2 42.3 L91.4 46.5 L86.8 47.6 L83.4 44.5 L82.9 39.8 L86.9 37.1 L90.7 38.9 Z\" fill=\"#7A4A24\"/><path d=\"M119.6 133.3 L117.5 135.8 L114.5 137.6 L112.3 134.8 L111.1 131.2 L114.8 130.1 L118.3 129.8 Z\" fill=\"#5E3A1E\"/><path d=\"M235.6 38.2 L234.6 42.3 L230.3 42.5 L225.6 40.9 L226.2 35.7 L230.3 34 L233.9 34.8 Z\" fill=\"#7A4A24\"/><path d=\"M351.5 125 L350.2 127.1 L347.8 128.2 L346.1 126.2 L345.8 123.7 L347.7 121.3 L350 123.2 Z\" fill=\"#8E5A2C\"/><path d=\"M161.2 130.2 L160.5 132.4 L158.2 132.5 L155.7 131.6 L156.5 129.1 L158.1 127.3 L160.9 127.4 Z\" fill=\"#8E5A2C\"/><path d=\"M122.1 89.6 L120.6 90.7 L119.2 91.7 L118 90.4 L117.5 88.6 L119.3 87.8 L121.1 87.8 Z\" fill=\"#5E3A1E\"/><path d=\"M262.9 24.1 L261.9 27.1 L258.7 27.2 L256.2 25.6 L255.8 22.3 L258.7 20.9 L261.7 21.2 Z\" fill=\"#8E5A2C\"/><path d=\"M185.9 54.5 L183.3 56.9 L180.5 58.3 L178 56.1 L177.2 52.5 L180.6 51.1 L183.6 51.7 Z\" fill=\"#5E3A1E\"/><path d=\"M80.9 47.3 L80.8 52.5 L75.6 51.6 L71 49.9 L70.8 44.5 L75.2 41.2 L79.6 43.4 Z\" fill=\"#5E3A1E\"/><path d=\"M20 60 l26 -6 M300 126 l34 -9 M196 18 l30 -4\" fill=\"none\" stroke=\"#C8BBA4\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 48,
+        "width": 332,
+        "size": 58,
+        "text": "SALT 519",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6EEDC",
+        "letterSpacing": 3,
+        "stroke": "#16130E",
+        "strokeWidth": 6
+      },
+      {
+        "id": "serial-paint",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 48,
+        "width": 332,
+        "size": 58,
+        "text": "SALT 519",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6EEDC",
+        "letterSpacing": 3
+      },
+      {
+        "id": "owner",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 113,
+        "width": 102,
+        "size": 12,
+        "text": "3rd caravan",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF3D6",
+        "rotation": -3
+      }
+    ]
+  }
+}

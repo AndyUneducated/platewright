@@ -1,0 +1,204 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-oshuvel-script",
+  "names": {
+    "en": "Oshuvel, in Two Scripts",
+    "zh": "奥舒维尔双文字号牌"
+  },
+  "country": "XF",
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLL NNN",
+    "sample": "KTRV 308",
+    "hint": {
+      "en": "4 consonants + 3 digits; the large signs repeat the consonants in Oshuvel",
+      "zh": "4 位辅音 + 3 位数字；大字以奥舒维尔文重复辅音"
+    },
+    "letters": "KLMNPRSTVZ",
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLL",
+        "sample": "KTRV",
+        "label": {
+          "en": "Consonants",
+          "zh": "辅音"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "NNN",
+        "sample": "308",
+        "label": {
+          "en": "Number",
+          "zh": "数字"
+        }
+      },
+      {
+        "layer": "glyphs",
+        "pattern": "",
+        "sample": "∩⊥∮∠",
+        "label": {
+          "en": "Oshuvel script",
+          "zh": "奥舒维尔文"
+        },
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "K": "∩",
+            "L": "≡",
+            "M": "∞",
+            "N": "∈",
+            "P": "◎",
+            "R": "∮",
+            "S": "∴",
+            "T": "⊥",
+            "V": "∠",
+            "Z": "⊕"
+          }
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 5200, a river city whose script has ten signs and no vowels, because its people hold that breath should not be written down. The large signs are the registration; the small Latin letters below are a transliteration that three treaties require and no local reads. The script is invented here; its signs are set with drafting characters that the bundled fonts contain, so they follow the letters when the plate is edited.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 170,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 170,
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#0E5A4B"
+            },
+            {
+              "offset": 0.5,
+              "color": "#13705C"
+            },
+            {
+              "offset": 1.0,
+              "color": "#0E5A4B"
+            }
+          ]
+        }
+      },
+      {
+        "id": "key-border",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 170,
+        "viewBox": [
+          0,
+          0,
+          440,
+          170
+        ],
+        "markup": "<path d=\"M8 8 H432\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"2\"/><path d=\"M8 162 H432\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"2\"/><path d=\"M16 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M25 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M31.4 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M40.4 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M46.8 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M55.8 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M62.2 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M71.2 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M77.6 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M86.6 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M93 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M102 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M108.4 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M117.4 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M123.8 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M132.8 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M139.2 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M148.2 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M154.6 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M163.6 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M170 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M179 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M185.4 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M194.4 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M200.8 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M209.8 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M216.2 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M225.2 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M231.6 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M240.6 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M247 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M256 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M262.4 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M271.4 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M277.8 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M286.8 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M293.2 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M302.2 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M308.6 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M317.6 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M324 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M333 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M339.4 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M348.4 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M354.8 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M363.8 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M370.2 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M379.2 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M385.6 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M394.6 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M401 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M410 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M416.4 13 h9 v5 h-5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><path d=\"M425.4 157 h-9 v-5 h5\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"1.4\"/><rect x=\"18\" y=\"30\" width=\"64\" height=\"110\" fill=\"#093A31\" rx=\"4\"/>"
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 30,
+        "width": 64,
+        "height": 110,
+        "viewBox": [
+          18,
+          30,
+          64,
+          110
+        ],
+        "markup": "<path d=\"M50 42 V128 M34 56 H66 M50 74 C30 74 30 98 50 98 C70 98 70 74 50 74 M36 112 L50 122 L64 112\" fill=\"none\" stroke=\"#D9B24C\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"86\" r=\"4\" fill=\"#F6EFD8\"/><circle cx=\"34\" cy=\"56\" r=\"3.6\" fill=\"#F6EFD8\"/><circle cx=\"66\" cy=\"56\" r=\"3.6\" fill=\"#F6EFD8\"/>"
+      },
+      {
+        "id": "glyphs",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 40,
+        "width": 328,
+        "size": 52,
+        "text": "∩⊥∮∠",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6EFD8",
+        "letterSpacing": 2,
+        "stroke": "#F6EFD8",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 109,
+        "width": 196,
+        "size": 21,
+        "text": "KTRV",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#D9B24C",
+        "letterSpacing": 14
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 300,
+        "y": 109,
+        "width": 124,
+        "size": 21,
+        "text": "308",
+        "font": "source-serif",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#D9B24C",
+        "letterSpacing": 8
+      },
+      {
+        "id": "reading",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 141,
+        "width": 328,
+        "size": 5.5,
+        "text": "the vowels are not written; they are for the living to add",
+        "font": "source-serif-italic",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#A9D0BE",
+        "letterSpacing": 0.4
+      }
+    ]
+  }
+}
