@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-qld-dealer-1985",
+  "names": {
+    "en": "Queensland, dealer (1985)",
+    "zh": "昆士兰州，经销商（1985 年）"
+  },
+  "country": "AU",
+  "subdivision": "AU-QLD",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1985-1985",
+  "serial": {
+    "pattern": "D￼85 NNNN",
+    "sample": "D￼85 4682",
+    "hint": {
+      "en": "D and the year + 4 digits",
+      "zh": "字母 D 与年份 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-year",
+        "pattern": "D￼85",
+        "sample": "D￼85"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4682"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Queensland",
+    "http://www.worldlicenseplates.com/world/AU_QLND.html",
+    "http://www.dna.nl/aus-qld.htm",
+    "https://assets.ppq.com.au/site-images/pdf/PPQ-60-Years-of-Plates.pdf"
+  ],
+  "notes": "Yearly dealer plate for every kind of vehicle, in use in this form from 1976 to 1999; each year had another colour, 1985 purple. Seen on a small photograph. No source states the size: 162 x 158 mm is worked out from a page that shows its photographs to a common scale. Barlow Condensed stands in for the serial dies and Gidole with a stroke for the small lettering. Heights and positions are measured from the pictures; the colours are approximated.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 162,
+      "height": 158,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 162,
+        "height": 158,
+        "fill": "#6A4C97"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 156.4,
+        "height": 152.4,
+        "radius": 7,
+        "stroke": "#F5F0F4",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 50.0,
+        "y": 12,
+        "width": 62,
+        "size": 12,
+        "text": "QLD",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F0F4",
+        "letterSpacing": 7,
+        "stroke": "#F5F0F4",
+        "strokeWidth": 1
+      },
+      {
+        "id": "serial-year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 33,
+        "width": 138,
+        "size": 51,
+        "text": "D￼85",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F0F4",
+        "letterSpacing": 5,
+        "inline": {
+          "asset": "diamond",
+          "width": 6,
+          "height": 8,
+          "colors": {
+            "fill": "#F5F0F4"
+          }
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 94,
+        "width": 138,
+        "size": 51,
+        "text": "4682",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F0F4",
+        "letterSpacing": 6
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "slot",
+        "x": 14,
+        "y": 14,
+        "width": 26,
+        "height": 8
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "slot",
+        "x": 122,
+        "y": 14,
+        "width": 26,
+        "height": 8
+      }
+    ]
+  }
+}

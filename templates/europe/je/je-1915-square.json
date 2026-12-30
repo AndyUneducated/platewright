@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "je-1915-square",
+  "names": {
+    "en": "Jersey · Silver on black, two rows",
+    "zh": "泽西岛 · 黑底银字双行"
+  },
+  "country": "JE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1915-1976",
+  "serial": {
+    "pattern": "\\JNN NNN",
+    "sample": "J88 574",
+    "hint": {
+      "en": "J + up to 5 digits; the last three on the lower row",
+      "zh": "J + 最多 5 位数字，末三位在下行"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "\\JNN",
+        "sample": "J88",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "574",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/jersey.htm",
+    "http://www.worldlicenseplates.com/world/AT_JERS.html",
+    "https://www.gov.je/SiteCollectionDocuments/Travel%20and%20transport/Guide%20to%20Jersey%20registration%20plates.pdf"
+  ],
+  "notes": "Overpass stands in for the prescribed British typeface. The two-row form of the old style, with a silver edge, from a photograph. The size of 285 x 203 mm is the usual British one and is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 203,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 203,
+        "fill": "#121314"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 279,
+        "height": 197,
+        "radius": 8,
+        "stroke": "#B9BDC0",
+        "strokeWidth": 5
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 15,
+        "width": 261,
+        "size": 79,
+        "text": "J88",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DDE0E2",
+        "scaleX": 0.97,
+        "letterSpacing": -1.7,
+        "wordSpacing": -3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 109,
+        "width": 261,
+        "size": 79,
+        "text": "574",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#DDE0E2",
+        "scaleX": 0.97,
+        "letterSpacing": -1.7,
+        "wordSpacing": -3.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-boat-trailer",
+  "names": {
+    "en": "Bermuda · Boat trailer",
+    "zh": "百慕大 · 船用挂车"
+  },
+  "country": "BM",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1975-present",
+  "serial": {
+    "pattern": "BTNN",
+    "sample": "BT17",
+    "hint": {
+      "en": "BT + digits",
+      "zh": "BT + 数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html",
+    "https://www.plateshack.com/y2k/Bermuda/bermy2k.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bermuda",
+    "https://www.matriculasdelmundo.com/en/bermuda.html"
+  ],
+  "notes": "Overpass stands in for the British lettering. BT marks a boat trailer. The size is the published European one, 520 x 110 mm; the character height is read from photographs.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FBFBFB"
+      },
+      {
+        "id": "edge",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 517,
+        "height": 107,
+        "radius": 8,
+        "stroke": "#D5D8DB",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 18,
+        "width": 492,
+        "size": 74,
+        "text": "BT17",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.95,
+        "letterSpacing": 3,
+        "wordSpacing": -4.22
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-motorcycle",
+  "names": {
+    "en": "Bermuda · Motorcycle",
+    "zh": "百慕大 · 摩托车"
+  },
+  "country": "BM",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "LL NNN",
+    "sample": "BY 885",
+    "hint": {
+      "en": "2 letters + 3 digits",
+      "zh": "2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "LL",
+        "sample": "BY",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "885",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html",
+    "https://www.plateshack.com/y2k/Bermuda/bermy2k.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bermuda",
+    "https://www.matriculasdelmundo.com/en/bermuda.html"
+  ],
+  "notes": "Overpass stands in for the lettering. Green on white, with a sticker for the month of expiry. The letters run from AA to AZ and on through the alphabet, each up to 999. One source calls these plates for machines over 50 cc, another under 50 cc. First year unknown. No source states the size: it keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 203,
+      "height": 130,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 203,
+        "height": 130,
+        "fill": "#F2F3EF"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 9,
+        "width": 130,
+        "size": 51,
+        "text": "BY",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#11653F",
+        "scaleX": 0.97,
+        "letterSpacing": -1.1,
+        "wordSpacing": -2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 71,
+        "width": 163,
+        "size": 51,
+        "text": "885",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#11653F",
+        "scaleX": 0.97,
+        "letterSpacing": -1.1,
+        "wordSpacing": -2.26
+      },
+      {
+        "id": "sticker-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 144,
+        "y": 22,
+        "width": 50,
+        "height": 16,
+        "fill": "#EFEDE4",
+        "stroke": "#B8B5AA",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "sticker-date",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 24.6,
+        "width": 46,
+        "size": 6,
+        "text": "MAR 14",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 32.4,
+        "width": 46,
+        "size": 3,
+        "text": "BY885",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

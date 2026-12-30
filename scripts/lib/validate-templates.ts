@@ -60,7 +60,7 @@ interface SeriesEntry {
   add: Add;
 }
 
-/** What the templates of a series have to agree on. The first one read of a series or member sets the measure. */
+/** What the templates of a series have to agree on. The first one read of a family, series or member sets the measure. */
 function checkSeries(entries: SeriesEntry[]) {
   const first = new Map<string, SeriesEntry>();
   /** Compares with the first entry of the same key, which becomes this one when there is none. */
@@ -72,13 +72,18 @@ function checkSeries(entries: SeriesEntry[]) {
   const same = (a: Pick<Series, "order" | "names">, b: Pick<Series, "order" | "names">) => a.order === b.order && a.names.en === b.names.en && a.names.zh === b.names.zh;
   for (const entry of entries) {
     const { template, series, add } = entry;
-    const { id, member } = series;
+    const { family, id, member } = series;
+    const head = against(`family ${family.id}`, entry);
+    if (head && head.template.country !== template.country) add(`series family "${family.id}" is in two countries: ${head.template.id} belongs to ${head.template.country}`);
+    if (head && !same(head.series.family, family)) add(`series family "${family.id}" has another order or other names in ${head.template.id}`);
     const leader = against(`series ${id}`, entry);
-    if (leader && leader.template.country !== template.country) add(`series "${id}" is in two countries: ${leader.template.id} belongs to ${leader.template.country}`);
+    if (leader && leader.series.family.id !== family.id) add(`series "${id}" is in two families: ${leader.template.id} belongs to "${leader.series.family.id}"`);
     if (leader && !same(leader.series, series)) add(`series "${id}" has another order or other names in ${leader.template.id}`);
+    const rival = against(`order ${family.id} ${series.order}`, entry);
+    if (rival && rival.series.id !== id) add(`series "${id}" has the same order as "${rival.series.id}" in the family "${family.id}": ${series.order}`);
     const twin = against(`plate ${id} ${member.id}`, entry);
     if (twin) add(`series "${id}" already has the member "${member.id}": ${twin.template.id}`);
-    const namesake = against(`member ${template.country} ${member.id}`, entry);
+    const namesake = against(`member ${family.id} ${member.id}`, entry);
     if (namesake && !same(namesake.series.member, member)) add(`the series member "${member.id}" has another order or other names in ${namesake.template.id}`);
   }
 }

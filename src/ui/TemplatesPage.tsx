@@ -7,7 +7,7 @@ import { CATEGORIES, FIDELITIES, type Design } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
-import { buildCatalogue, captionOf, flatten, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
+import { buildCatalogue, captionOf, flatten, longestSet, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, showsSets, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
 import { builtIn, filterDesigns, filterTemplates } from "../templates/library";
 import { useGrid } from "./grid";
 import { Chevron } from "./Menu";
@@ -109,8 +109,8 @@ export function TemplatesPage({ path }: { path: string }) {
   const page = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
-  const bySeries = scope?.kind === "sets" && !searching;
-  const grid = useGrid(ruler, bySeries ? Math.max(0, ...shelves.map((s) => s.cells.length)) : 0);
+  const byFormat = !searching && scope !== undefined && showsSets(scope) && setsBy === "format";
+  const grid = useGrid(ruler, useMemo(() => (byFormat ? longestSet(scope.metas) : 0), [byFormat, scope]));
   const chosen = useRef(false);
   const ready = grid !== null && node !== undefined;
   useLayoutEffect(() => {
@@ -157,7 +157,7 @@ export function TemplatesPage({ path }: { path: string }) {
   const usedCategories = useMemo(() => CATEGORIES.filter((c) => builtIn.some((m) => m.category === c)), []);
   const [showFilters, setShowFilters] = useState(false);
   const active = [fidelity, category].filter((v) => v !== "all").length;
-  const groups = ids.length > 1 ? t(bySeries && setsBy === "format" ? "shelf.sets" : "shelf.groups", { n: ids.length }) : undefined;
+  const groups = ids.length > 1 ? t(byFormat ? "shelf.sets" : "shelf.groups", { n: ids.length }) : undefined;
   const full = grid ? grid.columns * grid.rows : 0;
   const expandable = shelves.some((s) => s.cells.length > full) || mine.length > full;
   const tree = <Tree nodes={nodes} selected={scope} countOf={countOf} onSelect={(n) => choose(n.path)} />;
@@ -184,7 +184,7 @@ export function TemplatesPage({ path }: { path: string }) {
           <header className="page-head">
             <h1 ref={heading} tabIndex={-1}>{searching ? t("catalogue.results", { query: shorten(search) }) : node ? labelOf(node.label) : t("templates.title")}</h1>
             {node || searching ? <span className="count">{plates(t, total)}{groups ? ` · ${groups}` : ""}</span> : null}
-            {node?.kind === "sets" && !searching ? (
+            {node && showsSets(node) && !searching ? (
               <div className="seg" role="group" aria-label={t("sets.by")}>
                 {(["format", "place"] as const).map((by) => (
                   <button type="button" key={by} className={by === setsBy ? "on" : ""} aria-pressed={by === setsBy} onClick={() => setCatalogue({ setsBy: by })}>{t(by === "format" ? "sets.byFormat" : "sets.byPlace")}</button>

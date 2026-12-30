@@ -1,0 +1,156 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gi-motorcycle",
+  "names": {
+    "en": "Gibraltar · Motorcycle",
+    "zh": "直布罗陀 · 摩托车"
+  },
+  "country": "GI",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2001-2020",
+  "serial": {
+    "pattern": "G NNNN L",
+    "sample": "G 4427 A",
+    "letters": "ABCDEFGHJKLMNPRSTUVWXYZ",
+    "hint": {
+      "en": "G above, 4 digits + letter below",
+      "zh": "上行 G，下行 4 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "G",
+        "sample": "G",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN L",
+        "sample": "4427 A",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/gibraltar.htm",
+    "https://olavsplates.com/gibraltar_slow.html",
+    "http://www.worldlicenseplates.com/world/EU_GIBR.html",
+    "https://www.matriculasdelmundo.com/en/gibraltar.html"
+  ],
+  "notes": "Overpass stands in for the British lettering, which Gibraltar shares. Motorcycles carry a yellow plate at the rear, of the general series. The European stars were dropped at the start of 2021. No source states the size: 229 x 163 mm keeps the proportions of a photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 229,
+      "height": 163,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 229,
+        "height": 163,
+        "fill": "#F8C200"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 43,
+        "height": 76,
+        "fill": "#1E7FCB"
+      },
+      {
+        "id": "stars",
+        "role": "band-left",
+        "type": "asset",
+        "asset": "eu-stars",
+        "visible": true,
+        "x": 4.3,
+        "y": 9.12,
+        "width": 34.4,
+        "height": 34.4
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 3,
+        "y": 51.68000000000001,
+        "width": 37,
+        "size": 17.2,
+        "text": "GBZ",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.7,
+        "y": 1.7,
+        "width": 225.6,
+        "height": 159.6,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 20,
+        "width": 117,
+        "size": 54,
+        "text": "G",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -3.08
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 90,
+        "width": 213,
+        "size": 54,
+        "text": "4427 A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -3.08
+      }
+    ]
+  }
+}

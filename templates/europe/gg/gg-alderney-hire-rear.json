@@ -1,0 +1,92 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gg-alderney-hire-rear",
+  "names": {
+    "en": "Alderney · Hire car · Rear",
+    "zh": "奥尔德尼岛 · 租赁车 · 后牌"
+  },
+  "country": "GG",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "AY NNNN",
+    "sample": "AY 1523",
+    "hint": {
+      "en": "AY + up to 4 digits; H at the right",
+      "zh": "AY + 最多 4 位数字；右端为 H"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_ALDE.html",
+    "https://www.matriculasdelmundo.com/en/alderney.html"
+  ],
+  "notes": "Overpass stands in for the British-style characters. A hire car shows a black H at the right end, here on a white field; the colours of the field vary. First year unknown. Alderney's plates are issued by Guernsey, whose leaflet prescribes characters 79 mm high with 11 mm gaps. The size is the published 520 x 110 mm; layout read from a small photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F8C200"
+      },
+      {
+        "id": "hire-field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 432,
+        "y": 0,
+        "width": 88,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hire-letter",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 444,
+        "y": 15.5,
+        "width": 68,
+        "size": 79,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.97
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 15.5,
+        "width": 420,
+        "size": 79,
+        "text": "AY 1523",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      }
+    ]
+  }
+}

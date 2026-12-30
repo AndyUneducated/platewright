@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gi-historic",
+  "names": {
+    "en": "Gibraltar · Historic vehicle, black",
+    "zh": "直布罗陀 · 历史车辆（黑底）"
+  },
+  "country": "GI",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "2014-present",
+  "serial": {
+    "pattern": "G NNNN \\H",
+    "sample": "G 1071 H",
+    "hint": {
+      "en": "G + 4 digits + H",
+      "zh": "G + 4 位数字 + H"
+    }
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/gibraltar.htm",
+    "https://olavsplates.com/gibraltar_slow.html",
+    "http://www.worldlicenseplates.com/world/EU_GIBR.html",
+    "https://www.matriculasdelmundo.com/en/gibraltar.html"
+  ],
+  "notes": "Overpass stands in for the British lettering, which Gibraltar shares. The series for historic vehicles, with H at the end, began in 2014 with G 1000 H. The size of 520 x 111 mm is the published one. The characters are 79 mm high, as under the British rules.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#1D1E20"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 16,
+        "width": 400,
+        "size": 79,
+        "text": "G 1071 H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D4D6D8",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 46.5,
+        "y": 52.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 466.5,
+        "y": 52.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

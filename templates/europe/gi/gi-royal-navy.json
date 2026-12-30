@@ -1,0 +1,65 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gi-royal-navy",
+  "names": {
+    "en": "Gibraltar · British forces, Royal Navy · Rear",
+    "zh": "直布罗陀 · 英军（皇家海军）· 后牌"
+  },
+  "country": "GI",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "NN R\\N NN",
+    "sample": "44 RN 34",
+    "hint": {
+      "en": "2 digits + RN + 2 digits",
+      "zh": "2 位数字 + RN + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:Armed_forces_number_plate_(Gibraltar).jpg",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Gibraltar"
+  ],
+  "notes": "Overpass stands in for the British lettering, which Gibraltar shares. Vehicles of the British forces in Gibraltar carry British military numbers; RN is the Royal Navy, and most vehicles there use it. The photograph shows black on yellow at the rear of a car; field vehicles have white on black. First year unknown. The size of 520 x 111 mm is the published one. The characters are 79 mm high, as under the British rules.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F4D31C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 16,
+        "width": 460,
+        "size": 79,
+        "text": "44 RN 34",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-qld-1925",
+  "names": {
+    "en": "Queensland (1925–1955)",
+    "zh": "昆士兰州（1925–1955 年）"
+  },
+  "country": "AU",
+  "subdivision": "AU-QLD",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1925-1955",
+  "serial": {
+    "pattern": "\\QNNN-NNN",
+    "sample": "Q130-748",
+    "hint": {
+      "en": "Q + up to 6 digits; the hyphen stands before the last three",
+      "zh": "字母 Q + 最多 6 位数字，连字符在最后三位之前"
+    },
+    "segments": [
+      {
+        "layer": "q",
+        "pattern": "Q",
+        "sample": "Q"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-NNN",
+        "sample": "130-748"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Queensland",
+    "http://www.worldlicenseplates.com/world/AU_QLND.html",
+    "http://www.dna.nl/aus-qld.htm",
+    "https://assets.ppq.com.au/site-images/pdf/PPQ-60-Years-of-Plates.pdf",
+    "https://commons.wikimedia.org/wiki/File:Queensland_Registration_plate_from_1930.jpg"
+  ],
+  "notes": "The last plate that owners had made themselves, so many variants exist: white figures on black, with a black Q on a white field at the left as required from 1 April 1925. The series reached Q687-612 in May 1955. There was no uniform size: the width of 372 mm is assumed and the height follows from the photograph. Barlow Condensed stands in for the serial dies. Heights and positions are measured from the pictures; the colours are approximated.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 96,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 96,
+        "fill": "#141414"
+      },
+      {
+        "id": "field",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 5,
+        "width": 55,
+        "height": 86,
+        "fill": "#EDE9D8"
+      },
+      {
+        "id": "q",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 15,
+        "width": 42,
+        "size": 62,
+        "text": "Q",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 0
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 14,
+        "width": 296,
+        "size": 66,
+        "text": "130-748",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EDE9D8",
+        "letterSpacing": 7
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 8.75,
+        "y": 8.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 358.75,
+        "y": 8.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 8.75,
+        "y": 82.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 358.75,
+        "y": 82.75,
+        "width": 4.5,
+        "height": 4.5
+      }
+    ]
+  }
+}

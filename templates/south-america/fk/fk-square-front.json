@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fk-square-front",
+  "names": {
+    "en": "Falkland Islands · Front, two rows",
+    "zh": "福克兰群岛 · 双行前牌"
+  },
+  "country": "FK",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1986-present",
+  "serial": {
+    "pattern": "F NNNL",
+    "sample": "F 200G",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "F above, up to 3 digits + letter below",
+      "zh": "上行 F，下行最多 3 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "F",
+        "sample": "F",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNL",
+        "sample": "200G",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_FALK.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories",
+    "https://commons.wikimedia.org/wiki/File:Falkland_Islands_number_plate_(private_car).jpg"
+  ],
+  "notes": "Overpass stands in for the British lettering. The series with a last letter dates from 1986. Two-row form of the white front plate. A strip with the Union Flag, as on the plates photographed, is a choice of the owner; hide it for a plain plate. The size of 285 x 203 mm is the usual British one and is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 203,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 203,
+        "fill": "#F4F4F6"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 38,
+        "height": 203,
+        "viewBox": [
+          0,
+          0,
+          38,
+          203
+        ],
+        "markup": "<rect width=\"38\" height=\"203\" fill=\"#1F3F94\"/><path d=\"M0 0 L38 203 M38 0 L0 203\" stroke=\"#FFFFFF\" stroke-width=\"11\"/><path d=\"M0 0 L38 203 M38 0 L0 203\" stroke=\"#C8202F\" stroke-width=\"4\"/><path d=\"M19 0 V203 M0 101.500 H38\" stroke=\"#FFFFFF\" stroke-width=\"18\"/><path d=\"M19 0 V203 M0 101.500 H38\" stroke=\"#C8202F\" stroke-width=\"10\"/>"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 16,
+        "width": 120,
+        "size": 79,
+        "text": "F",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151617",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 108,
+        "width": 234,
+        "size": 79,
+        "text": "200G",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151617",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      }
+    ]
+  }
+}

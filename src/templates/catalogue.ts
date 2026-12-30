@@ -16,7 +16,8 @@ export type Label = { text: string } | { key: MessageKey };
 export interface CatalogueNode {
   /** Its address below #/templates/, for example "north-america/us/us-tx". */
   path: string;
-  kind: "mine" | "group" | "country" | "sets" | "subdivision";
+  /** "sets" are all sets of a country. A "family" is one group of them, where a country has several. */
+  kind: "mine" | "group" | "country" | "sets" | "family" | "subdivision";
   label: Label;
   group: Group | "mine";
   /** Code of the country or collection. */
@@ -56,7 +57,17 @@ function countryNode(parent: CatalogueNode, group: Group, country: string, name:
   const path = `${parent.path}/${country.toLowerCase()}`;
   const node: CatalogueNode = { path, kind: "country", label: { text: name }, group, country, flag: !isCollection(country), parent, children: [], metas };
   const inSets = metas.filter((m) => m.series);
-  if (inSets.length > 0) node.children.push({ path: `${path}/${SETS}`, kind: "sets", label: { key: "catalogue.sets" }, group, country, parent: node, children: [], metas: inSets });
+  if (inSets.length > 0) {
+    const sets: CatalogueNode = { path: `${path}/${SETS}`, kind: "sets", label: { key: "catalogue.sets" }, group, country, parent: node, children: [], metas: inSets };
+    const families = [...Map.groupBy(inSets, (m) => m.series!.family.id).values()].sort((a, b) => byOrder(a[0]!.series!.family, b[0]!.series!.family));
+    if (families.length > 1) {
+      sets.children = families.map((list) => {
+        const { id, names } = list[0]!.series!.family;
+        return { path: `${sets.path}/${id}`, kind: "family", label: { text: names[language] }, group, country, parent: sets, children: [], metas: list };
+      });
+    }
+    node.children.push(sets);
+  }
   if (metas.some((m) => m.subdivision)) {
     const { compare } = collatorOf(language);
     const places = [...Map.groupBy(metas, (m) => m.subdivision ?? NATIONAL)]
@@ -70,6 +81,9 @@ function countryNode(parent: CatalogueNode, group: Group, country: string, name:
   }
   return node;
 }
+
+/** Whether the page of a node shows whole sets, by format or by place: the sets of one family. */
+export const showsSets = (node: CatalogueNode): boolean => node.kind === "family" || (node.kind === "sets" && node.children.length === 0);
 
 /** Every node of the tree, in the order in which an open tree shows them. */
 export const flatten = (nodes: CatalogueNode[]): CatalogueNode[] => nodes.flatMap((n) => [n, ...flatten(n.children)]);
@@ -129,6 +143,8 @@ export type SetsBy = "format" | "place";
 export const UNDIVIDED = 6;
 /** Fewer plates than this make no shelf of their own when they can be gathered with others. */
 export const SHELF_FROM = 3;
+/** Members of a family up to this number are the columns of all its sets. */
+export const SHARED_COLUMNS = 12;
 
 interface View {
   language: Language;
@@ -138,10 +154,11 @@ interface View {
 /** The shelves of a node. `metas` is what a search or filter leaves of its plates. */
 export function shelvesOf(node: CatalogueNode, metas: TemplateMeta[], { language, setsBy }: View): Shelf[] {
   if (metas.length === 0) return [];
-  if (node.kind === "sets") return seriesShelves(metas, setsBy, language);
+  if (showsSets(node)) return seriesShelves(metas, setsBy, language, node.metas);
   const { compare } = collatorOf(language);
   const caption = captions(node, language);
   const shelf = (id: string, title: Label, list: TemplateMeta[], more: Partial<Shelf> = {}, within?: string): Shelf => ({ id, title, count: list.length, cells: list.map((meta) => ({ meta, caption: caption(meta, within) || meta.names[language] })), ...more });
+  if (node.kind === "sets") return familyShelves(node, metas, (family, list) => shelf(family.path, family.label, list, { path: family.path }));
   // One shelf for each node below.
   if (node.kind === "group" || node.children.some((c) => c.kind === "subdivision")) {
     const wanted = new Set(metas);
@@ -158,8 +175,19 @@ export function shelvesOf(node: CatalogueNode, metas: TemplateMeta[], { language
   const shelves = divided
     ? gatherClasses(byClass(singles, language, compare).map((c) => shelf(c.id, { key: `class.${c.id}` }, c.metas, {}, node.subdivision)))
     : singles.length > 0 ? [shelf("all", all, inOrder(singles, language), {}, node.subdivision)] : [];
-  if (inSets.length > 0) shelves.push(shelf(SETS, { key: "catalogue.sets" }, inOrder(inSets, language), { path: `${node.group}/${node.country!.toLowerCase()}/${SETS}` }, node.subdivision));
-  return shelves;
+  const sets = (node.kind === "country" ? node : node.parent)?.children.find((c) => c.kind === "sets");
+  if (!sets || inSets.length === 0) return shelves;
+  // A single family needs no name here. Its shelf still leads to its own page.
+  return [...shelves, ...familyShelves(sets, inSets, (family, list, only) => shelf(family.path, only ? sets.label : family.label, list, { path: family.path }, node.subdivision))];
+}
+
+/** One shelf for each family with some of `metas`, set after set. */
+function familyShelves(sets: CatalogueNode, metas: TemplateMeta[], shelf: (family: CatalogueNode, list: TemplateMeta[], only: boolean) => Shelf): Shelf[] {
+  const wanted = new Set(metas);
+  return (sets.children.length > 0 ? sets.children : [sets])
+    .map((family) => ({ family, list: family.metas.filter((m) => wanted.has(m)).sort((a, b) => bySet(a) - bySet(b)) }))
+    .filter(({ list }) => list.length > 0)
+    .map(({ family, list }, _, all) => shelf(family, list, all.length === 1));
 }
 
 /** Two and more small classes become one shelf at the end. A single one stays: gathering it would only hide its name. */
@@ -170,31 +198,42 @@ function gatherClasses(shelves: Shelf[]): Shelf[] {
   return [...shelves.filter((s) => !few.includes(s)), { id: "other", title: { key: "shelf.other" }, cells, count: cells.length }];
 }
 
+type Ordered = Pick<Series, "id" | "order">;
+const byOrder = (a: Ordered, b: Ordered) => a.order - b.order || (a.id < b.id ? -1 : 1);
+/** Sorts plates by family, set and member; those without a set come first. */
+const bySet = ({ series: s }: TemplateMeta) => (s ? (s.family.order * 1000 + s.order) * 1000 + s.member.order : 0);
+
 /** The plates of one place in a row: real ones by class, others by name, and sets at the end. */
 function inOrder(list: TemplateMeta[], language: Language): TemplateMeta[] {
   const { compare } = collatorOf(language);
   if (list[0] && !isCollection(list[0].country)) return byClass(list, language, compare).flatMap((c) => c.metas);
   const place = (m: TemplateMeta) => (m.subdivision ? subdivisionName(m.subdivision)[language] : "");
-  const set = (m: TemplateMeta) => (m.series ? m.series.order * 1000 + m.series.member.order : 0);
-  return [...list].sort((a, b) => compare(place(a), place(b)) || set(a) - set(b) || compare(a.names[language], b.names[language]));
+  return [...list].sort((a, b) => compare(place(a), place(b)) || bySet(a) - bySet(b) || compare(a.names[language], b.names[language]));
 }
 
 /**
- * One shelf for each series with a cell for each member, or the other way round. All shelves have
- * the same cells in the same order, so that columns line up; what a series lacks leaves its cell empty.
+ * The sets of one family: a shelf for each series with its members, or one for each member with its series.
+ * By format, a family with few members has the same columns on all shelves, and what a series lacks leaves
+ * its cell empty. Where the members are many, as with blocs of states that share only some of them, every
+ * series has its own row without gaps. A shelf of a member only holds what there is.
+ * `family` are all plates of the family, when `metas` is what a filter leaves of them.
  */
-export function seriesShelves(metas: TemplateMeta[], by: SetsBy, language: Language): Shelf[] {
+export function seriesShelves(metas: TemplateMeta[], by: SetsBy, language: Language, family = metas): Shelf[] {
   type Part = Pick<Series, "id" | "order" | "names">;
   const entries = metas.flatMap((meta) => (meta.series ? [{ meta, format: meta.series as Part, place: meta.series.member as Part }] : []));
   const [row, column] = by === "format" ? (["format", "place"] as const) : (["place", "format"] as const);
-  const distinct = (of: "format" | "place") => [...new Map(entries.map((e) => [e[of].id, e[of]])).values()].sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
+  const distinct = (of: "format" | "place") => [...new Map(entries.map((e) => [e[of].id, e[of]])).values()].sort(byOrder);
   const plates = new Map(entries.map((e) => [`${e[row].id} ${e[column].id}`, e.meta]));
   const columns = distinct(column);
+  const shared = by === "format" && new Set(family.map((m) => m.series?.member.id)).size <= SHARED_COLUMNS;
   return distinct(row).map((r) => {
-    const cells = columns.map((c): Cell => ({ meta: plates.get(`${r.id} ${c.id}`) ?? null, caption: c.names[language] }));
+    const cells = columns.map((c): Cell => ({ meta: plates.get(`${r.id} ${c.id}`) ?? null, caption: c.names[language] })).filter((c) => shared || c.meta);
     return { id: `${by}:${r.id}`, title: { text: r.names[language] }, cells, count: cells.filter((c) => c.meta).length };
   });
 }
+
+/** Cells of the longest set of a family: what a row has to hold to show each of its sets whole. */
+export const longestSet = (family: TemplateMeta[]): number => Math.max(0, ...seriesShelves(family, "format", "en").map((s) => s.cells.length));
 
 /** What a search finds: a shelf for each country with some plates, then one for each group with the plates of its other countries. */
 export function resultShelves(nodes: CatalogueNode[], found: TemplateMeta[], language: Language): Shelf[] {

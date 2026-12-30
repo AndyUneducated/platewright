@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-personalised-motorcycle",
+  "names": {
+    "en": "Bermuda · Personalised motorcycle",
+    "zh": "百慕大 · 个性化摩托车牌照"
+  },
+  "country": "BM",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2002-present",
+  "serial": {
+    "pattern": "NN",
+    "sample": "90",
+    "hint": {
+      "en": "Characters of one's choice",
+      "zh": "自选字符"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html"
+  ],
+  "notes": "Small version of the personalised plate with a map of the islands. The map is a simplified original drawing. Barlow Condensed and Noto Sans stand in for the lettering. Read from a small photograph; the size of 178 x 114 mm keeps its proportions with an assumed width of 7 inches.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 178,
+      "height": 114,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 178,
+        "height": 114,
+        "fill": "#F4F8FC"
+      },
+      {
+        "id": "islands",
+        "role": "art",
+        "type": "asset",
+        "asset": "bm-islands",
+        "visible": true,
+        "x": 48,
+        "y": 24,
+        "width": 92,
+        "height": 69.9,
+        "colors": {
+          "fill": "#6FC1EC"
+        }
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 11,
+        "width": 134,
+        "size": 11,
+        "text": "BERMUDA",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B4DBE",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 37,
+        "width": 90,
+        "size": 48,
+        "text": "90",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2450",
+        "letterSpacing": 3
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 96,
+        "width": 86,
+        "size": 7.5,
+        "text": "ANOTHER WORLD",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B4DBE"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 4,
+        "y": 12,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 158,
+        "y": 12,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

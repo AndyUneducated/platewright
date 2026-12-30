@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ra-secular-s1-varona",
+  "names": {
+    "en": "Secular Accord · Common plate · Varona",
+    "zh": "世俗协约 · 通用式 · 瓦罗纳"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "series": {
+    "family": {
+      "id": "ranova",
+      "order": 4,
+      "names": {
+        "en": "Ranova",
+        "zh": "拉诺瓦"
+      }
+    },
+    "id": "ranova-secular-01",
+    "order": 1,
+    "names": {
+      "en": "Secular Accord · Common plate",
+      "zh": "世俗协约 · 通用式"
+    },
+    "member": {
+      "id": "varona",
+      "order": 18,
+      "names": {
+        "en": "Varona",
+        "zh": "瓦罗纳"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\V\\A\\R \\V\\AN NNNN",
+    "sample": "VAR VA1 1605",
+    "hint": {
+      "en": "VAR for the state, its registering office (VA1), then 4 digits",
+      "zh": "VAR 为国家代码，其后为登记处（VA1）和四位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\V\\A\\R",
+        "sample": "VAR",
+        "label": {
+          "en": "State",
+          "zh": "国家"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "\\V\\AN",
+        "sample": "VA1",
+        "digits": "123456789",
+        "label": {
+          "en": "Registering office",
+          "zh": "登记处"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1605",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Accord's secretariat in Mahavelo would decree a plate like this: one layout, and each state shown by code, colour and mark. The red field carries the flag's broken ring of six arcs round an empty centre, and the arc of Varona is the one drawn heavy. The office code is a real one of the state. The common plate itself is our invention. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 490,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 490,
+        "height": 110,
+        "fill": "#F5F4EF"
+      },
+      {
+        "id": "accord-field",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 110,
+        "height": 110,
+        "fill": "#C8102E"
+      },
+      {
+        "id": "accord-ring",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 110,
+        "height": 110,
+        "viewBox": [
+          0,
+          0,
+          110,
+          110
+        ],
+        "markup": "<path d=\"M42.11 24.62A33 33 0 0 1 67.89 24.62\" fill=\"none\" stroke=\"#E58A97\" stroke-width=\"9\"/><path d=\"M74.86 28.65A33 33 0 0 1 87.75 50.98\" fill=\"none\" stroke=\"#E58A97\" stroke-width=\"9\"/><path d=\"M87.75 59.02A33 33 0 0 1 74.86 81.35\" fill=\"none\" stroke=\"#E58A97\" stroke-width=\"9\"/><path d=\"M67.89 85.38A33 33 0 0 1 42.11 85.38\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"15\"/><path d=\"M35.14 81.35A33 33 0 0 1 22.25 59.02\" fill=\"none\" stroke=\"#E58A97\" stroke-width=\"9\"/><path d=\"M22.25 50.98A33 33 0 0 1 35.14 28.65\" fill=\"none\" stroke=\"#E58A97\" stroke-width=\"9\"/>"
+      },
+      {
+        "id": "state-bar",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 110,
+        "y": 88,
+        "width": 380,
+        "height": 22,
+        "fill": "#9B1B30"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 22,
+        "width": 94,
+        "size": 46,
+        "text": "VAR",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6C1020",
+        "scaleX": 0.95
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 218,
+        "y": 17,
+        "width": 56,
+        "height": 56,
+        "asset": "xw-ra-mark-var",
+        "colors": {
+          "fill": "#9B1B30",
+          "accent": "#6C1020"
+        }
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 280,
+        "y": 22,
+        "width": 78,
+        "size": 46,
+        "text": "VA1",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#22252A",
+        "scaleX": 0.92
+      },
+      {
+        "id": "office-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 365,
+        "y": 20,
+        "width": 2.4,
+        "height": 50,
+        "fill": "#C8102E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 374,
+        "y": 22,
+        "width": 110,
+        "size": 46,
+        "text": "1605",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#22252A",
+        "scaleX": 0.95
+      },
+      {
+        "id": "state-name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 95,
+        "width": 360,
+        "size": 8,
+        "text": "MERCHANT REPUBLIC OF VARONA",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ai-1970-square",
+  "names": {
+    "en": "Anguilla · Private car, before 2007, two rows",
+    "zh": "安圭拉 · 2007 年前私人汽车双行牌"
+  },
+  "country": "AI",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1970s-2007",
+  "serial": {
+    "pattern": "A NNNN",
+    "sample": "A 1889",
+    "hint": {
+      "en": "A above, up to 4 digits below",
+      "zh": "上行 A，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "A",
+        "sample": "A",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1889",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/CA_ANGU.html",
+    "https://www.plateshack.com/y2k/Anguilla/anguillay2k.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Anguilla"
+  ],
+  "notes": "White on black in two rows, in a heavy condensed serif face. Alfa Slab One, narrowed, stands in for the lettering. Owners had plates made, so letters and proportions vary. No source states the size: 285 x 195 mm keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 195,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 195,
+        "fill": "#17181B"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 10,
+        "width": 105,
+        "size": 78,
+        "text": "A",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9E9E6",
+        "scaleX": 0.62
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 104,
+        "width": 237,
+        "size": 78,
+        "text": "1889",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9E9E6",
+        "scaleX": 0.66,
+        "letterSpacing": 3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 57.5,
+        "y": 57.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 227.5,
+        "y": 57.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

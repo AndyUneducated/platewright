@@ -236,9 +236,11 @@ export interface SerialFormat {
 
 /**
  * A set of plates of one design system, and which plate of it this is. All templates with the same
- * `id` agree on `order` and `names`; the members mean the same in every series of a country.
+ * `id` agree on `order` and `names`. A family is a group of series of one country that are meant to be
+ * seen together: `order` counts the series within it, and a member means the same in each of them.
  */
 export interface Series {
+  family: { id: string; order: number; names: LocalText };
   id: string;
   order: number;
   names: LocalText;

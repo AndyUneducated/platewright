@@ -1,0 +1,187 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cx-government",
+  "names": {
+    "en": "Christmas Island, government (1972–2003)",
+    "zh": "圣诞岛，政府（1972–2003 年）"
+  },
+  "country": "CX",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1972-2003",
+  "serial": {
+    "pattern": "\\ANN",
+    "sample": "A78",
+    "hint": {
+      "en": "A + star + 2 digits",
+      "zh": "A + 星 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Administration",
+          "zh": "行政机构"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "78"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Christmas_Island",
+    "http://www.worldlicenseplates.com/world/IN_XMAS.html"
+  ],
+  "notes": "The size is not documented; 305 x 165 mm follows from the proportions of the picture and an assumed width. Heights and positions are measured from a picture only about 180 pixels wide and are therefore approximate. Barlow Condensed stands in for the standard Australian dies and Gidole with a stroke for the small embossed letters. The end is that of the ordinary plate of the time.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 165,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 165,
+        "fill": "#F4F4EE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 297.8,
+        "height": 157.8,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "legend-top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 39.5,
+        "y": 13,
+        "width": 226,
+        "size": 18,
+        "text": "CHRISTMAS ISLAND",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 2.6,
+        "stroke": "#141414",
+        "strokeWidth": 1.53
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 44,
+        "width": 66,
+        "size": 94,
+        "text": "A",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C4282E",
+        "letterSpacing": 5
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 88,
+        "y": 68,
+        "width": 48,
+        "height": 48,
+        "viewBox": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "markup": "<path d=\"M24 0L27.500 16.700L41 6L31 20L47.500 24L31 28L41 42L27.500 31L24 48L20.500 31L7 42L17 28L.500 24L17 20L7 6L20.500 16.700Z\" fill=\"#C4282E\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 44,
+        "width": 140,
+        "size": 94,
+        "text": "78",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 16,
+        "y": 16,
+        "width": 6,
+        "height": 6,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 283,
+        "y": 16,
+        "width": 6,
+        "height": 6,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 16,
+        "y": 143,
+        "width": 6,
+        "height": 6,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 283,
+        "y": 143,
+        "width": 6,
+        "height": 6,
+        "asset": "hole"
+      }
+    ]
+  }
+}

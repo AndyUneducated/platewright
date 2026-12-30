@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "../../src/i18n";
-import { buildCatalogue, captionOf, flatten, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, trail, UNDIVIDED, type CatalogueNode, type Label, type Shelf } from "../../src/templates/catalogue";
+import { buildCatalogue, captionOf, flatten, longestSet, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, showsSets, trail, UNDIVIDED, type CatalogueNode, type Label, type Shelf } from "../../src/templates/catalogue";
 import { byClass, CLASSES, classOf, readEra } from "../../src/templates/classes";
 import { builtIn, EVERYWHERE, filterTemplates, type TemplateMeta } from "../../src/templates/library";
 import { gridFor } from "../../src/ui/grid";
@@ -91,6 +91,8 @@ describe("the catalogue", () => {
     expect(states).toHaveLength(52);
     expect(states.slice(1)).toEqual(states.slice(1).sort(compare));
     expect(names(at("fictional/xw").children)[0]).toBe("catalogue.sets");
+    expect(at("fictional/xw/sets").children.map((n) => [n.path, n.kind, n.metas.length])).toEqual([["china", 208], ["ilmara", 25], ["vedra", 27], ["ranova", 57]].map(([id, n]) => [`fictional/xw/sets/${id}`, "family", n]));
+    expect(buildCatalogue(builtIn, "zh").flatMap((n) => flatten([n])).filter((n) => n.kind === "family" && n.country === "XW").map((n) => n.label)).toEqual(["中国", "伊尔马拉", "维德拉", "拉诺瓦"].map((text) => ({ text })));
     expect(names(at("blank").children)).toEqual(["Standard sizes", "From real plates", "From invented plates"]);
   });
   it("counts every template once at every level, sets aside", () => {
@@ -104,12 +106,13 @@ describe("the catalogue", () => {
     expect(nodeAt(byPath, "north-america/us/us-tx")).toBe(at("north-america/us/us-tx"));
     expect(nodeAt(byPath, "north-america/us/us-zz")).toBe(at("north-america/us"));
     expect(nodeAt(byPath, "asia/zz/zz-1")).toBe(at("asia"));
+    expect(nodeAt(byPath, "fictional/xw/sets/atlantis")).toBe(at("fictional/xw/sets"));
     expect(nodeAt(byPath, "nowhere")).toBeUndefined();
     expect(nodeAt(byPath, "")).toBeUndefined();
     expect(trail(at("fictional/xw/sets")).map((n) => n.path)).toEqual(["fictional", "fictional/xw", "fictional/xw/sets"]);
   });
   it("shares places with the editor's list, which knows no sets", () => {
-    for (const node of byPath.values()) expect(pathOf(placeOf(node))).toBe(node.kind === "sets" ? node.parent!.path : node.path);
+    for (const node of byPath.values()) expect(pathOf(placeOf(node))).toBe(node.path.replace(/\/sets.*/, ""));
     expect(pathOf(EVERYWHERE)).toBe("");
     expect(pathOf({ ...EVERYWHERE, group: "mine" })).toBe("mine");
   });
@@ -118,7 +121,8 @@ describe("the catalogue", () => {
 describe("shelves", () => {
   it("of every node hold its plates, each once", () => {
     for (const node of byPath.values()) {
-      const cells = shelves(node.path).flatMap((s) => ids(s));
+      // Without the empty place in the sets of Vedra.
+      const cells = shelves(node.path).flatMap((s) => ids(s)).filter((id) => id !== undefined);
       expect(cells.length, node.path).toBe(node.metas.length);
       expect(new Set(cells).size, node.path).toBe(node.metas.length);
     }
@@ -166,8 +170,13 @@ describe("shelves", () => {
   it("of a place of Homeworld are its own plates, then its sets", () => {
     const [own, sets] = shelves("fictional/xw/xw-cm");
     expect(own!.cells.some((c) => c.meta?.series)).toBe(false);
-    expect(sets).toMatchObject({ title: { key: "catalogue.sets" }, path: "fictional/xw/sets", count: 104 });
-    expect(shelves("fictional/xw/xw-ra")).toHaveLength(1);
+    expect(sets).toMatchObject({ title: { key: "catalogue.sets" }, path: "fictional/xw/sets/china", count: 104 });
+    for (const [place, family, count] of [["xw-cn", "china", 104], ["xw-il", "ilmara", 25], ["xw-ve", "vedra", 27], ["xw-ra", "ranova", 57]] as const) {
+      const list = shelves(`fictional/xw/${place}`);
+      expect(list.map((s) => s.id), place).toEqual(["all", `fictional/xw/sets/${family}`]);
+      expect(list[1], place).toMatchObject({ path: `fictional/xw/sets/${family}`, count });
+    }
+    expect(shelves("fictional/xw/xw-us")).toHaveLength(1);
   });
   it("name a plate without the place that the shelf names", () => {
     const caption = (path: string, id: string) => shelves(path).flatMap((s) => s.cells).find((c) => c.meta?.id === id)!.caption;
@@ -217,17 +226,71 @@ describe("shelves", () => {
 });
 
 describe("shelves of sets", () => {
-  const all = at("fictional/xw/sets").metas;
-  it("are 26 formats of 8 places, or 8 places of 26 formats", () => {
-    expect(seriesShelves(all, "format", "en").map((s) => s.count)).toEqual(Array(26).fill(8));
-    const places = seriesShelves(all, "place", "zh");
+  const sets = (family: string) => at(`fictional/xw/sets/${family}`).metas;
+  const by = (family: string, setsBy: "format" | "place", language: "en" | "zh" = "en") => shelvesOf(at(`fictional/xw/sets/${family}`), sets(family), { language, setsBy });
+  const gaps = (list: Shelf[]) => list.flatMap((s) => s.cells.filter((c) => !c.meta).map((c) => `${s.id} ${c.caption}`));
+  const titles = (list: Shelf[]) => list.map((s) => ("text" in s.title ? s.title.text : s.title.key));
+
+  it("of all families are one for each, led by whole sets", () => {
+    const list = shelves("fictional/xw/sets");
+    expect(list.map((s) => [s.id, s.path, s.count])).toEqual([["china", 208], ["ilmara", 25], ["vedra", 27], ["ranova", 57]].map(([id, n]) => [`fictional/xw/sets/${id}`, `fictional/xw/sets/${id}`, n]));
+    expect(titles(list)).toEqual(["China", "Ilmara", "Vedra", "Ranova"]);
+    expect(list[0]!.cells.slice(0, 8).every((c) => c.meta!.series!.id === "cn-unified-01")).toBe(true);
+    expect(captionsOf(list[1]!)[0]).toBe("Vellamaa · Ilmaran Union 1 (first issue, three oars)");
+    // They do not depend on the grouping, which has no switch there.
+    expect(shelvesOf(at("fictional/xw/sets"), at("fictional/xw/sets").metas, { language: "en", setsBy: "place" })).toEqual(list);
+  });
+  it("of China are 26 formats of 8 places, or 8 places of 26 formats", () => {
+    expect(by("china", "format").map((s) => s.count)).toEqual(Array(26).fill(8));
+    const places = by("china", "place", "zh");
     expect(places.map((s) => s.count)).toEqual(Array(8).fill(26));
     expect(places[4]!.title).toEqual({ text: "北京" });
     expect(places[4]!.cells[2]!.caption).toBe("统一式 3（主题色）");
   });
+  it("of Ilmara are 5 formats of 5 members", () => {
+    expect(by("ilmara", "format").map((s) => s.cells.length)).toEqual(Array(5).fill(5));
+    expect(titles(by("ilmara", "place"))).toEqual(["Vellamaa", "Stroomland", "Revon", "Valkenoord", "Union District"]);
+    expect([...gaps(by("ilmara", "format")), ...gaps(by("ilmara", "place"))]).toEqual([]);
+  });
+  it("of Vedra share 7 columns, with a gap where the coaches have no Talash", () => {
+    const list = by("vedra", "format");
+    expect(list.map((s) => s.count)).toEqual([7, 7, 6, 7]);
+    expect(gaps(list)).toEqual(["format:vedra-03 Talash"]);
+    for (const s of list) expect(s.cells.map((c) => c.caption)).toEqual(["Vania", "Kastria", "Trivale", "Severna", "Talash", "Kalmira", "Miroport"]);
+    // The shelf of a place holds what there is.
+    const places = by("vedra", "place");
+    expect(places.map((s) => s.cells.length)).toEqual([4, 4, 4, 4, 3, 4, 4]);
+    expect(gaps(places)).toEqual([]);
+  });
+  it("of Ranova hold the members of each bloc, without gaps", () => {
+    const list = by("ranova", "format");
+    expect(list.map((s) => s.cells.length)).toEqual([7, 7, 7, 7, 4, 4, 21]);
+    expect(list[4]!.cells.map((c) => c.caption)).toEqual(["Tsimarovo", "Kabola", "Menavaly", "Archangel State"]);
+    const places = by("ranova", "place");
+    expect(places).toHaveLength(27);
+    expect(places.reduce((n, s) => n + s.count, 0)).toBe(57);
+    expect(places.find((s) => s.id === "place:avaratsy")!.cells.map((c) => c.caption)).toEqual(["Secular Accord · Common plate", "Secular Accord · Trade lane", "Ambaro humanitarian corridor"]);
+    expect([...gaps(list), ...gaps(places)]).toEqual([]);
+  });
+  it("share their columns up to 12 members, also when a filter leaves fewer", () => {
+    // Two sets: the first of all members but one, the second of all.
+    const family = (members: number) => Array.from({ length: members * 2 - 1 }, (_, i) => {
+      const [set, n] = i < members - 1 ? [1, i + 1] : [2, i - members + 2];
+      const part = (id: string, order: number) => ({ id, order, names: { en: id, zh: id } });
+      return { id: `${set}-${n}`, series: { family: part("f", 1), ...part(`set-${set}`, set), member: part(`m-${n}`, n) } } as TemplateMeta;
+    });
+    expect(seriesShelves(family(12), "format", "en").map((s) => [s.cells.length, s.count])).toEqual([[12, 11], [12, 12]]);
+    expect(seriesShelves(family(13), "format", "en").map((s) => [s.cells.length, s.count])).toEqual([[12, 12], [13, 13]]);
+    const some = family(13).filter((m) => m.series!.member.order > 10);
+    expect(seriesShelves(some, "format", "en", family(13)).map((s) => s.cells.length)).toEqual([2, 3]);
+    expect([longestSet(family(12)), longestSet(family(13))]).toEqual([12, 13]);
+  });
+  it("need as many columns as their longest set", () => {
+    expect(["china", "ilmara", "vedra", "ranova"].map((id) => longestSet(sets(id)))).toEqual([8, 5, 7, 21]);
+  });
   it("keep a place in the row for what a series lacks", () => {
     const missing = new Set(["xw-cn-u02-north-viking", "xw-cn-u02-sichuan"]);
-    const some = all.filter((m) => [1, 2].includes(m.series!.order) && !missing.has(m.id));
+    const some = sets("china").filter((m) => [1, 2].includes(m.series!.order) && !missing.has(m.id));
     const [first, second] = seriesShelves(some, "format", "en");
     expect(ids(first!)).toHaveLength(8);
     expect(second!.cells.map((c) => c.meta === null)).toEqual([false, true, false, false, false, false, false, true]);
@@ -235,8 +298,17 @@ describe("shelves of sets", () => {
     // Every column is one place.
     expect(second!.cells.map((c) => c.caption)).toEqual(first!.cells.map((c) => c.caption));
     const viking = seriesShelves(some, "place", "en")[1]!;
-    expect(ids(viking)).toEqual(["xw-cn-u01-north-viking", undefined]);
-    expect(viking.count).toBe(1);
+    expect(ids(viking)).toEqual(["xw-cn-u01-north-viking"]);
+  });
+  it("of a country with one family stand on the page of its sets itself", () => {
+    const metas = [...sets("vedra"), ...builtIn.filter((m) => m.country === "XW" && !m.series)];
+    const nodes = new Map(flatten(buildCatalogue(metas, "en")).map((n) => [n.path, n]));
+    const node = nodes.get("fictional/xw/sets")!;
+    expect(node.children).toEqual([]);
+    expect(showsSets(node)).toBe(true);
+    expect(shelvesOf(node, node.metas, view).map((s) => s.id)).toEqual([1, 2, 3, 4].map((n) => `format:vedra-0${n}`));
+    const place = nodes.get("fictional/xw/xw-ve")!;
+    expect(shelvesOf(place, place.metas, view).at(-1)).toMatchObject({ title: { key: "catalogue.sets" }, path: "fictional/xw/sets", count: 27 });
   });
 });
 

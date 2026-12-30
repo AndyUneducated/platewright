@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gg-alderney-square",
+  "names": {
+    "en": "Alderney · Silver on black, two rows",
+    "zh": "奥尔德尼岛 · 黑底银字双行"
+  },
+  "country": "GG",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1946-1968",
+  "serial": {
+    "pattern": "AY NNN",
+    "sample": "AY 244",
+    "hint": {
+      "en": "AY + up to 4 digits",
+      "zh": "AY + 最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "AY",
+        "sample": "AY",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "244",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_ALDE.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Guernsey",
+    "https://olavsplates.com/alderney_slow.html"
+  ],
+  "notes": "Overpass stands in for the British-style characters. Two-row form of the plates used from 1946; reflective plates came in 1968, and the black ones may still be shown. Alderney's plates are issued by Guernsey, whose leaflet prescribes characters 79 mm high with 11 mm gaps. The proportions are those of a photograph; a width of 285 mm is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 222,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 222,
+        "fill": "#151617"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 22,
+        "width": 265,
+        "size": 79,
+        "text": "AY",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DDE0",
+        "scaleX": 0.97,
+        "letterSpacing": -1.7,
+        "wordSpacing": -3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 120,
+        "width": 265,
+        "size": 79,
+        "text": "244",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DDE0",
+        "scaleX": 0.97,
+        "letterSpacing": -1.7,
+        "wordSpacing": -3.5
+      }
+    ]
+  }
+}

@@ -46,10 +46,11 @@ Written for people, and read by the Templates page: a plate that is no longer is
 
 ## Sets
 
-A series is a set of plates that share one design system, such as one unified format drawn for eight places. Each plate of it names the series, and which of the set it is:
+A series is a set of plates that share one design system, such as one unified format drawn for eight places. Each plate of it names the family of sets, the series, and which of the set it is:
 
 ```json
 "series": {
+  "family": { "id": "china", "order": 1, "names": { "en": "China", "zh": "中国" } },
   "id": "cn-unified-03",
   "order": 3,
   "names": { "en": "Unified format 3 (theme colour)", "zh": "统一式 3（主题色）" },
@@ -57,11 +58,12 @@ A series is a set of plates that share one design system, such as one unified fo
 }
 ```
 
-The Templates page shows the series of a country under "Sets": one row for each series with the members in their order, or one row for each member with the series in theirs. `id` is in kebab-case, `order` a whole number from 1.
+A family is a group of series that share members and are meant to be seen together. The Templates page shows the families of a country under "Sets", and each family as one row for each series with the members in their order, or one row for each member with the series in theirs. `id` is in kebab-case, `order` a whole number from 1.
 
-- All templates with one `series.id` belong to one country, have the same `order` and `names`, and have different `member.id`s.
-- One `member.id` has the same `order` and `names` in every series of a country. That is what lines the rows up.
-- A series may lack a member. Its place in the row stays empty.
+- All templates with one `family.id` belong to one country and have the same family `order` and `names`.
+- All templates with one `series.id` belong to one family, have the same `order` and `names`, and have different `member.id`s. No two series of a family have the same `order`; those of different families may.
+- One `member.id` has the same `order` and `names` in every series of a family. That is what lines the rows up. The same id in another family is another member.
+- A series may lack a member. In a family of at most 12 members its place in the row stays empty; in a larger one each row only holds the members of its series.
 
 ## Layers
 

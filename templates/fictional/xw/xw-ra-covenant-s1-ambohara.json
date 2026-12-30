@@ -1,0 +1,242 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ra-covenant-s1-ambohara",
+  "names": {
+    "en": "Covenant League · Common plate · Ambohara",
+    "zh": "圣约同盟 · 通用式 · 安博哈拉"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "series": {
+    "family": {
+      "id": "ranova",
+      "order": 4,
+      "names": {
+        "en": "Ranova",
+        "zh": "拉诺瓦"
+      }
+    },
+    "id": "ranova-covenant-01",
+    "order": 3,
+    "names": {
+      "en": "Covenant League · Common plate",
+      "zh": "圣约同盟 · 通用式"
+    },
+    "member": {
+      "id": "ambohara",
+      "order": 2,
+      "names": {
+        "en": "Ambohara",
+        "zh": "安博哈拉"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\A\\M\\B \\A\\M\\BN NNNN",
+    "sample": "AMB AMB1 4352",
+    "hint": {
+      "en": "AMB for the state, its registering office (AMB1), then 4 digits",
+      "zh": "AMB 为国家代码，其后为登记处（AMB1）和四位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\A\\M\\B",
+        "sample": "AMB",
+        "label": {
+          "en": "State",
+          "zh": "国家"
+        }
+      },
+      {
+        "layer": "city",
+        "pattern": "\\A\\M\\BN",
+        "sample": "AMB1",
+        "digits": "123456789",
+        "label": {
+          "en": "Registering office",
+          "zh": "登记处"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4352",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The deep blue is the League's night watch and the seven-pointed star is drawn in one unbroken gold line, the Covenant itself; the bright point is that of Ambohara. The League's council of religious leaders ruled that no one faith's symbol be used, so the state's mark is a worldly one: the highland hills under the ten stars of the federal cities instead of the cross. The common plate is our invention; the office code is a real one of the state. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 128,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 128,
+        "fill": "#0A2850"
+      },
+      {
+        "id": "state-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 160,
+        "height": 128,
+        "viewBox": [
+          0,
+          0,
+          160,
+          128
+        ],
+        "markup": "<path d=\"M0 0H122Q160 64 122 128H0Z\" fill=\"#0B3A75\"/><path d=\"M122 0Q160 64 122 128\" fill=\"none\" stroke=\"#E3B23C\" stroke-width=\"4\"/>"
+      },
+      {
+        "id": "covenant-star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 132,
+        "height": 128,
+        "viewBox": [
+          0,
+          0,
+          132,
+          128
+        ],
+        "markup": "<path d=\"M66 10L120.6 78.46L41.7 116.45L22.22 31.08L109.78 31.08L90.3 116.45L11.4 78.46Z\" fill=\"none\" stroke=\"#F6D97A\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"66\" cy=\"10\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#E3B23C\" stroke-width=\"2.5\"/>"
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 43,
+        "y": 43,
+        "width": 46,
+        "height": 46,
+        "asset": "xw-ra-mark-amb",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 432,
+        "height": 120,
+        "fill": "#00000000",
+        "radius": 7,
+        "stroke": "#E3B23C",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 154,
+        "y": 16,
+        "width": 96,
+        "size": 24,
+        "text": "AMB",
+        "font": "source-serif",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F0C75A",
+        "letterSpacing": 2
+      },
+      {
+        "id": "league",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 256,
+        "y": 17,
+        "width": 170,
+        "size": 8,
+        "text": "COVENANT LEAGUE",
+        "font": "cinzel",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#F0C75A",
+        "letterSpacing": 1
+      },
+      {
+        "id": "state-name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 256,
+        "y": 31,
+        "width": 170,
+        "size": 8,
+        "text": "AMBOHARA",
+        "font": "cinzel",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 60,
+        "width": 128,
+        "size": 44,
+        "text": "AMB1",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 298,
+        "y": 60,
+        "width": 128,
+        "size": 44,
+        "text": "4352",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.9
+      }
+    ]
+  }
+}

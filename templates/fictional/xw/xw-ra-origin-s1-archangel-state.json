@@ -1,0 +1,333 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ra-origin-s1-archangel-state",
+  "names": {
+    "en": "Origin Axis · Joint command transit · Archangel State",
+    "zh": "祖源轴心 · 联合指挥部过境 · 大天使国"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "series": {
+    "family": {
+      "id": "ranova",
+      "order": 4,
+      "names": {
+        "en": "Ranova",
+        "zh": "拉诺瓦"
+      }
+    },
+    "id": "ranova-origin-01",
+    "order": 5,
+    "names": {
+      "en": "Origin Axis · Joint command transit",
+      "zh": "祖源轴心 · 联合指挥部过境"
+    },
+    "member": {
+      "id": "archangel-state",
+      "order": 25,
+      "names": {
+        "en": "Archangel State",
+        "zh": "大天使国"
+      }
+    }
+  },
+  "category": "military",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\A\\MN NNNNN",
+    "sample": "AM1 23821",
+    "hint": {
+      "en": "Registering office (AM1), then 5 digits",
+      "zh": "登记处代码（AM1），后接五位数字"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "\\A\\MN",
+        "sample": "AM1",
+        "digits": "123456789",
+        "label": {
+          "en": "Registering office",
+          "zh": "登记处"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "23821",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Axis has no permanent institutions, only the joint command of Tsimarovo and Menavaly and the right to cross Menavaly and use its ports; so its common plate is no more than what a military police checkpoint needs, stencilled on bare grey, with the issuing state's box filled. The Axis's flag of spears is deliberately not shown, and for Archangel State its mark is the candle of its own plate, and the Legion's badge is left out; the plate records a regime of force and endorses nothing. The series is our invention. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 120,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 120,
+        "fill": "#A5A7A1"
+      },
+      {
+        "id": "grime",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          400,
+          120
+        ],
+        "markup": "<path d=\"M0 104Q90 96 190 106T400 100V120H0Z\" fill=\"#8F918B\"/>"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 115,
+        "fill": "#00000000",
+        "stroke": "#17181A",
+        "strokeWidth": 5
+      },
+      {
+        "id": "state-block",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 80,
+        "height": 110,
+        "fill": "#2E5C33"
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 17,
+        "y": 13,
+        "width": 56,
+        "height": 56,
+        "asset": "xw-ra-mark-arc",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F3E3B0"
+        }
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 82,
+        "width": 66,
+        "size": 22,
+        "text": "ARC",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "command",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 14,
+        "width": 206,
+        "size": 9,
+        "text": "JOINT COMMAND · TRANSIT",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181A",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 91,
+        "y": 38,
+        "width": 74,
+        "size": 52,
+        "text": "AM1",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181A",
+        "scaleX": 0.92
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 180,
+        "y": 38,
+        "width": 128,
+        "size": 52,
+        "text": "23821",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181A",
+        "scaleX": 0.96
+      },
+      {
+        "id": "control-line",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 316,
+        "y": 5,
+        "width": 2.5,
+        "height": 110,
+        "fill": "#17181A"
+      },
+      {
+        "id": "check-1",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 326,
+        "y": 12,
+        "width": 20,
+        "height": 20,
+        "fill": "#C9CBC5",
+        "stroke": "#17181A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "check-code-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 351,
+        "y": 16,
+        "width": 38,
+        "size": 12,
+        "text": "TSI",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B5D59"
+      },
+      {
+        "id": "check-2",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 326,
+        "y": 37,
+        "width": 20,
+        "height": 20,
+        "fill": "#C9CBC5",
+        "stroke": "#17181A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "check-code-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 351,
+        "y": 41,
+        "width": 38,
+        "size": 12,
+        "text": "MEN",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B5D59"
+      },
+      {
+        "id": "check-3",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 326,
+        "y": 62,
+        "width": 20,
+        "height": 20,
+        "fill": "#C9CBC5",
+        "stroke": "#17181A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "check-code-3",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 351,
+        "y": 66,
+        "width": 38,
+        "size": 12,
+        "text": "KAB",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B5D59"
+      },
+      {
+        "id": "check-4",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 326,
+        "y": 87,
+        "width": 20,
+        "height": 20,
+        "fill": "#2E5C33",
+        "stroke": "#17181A",
+        "strokeWidth": 2
+      },
+      {
+        "id": "check-code-4",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 351,
+        "y": 91,
+        "width": 38,
+        "size": 12,
+        "text": "ARC",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17181A"
+      }
+    ]
+  }
+}

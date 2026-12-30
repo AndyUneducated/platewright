@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ms-rental",
+  "names": {
+    "en": "Montserrat · Rental car",
+    "zh": "蒙特塞拉特 · 租赁汽车"
+  },
+  "country": "MS",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "current in 2026",
+  "serial": {
+    "pattern": "RNNNN",
+    "sample": "R1698",
+    "hint": {
+      "en": "R + up to 4 digits",
+      "zh": "R + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/CA_MONT.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories",
+    "https://www.plateshack.com/y2k/Montserrat/montserraty2k.html"
+  ],
+  "notes": "R is a rental car, white on red; seen on the internet in August 2026. Source Serif, thickened, stands in for the lettering; a plate with rounder letters in the same colours was seen too. Owners have plates made, so letters and proportions vary. No source states the size: 285 x 157 mm keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 157,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 157,
+        "fill": "#D11F2D"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 279,
+        "height": 151,
+        "radius": 3,
+        "stroke": "#F0E4E2",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 42,
+        "width": 261,
+        "size": 76,
+        "text": "R1698",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F7F4F2",
+        "letterSpacing": 1,
+        "scaleX": 0.93,
+        "stroke": "#F7F4F2",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 48,
+        "y": 11,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 229,
+        "y": 11,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

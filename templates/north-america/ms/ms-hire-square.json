@@ -1,0 +1,138 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ms-hire-square",
+  "names": {
+    "en": "Montserrat · Public service vehicle, two rows",
+    "zh": "蒙特塞拉特 · 公共服务车辆双行牌"
+  },
+  "country": "MS",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "current in 2020",
+  "serial": {
+    "pattern": "\\H NNNN",
+    "sample": "H 3544",
+    "hint": {
+      "en": "H above, up to 4 digits below",
+      "zh": "上行 H，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "\\H",
+        "sample": "H",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3544",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/CA_MONT.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories"
+  ],
+  "notes": "H is a public service vehicle: a taxi, a bus or a truck for hire; white on green. The source shows it in an overview of June 2020. Source Serif, thickened, stands in for the slab-like lettering. Owners have plates made, so letters and proportions vary. No source states the size: 285 x 166 mm keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 166,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 166,
+        "fill": "#154A2B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 281,
+        "height": 162,
+        "radius": 5,
+        "stroke": "#D9DDD2",
+        "strokeWidth": 2
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 18,
+        "width": 95,
+        "size": 59,
+        "text": "H",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1F1EA",
+        "stroke": "#F1F1EA",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 92,
+        "width": 241,
+        "size": 57,
+        "text": "3544",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1F1EA",
+        "letterSpacing": 7,
+        "scaleX": 1.1,
+        "stroke": "#F1F1EA",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 34,
+        "y": 28,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 243,
+        "y": 28,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

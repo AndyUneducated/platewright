@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sh-government-rear",
+  "names": {
+    "en": "St. Helena · Government · Rear",
+    "zh": "圣赫勒拿 · 政府车辆 · 后牌"
+  },
+  "country": "SH",
+  "subdivision": "SH-HL",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1989-present",
+  "serial": {
+    "pattern": "S\\HG NNN",
+    "sample": "SHG 223",
+    "hint": {
+      "en": "SHG + up to 3 digits",
+      "zh": "SHG + 最多 3 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_STHE.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories",
+    "https://blog.europlate.org.uk/category/south-atlantic/",
+    "https://olavsplates.com/other_countries_submissions3.html"
+  ],
+  "notes": "Overpass stands in for the British lettering. SHG stands for St. Helena Government; police cars carry it too. White in front and yellow at the rear. The size of 520 x 111 mm is the usual British one and is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F7C51E"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 516,
+        "height": 107,
+        "radius": 3,
+        "stroke": "#4A4C50",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 16,
+        "width": 480,
+        "size": 79,
+        "text": "SHG 223",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.97,
+        "letterSpacing": -1.7,
+        "wordSpacing": -3.5
+      }
+    ]
+  }
+}

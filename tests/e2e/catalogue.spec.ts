@@ -63,7 +63,9 @@ test("the tree leads to every kind of node, and the counts match the tiles", asy
     ["blank/xr", "From real plates", "All", 1],
     ["fictional", "Fictional", "Invented lands", 2],
     ["fictional/xw", "Homeworld (World Atlas)", "California", 6],
-    ["fictional/xw/sets", "Sets", "Unified format 1 (code only)", 26],
+    ["fictional/xw/sets", "Sets", "China", 4],
+    ["fictional/xw/sets/china", "China", "Unified format 1 (code only)", 26],
+    ["fictional/xw/sets/ranova", "Ranova", "Secular Accord · Common plate", 7],
     ["fictional/xw/xw-cm", "China mainland", "All", 2],
   ] as const) {
     const count = await select(page, path);
@@ -296,7 +298,7 @@ test("Expand all on the United States shows 502 plates, soon", async ({ page }) 
 
 test("a set by format is one whole row at 1440 px", async ({ page }) => {
   test.skip(isPhone(page), "computers only");
-  await visit(page, "fictional/xw/sets");
+  await visit(page, "fictional/xw/sets/china");
   await expect(tiles(page)).toHaveCount(208);
   await expect(more(shelves(page))).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Expand all" })).toBeDisabled();
@@ -313,7 +315,7 @@ test("a set by format is one whole row at 1440 px", async ({ page }) => {
 });
 
 test("sets go by format or by place", async ({ page }) => {
-  await visit(page, "fictional/xw/sets");
+  await visit(page, "fictional/xw/sets/china");
   const { row } = await grid(page);
   const by = (name: string) => page.getByRole("button", { name, exact: true });
   await expect(by("By format")).toHaveAttribute("aria-pressed", "true");
@@ -339,6 +341,74 @@ test("sets go by format or by place", async ({ page }) => {
   await page.getByRole("button", { name: "Switch language" }).click();
   await expect(page.getByRole("button", { name: "按地方分组" })).toBeVisible();
   await expect(third.locator("h2")).toHaveText("统一式 3（主题色）");
+});
+
+test("the sets of a country with several families have a page for each", async ({ page }) => {
+  const by = (name: string) => page.getByRole("button", { name, exact: true });
+  const tileCounts = () => shelves(page).evaluateAll((all) => all.map((s) => s.querySelectorAll(".tile").length));
+  await visit(page, "fictional/xw/sets");
+  // The page of all sets is an ordinary one: a row of each family, and no grouping to choose.
+  await expect(shelves(page).locator("h2")).toHaveText(["China", "Ilmara", "Vedra", "Ranova"]);
+  await expect(page.locator(".count")).toHaveText("317 plates · 4 groups");
+  await expect(by("By format")).toHaveCount(0);
+  expect(await numbers(more(shelves(page)))).toEqual([208, 25, 27, 57]);
+  await showTree(page);
+  await expect(node(page, "fictional/xw/sets")).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('[role=treeitem][data-path^="fictional/xw/sets/"]')).toHaveText(["China208", "Ilmara25", "Vedra27", "Ranova57"]);
+  await expect(node(page, "fictional/xw/sets/china")).toHaveAttribute("aria-level", "4");
+  await hideTree(page);
+
+  await shelf(page, "fictional/xw/sets/ilmara").getByRole("link", { name: "Ilmara" }).click();
+  await expect(page).toHaveURL(/#\/templates\/fictional\/xw\/sets\/ilmara$/);
+  await expect(heading(page)).toHaveText("Ilmara");
+  await expect(page.locator(".count")).toHaveText("25 plates · 5 sets");
+  const { row } = await grid(page);
+  expect(await tileCounts()).toEqual(Array(5).fill(Math.min(5, row)));
+  await by("By place").click();
+  await expect(shelves(page).locator("h2")).toHaveText(["Vellamaa", "Stroomland", "Revon", "Valkenoord", "Union District"]);
+  await expect(page.locator(".count")).toHaveText("25 plates · 5 groups");
+  expect(await numbers(page.locator(".shelf-count"))).toEqual(Array(5).fill(5));
+  await by("By format").click();
+  await page.goBack();
+  await expect(heading(page)).toHaveText("Sets");
+  await expect(shelves(page)).toHaveCount(4);
+
+  await select(page, "fictional/xw/sets/vedra");
+  await hideTree(page);
+  await expect(heading(page)).toHaveText("Vedra");
+  expect(await numbers(page.locator(".shelf-count"))).toEqual([7, 7, 6, 7]);
+  const coaches = shelf(page, "format:vedra-03");
+  if (isPhone(page)) await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(coaches.locator(".cell-name")).toHaveText(["Vania", "Kastria", "Trivale", "Severna", "Talash", "Kalmira", "Miroport"]);
+  await expect(page.locator(".lacking")).toHaveText("Talash");
+  await expect(coaches.locator(".cell").nth(4)).toHaveClass(/\blacking\b/);
+  // The empty place is as large as a tile, so that the columns stay columns.
+  const lefts = (id: string) => shelf(page, id).locator(".cell").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().left)));
+  expect(await lefts("format:vedra-03")).toEqual(await lefts("format:vedra-01"));
+  await by("By place").click();
+  await expect(page.locator(".lacking")).toHaveCount(0);
+  expect(await numbers(page.locator(".shelf-count"))).toEqual([4, 4, 4, 4, 3, 4, 4]);
+  await by("By format").click();
+
+  await visit(page, "fictional/xw/sets/ranova");
+  await expect(heading(page)).toHaveText("Ranova");
+  expect(await numbers(page.locator(".shelf-count"))).toEqual([7, 7, 7, 7, 4, 4, 21]);
+  const closed = (await grid(page)).row;
+  expect(await tileCounts()).toEqual([7, 7, 7, 7, 4, 4, 21].map((n) => Math.min(n, closed)));
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(tiles(page)).toHaveCount(57);
+  await expect(page.locator(".lacking")).toHaveCount(0);
+  await by("By place").click();
+  await expect(shelves(page)).toHaveCount(27);
+  await expect(page.locator(".lacking")).toHaveCount(0);
+  // An address that does not exist leads to the sets.
+  await visit(page, "fictional/xw/sets/atlantis");
+  await expect(page).toHaveURL(/#\/templates\/fictional\/xw\/sets$/);
+  // The page of a place has the sets of its family on the last shelf.
+  await visit(page, "fictional/xw/xw-il");
+  await expect(shelves(page).locator("h2")).toHaveText(["All", "Sets"]);
+  await shelves(page).last().getByRole("link", { name: "Sets" }).click();
+  await expect(page).toHaveURL(/\/sets\/ilmara$/);
 });
 
 test("a search looks everywhere, narrows to a node, and gives the page back", async ({ page }) => {
@@ -386,9 +456,16 @@ test("a search looks everywhere, narrows to a node, and gives the page back", as
 test("a search that finds one plate in many countries has few shelves", async ({ page }) => {
   await visit(page, "asia/cn");
   await pageOf(page).getByRole("searchbox").fill("出租");
-  await expect(shelves(page).locator("h2")).toHaveText(["United States", "Homeworld (World Atlas)", "Blank", "Asia", "Europe", "North America", "South America", "Africa", "Oceania", "Fictional"]);
+  await expect(shelf(page, "fictional/xw").locator("h2")).toHaveText("Homeworld (World Atlas)");
+  // Few countries have three taxis and more; which ones changes as plates are added. The others share a shelf for each group, after them.
+  const groups = ["Blank", "Asia", "Europe", "North America", "South America", "Africa", "Oceania", "Fictional"];
+  const titles = await shelves(page).locator("h2").allTextContents();
   const counts = await numbers(page.locator(".shelf-count"));
-  await expect(page.locator(".count")).toHaveText(`${counts.reduce((a, b) => a + b, 0)} plates · 10 groups`);
+  expect(titles.slice(-groups.length)).toEqual(groups);
+  expect(titles.slice(0, -groups.length)).toEqual(expect.arrayContaining(["United States", "Homeworld (World Atlas)"]));
+  expect(titles.length).toBeLessThan(20);
+  expect(Math.min(...counts.slice(0, -groups.length))).toBeGreaterThanOrEqual(3);
+  await expect(page.locator(".count")).toHaveText(`${counts.reduce((a, b) => a + b, 0)} plates · ${titles.length} groups`);
   await expect(shelf(page, "south-america").locator(".cell-name").nth(2)).toHaveText("Peru · Taxi");
   // The title of a gathered shelf leads to its group.
   await shelf(page, "africa").getByRole("link", { name: "Africa" }).click();
@@ -466,10 +543,16 @@ test("the place is shared with the list beside the editor", async ({ page }) => 
   await select(page, "fictional");
   await select(page, "fictional/xw");
   await select(page, "fictional/xw/sets");
+  await hideTree(page); // a branch leaves the sheet of a phone open
   await view(page, "Design");
   await expect(menuButton(page, "Collection")).toHaveAccessibleName("Collection: Homeworld (World Atlas)");
   await view(page, "Templates");
   await expect(heading(page)).toHaveText("Sets");
+  await select(page, "fictional/xw/sets/vedra");
+  await view(page, "Design");
+  await expect(menuButton(page, "Collection")).toHaveAccessibleName("Collection: Homeworld (World Atlas)");
+  await view(page, "Templates");
+  await expect(heading(page)).toHaveText("Vedra");
 });
 
 test("a visit that only looks does not narrow the editor's list", async ({ page }) => {
@@ -533,7 +616,7 @@ for (const [width, height] of [[320, 568], [390, 844], [600, 900], [844, 390], [
     for (const letters of [false, true]) {
       if (letters) await page.addStyleTag({ content: ':root { --font: Verdana, "DejaVu Sans", sans-serif !important; } body, button, input, select { letter-spacing: 0.06em; }' });
       for (const _ of ["en", "zh"]) {
-        for (const path of ["north-america/us/us-dc", "north-america/vc", "fictional/xw/sets", "asia"]) {
+        for (const path of ["north-america/us/us-dc", "north-america/vc", "fictional/xw/sets", "fictional/xw/sets/vedra", "asia"]) {
           await page.evaluate((p) => void (location.hash = `#/templates/${p}`), path);
           await expect(page).toHaveURL(new RegExp(`${path}$`));
           await expect(shelves(page).first()).toBeVisible();

@@ -1,0 +1,105 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gg-motorcycle",
+  "names": {
+    "en": "Guernsey · Motorcycle",
+    "zh": "根西岛 · 摩托车"
+  },
+  "country": "GG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1903-present",
+  "serial": {
+    "pattern": "NN NNN",
+    "sample": "12 327",
+    "hint": {
+      "en": "Up to 5 digits; the last three on the lower row",
+      "zh": "最多 5 位数字，末三位在下行"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NN",
+        "sample": "12",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "327",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/guernsey.htm",
+    "http://www.worldlicenseplates.com/world/AT_GUER.html",
+    "https://www.gov.gg/CHttpHandler.ashx?id=108306&p=0",
+    "https://olavsplates.com/guernsey_slow.html"
+  ],
+  "notes": "Overpass stands in for the British-style figures. Motorcycles have a numbering of their own that overlaps that of cars, and show a plate at the rear only. The States' leaflet prescribes figures 64 mm high, 44 mm wide and 10 mm thick with gaps and margins of 10 mm, which gives a plate about 158 mm high for two rows; numbers up to four figures stand on one row. The width of 190 mm is read from photographs.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 158,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 158,
+        "fill": "#151617"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 11,
+        "width": 174,
+        "size": 64,
+        "text": "12",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DDE0",
+        "scaleX": 0.93,
+        "letterSpacing": 0,
+        "wordSpacing": -3.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 84,
+        "width": 174,
+        "size": 64,
+        "text": "327",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DDE0",
+        "scaleX": 0.93,
+        "letterSpacing": 0,
+        "wordSpacing": -3.65
+      }
+    ]
+  }
+}

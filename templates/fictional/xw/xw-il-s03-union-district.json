@@ -1,0 +1,240 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-il-s03-union-district",
+  "names": {
+    "en": "Ilmaran Union · Electric and hydrogen vehicles · Union District",
+    "zh": "伊尔马拉联盟 · 电动和氢能车 · 联盟区"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "series": {
+    "family": {
+      "id": "ilmara",
+      "order": 2,
+      "names": {
+        "en": "Ilmara",
+        "zh": "伊尔马拉"
+      }
+    },
+    "id": "ilmara-union-03",
+    "order": 3,
+    "names": {
+      "en": "Ilmaran Union 3 (electric and hydrogen vehicles)",
+      "zh": "伊尔马拉联盟 3（电动和氢能车）"
+    },
+    "member": {
+      "id": "union-district",
+      "order": 5,
+      "names": {
+        "en": "Union District",
+        "zh": "联盟区"
+      }
+    }
+  },
+  "category": "electric",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "UD NNN LV",
+    "sample": "UD 064 HV",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "UD, 3 digits, EV for electric or HV for hydrogen",
+      "zh": "UD，3 位数字，EV（电动）或 HV（氢能）"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "UD",
+        "sample": "UD",
+        "label": {
+          "en": "District",
+          "zh": "联盟区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "064",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "drive",
+        "pattern": "LV",
+        "sample": "HV",
+        "letters": "EH",
+        "label": {
+          "en": "Drive",
+          "zh": "动力"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Union's plate for electric and hydrogen vehicles, whose numbers end in EV or HV. A green cable leaves the disc with the mark, the Crown Point light, runs under the number and ends in a plug at the charging sign. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 120,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 120,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFFFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#DFF3E6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cable",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          460,
+          120
+        ],
+        "markup": "<path d=\"M58 106H372Q392 106 392 86V78\" fill=\"none\" stroke=\"#2E9E5B\" stroke-width=\"7\"/><path d=\"M379 58H405V66Q405 80 392 80Q379 80 379 66Z\" fill=\"#1A2028\"/><path d=\"M385 58V48M399 58V48\" stroke=\"#1A2028\" stroke-width=\"4.500\" stroke-linecap=\"round\"/><path d=\"M412 0H444Q460 0 460 16V104Q460 120 444 120H412Z\" fill=\"#2E9E5B\"/><path d=\"M441 22L421 64H434L428 98L452 52H438L446 22Z\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "disc",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 12,
+        "y": 14,
+        "width": 92,
+        "height": 92,
+        "fill": "#F2B705",
+        "stroke": "#2E9E5B",
+        "strokeWidth": 7
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 28,
+        "y": 26,
+        "width": 60,
+        "height": 60,
+        "asset": "xw-il-mark-ud",
+        "colors": {
+          "fill": "#0C4678",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "code",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 88,
+        "width": 28,
+        "size": 10,
+        "text": "UD",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C4678"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 26,
+        "width": 100,
+        "size": 54,
+        "text": "UD",
+        "font": "saira-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "letterSpacing": 1.5,
+        "scaleX": 0.78
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 222,
+        "y": 26,
+        "width": 84,
+        "size": 54,
+        "text": "064",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "letterSpacing": 1.5,
+        "scaleX": 0.78
+      },
+      {
+        "id": "drive",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 314,
+        "y": 26,
+        "width": 56,
+        "size": 54,
+        "text": "HV",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C7A43",
+        "letterSpacing": 1.5,
+        "scaleX": 0.78
+      },
+      {
+        "id": "name",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 90,
+        "width": 240,
+        "size": 7,
+        "text": "LIIDUPIIR · BONDSDISTRIKT · ILMARAN UNION",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#0C4678",
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}

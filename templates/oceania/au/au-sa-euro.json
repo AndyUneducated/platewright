@@ -1,0 +1,151 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-sa-euro",
+  "names": {
+    "en": "South Australia, Euro",
+    "zh": "南澳大利亚州，欧式款"
+  },
+  "country": "AU",
+  "subdivision": "AU-SA",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "2010s-present",
+  "serial": {
+    "pattern": "\\S￼LL NNL",
+    "sample": "S￼EC 48Z",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "S + 2 letters + 2 digits + 1 letter",
+      "zh": "S + 2 位字母 + 2 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Australia",
+    "http://www.worldlicenseplates.com/world/AU_SAXX.html",
+    "https://www.sa.gov.au/__data/assets/pdf_file/0020/300782/MR37-Application-for-custom-number-plate.pdf",
+    "https://commons.wikimedia.org/wiki/File:South_Australia_Euro_plate_SEC97Z.jpg"
+  ],
+  "notes": "The state's form offers the Euro plate but gives no size for it; 520 x 110 mm is assumed from the usual European format and agrees with the proportions of the photograph. character heights and positions are measured from a photograph. Gidole with a stroke stands in for the serial dies. The state badge between the letters is reduced to the shrike and the red mark in the band is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 46,
+        "height": 104.8,
+        "fill": "#27508F",
+        "radius": 6
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 514.8,
+        "height": 104.8,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "band-s",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 11,
+        "width": 28,
+        "size": 17,
+        "text": "S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "band-a",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 35,
+        "width": 28,
+        "size": 17,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "band-badge",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 13,
+        "y": 63,
+        "width": 26,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          26,
+          26
+        ],
+        "markup": "<circle cx=\"13\" cy=\"13\" r=\"13\" fill=\"#FBFBF9\"/><path d=\"M13 3C16 7 16 17 13 23C10 17 10 7 13 3ZM5 7C9 8 11 14 10 21C6 18 4 12 5 7ZM21 7C17 8 15 14 16 21C20 18 22 12 21 7Z\" fill=\"#C8362F\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 18,
+        "width": 448,
+        "size": 76,
+        "text": "S￼EC 48Z",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 9,
+        "wordSpacing": 4,
+        "stroke": "#141414",
+        "strokeWidth": 5,
+        "inline": {
+          "asset": "au-sa-shrike",
+          "width": 46,
+          "height": 46,
+          "colors": {
+            "ink": "#3B6796",
+            "ground": "#FBFBF9"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-1946-long",
+  "names": {
+    "en": "Bermuda · Private car, long plate",
+    "zh": "百慕大 · 私人汽车长牌（1975 年前）"
+  },
+  "country": "BM",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1946-1974",
+  "serial": {
+    "pattern": "P NNNN",
+    "sample": "P 1996",
+    "hint": {
+      "en": "P + up to 4 digits",
+      "zh": "P + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html",
+    "https://www.plateshack.com/y2k/Bermuda/bermy2k.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bermuda",
+    "https://www.matriculasdelmundo.com/en/bermuda.html"
+  ],
+  "notes": "P marks a private car. Raised letters on black with a light blue edge. Overpass stands in for the British lettering. The size of 520 x 111 mm is the usual British one and is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#131415"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 106,
+        "radius": 2,
+        "stroke": "#7DA9BE",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 20,
+        "width": 400,
+        "size": 70,
+        "text": "P 1996",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9D9C4",
+        "scaleX": 0.97,
+        "letterSpacing": 9,
+        "wordSpacing": -3.1
+      }
+    ]
+  }
+}

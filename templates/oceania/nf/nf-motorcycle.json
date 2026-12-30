@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nf-motorcycle",
+  "names": {
+    "en": "Norfolk Island, motorcycle, tractor or trailer",
+    "zh": "诺福克岛，摩托车、拖拉机或挂车"
+  },
+  "country": "NF",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1961-present",
+  "serial": {
+    "pattern": "\\C￼NNNN",
+    "sample": "C￼1482",
+    "hint": {
+      "en": "C + up to 4 digits",
+      "zh": "C + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Norfolk_Island",
+    "http://www.worldlicenseplates.com/world/PA_NORF.html"
+  ],
+  "notes": "The size of 305 x 160 mm is that worked out for the ordinary plate from photographs; Wikipedia only says that the plates are shorter than 372 x 134 mm. Heights and positions are measured from a picture only about 180 pixels wide and are therefore approximate. Barlow Condensed stands in for the standard Australian dies and widened Overpass for the N and I. The collector site gives the same plate for motorcycles, tractors and trailers.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 160,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 160,
+        "fill": "#F6D21F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.6,
+        "y": 4.6,
+        "width": 295.8,
+        "height": 150.8,
+        "radius": 10,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "legend-top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 88.0,
+        "y": 15,
+        "width": 129,
+        "size": 17,
+        "text": "N￼I",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 7,
+        "scaleX": 1.3,
+        "inline": {
+          "asset": "dot",
+          "width": 4,
+          "height": 4,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 48,
+        "width": 265,
+        "size": 86,
+        "text": "C￼1482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "inline": {
+          "asset": "diamond",
+          "width": 10,
+          "height": 12,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 58,
+        "y": 10,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 221,
+        "y": 10,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "slot-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 58,
+        "y": 144,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "slot-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 221,
+        "y": 144,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

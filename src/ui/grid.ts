@@ -22,7 +22,7 @@ const GAP_OF_SET = 6;
 
 /**
  * `width` is the room for tiles. A computer fills it; a phone has fixed numbers. `whole` is the number of
- * cells of the largest set on a page of sets: a row then holds all of it, if the tiles stay wide enough.
+ * cells of the longest set on a page of sets by format: a row then holds all of it, if the tiles stay wide enough.
  */
 export function gridFor(phone: boolean, width: number, window: { width: number; height: number }, whole = 0): Grid {
   if (!phone && whole > 0) {

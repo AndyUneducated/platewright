@@ -1,0 +1,147 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-nsw-historic",
+  "names": {
+    "en": "New South Wales, historic vehicle (2002–2024)",
+    "zh": "新南威尔士州，历史车辆（2002–2024 年）"
+  },
+  "country": "AU",
+  "subdivision": "AU-NSW",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2002-2024",
+  "serial": {
+    "pattern": "NNNNN￼\\H",
+    "sample": "32482￼H",
+    "hint": {
+      "en": "5 digits + 1 letter, H or J",
+      "zh": "5 位数字 + 1 位字母（H 或 J）"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_New_South_Wales",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia",
+    "http://www.worldlicenseplates.com/world/AU_NSWX.html",
+    "https://commons.wikimedia.org/wiki/File:2005_New_South_Wales_registration_plate_32349%E2%99%A6H_historic_vehicle.jpg"
+  ],
+  "notes": "For vehicles at least 30 years old that are used through a club. The colour is a very dark purple. The legend has been embossed instead of printed since May 2024; no picture of that was found. Wikipedia only says that the plate is smaller than a slimline one. The width of 250 mm is estimated from the bolt heads in the photograph, the height follows from its proportions. Barlow Condensed stands in for the serial dies and Source Serif for the small lettering. Heights and positions are measured from the pictures; the colours are approximated.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 250,
+      "height": 102,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 102,
+        "fill": "#F5F4EE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 244,
+        "height": 96,
+        "radius": 7,
+        "stroke": "#2B1A36",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 21,
+        "width": 218,
+        "size": 54,
+        "text": "32482￼H",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B1A36",
+        "letterSpacing": 4,
+        "inline": {
+          "asset": "diamond",
+          "width": 7,
+          "height": 8,
+          "colors": {
+            "fill": "#2B1A36"
+          }
+        }
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 25.0,
+        "y": 80,
+        "width": 200,
+        "size": 11,
+        "text": "NSW - HISTORIC VEHICLE",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B1A36",
+        "letterSpacing": 1
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 8.75,
+        "y": 8.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 236.75,
+        "y": 8.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 8.75,
+        "y": 88.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 236.75,
+        "y": 88.75,
+        "width": 4.5,
+        "height": 4.5
+      }
+    ]
+  }
+}

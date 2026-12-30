@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gi-1913-motorcycle",
+  "names": {
+    "en": "Gibraltar · Motorcycle, white on black",
+    "zh": "直布罗陀 · 摩托车（黑底白字）"
+  },
+  "country": "GI",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1913-2001",
+  "serial": {
+    "pattern": "G NNNNN",
+    "sample": "G 97614",
+    "hint": {
+      "en": "G above, up to 5 digits below",
+      "zh": "上行 G，下行最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "G",
+        "sample": "G",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "97614",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/gibraltar.htm",
+    "https://olavsplates.com/gibraltar_slow.html",
+    "http://www.worldlicenseplates.com/world/EU_GIBR.html",
+    "https://www.matriculasdelmundo.com/en/gibraltar.html"
+  ],
+  "notes": "Overpass stands in for the British lettering, which Gibraltar shares. The numbers are those of the general series before 2001; black plates stayed common on motorcycles. The characters fill about a third of the height each. No source states the size: 229 x 152 mm keeps the proportions of a photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 229,
+      "height": 152,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 229,
+        "height": 152,
+        "fill": "#131415"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 221,
+        "height": 144,
+        "radius": 4,
+        "stroke": "#C9CCCF",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 15,
+        "width": 189,
+        "size": 54,
+        "text": "G",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0F1F2",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -3.08
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 80,
+        "width": 205,
+        "size": 54,
+        "text": "97614",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F0F1F2",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -3.08
+      }
+    ]
+  }
+}

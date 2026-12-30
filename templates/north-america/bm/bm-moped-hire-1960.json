@@ -1,0 +1,141 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-moped-hire-1960",
+  "names": {
+    "en": "Bermuda · Cycle for hire, 1960s",
+    "zh": "百慕大 · 租赁轻便摩托车（1960 年代）"
+  },
+  "country": "BM",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1960s",
+  "serial": {
+    "pattern": "R NNN",
+    "sample": "R 737",
+    "hint": {
+      "en": "R above, 3 digits below",
+      "zh": "上行 R，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "R",
+        "sample": "R",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "737",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html"
+  ],
+  "notes": "Overpass stands in for the lettering. R marks a rental, red on white. The real plate has a pointed top; the two grey corners show what is cut away. No source states the size: it keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 127,
+      "height": 139,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 127,
+        "height": 139,
+        "fill": "#F8E9E8"
+      },
+      {
+        "id": "corners",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 127,
+        "height": 139,
+        "viewBox": [
+          0,
+          0,
+          127,
+          139
+        ],
+        "markup": "<path d=\"M0 0 H46 L28 26 L0 40 Z M127 0 H81 L99 26 L127 40 Z\" fill=\"#C9CDD3\"/>"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 40,
+        "width": 47,
+        "size": 31,
+        "text": "R",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C5202D",
+        "scaleX": 0.97,
+        "letterSpacing": -0.67,
+        "wordSpacing": -1.37
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 85,
+        "width": 103,
+        "size": 31,
+        "text": "737",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C5202D",
+        "scaleX": 0.97,
+        "letterSpacing": 5,
+        "wordSpacing": -1.37
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 61,
+        "y": 11.5,
+        "width": 5,
+        "height": 5
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 61,
+        "y": 125.5,
+        "width": 5,
+        "height": 5
+      }
+    ]
+  }
+}

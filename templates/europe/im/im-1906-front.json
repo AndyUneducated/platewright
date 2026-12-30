@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "im-1906-front",
+  "names": {
+    "en": "Isle of Man · 1906 series · Front",
+    "zh": "马恩岛 · 1906 年系列 · 前牌"
+  },
+  "country": "IM",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1906-1935",
+  "serial": {
+    "pattern": "M\\N NNNN",
+    "sample": "MN 2060",
+    "hint": {
+      "en": "MN + up to 4 digits",
+      "zh": "MN + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:GBM_Isle_of_Man_1905-1935_series_license_plate.jpg",
+    "http://www.worldlicenseplates.com/world/EU_MANX.html",
+    "https://olavsplates.com/isle_of_man_slow.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Isle_of_Man",
+    "https://www.gov.im/categories/travel-traffic-and-motoring/drivers-and-vehicles/vehicle-registration-and-licensing/number-plates"
+  ],
+  "notes": "Overpass stands in for the British lettering. MN 1 to MN 9999 were issued from January 1906 to March 1935, and the numbers left over from November 1971 to May 1974. The original plates were white on black; shown is the reflective front plate on which such a number was photographed on a modern car. The island's government gives plain plates characters of 79 x 50 mm with a 14 mm stroke; the size of 520 x 111 mm is the published one.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 101,
+        "radius": 6,
+        "stroke": "#2A2C30",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 16,
+        "width": 480,
+        "size": 79,
+        "text": "MN 2060",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      }
+    ]
+  }
+}

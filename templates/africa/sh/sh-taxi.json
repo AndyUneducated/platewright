@@ -1,0 +1,113 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sh-taxi",
+  "names": {
+    "en": "St. Helena · Taxi",
+    "zh": "圣赫勒拿 · 出租车"
+  },
+  "country": "SH",
+  "subdivision": "SH-HL",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "current in 2017",
+  "serial": {
+    "pattern": "NN",
+    "sample": "26",
+    "hint": {
+      "en": "Up to 4 digits",
+      "zh": "最多 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_STHE.html"
+  ],
+  "notes": "Overpass stands in for the British lettering. An ordinary number with a small black panel at the right that shows the number of the taxi licence. The source shows it in an overview of November 2017. The size of 520 x 111 mm is the usual British one and is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F5A81F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 18,
+        "width": 200,
+        "size": 75,
+        "text": "26",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.97,
+        "letterSpacing": 3,
+        "wordSpacing": -3.32
+      },
+      {
+        "id": "licence-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 414,
+        "y": 24,
+        "width": 30,
+        "height": 44,
+        "fill": "#141414"
+      },
+      {
+        "id": "licence-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 418,
+        "y": 33,
+        "width": 22,
+        "size": 26,
+        "text": "7",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4F1E6"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 6.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 506.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

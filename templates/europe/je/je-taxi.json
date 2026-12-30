@@ -1,0 +1,139 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "je-taxi",
+  "names": {
+    "en": "Jersey · Controlled taxi-cab · Rear",
+    "zh": "泽西岛 · 出租车 · 后牌"
+  },
+  "country": "JE",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\JNNNNN",
+    "sample": "J61588",
+    "hint": {
+      "en": "J + up to 6 digits; the taxi licence stands at the left",
+      "zh": "J + 最多 6 位数字；左侧为出租车许可号"
+    }
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/jersey.htm",
+    "http://www.worldlicenseplates.com/world/AT_JERS.html",
+    "https://www.gov.je/SiteCollectionDocuments/Travel%20and%20transport/Guide%20to%20Jersey%20registration%20plates.pdf"
+  ],
+  "notes": "Overpass stands in for the prescribed British typeface. Some taxis have the taxi licence built into the rear plate: CONTROLLED TAXI-CAB and its number on a field at the left. Character height, width and gaps (79, 50 and 11 mm) are those of the leaflet of Driver & Vehicle Standards; the plate size is the published 520 x 111 mm and the field is measured from a photograph. When this began is not known.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#F8C200"
+      },
+      {
+        "id": "licence-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 12,
+        "y": 10,
+        "width": 160,
+        "height": 91,
+        "fill": "#FBCB17",
+        "radius": 4,
+        "stroke": "#7A6410",
+        "strokeWidth": 0.7
+      },
+      {
+        "id": "licence-1",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 148,
+        "size": 16,
+        "text": "CONTROLLED",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.9
+      },
+      {
+        "id": "licence-2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 43,
+        "width": 120,
+        "size": 12.5,
+        "text": "TAXI-CAB",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "licence-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 65,
+        "width": 60,
+        "size": 26,
+        "text": "63",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 516.8,
+        "height": 107.8,
+        "radius": 9,
+        "stroke": "#2A2C2F",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 178,
+        "y": 16,
+        "width": 334,
+        "size": 79,
+        "text": "J61588",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      }
+    ]
+  }
+}

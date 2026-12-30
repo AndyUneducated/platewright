@@ -1,0 +1,147 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-act-hire-car",
+  "names": {
+    "en": "Australian Capital Territory, hire car",
+    "zh": "澳大利亚首都领地，包车"
+  },
+  "country": "AU",
+  "subdivision": "AU-ACT",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1978-present",
+  "serial": {
+    "pattern": "\\H￼NN",
+    "sample": "H￼28",
+    "hint": {
+      "en": "H + up to 3 digits",
+      "zh": "字母 H + 最多 3 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Australian_Capital_Territory",
+    "http://www.worldlicenseplates.com/world/AU_ACTX.html"
+  ],
+  "notes": "For chauffeur-driven hire cars, black on yellow on a shorter plate. Seen on a small photograph. No source states the size: 230 x 150 mm is worked out from a page that shows this plate beside a taxi plate at a common scale. Barlow Condensed stands in for the serial dies and Gidole with a stroke for the small lettering. Heights and positions are measured from the pictures; the colours are approximated.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 150,
+        "fill": "#E9D51F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 224,
+        "height": 144,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 65.0,
+        "y": 11,
+        "width": 100,
+        "size": 14,
+        "text": "ACT",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 8,
+        "stroke": "#141414",
+        "strokeWidth": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 37,
+        "width": 202,
+        "size": 92,
+        "text": "H￼28",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 7,
+        "inline": {
+          "asset": "diamond",
+          "width": 13,
+          "height": 10,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 8.75,
+        "y": 8.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 216.75,
+        "y": 8.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 8.75,
+        "y": 136.75,
+        "width": 4.5,
+        "height": 4.5
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "asset": "hole",
+        "x": 216.75,
+        "y": 136.75,
+        "width": 4.5,
+        "height": 4.5
+      }
+    ]
+  }
+}

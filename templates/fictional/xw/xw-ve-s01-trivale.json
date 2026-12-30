@@ -1,0 +1,221 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ve-s01-trivale",
+  "names": {
+    "en": "Vedra · Royal roads transit · Trivale",
+    "zh": "维德拉岛 · 王道过境 · 特里瓦莱"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "series": {
+    "family": {
+      "id": "vedra",
+      "order": 3,
+      "names": {
+        "en": "Vedra",
+        "zh": "维德拉"
+      }
+    },
+    "id": "vedra-01",
+    "order": 1,
+    "names": {
+      "en": "Vedra 1 (royal roads transit)",
+      "zh": "维德拉岛 1（王道过境）"
+    },
+    "member": {
+      "id": "trivale",
+      "order": 3,
+      "names": {
+        "en": "Trivale",
+        "zh": "特里瓦莱"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "SA·1 NNN LL",
+    "sample": "SA·1 639 DK",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Division and city code, then 3 digits, 2 letters",
+      "zh": "区划和城市代码，再加 3 位数字、2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "division",
+        "pattern": "SA·1",
+        "sample": "SA·1",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN LL",
+        "sample": "639 DK",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "A plate for private vehicles crossing the island on the old royal roads of the Kingdom of Vedra, which all seven states still number as one network and each keeps up on its own land. It is a matter of road traffic only and settles no quarrel. The large stone is one of the kingdom's milestones in the colour of Trivale, with three peaks and three streams that become one, with no sign of any faith; of the seven small stones by the road, one for each state in the fixed order of the set, Trivale's is coloured. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 115,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 115,
+        "fill": "#F3F0E7"
+      },
+      {
+        "id": "road",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 95,
+        "width": 500,
+        "height": 20,
+        "fill": "#3A4047"
+      },
+      {
+        "id": "road-line",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 95,
+        "width": 500,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          500,
+          20
+        ],
+        "markup": "<path d=\"M4 10H500\" stroke=\"#F3F0E7\" stroke-width=\"2.400\" stroke-dasharray=\"16 11\"/>"
+      },
+      {
+        "id": "small-stones",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 100,
+        "y": 79,
+        "width": 392,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          392,
+          16
+        ],
+        "markup": "<path d=\"M24 16V7Q24 0 31 0Q38 0 38 7V16Z\" fill=\"#C9C3B2\"/><path d=\"M80 16V7Q80 0 87 0Q94 0 94 7V16Z\" fill=\"#C9C3B2\"/><path d=\"M136 16V7Q136 0 143 0Q150 0 150 7V16Z\" fill=\"#6A4C93\"/><path d=\"M192 16V7Q192 0 199 0Q206 0 206 7V16Z\" fill=\"#C9C3B2\"/><path d=\"M248 16V7Q248 0 255 0Q262 0 262 7V16Z\" fill=\"#C9C3B2\"/><path d=\"M304 16V7Q304 0 311 0Q318 0 318 7V16Z\" fill=\"#C9C3B2\"/><path d=\"M360 16V7Q360 0 367 0Q374 0 374 7V16Z\" fill=\"#C9C3B2\"/>"
+      },
+      {
+        "id": "stone",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 8,
+        "y": 7,
+        "width": 88,
+        "height": 92,
+        "viewBox": [
+          0,
+          0,
+          88,
+          92
+        ],
+        "markup": "<path d=\"M0 92V40Q0 0 44 0Q88 0 88 40V92Z\" fill=\"#432D62\"/><path d=\"M4 92V41Q4 4 44 4Q84 4 84 41V92Z\" fill=\"#6A4C93\"/>"
+      },
+      {
+        "id": "mark",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 29,
+        "y": 17,
+        "width": 46,
+        "height": 46,
+        "asset": "xw-ve-mark-trv",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F0BC3C"
+        }
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 70,
+        "width": 72,
+        "size": 19,
+        "text": "TRV",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "division",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 14,
+        "width": 162,
+        "size": 54,
+        "text": "SA·1",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "stroke": "#1A2028",
+        "strokeWidth": 2.4,
+        "letterSpacing": 3,
+        "scaleX": 0.82
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 286,
+        "y": 14,
+        "width": 204,
+        "size": 54,
+        "text": "639 DK",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "stroke": "#1A2028",
+        "strokeWidth": 2.4,
+        "letterSpacing": 3,
+        "scaleX": 0.82
+      }
+    ]
+  }
+}

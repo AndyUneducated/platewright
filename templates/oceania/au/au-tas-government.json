@@ -1,0 +1,180 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-tas-government",
+  "names": {
+    "en": "Tasmania, state government",
+    "zh": "塔斯马尼亚州，州政府"
+  },
+  "country": "AU",
+  "subdivision": "AU-TAS",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "\\G￼NN LL",
+    "sample": "G￼48 BK",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "G + 2 digits + 2 letters",
+      "zh": "G + 2 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Tasmania",
+    "https://commons.wikimedia.org/wiki/File:2008_Tasmania_Government_plate_G_32_BO.jpg"
+  ],
+  "notes": "The size, 372 x 134 mm, is the national convention that Wikipedia gives for the state; character heights and positions are measured from a photograph. Barlow Semi Condensed stands in for the standard Australian dies and Kaushan Script for the handwritten slogan. The thylacine logo is the simplified original drawing of the passenger plate and moves with the serial. The border is cut off in the photograph and drawn in the blue of the passenger plate.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.6,
+        "y": 3.6,
+        "width": 364.8,
+        "height": 126.8,
+        "radius": 8,
+        "stroke": "#1F4FA0",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 23,
+        "width": 336,
+        "size": 75,
+        "text": "G￼48 BK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C7A48",
+        "letterSpacing": 1.7,
+        "scaleX": 0.85,
+        "inline": {
+          "asset": "au-tas-sep",
+          "width": 70,
+          "height": 72
+        }
+      },
+      {
+        "id": "legend-state",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 107,
+        "width": 82,
+        "size": 11.5,
+        "text": "Tasmania -",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#3A3A3C"
+      },
+      {
+        "id": "legend-slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 106,
+        "width": 214,
+        "size": 12,
+        "text": "Explore the possibilities",
+        "font": "kaushan-script",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#3A3A3C"
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

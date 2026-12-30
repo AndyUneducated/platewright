@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-diplomatic-1963",
+  "names": {
+    "en": "Australia, diplomatic corps (1963–1978)",
+    "zh": "澳大利亚，外交使团（1963–1978 年）"
+  },
+  "country": "AU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1963-1978",
+  "serial": {
+    "pattern": "\\D.\\C￼NNN",
+    "sample": "D.C￼348",
+    "hint": {
+      "en": "D.C + number of the mission",
+      "zh": "D.C + 使团编号"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia",
+    "http://www.worldlicenseplates.com/world/AU_ACTX.html"
+  ],
+  "notes": "The size, 372 x 134 mm, is the national convention described by Wikipedia; heights and positions are measured from a picture only about 180 pixels wide and are therefore approximate. Barlow Condensed stands in for the standard Australian dies. Issued in Canberra. Numbers followed the length of time that a mission had been in Canberra. The years are those of the collector site.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#B4402A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 365.2,
+        "height": 127.2,
+        "radius": 8,
+        "stroke": "#D8CFC8",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 27,
+        "width": 340,
+        "size": 80,
+        "text": "D.C￼348",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9D2CE",
+        "letterSpacing": 4,
+        "inline": {
+          "asset": "diamond",
+          "width": 9,
+          "height": 12,
+          "colors": {
+            "fill": "#D9D2CE"
+          }
+        }
+      },
+      {
+        "id": "slot-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 50,
+        "y": 9,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "slot-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 296,
+        "y": 9,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "slot-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 50,
+        "y": 119,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      },
+      {
+        "id": "slot-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 296,
+        "y": 119,
+        "width": 26,
+        "height": 6,
+        "asset": "slot"
+      }
+    ]
+  }
+}

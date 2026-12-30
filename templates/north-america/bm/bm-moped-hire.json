@@ -1,0 +1,187 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-moped-hire",
+  "names": {
+    "en": "Bermuda · Auxiliary cycle for hire",
+    "zh": "百慕大 · 租赁轻便摩托车"
+  },
+  "country": "BM",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "current in 2004",
+  "serial": {
+    "pattern": "L NNN",
+    "sample": "H 896",
+    "hint": {
+      "en": "Letter above, 3 digits below",
+      "zh": "上行 1 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "L",
+        "sample": "H",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "896",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html",
+    "https://www.plateshack.com/y2k/Bermuda/bermy2k.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bermuda",
+    "https://www.matriculasdelmundo.com/en/bermuda.html"
+  ],
+  "notes": "Overpass stands in for the lettering. Auxiliary cycles for hire to visitors, red on white, with a sticker for the month of expiry. The real plate is cut to a blunt point at the top; the two grey corners show what is cut away. No source states the size: it keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 114,
+      "height": 149,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 114,
+        "height": 149,
+        "fill": "#F3EFEC"
+      },
+      {
+        "id": "corners",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 114,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          114,
+          149
+        ],
+        "markup": "<path d=\"M0 0 H38 L0 47 Z M114 0 H76 L114 47 Z\" fill=\"#C9CDD3\"/>"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32,
+        "y": 15,
+        "width": 50,
+        "size": 42,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C5202D",
+        "scaleX": 0.97,
+        "letterSpacing": -0.9,
+        "wordSpacing": -1.86
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 94,
+        "width": 106,
+        "size": 42,
+        "text": "896",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C5202D",
+        "scaleX": 0.97,
+        "letterSpacing": -0.9,
+        "wordSpacing": -1.86
+      },
+      {
+        "id": "sticker-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 34,
+        "y": 69,
+        "width": 46,
+        "height": 16,
+        "fill": "#EFEDE4",
+        "stroke": "#B8B5AA",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "sticker-date",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 71.6,
+        "width": 42,
+        "size": 6,
+        "text": "APR 04",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "sticker-number",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 79.4,
+        "width": 42,
+        "size": 3,
+        "text": "29870",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 54.5,
+        "y": 4.5,
+        "width": 5,
+        "height": 5
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 54.5,
+        "y": 140.5,
+        "width": 5,
+        "height": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gi-tourist-black",
+  "names": {
+    "en": "Gibraltar · Temporary tourist, white on black",
+    "zh": "直布罗陀 · 临时游客牌照（黑底白字）"
+  },
+  "country": "GI",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "until 2001",
+  "serial": {
+    "pattern": "GG NNNNN",
+    "sample": "GG 22170",
+    "hint": {
+      "en": "GG above, 5 digits below",
+      "zh": "上行 GG，下行 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "GG",
+        "sample": "GG",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "22170",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/gibraltar.htm",
+    "https://olavsplates.com/gibraltar_slow.html",
+    "http://www.worldlicenseplates.com/world/EU_GIBR.html",
+    "https://www.matriculasdelmundo.com/en/gibraltar.html"
+  ],
+  "notes": "Overpass stands in for the British lettering, which Gibraltar shares. GG marked the vehicle of a temporary, duty-free resident or tourist; dated plates with a green band replaced the series in 2001. No source states the size of the two-row plate: 285 x 170 mm keeps the proportions of a small photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 170,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 170,
+        "fill": "#131415"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 280,
+        "height": 165,
+        "radius": 3,
+        "stroke": "#A9ADB0",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 17,
+        "width": 245,
+        "size": 60,
+        "text": "GG",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EDEEE9",
+        "scaleX": 0.97,
+        "letterSpacing": 8,
+        "wordSpacing": -2.66
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 93,
+        "width": 261,
+        "size": 60,
+        "text": "22170",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EDEEE9",
+        "scaleX": 0.97,
+        "letterSpacing": -1.29,
+        "wordSpacing": -2.66
+      }
+    ]
+  }
+}

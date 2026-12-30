@@ -1,0 +1,298 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ra-island-s1-samay",
+  "names": {
+    "en": "Ambaro humanitarian corridor · Samay",
+    "zh": "安巴罗人道主义通道 · 萨马伊"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "series": {
+    "family": {
+      "id": "ranova",
+      "order": 4,
+      "names": {
+        "en": "Ranova",
+        "zh": "拉诺瓦"
+      }
+    },
+    "id": "ranova-island-01",
+    "order": 7,
+    "names": {
+      "en": "Ambaro humanitarian corridor",
+      "zh": "安巴罗人道主义通道"
+    },
+    "member": {
+      "id": "samay",
+      "order": 19,
+      "names": {
+        "en": "Samay",
+        "zh": "萨马伊"
+      }
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\I\\T NN NNN",
+    "sample": "IT 06 386",
+    "hint": {
+      "en": "IT for the trust authority, 2 digits for the corridor, 3 for the vehicle",
+      "zh": "IT 为托管当局，两位为通道编号，三位为车辆编号"
+    },
+    "segments": [
+      {
+        "layer": "series-code",
+        "pattern": "\\I\\T",
+        "sample": "IT",
+        "label": {
+          "en": "Trust authority",
+          "zh": "托管当局"
+        }
+      },
+      {
+        "layer": "lane",
+        "pattern": "NN",
+        "sample": "06",
+        "label": {
+          "en": "Corridor",
+          "zh": "通道"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "386",
+        "label": {
+          "en": "Vehicle",
+          "zh": "车辆"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Humanitarian Corridor Coordination Centre at Ambaro issues passes for convoys through the front lines, and paints a huge number on every white lorry so that all sides can read it. The plate is that corridor: an open white lane between two hatched fronts, the corridor's number and then the vehicle's. It is made for every state with a post in Ambaro, all with the same size of door plate, as in the Liaison Offices Building; Samay has an embassy, and a seat on the Commission. The plate is our invention. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "line-north",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 26,
+        "fill": "#2F3842"
+      },
+      {
+        "id": "line-south",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 174,
+        "width": 340,
+        "height": 26,
+        "fill": "#2F3842"
+      },
+      {
+        "id": "front-lines",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          340,
+          200
+        ],
+        "markup": "<path d=\"M-30 26L-4 0H6L-20 26Z\" fill=\"#59636E\"/><path d=\"M-10 26L16 0H26L0 26Z\" fill=\"#59636E\"/><path d=\"M10 26L36 0H46L20 26Z\" fill=\"#59636E\"/><path d=\"M30 26L56 0H66L40 26Z\" fill=\"#59636E\"/><path d=\"M50 26L76 0H86L60 26Z\" fill=\"#59636E\"/><path d=\"M70 26L96 0H106L80 26Z\" fill=\"#59636E\"/><path d=\"M90 26L116 0H126L100 26Z\" fill=\"#59636E\"/><path d=\"M110 26L136 0H146L120 26Z\" fill=\"#59636E\"/><path d=\"M130 26L156 0H166L140 26Z\" fill=\"#59636E\"/><path d=\"M150 26L176 0H186L160 26Z\" fill=\"#59636E\"/><path d=\"M170 26L196 0H206L180 26Z\" fill=\"#59636E\"/><path d=\"M190 26L216 0H226L200 26Z\" fill=\"#59636E\"/><path d=\"M210 26L236 0H246L220 26Z\" fill=\"#59636E\"/><path d=\"M230 26L256 0H266L240 26Z\" fill=\"#59636E\"/><path d=\"M250 26L276 0H286L260 26Z\" fill=\"#59636E\"/><path d=\"M270 26L296 0H306L280 26Z\" fill=\"#59636E\"/><path d=\"M290 26L316 0H326L300 26Z\" fill=\"#59636E\"/><path d=\"M310 26L336 0H346L320 26Z\" fill=\"#59636E\"/><path d=\"M330 26L356 0H366L340 26Z\" fill=\"#59636E\"/><path d=\"M-30 200L-4 174H6L-20 200Z\" fill=\"#59636E\"/><path d=\"M-10 200L16 174H26L0 200Z\" fill=\"#59636E\"/><path d=\"M10 200L36 174H46L20 200Z\" fill=\"#59636E\"/><path d=\"M30 200L56 174H66L40 200Z\" fill=\"#59636E\"/><path d=\"M50 200L76 174H86L60 200Z\" fill=\"#59636E\"/><path d=\"M70 200L96 174H106L80 200Z\" fill=\"#59636E\"/><path d=\"M90 200L116 174H126L100 200Z\" fill=\"#59636E\"/><path d=\"M110 200L136 174H146L120 200Z\" fill=\"#59636E\"/><path d=\"M130 200L156 174H166L140 200Z\" fill=\"#59636E\"/><path d=\"M150 200L176 174H186L160 200Z\" fill=\"#59636E\"/><path d=\"M170 200L196 174H206L180 200Z\" fill=\"#59636E\"/><path d=\"M190 200L216 174H226L200 200Z\" fill=\"#59636E\"/><path d=\"M210 200L236 174H246L220 200Z\" fill=\"#59636E\"/><path d=\"M230 200L256 174H266L240 200Z\" fill=\"#59636E\"/><path d=\"M250 200L276 174H286L260 200Z\" fill=\"#59636E\"/><path d=\"M270 200L296 174H306L280 200Z\" fill=\"#59636E\"/><path d=\"M290 200L316 174H326L300 200Z\" fill=\"#59636E\"/><path d=\"M310 200L336 174H346L320 200Z\" fill=\"#59636E\"/><path d=\"M330 200L356 174H366L340 200Z\" fill=\"#59636E\"/>"
+      },
+      {
+        "id": "title-plate",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 52,
+        "y": 4,
+        "width": 236,
+        "height": 18,
+        "fill": "#FFFFFF",
+        "radius": 3
+      },
+      {
+        "id": "title",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 9,
+        "width": 224,
+        "size": 8,
+        "text": "HUMANITARIAN CORRIDOR · AMBARO",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F5A98",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "foot-plate",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 52,
+        "y": 178,
+        "width": 236,
+        "height": 18,
+        "fill": "#FFFFFF",
+        "radius": 3
+      },
+      {
+        "id": "no-arms",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 183,
+        "width": 224,
+        "size": 8,
+        "text": "RELIEF CONVOY · NO ARMS ABOARD",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F3842",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "state-door-plate",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 38,
+        "width": 96,
+        "height": 124,
+        "fill": "#1C6FC4",
+        "radius": 6
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 25,
+        "y": 45,
+        "width": 74,
+        "height": 74,
+        "asset": "xw-ra-mark-sam",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#F2C230"
+        }
+      },
+      {
+        "id": "code",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 129,
+        "width": 84,
+        "size": 24,
+        "text": "SAM",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1
+      },
+      {
+        "id": "series-code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 40,
+        "width": 44,
+        "size": 26,
+        "text": "IT",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B82CC"
+      },
+      {
+        "id": "lane",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 40,
+        "width": 50,
+        "size": 26,
+        "text": "06",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B82CC"
+      },
+      {
+        "id": "open-lane",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 230,
+        "y": 40,
+        "width": 98,
+        "height": 26,
+        "viewBox": [
+          0,
+          0,
+          98,
+          26
+        ],
+        "markup": "<path d=\"M2 13H78\" fill=\"none\" stroke=\"#3B82CC\" stroke-width=\"5\" stroke-dasharray=\"12 7\"/><path d=\"M76 2L96 13L76 24Z\" fill=\"#3B82CC\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 76,
+        "width": 206,
+        "size": 86,
+        "text": "386",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2027"
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gg-alderney-motorcycle",
+  "names": {
+    "en": "Alderney · Motorcycle",
+    "zh": "奥尔德尼岛 · 摩托车"
+  },
+  "country": "GG",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1968-present",
+  "serial": {
+    "pattern": "AY NNN",
+    "sample": "AY 486",
+    "hint": {
+      "en": "AY + up to 4 digits",
+      "zh": "AY + 最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "AY",
+        "sample": "AY",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "486",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_ALDE.html",
+    "https://www.gov.gg/CHttpHandler.ashx?id=108306&p=0"
+  ],
+  "notes": "Overpass stands in for the British-style characters. Black on reflective yellow. Guernsey's leaflet, which holds for both islands, prescribes characters 64 mm high and 44 mm wide with gaps and margins of 10 mm. The width of 210 mm is read from a photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 158,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 158,
+        "fill": "#F1CF22"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 11,
+        "width": 190,
+        "size": 64,
+        "text": "AY",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.93,
+        "letterSpacing": 0,
+        "wordSpacing": -3.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 84,
+        "width": 190,
+        "size": 64,
+        "text": "486",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.93,
+        "letterSpacing": 0,
+        "wordSpacing": -3.65
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 31,
+        "y": 33,
+        "width": 6,
+        "height": 6
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 173,
+        "y": 33,
+        "width": 6,
+        "height": 6
+      }
+    ]
+  }
+}

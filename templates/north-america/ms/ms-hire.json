@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ms-hire",
+  "names": {
+    "en": "Montserrat · Public service vehicle",
+    "zh": "蒙特塞拉特 · 公共服务车辆"
+  },
+  "country": "MS",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "current in 2020",
+  "serial": {
+    "pattern": "\\HNNNN",
+    "sample": "H2200",
+    "hint": {
+      "en": "H + up to 4 digits",
+      "zh": "H + 最多 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/CA_MONT.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories"
+  ],
+  "notes": "H is a public service vehicle: a taxi, a bus or a truck for hire; white on green. The source shows it in an overview of June 2020. Overpass stands in for the lettering. Owners have plates made, so letters and proportions vary. No source states the size: 406 x 136 mm keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 406,
+      "height": 136,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 406,
+        "height": 136,
+        "fill": "#113D25"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 402,
+        "height": 132,
+        "radius": 3,
+        "stroke": "#0A2416",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 33,
+        "width": 382,
+        "size": 72,
+        "text": "H2200",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#EFF1EA",
+        "scaleX": 0.97,
+        "letterSpacing": 1,
+        "wordSpacing": -3.19
+      }
+    ]
+  }
+}

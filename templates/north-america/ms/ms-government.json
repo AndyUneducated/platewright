@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ms-government",
+  "names": {
+    "en": "Montserrat · Government",
+    "zh": "蒙特塞拉特 · 政府车辆"
+  },
+  "country": "MS",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "current in 2020",
+  "serial": {
+    "pattern": "G NNNN",
+    "sample": "G 4313",
+    "hint": {
+      "en": "G above, up to 4 digits below",
+      "zh": "上行 G，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "G",
+        "sample": "G",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4313",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/CA_MONT.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories"
+  ],
+  "notes": "G is a government vehicle, black on yellow. The source shows it in an overview of June 2020. Overpass stands in for the angular lettering. Owners have plates made, so letters and proportions vary. No source states the size: 285 x 168 mm keeps the proportions of a photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 168,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 168,
+        "fill": "#F5AE17"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 281,
+        "height": 164,
+        "radius": 3,
+        "stroke": "#5A4414",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 105,
+        "y": 28,
+        "width": 75,
+        "size": 48,
+        "text": "G",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 91,
+        "width": 205,
+        "size": 49,
+        "text": "4313",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 6,
+        "scaleX": 1.05
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 72.5,
+        "y": 16.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 205.5,
+        "y": 16.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

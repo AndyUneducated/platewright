@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gi-governor",
+  "names": {
+    "en": "Gibraltar · Governor",
+    "zh": "直布罗陀 · 总督"
+  },
+  "country": "GI",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "￼",
+    "sample": "￼",
+    "hint": {
+      "en": "A crown instead of a number",
+      "zh": "以王冠代替号码"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_GIBR.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Gibraltar"
+  ],
+  "notes": "The Governor's official car carries a silver St Edward's Crown on black instead of a number. The crown is a simplified original drawing in one colour; the real one is a metal badge. The size of 520 x 111 mm is that of the ordinary plates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#19191B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 16,
+        "width": 200,
+        "size": 79,
+        "text": "￼",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D9DCDF",
+        "inline": {
+          "asset": "ot-governor-crown",
+          "width": 100,
+          "height": 88
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 114.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 398.5,
+        "y": 51.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

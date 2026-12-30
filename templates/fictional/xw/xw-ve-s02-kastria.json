@@ -1,0 +1,261 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ve-s02-kastria",
+  "names": {
+    "en": "Vedra · Bonded goods · Kastria",
+    "zh": "维德拉岛 · 保税货运 · 卡斯特里亚"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "series": {
+    "family": {
+      "id": "vedra",
+      "order": 3,
+      "names": {
+        "en": "Vedra",
+        "zh": "维德拉"
+      }
+    },
+    "id": "vedra-02",
+    "order": 2,
+    "names": {
+      "en": "Vedra 2 (bonded goods)",
+      "zh": "维德拉岛 2（保税货运）"
+    },
+    "member": {
+      "id": "kastria",
+      "order": 2,
+      "names": {
+        "en": "Kastria",
+        "zh": "卡斯特里亚"
+      }
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "OS·1 NNNNN",
+    "sample": "OS·1 28563",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Division and city code, then 5 digits",
+      "zh": "区划和城市代码，再加 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "division",
+        "pattern": "OS·1",
+        "sample": "OS·1",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "28563",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "For lorries that carry goods in bond from one state to another, with the duties netted off through the clearing bank that the states' central banks founded at Kalmira in 1954. There is no customs union on Vedra, so the plate is a tag and a stamp and not a common flag: a buff cargo tag with an eyelet, cut corners in the colour of Kastria, and that state's customs stamp with the sun of twelve rays from the flag. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 450,
+      "height": 150,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 450,
+        "height": 150,
+        "fill": "#EAD8AA"
+      },
+      {
+        "id": "corners",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 450,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          450,
+          150
+        ],
+        "markup": "<path d=\"M0 0H46L0 46ZM0 150H46L0 104Z\" fill=\"#8C2F39\"/><path d=\"M52 0L0 52V98L52 150\" fill=\"none\" stroke=\"#5C1B23\" stroke-width=\"3\"/><circle cx=\"33\" cy=\"75\" r=\"17\" fill=\"#8C2F39\"/><circle cx=\"33\" cy=\"75\" r=\"9\" fill=\"#1A2028\"/>"
+      },
+      {
+        "id": "title",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 18,
+        "width": 226,
+        "size": 13,
+        "text": "GOODS IN BOND",
+        "font": "alfa-slab-one",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#5C1B23",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "division",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 49,
+        "width": 110,
+        "size": 50,
+        "text": "OS·1",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "stroke": "#1A2028",
+        "strokeWidth": 2.2,
+        "letterSpacing": 2,
+        "scaleX": 0.84
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 182,
+        "y": 49,
+        "width": 138,
+        "size": 50,
+        "text": "28563",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "stroke": "#1A2028",
+        "strokeWidth": 2.2,
+        "letterSpacing": 2,
+        "scaleX": 0.84
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 66,
+        "y": 112,
+        "width": 252,
+        "height": 3,
+        "viewBox": [
+          0,
+          0,
+          252,
+          3
+        ],
+        "markup": "<path d=\"M0 1.500H252\" stroke=\"#1A2028\" stroke-width=\"1.500\" stroke-dasharray=\"2 2\"/>"
+      },
+      {
+        "id": "clearing",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 122,
+        "width": 252,
+        "size": 8,
+        "text": "DUTY CLEARED THROUGH KALMIRA · EST. 1954",
+        "font": "barlow-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "letterSpacing": 1
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 326,
+        "y": 14,
+        "width": 116,
+        "height": 122,
+        "viewBox": [
+          0,
+          0,
+          116,
+          122
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#5C1B23\"><circle cx=\"58\" cy=\"61\" r=\"55\" stroke-width=\"4\"/><circle cx=\"58\" cy=\"61\" r=\"49\" stroke-width=\"1.500\"/></g>"
+      },
+      {
+        "id": "mark",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 354,
+        "y": 30,
+        "width": 54,
+        "height": 54,
+        "asset": "xw-ve-mark-kas",
+        "colors": {
+          "fill": "#5C1B23",
+          "accent": "#C08A00"
+        },
+        "rotation": -9
+      },
+      {
+        "id": "stamp-code",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 356,
+        "y": 87,
+        "width": 64,
+        "size": 16,
+        "text": "KAS",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5C1B23",
+        "letterSpacing": 1.5,
+        "rotation": -9
+      },
+      {
+        "id": "stamp-word",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 368,
+        "y": 107.5,
+        "width": 44,
+        "size": 5.6,
+        "text": "CUSTOMS",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5C1B23",
+        "letterSpacing": 1.5,
+        "rotation": -9
+      }
+    ]
+  }
+}

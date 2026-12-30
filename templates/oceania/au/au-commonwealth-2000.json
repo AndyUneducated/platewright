@@ -1,0 +1,201 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-commonwealth-2000",
+  "names": {
+    "en": "Commonwealth Government, issued in Canberra",
+    "zh": "联邦政府，堪培拉发放"
+  },
+  "country": "AU",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "\\Z\\YL￼NNN",
+    "sample": "ZYB￼482",
+    "hint": {
+      "en": "ZY, 1 letter + 3 digits",
+      "zh": "ZY，1 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\Z",
+        "sample": "Z",
+        "label": {
+          "en": "Commonwealth prefix",
+          "zh": "联邦前缀"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\YL￼NNN",
+        "sample": "YB￼482"
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Australia",
+    "http://www.worldlicenseplates.com/world/AU_ACTX.html",
+    "http://www.worldlicenseplates.com/world/AU_AUST.html"
+  ],
+  "notes": "The size, 372 x 134 mm, is the national convention described by Wikipedia; heights and positions are measured from a picture only about 180 pixels wide and are therefore approximate. Barlow Condensed stands in for the standard Australian dies and Gidole with a stroke for the small embossed letters. Since the federal registry closed in 2000 the states and territories issue the plates with a red Z; this is the one of the Australian Capital Territory, which began with ZYA 000. The others bear their own initials or design.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 372,
+      "height": 134,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 372,
+        "height": 134,
+        "fill": "#FBFBF9"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 365.2,
+        "height": 127.2,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "legend-top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 151.0,
+        "y": 9.5,
+        "width": 70,
+        "size": 12,
+        "text": "ACT",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "stroke": "#141414",
+        "strokeWidth": 1.02
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 33,
+        "width": 44,
+        "size": 80,
+        "text": "Z",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D8432B",
+        "letterSpacing": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 33,
+        "width": 290,
+        "size": 80,
+        "text": "YB￼482",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 5,
+        "inline": {
+          "asset": "diamond",
+          "width": 9,
+          "height": 12,
+          "colors": {
+            "fill": "#141414"
+          }
+        }
+      },
+      {
+        "id": "hole-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 9.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "hole-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 357.5,
+        "y": 119.5,
+        "width": 5,
+        "height": 5,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 75.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 287.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

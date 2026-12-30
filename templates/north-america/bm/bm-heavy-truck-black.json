@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bm-heavy-truck-black",
+  "names": {
+    "en": "Bermuda · Heavy truck, white on black",
+    "zh": "百慕大 · 重型货车（黑底白字）"
+  },
+  "country": "BM",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1975-?",
+  "serial": {
+    "pattern": "\\HANNN",
+    "sample": "HA618",
+    "hint": {
+      "en": "HA, HB, HC or HX + digits",
+      "zh": "HA、HB、HC 或 HX + 数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_BERM.html",
+    "https://www.plateshack.com/y2k/Bermuda/bermy2k.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Bermuda",
+    "https://www.matriculasdelmundo.com/en/bermuda.html"
+  ],
+  "notes": "Overpass stands in for the British lettering. White on black was the general style before 1975. The source calls this one a heavy truck or hearse plate; when it was made is not known. The size is the published European one, 520 x 110 mm; the character height is read from photographs.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#131415"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 18,
+        "width": 492,
+        "size": 74,
+        "text": "HA618",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E4E6E4",
+        "scaleX": 0.95,
+        "letterSpacing": 3,
+        "wordSpacing": -4.22
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 32.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 480.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

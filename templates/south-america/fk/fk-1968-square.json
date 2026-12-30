@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fk-1968-square",
+  "names": {
+    "en": "Falkland Islands · 1968 series, yellow, two rows",
+    "zh": "福克兰群岛 · 1968 年系列黄底双行牌"
+  },
+  "country": "FK",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1968-1986",
+  "serial": {
+    "pattern": "F NNN",
+    "sample": "F 208",
+    "hint": {
+      "en": "F above, up to 3 digits below",
+      "zh": "上行 F，下行最多 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "F",
+        "sample": "F",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "208",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_FALK.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_British_Overseas_Territories"
+  ],
+  "notes": "Overpass stands in for the British lettering. The series of 1968 on a yellow plate; the round sticker at the top left, whose text is not readable, is left out. The size of 285 x 203 mm is the usual British one and is assumed.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 203,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 203,
+        "fill": "#EFB51C"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 20,
+        "width": 120,
+        "size": 72,
+        "text": "F",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151617",
+        "scaleX": 1,
+        "letterSpacing": 0,
+        "wordSpacing": -4.1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 110,
+        "width": 225,
+        "size": 72,
+        "text": "208",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#151617",
+        "scaleX": 1,
+        "letterSpacing": 0,
+        "wordSpacing": -4.1
+      }
+    ]
+  }
+}

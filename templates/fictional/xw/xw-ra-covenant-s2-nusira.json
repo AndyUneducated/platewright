@@ -1,0 +1,218 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ra-covenant-s2-nusira",
+  "names": {
+    "en": "Covenant League · Pilgrim transit · Nusira",
+    "zh": "圣约同盟 · 朝圣通行 · 努西拉"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "series": {
+    "family": {
+      "id": "ranova",
+      "order": 4,
+      "names": {
+        "en": "Ranova",
+        "zh": "拉诺瓦"
+      }
+    },
+    "id": "ranova-covenant-02",
+    "order": 4,
+    "names": {
+      "en": "Covenant League · Pilgrim transit",
+      "zh": "圣约同盟 · 朝圣通行"
+    },
+    "member": {
+      "id": "nusira",
+      "order": 14,
+      "names": {
+        "en": "Nusira",
+        "zh": "努西拉"
+      }
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\NN \\P·NNN",
+    "sample": "N2 P·670",
+    "hint": {
+      "en": "Registering office (N2), P for pilgrims, then 3 digits",
+      "zh": "登记处代码（N2），P 表示朝圣，后接三位数字"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "\\NN",
+        "sample": "N2",
+        "digits": "123456789",
+        "label": {
+          "en": "Registering office",
+          "zh": "登记处"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\P·NNN",
+        "sample": "P·670",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Covenant pledges its members to protect one another's holy places, so buses that carry the faithful across the seven states between Easter and Eid might share a plate. Gold is read in the League as lamplight in every faith's holy places: seven lamps hang in seven arches and the one of Nusira is lit. The League's council of religious leaders ruled that no one faith's symbol be used, so the state's mark is a worldly one: the green turtle instead of the crescent. The series is our invention. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 190,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 190,
+        "fill": "#F8EDD3"
+      },
+      {
+        "id": "wall",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 92,
+        "fill": "#7A1F3D"
+      },
+      {
+        "id": "seven-lamps",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 92,
+        "viewBox": [
+          0,
+          0,
+          330,
+          92
+        ],
+        "markup": "<path d=\"M10 88V38A17 17 0 0 1 44 38V88Z\" fill=\"#551329\"/><path d=\"M27 21V48\" fill=\"none\" stroke=\"#C9A24A\" stroke-width=\"1.6\"/><path d=\"M20 50H34L32 63Q27 70 22 63Z\" fill=\"#C9A24A\"/><path d=\"M56 88V38A17 17 0 0 1 90 38V88Z\" fill=\"#551329\"/><path d=\"M73 21V48\" fill=\"none\" stroke=\"#C9A24A\" stroke-width=\"1.6\"/><path d=\"M66 50H80L78 63Q73 70 68 63Z\" fill=\"#C9A24A\"/><path d=\"M102 88V38A17 17 0 0 1 136 38V88Z\" fill=\"#F7C948\"/><circle cx=\"119\" cy=\"58\" r=\"15\" fill=\"#FFF3C4\"/><path d=\"M119 21V48\" fill=\"none\" stroke=\"#551329\" stroke-width=\"1.6\"/><path d=\"M112 50H126L124 63Q119 70 114 63Z\" fill=\"#E08A00\"/><path d=\"M148 88V38A17 17 0 0 1 182 38V88Z\" fill=\"#551329\"/><path d=\"M165 21V48\" fill=\"none\" stroke=\"#C9A24A\" stroke-width=\"1.6\"/><path d=\"M158 50H172L170 63Q165 70 160 63Z\" fill=\"#C9A24A\"/><path d=\"M194 88V38A17 17 0 0 1 228 38V88Z\" fill=\"#551329\"/><path d=\"M211 21V48\" fill=\"none\" stroke=\"#C9A24A\" stroke-width=\"1.6\"/><path d=\"M204 50H218L216 63Q211 70 206 63Z\" fill=\"#C9A24A\"/><path d=\"M240 88V38A17 17 0 0 1 274 38V88Z\" fill=\"#551329\"/><path d=\"M257 21V48\" fill=\"none\" stroke=\"#C9A24A\" stroke-width=\"1.6\"/><path d=\"M250 50H264L262 63Q257 70 252 63Z\" fill=\"#C9A24A\"/><path d=\"M286 88V38A17 17 0 0 1 320 38V88Z\" fill=\"#551329\"/><path d=\"M303 21V48\" fill=\"none\" stroke=\"#C9A24A\" stroke-width=\"1.6\"/><path d=\"M296 50H310L308 63Q303 70 298 63Z\" fill=\"#C9A24A\"/>"
+      },
+      {
+        "id": "sill",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 88,
+        "width": 330,
+        "height": 5,
+        "fill": "#C99A2E"
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 104,
+        "width": 46,
+        "height": 46,
+        "asset": "xw-ra-mark-nus",
+        "colors": {
+          "fill": "#7A1F3D",
+          "accent": "#551329"
+        }
+      },
+      {
+        "id": "code",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 158,
+        "width": 54,
+        "size": 16,
+        "text": "NUS",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#551329"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 72,
+        "y": 104,
+        "width": 1.6,
+        "height": 72,
+        "fill": "#C99A2E"
+      },
+      {
+        "id": "pilgrim",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 104,
+        "width": 232,
+        "size": 10,
+        "text": "PILGRIM TRANSIT · HOLY DAYS",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#551329",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 128,
+        "width": 112,
+        "size": 42,
+        "text": "N2",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1D14",
+        "scaleX": 0.78
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 128,
+        "width": 122,
+        "size": 42,
+        "text": "P·670",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1D14",
+        "scaleX": 0.78
+      }
+    ]
+  }
+}

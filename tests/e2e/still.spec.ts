@@ -222,7 +222,7 @@ test("chips above the list of templates", async ({ page, hasTouch }) => {
 
 test("the controls of the Templates page", async ({ page, hasTouch }) => {
   test.slow();
-  await page.goto("./#/templates/fictional/xw/sets");
+  await page.goto("./#/templates/fictional/xw/sets/china");
   await expect(page.locator(".shelf")).toHaveCount(26);
   const top = page.locator(".page-head button");
   for (const how of presses(hasTouch)) {

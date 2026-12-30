@@ -41,12 +41,16 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "family",
         "id",
         "order",
         "names",
         "member"
       ],
       "properties": {
+        "family": {
+          "$ref": "#/$defs/ordered"
+        },
         "id": {
           "$ref": "#/$defs/slug"
         },
@@ -58,25 +62,7 @@
           "$ref": "#/$defs/names"
         },
         "member": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "id",
-            "order",
-            "names"
-          ],
-          "properties": {
-            "id": {
-              "$ref": "#/$defs/slug"
-            },
-            "order": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "names": {
-              "$ref": "#/$defs/names"
-            }
-          }
+          "$ref": "#/$defs/ordered"
         }
       }
     },
@@ -142,6 +128,27 @@
     }
   },
   "$defs": {
+    "ordered": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "order",
+        "names"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        }
+      }
+    },
     "slug": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",

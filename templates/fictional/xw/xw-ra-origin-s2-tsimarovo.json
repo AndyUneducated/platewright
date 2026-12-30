@@ -1,0 +1,219 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ra-origin-s2-tsimarovo",
+  "names": {
+    "en": "Origin Axis · Fuel convoy · Tsimarovo",
+    "zh": "祖源轴心 · 燃料车队 · 齐马罗沃"
+  },
+  "country": "XW",
+  "subdivision": "XW-RA",
+  "series": {
+    "family": {
+      "id": "ranova",
+      "order": 4,
+      "names": {
+        "en": "Ranova",
+        "zh": "拉诺瓦"
+      }
+    },
+    "id": "ranova-origin-02",
+    "order": 6,
+    "names": {
+      "en": "Origin Axis · Fuel convoy",
+      "zh": "祖源轴心 · 燃料车队"
+    },
+    "member": {
+      "id": "tsimarovo",
+      "order": 5,
+      "names": {
+        "en": "Tsimarovo",
+        "zh": "齐马罗沃"
+      }
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\T\\S\\I NNN",
+    "sample": "TSI 967",
+    "hint": {
+      "en": "TSI for the state, then 3 digits",
+      "zh": "TSI 为国家代码，后接三位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\T\\S\\I",
+        "sample": "TSI",
+        "label": {
+          "en": "State",
+          "zh": "国家"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "967",
+        "label": {
+          "en": "Serial",
+          "zh": "序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "Under embargo the Axis lives on fuel that comes in mainly by smuggling, so this plate is cut from the head of an oil drum, still in red primer, and painted by hand; the row of eight boxes is the lorry's ration, filled in as it is drawn. The Axis's flag of spears is deliberately not shown, and for Tsimarovo its mark is the colonnade of its own plate, without the flag's swastika, the eagle or any slogan; the plate records a regime of force and endorses nothing. The series is our invention. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 264,
+      "height": 200,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 264,
+        "height": 200,
+        "fill": "#7A3B27"
+      },
+      {
+        "id": "drum-head",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 264,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          264,
+          200
+        ],
+        "markup": "<circle cx=\"132\" cy=\"100\" r=\"94\" fill=\"#8A4630\"/><circle cx=\"132\" cy=\"100\" r=\"94\" fill=\"none\" stroke=\"#5A2718\" stroke-width=\"7\"/><circle cx=\"132\" cy=\"100\" r=\"84\" fill=\"none\" stroke=\"#A55D42\" stroke-width=\"3\"/><path d=\"M0 150Q30 138 44 160T96 200H0ZM264 0V60Q244 66 232 40T196 0Z\" fill=\"#5F2B1B\"/>"
+      },
+      {
+        "id": "painted-patch",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 264,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          264,
+          200
+        ],
+        "markup": "<path d=\"M14 82L60 79L142 83L212 78L251 81L249 118L253 146L190 149L120 145L58 150L12 146L15 112Z\" fill=\"#E9E4D6\"/><path d=\"M36 146V160M92 146V156M208 147V165\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M36 20L88 17L93 40L90 70L38 72L33 46Z\" fill=\"#1C1C1E\" stroke=\"#E9E4D6\" stroke-width=\"2.5\"/>"
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 41,
+        "y": 22,
+        "width": 44,
+        "height": 44,
+        "asset": "xw-ra-mark-tsi",
+        "colors": {
+          "fill": "#FFFFFF",
+          "accent": "#B9B9BD"
+        }
+      },
+      {
+        "id": "fuel",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 26,
+        "width": 104,
+        "size": 24,
+        "text": "FUEL",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9E4D6",
+        "letterSpacing": 5
+      },
+      {
+        "id": "under-embargo",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 58,
+        "width": 104,
+        "size": 8,
+        "text": "JOINT CONVOY",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E9E4D6",
+        "letterSpacing": 2
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 91,
+        "width": 104,
+        "size": 46,
+        "text": "TSI",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0E0E10",
+        "scaleX": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 91,
+        "width": 104,
+        "size": 46,
+        "text": "967",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C1A18",
+        "scaleX": 1.2
+      },
+      {
+        "id": "ration",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 72,
+        "y": 168,
+        "width": 120,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          120,
+          16
+        ],
+        "markup": "<rect x=\"1.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"#E9E4D6\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"16.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"#E9E4D6\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"31.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"46.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"61.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"76.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"91.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/><rect x=\"106.5\" y=\"2\" width=\"11\" height=\"12\" fill=\"none\" stroke=\"#E9E4D6\" stroke-width=\"1.8\"/>"
+      }
+    ]
+  }
+}

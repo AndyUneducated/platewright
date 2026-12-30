@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "au-wa-japanese",
+  "names": {
+    "en": "Western Australia, Japanese style",
+    "zh": "西澳大利亚州，日式"
+  },
+  "country": "AU",
+  "subdivision": "AU-WA",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "current in 2026",
+  "serial": {
+    "pattern": "LL NN",
+    "sample": "VB 14",
+    "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "hint": {
+      "en": "Free choice of letters and digits, here 2 letters + 2 digits",
+      "zh": "字母与数字自选，此处为 2 位字母 + 2 位数字"
+    }
+  },
+  "sources": [
+    "https://www.transport.wa.gov.au/getmedia/d226c7d9-af3d-401d-bd0f-dd7b09d02ed2/LBU_F_Plates_Optional.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Western_Australia",
+    "https://commons.wikimedia.org/wiki/File:Japanese-style_WA_numberplate.jpg"
+  ],
+  "notes": "The size, 330 x 165 mm, is the one on the department's application form of 2026; character heights and positions are measured from a photograph. Barlow Condensed stands in for the standard Australian dies, Gidole with a stroke for WA and M PLUS Rounded for the Japanese line, which reads \"west Australia\".",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 165,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 165,
+        "fill": "#F7F6EE"
+      },
+      {
+        "id": "legend-top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 125.0,
+        "y": 17,
+        "width": 80,
+        "size": 17,
+        "text": "WA",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 12,
+        "stroke": "#141414",
+        "strokeWidth": 1.45
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 58,
+        "width": 250,
+        "size": 62,
+        "text": "VB 14",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "letterSpacing": 6,
+        "wordSpacing": -10
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 70.0,
+        "y": 132,
+        "width": 190,
+        "size": 17,
+        "text": "西 オーストラリア",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 56,
+        "y": 8,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 265,
+        "y": 8,
+        "width": 10,
+        "height": 10,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

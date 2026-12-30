@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sh-ascension-motorcycle",
+  "names": {
+    "en": "Ascension Island · Motorcycle",
+    "zh": "阿森松岛 · 摩托车"
+  },
+  "country": "SH",
+  "subdivision": "SH-AC",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "current in 2024",
+  "serial": {
+    "pattern": "A NNN",
+    "sample": "A 774",
+    "hint": {
+      "en": "A above, up to 4 digits below",
+      "zh": "上行 A，下行最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "A",
+        "sample": "A",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "774",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AT_STHE.html"
+  ],
+  "notes": "Overpass stands in for the British lettering. Black on yellow in two rows; the name of the dealer at the foot is left out. The source shows it in an overview of August 2024. No source states the size: 229 x 167 mm keeps the proportions of the photograph with an assumed width.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 229,
+      "height": 167,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 229,
+        "height": 167,
+        "fill": "#F0BC1E"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 12,
+        "width": 81,
+        "size": 60,
+        "text": "A",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.95,
+        "letterSpacing": 0,
+        "wordSpacing": -3.42
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 82,
+        "width": 181,
+        "size": 62,
+        "text": "774",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1,
+        "letterSpacing": 0,
+        "wordSpacing": -3.53
+      }
+    ]
+  }
+}

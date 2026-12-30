@@ -1,0 +1,131 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "je-motorcycle-learner",
+  "names": {
+    "en": "Jersey · Motorcycle, learner",
+    "zh": "泽西岛 · 摩托车（学习驾驶）"
+  },
+  "country": "JE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\JNN NNN",
+    "sample": "J92 479",
+    "hint": {
+      "en": "J + up to 6 digits; the last three on the lower row",
+      "zh": "J + 最多 6 位数字，末三位在下行"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "\\JNN",
+        "sample": "J92",
+        "label": {
+          "en": "Top row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "479",
+        "label": {
+          "en": "Bottom row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/jersey.htm",
+    "http://www.worldlicenseplates.com/world/AT_JERS.html",
+    "https://www.gov.je/SiteCollectionDocuments/Travel%20and%20transport/Guide%20to%20Jersey%20registration%20plates.pdf"
+  ],
+  "notes": "Overpass stands in for the prescribed British typeface. The leaflet of Driver & Vehicle Standards gives characters 64 mm high and 44 mm wide, 10 mm gaps, 11 mm margins above and below and 13 mm between the rows, which makes the plate 163 mm high; its width is a minimum margin of 11 mm only; the width is read from a photograph. Motorcycles show a plate at the rear only. A learner's plate must have the red L built in; it may also stand below the number or in the lower left corner. First year unknown.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 252,
+      "height": 163,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 252,
+        "height": 163,
+        "fill": "#F8C200"
+      },
+      {
+        "id": "rider-field",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 54,
+        "height": 163,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "rider-letter",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 50,
+        "width": 36,
+        "size": 62,
+        "text": "L",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E8402A",
+        "scaleX": 0.72
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 11,
+        "width": 192,
+        "size": 64,
+        "text": "J92",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.93,
+        "letterSpacing": 0,
+        "wordSpacing": -3.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 88,
+        "width": 192,
+        "size": 64,
+        "text": "479",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.93,
+        "letterSpacing": 0,
+        "wordSpacing": -3.65
+      }
+    ]
+  }
+}

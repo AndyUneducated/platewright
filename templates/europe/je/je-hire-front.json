@@ -1,0 +1,107 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "je-hire-front",
+  "names": {
+    "en": "Jersey · Hire car · Front",
+    "zh": "泽西岛 · 租赁车 · 前牌"
+  },
+  "country": "JE",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\JNNNNNN",
+    "sample": "J118390",
+    "hint": {
+      "en": "J + up to 6 digits",
+      "zh": "J + 最多 6 位数字"
+    }
+  },
+  "sources": [
+    "https://www.licenseplatemania.com/landenpaginas/jersey.htm",
+    "http://www.worldlicenseplates.com/world/AT_JERS.html",
+    "https://www.gov.je/SiteCollectionDocuments/Travel%20and%20transport/Guide%20to%20Jersey%20registration%20plates.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jersey"
+  ],
+  "notes": "Overpass stands in for the prescribed British typeface. A hire car shows a silver or white H on a red field at the left of an ordinary plate; numbers are of the ordinary series. First year unknown. Character height, width and gaps (79, 50 and 11 mm) are those of the leaflet of Driver & Vehicle Standards; the plate size is the published 520 x 111 mm, and the field is measured from a photograph.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hire-field",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 82,
+        "height": 111,
+        "fill": "#D3202B"
+      },
+      {
+        "id": "hire-letter",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 18,
+        "width": 54,
+        "size": 75,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1F2F3",
+        "scaleX": 0.9
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 516.8,
+        "height": 107.8,
+        "radius": 9,
+        "stroke": "#2A2C2F",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 16,
+        "width": 424,
+        "size": 79,
+        "text": "J118390",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.84,
+        "letterSpacing": 0,
+        "wordSpacing": -4.5
+      }
+    ]
+  }
+}

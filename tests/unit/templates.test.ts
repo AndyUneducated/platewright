@@ -184,22 +184,43 @@ describe("series", () => {
     ["the same member twice", () => {}, /xw-two.json: series "cn-unified-03" already has the member "beijing": xw-one/],
     ["another order", (t) => (member(t, "elsewhere", 9), Object.assign(t.series!, { order: 4 })), /xw-two.json: series "cn-unified-03" has another order or other names in xw-one/],
     ["another name", (t) => (member(t, "elsewhere", 9), Object.assign(t.series!.names, { zh: "别的" })), /another order or other names in xw-one/],
-    ["another country", (t) => (member(t, "elsewhere", 9), Object.assign(t, { country: "XF", subdivision: undefined })), /is in two countries/],
+    ["another country", (t) => (member(t, "elsewhere", 9), Object.assign(t, { country: "XF", subdivision: undefined })), /series family "china" is in two countries: xw-one belongs to XW/],
+    ["another family", (t) => (member(t, "elsewhere", 9), (t.series!.family.id = "other")), /series "cn-unified-03" is in two families: xw-one belongs to "china"/],
+    ["a family that is ordered in another way", (t) => (member(t, "elsewhere", 9), (t.series!.family.order = 2)), /series family "china" has another order or other names in xw-one/],
+    ["a family that is called something else", (t) => (member(t, "elsewhere", 9), (t.series!.family.names.zh = "别的")), /series family "china" has another order or other names in xw-one/],
+    ["the order of another series of its family", (t) => (t.series!.id = "cn-unified-99"), /series "cn-unified-99" has the same order as "cn-unified-03" in the family "china": 3/],
     ["a member that is ordered in another way", (t) => (Object.assign(t.series!, { id: "cn-unified-99" }), (t.series!.member.order = 7)), /the series member "beijing" has another order or other names in xw-one/],
     ["a member that is called something else", (t) => (Object.assign(t.series!, { id: "cn-unified-99" }), (t.series!.member.names.en = "Peking")), /the series member "beijing" has another order/],
   ])("may not have %s", async (_, change, message) => expect(await problemsOf(one, plate("xw-two", (t) => {
     change(t);
     if (t.subdivision === undefined) delete t.subdivision;
   }))).toMatch(message));
+  it("of two families have orders and members of their own", async () => {
+    const other = plate("xw-two", (t) => {
+      Object.assign(t.series!, { id: "elsewhere-01", family: { id: "elsewhere", order: 2, names: { en: "Elsewhere", zh: "别处" } } });
+      member(t, "beijing", 1, "Another Beijing");
+    });
+    expect(await problemsOf(one, other)).toBe("");
+  });
   it("are checked by the schema", async () => {
+    expect(await problemsOf(plate("xw-two", (t) => void delete (t.series as Partial<Template["series"] & object>)!.family))).toContain("schema");
     expect(await problemsOf(plate("xw-two", (t) => void delete (t.series as Partial<Template["series"] & object>)!.member))).toContain("schema");
     expect(await problemsOf(plate("xw-two", (t) => Object.assign(t.series!, { order: 0 })))).toContain("schema");
     expect(await problemsOf(plate("xw-two", (t) => Object.assign(t.series!, { id: "Not a slug" })))).toContain("schema");
   });
-  it("of Homeworld's China are 26 sets of the same 8 places", () => {
-    const sets = Map.groupBy(builtIn.filter((m) => m.series), (m) => m.series!.id);
-    expect(sets.size).toBe(26);
-    for (const [id, metas] of sets) expect(metas.map((m) => m.series!.member.order).sort(), id).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it("of Homeworld are four families, each with its sets in order", () => {
+    const families = Map.groupBy(builtIn.filter((m) => m.country === "XW" && m.series), (m) => m.series!.family.id);
+    const sets = (family: string) => {
+      const list = Map.groupBy(families.get(family)!, (m) => m.series!.order);
+      expect([...list.keys()].sort((a, b) => a - b), family).toEqual(Array.from(list, (_, i) => i + 1));
+      return [...list].sort(([a], [b]) => a - b).map(([, metas]) => metas.map((m) => m.series!.member.order).sort((a, b) => a - b));
+    };
+    expect([...families.keys()].sort()).toEqual(["china", "ilmara", "ranova", "vedra"]);
+    expect(sets("china")).toEqual(Array(26).fill([1, 2, 3, 4, 5, 6, 7, 8]));
+    expect(sets("ilmara")).toEqual(Array(5).fill([1, 2, 3, 4, 5]));
+    expect(sets("vedra")).toEqual([[1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 6, 7], [1, 2, 3, 4, 5, 6, 7]]);
+    expect(sets("ranova").map((s) => s.length)).toEqual([7, 7, 7, 7, 4, 4, 21]);
+    expect(new Set(sets("ranova").flat())).toEqual(new Set(Array.from({ length: 27 }, (_, i) => i + 1)));
   });
 });
 

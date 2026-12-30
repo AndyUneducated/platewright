@@ -1,0 +1,277 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-ve-s04-kastria",
+  "names": {
+    "en": "Vedra · Royal Roads Veteran Run · Kastria",
+    "zh": "维德拉岛 · 王道老爷车巡游 · 卡斯特里亚"
+  },
+  "country": "XW",
+  "subdivision": "XW-VE",
+  "series": {
+    "family": {
+      "id": "vedra",
+      "order": 3,
+      "names": {
+        "en": "Vedra",
+        "zh": "维德拉"
+      }
+    },
+    "id": "vedra-04",
+    "order": 4,
+    "names": {
+      "en": "Vedra 4 (Royal Roads Veteran Run)",
+      "zh": "维德拉岛 4（王道老爷车巡游）"
+    },
+    "member": {
+      "id": "kastria",
+      "order": 2,
+      "names": {
+        "en": "Kastria",
+        "zh": "卡斯特里亚"
+      }
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "KAS NNN",
+    "sample": "KAS 112",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "State code KAS, then a start number of 3 digits",
+      "zh": "国家代码 KAS，再加 3 位出发号"
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "KAS",
+        "sample": "KAS",
+        "label": {
+          "en": "State",
+          "zh": "国家"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "112",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The start plate of an invented yearly run of veteran cars along the old royal roads, from post house to post house, open to all seven states and flying none of the kingdom's arms: only the post horn is left of it. The start number stands on a white roundel ringed in the colour of Kastria, whose mark is the sun of twelve rays from the flag. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 210,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 210,
+        "fill": "#F5E3E2"
+      },
+      {
+        "id": "land",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 210,
+        "viewBox": [
+          0,
+          0,
+          320,
+          210
+        ],
+        "markup": "<path d=\"M0 104L38 68L70 94L112 52L150 90L196 58L240 98L282 66L320 98V210H0Z\" fill=\"#DFC5C8\"/><path d=\"M0 122Q50 88 104 108T214 104T320 112V210H0Z\" fill=\"#C08D92\"/><path d=\"M0 152Q70 124 150 142T320 138V210H0Z\" fill=\"#8C2F39\"/><path d=\"M262 101C300 112 292 126 250 134C196 145 150 156 128 180H232C232 160 262 148 290 136C318 122 304 106 266 101Z\" fill=\"#F6F1E4\"/><path d=\"M290 119C291 126 283 131 262 137C214 151 186 162 180 180\" fill=\"none\" stroke=\"#5C1B23\" stroke-width=\"2\" stroke-dasharray=\"7 5\"/>"
+      },
+      {
+        "id": "roundel",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 28,
+        "y": 24,
+        "width": 136,
+        "height": 136,
+        "viewBox": [
+          0,
+          0,
+          136,
+          136
+        ],
+        "markup": "<circle cx=\"68\" cy=\"68\" r=\"66\" fill=\"#5C1B23\"/><circle cx=\"68\" cy=\"68\" r=\"61\" fill=\"#FFFFFF\"/><circle cx=\"68\" cy=\"68\" r=\"55\" fill=\"none\" stroke=\"#8C2F39\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "start",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 44,
+        "width": 68,
+        "size": 9,
+        "text": "START",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5C1B23",
+        "letterSpacing": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 49,
+        "y": 66,
+        "width": 94,
+        "size": 52,
+        "text": "112",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A2028",
+        "letterSpacing": 1,
+        "scaleX": 0.88
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 132,
+        "width": 56,
+        "size": 10,
+        "text": "2050",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5C1B23",
+        "letterSpacing": 3
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 180,
+        "y": 21,
+        "width": 70,
+        "size": 28,
+        "text": "KAS",
+        "font": "oswald",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#5C1B23",
+        "letterSpacing": 2
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 258,
+        "y": 14,
+        "width": 44,
+        "height": 44,
+        "asset": "xw-ve-mark-kas",
+        "colors": {
+          "fill": "#8C2F39",
+          "accent": "#C08A00"
+        }
+      },
+      {
+        "id": "ribbon",
+        "role": "legend-bottom",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 174,
+        "width": 320,
+        "height": 36,
+        "fill": "#5C1B23"
+      },
+      {
+        "id": "horn",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 178,
+        "width": 46,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          46,
+          28
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#E9B32B\" stroke-width=\"4.200\" stroke-linecap=\"round\"><path d=\"M3 5C14 4 24 9 30 14\"/><circle cx=\"22\" cy=\"16\" r=\"9\"/><path d=\"M30 14L36 17\"/></g><path d=\"M32 13L45 9Q42 18 45 27L32 20Z\" fill=\"#E9B32B\"/>"
+      },
+      {
+        "id": "title",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 181,
+        "width": 238,
+        "size": 12,
+        "text": "ROYAL ROADS VETERAN RUN",
+        "font": "oswald",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "subtitle",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 198,
+        "width": 238,
+        "size": 6,
+        "text": "SEVEN STATES · FROM POST HOUSE TO POST HOUSE",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#E9B32B",
+        "letterSpacing": 1.2
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 316,
+        "height": 206,
+        "radius": 8,
+        "stroke": "#5C1B23",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

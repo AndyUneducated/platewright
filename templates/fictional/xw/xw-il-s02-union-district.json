@@ -1,0 +1,223 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xw-il-s02-union-district",
+  "names": {
+    "en": "Ilmaran Union · Short plate, one oar each · Union District",
+    "zh": "伊尔马拉联盟 · 短牌（各执一桨） · 联盟区"
+  },
+  "country": "XW",
+  "subdivision": "XW-IL",
+  "series": {
+    "family": {
+      "id": "ilmara",
+      "order": 2,
+      "names": {
+        "en": "Ilmara",
+        "zh": "伊尔马拉"
+      }
+    },
+    "id": "ilmara-union-02",
+    "order": 2,
+    "names": {
+      "en": "Ilmaran Union 2 (short plate, one oar each)",
+      "zh": "伊尔马拉联盟 2（短牌，各执一桨）"
+    },
+    "member": {
+      "id": "union-district",
+      "order": 5,
+      "names": {
+        "en": "Union District",
+        "zh": "联盟区"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "era": "2027-present",
+  "serial": {
+    "pattern": "UD NNN LL",
+    "sample": "UD 739 BE",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "UD, 3 digits, 2 letters",
+      "zh": "UD，3 位数字，2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "city",
+        "pattern": "UD",
+        "sample": "UD",
+        "label": {
+          "en": "District",
+          "zh": "联盟区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN LL",
+        "sample": "739 BE",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://github.com/AndyUneducated/world-atlas"
+  ],
+  "notes": "The Union's plate for vehicles with no room for the long one. The oar that divides it is one arm of the Union's emblem drawn out: every member pulls one, with the blade in its own colour, and the gold disc carries its code. The mark is the Crown Point light. Homeworld is the invented planet of the World Atlas project.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 200,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 200,
+        "fill": "#FDF3CF"
+      },
+      {
+        "id": "field",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 308,
+        "height": 188,
+        "radius": 8,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "city",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 20,
+        "width": 196,
+        "size": 60,
+        "text": "UD",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#0C4678",
+        "letterSpacing": 3
+      },
+      {
+        "id": "mark-field",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 228,
+        "y": 16,
+        "width": 74,
+        "height": 68,
+        "radius": 8,
+        "fill": "#F2B705"
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 236,
+        "y": 21,
+        "width": 58,
+        "height": 58,
+        "asset": "xw-il-mark-ud",
+        "colors": {
+          "fill": "#0C4678",
+          "accent": "#FFFFFF"
+        }
+      },
+      {
+        "id": "oar",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 88,
+        "width": 292,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          292,
+          24
+        ],
+        "markup": "<path d=\"M20 8H206C222 8 226 0 244 0H282Q292 0 292 9V15Q292 24 282 24H244C226 24 222 16 206 16H20Z\" fill=\"#1466A8\"/><path d=\"M20 8H190V16H20Z\" fill=\"#1466A8\"/><circle cx=\"14\" cy=\"12\" r=\"12\" fill=\"#F2B705\"/>"
+      },
+      {
+        "id": "code",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 17,
+        "y": 95.5,
+        "width": 22,
+        "size": 9,
+        "text": "UD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C4678"
+      },
+      {
+        "id": "blade-name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 240,
+        "y": 96.5,
+        "width": 62,
+        "size": 7,
+        "text": "ILMARA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 121,
+        "width": 288,
+        "size": 60,
+        "text": "739 BE",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0C4678",
+        "letterSpacing": 3
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 314,
+        "height": 194,
+        "radius": 10,
+        "stroke": "#F2B705",
+        "strokeWidth": 6
+      }
+    ]
+  }
+}
