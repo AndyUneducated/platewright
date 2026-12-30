@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-in-memory-of-a-digit",
+  "names": {
+    "en": "In Mourning for a Digit",
+    "zh": "为一个数字服丧"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "rites",
+  "setting": {
+    "id": "farewells",
+    "names": {
+      "en": "Farewells and forgiveness",
+      "zh": "告别与宽恕"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN □ NN",
+    "sample": "37 □ 96",
+    "hint": {
+      "en": "Two digits, the empty place, two digits (never the one that died)",
+      "zh": "两位数字、空位、两位数字（已故的那个不可写）"
+    },
+    "digits": "012345679"
+  },
+  "sources": [],
+  "notes": "Year 21,012. The Ennish hold that numbers live and die, and in the spring the one between seven and nine was found to have stopped meaning anything. For a year it may not be written or said. Plates keep an empty square for it, shops give change with a sigh, and the birth of its successor is expected in the autumn.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#F4F3F6"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          440,
+          140
+        ],
+        "markup": "<path d=\"M0 0 H70 L0 62 Z\" fill=\"#17141C\"/><path d=\"M58 -4 L-6 54 M84 -4 L-6 78\" stroke=\"#17141C\" stroke-width=\"5\"/><g transform=\"translate(42 36)\"><path d=\"M-4 6 L-20 52 L-8 46 L0 56 L6 8 Z M4 6 L26 48 L14 46 L10 56 L-4 10 Z\" fill=\"#3A3344\"/><circle r=\"17\" fill=\"#17141C\"/><circle r=\"11\" fill=\"#3A3344\"/><circle r=\"4.5\" fill=\"#F4F3F6\"/></g>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 26,
+        "width": 330,
+        "size": 66,
+        "text": "37 □ 96",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3A3344",
+        "letterSpacing": 3
+      },
+      {
+        "id": "memory",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 112,
+        "width": 330,
+        "size": 9.5,
+        "text": "It came after seven, and was even.",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6A6076"
+      }
+    ]
+  }
+}

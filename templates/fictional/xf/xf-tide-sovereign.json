@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-tide-sovereign",
+  "names": {
+    "en": "Skarn Bar, Island of Two Tides",
+    "zh": "斯卡恩沙洲·双潮之岛"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "sea",
+  "setting": {
+    "id": "tides-and-ferries",
+    "names": {
+      "en": "Tides and ferries",
+      "zh": "潮汐与渡口"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN·NN",
+    "sample": "68·91",
+    "digits": "01689",
+    "hint": {
+      "en": "Only 0, 1, 6, 8 and 9, which still read when the plate is turned over",
+      "zh": "只用 0、1、6、8、9，翻转后仍可读"
+    }
+  },
+  "sources": [],
+  "notes": "By treaty Skarn Bar belongs to the Republic of Harn while its causeway is dry and to the Crown of Iseld while it is covered. Drivers turn the plate on its two pivots at slack water; the number uses only digits that survive being turned, so every car has one number for each state. The scale at both ends is the tide table.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 190,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 190,
+        "fill": "#EAD9AE"
+      },
+      {
+        "id": "waters",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          360,
+          190
+        ],
+        "markup": "<path d=\"M0 95 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V190 H0 Z\" fill=\"#6DBDB9\"/><g fill=\"none\" stroke=\"#C9B27A\" stroke-width=\"1.6\"><path d=\"M40 40 q12 -5 24 0 M286 34 q12 -5 24 0 M300 48 q9 -4 18 0 M52 52 q9 -4 18 0\"/></g><g fill=\"none\" stroke=\"#3E9793\" stroke-width=\"1.6\"><path d=\"M40 146 q12 6 24 0 M296 142 q12 6 24 0 M52 156 q9 5 18 0\"/></g>"
+      },
+      {
+        "id": "scales",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          360,
+          190
+        ],
+        "markup": "<rect x=\"8\" y=\"16\" width=\"16\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"27.2\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"38.4\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"49.6\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"60.8\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"72\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"83.2\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"94.4\" width=\"16\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"105.6\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"116.8\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"128\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"139.2\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"150.4\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"161.6\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"8\" y=\"172.8\" width=\"16\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"336\" y=\"16\" width=\"16\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"27.2\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"38.4\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"49.6\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"60.8\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"72\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"83.2\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"336\" y=\"94.4\" width=\"16\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"105.6\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"116.8\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"128\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"139.2\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"150.4\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"343\" y=\"161.6\" width=\"9\" height=\"1.6\" fill=\"#17323A\"/><rect x=\"336\" y=\"172.8\" width=\"16\" height=\"1.6\" fill=\"#17323A\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 50,
+        "y": 64,
+        "width": 260,
+        "size": 62,
+        "text": "68·91",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17323A",
+        "letterSpacing": 5
+      },
+      {
+        "id": "low",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 18,
+        "width": 240,
+        "size": 13,
+        "text": "REPUBLIC OF HARN",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A3B1E",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "low-note",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 39,
+        "width": 240,
+        "size": 7,
+        "text": "LOW WATER · DRY ROAD",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A3B1E",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "high",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 159,
+        "width": 240,
+        "size": 13,
+        "text": "CROWN OF ISELD",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B3F52",
+        "letterSpacing": 1.5,
+        "rotation": 180
+      },
+      {
+        "id": "high-note",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 144,
+        "width": 240,
+        "size": 7,
+        "text": "HIGH WATER · NO ROAD",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B3F52",
+        "letterSpacing": 1.5,
+        "rotation": 180
+      },
+      {
+        "id": "pivots",
+        "role": "bolt",
+        "type": "svg",
+        "visible": true,
+        "x": 26,
+        "y": 87,
+        "width": 308,
+        "height": 16,
+        "viewBox": [
+          0,
+          0,
+          308,
+          16
+        ],
+        "markup": "<circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#8B9396\"/><circle cx=\"8\" cy=\"8\" r=\"3\" fill=\"#2B3336\"/><circle cx=\"300\" cy=\"8\" r=\"7\" fill=\"#8B9396\"/><circle cx=\"300\" cy=\"8\" r=\"3\" fill=\"#2B3336\"/>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-erratum",
+  "names": {
+    "en": "Correction to the Register of the Dead",
+    "zh": "死亡登记勘误条"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "courts-and-registries",
+    "names": {
+      "en": "Courts and registries",
+      "zh": "法庭与登记处"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\S\\l\\i\\p NN of N NNN",
+    "sample": "Slip 88 of 3 104",
+    "hint": {
+      "en": "Number of the correction and corrections that year",
+      "zh": "勘误序号与当年勘误总数"
+    }
+  },
+  "sources": [],
+  "notes": "Year 2263. An entry in the register of the dead cannot be deleted, because the software that did so once deleted the people. Those entered by mistake may drive, marry and pay tax behind a correction slip. There were three thousand of them that year, nearly all from one district whose clerk had been paid by the entry.",
+  "design": {
+    "plate": {
+      "width": 250,
+      "height": 128,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 128,
+        "fill": "#FFF9F0"
+      },
+      {
+        "id": "h",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 25,
+        "y": 16,
+        "width": 200,
+        "size": 8,
+        "text": "ERRATUM",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#222222"
+      },
+      {
+        "id": "a",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 25,
+        "y": 40,
+        "width": 200,
+        "size": 13,
+        "text": "For “deceased” read",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#222222"
+      },
+      {
+        "id": "b",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 25,
+        "y": 62,
+        "width": 200,
+        "size": 20,
+        "text": "“delayed”.",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#222222"
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 128,
+        "viewBox": [
+          0,
+          0,
+          250,
+          128
+        ],
+        "markup": "<path d=\"M105 94H145\" stroke=\"#222\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 45,
+        "y": 104,
+        "width": 160,
+        "size": 9,
+        "text": "Slip 88 of 3 104",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#222222"
+      }
+    ]
+  }
+}

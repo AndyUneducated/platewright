@@ -1,0 +1,84 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-acre-of-nothing",
+  "names": {
+    "en": "Deed to an Acre of Nothing",
+    "zh": "虚空一亩地契"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "deep",
+  "setting": {
+    "id": "long-voyages",
+    "names": {
+      "en": "Voyages without return",
+      "zh": "不归的远航"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N ATOMS",
+    "sample": "3 ATOMS",
+    "hint": {
+      "en": "Atoms found at the last inspection",
+      "zh": "上次检查所见原子数"
+    }
+  },
+  "sources": [],
+  "notes": "Year 118,000. Out between the galaxies people farm emptiness and sell it by the acre to those who need a perfect vacuum, and a plate inside the fence would contaminate the harvest. So there is no plate: four corner marks, and the count of atoms at the last inspection in the smallest type the law allows.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 240,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 240,
+        "fill": "#00000000"
+      },
+      {
+        "id": "art1",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 240,
+        "viewBox": [
+          0,
+          0,
+          360,
+          240
+        ],
+        "markup": "<path d=\"M2 32 V2 H32 M328 2 H358 V32 M358 208 V238 H328 M32 238 H2 V208\" fill=\"none\" stroke=\"#1B1D22\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 130,
+        "y": 115,
+        "width": 100,
+        "size": 9,
+        "text": "3 ATOMS",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1D22",
+        "letterSpacing": 2.5
+      }
+    ]
+  }
+}

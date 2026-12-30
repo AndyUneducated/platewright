@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-wind-called-aunt",
+  "names": {
+    "en": "Licence of the Wind Called Aunt",
+    "zh": "“姑姑”风执照鸢"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "sky",
+  "setting": {
+    "id": "winds-and-light",
+    "names": {
+      "en": "Winds and light",
+      "zh": "风与光"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLL NN:NN",
+    "sample": "NNE 14:10",
+    "hint": {
+      "en": "Bearing + time of arrival",
+      "zh": "风向 + 到达时刻"
+    },
+    "letters": "NESW",
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "NNE",
+        "label": {
+          "en": "Bearing",
+          "zh": "风向"
+        }
+      },
+      {
+        "layer": "hour",
+        "pattern": "NN:NN",
+        "sample": "14:10",
+        "label": {
+          "en": "Hour",
+          "zh": "时刻"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 14,010. On Hessel the winds keep hours, and those that are punctual get a name and a licence. Aunt comes from the north-north-east at ten past two, smelling of rain, and has been late once. Her plate can only be read while she is there to hold it up, which the guild considers proof enough.",
+  "design": {
+    "plate": {
+      "width": 270,
+      "height": 430,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 430,
+        "fill": "#00000000"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 430,
+        "viewBox": [
+          0,
+          0,
+          270,
+          430
+        ],
+        "markup": "<path d=\"M135 288 C170 316 96 336 134 364 C164 386 120 404 140 428\" stroke=\"#5A4632\" stroke-width=\"2\" fill=\"none\"/><path d=\"M135 4 L264 128 H135 Z\" fill=\"#18A7B5\"/><path d=\"M135 4 L6 128 H135 Z\" fill=\"#F2543D\"/><path d=\"M6 128 L135 290 V128 Z\" fill=\"#FFF3D9\"/><path d=\"M264 128 L135 290 V128 Z\" fill=\"#FFF3D9\"/><path d=\"M135 290 L98 243 H172 Z\" fill=\"#F2B632\"/><path d=\"M135 4 V128 M6 128 H264\" stroke=\"#5A4632\" stroke-width=\"3\"/><path d=\"M135 4 L264 128 L135 290 L6 128 Z\" fill=\"none\" stroke=\"#5A4632\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M142 318 l-20 -9 v18 Z M142 318 l20 -9 v18 Z\" fill=\"#18A7B5\"/><path d=\"M116 342 l-20 -9 v18 Z M116 342 l20 -9 v18 Z\" fill=\"#F2543D\"/><path d=\"M148 376 l-20 -9 v18 Z M148 376 l20 -9 v18 Z\" fill=\"#F2B632\"/><path d=\"M130 404 l-20 -9 v18 Z M130 404 l20 -9 v18 Z\" fill=\"#18A7B5\"/><path d=\"M176 92 q14 -8 26 -2 q10 6 2 12 q-7 3 -8 -4 M170 104 h22\" stroke=\"#FFF3D9\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M118 62 l-14 14 M118 76 l-26 26\" stroke=\"#FFC9BC\" stroke-width=\"3\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 140,
+        "width": 158,
+        "size": 40,
+        "text": "NNE",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#223B4A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "hour",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 194,
+        "width": 106,
+        "size": 28,
+        "text": "14:10",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2543D",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

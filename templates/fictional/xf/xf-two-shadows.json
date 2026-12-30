@@ -1,0 +1,139 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-two-shadows",
+  "names": {
+    "en": "Hour-Plate under Two Suns",
+    "zh": "双日影时牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "worlds",
+  "setting": {
+    "id": "strange-ground",
+    "names": {
+      "en": "Strange ground",
+      "zh": "异质之地"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLL NN",
+    "sample": "OBEL 36",
+    "hint": {
+      "en": "Coach + licensed angle of the shadows",
+      "zh": "车名 + 准行的影角"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLL NN",
+        "sample": "OBEL 36"
+      },
+      {
+        "layer": "shadow-warm",
+        "pattern": "",
+        "sample": "OBEL 36",
+        "mirror": {
+          "of": "serial"
+        }
+      },
+      {
+        "layer": "shadow-cool",
+        "pattern": "",
+        "sample": "OBEL 36",
+        "mirror": {
+          "of": "serial"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 7,040. Thessen has a warm sun and a cool sun, so every raised letter throws two shadows and the space between them tells the hour. A coach is licensed for one angle of the suns: when the shadows on the plate have opened to thirty-six degrees, it may leave, and when they are not, it is parked whatever it says.",
+  "design": {
+    "plate": {
+      "width": 430,
+      "height": 170,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 170,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 170,
+        "viewBox": [
+          0,
+          0,
+          430,
+          170
+        ],
+        "markup": "<circle cx=\"24\" cy=\"22\" r=\"11\" fill=\"#F58A6B\"/><circle cx=\"404\" cy=\"19\" r=\"7\" fill=\"#58B9DB\"/>"
+      },
+      {
+        "id": "shadow-warm",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 51,
+        "y": 63,
+        "width": 350,
+        "size": 68,
+        "text": "OBEL 36",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBD0C2",
+        "letterSpacing": 6
+      },
+      {
+        "id": "shadow-cool",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 27,
+        "y": 58,
+        "width": 350,
+        "size": 68,
+        "text": "OBEL 36",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#BDE4F1",
+        "letterSpacing": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 46,
+        "width": 350,
+        "size": 68,
+        "text": "OBEL 36",
+        "font": "oswald",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#23262B",
+        "letterSpacing": 6
+      }
+    ]
+  }
+}

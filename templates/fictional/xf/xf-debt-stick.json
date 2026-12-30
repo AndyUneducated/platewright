@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-debt-stick",
+  "names": {
+    "en": "Debt of Upper Fenn to Lower Fenn",
+    "zh": "上芬村欠下芬村之债"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "debts",
+    "names": {
+      "en": "Debts and bonds",
+      "zh": "债与契"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\F\\E\\N\\N NN",
+    "sample": "FENN 31",
+    "hint": {
+      "en": "What is owed: broad notches are tens, narrow ones are units",
+      "zh": "所欠之数：宽口为十，窄口为一"
+    },
+    "segments": [
+      {
+        "layer": "who",
+        "pattern": "",
+        "sample": "FENN",
+        "label": {
+          "en": "Debtor",
+          "zh": "欠债方"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "31"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2276. Money failed in the river villages and the notched stick came back. The law there registers the debt and not the donkey: it has a road number, may be overtaken, and is fined if it is late. Each stick is split along its length and each village keeps a side, so that nobody can cut an extra notch alone. The notches drawn are three tens and a one.",
+  "design": {
+    "plate": {
+      "width": 560,
+      "height": 62,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 62,
+        "fill": "#00000000"
+      },
+      {
+        "id": "stick",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 62,
+        "viewBox": [
+          0,
+          0,
+          560,
+          62
+        ],
+        "markup": "<path d=\"M8 20 Q140 12 226 16 L238 36 L250 16 L262 36 L274 16 L286 36 L298 16.5 L306 17 L310 28 L314 17 Q440 18 552 13 L556 30 L550 50 Q300 56 12 49 L4 34Z\" fill=\"#E2C08E\"/><path d=\"M12 49 Q300 56 550 50 L548 57 Q300 62 14 56Z\" fill=\"#6E4A2C\"/><path d=\"M8 20 Q140 12 226 16 M298 16.5 L306 17 M314 17 Q440 18 552 13\" stroke=\"#6E4A2C\" stroke-width=\"3\" fill=\"none\"/><path d=\"M226 16 L238 36 L250 16M250 16 L262 36 L274 16M274 16 L286 36 L298 16.5M306 17 L310 28 L314 17\" fill=\"none\" stroke=\"#A9793F\" stroke-width=\"2.4\"/><path d=\"M20 42 Q200 46 380 42 T548 40M330 24 Q440 30 546 22M20 27q100 -5 190 1\" stroke=\"#CFA96F\" stroke-width=\"1.4\" fill=\"none\"/><ellipse cx=\"446\" cy=\"34\" rx=\"13\" ry=\"5\" fill=\"#B98A50\"/><ellipse cx=\"446\" cy=\"34\" rx=\"6\" ry=\"2.4\" fill=\"#7B5428\"/>"
+      },
+      {
+        "id": "who",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 25,
+        "width": 96,
+        "size": 17,
+        "text": "FENN",
+        "font": "rye",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#4A2A14"
+      },
+      {
+        "id": "o",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 136,
+        "y": 29,
+        "width": 56,
+        "size": 10,
+        "text": "OWES",
+        "font": "rye",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#4A2A14"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 330,
+        "y": 24,
+        "width": 54,
+        "size": 20,
+        "text": "31",
+        "font": "rye",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#4A2A14"
+      },
+      {
+        "id": "g",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 470,
+        "y": 28,
+        "width": 66,
+        "size": 11,
+        "text": "GOATS",
+        "font": "rye",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#4A2A14"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-unsettled-matter",
+  "names": {
+    "en": "Unsettled Matter, Round 88 412",
+    "zh": "悬案：第 88412 轮"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "minds",
+  "setting": {
+    "id": "minds-left-behind",
+    "names": {
+      "en": "Minds left behind",
+      "zh": "被留下的心智"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN NNN",
+    "sample": "88 412",
+    "hint": {
+      "en": "Round of the argument",
+      "zh": "辩论轮次"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "88",
+        "label": {
+          "en": "Left half",
+          "zh": "左半"
+        }
+      },
+      {
+        "layer": "right",
+        "pattern": "NNN",
+        "sample": "412",
+        "label": {
+          "en": "Right half",
+          "zh": "右半"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 15,015. Two judges were set to decide whether the barge at Lock 6 might proceed, and they have not agreed yet. Each paints its own half of the plate and neither will touch the other's. The round goes up about once a fortnight; grass grows on the barge and the grandchildren of the crew sell tea.",
+  "design": {
+    "plate": {
+      "width": 430,
+      "height": 160,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          430,
+          160
+        ],
+        "markup": "<path d=\"M196 0 H430 V160 H156 Z\" fill=\"#0F0F10\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 36,
+        "width": 130,
+        "size": 70,
+        "text": "88",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F0F10",
+        "letterSpacing": 2
+      },
+      {
+        "id": "right",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 36,
+        "width": 208,
+        "size": 70,
+        "text": "412",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "yes",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 128,
+        "width": 120,
+        "size": 11,
+        "text": "IT MAY GO.",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#0F0F10"
+      },
+      {
+        "id": "no",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 276,
+        "y": 128,
+        "width": 138,
+        "size": 11,
+        "text": "IT MAY NOT.",
+        "font": "overpass",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

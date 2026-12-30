@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-hallmarks",
+  "names": {
+    "en": "Assay Office of the Old Ring",
+    "zh": "旧环检定所"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "orbit",
+  "setting": {
+    "id": "rings-and-stations",
+    "names": {
+      "en": "Rings and stations",
+      "zh": "轨道环与空间站"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL \\r NNN",
+    "sample": "OV r 925",
+    "hint": {
+      "en": "Maker, year letter, and purity in thousandths",
+      "zh": "制造者、年份字母与千分纯度"
+    },
+    "letters": "AEFKLMORSTVW",
+    "segments": [
+      {
+        "layer": "maker",
+        "pattern": "LL",
+        "sample": "OV",
+        "label": {
+          "en": "Maker",
+          "zh": "制造者"
+        }
+      },
+      {
+        "layer": "year",
+        "pattern": "\\r",
+        "sample": "r",
+        "label": {
+          "en": "Year letter",
+          "zh": "年份字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "925"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2744. The oldest families of the ring do not number their yachts, for the same reason that nobody numbers a grandmother. They have the hull plate assayed instead. Five small punches say who made it, who tested it, in which year and how pure it is, and a constable who has to ask what they mean has already lost the argument.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 96,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 96,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F7F8F8"
+            },
+            {
+              "offset": 0.45,
+              "color": "#D3D8DB"
+            },
+            {
+              "offset": 0.55,
+              "color": "#B9C0C5"
+            },
+            {
+              "offset": 1,
+              "color": "#E6EAEC"
+            }
+          ]
+        }
+      },
+      {
+        "id": "punches",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 96,
+        "viewBox": [
+          0,
+          0,
+          340,
+          96
+        ],
+        "markup": "<g transform=\"translate(30 27)\"><g fill=\"#6C757B\"><path d=\"M0 0h34v26l-17 12l-17 -12z\"/></g></g><g transform=\"translate(31.4 28.6)\"><g fill=\"#8D969C\"><path d=\"M0 0h34v26l-17 12l-17 -12z\"/></g></g><g transform=\"translate(88 27)\"><g fill=\"#6C757B\"><path d=\"M8 0h18l8 10v18l-8 10h-18l-8 -10v-18z\"/></g></g><g transform=\"translate(89.4 28.6)\"><g fill=\"#8D969C\"><path d=\"M8 0h18l8 10v18l-8 10h-18l-8 -10v-18z\"/></g></g><g transform=\"translate(146 27)\"><g fill=\"#6C757B\"><ellipse cx=\"17\" cy=\"19\" rx=\"18\" ry=\"19\"/></g></g><g transform=\"translate(147.4 28.6)\"><g fill=\"#8D969C\"><ellipse cx=\"17\" cy=\"19\" rx=\"18\" ry=\"19\"/></g></g><g transform=\"translate(204 27)\"><g fill=\"#6C757B\"><rect width=\"34\" height=\"38\" rx=\"6\"/></g></g><g transform=\"translate(205.4 28.6)\"><g fill=\"#8D969C\"><rect width=\"34\" height=\"38\" rx=\"6\"/></g></g><g transform=\"translate(262 27)\"><g fill=\"#6C757B\"><path d=\"M0 0h34v38h-34z\"/></g></g><g transform=\"translate(263.4 28.6)\"><g fill=\"#8D969C\"><path d=\"M0 0h34v38h-34z\"/></g></g><g transform=\"translate(204 27)\" fill=\"#F1F3F4\"><path d=\"M5 28 h24 l-3 5 h-18Z M9 26 q0 -14 8 -14 q8 0 8 14Z M25 18 q8 -2 6 6 M9 20 L3 14\" stroke=\"#F1F3F4\" stroke-width=\"1.6\"/></g><g transform=\"translate(262 27)\"><circle cx=\"22\" cy=\"14\" r=\"6\" fill=\"#F1F3F4\"/><path d=\"M18 18L6 32M20 21L12 33M14 15L5 24\" stroke=\"#F1F3F4\" stroke-width=\"2\"/></g><path d=\"M14 10H326M14 86H326\" stroke=\"#9AA3A9\" stroke-width=\".8\"/>"
+      },
+      {
+        "id": "maker",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 33,
+        "y": 38,
+        "width": 30,
+        "size": 15,
+        "text": "OV",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F7F8F8",
+        "stroke": "#F7F8F8",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 37,
+        "width": 26,
+        "size": 16,
+        "text": "r",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F7F8F8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 148,
+        "y": 40,
+        "width": 34,
+        "size": 13,
+        "text": "925",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F7F8F8",
+        "stroke": "#F7F8F8",
+        "strokeWidth": 0.5
+      }
+    ]
+  }
+}

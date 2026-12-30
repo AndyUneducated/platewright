@@ -9,8 +9,9 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `format`, `version` | Always `"platewright-template"` and `1` |
 | `id` | Kebab-case, unique, starts with the country code: `us-tx-standard`. When the coverage plan lists vehicle classes for a country, the id is `<country>-<class id>` |
 | `names` | `{ "en", "zh" }`, both required |
-| `country` | ISO 3166-1 alpha-2, upper case. For fictional plates `XF` (invented lands) or `XW` (Homeworld, the planet of the World Atlas project); for blank plates `XB` (standard sizes), `XR` (a real plate without its registration) or `XV` (the same from an invented plate) |
-| `subdivision` | Optional ISO 3166-2 code, `US-TX`. The places of Homeworld are `XW-RA` (Ranova), `XW-VE` (Vedra), `XW-IL` (Ilmara), `XW-CN` (China's overseas territories) and `XW-US` (California) |
+| `country` | ISO 3166-1 alpha-2, upper case. For fictional plates `XF` (Dreamlands) or `XW` (Homeworld, the planet of the World Atlas project); for blank plates `XB` (standard sizes), `XR` (a real plate without its registration) or `XV` (the same from an invented plate) |
+| `subdivision` | Optional ISO 3166-2 code, `US-TX`. The places of Homeworld are `XW-RA` (Ranova), `XW-VE` (Vedra), `XW-IL` (Ilmara), `XW-CN` (China's overseas territories) and `XW-US` (California); the eras of Dreamlands are `XF-RE`, `XF-MO`, `XF-NF` and `XF-FF` |
+| `scene`, `setting` | Where a plate of Dreamlands is at home. Required for `XF`, not allowed elsewhere. See [below](#eras-scenes-and-settings) |
 | `series` | Optional, for a set of plates of one design system. See [below](#sets) |
 | `category` | `passenger commercial motorcycle electric government diplomatic police military temporary historic other` |
 | `fidelity` | `faithful`: size, layout, colours, typeface character and recognisable artwork all match. `likeness`: recognisable, but something notable is simplified or uncertain. `fictional`, `blank` |
@@ -43,6 +44,35 @@ Written for people, and read by the Templates page: a plate that is no longer is
 | `"1998-?"` | No longer issued, end year unknown. Say in `notes` what the statement rests on |
 
 `c.` may stand before a year, a month too, and a remark in brackets at the end. A bare year, `"2016"`, does not say whether the plate is still issued: it counts as current, and `npm run validate` warns. Do not guess an end; leave the warning when no source has one.
+
+## Eras, scenes and settings
+
+Every plate of Dreamlands (`XF`) has all three. They decide on which page and shelf it stands.
+
+`subdivision` is its era: `XF-RE` Retro (worlds that look back, up to about 1970 in feeling), `XF-MO` Modern (invented countries and cities of roughly our own time), `XF-NF` Future (the years 2200 to 3000), `XF-FF` Far future (after the year 3000). Give the year in `notes` for the last two. The field `era` is something else: when a plate was issued.
+
+`scene` is one of these:
+
+| `scene` | Shelf | What belongs there |
+|---|---|---|
+| `land` | Land | Countries, cities and roads |
+| `sea` | Sea | On and under water |
+| `sky` | Sky | Air and clouds |
+| `orbit` | Orbit | Orbits, stations, moons near a planet |
+| `worlds` | Other worlds | The surfaces of other planets and their moons |
+| `deep` | Deep space | Interplanetary and interstellar space, ships |
+| `minds` | Minds and creatures | Machines, living things and other species as issuers or bearers |
+| `rites` | Rites and games | Ceremony, sport, pilgrimage, mourning, festival, play |
+
+`setting` is the finer place or milieu within the scene, named so that several plates can share it:
+
+```json
+"subdivision": "XF-NF",
+"scene": "worlds",
+"setting": { "id": "mars", "names": { "en": "Mars", "zh": "火星" } }
+```
+
+An `id` has the same names in every template, and within one era it belongs to one scene. When a scene has more than 30 plates in an era, the page shows a shelf for each setting instead; settings with fewer than 3 plates share one. So aim for settings of 3 to 12 plates, not for one setting per plate.
 
 ## Sets
 
@@ -180,6 +210,6 @@ The Parts panel switches all layers of a role together, so give related layers t
 
 ## What the validator checks
 
-Warnings: an `era` that does not say whether the plate is still issued, among others. Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
+Warnings: an `era` that does not say whether the plate is still issued, among others. Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, era, scene and setting of a Dreamlands plate, and what the templates of a setting have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
 
 Warnings: stretched artwork, text squeezed below 70 percent, a Chinese name without Chinese characters.

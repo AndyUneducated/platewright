@@ -1,0 +1,256 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-parcel-person",
+  "names": {
+    "en": "Person, Sent as Parcel",
+    "zh": "按包裹寄送的人"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "orbit",
+  "setting": {
+    "id": "poor-decks",
+    "names": {
+      "en": "The poor decks",
+      "zh": "底层舱段"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN.N LL NNNN NNNN NNN",
+    "sample": "61.4 RP 2209 4471 040",
+    "hint": {
+      "en": "Mass, waybill number, declared value",
+      "zh": "质量、运单号、申报价值"
+    },
+    "segments": [
+      {
+        "layer": "mass",
+        "pattern": "NN.N",
+        "sample": "61.4",
+        "label": {
+          "en": "Mass in kilograms",
+          "zh": "质量（千克）"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL NNNN NNNN",
+        "sample": "RP 2209 4471"
+      },
+      {
+        "layer": "worth",
+        "pattern": "NNN",
+        "sample": "040",
+        "label": {
+          "en": "Declared value",
+          "zh": "申报价值"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2352. The transit conventions protect freight better than people: a parcel must be kept warm, kept upright and delivered within ninety days, and a passenger need not be. So those who cannot pay for a seat are posted. The label is tied to the wrist; the declared value is limited to forty, which the parcel office considers generous.",
+  "design": {
+    "plate": {
+      "width": 250,
+      "height": 330,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 330,
+        "fill": "#00000000"
+      },
+      {
+        "id": "tag",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 330,
+        "viewBox": [
+          0,
+          0,
+          250,
+          330
+        ],
+        "markup": "<path fill-rule=\"evenodd\" d=\"M36 6 H214 L244 40 V324 H6 V40Z M125 18a9 9 0 1 0 .01 0Z\" fill=\"#C89B62\"/><path d=\"M12 60H238M12 150H238M12 214H238\" stroke=\"#2A2320\" stroke-width=\"1.6\"/><circle cx=\"125\" cy=\"27\" r=\"12.5\" fill=\"none\" stroke=\"#8A5A2B\" stroke-width=\"5\"/><path d=\"M10 48h4\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M63 145h5\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M116 242h6\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M169 69h7\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M222 166h8\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M45 263h4\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M98 90h5\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M151 187h6\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M204 284h7\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M27 111h8\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M80 208h4\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M133 305h5\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M186 132h6\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M239 229h7\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M62 56h8\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M115 153h4\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M168 250h5\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M221 77h6\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M44 174h7\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M97 271h8\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M150 98h4\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M203 195h5\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M26 292h6\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M79 119h7\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M132 216h8\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M185 313h4\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M238 140h5\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M61 237h6\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M114 64h7\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M167 161h8\" stroke=\"#B4864D\" stroke-width=\"1\"/><path d=\"M26 74H92V140H26Z\" fill=\"none\" stroke=\"#2A2320\" stroke-width=\"3\"/><circle cx=\"44\" cy=\"93\" r=\"8\" fill=\"#2A2320\"/><path d=\"M42 104 Q30 128 48 131 H78 V124 H56 L62 111 H80 V104 H60 Q50 99 42 104Z\" fill=\"#2A2320\"/><path d=\"M34 74v-6h50v6\" fill=\"none\" stroke=\"#2A2320\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 330,
+        "viewBox": [
+          0,
+          0,
+          250,
+          330
+        ],
+        "markup": "<g fill=\"none\" stroke=\"#A3271F\" transform=\"rotate(-14 184 262)\"><circle cx=\"184\" cy=\"262\" r=\"35\" stroke-width=\"3\"/><circle cx=\"184\" cy=\"262\" r=\"27\" stroke-width=\"1.3\"/></g><path d=\"M20 306 M20 290v26M24.2 290v26M28.4 290v22M32.6 290v26M36.8 290v26M41 290v26M45.2 290v26M49.400000000000006 290v22M53.6 290v26M57.800000000000004 290v26M62 290v26M66.2 290v26M70.4 290v22M74.6 290v26M78.80000000000001 290v26M83 290v26M87.2 290v26M91.4 290v22M95.60000000000001 290v26M99.8 290v26M104 290v26M108.2 290v26M112.4 290v22M116.60000000000001 290v26M120.80000000000001 290v26M125 290v26\" stroke=\"#2A2320\" stroke-width=\"2.1\"/>"
+      },
+      {
+        "id": "office",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 46,
+        "width": 210,
+        "size": 8,
+        "text": "LOW DECKS PARCEL OFFICE",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 1.5,
+        "fit": "squeeze",
+        "fill": "#2A2320"
+      },
+      {
+        "id": "mass",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 74,
+        "width": 84,
+        "size": 34,
+        "text": "61.4",
+        "font": "oswald",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2320"
+      },
+      {
+        "id": "kg",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 84,
+        "width": 32,
+        "size": 18,
+        "text": "KG",
+        "font": "oswald",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2320"
+      },
+      {
+        "id": "live",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 122,
+        "width": 124,
+        "size": 12,
+        "text": "LIVE · THIS WAY UP",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#A3271F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 163,
+        "width": 214,
+        "size": 36,
+        "text": "RP 2209 4471",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2320"
+      },
+      {
+        "id": "wl",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 226,
+        "width": 110,
+        "size": 8,
+        "text": "WORTH NOT MORE THAN",
+        "font": "bebas-neue",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2320"
+      },
+      {
+        "id": "worth",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 242,
+        "width": 90,
+        "size": 34,
+        "text": "040",
+        "font": "oswald",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2320"
+      },
+      {
+        "id": "st",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 248,
+        "width": 48,
+        "size": 10,
+        "text": "NOT A",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#A3271F",
+        "rotation": -14
+      },
+      {
+        "id": "st2",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 160,
+        "y": 264,
+        "width": 48,
+        "size": 10,
+        "text": "PASSENGER",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#A3271F",
+        "rotation": -14
+      }
+    ]
+  }
+}

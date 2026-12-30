@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-key-and-plate",
+  "names": {
+    "en": "Bubble Homes, Key and Plate in One",
+    "zh": "泡屋钥匙牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "orbit",
+  "setting": {
+    "id": "rings-and-stations",
+    "names": {
+      "en": "Rings and stations",
+      "zh": "轨道环与空间站"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "614085",
+    "hint": {
+      "en": "Depth of each cut, handle to tip",
+      "zh": "自柄至尖各齿深度"
+    }
+  },
+  "sources": [],
+  "notes": "Year 2318. A bubble home has one room and one door, and the door does the paperwork. It cuts its own key; the key hangs outside as the plate, since in a place where everyone may need shelter in a hurry a locked house is a crime. Whoever is inside turns it over to the side that says so. The teeth drawn are those of the sample number.",
+  "design": {
+    "plate": {
+      "width": 350,
+      "height": 120,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 120,
+        "fill": "#00000000"
+      },
+      {
+        "id": "key",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 350,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          350,
+          120
+        ],
+        "markup": "<path fill-rule=\"evenodd\" d=\"M60 6a54 54 0 0 1 50 34H318L342 58L330 76 L328 76 L324 84L310 84L306 76L302 94L288 94L284 76L280 86L266 86L262 76L258 79L244 79L240 76L236 90L222 90L218 76L214 82L200 82L196 76H110A54 54 0 1 1 60 6Z M34 60a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z\" fill=\"#E5533D\"/><path d=\"M116 50H312\" stroke=\"#F58C78\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60 11a49 49 0 0 0 -49 49\" fill=\"none\" stroke=\"#F58C78\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 56,
+        "width": 76,
+        "size": 13,
+        "text": "614085",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "c",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 46,
+        "width": 42,
+        "size": 11,
+        "text": "COME",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "i",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 64,
+        "y": 63,
+        "width": 42,
+        "size": 11,
+        "text": "IN",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.4
+      }
+    ]
+  }
+}

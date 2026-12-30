@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-three-flashes",
+  "names": {
+    "en": "Skerry Seven, a Vessel at Anchor",
+    "zh": "七号礁石，锚泊船舶"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "sea",
+  "setting": {
+    "id": "drowned-coasts",
+    "names": {
+      "en": "Drowned coasts",
+      "zh": "沉没海岸"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\F\\l(N) NN\\s",
+    "sample": "Fl(3) 12s",
+    "hint": {
+      "en": "Number of flashes and length of the cycle in seconds",
+      "zh": "闪光次数与周期秒数"
+    }
+  },
+  "sources": [],
+  "notes": "Year 2219. Skerry Seven was a hill with a school on it. Since the water rose it has been struck by so many ships that the harbour court entered it as a vessel at anchor, which obliges the others to avoid it. Its registration is its light: three short, one long dark. The drawn bars show one cycle; the fund pays the children of those who used to tend it.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 96,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 96,
+        "fill": "#0D1A26"
+      },
+      {
+        "id": "light",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 96,
+        "viewBox": [
+          0,
+          0,
+          460,
+          96
+        ],
+        "markup": "<defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#0D1A26\"/><stop offset=\".5\" stop-color=\"#FFE58A\"/><stop offset=\"1\" stop-color=\"#0D1A26\"/></linearGradient></defs><rect x=\"30\" y=\"0\" width=\"52\" height=\"66\" fill=\"url(#g)\"/><rect x=\"50\" y=\"0\" width=\"12\" height=\"66\" fill=\"#FFFBE6\"/><rect x=\"96\" y=\"0\" width=\"52\" height=\"66\" fill=\"url(#g)\"/><rect x=\"116\" y=\"0\" width=\"12\" height=\"66\" fill=\"#FFFBE6\"/><rect x=\"162\" y=\"0\" width=\"52\" height=\"66\" fill=\"url(#g)\"/><rect x=\"182\" y=\"0\" width=\"12\" height=\"66\" fill=\"#FFFBE6\"/><path d=\"M0 66H460\" stroke=\"#3E5870\" stroke-width=\"1.2\"/><path d=\"M10 66v9\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M46.6 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M83.2 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M119.80000000000001 66v9\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M156.4 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M193 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M229.60000000000002 66v9\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M266.2 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M302.8 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M339.40000000000003 66v9\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M376 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M412.6 66v5\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M449.20000000000005 66v9\" stroke=\"#7F9AB2\" stroke-width=\"1.4\"/><path d=\"M418 66 l10 -17 l8 6 l8 -9 l12 20Z\" fill=\"#7F9AB2\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 78,
+        "width": 110,
+        "size": 11,
+        "text": "Fl(3) 12s",
+        "font": "gidole",
+        "align": "start",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#E9F0F5"
+      },
+      {
+        "id": "n",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 250,
+        "y": 79,
+        "width": 200,
+        "size": 9,
+        "text": "SKERRY 7, FORMERLY A HILL",
+        "font": "gidole",
+        "align": "end",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#7F9AB2"
+      }
+    ]
+  }
+}

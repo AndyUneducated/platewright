@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-please-do-not-hail",
+  "names": {
+    "en": "Hermit Satellite, Please Do Not Hail",
+    "zh": "隐修卫星：请勿呼叫"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "orbit",
+  "setting": {
+    "id": "lone-orbits",
+    "names": {
+      "en": "Lone orbits",
+      "zh": "孤轨"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "0092",
+    "hint": {
+      "en": "Number of the vow",
+      "zh": "誓愿编号"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0092"
+      },
+      {
+        "layer": "serial-lit",
+        "pattern": "",
+        "sample": "0092",
+        "mirror": {
+          "of": "serial"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 6,660. A person may retire from the company of others by moving to an orbit that nobody uses and taking a number. The law insists on a plate; the hermit insists on white upon white. Radar sees the relief perfectly well. People who have read it with their eyes are asked to forget it.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial-lit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61,
+        "y": 39,
+        "width": 240,
+        "size": 44,
+        "text": "0092",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E3E5E7",
+        "letterSpacing": 16
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 38,
+        "width": 240,
+        "size": 44,
+        "text": "0092",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6F7F8",
+        "letterSpacing": 16,
+        "stroke": "#ECEEF0",
+        "strokeWidth": 0.6
+      }
+    ]
+  }
+}

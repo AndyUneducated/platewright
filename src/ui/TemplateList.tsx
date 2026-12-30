@@ -7,6 +7,7 @@ import type { Design, Plate } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
+import { ERAS } from "../templates/subdivisions";
 import { builtIn, EVERYWHERE, filterDesigns, filterTemplates, GROUPS, hasCollections, loadTemplate, NATIONAL, placeMenus, thumbUrl, type Place, type PlaceEntry, type TemplateFilter, type TemplateMeta } from "../templates/library";
 import { sizeLabel } from "./labels";
 import { Menu } from "./Menu";
@@ -51,6 +52,7 @@ function PlaceFilter({ place, countries, subdivisions }: { place: Place; countri
   const { setPlace } = useUi.getState();
   const { group } = place;
   const collections = hasCollections(group);
+  const eras = Object.hasOwn(ERAS, place.country);
   const flags = useFlags(countries.length > 0 && !collections);
   const sum = (list: PlaceEntry[]) => list.reduce((n, e) => n + e.count, 0);
   const isNational = (code: string) => code === NATIONAL;
@@ -76,10 +78,10 @@ function PlaceFilter({ place, countries, subdivisions }: { place: Place; countri
               key={place.country}
               testId="subdivision-menu"
               className="sheet"
-              label={t(collections ? "templates.place" : "templates.subdivision")}
+              label={t(eras ? "templates.era" : collections ? "templates.place" : "templates.subdivision")}
               value={place.subdivision}
               options={[
-                { value: "all", label: t(collections ? "templates.allPlaces" : "templates.allSubdivisions"), count: sum(subdivisions) },
+                { value: "all", label: t(eras ? "templates.allEras" : collections ? "templates.allPlaces" : "templates.allSubdivisions"), count: sum(subdivisions) },
                 ...subdivisions.map((s) => ({ value: s.code, label: isNational(s.code) ? t("templates.national") : s.name, count: s.count, search: s.search })),
               ]}
               onChange={(subdivision) => setPlace({ ...place, subdivision })}

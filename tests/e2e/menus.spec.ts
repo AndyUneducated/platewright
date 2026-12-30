@@ -227,19 +227,23 @@ test.describe("places in the template list", () => {
     }
   });
 
-  test("fictional plates come in collections, those of Homeworld by place", async ({ page }) => {
+  test("fictional plates come in collections, those of Dreamlands by era and those of Homeworld by place", async ({ page }) => {
     const problems = await start(page);
     await chip(page, "Fictional").click();
     const menu = menuButton(page, "Collection");
     await menu.click();
-    await expect(list(page).locator(".menu-name")).toHaveText(["All collections", "Invented lands", "Homeworld (World Atlas)"]);
+    await expect(list(page).locator(".menu-name")).toHaveText(["All collections", "Dreamlands", "Homeworld (World Atlas)"]);
     await expect(list(page).locator(".flag")).toHaveCount(0);
     const [all, lands, homeworld] = [await countOf(page, "all"), await countOf(page, "XF"), await countOf(page, "XW")];
     expect(lands + homeworld).toBe(all);
     await expect(tiles(page)).toHaveCount(all);
     await option(page, "XF").click();
     await expect(tiles(page)).toHaveCount(lands);
-    await expect(menuButton(page, "Place")).toHaveCount(0);
+    await menuButton(page, "Era").click();
+    await expect(list(page).locator(".menu-name")).toHaveText(["All eras", "Retro", "Modern", "Future", "Far future"]);
+    const future = await countOf(page, "XF-NF");
+    await option(page, "XF-NF").click();
+    await expect(tiles(page)).toHaveCount(future);
     await pick(page, "Collection", "XW");
     await expect(tiles(page)).toHaveCount(homeworld);
 

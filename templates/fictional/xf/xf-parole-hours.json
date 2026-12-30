@@ -1,0 +1,205 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-parole-hours",
+  "names": {
+    "en": "Assize of Calder Vale, Parole Plate",
+    "zh": "考尔德谷巡回法庭·假释牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "courts-and-registries",
+    "names": {
+      "en": "Courts and registries",
+      "zh": "法庭与登记处"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "P NNN-NN",
+    "sample": "P 551-12",
+    "hint": {
+      "en": "P + case number + kilometres allowed from home",
+      "zh": "P + 案号 + 准许离家公里数"
+    }
+  },
+  "sources": [],
+  "notes": "A sentence that can be read from a patrol car. The court clerk puts the sheet in a hand press and punches out every hour of the day in which the convict may not drive, so at night the lamp behind the plate shines through the missing hours. The last two digits are the distance in kilometres the car may go from its door. A finished sentence is hung in the kitchen, or thrown in the river.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 130,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 130,
+        "fill": "#00000000"
+      },
+      {
+        "id": "sheet",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          460,
+          130
+        ],
+        "markup": "<path fill-rule=\"evenodd\" fill=\"#F3C9CF\" d=\"M8 0 H452 A8 8 0 0 1 460 8 V122 A8 8 0 0 1 452 130 H8 A8 8 0 0 1 0 122 V8 A8 8 0 0 1 8 0 Z M376 92 h13 v22 h-13 Z M394.1 92 h13 v22 h-13 Z M412.20000000000005 92 h13 v22 h-13 Z M430.3 92 h13 v22 h-13 Z M14 92 h13 v22 h-13 Z M32.1 92 h13 v22 h-13 Z M50.2 92 h13 v22 h-13 Z M68.30000000000001 92 h13 v22 h-13 Z M86.4 92 h13 v22 h-13 Z M104.5 92 h13 v22 h-13 Z\"/><rect x=\"123\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"141.1\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"159.2\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"177.3\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"195.4\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"213.5\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"231.6\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"249.7\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"267.8\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"285.9\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"304\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"322.1\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"340.2\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/><rect x=\"358.3\" y=\"92.4\" width=\"12.2\" height=\"21.2\" fill=\"none\" stroke=\"#6E1F33\" stroke-width=\".9\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 16,
+        "width": 300,
+        "size": 58,
+        "text": "P 551-12",
+        "font": "saira-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#6E1F33",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "court",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 326,
+        "y": 17,
+        "width": 120,
+        "size": 8,
+        "text": "ASSIZE OF CALDER VALE",
+        "font": "saira-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "terms",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 326,
+        "y": 33,
+        "width": 120,
+        "size": 8,
+        "text": "DRIVES BY DAY ONLY",
+        "font": "saira-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "term2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 326,
+        "y": 49,
+        "width": 120,
+        "size": 8,
+        "text": "UNTIL 3 OCTOBER",
+        "font": "saira-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "hour-0",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 82,
+        "width": 21,
+        "size": 5.5,
+        "text": "0",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "hour-6",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 118.60000000000001,
+        "y": 82,
+        "width": 21,
+        "size": 5.5,
+        "text": "6",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "hour-12",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 227.20000000000002,
+        "y": 82,
+        "width": 21,
+        "size": 5.5,
+        "text": "12",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "hour-18",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 335.8,
+        "y": 82,
+        "width": 21,
+        "size": 5.5,
+        "text": "18",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1F33"
+      },
+      {
+        "id": "key",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 119.5,
+        "width": 432,
+        "size": 5,
+        "text": "A MISSING HOUR IS A FORBIDDEN HOUR",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6E1F33",
+        "letterSpacing": 1.6
+      }
+    ]
+  }
+}

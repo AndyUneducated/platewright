@@ -3,7 +3,7 @@
 import { subdivisionNames, templateIndex } from "virtual:template-index";
 import { loadTwice } from "../load";
 import { countryNames, countryWords } from "./countries";
-import { moreSubdivisions } from "./subdivisions";
+import { ERAS, moreSubdivisions } from "./subdivisions";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Design, type LocalText, type Plate, type Template } from "../model/types";
 
 export type Group = "blank" | "asia" | "europe" | "north-america" | "south-america" | "africa" | "oceania" | "fictional";
@@ -90,6 +90,15 @@ export function filterDesigns(designs: Design[], query: string): Design[] {
 const collators = new Map<string, Intl.Collator>();
 export const collatorOf = (language: string) => collators.get(language) ?? collators.set(language, new Intl.Collator(language)).get(language) as Intl.Collator;
 
+/** Orders the subdivisions of one country: national plates first, then eras in their own order, or places by name. */
+export function subdivisionOrder(country: string, language: "en" | "zh"): (a: string, b: string) => number {
+  const { compare } = collatorOf(language);
+  const eras = ERAS[country] ?? [];
+  // National plates have no name here.
+  const nameOf = (code: string) => (code === NATIONAL ? "" : subdivisionName(code)[language]);
+  return (a, b) => eras.indexOf(a) - eras.indexOf(b) || compare(nameOf(a), nameOf(b));
+}
+
 /** What the menus above the template list are set to. Every level is a value or "all". "mine" stands for the collection. */
 export interface Place {
   group: Group | "mine" | "all";
@@ -137,7 +146,8 @@ export function placeMenus(all: TemplateMeta[], found: TemplateMeta[], wanted: P
   const subdivisions = inCountry.some((t) => t.subdivision)
     ? entries(inCountry, (t) => t.subdivision ?? NATIONAL, (code) => (code === NATIONAL ? { en: "", zh: "" } : subdivisionName(code)))
     : [];
-  // Without a name, the national plates come first.
+  const order = subdivisionOrder(country, language);
+  subdivisions.sort((a, b) => order(a.code, b.code));
   const subdivision = country !== "all" && subdivisions.some((s) => s.code === wanted.subdivision) ? wanted.subdivision : "all";
   return { place: { group, country, subdivision }, countries, subdivisions };
 }

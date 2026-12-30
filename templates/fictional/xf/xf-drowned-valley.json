@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-drowned-valley",
+  "names": {
+    "en": "Lune Dam Authority, Valley Resident",
+    "zh": "吕讷大坝局·库区居民"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "doomed-places",
+    "names": {
+      "en": "Doomed places",
+      "zh": "将逝之地"
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN.N M",
+    "sample": "412.6 M",
+    "hint": {
+      "en": "Altitude of the owner's doorstep",
+      "zh": "车主家门槛的海拔"
+    }
+  },
+  "sources": [],
+  "notes": "When the dam at Lune is closed the valley will fill at a hand's breadth a day. The Authority had to give the last residents plates that expire on the right day, and since nobody could name the day it printed the altitude of each doorstep. The lake on the plate is as it stood on the morning of issue.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 190,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 190,
+        "fill": "#E3D2B4"
+      },
+      {
+        "id": "contours",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          420,
+          190
+        ],
+        "markup": "<path d=\"M-75 95 C-75 -34.6 110.3 -52.3 267 0.8 S495 36.1 495 106.8 S295.5 224.6 181.5 195.1 S-75 201 -75 95 Z\" fill=\"#DFCBA8\" stroke=\"#A97B47\" stroke-width=\"1\"/><path d=\"M-37.5 95 C-37.5 -17.5 123.4 -32.9 259.5 13.2 S457.5 43.9 457.5 105.2 S284.3 207.5 185.3 182 S-37.5 187.1 -37.5 95 Z\" fill=\"#E7D8BB\" stroke=\"#A97B47\" stroke-width=\"1\"/><path d=\"M-3 95 C-3 -1.8 135.4 -15 252.6 24.6 S423 51 423 103.8 S273.9 191.8 188.7 169.8 S-3 174.2 -3 95 Z\" fill=\"#EDE1C8\" stroke=\"#A97B47\" stroke-width=\"2.2\"/><path d=\"M30 95 C30 13.2 147 2 246 35.5 S390 57.8 390 102.4 S264 176.8 192 158.2 S30 162 30 95 Z\" fill=\"#F2E9D6\" stroke=\"#A97B47\" stroke-width=\"1\"/><path d=\"M60 95 C60 26.8 157.5 17.5 240 45.4 S360 64 360 101.2 S255 163.2 195 147.7 S60 150.8 60 95 Z\" fill=\"#F6F0E2\" stroke=\"#A97B47\" stroke-width=\"1\"/><path d=\"M90 95 C90 40.4 168 33 234 55.3 S330 70.2 330 100 S246 149.6 198 137.2 S90 139.6 90 95 Z\" fill=\"#FAF6EC\" stroke=\"#A97B47\" stroke-width=\"1\"/><path d=\"M34 190 C40 150 26 130 60 122 C92 116 98 150 84 190 Z\" fill=\"#6FA9C9\" stroke=\"#2F6F96\" stroke-width=\"1.6\"/><path d=\"M46 152 h22 M52 168 h22\" stroke=\"#B9DCEB\" stroke-width=\"2\"/><rect x=\"342\" y=\"38\" width=\"12\" height=\"9\" fill=\"#7A2B1D\"/><path d=\"M340 38 l8 -8 l8 8 Z\" fill=\"#7A2B1D\"/><path d=\"M348 50 L330 64\" stroke=\"#7A2B1D\" stroke-width=\"1.4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 88,
+        "y": 66,
+        "width": 250,
+        "size": 52,
+        "text": "412.6 M",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4F2F14",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "lune",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 40,
+        "width": 200,
+        "size": 8,
+        "text": "LUNE DAM AUTHORITY",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4F2F14",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "until",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 134,
+        "width": 200,
+        "size": 8,
+        "text": "VALID UNTIL THE WATER ARRIVES",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F6F96",
+        "letterSpacing": 0.6
+      }
+    ]
+  }
+}

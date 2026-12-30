@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-fog-call",
+  "names": {
+    "en": "Pilots of the Murk Coast, Causeway Bus",
+    "zh": "雾岸引航会·堤道巴士"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "sea",
+  "setting": {
+    "id": "tides-and-ferries",
+    "names": {
+      "en": "Tides and ferries",
+      "zh": "潮汐与渡口"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLL",
+    "sample": "—•——",
+    "letters": "—•",
+    "hint": {
+      "en": "Horn call: — is long, • is short",
+      "zh": "鸣号方式：— 长鸣，• 短鸣"
+    }
+  },
+  "sources": [],
+  "notes": "On the Murk Coast fog lies on the causeway three hundred days a year, and by the time a plate can be read it is too late. The pilots therefore give every vehicle a horn call and the plate only writes it down, in strips of black rubber as thick as a thumb. The call is sounded once a minute; anyone who hears his own should stop at once.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": "#C9CFCC"
+      },
+      {
+        "id": "fog",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          480,
+          120
+        ],
+        "markup": "<path d=\"M0 0 H480 V26 Q400 40 320 28 T160 32 T0 24 Z\" fill=\"#D9DEDB\"/><path d=\"M0 120 V92 Q90 80 170 94 T330 92 T480 88 V120 Z\" fill=\"#B7BFBC\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 34,
+        "width": 432,
+        "size": 44,
+        "text": "—•——",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A1C1B",
+        "letterSpacing": 46,
+        "scaleX": 1.7,
+        "stroke": "#1A1C1B",
+        "strokeWidth": 24
+      },
+      {
+        "id": "sound",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 102,
+        "width": 432,
+        "size": 7,
+        "text": "SOUND THIS ONCE A MINUTE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1A1C1B",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

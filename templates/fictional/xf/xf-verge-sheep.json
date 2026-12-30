@@ -1,0 +1,203 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-verge-sheep",
+  "names": {
+    "en": "Trunk Roads Department, Verge Sheep",
+    "zh": "干线公路局·路肩绵羊"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "minds",
+  "setting": {
+    "id": "living-registrants",
+    "names": {
+      "en": "Living registrants",
+      "zh": "有生之籍"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNNN NNNN NNNN",
+    "sample": "4471 3902 0018",
+    "hint": {
+      "en": "Number of the sheep; dam and sire are below",
+      "zh": "羊的编号，下注母羊与公羊"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4471",
+        "label": {
+          "en": "Sheep",
+          "zh": "本羊"
+        }
+      },
+      {
+        "layer": "dam",
+        "pattern": "NNNN",
+        "sample": "3902",
+        "label": {
+          "en": "Dam",
+          "zh": "母"
+        }
+      },
+      {
+        "layer": "sire",
+        "pattern": "NNNN",
+        "sample": "0018",
+        "label": {
+          "en": "Sire",
+          "zh": "父"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "The Trunk Roads Department found that sheep mow a verge for a fifth of what a tractor costs, and entered eleven thousand of them on its books as plant and machinery. Plant that moves on a highway needs a plate. The tag gives the dam and the sire because the department's form had two boxes for engine and chassis.",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 290,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 290,
+        "fill": "#00000000"
+      },
+      {
+        "id": "tag",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 290,
+        "viewBox": [
+          0,
+          0,
+          230,
+          290
+        ],
+        "markup": "<path d=\"M92 6 H138 Q146 6 146 16 V70 Q146 88 164 90 H200 Q222 92 222 114 V262 Q222 284 200 284 H30 Q8 284 8 262 V114 Q8 92 30 90 H66 Q84 88 84 70 V16 Q84 6 92 6 Z\" fill=\"#F4D90F\"/><path d=\"M92 6 H138 Q146 6 146 16 V70 Q146 88 164 90 H200 Q222 92 222 114 V262 Q222 284 200 284 H30 Q8 284 8 262 V114 Q8 92 30 90 H66 Q84 88 84 70 V16 Q84 6 92 6 Z\" fill=\"none\" stroke=\"#C9AE00\" stroke-width=\"3\"/><circle cx=\"115\" cy=\"40\" r=\"22\" fill=\"#E3C600\"/><circle cx=\"115\" cy=\"40\" r=\"22\" fill=\"none\" stroke=\"#B99F00\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"40\" r=\"8\" fill=\"#5A4E05\"/><path d=\"M96 84 h38 M100 78 h30\" stroke=\"#C9AE00\" stroke-width=\"2.4\"/><path d=\"M20 210 H210\" stroke=\"#1D1B0C\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "dept",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 110,
+        "width": 186,
+        "size": 9,
+        "text": "TRUNK ROADS DEPT · PLANT",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D1B0C",
+        "letterSpacing": 0.6,
+        "stroke": "#1D1B0C",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 134,
+        "width": 194,
+        "size": 62,
+        "text": "4471",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D1B0C",
+        "letterSpacing": 2,
+        "stroke": "#1D1B0C",
+        "strokeWidth": 4
+      },
+      {
+        "id": "daml",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 222,
+        "width": 88,
+        "size": 9,
+        "text": "DAM",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D1B0C",
+        "letterSpacing": 1,
+        "stroke": "#1D1B0C",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "sirel",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 222,
+        "width": 88,
+        "size": 9,
+        "text": "SIRE",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D1B0C",
+        "letterSpacing": 1,
+        "stroke": "#1D1B0C",
+        "strokeWidth": 0.4
+      },
+      {
+        "id": "dam",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 240,
+        "width": 88,
+        "size": 24,
+        "text": "3902",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D1B0C",
+        "stroke": "#1D1B0C",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "sire",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 240,
+        "width": 88,
+        "size": 24,
+        "text": "0018",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D1B0C",
+        "stroke": "#1D1B0C",
+        "strokeWidth": 1.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-bus-route-wake",
+  "names": {
+    "en": "Friends of the Late 14",
+    "zh": "已故14路之友"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "rites",
+  "setting": {
+    "id": "funerary",
+    "names": {
+      "en": "Funerary",
+      "zh": "丧葬"
+    }
+  },
+  "category": "historic",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN \\L\\I\\N\\D\\E\\N \\H\\I\\L\\L",
+    "sample": "14 LINDEN HILL",
+    "hint": {
+      "en": "Route and destination",
+      "zh": "线路与终点"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "14"
+      },
+      {
+        "layer": "to",
+        "pattern": "",
+        "sample": "LINDEN HILL",
+        "label": {
+          "en": "Destination",
+          "zh": "目的地"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2281. Linden Hill was taken down for its sand and the number 14 with it. On the anniversary the regular passengers hire any vehicle that will have them, hang the old roller blind in front and drive the whole route, stopping where the stops were. A few people wait there every year. Nobody has asked how they knew the time.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 210,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 210,
+        "fill": "#00000000"
+      },
+      {
+        "id": "blind",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 210,
+        "viewBox": [
+          0,
+          0,
+          330,
+          210
+        ],
+        "markup": "<rect x=\"14\" y=\"14\" width=\"302\" height=\"182\" fill=\"#16382F\"/><path d=\"M14 54H316M14 148H316\" stroke=\"#0D241E\" stroke-width=\"2\"/><path d=\"M14 54H316V148H14Z\" fill=\"#1B463A\"/><path d=\"M40 14v182M196 14v182\" stroke=\"#245648\" stroke-width=\"1\"/><rect x=\"2\" y=\"4\" width=\"326\" height=\"16\" rx=\"8\" fill=\"#7F878E\"/><rect x=\"2\" y=\"190\" width=\"326\" height=\"16\" rx=\"8\" fill=\"#7F878E\"/><path d=\"M8 8H322M8 194H322\" stroke=\"#E6E9EB\" stroke-width=\"2.4\"/><path d=\"M296 54l20 0v26z\" fill=\"#245648\"/>"
+      },
+      {
+        "id": "up",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 29,
+        "width": 210,
+        "size": 15,
+        "text": "THE OLD BATHS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#7FA396"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 70,
+        "width": 82,
+        "size": 62,
+        "text": "14",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFD75E",
+        "stroke": "#FFD75E",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "to",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 84,
+        "width": 186,
+        "size": 32,
+        "text": "LINDEN HILL",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFD75E",
+        "stroke": "#FFD75E",
+        "strokeWidth": 1
+      },
+      {
+        "id": "dn",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 161,
+        "width": 210,
+        "size": 15,
+        "text": "SORRY NOT IN SERVICE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#7FA396"
+      }
+    ]
+  }
+}

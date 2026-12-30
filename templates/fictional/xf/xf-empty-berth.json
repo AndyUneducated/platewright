@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-empty-berth",
+  "names": {
+    "en": "Berth Kept for Marrow Jane",
+    "zh": "为“玛罗·简”号留的泊位"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "sea",
+  "setting": {
+    "id": "drowned-coasts",
+    "names": {
+      "en": "Drowned coasts",
+      "zh": "沉没海岸"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\Marrow \\Jane NNNN",
+    "sample": "Marrow Jane 4118",
+    "hint": {
+      "en": "Boat, then the tides counted since it left",
+      "zh": "船名，后接离港以来的潮次"
+    },
+    "segments": [
+      {
+        "layer": "boat",
+        "pattern": "",
+        "sample": "Marrow Jane",
+        "label": {
+          "en": "Boat",
+          "zh": "船名"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4118"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2411. On the drowned coast a boat keeps its registration for as long as somebody keeps its berth. The family hangs a roofing slate over the empty mooring and chalks the tides on it, twice a day; rain takes the strokes, so the running total is written again underneath. The harbour has never struck one off. The tally marks and the tide count drawn on the slate follow the sample registration only; an edited number changes the text, not the marks.",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 260,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 260,
+        "fill": "#00000000"
+      },
+      {
+        "id": "slate",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 260,
+        "viewBox": [
+          0,
+          0,
+          230,
+          260
+        ],
+        "markup": "<path d=\"M14 12 L60 8 L120 11 L176 7 L219 13 L223 80 L218 150 L224 214 L217 252 L150 249 L96 254 L42 250 L9 253 L12 180 L7 110 L11 50Z\" fill=\"#3E4A55\"/><path d=\"M12 60 L90 57 L221 63 M10 120 L70 124 L222 119 M9 190 L140 186 L222 192\" fill=\"none\" stroke=\"#4C5965\" stroke-width=\"3\"/><path d=\"M9 253 L42 250 L30 236 L10 232Z\" fill=\"#2D3740\"/><path d=\"M14 12 L60 8 L120 11 L176 7 L219 13 L223 80 L218 150 L224 214 L217 252 L150 249 L96 254 L42 250 L9 253 L12 180 L7 110 L11 50Z\" fill=\"none\" stroke=\"#28313A\" stroke-width=\"2.5\"/><circle cx=\"115\" cy=\"27\" r=\"7\" fill=\"#1C2227\"/><path d=\"M115 27 C108 14 112 2 117 0\" fill=\"none\" stroke=\"#C9A875\" stroke-width=\"4\"/><g fill=\"none\" stroke=\"#E9E7DC\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M28 98l1 15M34 99l-1 15M40 97l1 16M46 99l0 14M24 111L51 100\"/><path d=\"M60 98l1 15M66 99l-1 15M72 97l1 16M78 99l0 14M56 111L83 100\"/><path d=\"M92 98l1 15M98 99l-1 15M104 97l1 16M110 99l0 14M88 111L115 100\"/><path d=\"M124 98l1 15M130 99l-1 15M136 97l1 16M142 99l0 14M120 111L147 100\"/><path d=\"M156 98l1 15M162 99l-1 15M168 97l1 16M174 99l0 14M152 111L179 100\"/><path d=\"M188 98l1 15M194 99l-1 15M200 97l1 16M206 99l0 14M184 111L211 100\"/><path d=\"M28 126l1 15M34 127l-1 15M40 125l1 16M46 127l0 14M24 139L51 128\"/><path d=\"M60 126l1 15M66 127l-1 15M72 125l1 16M78 127l0 14M56 139L83 128\"/><path d=\"M92 126l1 15M98 127l-1 15M104 125l1 16M110 127l0 14M88 139L115 128\"/><path d=\"M124 126l1 15M130 127l-1 15M136 125l1 16M142 127l0 14M120 139L147 128\"/><path d=\"M156 126l1 15M162 127l-1 15M168 125l1 16M174 127l0 14M152 139L179 128\"/><path d=\"M188 126l1 15M194 127l-1 15M200 125l1 16M206 127l0 14M184 139L211 128\"/><path d=\"M28 154l1 15M34 155l-1 14M40 153l1 16\"/></g><path d=\"M66 160 C100 154 150 170 200 158\" stroke=\"#56636F\" stroke-width=\"14\" fill=\"none\"/>"
+      },
+      {
+        "id": "boat",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 48,
+        "width": 182,
+        "size": 24,
+        "text": "Marrow Jane",
+        "font": "kaushan-script",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F2EFE4"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 186,
+        "width": 120,
+        "size": 34,
+        "text": "4118",
+        "font": "kaushan-script",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F2EFE4"
+      },
+      {
+        "id": "tides",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 203,
+        "width": 54,
+        "size": 14,
+        "text": "tides",
+        "font": "kaushan-script",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#C9D3D6"
+      },
+      {
+        "id": "light",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 232,
+        "width": 150,
+        "size": 9,
+        "text": "the lamp is lit",
+        "font": "kaushan-script",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#C9D3D6"
+      }
+    ]
+  }
+}

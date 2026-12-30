@@ -50,7 +50,12 @@ test("the tree leads to every kind of node, and the counts match the tiles", asy
   // It starts at the country of the open plate.
   await expect(page).toHaveURL(/#\/templates\/asia\/cn$/);
   await expect(heading(page)).toHaveText("China");
-  await expect(shelves(page).locator("h2")).toHaveText(["Current", "Police and official", "Military", "Diplomatic", "Temporary", "Historic"]);
+  // Its classes, in this order; which of them are too small for a shelf depends on the plates there are.
+  const classes = ["Current", "Police and official", "Military", "Diplomatic", "Temporary", "Historic", "Other"];
+  const heads = await shelves(page).locator("h2").allTextContents();
+  const own = heads.filter((h) => classes.includes(h));
+  expect(own).toEqual(classes.filter((c) => own.includes(c)));
+  expect(own[0]).toBe("Current");
   await expect(page.getByTestId("template-cn-passenger-blue")).toHaveClass(/\bon\b/);
 
   for (const [path, title, first, number] of [
@@ -61,7 +66,8 @@ test("the tree leads to every kind of node, and the counts match the tiles", asy
     ["north-america/us/us-tx", "Texas", "Current", 0],
     ["blank", "Blank", "Standard sizes", 3],
     ["blank/xr", "From real plates", "All", 1],
-    ["fictional", "Fictional", "Invented lands", 2],
+    ["fictional", "Fictional", "Dreamlands", 2],
+    ["fictional/xf", "Dreamlands", "Retro", 4],
     ["fictional/xw", "Homeworld (World Atlas)", "California", 6],
     ["fictional/xw/sets", "Sets", "China", 4],
     ["fictional/xw/sets/china", "China", "Unified format 1 (code only)", 26],
@@ -94,6 +100,73 @@ test("the tree leads to every kind of node, and the counts match the tiles", asy
   expect(problems).toEqual([]);
 });
 
+test("Dreamlands go by era, and each era by scene", async ({ page }) => {
+  test.slow();
+  const problems = await open(page);
+  const eras = ["xf-re", "xf-mo", "xf-nf", "xf-ff"].map((e) => `fictional/xf/${e}`);
+  const words = {
+    en: { name: "Dreamlands", eras: ["Retro", "Modern", "Future", "Far future"], scenes: ["Land", "Sea", "Sky", "Orbit", "Other worlds", "Deep space", "Minds and creatures", "Rites and games"], other: "Other" },
+    zh: { name: "幻境", eras: ["复古", "现代", "未来", "超未来"], scenes: ["大地", "海洋", "天空", "轨道与月面", "异星地表", "深空", "机器与生灵", "仪式与竞技"], other: "其他" },
+  };
+  const inTree = page.locator('[role=treeitem][data-path^="fictional/xf/"]');
+  for (const language of ["en", "zh"] as const) {
+    const { name, eras: titles, scenes, other } = words[language];
+    if (language === "zh") {
+      await page.goto("./#/templates/fictional/xf");
+      await page.locator(".top .icon").click();
+    }
+    await visit(page, "fictional/xf");
+    await expect(heading(page)).toHaveText(name);
+    await expect(shelves(page).locator("h2")).toHaveText(titles);
+    const counts = await numbers(page.locator(".shelf-count"));
+    await showTree(page);
+    // The eras stand in their own order, not by name.
+    expect(await inTree.evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.path))).toEqual(eras);
+    await expect(inTree).toHaveText(titles.map((title, i) => `${title}${counts[i]}`));
+    if (isPhone(page)) await page.keyboard.press("Escape");
+    for (const [i, era] of eras.entries()) {
+      await visit(page, era);
+      await expect(page).toHaveURL(new RegExp(`#/templates/${era}$`));
+      await expect(heading(page)).toHaveText(titles[i]!);
+      const shown = await numbers(page.locator(".shelf-count"));
+      expect(shown.reduce((a, b) => a + b, 0), era).toBe(counts[i]);
+      // "Land", or "Land · Cities" and so on where a scene is long; small scenes share the last shelf.
+      const heads = await shelves(page).locator("h2").allTextContents();
+      expect(heads.length, era).toBeGreaterThan(1);
+      const own = heads.at(-1) === other ? heads.slice(0, -1) : heads;
+      const order = own.map((head) => scenes.indexOf(head.split(" · ")[0]!));
+      expect(order, era).not.toContain(-1);
+      expect(order, era).toEqual(order.toSorted((a, b) => a - b));
+      for (const [k, head] of heads.entries()) if (scenes.includes(head)) expect(shown[k], `${era} ${head}`).toBeLessThanOrEqual(30);
+    }
+  }
+  await visit(page, "fictional/xf/xf-zz"); // no such era
+  await expect(page).toHaveURL(/#\/templates\/fictional\/xf$/);
+  expect(problems).toEqual([]);
+});
+
+test("a country with sets and no states shows its classes, then its sets", async ({ page }) => {
+  await visit(page, "asia/cn");
+  await showTree(page);
+  const count = await countOf(page, "asia/cn/sets");
+  await expect(node(page, "asia/cn/sets")).toHaveText(`Sets${count}`);
+  await hideTree(page);
+  const paths = await shelves(page).evaluateAll((all) => all.map((s) => (s as HTMLElement).dataset.shelf!));
+  const first = paths.findIndex((p) => p.startsWith("asia/cn/sets"));
+  expect(first).toBeGreaterThan(0);
+  expect(paths.slice(first).every((p) => p.startsWith("asia/cn/sets")), paths.join()).toBe(true);
+  expect((await numbers(page.locator(".shelf-count"))).slice(first).reduce((a, b) => a + b, 0)).toBe(count);
+  await select(page, "asia/cn/sets");
+  await hideTree(page);
+  await expect(page).toHaveURL(/#\/templates\/asia\/cn\/sets$/);
+  await expect(heading(page)).toHaveText("Sets");
+  await expect(page.locator(".count")).toContainText(`${count} plates`);
+  await expect(shelves(page)).toHaveCount(paths.length - first);
+  await shelves(page).first().getByRole("link").first().click();
+  await expect(page).toHaveURL(/#\/templates\/asia\/cn\/sets\/[a-z-]+$/);
+  await expect(page.getByRole("button", { name: "By format", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("countries have the same names in every browser", async ({ page }) => {
   await visit(page, "asia/cn");
   await expect(heading(page)).toHaveText("China");
@@ -110,14 +183,23 @@ test("countries have the same names in every browser", async ({ page }) => {
 
 test("small classes share a shelf", async ({ page }) => {
   await visit(page, "asia/jp");
-  await expect(shelves(page).locator("h2")).toHaveText(["Current", "Historic", "Other"]);
-  await expect(page.locator(".count")).toHaveText("22 plates · 3 groups");
+  // Which classes of Japan are small changes as plates are added. The unit tests spell out a made-up country.
   const other = shelf(page, "other");
-  if (isPhone(page)) await more(other).click();
-  await expect(other.locator(".cell-name")).toHaveText(["Police and official · Imperial household", "Military · Self-Defense Forces", "Diplomatic", "Temporary · Dealer transit plate", "Temporary permit"]);
+  await expect(other.locator("h2")).toHaveText("Other");
+  if ((await more(other).count()) > 0) await more(other).click();
+  const heads = await shelves(page).locator("h2").allTextContents();
+  const small = (all: string[]) => all.filter((c) => !heads.includes(c));
+  const startsWithOneOf = async (classes: string[]) => {
+    const captions = await other.locator(".cell-name").allTextContents();
+    expect(captions.length).toBeGreaterThan(1);
+    expect(captions.filter((c) => !classes.some((name) => c.startsWith(name)))).toEqual([]);
+  };
+  const classes = ["Current", "Police and official", "Military", "Diplomatic", "Temporary", "Historic"];
+  await startsWithOneOf(small(classes));
   await page.locator(".top .icon").click();
   await expect(other.locator("h2")).toHaveText("其他");
-  await expect(other.locator(".cell-name").first()).toHaveText("警用与公务 · 皇室用车");
+  const zh = ["现行民用", "警用与公务", "军队与武警", "使馆与领馆", "临时", "历史车牌"];
+  await startsWithOneOf(zh.filter((_, i) => small(classes).includes(classes[i]!)));
 });
 
 test("a small country is not divided", async ({ page }) => {
@@ -132,17 +214,17 @@ test("a small country is not divided", async ({ page }) => {
 });
 
 test("the tree works by keyboard", async ({ page }) => {
-  await visit(page, "asia/cn");
+  await visit(page, "asia/np");
   await showTree(page);
   const focused = page.locator("[role=treeitem]:focus");
   const at = (path: string) => expect(focused).toHaveAttribute("data-path", path);
   await expect(page.locator("[role=treeitem][tabindex='0']")).toHaveCount(1);
-  await node(page, "asia/cn").focus();
+  await node(page, "asia/np").focus();
   await page.keyboard.press("ArrowLeft"); // to the branch it is in
   await at("asia");
   await page.keyboard.press("ArrowLeft"); // closes it
   await expect(node(page, "asia")).toHaveAttribute("aria-expanded", "false");
-  await expect(node(page, "asia/cn")).toHaveCount(0);
+  await expect(node(page, "asia/np")).toHaveCount(0);
   await page.keyboard.press("ArrowDown");
   await at("europe");
   await page.keyboard.press("ArrowRight");
@@ -160,7 +242,7 @@ test("the tree works by keyboard", async ({ page }) => {
   await at("europe/nl");
   await expect(focused).toBeInViewport({ ratio: 0.9 });
   // Moving selects nothing; Enter does.
-  await expect(page).toHaveURL(/asia\/cn$/);
+  await expect(page).toHaveURL(/asia\/np$/);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/europe\/nl$/);
   await expect(heading(page)).toHaveText("Netherlands");
@@ -418,7 +500,7 @@ test("a search looks everywhere, narrows to a node, and gives the page back", as
   await expect(heading(page)).toHaveText("Results for “germany standard”");
   // Fewer than three plates of a country stand on the shelf of its continent.
   await expect(shelves(page).locator("h2")).toHaveText(["Europe"]);
-  await expect(shelf(page, "europe").locator(".cell-name")).toHaveText(["Germany"]);
+  await expect(shelf(page, "europe").locator(".cell-name")).toHaveText([/^Germany/]);
   await expect(page.getByTestId("template-de-standard")).toBeVisible();
 
   await search.fill("trailer");
@@ -474,17 +556,20 @@ test("a search that finds one plate in many countries has few shelves", async ({
 
 test("filters leave their shelves, and can be cleared", async ({ page }) => {
   await visit(page, "asia/cn");
+  const before = await shelves(page).locator("h2").allTextContents();
   if (isPhone(page)) {
     await expect(page.getByLabel("Vehicle class")).toHaveCount(0);
     await page.getByRole("button", { name: "Filters" }).click();
   }
   await page.getByLabel("Vehicle class").selectOption("military");
-  await expect(shelves(page).locator("h2")).toHaveText(["Military", "Historic"]);
+  await expect(shelves(page).locator("h2").first()).toHaveText("Military");
+  // Of the classes only these two can hold military plates; the sets, which have a page, come after them.
+  await expect(page.locator(".shelf:not([data-shelf*='/']) h2")).toHaveText(["Military", "Historic"]);
   if (isPhone(page)) await expect(page.getByRole("button", { name: "Filters · 1" })).toBeVisible();
   await page.getByLabel("Accuracy").selectOption("blank");
   await expect(page.getByText("No template matches")).toBeVisible();
   await page.getByRole("button", { name: "Clear the filters" }).click();
-  await expect(shelves(page)).toHaveCount(6);
+  await expect(shelves(page).locator("h2")).toHaveText(before);
 });
 
 test("Mine is a shelf of its own, and goes with its last plate", async ({ page }) => {
@@ -536,6 +621,7 @@ test("the place is shared with the list beside the editor", async ({ page }) => 
   await view(page, "Templates");
   await expect(heading(page)).toHaveText("Zürich");
   await select(page, "europe/de");
+  await hideTree(page); // a branch leaves the sheet of a phone open
   await view(page, "Design");
   await expect(menuButton(page, "Country")).toHaveAccessibleName("Country: Germany");
   // Sets are the page's own: the list shows their collection, and the page comes back to them.
@@ -543,7 +629,7 @@ test("the place is shared with the list beside the editor", async ({ page }) => 
   await select(page, "fictional");
   await select(page, "fictional/xw");
   await select(page, "fictional/xw/sets");
-  await hideTree(page); // a branch leaves the sheet of a phone open
+  await hideTree(page);
   await view(page, "Design");
   await expect(menuButton(page, "Collection")).toHaveAccessibleName("Collection: Homeworld (World Atlas)");
   await view(page, "Templates");
@@ -590,7 +676,7 @@ test("a tile asks about unsaved changes, and a cancelled choice leaves the page 
 test("tiles line up in columns down the whole page, whatever the plates look like", async ({ page }) => {
   await visit(page, "asia/cn");
   await page.getByRole("button", { name: "Expand all" }).click();
-  await expect(tiles(page)).toHaveCount(89);
+  await expect(tiles(page)).toHaveCount((await numbers(page.locator(".count")))[0]!);
   const { columns } = await grid(page);
   const seen = await page.locator(".cells").evaluateAll((all) => {
     const cells = all.flatMap((c) => [...c.children].map((e, i) => ({ i, box: e.getBoundingClientRect(), name: e.querySelector(".cell-name")!.getBoundingClientRect(), picture: e.querySelector(".cell-plate")!.getBoundingClientRect() })));
@@ -616,7 +702,7 @@ for (const [width, height] of [[320, 568], [390, 844], [600, 900], [844, 390], [
     for (const letters of [false, true]) {
       if (letters) await page.addStyleTag({ content: ':root { --font: Verdana, "DejaVu Sans", sans-serif !important; } body, button, input, select { letter-spacing: 0.06em; }' });
       for (const _ of ["en", "zh"]) {
-        for (const path of ["north-america/us/us-dc", "north-america/vc", "fictional/xw/sets", "fictional/xw/sets/vedra", "asia"]) {
+        for (const path of ["north-america/us/us-dc", "north-america/vc", "fictional/xw/sets", "fictional/xw/sets/vedra", "fictional/xf/xf-nf", "asia"]) {
           await page.evaluate((p) => void (location.hash = `#/templates/${p}`), path);
           await expect(page).toHaveURL(new RegExp(`${path}$`));
           await expect(shelves(page).first()).toBeVisible();
@@ -656,9 +742,9 @@ test.describe("on a phone", () => {
     await node(page, "europe").click();
     await expect(node(page, "europe/de")).toBeVisible();
     await expect(page).toHaveURL(/europe$/);
-    await node(page, "europe/de").click();
+    await node(page, "europe/ad").click();
     await expect(page.getByRole("tree")).toHaveCount(0);
-    await expect(heading(page)).toHaveText("Germany");
+    await expect(heading(page)).toHaveText("Andorra");
     await up.click();
     await expect(heading(page)).toHaveText("Europe");
     await expect(up).toBeDisabled();

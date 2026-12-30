@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-river-in-person",
+  "names": {
+    "en": "The River Ansel, in Person",
+    "zh": "安塞尔河本尊"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "minds",
+  "setting": {
+    "id": "living-registrants",
+    "names": {
+      "en": "Living registrants",
+      "zh": "有生之籍"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN.N",
+    "sample": "038.4",
+    "hint": {
+      "en": "Flow in cubic metres a second on the day of issue",
+      "zh": "发牌当日流量（立方米/秒）"
+    }
+  },
+  "sources": [],
+  "notes": "Since a judgment of the high court the Ansel has been a person, able to sue, to own and to be late. It owns one vehicle, a patrol car driven by its guardian, and signs for it as a river would: the plate is enamel cut to its course from the spring to the weir. The number is how much of the river there was that day.",
+  "design": {
+    "plate": {
+      "width": 530,
+      "height": 200,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 530,
+        "height": 200,
+        "fill": "#00000000"
+      },
+      {
+        "id": "course",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 530,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          530,
+          200
+        ],
+        "markup": "<path d=\"M96 156 C120 176 150 172 170 192 M462 104 C486 92 494 70 522 62 M40 80 C24 70 16 74 0 88\" stroke=\"#1D63B5\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-10 34 C50 26 70 60 40 90 C10 120 20 168 76 158 C120 150 104 112 150 112 H372 C420 112 414 62 380 50 C350 38 372 8 420 22 C474 40 440 96 474 128 C500 150 520 146 540 150\" fill=\"none\" stroke=\"#F3F7FA\" stroke-width=\"42\" stroke-linejoin=\"round\"/><path d=\"M-10 34 C50 26 70 60 40 90 C10 120 20 168 76 158 C120 150 104 112 150 112 H372 C420 112 414 62 380 50 C350 38 372 8 420 22 C474 40 440 96 474 128 C500 150 520 146 540 150\" fill=\"none\" stroke=\"#1D63B5\" stroke-width=\"34\"/><rect x=\"142\" y=\"76\" width=\"236\" height=\"74\" rx=\"30\" fill=\"#F3F7FA\"/><rect x=\"146\" y=\"80\" width=\"228\" height=\"66\" rx=\"27\" fill=\"#1D63B5\"/><path d=\"M34 48 q12 14 0 30 M54 142 q18 4 28 -8 M410 34 q22 8 22 34\" stroke=\"#7FB2E8\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 158,
+        "y": 97,
+        "width": 204,
+        "size": 36,
+        "text": "038.4",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "name",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 180,
+        "y": 54,
+        "width": 160,
+        "size": 11,
+        "text": "I am the Ansel",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12407A"
+      },
+      {
+        "id": "car",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 178,
+        "y": 160,
+        "width": 166,
+        "size": 9,
+        "text": "and this is my car",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12407A"
+      }
+    ]
+  }
+}

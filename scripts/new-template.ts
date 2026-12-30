@@ -7,7 +7,7 @@
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Template } from "../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, SCENE_COUNTRIES, type Template } from "../src/model/types";
 import { countryNames } from "../src/templates/countries";
 import { readTemplates, ROOT, TEMPLATES_DIR } from "./lib/node";
 import { folderFor, readPlan, subdivisionsOf } from "./lib/plan";
@@ -77,4 +77,5 @@ mkdirSync(path.dirname(file), { recursive: true });
 writeFileSync(file, `${JSON.stringify(template, null, 2)}\n`);
 console.log(`Created ${path.relative(ROOT, file)}`);
 console.log(`Next: edit it, then run  npm run render -- ${id}  and  npm run validate`);
+if (SCENE_COUNTRIES.includes(country)) console.log(`It fails validation until it has a "subdivision" (its era), a "scene" and a "setting", see docs/TEMPLATE_FORMAT.md.`);
 if (fidelity === "likeness") console.log(`It fails validation until "sources" lists the pages you consulted.`);

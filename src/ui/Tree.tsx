@@ -3,14 +3,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useT } from "../i18n";
 import { useUi } from "../state/ui";
-import { trail, type CatalogueNode, type Label } from "../templates/catalogue";
+import { labelText, trail, type CatalogueNode, type Label } from "../templates/catalogue";
 import { fold } from "../templates/library";
 import { Chevron } from "./Menu";
 import { Flag, useFlags } from "./TemplateList";
 
 export function useLabel(): (label: Label) => string {
   const { t } = useT();
-  return (label) => ("key" in label ? t(label.key) : label.text);
+  return (label) => labelText(label, t);
 }
 
 /** The rows that can be seen: a branch that is closed hides what is below it. */

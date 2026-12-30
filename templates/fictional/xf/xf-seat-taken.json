@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-seat-taken",
+  "names": {
+    "en": "School Bus Office, Unseen Passenger",
+    "zh": "校车处隐形乘客"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "children",
+    "names": {
+      "en": "Children",
+      "zh": "孩童"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\Mr \\Pell \\v\\o\\u\\c\\h\\e\\d \\f\\o\\r \\b\\y N \\y\\r\\s",
+    "sample": "Mr Pell vouched for by 5 yrs",
+    "hint": {
+      "en": "Name of the friend, and the age of the child who vouches",
+      "zh": "朋友的名字，以及担保孩子的年龄"
+    },
+    "segments": [
+      {
+        "layer": "friend",
+        "pattern": "",
+        "sample": "Mr Pell",
+        "label": {
+          "en": "Friend",
+          "zh": "朋友"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\v\\o\\u\\c\\h\\e\\d \\f\\o\\r \\b\\y N \\y\\r\\s",
+        "sample": "vouched for by 5 yrs"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2239. The lane for shared cars asks for two people, and a father argued before the bus office that there were two. The office interviewed the child for an hour and ruled that a friend is a passenger as long as somebody will hold the door open. The plate hangs over the empty seat. It is withdrawn without a letter, usually around the age of eight.",
+  "design": {
+    "plate": {
+      "width": 270,
+      "height": 170,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 170,
+        "fill": "#BFE3C0"
+      },
+      {
+        "id": "seat",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 170,
+        "viewBox": [
+          0,
+          0,
+          270,
+          170
+        ],
+        "markup": "<path d=\"M34 150V70a14 14 0 0 1 14 -14h8a14 14 0 0 1 14 14v46h38a12 12 0 0 1 12 12v22Z\" fill=\"#2E6B4F\"/><path d=\"M44 146V72q0 -8 8 -8\" stroke=\"#59987A\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#EAF6E8\" stroke=\"#1C3F30\" stroke-width=\"2.4\" stroke-dasharray=\"1.5 5\" stroke-linecap=\"round\"><path d=\"M72 114 V72 q0 -14 14 -14 t14 14 v26 h18 q10 0 10 10 v36 h-14 V118 H78Z\"/><circle cx=\"87\" cy=\"38\" r=\"17\"/><path d=\"M72 28h30l-4 -18h-22Z\"/></g>"
+      },
+      {
+        "id": "s",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 24,
+        "width": 116,
+        "size": 17,
+        "text": "SEAT TAKEN",
+        "font": "gothic-a1",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1C3F30"
+      },
+      {
+        "id": "friend",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 60,
+        "width": 116,
+        "size": 28,
+        "text": "Mr Pell",
+        "font": "yellowtail",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1C3F30"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 112,
+        "width": 116,
+        "size": 9,
+        "text": "vouched for by 5 yrs",
+        "font": "gothic-a1",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1C3F30"
+      },
+      {
+        "id": "m",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 140,
+        "y": 132,
+        "width": 116,
+        "size": 7,
+        "text": "please do not sit on him",
+        "font": "gothic-a1",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2E6B4F"
+      }
+    ]
+  }
+}

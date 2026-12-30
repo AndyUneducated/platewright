@@ -1,0 +1,175 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-ship-in-ship",
+  "names": {
+    "en": "Ship in a Ship in a Ship",
+    "zh": "船中船中船"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "deep",
+  "setting": {
+    "id": "long-voyages",
+    "names": {
+      "en": "Voyages without return",
+      "zh": "不归的远航"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N·N·N·N·NN",
+    "sample": "1·4·2·7·36",
+    "hint": {
+      "en": "Hull by hull, from the outermost in",
+      "zh": "由外而内逐层船体编号"
+    }
+  },
+  "sources": [],
+  "notes": "Year 10,340. A long ship carries smaller ships, which have passengers of their own, who own boats. Each hull that takes another aboard paints one more ring round its plate and puts its own number in it. To find the way out one reads from the middle; the people of the fifth hull in have an excellent word for sky, and have never needed it.",
+  "design": {
+    "plate": {
+      "width": 430,
+      "height": 250,
+      "cornerRadius": 26
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 250,
+        "fill": "#2B2D5B"
+      },
+      {
+        "id": "ring1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 22,
+        "y": 22,
+        "width": 386,
+        "height": 206,
+        "fill": "#E2574C",
+        "radius": 22
+      },
+      {
+        "id": "ring2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 44,
+        "y": 44,
+        "width": 342,
+        "height": 162,
+        "fill": "#F4C95D",
+        "radius": 18
+      },
+      {
+        "id": "ring3",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 66,
+        "y": 66,
+        "width": 298,
+        "height": 118,
+        "fill": "#3E9C8F",
+        "radius": 14
+      },
+      {
+        "id": "ring4",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 88,
+        "y": 88,
+        "width": 254,
+        "height": 74,
+        "fill": "#F7F3E8",
+        "radius": 10
+      },
+      {
+        "id": "hull0",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 6,
+        "width": 20,
+        "size": 11,
+        "text": "1",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hull1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 28,
+        "width": 20,
+        "size": 11,
+        "text": "4",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "hull2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 74,
+        "y": 50,
+        "width": 20,
+        "size": 11,
+        "text": "2",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#2B2D5B"
+      },
+      {
+        "id": "hull3",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 72,
+        "width": 20,
+        "size": 11,
+        "text": "7",
+        "font": "overpass",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 108,
+        "width": 230,
+        "size": 34,
+        "text": "1·4·2·7·36",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2B2D5B",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

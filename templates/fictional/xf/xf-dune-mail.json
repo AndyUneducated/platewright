@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-dune-mail",
+  "names": {
+    "en": "Dust Mail, Sail Number",
+    "zh": "尘原邮政帆号"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "worlds",
+  "setting": {
+    "id": "mars",
+    "names": {
+      "en": "Mars",
+      "zh": "火星"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN NN D",
+    "sample": "73 11 D",
+    "hint": {
+      "en": "Sail number, then the best crossing in days",
+      "zh": "帆号，后接最快横越天数"
+    },
+    "letters": "D",
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "73"
+      },
+      {
+        "layer": "best",
+        "pattern": "NN D",
+        "sample": "11 D",
+        "label": {
+          "en": "Best crossing",
+          "zh": "最快横越"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2333. Letters cross the Martian dust under sail, because the wind is free and the villages are not worth a rocket. The sail is the plate, one number that can be read from the horizon an hour before the post arrives, so that somebody can put the kettle on. Every village that is late with its stamps pays with a patch.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 420,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 420,
+        "fill": "#00000000"
+      },
+      {
+        "id": "sail",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 420,
+        "viewBox": [
+          0,
+          0,
+          220,
+          420
+        ],
+        "markup": "<defs><clipPath id=\"c\"><path d=\"M206 8 Q214 210 206 412 H16 Q60 200 206 8Z\"/></clipPath></defs><path d=\"M206 8 Q214 210 206 412 H16 Q60 200 206 8Z\" fill=\"#F0E5D0\"/><g clip-path=\"url(#c)\"><path d=\"M0 330 L220 300 V360 L0 392Z\" fill=\"#E1D1B3\"/><path d=\"M0 200 L220 180 V240 L0 262Z\" fill=\"#E7D9BE\"/><path d=\"M150 60 L214 54 V104 L140 112Z\" fill=\"#6E8FA8\"/><path d=\"M150 60 L214 54M150 72L214 66M148 84L214 78M144 96L214 90\" stroke=\"#DCE6EC\" stroke-width=\"3\"/><path d=\"M20 352 L84 344 L90 396 L16 404Z\" fill=\"#C65D3B\"/><g fill=\"#F0E5D0\"><circle cx=\"36\" cy=\"364\" r=\"4\"/><circle cx=\"56\" cy=\"362\" r=\"4\"/><circle cx=\"74\" cy=\"360\" r=\"4\"/><circle cx=\"38\" cy=\"384\" r=\"4\"/><circle cx=\"58\" cy=\"382\" r=\"4\"/><circle cx=\"78\" cy=\"380\" r=\"4\"/></g><path d=\"M158 330 L212 324 V372 L162 378Z\" fill=\"#7C8F55\"/><path d=\"M0 146L220 128M0 262L220 240M0 392L220 360\" stroke=\"#B9A47E\" stroke-width=\"3\"/><g fill=\"none\" stroke=\"#6B5A3E\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"><path d=\"M150 60 L214 54 M140 112L214 104M150 60L140 112\"/><path d=\"M20 352 L84 344 L90 396\"/><path d=\"M158 330 L212 324M158 330L162 378 L212 372\"/></g></g><path d=\"M206 8 Q214 210 206 412 H16 Q60 200 206 8Z\" fill=\"none\" stroke=\"#6B5A3E\" stroke-width=\"3\"/><path d=\"M211 2V418\" stroke=\"#4B4038\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M12 413H214\" stroke=\"#4B4038\" stroke-width=\"5\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 164,
+        "width": 122,
+        "size": 84,
+        "text": "73",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#A63D22",
+        "skew": 8
+      },
+      {
+        "id": "best",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96,
+        "y": 272,
+        "width": 100,
+        "size": 24,
+        "text": "11 D",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#A63D22",
+        "skew": 8
+      },
+      {
+        "id": "m",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 156,
+        "y": 120,
+        "width": 46,
+        "size": 13,
+        "text": "MAIL",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#A63D22",
+        "skew": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-stork-bus",
+  "names": {
+    "en": "Ornithological Society of Lemm, Acting Keeper",
+    "zh": "莱姆鸟类学会·代理车主"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "minds",
+  "setting": {
+    "id": "living-registrants",
+    "names": {
+      "en": "Living registrants",
+      "zh": "有生之籍"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "LM 0726",
+    "hint": {
+      "en": "Ring number of the stork",
+      "zh": "鹳鸟脚环编号"
+    }
+  },
+  "sources": [],
+  "notes": "A stork built on the roof of the number 11 bus while it was waiting for a part, and the law of Lemm forbids moving a nest. The society rings the bird, and for that season the ring is the registration of the bus and the bird its keeper. This is the ring rolled flat, at its true size; the bus has no other plate. The passengers walk, and bring frogs.",
+  "design": {
+    "plate": {
+      "width": 180,
+      "height": 34,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 34,
+        "fill": "#00000000"
+      },
+      {
+        "id": "ring",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          180,
+          34
+        ],
+        "markup": "<defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E9EDEF\"/><stop offset=\".45\" stop-color=\"#C2C9CD\"/><stop offset=\"1\" stop-color=\"#99A3A9\"/></linearGradient></defs><path d=\"M10 2 H170 V10 H178 V24 H170 V32 H10 V26 H4 V20 H10 V14 H4 V8 H10 Z\" fill=\"url(#a)\" stroke=\"#6B757B\" stroke-width=\"1\"/><path d=\"M12 4 H168\" stroke=\"#FFFFFF\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 7,
+        "width": 104,
+        "size": 17,
+        "text": "LM 0726",
+        "font": "gidole",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#22282B",
+        "letterSpacing": 1.2,
+        "stroke": "#22282B",
+        "strokeWidth": 1
+      },
+      {
+        "id": "inform",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 9,
+        "width": 44,
+        "size": 4.6,
+        "text": "INFORM",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#22282B",
+        "stroke": "#22282B",
+        "strokeWidth": 0.2
+      },
+      {
+        "id": "inform2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 122,
+        "y": 16.5,
+        "width": 44,
+        "size": 4.6,
+        "text": "SOC. ORN. LEMM",
+        "font": "gidole",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#22282B",
+        "stroke": "#22282B",
+        "strokeWidth": 0.2
+      },
+      {
+        "id": "line",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 26.5,
+        "width": 152,
+        "size": 2.8,
+        "text": "KEEPER OF BUS 11 UNTIL THE YOUNG HAVE FLOWN",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#22282B",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

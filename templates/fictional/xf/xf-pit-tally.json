@@ -1,0 +1,195 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-pit-tally",
+  "names": {
+    "en": "Orlock Deep Concession, Pit Tally",
+    "zh": "奥洛克深井特许矿区·井牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "road-trades",
+    "names": {
+      "en": "Road trades",
+      "zh": "路上行当"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "L NNN",
+    "sample": "C 218",
+    "hint": {
+      "en": "Shift + number; the same on both brasses",
+      "zh": "班次 + 编号，两块铜牌相同"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "L NNN",
+        "sample": "C 218"
+      },
+      {
+        "layer": "twin",
+        "pattern": "",
+        "sample": "C 218",
+        "mirror": {
+          "of": "serial"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Everything that goes down at Orlock, man, mule or motor truck, has two brasses with one number. The left one hangs on the lamp-room board and the right one goes below. At the end of the shift the keeper reads the board, and a brass still hanging there is the only sentence in the place that nobody finishes.",
+  "design": {
+    "plate": {
+      "width": 390,
+      "height": 220,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 220,
+        "fill": "#00000000"
+      },
+      {
+        "id": "brasses",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 220,
+        "viewBox": [
+          0,
+          0,
+          390,
+          220
+        ],
+        "markup": "<defs><linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E2BC57\"/><stop offset=\".5\" stop-color=\"#C2963A\"/><stop offset=\"1\" stop-color=\"#9A7023\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"196\" height=\"220\" rx=\"4\" fill=\"#3E4A3D\"/><path d=\"M0 34 H196\" stroke=\"#2A332A\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"133\" r=\"76\" fill=\"#00000038\"/><path fill-rule=\"evenodd\" d=\"M98 54 A76 76 0 1 1 97.9 54 Z M98 64 A7 7 0 1 0 98.1 64 Z\" fill=\"url(#b)\"/><circle cx=\"98\" cy=\"130\" r=\"70\" fill=\"none\" stroke=\"#7A5A17\" stroke-width=\"1.6\"/><path d=\"M54 180 q30 14 60 6\" stroke=\"#E9CD78\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"98\" cy=\"66\" r=\"5\" fill=\"#C9CED0\"/><circle cx=\"306\" cy=\"129\" r=\"76\" fill=\"#00000038\"/><path fill-rule=\"evenodd\" d=\"M304 50 A76 76 0 1 1 303.9 50 Z M304 60 A7 7 0 1 0 304.1 60 Z\" fill=\"url(#b)\"/><circle cx=\"304\" cy=\"126\" r=\"70\" fill=\"none\" stroke=\"#7A5A17\" stroke-width=\"1.6\"/><path d=\"M260 176 q30 14 60 6\" stroke=\"#E9CD78\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M304 62 C300 40 330 26 350 6\" stroke=\"#6B4426\" stroke-width=\"5\" fill=\"none\"/>"
+      },
+      {
+        "id": "board",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 13,
+        "width": 176,
+        "size": 10,
+        "text": "STILL BELOW",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E8E4D2",
+        "letterSpacing": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38,
+        "y": 114,
+        "width": 120,
+        "size": 34,
+        "text": "C 218",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2A08",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "twin",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 244,
+        "y": 110,
+        "width": 120,
+        "size": 34,
+        "text": "C 218",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2A08",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "orl1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 52,
+        "y": 92,
+        "width": 92,
+        "size": 8,
+        "text": "ORLOCK DEEP",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2A08",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "orl2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 258,
+        "y": 88,
+        "width": 92,
+        "size": 8,
+        "text": "ORLOCK DEEP",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2A08",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "k1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 162,
+        "width": 84,
+        "size": 7,
+        "text": "KEEPER",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2A08",
+        "letterSpacing": 1
+      },
+      {
+        "id": "k2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 262,
+        "y": 158,
+        "width": 84,
+        "size": 7,
+        "text": "BEARER",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2A08",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

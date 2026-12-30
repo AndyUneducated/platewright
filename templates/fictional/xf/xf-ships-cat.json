@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-ships-cat",
+  "names": {
+    "en": "Night Watch, Ship's Cat",
+    "zh": "夜班值更船猫"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "deep",
+  "setting": {
+    "id": "generation-ships",
+    "names": {
+      "en": "Generation ships",
+      "zh": "世代飞船"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\S\\O\\O\\T NNN",
+    "sample": "SOOT 061",
+    "hint": {
+      "en": "Name, and the number of doors that open for the cat",
+      "zh": "名字与为其开门的门数"
+    },
+    "segments": [
+      {
+        "layer": "cat",
+        "pattern": "",
+        "sample": "SOOT",
+        "label": {
+          "en": "Name",
+          "zh": "名字"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "061"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2508. Doors on the long ships open only for a plate of sufficient rank. After a winter of being got out of bed by scratching, the night watch gave the cat a lieutenant's plate, then a captain's, on a collar disc with a bell so that mice have a fair hearing. The captain has complained that there are now more doors open to the cat than to anybody else.",
+  "design": {
+    "plate": {
+      "width": 130,
+      "height": 176,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 130,
+        "height": 176,
+        "fill": "#00000000"
+      },
+      {
+        "id": "disc",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 130,
+        "height": 176,
+        "viewBox": [
+          0,
+          0,
+          130,
+          176
+        ],
+        "markup": "<path d=\"M0 10 Q65 34 130 10 V26 Q65 50 0 26Z\" fill=\"#C2413A\"/><path d=\"M4 18Q65 42 126 18\" stroke=\"#E98A7E\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"65\" cy=\"44\" r=\"9\" fill=\"none\" stroke=\"#B79443\" stroke-width=\"4\"/><circle cx=\"65\" cy=\"98\" r=\"50\" fill=\"#1D3F73\"/><circle cx=\"65\" cy=\"98\" r=\"44\" fill=\"#F7F5EC\"/><path d=\"M34 66 a44 44 0 0 1 30 -12\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\"/><g><circle cx=\"65\" cy=\"158\" r=\"15\" fill=\"#E3B23F\"/><path d=\"M50 158h30\" stroke=\"#9C7420\" stroke-width=\"2.4\"/><path d=\"M65 161v11\" stroke=\"#6E4F10\" stroke-width=\"3\"/><circle cx=\"65\" cy=\"161\" r=\"3\" fill=\"#6E4F10\"/><path d=\"M56 150q4 -5 9 -5\" stroke=\"#FBE6A6\" stroke-width=\"2\" fill=\"none\"/></g>"
+      },
+      {
+        "id": "cat",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 73,
+        "width": 62,
+        "size": 15,
+        "text": "SOOT",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#1D3F73"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 93,
+        "width": 70,
+        "size": 25,
+        "text": "061",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#1D3F73"
+      },
+      {
+        "id": "d",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 123,
+        "width": 42,
+        "size": 8,
+        "text": "DOORS",
+        "font": "bebas-neue",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#1D3F73"
+      }
+    ]
+  }
+}

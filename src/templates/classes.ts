@@ -1,6 +1,6 @@
-/** The shelves a real country is divided into, from the `category` and `era` that every template has. */
+/** The shelves a real country is divided into, from the `category` and `era` that every template has, and those of a collection with scenes. */
 
-import type { Category, LocalText } from "../model/types";
+import { SCENES, type Category, type LocalText, type Scene, type Template } from "../model/types";
 
 export const CLASSES = ["current", "official", "military", "diplomatic", "temporary", "historic"] as const;
 export type PlateClass = (typeof CLASSES)[number];
@@ -73,4 +73,21 @@ export function byClass<T extends Classed & { names: LocalText }>(list: T[], lan
     const metas = groups.get(id);
     return metas ? [{ id, metas: metas.sort(id === "historic" ? byAge : usual) }] : [];
   });
+}
+
+/** All plates by scene, in the order of the scenes and by name, without empty scenes. */
+export function byScene<T extends { scene?: Scene; names: LocalText }>(list: T[], language: "en" | "zh", compare: (a: string, b: string) => number): { id: Scene; metas: T[] }[] {
+  const groups = Map.groupBy(list, (t) => t.scene);
+  return SCENES.flatMap((id) => {
+    const metas = groups.get(id);
+    return metas ? [{ id, metas: metas.sort((a, b) => compare(a.names[language], b.names[language])) }] : [];
+  });
+}
+
+/** Plates by setting, the largest first, then by name. Each keeps the order it had. */
+export function bySetting<T extends Pick<Template, "setting">>(list: T[], language: "en" | "zh", compare: (a: string, b: string) => number): { id: string; names: LocalText; metas: T[] }[] {
+  const groups = Map.groupBy(list.filter((t) => t.setting), (t) => t.setting!.id);
+  return [...groups]
+    .map(([id, metas]) => ({ id, names: metas[0]!.setting!.names, metas }))
+    .sort((a, b) => b.metas.length - a.metas.length || compare(a.names[language], b.names[language]));
 }

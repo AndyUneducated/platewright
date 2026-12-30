@@ -1,7 +1,7 @@
 /**
  * Names of states and provinces that have templates but are not required by the coverage plan,
- * templates/_coverage/plan.json, which names the others. By ISO 3166-2 code. The places of the
- * fictional collections, see FICTIONAL_COUNTRIES, are all here, under codes of the same form.
+ * templates/_coverage/plan.json, which names the others. By ISO 3166-2 code. The eras and places of
+ * the fictional collections, see FICTIONAL_COUNTRIES, are all here, under codes of the same form.
  */
 
 import type { LocalText } from "../model/types";
@@ -107,6 +107,10 @@ const list: Record<string, [en: string, zh: string]> = {
   "SH-AC": ["Ascension Island", "阿森松岛"],
   "SH-HL": ["St. Helena", "圣赫勒拿"],
   "SH-TA": ["Tristan da Cunha", "特里斯坦-达库尼亚"],
+  "XF-RE": ["Retro", "复古"],
+  "XF-MO": ["Modern", "现代"],
+  "XF-NF": ["Future", "未来"],
+  "XF-FF": ["Far future", "超未来"],
   "XW-CM": ["China mainland", "中国本土"],
   "XW-CN": ["China's overseas territories", "中国海外领地"],
   "XW-IL": ["Ilmara", "伊尔马拉岛"],
@@ -128,5 +132,8 @@ const list: Record<string, [en: string, zh: string]> = {
   "ZA-NW": ["North West", "西北省"],
   "ZA-WC": ["Western Cape", "西开普省"],
 };
+
+/** Countries and collections divided into eras. Those stand in this order; all other subdivisions go by name. */
+export const ERAS: Record<string, readonly string[]> = { XF: ["XF-RE", "XF-MO", "XF-NF", "XF-FF"] };
 
 export const moreSubdivisions: Record<string, LocalText> = Object.fromEntries(Object.entries(list).map(([code, [en, zh]]) => [code, { en, zh }]));

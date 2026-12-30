@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-rung-number",
+  "names": {
+    "en": "Maintenance Ladder to Orbit",
+    "zh": "通往轨道的检修梯"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "orbit",
+  "setting": {
+    "id": "poor-decks",
+    "names": {
+      "en": "The poor decks",
+      "zh": "底层舱段"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N NNN NNN",
+    "sample": "8 204 116",
+    "hint": {
+      "en": "Number of the rung, counted from the ground",
+      "zh": "自地面起算的梯级编号"
+    }
+  },
+  "sources": [],
+  "notes": "Year 2425. Beside the lift to orbit runs the ladder that built it, and there is always somebody on it who could not pay the fare. It takes four years. A climber has no plate and no address but the rung on which they are standing, and letters are lowered to it on a string. The numbers wear away in the middle, where the hands go.",
+  "design": {
+    "plate": {
+      "width": 600,
+      "height": 64,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 64,
+        "fill": "#00000000"
+      },
+      {
+        "id": "rung",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 64,
+        "viewBox": [
+          0,
+          0,
+          600,
+          64
+        ],
+        "markup": "<defs><linearGradient id=\"m\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E7D9A8\"/><stop offset=\".45\" stop-color=\"#D2BC74\"/><stop offset=\"1\" stop-color=\"#8E7A3C\"/></linearGradient><linearGradient id=\"w\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FFFBE8\" stop-opacity=\"0\"/><stop offset=\".5\" stop-color=\"#FFFBE8\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#FFFBE8\" stop-opacity=\"0\"/></linearGradient></defs><rect x=\"14\" y=\"12\" width=\"572\" height=\"40\" rx=\"8\" fill=\"url(#m)\"/><rect x=\"150\" y=\"12\" width=\"300\" height=\"40\" fill=\"url(#w)\"/><path d=\"M2 2H26V62H2Z M574 2H598V62H574Z\" fill=\"#4C555C\"/><path d=\"M8 2V62M580 2V62\" stroke=\"#6E7981\" stroke-width=\"3\"/><circle cx=\"17\" cy=\"14\" r=\"4\" fill=\"#A9B2B8\"/><circle cx=\"17\" cy=\"50\" r=\"4\" fill=\"#A9B2B8\"/><circle cx=\"589\" cy=\"14\" r=\"4\" fill=\"#A9B2B8\"/><circle cx=\"589\" cy=\"50\" r=\"4\" fill=\"#A9B2B8\"/>"
+      },
+      {
+        "id": "a",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 46,
+        "y": 24,
+        "width": 76,
+        "size": 16,
+        "text": "RUNG",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#4A3C12"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 170,
+        "y": 19,
+        "width": 250,
+        "size": 26,
+        "text": "8 204 116",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#5C4B18"
+      },
+      {
+        "id": "b",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 470,
+        "y": 26,
+        "width": 90,
+        "size": 11,
+        "text": "DO NOT LOOK",
+        "font": "big-shoulders",
+        "align": "middle",
+        "letterSpacing": 1.5,
+        "fit": "squeeze",
+        "fill": "#4A3C12"
+      }
+    ]
+  }
+}

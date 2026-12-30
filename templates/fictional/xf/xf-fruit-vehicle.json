@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-fruit-vehicle",
+  "names": {
+    "en": "Orchard Court Fruit Permit",
+    "zh": "果园法院水果通行证"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "countryside",
+    "names": {
+      "en": "Countryside",
+      "zh": "乡野"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "40927",
+    "hint": {
+      "en": "Number of the tree",
+      "zh": "树号"
+    }
+  },
+  "sources": [],
+  "notes": "Year 2287. A seed company sued the birds, and the orchard court, trying to be fair, found that a fruit is a vehicle built by a tree to carry seeds. Vehicles must be registered. Every orange, plum and gooseberry has worn a sticker since, checked by beetles, and the clerk who drafted the ruling now cannot look at a fruit bowl.",
+  "design": {
+    "plate": {
+      "width": 64,
+      "height": 48,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 48,
+        "fill": "#00000000"
+      },
+      {
+        "id": "sticker",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 64,
+        "height": 48,
+        "viewBox": [
+          0,
+          0,
+          64,
+          48
+        ],
+        "markup": "<ellipse cx=\"32\" cy=\"24\" rx=\"31\" ry=\"23\" fill=\"#FFF7E4\"/><ellipse cx=\"32\" cy=\"24\" rx=\"29.4\" ry=\"21.4\" fill=\"#F07B1C\"/><path d=\"M2.7 22 a29.4 21.4 0 0 1 58.6 0 Z\" fill=\"#1F6B3A\"/><path d=\"M27 7 q5 -5 11 0 q-5 5 -11 0Z\" fill=\"#8FCB5A\"/><path d=\"M20 38.4 h24\" stroke=\"#FFF7E4\" stroke-width=\".7\"/><circle cx=\"23\" cy=\"41.2\" r=\"1.7\" fill=\"#1F6B3A\"/><circle cx=\"41\" cy=\"41.2\" r=\"1.7\" fill=\"#1F6B3A\"/><path d=\"M23 41.2h18\" stroke=\"#1F6B3A\" stroke-width=\".8\"/>"
+      },
+      {
+        "id": "t",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 14.2,
+        "width": 42,
+        "size": 3.7,
+        "text": "THIS IS A VEHICLE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFF7E4"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 24.4,
+        "width": 38,
+        "size": 9.4,
+        "text": "40927",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFF7E4"
+      }
+    ]
+  }
+}

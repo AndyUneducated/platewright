@@ -1,0 +1,189 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-reading-distance",
+  "names": {
+    "en": "Convoy of the Old, Keep Back",
+    "zh": "老人车队，请勿靠近"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "cities",
+    "names": {
+      "en": "Cities",
+      "zh": "城市"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "L NL NNN",
+    "sample": "E 7K 402",
+    "hint": {
+      "en": "Read from the top: 1 letter, digit and letter, 3 digits",
+      "zh": "自上而下：1 位字母、数字加字母、3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "L",
+        "sample": "E"
+      },
+      {
+        "layer": "r2",
+        "pattern": "NL",
+        "sample": "7K",
+        "label": {
+          "en": "Second line",
+          "zh": "第二行"
+        }
+      },
+      {
+        "layer": "r3",
+        "pattern": "NNN",
+        "sample": "402",
+        "label": {
+          "en": "Third line",
+          "zh": "第三行"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2216. When most drivers became software, the last people allowed at a wheel were those over ninety, who travel together at eighteen kilometres an hour. Their eye clinic designed the plate: each line can be read from a legal following distance and no nearer. Software cannot see the joke and has filed a complaint.",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 300,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 300,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 45,
+        "y": 20,
+        "width": 100,
+        "size": 72,
+        "text": "E",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "r2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 110,
+        "width": 110,
+        "size": 44,
+        "text": "7K",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 12,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "r3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 172,
+        "width": 120,
+        "size": 27,
+        "text": "402",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 12,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "r4",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 216,
+        "width": 130,
+        "size": 13,
+        "text": "STILL HERE",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "r5",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 240,
+        "width": 130,
+        "size": 7,
+        "text": "WE KNOW THE WAY",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "r6",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 257,
+        "width": 120,
+        "size": 2.7,
+        "text": "IF YOU CAN READ THIS YOU ARE NEAR ENOUGH FOR TEA",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "lines",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 300,
+        "viewBox": [
+          0,
+          0,
+          190,
+          300
+        ],
+        "markup": "<path d=\"M20 274H170\" stroke=\"#2C9A5B\" stroke-width=\"3\"/><path d=\"M20 282H170\" stroke=\"#C8372D\" stroke-width=\"3\"/>"
+      }
+    ]
+  }
+}

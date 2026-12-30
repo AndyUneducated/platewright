@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-water-tender",
+  "names": {
+    "en": "Dry Town Water Bank",
+    "zh": "旱城水银行"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "debts",
+    "names": {
+      "en": "Debts and bonds",
+      "zh": "债与契"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN LL NNN",
+    "sample": "375 TW 318",
+    "hint": {
+      "en": "Millilitres of water held, then 2 letters + 3 digits",
+      "zh": "留存水量（毫升），后接 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "held",
+        "pattern": "NNN",
+        "sample": "375",
+        "label": {
+          "en": "Millilitres held",
+          "zh": "留存毫升数"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL NNN",
+        "sample": "TW 318"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2290. In the dry towns water is the currency and the water bank registers hand-carts against a deposit, which is the plate itself: a flask sealed with lead. The number engraved on the glass is the volume it held on issue. A stranger in trouble may break the seal and drink; the cart is then unregistered, and nobody has ever been fined for it.",
+  "design": {
+    "plate": {
+      "width": 110,
+      "height": 300,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 110,
+        "height": 300,
+        "fill": "#00000000"
+      },
+      {
+        "id": "flask",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 110,
+        "height": 300,
+        "viewBox": [
+          0,
+          0,
+          110,
+          300
+        ],
+        "markup": "<defs><clipPath id=\"c\"><path d=\"M40 34 H70 V66 C70 82 100 84 100 112 V272 Q100 292 80 292 H30 Q10 292 10 272 V112 C10 84 40 82 40 66Z\"/></clipPath><linearGradient id=\"w\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#3F9FB4\"/><stop offset=\".35\" stop-color=\"#7CCBD3\"/><stop offset=\"1\" stop-color=\"#2E8CA6\"/></linearGradient></defs><path d=\"M40 34 H70 V66 C70 82 100 84 100 112 V272 Q100 292 80 292 H30 Q10 292 10 272 V112 C10 84 40 82 40 66Z\" fill=\"#E6F1EC\"/><g clip-path=\"url(#c)\"><rect y=\"150\" width=\"110\" height=\"150\" fill=\"url(#w)\"/><ellipse cx=\"55\" cy=\"150\" rx=\"46\" ry=\"6\" fill=\"#B4E2E3\"/><circle cx=\"26\" cy=\"262\" r=\"3\" fill=\"#BDE7E8\"/><circle cx=\"34\" cy=\"247\" r=\"2\" fill=\"#BDE7E8\"/><circle cx=\"84\" cy=\"200\" r=\"2.4\" fill=\"#BDE7E8\"/><path d=\"M17 112 V275\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path d=\"M89 130 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M93 146 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M89 162 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M93 178 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M89 194 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M93 210 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M89 226 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M93 242 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M89 258 H98\" stroke=\"#285E6B\" stroke-width=\"1.4\"/><path d=\"M40 34 H70 V66 C70 82 100 84 100 112 V272 Q100 292 80 292 H30 Q10 292 10 272 V112 C10 84 40 82 40 66Z\" fill=\"none\" stroke=\"#6E9A9C\" stroke-width=\"2.6\"/><rect x=\"34\" y=\"8\" width=\"42\" height=\"30\" rx=\"4\" fill=\"#A9803F\"/><path d=\"M34 16H76M34 23H76M34 30H76\" stroke=\"#7C5A26\" stroke-width=\"1.6\"/><path d=\"M36 48 C22 54 20 66 24 78\" fill=\"none\" stroke=\"#6C6F73\" stroke-width=\"2\"/><circle cx=\"25\" cy=\"86\" r=\"10\" fill=\"#8C9095\" stroke=\"#5F6367\" stroke-width=\"1.4\"/><path d=\"M25 80 C20 87 21 91 25 91 C29 91 30 87 25 80Z\" fill=\"#5F6367\"/>"
+      },
+      {
+        "id": "held",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 112,
+        "width": 62,
+        "size": 26,
+        "text": "375",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1F5563"
+      },
+      {
+        "id": "unit",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 142,
+        "width": 62,
+        "size": 5,
+        "text": "MILLILITRES",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#1F5563"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 186,
+        "width": 62,
+        "size": 20,
+        "text": "TW 318",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#0E3C4A",
+        "stroke": "#0E3C4A",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "break",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 226,
+        "width": 64,
+        "size": 7,
+        "text": "BREAK SEAL",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#0E3C4A"
+      },
+      {
+        "id": "need",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 238,
+        "width": 64,
+        "size": 7,
+        "text": "IF YOU MUST",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#0E3C4A"
+      }
+    ]
+  }
+}

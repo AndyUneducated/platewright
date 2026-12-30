@@ -6,7 +6,7 @@ import { validateTemplate } from "../../src/model/schema";
 import { wrongCheck } from "../../src/model/ops";
 import { matchesPattern, LETTERS as DEFAULT_LETTERS, mirrorText, PLACEHOLDER, sampleSerial, segmentsOf, type SerialPart } from "../../src/model/serial";
 import { CHECKS, type CheckId } from "../../src/model/check";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Design, type Layer, type Series, type Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, SCENE_COUNTRIES, type Design, type Layer, type Series, type Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
 import { readEra } from "../../src/templates/classes";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
@@ -26,6 +26,7 @@ export async function validateTemplates(files: TemplateFile[], plan: Plan, now =
   const problems: Problem[] = [];
   const ids = new Map<string, string>();
   const inSeries: SeriesEntry[] = [];
+  const settings: SettingEntry[] = [];
   for (const { file, json, error } of files) {
     const add = (message: string, level: Problem["level"] = "error") => problems.push({ file, level, message });
     if (error) {
@@ -47,8 +48,10 @@ export async function validateTemplates(files: TemplateFile[], plan: Plan, now =
     checkLayers(template, add);
     await checkText(template, add);
     if (template.series) inSeries.push({ template, series: template.series, add });
+    if (template.setting) settings.push({ template, setting: template.setting, add });
   }
   checkSeries(inSeries);
+  checkSettings(settings);
   return problems;
 }
 
@@ -88,11 +91,39 @@ function checkSeries(entries: SeriesEntry[]) {
   }
 }
 
+interface SettingEntry {
+  template: Template;
+  setting: NonNullable<Template["setting"]>;
+  add: Add;
+}
+
+/** A setting has the same names everywhere, and belongs to one scene within an era. The first template read sets the measure. */
+function checkSettings(entries: SettingEntry[]) {
+  const named = new Map<string, SettingEntry>();
+  const placed = new Map<string, SettingEntry>();
+  for (const entry of entries) {
+    const { template: t, setting: { id, names }, add } = entry;
+    const namesake = named.get(id) ?? entry;
+    named.set(id, namesake);
+    if (namesake.setting.names.en !== names.en || namesake.setting.names.zh !== names.zh) add(`setting "${id}" has other names in ${namesake.template.id}`);
+    const key = `${t.country} ${t.subdivision} ${id}`;
+    const neighbour = placed.get(key) ?? entry;
+    placed.set(key, neighbour);
+    if (neighbour.template.scene !== t.scene) add(`setting "${id}" belongs to the scene "${neighbour.template.scene}" in ${neighbour.template.id} of the same era`);
+  }
+}
+
 function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
   const folder = folderFor(t.country, plan);
   if (!folder) add(`country "${t.country}" is not in templates/_coverage/plan.json`);
   else if (file !== `${folder}/${t.id}.json`) add(`file must be templates/${folder}/${t.id}.json`);
   if (!BLANK_COUNTRIES.includes(t.country) && !t.id.startsWith(`${t.country.toLowerCase()}-`)) add(`id must start with "${t.country.toLowerCase()}-"`);
+  for (const field of ["subdivision", "scene", "setting"] as const) {
+    if (SCENE_COUNTRIES.includes(t.country) && !t[field]) add(`a plate of ${t.country} needs a ${field}`);
+  }
+  for (const field of ["scene", "setting"] as const) {
+    if (!SCENE_COUNTRIES.includes(t.country) && t[field]) add(`only plates of ${SCENE_COUNTRIES.join(", ")} have a ${field}`);
+  }
   if (t.subdivision) {
     if (!t.subdivision.startsWith(`${t.country}-`)) add(`subdivision "${t.subdivision}" does not belong to ${t.country}`);
     const known = subdivisionsOf(t.country, plan);

@@ -27,7 +27,7 @@ Adding a plate means writing one JSON file. No code changes. An AI coding agent 
    For the first template of a country, `npm test` also asks for its flag: see [src/assets/flags/README.md](../src/assets/flags/README.md).
 7. **Commit** the JSON file and `docs/COVERAGE.md`.
 
-An invented plate has no sources and `"fidelity": "fictional"`. Ids starting with `xf-` go to the collection "Invented lands", those starting with `xw-` to "Homeworld", where `subdivision` names the place (`npm run new-template -- xw-ra-standard` is a plate of Ranova).
+An invented plate has no sources and `"fidelity": "fictional"`. Ids starting with `xf-` go to the collection "Dreamlands" and need three more fields: `subdivision`, the era (`XF-RE` Retro, `XF-MO` Modern, `XF-NF` Future, `XF-FF` Far future), `scene` and `setting`, see [TEMPLATE_FORMAT.md](TEMPLATE_FORMAT.md#eras-scenes-and-settings). Before you invent a setting, look for one that fits: `grep -rhA3 '"setting"' templates/fictional/xf`. Those starting with `xw-` to "Homeworld", where `subdivision` names the place (`npm run new-template -- xw-ra-standard` is a plate of Ranova).
 
 ## Worked example: Ontario
 

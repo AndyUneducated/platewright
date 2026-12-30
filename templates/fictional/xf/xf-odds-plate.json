@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-odds-plate",
+  "names": {
+    "en": "Mutual of Last Resort",
+    "zh": "末路互助保险"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "courts-and-registries",
+    "names": {
+      "en": "Courts and registries",
+      "zh": "法庭与登记处"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "1:NNN",
+    "sample": "1:340",
+    "hint": {
+      "en": "Odds of an accident this year",
+      "zh": "本年出事故的概率"
+    }
+  },
+  "sources": [],
+  "notes": "Drivers whom no other company will take are insured in Brask by the Mutual of Last Resort, which asks for no history and prints its actuary's opinion on the plate instead. Other motorists keep the distance they think the number deserves. New plates are delivered dented, to save time.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 140,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 140,
+        "fill": "#00000000"
+      },
+      {
+        "id": "sheet",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          400,
+          140
+        ],
+        "markup": "<path d=\"M8 0 H356 L400 38 V132 A8 8 0 0 1 392 140 H8 A8 8 0 0 1 0 132 V8 A8 8 0 0 1 8 0 Z\" fill=\"#F7F7F2\"/><path d=\"M356 0 L400 38 L362 44 Z\" fill=\"#9AA3A0\"/><path d=\"M356 0 L362 44 L400 38\" fill=\"none\" stroke=\"#6C7572\" stroke-width=\"1.2\"/><path d=\"M0 104 L22 112 L30 140 H8 A8 8 0 0 1 0 132 Z\" fill=\"#DADCD4\"/><path d=\"M0 104 L22 112 L30 140\" fill=\"none\" stroke=\"#B9BDB3\" stroke-width=\"1.2\"/><path d=\"M298 140 l12 -10 l26 4 l10 6 Z\" fill=\"#DADCD4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 28,
+        "width": 316,
+        "size": 70,
+        "text": "1:340",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0E5A43",
+        "letterSpacing": 4,
+        "stroke": "#0E5A43",
+        "strokeWidth": 4
+      },
+      {
+        "id": "mutual",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 115,
+        "width": 320,
+        "size": 8,
+        "text": "MUTUAL OF LAST RESORT",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0E5A43",
+        "letterSpacing": 3,
+        "stroke": "#0E5A43",
+        "strokeWidth": 0.4
+      }
+    ]
+  }
+}

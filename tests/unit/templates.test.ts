@@ -6,9 +6,10 @@ import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../script
 import { CONTINENTS, coverageOf, folderFor, qualityOf, readPlan, subdivisionsOf } from "../../scripts/lib/plan";
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, SCENES, type Template, type TextLayer } from "../../src/model/types";
 import { countryName, countryNames, isNamed } from "../../src/templates/countries";
 import { builtIn, EVERYWHERE, filterDesigns, filterTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
+import { ERAS } from "../../src/templates/subdivisions";
 import { sampleDesign } from "./helpers";
 
 const files = readTemplateFiles();
@@ -54,24 +55,48 @@ describe("the validator", () => {
   describe("fictional templates", () => {
     const { json } = files.find((f) => f.file.endsWith("/xf-neon-city.json"))!;
     const check = async (change: object, file?: string) => {
-      const t = Object.assign(structuredClone(json) as Template, change);
+      const t = JSON.parse(JSON.stringify(Object.assign(structuredClone(json) as Template, change))) as Template;
       return (await validateTemplates([{ file: file ?? `${folderFor(t.country, plan)}/${t.id}.json`, json: t }], plan)).filter((p) => p.level === "error").map((p) => p.message).join("\n");
     };
+    const dream = { subdivision: "XF-MO", scene: "land", setting: { id: "x", names: { en: "X", zh: "某处" } } };
+    const none = { subdivision: undefined, scene: undefined, setting: undefined };
     const places = ["XW-CM", "XW-CN", "XW-IL", "XW-RA", "XW-US", "XW-VE"];
     it.each(FICTIONAL_COUNTRIES)("are accepted in the collection %s, and only there", async (country) => {
       const code = country.toLowerCase();
-      const good = { id: `${code}-x`, country };
+      const good = { id: `${code}-x`, country, ...(country === "XF" ? dream : none) };
       expect(await check(good, `fictional/${code}/${code}-x.json`)).toBe("");
       expect(await check(good, `fictional/zz/${code}-x.json`)).toContain(`templates/fictional/${code}/`);
       expect(await check({ ...good, id: "other-x" })).toContain(`id must start with "${code}-"`);
       expect(await check({ ...good, fidelity: "blank" })).toContain("go together");
-      expect(await check({ ...good, country: "DE", id: "de-x" })).toContain("go together");
+      expect(await check({ ...good, ...none, country: "DE", id: "de-x" })).toContain("go together");
     });
-    it.each(places)("may belong to %s on Homeworld", async (subdivision) => expect(await check({ id: "xw-x", country: "XW", subdivision })).toBe(""));
+    it.each(places)("may belong to %s on Homeworld", async (subdivision) => expect(await check({ ...none, id: "xw-x", country: "XW", subdivision })).toBe(""));
     it("may not belong to a place that does not exist, or that is elsewhere", async () => {
-      expect(await check({ id: "xw-x", country: "XW", subdivision: "XW-ZZ" })).toContain("is not in src/templates/subdivisions.ts");
-      expect(await check({ id: "xw-x", country: "XW", subdivision: "US-CA" })).toContain("does not belong to XW");
+      expect(await check({ ...none, id: "xw-x", country: "XW", subdivision: "XW-ZZ" })).toContain("is not in src/templates/subdivisions.ts");
+      expect(await check({ ...none, id: "xw-x", country: "XW", subdivision: "US-CA" })).toContain("does not belong to XW");
       expect(await check({ subdivision: "XF-RA" })).toContain("is not in src/templates/subdivisions.ts");
+    });
+    it("of Dreamlands need an era, a scene and a setting, others have neither scene nor setting", async () => {
+      for (const era of ERAS["XF"]!) expect(await check({ subdivision: era }), era).toBe("");
+      for (const scene of SCENES) expect(await check({ scene }), scene).toBe("");
+      expect(await check({ subdivision: undefined })).toBe("a plate of XF needs a subdivision");
+      expect(await check({ scene: undefined })).toBe("a plate of XF needs a scene");
+      expect(await check({ setting: undefined })).toBe("a plate of XF needs a setting");
+      expect(await check({ scene: "cellar" })).toMatch(/^schema: .*scene/);
+      expect(await check({ setting: { id: "Not a slug", names: dream.setting.names } })).toMatch(/^schema: .*setting/);
+      expect(await check({ setting: { id: "x", names: { en: "X" } } })).toMatch(/^schema: .*setting/);
+      expect(await check({ ...none, id: "xw-x", country: "XW", scene: "land" })).toBe("only plates of XF have a scene");
+      expect(await check({ ...none, id: "xw-x", country: "XW", setting: dream.setting })).toBe("only plates of XF have a setting");
+    });
+    it("agree on the names of a setting everywhere, and on its scene within an era", async () => {
+      const two = async (change: object) => {
+        const list = [{ id: "xf-one", ...dream }, { id: "xf-two", ...dream, ...change }].map((c) => ({ file: `fictional/xf/${c.id}.json`, json: Object.assign(structuredClone(json) as Template, c) }));
+        return (await validateTemplates(list, plan)).filter((p) => p.level === "error").map((p) => `${p.file}: ${p.message}`).join("\n");
+      };
+      expect(await two({})).toBe("");
+      expect(await two({ subdivision: "XF-FF", scene: "sea" })).toBe("");
+      expect(await two({ scene: "sea" })).toBe('fictional/xf/xf-two.json: setting "x" belongs to the scene "land" in xf-one of the same era');
+      expect(await two({ subdivision: "XF-FF", setting: { id: "x", names: { en: "X", zh: "别处" } } })).toBe('fictional/xf/xf-two.json: setting "x" has other names in xf-one');
     });
     it("every place has a name in both languages", () => {
       const known = subdivisionsOf("XW", plan)!;
@@ -302,17 +327,19 @@ describe("the menus of the template list", () => {
     expect(countries.map((c) => c.code)).toEqual(BLANK_COUNTRIES.filter((code) => builtIn.some((t) => t.country === code)));
     expect(countries[0]?.name).toBe("Standard sizes");
   });
-  it("shows the fictional collections in their own order, then the places of Homeworld", () => {
+  it("shows the fictional collections in their own order, then the eras of Dreamlands and the places of Homeworld", () => {
     const base = builtIn.find((t) => t.country === "XF")!;
     const plate = (country: string, subdivision?: string) => ({ ...base, id: `${country}-${subdivision}`, country, subdivision });
-    const all = [plate("XW", "XW-VE"), plate("XW", "XW-RA"), plate("XW", "XW-RA"), plate("XF")];
+    const all = [plate("XW", "XW-VE"), plate("XW", "XW-RA"), plate("XW", "XW-RA"), plate("XF", "XF-FF"), plate("XF", "XF-NF"), plate("XF", "XF-MO"), plate("XF", "XF-RE")];
     const names = (language: "en" | "zh") => placeMenus(all, all, { ...EVERYWHERE, group: "fictional" }, language).countries.map((c) => [c.name, c.count]);
-    expect(names("en")).toEqual([["Invented lands", 1], ["Homeworld (World Atlas)", 3]]);
-    expect(names("zh")).toEqual([["虚构国度", 1], ["Homeworld（世界地图）", 3]]);
+    expect(names("en")).toEqual([["Dreamlands", 4], ["Homeworld (World Atlas)", 3]]);
+    expect(names("zh")).toEqual([["幻境", 4], ["Homeworld（世界地图）", 3]]);
     expect(menus({ group: "fictional", country: "XW" }, all, all).subdivisions.map((s) => [s.name, s.count])).toEqual([["Ranova", 2], ["Vedra", 1]]);
-    expect(menus({ group: "fictional", country: "XF" }, all, all).subdivisions).toEqual([]);
+    expect(menus({ group: "fictional", country: "XF" }, all, all).subdivisions.map((s) => s.name)).toEqual(["Retro", "Modern", "Future", "Far future"]);
     const found = (query: string) => filterTemplates(all, { query }).length;
-    expect([found("homeworld"), found("ranova"), found("拉诺瓦"), found("虚构"), found("fictional")]).toEqual([3, 2, 2, 4, 4]);
+    expect([found("homeworld"), found("ranova"), found("拉诺瓦"), found("虚构"), found("fictional")]).toEqual([3, 2, 2, 7, 7]);
+    // What the collection is called, and a word of its earlier name.
+    expect([found("dreamlands"), found("幻境"), found("invented"), found("far future"), found("超未来")]).toEqual([4, 4, 4, 1, 1]);
   });
   it("drops a choice that does not exist", () => {
     expect(menus({ group: "mine", country: "DE" }).place).toEqual(EVERYWHERE); // the collection has no menus

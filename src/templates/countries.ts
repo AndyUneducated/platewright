@@ -263,7 +263,7 @@ const list: Record<string, [en: string, zh: string, others?: string]> = {
   XB: ["Standard sizes", "标准尺寸"],
   XR: ["From real plates", "取自真实车牌"],
   XV: ["From invented plates", "取自虚构车牌"],
-  XF: ["Invented lands", "虚构国度"],
+  XF: ["Dreamlands", "幻境", "invented 虚构"],
   XW: ["Homeworld (World Atlas)", "Homeworld（世界地图）"],
 };
 

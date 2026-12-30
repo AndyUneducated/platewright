@@ -37,6 +37,34 @@
       "type": "string",
       "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
     },
+    "scene": {
+      "enum": [
+        "land",
+        "sea",
+        "sky",
+        "orbit",
+        "worlds",
+        "deep",
+        "minds",
+        "rites"
+      ]
+    },
+    "setting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "names"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        }
+      }
+    },
     "series": {
       "type": "object",
       "additionalProperties": false,

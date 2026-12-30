@@ -1,0 +1,155 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-house-under-way",
+  "names": {
+    "en": "Harrow Street, Number Under Way",
+    "zh": "哈罗街·在途门牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "doomed-places",
+    "names": {
+      "en": "Doomed places",
+      "zh": "将逝之地"
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN",
+    "sample": "14",
+    "digits": "123456789",
+    "hint": {
+      "en": "House number, kept from the old street",
+      "zh": "沿用旧街的门牌号"
+    }
+  },
+  "sources": [],
+  "notes": "The mine under Harrow Street is eating it, and the houses are leaving one at a time on trailers. A house keeps its number for the journey, with the old street struck out and a blank for the new one, so that the post can follow. By custom the lamp in the front window is left on.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 250,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 250,
+        "fill": "#00000000"
+      },
+      {
+        "id": "oval",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 250,
+        "viewBox": [
+          0,
+          0,
+          340,
+          250
+        ],
+        "markup": "<ellipse cx=\"170\" cy=\"125\" rx=\"167\" ry=\"122\" fill=\"#0F3D2E\"/><ellipse cx=\"170\" cy=\"125\" rx=\"158\" ry=\"113\" fill=\"#F3EBD3\"/><ellipse cx=\"170\" cy=\"125\" rx=\"151\" ry=\"106\" fill=\"#14513C\"/><path d=\"M30 60 q18 -14 26 2 q-10 16 -26 -2 Z M288 196 q16 -4 14 -18 q-20 -2 -14 18 Z\" fill=\"#6A3A20\"/><circle cx=\"170\" cy=\"14\" r=\"4.6\" fill=\"#B79A5B\"/><circle cx=\"170\" cy=\"236\" r=\"4.6\" fill=\"#B79A5B\"/>"
+      },
+      {
+        "id": "street",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 84,
+        "y": 48,
+        "width": 172,
+        "size": 14,
+        "text": "HARROW STREET",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3EBD3",
+        "letterSpacing": 1,
+        "stroke": "#F3EBD3",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "strike",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 78,
+        "y": 46,
+        "width": 184,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          184,
+          18
+        ],
+        "markup": "<path d=\"M0 12 L184 5\" stroke=\"#F0B429\" stroke-width=\"4.4\" fill=\"none\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 80,
+        "width": 160,
+        "size": 88,
+        "text": "14",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3EBD3",
+        "letterSpacing": 4
+      },
+      {
+        "id": "blank",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 90,
+        "y": 196,
+        "width": 160,
+        "height": 6,
+        "viewBox": [
+          0,
+          0,
+          160,
+          6
+        ],
+        "markup": "<path d=\"M0 3 H108\" stroke=\"#F3EBD3\" stroke-width=\"2.4\" stroke-dasharray=\"6 5\"/>"
+      },
+      {
+        "id": "new",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 202,
+        "y": 185,
+        "width": 56,
+        "size": 12,
+        "text": "STREET",
+        "font": "cinzel",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F3EBD3",
+        "letterSpacing": 0.6,
+        "stroke": "#F3EBD3",
+        "strokeWidth": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-you-are-it",
+  "names": {
+    "en": "You Are It",
+    "zh": "轮到你捉了"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "rites",
+  "setting": {
+    "id": "festivals",
+    "names": {
+      "en": "Fairs and festivals",
+      "zh": "集市与节庆"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\I\\T NN NNN",
+    "sample": "IT 31 804",
+    "hint": {
+      "en": "Times the plate has been passed on",
+      "zh": "这块牌被传过的次数"
+    },
+    "segments": [
+      {
+        "layer": "it",
+        "pattern": "\\I\\T",
+        "sample": "IT"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN NNN",
+        "sample": "31 804"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2538, the freight yards above Ceres. Two bored apprentices began a game of tag with their tugs in 2447 and nobody has been able to end it. There is one plate in the whole register, a hand in magenta paint slapped on by the last holder's manipulator, and the tug that wears it has right of way because everybody else is leaving.",
+  "design": {
+    "plate": {
+      "width": 260,
+      "height": 300,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 300,
+        "fill": "#00000000"
+      },
+      {
+        "id": "hand",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 300,
+        "viewBox": [
+          0,
+          0,
+          260,
+          300
+        ],
+        "markup": "<g fill=\"#E5207F\"><rect x=\"66\" y=\"34\" width=\"36\" height=\"130\" rx=\"18\" transform=\"rotate(-13 84 164)\"/><rect x=\"103.5\" y=\"10\" width=\"37\" height=\"150\" rx=\"18.5\" transform=\"rotate(-4 122 160)\"/><rect x=\"144\" y=\"16\" width=\"36\" height=\"146\" rx=\"18\" transform=\"rotate(5 162 162)\"/><rect x=\"183\" y=\"46\" width=\"32\" height=\"122\" rx=\"16\" transform=\"rotate(15 199 168)\"/><path d=\"M62 150 Q132 122 214 150 Q226 210 196 252 Q160 292 112 284 Q70 276 50 236 L14 190 Q2 172 18 162 Q34 154 46 168 L64 188Z\"/><circle cx=\"30\" cy=\"110\" r=\"7\"/><circle cx=\"18\" cy=\"128\" r=\"4\"/><circle cx=\"236\" cy=\"190\" r=\"6\"/><circle cx=\"246\" cy=\"172\" r=\"3.4\"/><circle cx=\"222\" cy=\"268\" r=\"8\"/><circle cx=\"240\" cy=\"280\" r=\"3.6\"/><circle cx=\"142\" cy=\"2.6\" r=\"2.6\"/><path d=\"M120 280 q4 14 1 18 q-6 0 -5 -18Z M158 276 q5 16 2 22 q-8 0 -8 -20Z\"/></g><g stroke=\"#F56FB0\" stroke-width=\"3\" fill=\"none\"><path d=\"M74 92q10 4 20 0M112 70q11 4 22 0M153 74q10 4 21 1M194 100q9 5 18 3M114 112q11 4 22 0M152 114q10 4 20 1\"/></g>"
+      },
+      {
+        "id": "it",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 162,
+        "width": 112,
+        "size": 58,
+        "text": "IT",
+        "font": "barlow-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 82,
+        "y": 234,
+        "width": 108,
+        "size": 22,
+        "text": "31 804",
+        "font": "barlow-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFE14A"
+      }
+    ]
+  }
+}

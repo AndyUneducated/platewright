@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-crane-sock",
+  "names": {
+    "en": "Union of Tower Crane Drivers, Skerrin City",
+    "zh": "斯凯林市塔吊司机工会"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "sky",
+  "setting": {
+    "id": "high-and-windy",
+    "names": {
+      "en": "High and windy places",
+      "zh": "高处与风中"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN M",
+    "sample": "118 M",
+    "hint": {
+      "en": "Height of the hook above the street",
+      "zh": "吊钩离地高度"
+    }
+  },
+  "sources": [],
+  "notes": "By a ruling won in a strike, a tower crane in Skerrin is a vehicle: it carries a driver to work and back, only upward. Its plate has to tell the next crane two things, how high the hook hangs and what the wind is doing, so it is a windsock. When the last ring stands out straight, everyone climbs down.",
+  "design": {
+    "plate": {
+      "width": 600,
+      "height": 210,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 210,
+        "fill": "#00000000"
+      },
+      {
+        "id": "sock",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 210,
+        "viewBox": [
+          0,
+          0,
+          600,
+          210
+        ],
+        "markup": "<path d=\"M14 6 V204\" stroke=\"#4B5358\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M14 40 L48 28 M14 100 L48 100 M14 160 L48 174\" stroke=\"#4B5358\" stroke-width=\"3\"/><path d=\"M48 22 Q330 34 586 74 Q594 100 586 128 Q330 168 48 180 Z\" fill=\"#FFFFFF\"/><path d=\"M48 22 L120 25.600 Q134 100 120 176 L48 180 Z M398 47 L486 58 Q496 100 486 146 L398 158 Q410 100 398 47 Z\" fill=\"#D8236B\"/><path d=\"M548 67 L586 74 Q594 100 586 128 L548 136 Q556 100 548 67 Z\" fill=\"#D8236B\"/><ellipse cx=\"48\" cy=\"101\" rx=\"16\" ry=\"79\" fill=\"#7D1440\"/><ellipse cx=\"48\" cy=\"101\" rx=\"16\" ry=\"79\" fill=\"none\" stroke=\"#4B5358\" stroke-width=\"4\"/><path d=\"M130 158 Q300 150 390 140 M412 138 Q500 128 580 116\" stroke=\"#E3D5DB\" stroke-width=\"4\" fill=\"none\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 66,
+        "width": 254,
+        "size": 56,
+        "text": "118 M",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1520",
+        "letterSpacing": 3
+      },
+      {
+        "id": "union",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 138,
+        "y": 132,
+        "width": 250,
+        "size": 9,
+        "text": "STOP AT FORCE 6",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A1520",
+        "letterSpacing": 3
+      },
+      {
+        "id": "six",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 408,
+        "y": 82,
+        "width": 74,
+        "size": 40,
+        "text": "6",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      }
+    ]
+  }
+}

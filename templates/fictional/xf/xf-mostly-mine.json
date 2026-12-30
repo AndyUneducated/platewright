@@ -1,0 +1,162 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-mostly-mine",
+  "names": {
+    "en": "Penny Savings Bank of Ardle, Car on Instalments",
+    "zh": "阿德尔储蓄银行·分期之车"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "courts-and-registries",
+    "names": {
+      "en": "Courts and registries",
+      "zh": "法庭与登记处"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN%",
+    "sample": "62%",
+    "digits": "123456789",
+    "hint": {
+      "en": "Share of the car that is paid off",
+      "zh": "已付清的比例"
+    }
+  },
+  "sources": [],
+  "notes": "Ardle's savings bank dislikes embarrassing its debtors in private and so does it openly. The coloured film on the plate is pulled along on the first of each month until the grey has gone, and the street gives a cheer. Those who sell their cars before the end are said to have sold the back seat.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 112,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 112,
+        "fill": "#4A4F5C"
+      },
+      {
+        "id": "film",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 112,
+        "viewBox": [
+          0,
+          0,
+          300,
+          112
+        ],
+        "markup": "<path d=\"M0 0 H285 L290 14 L285 28 L290 42 L285 56 L290 70 L285 84 L290 98 L285 112 H0 Z\" fill=\"#F7C6B0\"/>"
+      },
+      {
+        "id": "hatch",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 292,
+        "y": 0,
+        "width": 168,
+        "height": 112,
+        "viewBox": [
+          0,
+          0,
+          168,
+          112
+        ],
+        "markup": "<path d=\"M0 112 L40 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M24 112 L64 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M48 112 L88 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M72 112 L112 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M96 112 L136 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M120 112 L160 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M144 112 L184 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M168 112 L208 0\" stroke=\"#596070\" stroke-width=\"3\"/><path d=\"M192 112 L232 0\" stroke=\"#596070\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 22,
+        "width": 182,
+        "size": 68,
+        "text": "62%",
+        "font": "gothic-a1",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#33261F",
+        "letterSpacing": 1
+      },
+      {
+        "id": "mine",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 208,
+        "y": 34,
+        "width": 74,
+        "size": 16,
+        "text": "MINE",
+        "font": "gothic-a1",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#33261F"
+      },
+      {
+        "id": "since",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 208,
+        "y": 64,
+        "width": 74,
+        "size": 9,
+        "text": "and rising",
+        "font": "gothic-a1",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#33261F"
+      },
+      {
+        "id": "bank",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 306,
+        "y": 34,
+        "width": 144,
+        "size": 16,
+        "text": "THE BANK'S",
+        "font": "gothic-a1",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#E9EBEF"
+      },
+      {
+        "id": "for",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 306,
+        "y": 64,
+        "width": 144,
+        "size": 9,
+        "text": "for now",
+        "font": "gothic-a1",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#E9EBEF"
+      }
+    ]
+  }
+}

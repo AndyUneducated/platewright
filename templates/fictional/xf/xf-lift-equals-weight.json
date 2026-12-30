@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-lift-equals-weight",
+  "names": {
+    "en": "Even Keel, Lift Equals Weight",
+    "zh": "平衡证：升力等于重量"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "sky",
+  "setting": {
+    "id": "floating-and-falling",
+    "names": {
+      "en": "Floating and falling places",
+      "zh": "漂浮与坠落之地"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N NNN KG",
+    "sample": "2 418 KG",
+    "hint": {
+      "en": "Mass, equal to lift",
+      "zh": "质量（与升力相等）"
+    }
+  },
+  "sources": [],
+  "notes": "Year 12,900. The skies of Ooma have no floor, so the only law is that what you hang must weigh what your bubble lifts. The disc is the bubble and the block is the house, and the number between them is both. Nobody has ever needed to be fined for a false declaration.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 190,
+        "fill": "#DCEBF3"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          420,
+          190
+        ],
+        "markup": "<circle cx=\"82\" cy=\"78\" r=\"70\" fill=\"#1449C6\"/><path d=\"M82 148 V170 H366 V150\" stroke=\"#101418\" stroke-width=\"2.4\" fill=\"none\"/><rect x=\"342\" y=\"110\" width=\"48\" height=\"48\" fill=\"#101418\"/><path d=\"M224 170 l-9 14 h18 Z\" fill=\"#101418\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 166,
+        "y": 40,
+        "width": 236,
+        "size": 50,
+        "text": "2 418 KG",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#101418",
+        "letterSpacing": 1,
+        "stroke": "#101418",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "eq",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 168,
+        "y": 108,
+        "width": 160,
+        "size": 9,
+        "text": "NO MORE, NO LESS",
+        "font": "share-tech",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#101418",
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}

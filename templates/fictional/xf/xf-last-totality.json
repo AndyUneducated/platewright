@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-last-totality",
+  "names": {
+    "en": "Seat for the Last Total Eclipse",
+    "zh": "末次日全食观礼席"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "orbit",
+  "setting": {
+    "id": "old-moons",
+    "names": {
+      "en": "Old moons",
+      "zh": "苍老的卫星"
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN · NNN",
+    "sample": "14 · 207",
+    "hint": {
+      "en": "Row in the shadow + seat",
+      "zh": "影中排号 + 座号"
+    }
+  },
+  "sources": [],
+  "notes": "Year 600,000,000 or so. The Moon has been leaving by a few centimetres a year, and after this one it will look too small to cover the Sun. Rafts were let into the shadow by row and seat, and the pass is cut to the shape of the last bit of Sun before the dark; the missing part was kept by the Moon.",
+  "design": {
+    "plate": {
+      "width": 260,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 190,
+        "fill": "#00000000"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          260,
+          190
+        ],
+        "markup": "<defs><linearGradient id=\"u\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFF3B0\"/><stop offset=\"1\" stop-color=\"#FFC21F\"/></linearGradient></defs><path d=\"M6 26 A128 128 0 1 0 254 26 A126 118 0 0 1 6 26 Z\" fill=\"url(#u)\" stroke=\"#E08A00\" stroke-width=\"2.5\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 45,
+        "y": 144,
+        "width": 170,
+        "size": 23,
+        "text": "14 · 207",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2C00",
+        "arc": -29,
+        "letterSpacing": 2
+      },
+      {
+        "id": "last",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 130,
+        "width": 144,
+        "size": 6.5,
+        "text": "THE LAST ONE",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A85400",
+        "arc": -22,
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

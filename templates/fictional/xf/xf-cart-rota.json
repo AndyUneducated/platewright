@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-cart-rota",
+  "names": {
+    "en": "Shared Cart of Nether Mire",
+    "zh": "下沼村共用车轮值牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "land",
+  "setting": {
+    "id": "far-hamlets",
+    "names": {
+      "en": "Hamlets of the far future",
+      "zh": "远未来的村落"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLL ○○○○●○○○",
+    "sample": "MIRE ○○○○●○○○",
+    "hint": {
+      "en": "Name of the cart; the filled hole is the house whose turn it is",
+      "zh": "车名；实心孔为当值的一户"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLL",
+        "sample": "MIRE",
+        "label": {
+          "en": "Cart",
+          "zh": "车名"
+        }
+      },
+      {
+        "layer": "pegs",
+        "pattern": "",
+        "sample": "○○○○●○○○",
+        "label": {
+          "en": "Pegs (one filled)",
+          "zh": "木钉（一枚实心）"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 12,040. Nether Mire has eight houses, one cart and no memory of ever having had a government. The plate is the rota itself, a plank from the old bridge with a hole for each house: the red peg says whose week it is, and moving it is all the paperwork there is. Edit the row of holes to pass the cart on.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#00000000"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          300,
+          150
+        ],
+        "markup": "<defs><clipPath id=\"c\"><path d=\"M6 22 L20 6 H283 L295 18 L292 132 L281 145 H15 L4 131 Z\"/></clipPath></defs><path d=\"M6 22 L20 6 H283 L295 18 L292 132 L281 145 H15 L4 131 Z\" fill=\"#C99C66\"/><g clip-path=\"url(#c)\"><path d=\"M4 8 C80 11.4 190 6.3 296 6.3\" fill=\"none\" stroke=\"#A97843\" stroke-width=\"0.7\"/><path d=\"M4 17.5 C80 15.4 190 17.6 296 15\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1.6\"/><path d=\"M4 27 C80 28 190 28.9 296 28.6\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1\"/><path d=\"M4 36.5 C80 38.4 190 40.3 296 36.7\" fill=\"none\" stroke=\"#A97843\" stroke-width=\"1.3\"/><path d=\"M4 46 C80 45.4 190 45.9 296 47.4\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1.5\"/><path d=\"M4 55.5 C80 59.3 190 55.2 296 54.6\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1.4\"/><path d=\"M4 65 C80 63.2 190 67.5 296 65.2\" fill=\"none\" stroke=\"#A97843\" stroke-width=\"0.9\"/><path d=\"M4 74.5 C80 74.1 190 69.6 296 74.4\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1.1\"/><path d=\"M4 84 C80 86.1 190 80 296 85.8\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1\"/><path d=\"M4 93.5 C80 92.1 190 94 296 90.9\" fill=\"none\" stroke=\"#A97843\" stroke-width=\"1.2\"/><path d=\"M4 103 C80 101.2 190 103.6 296 100.9\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1.6\"/><path d=\"M4 112.5 C80 115.3 190 116.7 296 111.6\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"0.8\"/><path d=\"M4 122 C80 123.3 190 122 296 119.4\" fill=\"none\" stroke=\"#A97843\" stroke-width=\"1.4\"/></g><path d=\"M6 22 L20 6 H283 L295 18 L292 132 L281 145 H15 L4 131 Z\" fill=\"none\" stroke=\"#7B5430\" stroke-width=\"2.5\"/><ellipse cx=\"243\" cy=\"46\" rx=\"9\" ry=\"5\" fill=\"#9A6A39\"/><ellipse cx=\"243\" cy=\"46\" rx=\"4.5\" ry=\"2.4\" fill=\"#7B5430\"/><circle cx=\"20\" cy=\"22\" r=\"4.5\" fill=\"#4B321C\"/><circle cx=\"279\" cy=\"22\" r=\"4.5\" fill=\"#4B321C\"/><path d=\"M20 22 C12 8 20 2 30 0 M279 22 C290 10 284 2 272 0\" fill=\"none\" stroke=\"#E5D9BE\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 20,
+        "width": 170,
+        "size": 46,
+        "text": "MIRE",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#452B14",
+        "letterSpacing": 4
+      },
+      {
+        "id": "art2",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          300,
+          150
+        ],
+        "markup": "<path d=\"M24 78 H276\" stroke=\"#7B5430\" stroke-width=\"1.4\" fill=\"none\"/>"
+      },
+      {
+        "id": "pegs",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 88,
+        "width": 256,
+        "size": 24,
+        "text": "○○○○●○○○",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A3231B",
+        "letterSpacing": 4
+      },
+      {
+        "id": "houses",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 124,
+        "width": 248,
+        "size": 8,
+        "text": "ODA  PELL  WICK  THE TWINS  BRAM  OLD SU  FERN  ANYONE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#452B14",
+        "letterSpacing": 0.5
+      }
+    ]
+  }
+}

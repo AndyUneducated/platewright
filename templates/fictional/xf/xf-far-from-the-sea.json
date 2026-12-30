@@ -1,0 +1,100 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-far-from-the-sea",
+  "names": {
+    "en": "One Land, Far from the Sea",
+    "zh": "独一大陆：离海甚远"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "land",
+  "setting": {
+    "id": "late-earth",
+    "names": {
+      "en": "Late Earth",
+      "zh": "迟暮地球"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N NNN",
+    "sample": "6 480",
+    "hint": {
+      "en": "Distance to the coast, in thousand paces",
+      "zh": "距海岸的里程（千步）"
+    }
+  },
+  "sources": [],
+  "notes": "Year 250,000,000. The continents have run together into one, most of it desert, and the people who live there are descended from something like a mouse. They have never seen the sea and speak of it a great deal. The number is the distance to the coast from the owner's burrow; the low ones are fashionable and mostly invented.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 150,
+      "cornerRadius": 30
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 150,
+        "fill": "#EC9A5F"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          340,
+          150
+        ],
+        "markup": "<path d=\"M12 104 C70 92 120 112 180 100 C240 90 290 104 332 94\" stroke=\"#D57C40\" stroke-width=\"3\" fill=\"none\"/><path d=\"M10 122 C80 112 130 130 200 118 C260 108 300 120 334 112\" stroke=\"#D57C40\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"318\" cy=\"24\" r=\"6\" fill=\"#1767C4\"/><path d=\"M308 26 C250 34 130 24 66 40\" stroke=\"#4A2413\" stroke-width=\"1.6\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\" fill=\"none\"/><g fill=\"#4A2413\"><ellipse cx=\"46\" cy=\"70\" rx=\"13\" ry=\"11\"/><ellipse cx=\"28\" cy=\"53\" rx=\"4.5\" ry=\"7.5\" transform=\"rotate(-28 28 53)\"/><ellipse cx=\"40\" cy=\"46\" rx=\"4.5\" ry=\"8\"/><ellipse cx=\"54\" cy=\"46\" rx=\"4.5\" ry=\"8\"/><ellipse cx=\"65\" cy=\"54\" rx=\"4.5\" ry=\"7.5\" transform=\"rotate(28 65 54)\"/></g>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 48,
+        "width": 216,
+        "size": 52,
+        "text": "6 480",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A2413",
+        "letterSpacing": 4
+      },
+      {
+        "id": "sea",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 122,
+        "width": 200,
+        "size": 8,
+        "text": "THOUSAND PACES FROM THE SEA",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#4A2413",
+        "letterSpacing": 1.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-mine-rat",
+  "names": {
+    "en": "Rat of the Peace Treaty",
+    "zh": "和约之鼠"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "minds",
+  "setting": {
+    "id": "working-animals",
+    "names": {
+      "en": "Working animals",
+      "zh": "役用生灵"
+    }
+  },
+  "category": "military",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\N\\I\\B NN.N",
+    "sample": "NIB 31.4",
+    "hint": {
+      "en": "Name, and hectares made safe",
+      "zh": "名字与已排除隐患的公顷数"
+    },
+    "segments": [
+      {
+        "layer": "name",
+        "pattern": "",
+        "sample": "NIB",
+        "label": {
+          "en": "Name",
+          "zh": "名字"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN.N",
+        "sample": "31.4"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2251. The treaty that ended the last border war had a clause about who may enter the fields first, and the answer was rats, who are too light to set anything off. Each is an accredited vehicle of the treaty powers and may not be delayed. The patch sits on her harness; the number is the land that farmers have walked on since.",
+  "design": {
+    "plate": {
+      "width": 96,
+      "height": 52,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 52,
+        "fill": "#FF7A1A"
+      },
+      {
+        "id": "rat",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 96,
+        "height": 52,
+        "viewBox": [
+          0,
+          0,
+          96,
+          52
+        ],
+        "markup": "<path d=\"M3 3H93V49H3Z\" fill=\"none\" stroke=\"#7A2E00\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/><path d=\"M10 34 q0 -12 12 -12 q4 -6 7 -1 q9 2 12 9 q-1 4 -8 4 h-23Z M10 33 q-7 0 -5 8 q2 5 12 3\" fill=\"none\" stroke=\"#2A1206\" stroke-width=\"0\"/><path d=\"M9 34 q0 -13 13 -13 q3 -6 7 -1 q9 2 12 10 q-1 4 -8 4Z\" fill=\"#2A1206\"/><circle cx=\"35\" cy=\"27\" r=\"1.2\" fill=\"#FF7A1A\"/><path d=\"M10 33q-7 3 -4 8q8 4 20 1\" fill=\"none\" stroke=\"#2A1206\" stroke-width=\"1.8\"/><path d=\"M18 34v3M31 34v3\" stroke=\"#2A1206\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "name",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 9,
+        "width": 34,
+        "size": 8,
+        "text": "NIB",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#2A1206"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 11,
+        "width": 42,
+        "size": 18,
+        "text": "31.4",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A1206"
+      },
+      {
+        "id": "h",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 35,
+        "width": 42,
+        "size": 5.6,
+        "text": "HECTARES SAFE",
+        "font": "saira-condensed",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A1206"
+      }
+    ]
+  }
+}

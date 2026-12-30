@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-swims-to-work",
+  "names": {
+    "en": "Tide Office, Swimmer's Cap",
+    "zh": "潮汐局通勤泳帽"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "sea",
+  "setting": {
+    "id": "seabed-cities",
+    "names": {
+      "en": "Seabed cities",
+      "zh": "海底城市"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\L N NN·NN",
+    "sample": "L 3 07·40",
+    "hint": {
+      "en": "Lane, and the tide one swims in on",
+      "zh": "泳道与进城所乘的潮时"
+    },
+    "digits": "01234567",
+    "segments": [
+      {
+        "layer": "lane",
+        "pattern": "\\L N",
+        "sample": "L 3",
+        "label": {
+          "en": "Lane",
+          "zh": "泳道"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN·NN",
+        "sample": "07·40"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2328. The outer suburbs went under and the ferry costs a day's pay, so a third of the city swims to work with its clothes in a bag. The tide office gives each swimmer a lane, a tide and a cap in the colour of the district. Lifeguards know their regulars. A cap found floating is taken to the office at once, and somebody goes to the door.",
+  "design": {
+    "plate": {
+      "width": 250,
+      "height": 216,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 216,
+        "fill": "#00000000"
+      },
+      {
+        "id": "cap",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 216,
+        "viewBox": [
+          0,
+          0,
+          250,
+          216
+        ],
+        "markup": "<path d=\"M14 150 C10 60 60 10 125 10 S240 60 236 150 Q180 172 125 172 T14 150Z\" fill=\"#E6EF3A\"/><path d=\"M125 10 C100 10 84 18 74 28 Q60 90 66 166 Q94 172 125 172 T184 166 Q190 90 176 28 C164 16 146 10 125 10Z\" fill=\"#F5F9A6\"/><path d=\"M14 150 Q70 172 125 172 T236 150 L235 162 Q180 185 125 185 T15 162Z\" fill=\"#0B7A8C\"/><path d=\"M34 176 Q24 206 60 208M216 176 Q226 206 190 208\" fill=\"none\" stroke=\"#0B7A8C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M40 70q12 -26 34 -38\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M80 136q7.500 -7 15 0t15 0t15 0t15 0t15 0t15 0\" stroke=\"#0B7A8C\" stroke-width=\"4\" fill=\"none\"/>"
+      },
+      {
+        "id": "lane",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 42,
+        "width": 62,
+        "size": 24,
+        "text": "L 3",
+        "font": "barlow-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#0B7A8C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 80,
+        "width": 106,
+        "size": 36,
+        "text": "07·40",
+        "font": "barlow-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#0B7A8C"
+      },
+      {
+        "id": "w",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 150,
+        "width": 90,
+        "size": 7,
+        "text": "WORK IS THAT WAY",
+        "font": "barlow-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#0B7A8C"
+      }
+    ]
+  }
+}

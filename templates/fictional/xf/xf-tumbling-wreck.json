@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-tumbling-wreck",
+  "names": {
+    "en": "Tumbling Wreck, Forty-One Seconds",
+    "zh": "翻滚残骸：四十一秒一周"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "orbit",
+  "setting": {
+    "id": "lone-orbits",
+    "names": {
+      "en": "Lone orbits",
+      "zh": "孤轨"
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "T-NN",
+    "sample": "T-41",
+    "hint": {
+      "en": "Seconds for one turn, on all four arms",
+      "zh": "翻滚一周的秒数（四臂同文）"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "T-NN",
+        "sample": "T-41"
+      },
+      {
+        "layer": "east",
+        "pattern": "",
+        "sample": "T-41",
+        "mirror": {
+          "of": "serial"
+        }
+      },
+      {
+        "layer": "south",
+        "pattern": "",
+        "sample": "T-41",
+        "mirror": {
+          "of": "serial"
+        }
+      },
+      {
+        "layer": "west",
+        "pattern": "",
+        "sample": "T-41",
+        "mirror": {
+          "of": "serial"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 3,980. A derelict in a tumble shows its plate for a second or two and never the same way up, so the salvage mutual bolts on a cross with the number on every arm. T-41 means one turn in forty-one seconds: match that before you reach out a hand. A new one is needed whenever somebody bumps it.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 300,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 300,
+        "fill": "#00000000"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 300,
+        "viewBox": [
+          0,
+          0,
+          300,
+          300
+        ],
+        "markup": "<path d=\"M100 4 H200 V100 H296 V200 H200 V296 H100 V200 H4 V100 H100 Z\" fill=\"#F04E23\" stroke=\"#FFFFFF\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M150 100 L200 150 L150 200 L100 150 Z\" fill=\"#FFFFFF\"/><path d=\"M168 134 A24 24 0 1 0 173 158\" stroke=\"#F04E23\" stroke-width=\"7\" fill=\"none\"/><path d=\"M160 138 L178 142 L176 122 Z\" fill=\"#F04E23\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 30,
+        "width": 92,
+        "size": 28,
+        "text": "T-41",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": 0,
+        "letterSpacing": 1
+      },
+      {
+        "id": "east",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 136,
+        "width": 92,
+        "size": 28,
+        "text": "T-41",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": 90,
+        "letterSpacing": 1
+      },
+      {
+        "id": "south",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 242,
+        "width": 92,
+        "size": 28,
+        "text": "T-41",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": 180,
+        "letterSpacing": 1
+      },
+      {
+        "id": "west",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": -2,
+        "y": 136,
+        "width": 92,
+        "size": 28,
+        "text": "T-41",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "rotation": -90,
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

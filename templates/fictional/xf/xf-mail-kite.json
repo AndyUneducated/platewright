@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-mail-kite",
+  "names": {
+    "en": "Outer Lights Board, Mail Kite",
+    "zh": "外海灯塔局·邮筝"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "sky",
+  "setting": {
+    "id": "high-and-windy",
+    "names": {
+      "en": "High and windy places",
+      "zh": "高处与风中"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN-N",
+    "sample": "12-7",
+    "digits": "123456789",
+    "hint": {
+      "en": "Kilograms of mail + strongest wind, on the Board's scale",
+      "zh": "邮件公斤数 + 可承受最大风级"
+    }
+  },
+  "sources": [],
+  "notes": "Boats cannot land at the outer lights for half the year, so the Board flies the letters over on a kite of sailcloth and bamboo. In law it is an aircraft without a crew and must be marked so that a telescope can read it. The bows on the tail are one for each keeper who has a birthday that month.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 560,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 560,
+        "fill": "#00000000"
+      },
+      {
+        "id": "sail",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 560,
+        "viewBox": [
+          0,
+          0,
+          320,
+          560
+        ],
+        "markup": "<path d=\"M160 6 L314 150 L160 150 Z\" fill=\"#F7F3E8\"/><path d=\"M160 6 L6 150 L160 150 Z\" fill=\"#F47B3B\"/><path d=\"M6 150 L160 380 V150 Z\" fill=\"#F7F3E8\"/><path d=\"M314 150 L160 380 V150 Z\" fill=\"#F47B3B\"/><path d=\"M160 6 L314 150 L160 380 L6 150 Z\" fill=\"none\" stroke=\"#3B2C5A\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M160 6 V380 M6 150 H314\" stroke=\"#3B2C5A\" stroke-width=\"3\"/><path d=\"M160 380 C130 420 200 440 170 480 S130 520 160 552\" fill=\"none\" stroke=\"#3B2C5A\" stroke-width=\"2.4\"/><path d=\"M158 414 l-20 -9 v18 Z M158 414 l20 -9 v18 Z M176 462 l-20 -9 v18 Z M176 462 l20 -9 v18 Z M150 512 l-20 -9 v18 Z M150 512 l20 -9 v18 Z\" fill=\"#F47B3B\" stroke=\"#3B2C5A\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "patch",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 62,
+        "y": 108,
+        "width": 196,
+        "height": 100,
+        "fill": "#F7F3E8",
+        "radius": 6,
+        "stroke": "#3B2C5A",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 120,
+        "width": 176,
+        "size": 52,
+        "text": "12-7",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2C5A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "board",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 185,
+        "width": 176,
+        "size": 10,
+        "text": "OUTER LIGHTS MAIL",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3B2C5A",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}

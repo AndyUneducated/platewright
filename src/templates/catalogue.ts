@@ -4,14 +4,22 @@
  */
 
 import type { MessageKey } from "../i18n";
-import type { Series } from "../model/types";
-import { byClass } from "./classes";
+import { SCENES, type Series } from "../model/types";
+import { byClass, byScene, bySetting } from "./classes";
 import { countryName } from "./countries";
-import { collatorOf, collectionOrder, fold, GROUPS, hasCollections, NATIONAL, subdivisionName, type Group, type Place, type TemplateMeta } from "./library";
+import { collatorOf, collectionOrder, fold, GROUPS, hasCollections, NATIONAL, subdivisionName, subdivisionOrder, type Group, type Place, type TemplateMeta } from "./library";
 
 type Language = "en" | "zh";
 /** A name from the data, or a word of the interface. */
-export type Label = { text: string } | { key: MessageKey };
+type Word = { text: string } | { key: MessageKey };
+/** One of these, or a place within another: "Land · Cities". */
+export type Label = Word | { parts: [Word, Word] };
+
+/** What a label says, with the words of the interface from `t`. */
+export function labelText(label: Label, t: (key: MessageKey) => string): string {
+  if ("parts" in label) return label.parts.map((part) => labelText(part, t)).join(" · ");
+  return "key" in label ? t(label.key) : label.text;
+}
 
 export interface CatalogueNode {
   /** Its address below #/templates/, for example "north-america/us/us-tx". */
@@ -69,14 +77,11 @@ function countryNode(parent: CatalogueNode, group: Group, country: string, name:
     node.children.push(sets);
   }
   if (metas.some((m) => m.subdivision)) {
-    const { compare } = collatorOf(language);
-    const places = [...Map.groupBy(metas, (m) => m.subdivision ?? NATIONAL)]
-      // Without a name, the national plates come first.
-      .map(([code, list]) => ({ code, list, name: code === NATIONAL ? "" : subdivisionName(code)[language] }))
-      .sort((a, b) => compare(a.name, b.name));
-    for (const p of places) {
-      const label: Label = p.code === NATIONAL ? { key: "catalogue.national" } : { text: p.name };
-      node.children.push({ path: `${path}/${p.code.toLowerCase()}`, kind: "subdivision", label, group, country, subdivision: p.code, parent: node, children: [], metas: p.list });
+    const order = subdivisionOrder(country, language);
+    const places = [...Map.groupBy(metas, (m) => m.subdivision ?? NATIONAL)].sort(([a], [b]) => order(a, b));
+    for (const [code, list] of places) {
+      const label: Label = code === NATIONAL ? { key: "catalogue.national" } : { text: subdivisionName(code)[language] };
+      node.children.push({ path: `${path}/${code.toLowerCase()}`, kind: "subdivision", label, group, country, subdivision: code, parent: node, children: [], metas: list });
     }
   }
   return node;
@@ -112,11 +117,11 @@ export function pathOf({ group, country, subdivision }: Place): string {
 export interface Cell {
   meta: TemplateMeta | null;
   caption: string;
-  /** On a shelf gathered from several small ones: the class or country the plate would have stood under. */
+  /** On a shelf gathered from several small ones: the class, scene, setting or country the plate would have stood under. */
   under?: Label;
 }
 
-/** What stands below a plate. On a gathered shelf it starts with the class or country, once. */
+/** What stands below a plate. On a gathered shelf it starts with what it would have stood under, once. */
 export function captionOf({ caption, under }: Cell, labelOf: (label: Label) => string): string {
   if (!under) return caption;
   const head = labelOf(under);
@@ -143,6 +148,8 @@ export type SetsBy = "format" | "place";
 export const UNDIVIDED = 6;
 /** Fewer plates than this make no shelf of their own when they can be gathered with others. */
 export const SHELF_FROM = 3;
+/** A scene with more plates than this is divided by setting. */
+export const WHOLE_SCENE = 30;
 /** Members of a family up to this number are the columns of all its sets. */
 export const SHARED_COLUMNS = 12;
 
@@ -171,9 +178,13 @@ export function shelvesOf(node: CatalogueNode, metas: TemplateMeta[], { language
   const singles = metas.filter((m) => !m.series);
   const inSets = metas.filter((m) => m.series);
   const all: Label = { key: "shelf.all" };
-  const divided = !isCollection(node.country as string) && node.metas.length > UNDIVIDED;
+  // By scene where the plates have scenes, else by class. A collection without scenes is not divided.
+  const scenes = node.metas.every((m) => m.scene);
+  const divided = (scenes || !isCollection(node.country as string)) && node.metas.length > UNDIVIDED;
   const shelves = divided
-    ? gatherClasses(byClass(singles, language, compare).map((c) => shelf(c.id, { key: `class.${c.id}` }, c.metas, {}, node.subdivision)))
+    ? scenes
+      ? gatherSmall(byScene(singles, language, compare).map((s) => shelf(s.id, { key: `scene.${s.id}` }, s.metas, {}, node.subdivision))).flatMap((s) => bySettings(s, language))
+      : gatherSmall(byClass(singles, language, compare).map((c) => shelf(c.id, { key: `class.${c.id}` }, c.metas, {}, node.subdivision)))
     : singles.length > 0 ? [shelf("all", all, inOrder(singles, language), {}, node.subdivision)] : [];
   const sets = (node.kind === "country" ? node : node.parent)?.children.find((c) => c.kind === "sets");
   if (!sets || inSets.length === 0) return shelves;
@@ -190,8 +201,23 @@ function familyShelves(sets: CatalogueNode, metas: TemplateMeta[], shelf: (famil
     .map(({ family, list }, _, all) => shelf(family, list, all.length === 1));
 }
 
-/** Two and more small classes become one shelf at the end. A single one stays: gathering it would only hide its name. */
-function gatherClasses(shelves: Shelf[]): Shelf[] {
+/** The shelf of a scene, or one for each of its settings when it is long. The small ones share the last. */
+function bySettings(scene: Shelf, language: Language): Shelf[] {
+  if (scene.count <= WHOLE_SCENE || !("key" in scene.title)) return [scene];
+  const { title } = scene;
+  const cells = new Map(scene.cells.map((c) => [c.meta, c]));
+  const settings = bySetting(scene.cells.flatMap((c) => c.meta ?? []), language, collatorOf(language).compare)
+    .map((s) => ({ ...s, cells: s.metas.map((m) => cells.get(m) as Cell) }));
+  const shelves = settings.filter((s) => s.cells.length >= SHELF_FROM)
+    .map((s): Shelf => ({ id: `${scene.id}/${s.id}`, title: { parts: [title, { text: s.names[language] }] }, cells: s.cells, count: s.cells.length }));
+  const few: Cell[] = settings.filter((s) => s.cells.length < SHELF_FROM).flatMap((s) => s.cells.map((c) => ({ ...c, under: { text: s.names[language] } })));
+  // The validator asks for a setting, but a plate without one must not disappear.
+  few.push(...scene.cells.filter((c) => !c.meta?.setting));
+  return few.length > 0 ? [...shelves, { id: `other/${scene.id}`, title: { parts: [title, { key: "shelf.other" }] }, cells: few, count: few.length }] : shelves;
+}
+
+/** Two and more small classes or scenes become one shelf at the end. A single one stays: gathering it would only hide its name. */
+function gatherSmall(shelves: Shelf[]): Shelf[] {
   const few = shelves.filter((s) => s.count < SHELF_FROM);
   if (few.length < 2) return shelves;
   const cells = few.flatMap((s) => s.cells.map((c) => ({ ...c, under: s.title })));
@@ -203,12 +229,13 @@ const byOrder = (a: Ordered, b: Ordered) => a.order - b.order || (a.id < b.id ? 
 /** Sorts plates by family, set and member; those without a set come first. */
 const bySet = ({ series: s }: TemplateMeta) => (s ? (s.family.order * 1000 + s.order) * 1000 + s.member.order : 0);
 
-/** The plates of one place in a row: real ones by class, others by name, and sets at the end. */
+/** The plates of one place in a row: real ones by class, others by scene if they have one and by name, and sets at the end. */
 function inOrder(list: TemplateMeta[], language: Language): TemplateMeta[] {
   const { compare } = collatorOf(language);
   if (list[0] && !isCollection(list[0].country)) return byClass(list, language, compare).flatMap((c) => c.metas);
-  const place = (m: TemplateMeta) => (m.subdivision ? subdivisionName(m.subdivision)[language] : "");
-  return [...list].sort((a, b) => compare(place(a), place(b)) || bySet(a) - bySet(b) || compare(a.names[language], b.names[language]));
+  const order = list[0] ? subdivisionOrder(list[0].country, language) : () => 0;
+  const scene = (m: TemplateMeta) => (m.scene ? SCENES.indexOf(m.scene) : -1);
+  return [...list].sort((a, b) => order(a.subdivision ?? NATIONAL, b.subdivision ?? NATIONAL) || bySet(a) - bySet(b) || scene(a) - scene(b) || compare(a.names[language], b.names[language]));
 }
 
 /**

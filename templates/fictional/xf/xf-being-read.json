@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-being-read",
+  "names": {
+    "en": "Halt, You Are Being Read",
+    "zh": "请停候：正在被阅读"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "worlds",
+  "setting": {
+    "id": "slow-peoples",
+    "names": {
+      "en": "Slow and strange peoples",
+      "zh": "缓慢而奇异的族群"
+    }
+  },
+  "category": "diplomatic",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLLL",
+    "sample": "OMVEY",
+    "hint": {
+      "en": "Five letters, about forty years each",
+      "zh": "五个字母，每个约读四十年"
+    }
+  },
+  "sources": [],
+  "notes": "Year 26,500. The Settled Ones are a kind of mountain and are the politest people known; they insist on reading a visitor's plate before the visitor may go on. Letters turn dark when they have been looked at. The expedition that carries this one was founded by the driver's grandmother, and expects to leave under the driver's granddaughter.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 170,
+      "cornerRadius": 18
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 170,
+        "fill": "#ECE6F7"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 28,
+        "width": 400,
+        "size": 74,
+        "text": "OMVEY",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": {
+          "type": "linear",
+          "angle": 0,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#4B2A8C"
+            },
+            {
+              "offset": 0.46,
+              "color": "#4B2A8C"
+            },
+            {
+              "offset": 0.46,
+              "color": "#CFC3E8"
+            },
+            {
+              "offset": 1,
+              "color": "#CFC3E8"
+            }
+          ]
+        },
+        "letterSpacing": 14
+      },
+      {
+        "id": "track",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 40,
+        "y": 120,
+        "width": 380,
+        "height": 8,
+        "fill": "#CFC3E8",
+        "radius": 4
+      },
+      {
+        "id": "done",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 40,
+        "y": 120,
+        "width": 175,
+        "height": 8,
+        "fill": "#4B2A8C",
+        "radius": 4
+      },
+      {
+        "id": "wait",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 140,
+        "width": 380,
+        "size": 8.4,
+        "text": "PLEASE HOLD STILL · BEGUN 26 417 · THANK YOU FOR YOUR PATIENCE",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6C4DAE",
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

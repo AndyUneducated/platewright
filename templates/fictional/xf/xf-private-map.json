@@ -1,0 +1,183 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-private-map",
+  "names": {
+    "en": "Licence to Know the Way (in Part)",
+    "zh": "（部分）知路许可"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "courts-and-registries",
+    "names": {
+      "en": "Courts and registries",
+      "zh": "法庭与登记处"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN █ NNN █ L",
+    "sample": "41 █ 207 █ C",
+    "hint": {
+      "en": "Digits and a letter, with the owner's deletions",
+      "zh": "数字与字母，其间为图主涂黑的部分"
+    }
+  },
+  "sources": [],
+  "notes": "Year 2305. Every map is somebody's property and the streets are let by the glance. This van may know the ends of its route but not the middle, so it drives the middle blindfold; the landlord's lawyers black out on the plate itself whatever a bystander could use to work out the rest. Drivers say you can read the city from its bars.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "fill": "#F7F7F4"
+      },
+      {
+        "id": "map",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          300,
+          190
+        ],
+        "markup": "<path d=\"M196 18H284V122H196Z\" fill=\"#DCE8D2\"/><path d=\"M196 60 C220 50 240 80 284 66 V84 C240 98 222 70 196 80Z\" fill=\"#A9CBDD\"/><path d=\"M210 18V122M196 104H284M252 18V122M196 36H284\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><circle cx=\"210\" cy=\"36\" r=\"4\" fill=\"#C8372D\"/><circle cx=\"252\" cy=\"104\" r=\"4\" fill=\"#C8372D\"/><g fill=\"#111\"><path d=\"M203 43H278V54H203Z M200 62H262V73H200Z M216 80H290V93H216Z M190 86H206V96H190Z\"/></g><path d=\"M196 18H284V122H196Z\" fill=\"none\" stroke=\"#111\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "bars",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          300,
+          190
+        ],
+        "markup": "<path d=\"M16 60H88V68H16Z M104 60H182V68H104Z M16 74H140V82H16Z M58 164H168V172H58Z M210 164H284V172H210Z\" fill=\"#111\"/>"
+      },
+      {
+        "id": "head",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 20,
+        "width": 170,
+        "size": 9,
+        "text": "This vehicle has seen",
+        "font": "source-serif",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "head2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 37,
+        "width": 170,
+        "size": 9,
+        "text": "the following and will not say so:",
+        "font": "source-serif-italic",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 104,
+        "width": 170,
+        "size": 20,
+        "text": "41 █ 207 █ C",
+        "font": "share-tech-mono",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "foot",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 164,
+        "width": 38,
+        "size": 8,
+        "text": "Signed",
+        "font": "source-serif",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "foot2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 164,
+        "width": 28,
+        "size": 8,
+        "text": "for",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "own",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 130,
+        "width": 88,
+        "size": 6,
+        "text": "© ALL OF IT",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

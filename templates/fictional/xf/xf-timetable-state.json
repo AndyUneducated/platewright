@@ -1,0 +1,253 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-timetable-state",
+  "names": {
+    "en": "Stationary Republic of the Varn Line",
+    "zh": "瓦恩线铁路共和国"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "odd-sovereignties",
+    "names": {
+      "en": "Odd sovereignties",
+      "zh": "奇异主权"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\0N:NN",
+    "sample": "07:42",
+    "hint": {
+      "en": "The minute in which the car may leave",
+      "zh": "准许发车的时刻"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "\\0N:",
+        "sample": "07:",
+        "label": {
+          "en": "Hour",
+          "zh": "时"
+        }
+      },
+      {
+        "layer": "tens",
+        "pattern": "N",
+        "sample": "4",
+        "digits": "012345",
+        "label": {
+          "en": "Minute, tens",
+          "zh": "分（十位）"
+        }
+      },
+      {
+        "layer": "units",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Minute, units",
+          "zh": "分（个位）"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "The Varn Line outlived the kingdom that built it and is now the country. Its citizens may own cars, but a car is a train like any other: it is given a minute, and the flaps on its plate turn over with the station boards. Leaving at 07:43 is not an offence. It is simply called tomorrow.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 160,
+        "fill": "#5E7F86"
+      },
+      {
+        "id": "tiles",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          440,
+          160
+        ],
+        "markup": "<rect x=\"26\" y=\"36\" width=\"45\" height=\"76\" rx=\"4\" fill=\"#1D2024\"/><rect x=\"75\" y=\"36\" width=\"45\" height=\"76\" rx=\"4\" fill=\"#1D2024\"/><rect x=\"124\" y=\"36\" width=\"45\" height=\"76\" rx=\"4\" fill=\"#1D2024\"/><rect x=\"173\" y=\"36\" width=\"45\" height=\"76\" rx=\"4\" fill=\"#1D2024\"/><rect x=\"222\" y=\"36\" width=\"45\" height=\"76\" rx=\"4\" fill=\"#1D2024\"/><rect x=\"286\" y=\"36\" width=\"130\" height=\"34\" rx=\"4\" fill=\"#1D2024\"/><rect x=\"286\" y=\"78\" width=\"130\" height=\"34\" rx=\"4\" fill=\"#1D2024\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 29,
+        "y": 48,
+        "width": 143,
+        "size": 52,
+        "text": "07:",
+        "font": "share-tech-mono",
+        "align": "start",
+        "fit": "none",
+        "fill": "#F5F2E4",
+        "letterSpacing": 9.6,
+        "stroke": "#F5F2E4",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "tens",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 173,
+        "y": 48,
+        "width": 45,
+        "size": 52,
+        "text": "4",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "none",
+        "fill": "#F5F2E4",
+        "letterSpacing": 0,
+        "stroke": "#F5F2E4",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "units",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 222,
+        "y": 48,
+        "width": 45,
+        "size": 52,
+        "text": "2",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "none",
+        "fill": "#F5F2E4",
+        "letterSpacing": 0,
+        "stroke": "#F5F2E4",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "to",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 292,
+        "y": 45,
+        "width": 118,
+        "size": 16,
+        "text": "HOME",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFC833",
+        "stroke": "#FFC833",
+        "strokeWidth": 1,
+        "letterSpacing": 5
+      },
+      {
+        "id": "via",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 292,
+        "y": 87,
+        "width": 118,
+        "size": 16,
+        "text": "ON TIME",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F5F2E4",
+        "stroke": "#F5F2E4",
+        "strokeWidth": 1,
+        "letterSpacing": 3
+      },
+      {
+        "id": "seams",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 160,
+        "viewBox": [
+          0,
+          0,
+          440,
+          160
+        ],
+        "markup": "<path d=\"M26 74 h45\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M26 68 v12 M71 68 v12\" stroke=\"#747C82\" stroke-width=\"3\"/><path d=\"M75 74 h45\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M75 68 v12 M120 68 v12\" stroke=\"#747C82\" stroke-width=\"3\"/><path d=\"M124 74 h45\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M124 68 v12 M169 68 v12\" stroke=\"#747C82\" stroke-width=\"3\"/><path d=\"M173 74 h45\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M173 68 v12 M218 68 v12\" stroke=\"#747C82\" stroke-width=\"3\"/><path d=\"M222 74 h45\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M222 68 v12 M267 68 v12\" stroke=\"#747C82\" stroke-width=\"3\"/><path d=\"M286 53 h130\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M286 47 v12 M416 47 v12\" stroke=\"#747C82\" stroke-width=\"3\"/><path d=\"M286 95 h130\" stroke=\"#08090A\" stroke-width=\"2.2\"/><path d=\"M286 89 v12 M416 89 v12\" stroke=\"#747C82\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "l1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 17,
+        "width": 240,
+        "size": 9,
+        "text": "DEPARTS",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F2F6F4",
+        "letterSpacing": 2
+      },
+      {
+        "id": "l2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 286,
+        "y": 17,
+        "width": 130,
+        "size": 9,
+        "text": "FOR",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F2F6F4",
+        "letterSpacing": 2
+      },
+      {
+        "id": "l3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 129,
+        "width": 390,
+        "size": 10,
+        "text": "REPUBLIC OF THE VARN LINE",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#F2F6F4",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

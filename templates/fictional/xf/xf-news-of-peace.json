@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-news-of-peace",
+  "names": {
+    "en": "Courier with News of the Peace",
+    "zh": "和平消息信使"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "deep",
+  "setting": {
+    "id": "long-voyages",
+    "names": {
+      "en": "Voyages without return",
+      "zh": "不归的远航"
+    }
+  },
+  "category": "military",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "PEACE NNNN",
+    "sample": "PEACE 0412",
+    "hint": {
+      "en": "Word + years until the news arrives",
+      "zh": "字样 + 消息抵达所需年数"
+    }
+  },
+  "sources": [],
+  "notes": "Year 8,080. Peace was made four hundred and twelve years' travel from the fighting. Both sides painted one of their fastest ships white, in a hurry, and sent it after the fleets; the plate counts the years until it gets there. In places the old word can still be made out, and the crew have decided to leave it.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 165,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 165,
+        "fill": "#454B33"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 165,
+        "viewBox": [
+          0,
+          0,
+          400,
+          165
+        ],
+        "markup": "<path d=\"M0 0 h26 L0 26 Z M46 0 h26 L0 72 V46 Z M354 165 L400 119 V145 L380 165 Z M328 165 L400 93 V67 L302 165 Z\" fill=\"#C7A21C\"/>"
+      },
+      {
+        "id": "old",
+        "role": "art",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 22,
+        "width": 340,
+        "size": 58,
+        "text": "ASSAULT 6",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1C2014",
+        "letterSpacing": 4
+      },
+      {
+        "id": "whitewash",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 165,
+        "viewBox": [
+          0,
+          0,
+          400,
+          165
+        ],
+        "markup": "<path d=\"M14 44 C90 34 250 30 384 38 L390 46 L372 52 L394 60 L380 66 C250 62 120 66 20 72 L8 64 L24 56 Z\" fill=\"#F3F2EA\"/><path d=\"M20 70 C140 62 280 64 386 70 L396 80 L376 88 L388 100 C250 94 110 100 10 104 L22 92 L6 84 Z\" fill=\"#FFFFFF\"/><path d=\"M10 102 C130 96 270 96 392 102 L378 112 L390 122 C280 124 120 120 30 130 L36 120 L12 114 Z\" fill=\"#F3F2EA\"/><path d=\"M60 128 v14 M64 126 v8 M210 122 v18 M300 122 v10 M304 122 v22\" stroke=\"#F3F2EA\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M40 82 H150 M200 76 H360 M70 110 H250\" stroke=\"#DEDDD1\" stroke-width=\"1\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 58,
+        "width": 320,
+        "size": 52,
+        "text": "PEACE 0412",
+        "font": "saira-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2F5D9E",
+        "letterSpacing": 5
+      }
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "../../src/i18n";
-import { buildCatalogue, captionOf, flatten, longestSet, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, showsSets, trail, UNDIVIDED, type CatalogueNode, type Label, type Shelf } from "../../src/templates/catalogue";
+import { buildCatalogue, captionOf, flatten, labelText, longestSet, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, showsSets, trail, SHELF_FROM, UNDIVIDED, WHOLE_SCENE, type CatalogueNode, type Label, type Shelf } from "../../src/templates/catalogue";
+import { SCENES, type Scene } from "../../src/model/types";
+import { ERAS } from "../../src/templates/subdivisions";
 import { byClass, CLASSES, classOf, readEra } from "../../src/templates/classes";
 import { builtIn, EVERYWHERE, filterTemplates, type TemplateMeta } from "../../src/templates/library";
 import { gridFor } from "../../src/ui/grid";
@@ -9,11 +11,19 @@ const { compare } = new Intl.Collator("en");
 const tree = buildCatalogue(builtIn, "en");
 const byPath = new Map(flatten(tree).map((n) => [n.path, n]));
 const at = (path: string) => byPath.get(path)!;
-const names = (nodes: CatalogueNode[]) => nodes.map((n) => ("text" in n.label ? n.label.text : n.label.key));
+const names = (nodes: CatalogueNode[]) => nodes.map((n) => ("text" in n.label ? n.label.text : "key" in n.label ? n.label.key : ""));
 const view = { language: "en", setsBy: "format" } as const;
 const shelves = (path: string, metas = at(path).metas) => shelvesOf(at(path), metas, view);
-const labelIn = (language: "en" | "zh") => (label: Label) => ("key" in label ? translate(language, label.key) : label.text);
+const labelIn = (language: "en" | "zh") => (label: Label) => labelText(label, (key) => translate(language, key));
 const captionsOf = (shelf: Shelf, language: "en" | "zh" = "en") => shelf.cells.map((c) => captionOf(c, labelIn(language)));
+const titlesOf = (list: Shelf[], language: "en" | "zh" = "en") => list.map((s) => labelIn(language)(s.title));
+/** A template of a list made for a test, so that plates added to the library change nothing. */
+const made = (id: string, more: Partial<TemplateMeta> = {}) => ({ id, names: { en: id, zh: id }, country: "JP", continent: "asia", category: "passenger", ...more }) as TemplateMeta;
+/** The shelves of a node of a catalogue of such templates. */
+const shelvesIn = (path: string, list: TemplateMeta[], metas?: TemplateMeta[], language: "en" | "zh" = "en") => {
+  const node = flatten(buildCatalogue(list, language)).find((n) => n.path === path)!;
+  return shelvesOf(node, metas ?? node.metas, { language, setsBy: "format" });
+};
 const ids = (list: { cells: { meta: TemplateMeta | null }[] }) => list.cells.map((c) => c.meta?.id);
 
 describe("the era of a template", () => {
@@ -85,7 +95,11 @@ describe("the catalogue", () => {
     expect(tree.map((n) => n.path)).toEqual(["blank", "asia", "europe", "north-america", "south-america", "africa", "oceania", "fictional"]);
     const europe = names(at("europe").children);
     expect(europe).toEqual([...europe].sort(compare));
-    expect(at("asia/cn").children).toEqual([]);
+    for (const node of [...byPath.values()].filter((n) => n.kind === "country")) {
+      const places = new Set(node.metas.map((m) => m.subdivision ?? "national"));
+      const divided = node.metas.some((m) => m.subdivision);
+      expect(node.children.map((c) => c.kind), node.path).toEqual([...(node.metas.some((m) => m.series) ? ["sets"] : []), ...(divided ? Array(places.size).fill("subdivision") : [])]);
+    }
     const states = names(at("north-america/us").children);
     expect(states[0]).toBe("catalogue.national");
     expect(states).toHaveLength(52);
@@ -133,8 +147,14 @@ describe("shelves", () => {
     expect(shelves("blank").some((s) => s.flag)).toBe(false);
   });
   it("of a country are its classes, unless it is small", () => {
-    expect(shelves("asia/cn").map((s) => s.id)).toEqual([...CLASSES]);
-    expect(ids(shelves("asia/cn")[0]!)[0]).toBe("cn-passenger-blue");
+    const large = [...byPath.values()].filter((n) => n.kind === "country" && n.flag && !n.children.some((c) => c.kind === "subdivision") && n.metas.length > UNDIVIDED);
+    expect(large.length).toBeGreaterThan(20);
+    for (const n of large) {
+      const own = shelves(n.path).filter((s) => !s.path);
+      const order = [...CLASSES, "other"];
+      expect(own.map((s) => s.id), n.path).toEqual(order.filter((id) => own.some((s) => s.id === id)));
+      for (const s of own) if (s.id !== "other") expect(new Set(s.cells.map((c) => classOf(c.meta!))), `${n.path} ${s.id}`).toEqual(new Set([s.id]));
+    }
     const small = [...byPath.values()].filter((n) => n.kind === "country" && n.flag && n.children.length === 0 && n.metas.length <= UNDIVIDED);
     expect(small.length).toBeGreaterThan(100);
     for (const n of small) expect(shelves(n.path).map((s) => s.id), n.path).toEqual(["all"]);
@@ -145,13 +165,18 @@ describe("shelves", () => {
     expect(shelves("asia/cn", [])).toEqual([]);
   });
   it("of a country gather its small classes at the end, each caption with its class", () => {
-    const japan = shelves("asia/jp");
-    expect(japan.map((s) => [s.id, s.count])).toEqual([["current", 14], ["historic", 3], ["other", 5]]);
-    const other = japan[2]!;
-    expect(other.title).toEqual({ key: "shelf.other" });
-    expect(captionsOf(other)).toEqual(["Police and official · Imperial household", "Military · Self-Defense Forces", "Diplomatic", "Temporary · Dealer transit plate", "Temporary permit"]);
-    const zh = shelvesOf(at("asia/jp"), at("asia/jp").metas, { language: "zh", setsBy: "format" });
-    expect(captionsOf(zh[2]!, "zh")[0]).toBe("警用与公务 · 皇室用车");
+    const plate = (en: string, zh: string, category: TemplateMeta["category"]) => made(en, { names: { en: `Japan · ${en}`, zh: `日本 · ${zh}` }, category });
+    const list = [
+      plate("Private", "自用", "passenger"), plate("Rental", "租赁", "commercial"), plate("Truck", "货车", "commercial"),
+      plate("Imperial household", "皇室用车", "government"), plate("Forces", "自卫队", "military"), plate("Diplomatic", "外交", "diplomatic"),
+      plate("Dealer", "经销商", "temporary"), plate("Temporary permit", "临时许可", "temporary"),
+      plate("1951", "1951", "historic"), plate("1955", "1955", "historic"), plate("1962", "1962", "historic"),
+    ];
+    const japan = shelvesIn("asia/jp", list);
+    expect(japan.map((s) => [s.id, s.count])).toEqual([["current", 3], ["historic", 3], ["other", 5]]);
+    expect(japan[2]!.title).toEqual({ key: "shelf.other" });
+    expect(captionsOf(japan[2]!)).toEqual(["Police and official · Imperial household", "Military · Forces", "Diplomatic", "Temporary · Dealer", "Temporary permit"]);
+    expect(captionsOf(shelvesIn("asia/jp", list, list, "zh")[2]!, "zh")[0]).toBe("警用与公务 · 皇室用车");
     expect(captionsOf(japan[0]!)[0]).toBe("Private");
   });
   it("of a country leave a single small class alone", () => {
@@ -160,6 +185,21 @@ describe("shelves", () => {
     const some = at("asia/my").metas.filter((m) => m.category === "diplomatic" || m.id === "my-standard");
     expect(some).toHaveLength(2);
     expect(shelves("asia/my", some).map((s) => [s.id, s.count])).toEqual([["other", 2]]);
+  });
+  it("of a country with sets but no states are its classes, then its sets", () => {
+    const china = at("asia/cn");
+    const sets = at("asia/cn/sets");
+    expect(china.children).toEqual([sets]);
+    expect(sets).toMatchObject({ kind: "sets", label: { key: "catalogue.sets" }, metas: china.metas.filter((m) => m.series) });
+    const list = shelves("asia/cn");
+    const own = list.filter((s) => !s.path);
+    expect(list.slice(0, own.length)).toEqual(own);
+    expect(own.flatMap(ids).toSorted()).toEqual(china.metas.filter((m) => !m.series).map((m) => m.id).toSorted());
+    const families = sets.children.length > 0 ? sets.children : [sets];
+    expect(families.map((f) => new Set(f.metas.map((m) => m.series!.family.id)).size)).toEqual(families.map(() => 1));
+    expect(list.slice(own.length).map((s) => [s.path, s.count])).toEqual(families.map((f) => [f.path, f.metas.length]));
+    // The page of a family holds whole sets.
+    for (const f of families) expect(shelves(f.path).map((s) => s.id), f.path).toEqual([...new Map(f.metas.map((m) => [m.series!.order, m.series!.id]))].sort(([a], [b]) => a - b).map(([, id]) => `format:${id}`));
   });
   it("of a country with states are the states, national plates first", () => {
     const list = shelves("north-america/us");
@@ -225,11 +265,78 @@ describe("shelves", () => {
   });
 });
 
+describe("eras and scenes", () => {
+  const eras = ERAS["XF"]!;
+  /** `counts` plates of each setting of the scene, in an era of Dreamlands. */
+  const plates = (scene: Scene, counts: Record<string, number>, subdivision = "XF-NF") =>
+    Object.entries(counts).flatMap(([id, n]) => Array.from({ length: n }, (_, i) => made(`no-${scene}-${id}-${String(i).padStart(2, "0")}`, { country: "XF", continent: "fictional", subdivision, scene, setting: { id, names: { en: `The ${id}`, zh: `设定${id}` } } })));
+  const future = "fictional/xf/xf-nf";
+  const summary = (list: Shelf[]) => list.map((s) => [s.id, s.count]);
+
+  it("divide Dreamlands, the eras in their own order", () => {
+    for (const [language, words] of [["en", ["Retro", "Modern", "Future", "Far future"]], ["zh", ["复古", "现代", "未来", "超未来"]]] as const) {
+      const node = flatten(buildCatalogue(builtIn, language)).find((n) => n.path === "fictional/xf")!;
+      expect(node.children.map((c) => c.subdivision)).toEqual(eras);
+      expect(names(node.children)).toEqual(words);
+      expect(names([node])).toEqual([language === "en" ? "Dreamlands" : "幻境"]);
+    }
+    expect(shelves("fictional/xf").map((s) => [s.path, s.count])).toEqual(eras.map((e) => `fictional/xf/${e.toLowerCase()}`).map((path) => [path, at(path).metas.length]));
+  });
+  it("of the library fill the shelves in the order of the scenes, none of them too long", () => {
+    for (const era of eras) {
+      const list = shelves(`fictional/xf/${era.toLowerCase()}`);
+      const scenes = list.filter((s) => s.id !== "other").map((s) => SCENES.findIndex((scene) => s.id.split("/").includes(scene)));
+      expect(scenes, era).toEqual(scenes.toSorted((a, b) => a - b));
+      expect(scenes, era).not.toContain(-1);
+      for (const s of list) if (SCENES.some((scene) => scene === s.id)) expect(s.count, `${era} ${s.id}`).toBeLessThanOrEqual(WHOLE_SCENE);
+    }
+  });
+  it("have a shelf for each scene, without the empty ones", () => {
+    const list = [...plates("rites", { a: 3 }), ...plates("sea", { a: 4 }), ...plates("land", { a: 5 })];
+    expect(summary(shelvesIn(future, list))).toEqual([["land", 5], ["sea", 4], ["rites", 3]]);
+    expect(titlesOf(shelvesIn(future, list))).toEqual(["Land", "Sea", "Rites and games"]);
+    expect(titlesOf(shelvesIn(future, list, list, "zh"), "zh")).toEqual(["大地", "海洋", "仪式与竞技"]);
+  });
+  it("are not divided when they are small, and small scenes are gathered", () => {
+    expect(summary(shelvesIn(future, [...plates("sea", { a: 3 }), ...plates("land", { a: 3 })]))).toEqual([["all", UNDIVIDED]]);
+    const list = [...plates("land", { a: 5 }), ...plates("sea", { a: 1 }), ...plates("deep", { a: 2 })];
+    expect(summary(shelvesIn(future, list))).toEqual([["land", 5], ["other", 3]]);
+    expect(captionsOf(shelvesIn(future, list)[1]!)).toEqual(["Sea · no-sea-a-00", "Deep space · no-deep-a-00", "Deep space · no-deep-a-01"]);
+    expect(summary(shelvesIn(future, [...plates("land", { a: 6 }), ...plates("sea", { a: 1 })]))).toEqual([["land", 6], ["sea", 1]]);
+  });
+  it("divide a scene by setting above 30 plates, the largest first, then by name", () => {
+    const rest = plates("sky", { a: 4 });
+    expect(WHOLE_SCENE).toBe(30);
+    expect(summary(shelvesIn(future, [...rest, ...plates("land", { a: 10, b: 20 })]))).toEqual([["land", 30], ["sky", 4]]);
+    const list = [...rest, ...plates("land", { d: 8, b: 13, c: 8, a: 2 })];
+    const divided = shelvesIn(future, list);
+    expect(summary(divided)).toEqual([["land/b", 13], ["land/c", 8], ["land/d", 8], ["other/land", 2], ["sky", 4]]);
+    expect(titlesOf(divided)).toEqual(["Land · The b", "Land · The c", "Land · The d", "Land · Other", "Sky"]);
+    expect(titlesOf(shelvesIn(future, list, list, "zh"), "zh").slice(0, 4)).toEqual(["大地 · 设定b", "大地 · 设定c", "大地 · 设定d", "大地 · 其他"]);
+    // A filter that leaves 30 or fewer leaves one shelf.
+    expect(summary(shelvesIn(future, list, list.slice(0, 30)))).toEqual([["land", 26], ["sky", 4]]);
+  });
+  it("gather settings with fewer than 3 plates, each caption with its setting", () => {
+    const divided = shelvesIn(future, plates("minds", { a: 27, b: SHELF_FROM, c: SHELF_FROM - 1, d: 1 }));
+    expect(summary(divided)).toEqual([["minds/a", 27], ["minds/b", 3], ["other/minds", 3]]);
+    expect(captionsOf(divided[2]!)).toEqual(["The c · no-minds-c-00", "The c · no-minds-c-01", "The d · no-minds-d-00"]);
+    expect(summary(shelvesIn(future, plates("minds", { a: 30, b: 1 })))).toEqual([["minds/a", 30], ["other/minds", 1]]);
+    const loose = made("loose", { country: "XF", continent: "fictional", subdivision: "XF-NF", scene: "minds" });
+    expect(captionsOf(shelvesIn(future, [...plates("minds", { a: 30, b: 1 }), loose])[1]!)).toEqual(["The b · no-minds-b-00", "loose"]);
+    // Nothing small, nothing gathered.
+    expect(summary(shelvesIn(future, plates("minds", { a: 16, b: 15 })))).toEqual([["minds/a", 16], ["minds/b", 15]]);
+  });
+  it("follow the scenes, not the collection: without them a place of a collection is one shelf", () => {
+    const list = plates("land", { a: 5 }).concat(plates("sea", { a: 5 })).map(({ scene: _, ...m }) => m as TemplateMeta);
+    expect(summary(shelvesIn(future, list))).toEqual([["all", 10]]);
+  });
+});
+
 describe("shelves of sets", () => {
   const sets = (family: string) => at(`fictional/xw/sets/${family}`).metas;
   const by = (family: string, setsBy: "format" | "place", language: "en" | "zh" = "en") => shelvesOf(at(`fictional/xw/sets/${family}`), sets(family), { language, setsBy });
   const gaps = (list: Shelf[]) => list.flatMap((s) => s.cells.filter((c) => !c.meta).map((c) => `${s.id} ${c.caption}`));
-  const titles = (list: Shelf[]) => list.map((s) => ("text" in s.title ? s.title.text : s.title.key));
+  const titles = (list: Shelf[]) => list.map((s) => ("text" in s.title ? s.title.text : "key" in s.title ? s.title.key : ""));
 
   it("of all families are one for each, led by whole sets", () => {
     const list = shelves("fictional/xw/sets");

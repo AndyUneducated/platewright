@@ -1,0 +1,219 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-sunday-draw",
+  "names": {
+    "en": "Port Averil Sunday Draw",
+    "zh": "阿弗里尔港周日摇号"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "cities",
+    "names": {
+      "en": "Cities",
+      "zh": "城市"
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN NN NN NN NN",
+    "sample": "07 18 23 31 44",
+    "hint": {
+      "en": "Five numbers drawn on Sunday night",
+      "zh": "周日晚摇出的五个号码"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "07"
+      },
+      {
+        "layer": "ball-2",
+        "pattern": "NN",
+        "sample": "18"
+      },
+      {
+        "layer": "ball-3",
+        "pattern": "NN",
+        "sample": "23"
+      },
+      {
+        "layer": "ball-4",
+        "pattern": "NN",
+        "sample": "31"
+      },
+      {
+        "layer": "ball-5",
+        "pattern": "NN",
+        "sample": "44"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Port Averil has streets for a third of its cars and decided the matter by lot. The draw is on Sunday at nine with an orchestra; whoever holds the five numbers collects the tray of balls, snaps it on the bumper and drives until Saturday. The rest take the tram, which is excellent, and is paid for by the tickets.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 180,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 180,
+        "fill": "#12A5A0"
+      },
+      {
+        "id": "rays",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 180,
+        "viewBox": [
+          0,
+          0,
+          440,
+          180
+        ],
+        "markup": "<path d=\"M220 100 L220 -300 L323.5 -286.4 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L420 -246.4 L502.8 -182.8 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L566.4 -100 L606.4 -3.5 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L620 100 L606.4 203.5 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L566.4 300 L502.8 382.8 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L420 446.4 L323.5 486.4 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L220 500 L116.5 486.4 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L20 446.4 L-62.8 382.8 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L-126.4 300 L-166.4 203.5 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L-180 100 L-166.4 -3.5 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L-126.4 -100 L-62.8 -182.8 Z\" fill=\"#18B5AE\"/><path d=\"M220 100 L20 -246.4 L116.5 -286.4 Z\" fill=\"#18B5AE\"/>"
+      },
+      {
+        "id": "balls",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 180,
+        "viewBox": [
+          0,
+          0,
+          440,
+          180
+        ],
+        "markup": "<rect x=\"16\" y=\"54\" width=\"408\" height=\"88\" rx=\"44\" fill=\"#0B6E6C\"/><circle cx=\"62\" cy=\"98\" r=\"37\" fill=\"#E23B2E\"/><circle cx=\"62\" cy=\"98\" r=\"23\" fill=\"#FFFFFF\"/><path d=\"M36 82 q6 -14 20 -18\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"141\" cy=\"98\" r=\"37\" fill=\"#F2B21B\"/><circle cx=\"141\" cy=\"98\" r=\"23\" fill=\"#FFFFFF\"/><path d=\"M115 82 q6 -14 20 -18\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"220\" cy=\"98\" r=\"37\" fill=\"#2F9E5B\"/><circle cx=\"220\" cy=\"98\" r=\"23\" fill=\"#FFFFFF\"/><path d=\"M194 82 q6 -14 20 -18\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"299\" cy=\"98\" r=\"37\" fill=\"#2C6FD1\"/><circle cx=\"299\" cy=\"98\" r=\"23\" fill=\"#FFFFFF\"/><path d=\"M273 82 q6 -14 20 -18\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"378\" cy=\"98\" r=\"37\" fill=\"#8E3FA8\"/><circle cx=\"378\" cy=\"98\" r=\"23\" fill=\"#FFFFFF\"/><path d=\"M352 82 q6 -14 20 -18\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "title",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 16,
+        "width": 300,
+        "size": 23,
+        "text": "Sunday Draw",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFF2B8",
+        "letterSpacing": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 42,
+        "y": 87,
+        "width": 40,
+        "size": 22,
+        "text": "07",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1F"
+      },
+      {
+        "id": "ball-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 121,
+        "y": 87,
+        "width": 40,
+        "size": 22,
+        "text": "18",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1F"
+      },
+      {
+        "id": "ball-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 87,
+        "width": 40,
+        "size": 22,
+        "text": "23",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1F"
+      },
+      {
+        "id": "ball-4",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 279,
+        "y": 87,
+        "width": 40,
+        "size": 22,
+        "text": "31",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1F"
+      },
+      {
+        "id": "ball-5",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 358,
+        "y": 87,
+        "width": 40,
+        "size": 22,
+        "text": "44",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B1B1F"
+      },
+      {
+        "id": "foot",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 154,
+        "width": 360,
+        "size": 9,
+        "text": "THIS CAR IS LUCKY UNTIL SATURDAY",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

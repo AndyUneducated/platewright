@@ -169,10 +169,16 @@ export type Category = (typeof CATEGORIES)[number];
 
 /** Stand in for a country in blank templates: standard sizes, taken from real plates, taken from invented ones. */
 export const BLANK_COUNTRIES: readonly string[] = ["XB", "XR", "XV"];
-/** Stand in for a country in fictional templates: invented lands, and Homeworld, the planet of the World Atlas project. */
+/** Stand in for a country in fictional templates: Dreamlands, and Homeworld, the planet of the World Atlas project. */
 export const FICTIONAL_COUNTRIES: readonly string[] = ["XF", "XW"];
 /** Codes in `country` that are no country: they have no flag and do not count towards coverage. */
 export const PSEUDO_COUNTRIES: readonly string[] = [...BLANK_COUNTRIES, ...FICTIONAL_COUNTRIES];
+
+/** The collections whose plates are sorted by scene, and within it by setting. */
+export const SCENE_COUNTRIES: readonly string[] = ["XF"];
+/** Where a plate of these is at home, in the order of the shelves. */
+export const SCENES = ["land", "sea", "sky", "orbit", "worlds", "deep", "minds", "rites"] as const;
+export type Scene = (typeof SCENES)[number];
 
 export const FIDELITIES = ["faithful", "likeness", "fictional", "blank"] as const;
 export type Fidelity = (typeof FIDELITIES)[number];
@@ -254,8 +260,12 @@ export interface Template {
   names: LocalText;
   /** ISO 3166-1 alpha-2; or a code from FICTIONAL_COUNTRIES or BLANK_COUNTRIES. */
   country: string;
-  /** ISO 3166-2, for example "US-CA". */
+  /** ISO 3166-2, for example "US-CA". The eras of Dreamlands have codes of the same form. */
   subdivision?: string;
+  /** Set for the plates of SCENE_COUNTRIES, and only for them. */
+  scene?: Scene;
+  /** The finer place or milieu within the scene, which several plates share. All with the same `id` agree on `names`. */
+  setting?: { id: string; names: LocalText };
   /** Set when the plate belongs to a set of one design system. */
   series?: Series;
   category: Category;

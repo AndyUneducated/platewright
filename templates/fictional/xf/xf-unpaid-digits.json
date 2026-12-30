@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-unpaid-digits",
+  "names": {
+    "en": "Plate Service, Free Tier",
+    "zh": "号牌服务免费版"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "land",
+  "setting": {
+    "id": "corporate-states",
+    "names": {
+      "en": "Corporate states",
+      "zh": "公司国"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LL N",
+    "sample": "KT 4",
+    "hint": {
+      "en": "Two letters and one digit; the other four are extra",
+      "zh": "2 位字母与 1 位数字；其余四位另收费"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LL",
+        "sample": "KT"
+      },
+      {
+        "layer": "d",
+        "pattern": "N",
+        "sample": "4",
+        "label": {
+          "en": "Paid digit",
+          "zh": "已付费数字"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2254. The registry was sold and became a subscription. Those who pay nothing are shown three characters of their seven, the rest in a fog that the police may lift for a fee. It is always the cleaner's car that cannot be found after it has been hit, and always the cleaner who is asked for the other four.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 124,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 124,
+        "fill": "#E7E4F0"
+      },
+      {
+        "id": "fog",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 124,
+        "viewBox": [
+          0,
+          0,
+          340,
+          124
+        ],
+        "markup": "<rect x=\"106\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"117\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"128\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"106\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"117\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"128\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"106\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"117\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"128\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"106\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"117\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"128\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"106\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"117\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"128\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"188\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"199\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"210\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"188\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"199\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"210\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"188\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"199\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"210\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"188\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"199\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"210\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"188\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"199\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"210\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"230\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"241\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"252\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"230\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"241\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"252\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"230\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"241\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"252\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"230\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"241\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"252\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"230\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#B9B3CE\"/><rect x=\"241\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"252\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"272\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"283\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"294\" y=\"34\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"272\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"283\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"294\" y=\"44\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"272\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"283\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"294\" y=\"54\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"272\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#A9A3BF\"/><rect x=\"283\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#CFCADF\"/><rect x=\"294\" y=\"64\" width=\"11.2\" height=\"10.2\" fill=\"#7A7494\"/><rect x=\"272\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/><rect x=\"283\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#8E88A6\"/><rect x=\"294\" y=\"74\" width=\"11.2\" height=\"10.2\" fill=\"#DAD6E6\"/>"
+      },
+      {
+        "id": "button",
+        "role": "legend-bottom",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 124,
+        "viewBox": [
+          0,
+          0,
+          340,
+          124
+        ],
+        "markup": "<rect x=\"196\" y=\"95\" width=\"132\" height=\"19\" rx=\"9.5\" fill=\"#F0702E\"/><path d=\"M12 95v.1\" stroke=\"#000\" stroke-width=\"0\"/>"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 13,
+        "width": 200,
+        "size": 8,
+        "text": "You are seeing 3 of 7 characters.",
+        "font": "noto-sans",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#5A5472"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 34,
+        "width": 80,
+        "size": 50,
+        "text": "KT",
+        "font": "noto-sans",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2440"
+      },
+      {
+        "id": "d",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 147,
+        "y": 34,
+        "width": 36,
+        "size": 50,
+        "text": "4",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#2A2440"
+      },
+      {
+        "id": "b",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 202,
+        "y": 101,
+        "width": 120,
+        "size": 7.4,
+        "text": "UNLOCK THE REST",
+        "font": "noto-sans",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "w",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 101,
+        "width": 150,
+        "size": 7,
+        "text": "Not valid in an accident.",
+        "font": "noto-sans",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#5A5472"
+      }
+    ]
+  }
+}

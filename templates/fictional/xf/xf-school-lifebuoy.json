@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-school-lifebuoy",
+  "names": {
+    "en": "Lower Fens School Boat",
+    "zh": "下沼泽小学校船"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "sea",
+  "setting": {
+    "id": "tides-and-ferries",
+    "names": {
+      "en": "Tides and ferries",
+      "zh": "潮汐与渡口"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN+N",
+    "sample": "14+1",
+    "digits": "123456789",
+    "hint": {
+      "en": "Children aboard + grown-ups",
+      "zh": "船上孩子数 + 大人数"
+    }
+  },
+  "sources": [],
+  "notes": "Children of the Lower Fens go to school by water. The authority that numbers the boats decided that a plate should also be of use, and issues a lifebuoy; what it registers is the number of heads that must be on the jetty again at four o'clock. The teacher counts them against it aloud, and the children count the teacher.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 320,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 320,
+        "fill": "#00000000"
+      },
+      {
+        "id": "buoy",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 320,
+        "viewBox": [
+          0,
+          0,
+          320,
+          320
+        ],
+        "markup": "<defs><clipPath id=\"c\"><path d=\"M160 8 A152 152 0 1 1 159.9 8 Z M160 86 A74 74 0 1 0 160.1 86 Z\" clip-rule=\"evenodd\"/></clipPath></defs><path d=\"M52 52 Q160 -44 268 52 Q364 160 268 268 Q160 364 52 268 Q-44 160 52 52\" fill=\"none\" stroke=\"#D8C9A2\" stroke-width=\"5\"/><g clip-path=\"url(#c)\"><rect width=\"320\" height=\"320\" fill=\"#FBF7EC\"/><path d=\"M160 160 L366.7 260.8 L260.8 366.7 Z\" fill=\"#1E8C8A\"/><path d=\"M160 160 L59.2 366.7 L-46.7 260.8 Z\" fill=\"#1E8C8A\"/><path d=\"M160 160 L-46.7 59.2 L59.2 -46.7 Z\" fill=\"#1E8C8A\"/><path d=\"M160 160 L260.8 -46.7 L366.7 59.2 Z\" fill=\"#1E8C8A\"/></g><circle cx=\"160\" cy=\"160\" r=\"74\" fill=\"none\" stroke=\"#C9BF9F\" stroke-width=\"2.5\"/><circle cx=\"160\" cy=\"160\" r=\"151\" fill=\"none\" stroke=\"#C9BF9F\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "board",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 34,
+        "y": 124,
+        "width": 252,
+        "height": 72,
+        "fill": "#FBF7EC",
+        "radius": 10,
+        "stroke": "#17403F",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 44,
+        "y": 137,
+        "width": 232,
+        "size": 46,
+        "text": "14+1",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17403F",
+        "letterSpacing": 3
+      },
+      {
+        "id": "school",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 34,
+        "width": 120,
+        "size": 11,
+        "text": "LOWER FENS",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17403F",
+        "letterSpacing": 1,
+        "arc": 10
+      },
+      {
+        "id": "count",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 272,
+        "width": 120,
+        "size": 9,
+        "text": "COUNT US TWICE",
+        "font": "barlow-italic",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17403F",
+        "letterSpacing": 0.6,
+        "arc": -10
+      }
+    ]
+  }
+}

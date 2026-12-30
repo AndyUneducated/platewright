@@ -1,0 +1,151 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-stalagmite-open",
+  "names": {
+    "en": "Stalagmite Open, Lane 7",
+    "zh": "石笋公开赛第 7 道"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "rites",
+  "setting": {
+    "id": "late-games",
+    "names": {
+      "en": "Games of the far future",
+      "zh": "远未来的游戏"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N +N.NN MM",
+    "sample": "7 +0.33 MM",
+    "hint": {
+      "en": "Lane + lead over the second",
+      "zh": "赛道 + 领先第二名的距离"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "7",
+        "label": {
+          "en": "Lane",
+          "zh": "赛道"
+        }
+      },
+      {
+        "layer": "lead",
+        "pattern": "+N.NN MM",
+        "sample": "+0.33 MM",
+        "label": {
+          "en": "Lead",
+          "zh": "领先"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 37,000, the third quarter. Eight stalagmites set off for the roof of Hollow Hall in the year 9,000 and the leader is expected home in about twelve thousand years. Seats are inherited. The bib carries the lane and the lead over the next in line, which was a third of a millimetre at the last drip.",
+  "design": {
+    "plate": {
+      "width": 250,
+      "height": 220,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 220,
+        "fill": "#00000000"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 250,
+        "height": 220,
+        "viewBox": [
+          0,
+          0,
+          250,
+          220
+        ],
+        "markup": "<path d=\"M4 8 L246 4 L244 214 L130 217 L6 212 Z\" fill=\"#FFFFFF\"/><path d=\"M4 8 L246 4 L245.5 48 L4.6 50 Z\" fill=\"#B6E300\"/><path d=\"M5.8 180 L244.6 180 L244 214 L130 217 L6 212 Z\" fill=\"#111417\"/><path d=\"M20 50 L30 92 L40 50 Z M46 50 L51 72 L56 50 Z M206 48 L214 80 L222 48 Z\" fill=\"#B6E300\"/><path d=\"M14 180 C22 172 26 140 30 118 C34 140 40 172 48 180 Z M196 180 C206 170 210 146 214 128 C218 146 224 170 232 180 Z M44 180 C48 174 50 164 53 156 C56 164 58 174 62 180 Z\" fill=\"#111417\"/><path d=\"M30 100 q-3.4 6 0 8 q3.4 -2 0 -8 Z\" fill=\"#111417\"/><circle cx=\"14\" cy=\"16\" r=\"4\" fill=\"#B9BDC4\" stroke=\"#6B7178\" stroke-width=\"1\"/><path d=\"M7 11 L21 21\" stroke=\"#6B7178\" stroke-width=\"1.6\"/><circle cx=\"236\" cy=\"14\" r=\"4\" fill=\"#B9BDC4\" stroke=\"#6B7178\" stroke-width=\"1\"/><path d=\"M229 9 L243 19\" stroke=\"#6B7178\" stroke-width=\"1.6\"/><circle cx=\"14\" cy=\"203\" r=\"4\" fill=\"#B9BDC4\" stroke=\"#6B7178\" stroke-width=\"1\"/><path d=\"M7 198 L21 208\" stroke=\"#6B7178\" stroke-width=\"1.6\"/><circle cx=\"235\" cy=\"205\" r=\"4\" fill=\"#B9BDC4\" stroke=\"#6B7178\" stroke-width=\"1\"/><path d=\"M228 200 L242 210\" stroke=\"#6B7178\" stroke-width=\"1.6\"/>"
+      },
+      {
+        "id": "race",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 14,
+        "width": 194,
+        "size": 14,
+        "text": "STALAGMITE OPEN",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111417",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "season",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 33,
+        "width": 194,
+        "size": 8,
+        "text": "9000 – 49 000",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111417",
+        "letterSpacing": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 72,
+        "y": 60,
+        "width": 106,
+        "size": 106,
+        "text": "7",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111417"
+      },
+      {
+        "id": "lead",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 40,
+        "y": 188,
+        "width": 170,
+        "size": 17,
+        "text": "+0.33 MM",
+        "font": "big-shoulders",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#B6E300",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

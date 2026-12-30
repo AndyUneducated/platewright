@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-married-cities",
+  "names": {
+    "en": "Hollin and Maresk, Married",
+    "zh": "霍林与马雷斯克成婚"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "rites",
+  "setting": {
+    "id": "festivals",
+    "names": {
+      "en": "Fairs and festivals",
+      "zh": "集市与节庆"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\H\\O\\L NN NN \\M\\A\\R NNN",
+    "sample": "HOL 44 60 MAR 104",
+    "hint": {
+      "en": "Two city numbers and the feet they now have together",
+      "zh": "两城编号，与婚后共有足数"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "\\H\\O\\L NN",
+        "sample": "HOL 44"
+      },
+      {
+        "layer": "b",
+        "pattern": "NN \\M\\A\\R",
+        "sample": "60 MAR",
+        "label": {
+          "en": "Maresk",
+          "zh": "马雷斯克"
+        }
+      },
+      {
+        "layer": "sum",
+        "pattern": "NNN",
+        "sample": "104",
+        "label": {
+          "en": "Feet together",
+          "zh": "合计足数"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2570. Walking cities seldom meet, and when two of them wish to go on together there is a wedding: the gangways are lashed, the bakers compete, and the two registry plates are riveted through each other over the coupling. Each keeps its own hand, colour and lettering, since neither would give way. The small ribbon gives the number of feet they now have to keep in step.",
+  "design": {
+    "plate": {
+      "width": 430,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 190,
+        "fill": "#00000000"
+      },
+      {
+        "id": "plates",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          430,
+          190
+        ],
+        "markup": "<g transform=\"rotate(-4 130 90)\"><rect x=\"12\" y=\"34\" width=\"238\" height=\"104\" rx=\"12\" fill=\"#7A2E3A\"/><rect x=\"18\" y=\"40\" width=\"226\" height=\"92\" rx=\"8\" fill=\"none\" stroke=\"#F1C9B8\" stroke-width=\"2.4\"/></g><g transform=\"rotate(4 300 95)\"><path d=\"M196 46 H400 L416 62 V134 L400 150 H196 L180 134 V62Z\" fill=\"#BFD9C4\"/><path d=\"M200 52 H397 L410 65 V131 L397 144 H200 L186 131 V65Z\" fill=\"none\" stroke=\"#2E5B45\" stroke-width=\"2.4\"/></g><g fill=\"none\" stroke-width=\"6\"><circle cx=\"208\" cy=\"80\" r=\"17\" stroke=\"#D8A62F\"/><circle cx=\"222\" cy=\"104\" r=\"17\" stroke=\"#C5CBD0\"/><path d=\"M222 87 a17 17 0 0 1 15 9\" stroke=\"#C5CBD0\"/><path d=\"M225 80 a17 17 0 0 1 -6 13\" stroke=\"#D8A62F\"/></g><path d=\"M150 152 q64 -14 130 0 l12 -6 l-4 17 l6 15 l-14 -6 q-66 -12 -130 0 l-14 6 l5 -15 l-5 -17Z\" fill=\"#F4F0E4\" stroke=\"#7A2E3A\" stroke-width=\"1.6\"/><circle cx=\"40\" cy=\"12\" r=\"3.4\" fill=\"#D8A62F\"/><circle cx=\"72\" cy=\"19.7\" r=\"3.4\" fill=\"#7A2E3A\"/><circle cx=\"104\" cy=\"16.1\" r=\"3.4\" fill=\"#2E5B45\"/><circle cx=\"136\" cy=\"6.5\" r=\"3.4\" fill=\"#D8A62F\"/><circle cx=\"168\" cy=\"4.9\" r=\"3.4\" fill=\"#7A2E3A\"/><circle cx=\"200\" cy=\"13.7\" r=\"3.4\" fill=\"#2E5B45\"/><circle cx=\"232\" cy=\"20\" r=\"3.4\" fill=\"#D8A62F\"/><circle cx=\"264\" cy=\"14.6\" r=\"3.4\" fill=\"#7A2E3A\"/><circle cx=\"296\" cy=\"5.4\" r=\"3.4\" fill=\"#2E5B45\"/><circle cx=\"328\" cy=\"5.9\" r=\"3.4\" fill=\"#D8A62F\"/><circle cx=\"360\" cy=\"15.4\" r=\"3.4\" fill=\"#7A2E3A\"/><circle cx=\"392\" cy=\"19.9\" r=\"3.4\" fill=\"#2E5B45\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 72,
+        "width": 154,
+        "size": 38,
+        "text": "HOL 44",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#F6DCCD",
+        "rotation": -4
+      },
+      {
+        "id": "b",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 246,
+        "y": 82,
+        "width": 150,
+        "size": 40,
+        "text": "60 MAR",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#1F4433",
+        "rotation": 4
+      },
+      {
+        "id": "sum",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 164,
+        "y": 154,
+        "width": 30,
+        "size": 13,
+        "text": "104",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#7A2E3A"
+      },
+      {
+        "id": "f",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 157,
+        "width": 70,
+        "size": 7.6,
+        "text": "FEET IN STEP",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#7A2E3A"
+      }
+    ]
+  }
+}

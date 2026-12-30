@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-ice-road-block",
+  "names": {
+    "en": "Warden of Lake Ummar, Ice Road",
+    "zh": "乌马尔湖冰路监理"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "road-trades",
+    "names": {
+      "en": "Road trades",
+      "zh": "路上行当"
+    }
+  },
+  "category": "temporary",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN CM NN T",
+    "sample": "84 CM 40 T",
+    "hint": {
+      "en": "Ice needed under the axles + weight",
+      "zh": "所需冰厚 + 车重"
+    }
+  },
+  "sources": [],
+  "notes": "The road over Lake Ummar exists for ten weeks. Its warden freezes every truck's plate from the lake itself, with the thickness of ice the load needs and a birch leaf to prove the water is ours. There is no date of expiry: when the driver can no longer read the plate, the lake can no longer carry the truck.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 200,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 200,
+        "fill": "#00000000"
+      },
+      {
+        "id": "ice",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          440,
+          200
+        ],
+        "markup": "<defs><linearGradient id=\"i\" x1=\"0\" y1=\"0\" x2=\".3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E4F5FA\"/><stop offset=\".5\" stop-color=\"#A9D6E6\"/><stop offset=\"1\" stop-color=\"#7DBBD3\"/></linearGradient></defs><path d=\"M22 12 Q120 4 220 9 T420 13 Q432 16 431 40 Q435 90 429 134 Q424 146 404 146 Q400 146 399 160 Q396 178 392 160 Q391 147 380 147 H300 Q296 148 295 172 Q291 196 287 172 Q286 148 280 148 H190 Q186 148 184 156 Q181 166 178 156 Q177 148 170 148 H92 Q88 148 87 166 Q83 188 79 166 Q78 147 70 147 H32 Q12 146 11 130 Q6 80 11 34 Q12 15 22 12 Z\" fill=\"url(#i)\" stroke=\"#D5EEF6\" stroke-width=\"3\"/><circle cx=\"20.3\" cy=\"130.4\" r=\"2.8\" fill=\"#F3FBFD\"/><circle cx=\"314.9\" cy=\"71.8\" r=\"3.2\" fill=\"#F3FBFD\"/><circle cx=\"132.4\" cy=\"107.2\" r=\"2.9\" fill=\"#F3FBFD\"/><circle cx=\"42.8\" cy=\"121.8\" r=\"1.5\" fill=\"#F3FBFD\"/><circle cx=\"267.1\" cy=\"31.5\" r=\"3\" fill=\"#F3FBFD\"/><circle cx=\"101.1\" cy=\"23\" r=\"2.6\" fill=\"#F3FBFD\"/><circle cx=\"376.3\" cy=\"23.9\" r=\"3.4\" fill=\"#F3FBFD\"/><circle cx=\"218.5\" cy=\"85.6\" r=\"2.5\" fill=\"#F3FBFD\"/><circle cx=\"20.5\" cy=\"128.1\" r=\"1.8\" fill=\"#F3FBFD\"/><circle cx=\"222.7\" cy=\"116.7\" r=\"2.9\" fill=\"#F3FBFD\"/><circle cx=\"355.7\" cy=\"57.2\" r=\"3.1\" fill=\"#F3FBFD\"/><circle cx=\"147.7\" cy=\"132\" r=\"3.1\" fill=\"#F3FBFD\"/><circle cx=\"248\" cy=\"114\" r=\"1.3\" fill=\"#F3FBFD\"/><circle cx=\"118.3\" cy=\"71.7\" r=\"1.9\" fill=\"#F3FBFD\"/><circle cx=\"324.8\" cy=\"80.6\" r=\"1.5\" fill=\"#F3FBFD\"/><circle cx=\"265.8\" cy=\"71.5\" r=\"2.1\" fill=\"#F3FBFD\"/><circle cx=\"346.6\" cy=\"99.6\" r=\"2.8\" fill=\"#F3FBFD\"/><circle cx=\"209.4\" cy=\"90.5\" r=\"0.8\" fill=\"#F3FBFD\"/><circle cx=\"297.2\" cy=\"32.3\" r=\"1.5\" fill=\"#F3FBFD\"/><circle cx=\"294.7\" cy=\"102.6\" r=\"2.1\" fill=\"#F3FBFD\"/><circle cx=\"149.4\" cy=\"123.4\" r=\"3.4\" fill=\"#F3FBFD\"/><circle cx=\"32.8\" cy=\"108.1\" r=\"3.3\" fill=\"#F3FBFD\"/><circle cx=\"107.7\" cy=\"44.8\" r=\"1.4\" fill=\"#F3FBFD\"/><circle cx=\"304.5\" cy=\"81.7\" r=\"3.3\" fill=\"#F3FBFD\"/><circle cx=\"105.8\" cy=\"32.9\" r=\"1.3\" fill=\"#F3FBFD\"/><circle cx=\"125.8\" cy=\"89.5\" r=\"2.2\" fill=\"#F3FBFD\"/><circle cx=\"139.1\" cy=\"24.6\" r=\"1.7\" fill=\"#F3FBFD\"/><circle cx=\"183.3\" cy=\"67.3\" r=\"2.5\" fill=\"#F3FBFD\"/><circle cx=\"24.2\" cy=\"48.6\" r=\"3.4\" fill=\"#F3FBFD\"/><circle cx=\"25\" cy=\"128.1\" r=\"3\" fill=\"#F3FBFD\"/><circle cx=\"108.3\" cy=\"119\" r=\"3.3\" fill=\"#F3FBFD\"/><circle cx=\"303.2\" cy=\"109\" r=\"3.4\" fill=\"#F3FBFD\"/><circle cx=\"219.7\" cy=\"83.3\" r=\"2.1\" fill=\"#F3FBFD\"/><circle cx=\"340.4\" cy=\"121.4\" r=\"2.3\" fill=\"#F3FBFD\"/><path d=\"M20 100 L74 74 L96 92 L150 40 M96 92 L118 132 M352 14 L338 52 L372 84 L420 78 M372 84 L362 140\" fill=\"none\" stroke=\"#F3FBFD\" stroke-width=\"1.8\"/><path d=\"M36 26 Q200 16 400 24\" stroke=\"#FFFFFF\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "leaf",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 362,
+        "y": 96,
+        "width": 52,
+        "height": 44,
+        "viewBox": [
+          0,
+          0,
+          52,
+          44
+        ],
+        "markup": "<path d=\"M4 40 Q10 28 16 26 Q10 6 42 4 Q52 24 34 34 Q24 38 16 26\" fill=\"#C9962B\"/><path d=\"M4 40 Q18 24 40 7 M20 24 l2 -12 M27 18 l12 2\" stroke=\"#7E5A17\" stroke-width=\"1.6\" fill=\"none\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 48,
+        "width": 388,
+        "size": 54,
+        "text": "84 CM 40 T",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#174A66",
+        "letterSpacing": 3
+      },
+      {
+        "id": "warden",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 120,
+        "width": 320,
+        "size": 8.5,
+        "text": "LAKE UMMAR · GOOD WHILE LEGIBLE",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#174A66",
+        "letterSpacing": 2.2
+      },
+      {
+        "id": "rope",
+        "role": "bolt",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          440,
+          24
+        ],
+        "markup": "<path d=\"M60 24 C60 10 74 6 78 0 M380 24 C380 10 366 6 362 0\" stroke=\"#E2611C\" stroke-width=\"6\" fill=\"none\"/>"
+      }
+    ]
+  }
+}

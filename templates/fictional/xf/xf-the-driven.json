@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-the-driven",
+  "names": {
+    "en": "Norrin Society of the Driven",
+    "zh": "诺林乘者协会"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "courts-and-registries",
+    "names": {
+      "en": "Courts and registries",
+      "zh": "法庭与登记处"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "382",
+    "hint": {
+      "en": "One person's number, for life",
+      "zh": "一人一号，终身不变"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "382"
+      },
+      {
+        "layer": "shade",
+        "pattern": "",
+        "sample": "382",
+        "mirror": {
+          "of": "serial"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "In Norrin a blind person holds the registration and the car merely carries it: the plate hangs from a hook by the rear door of whichever friend, taxi or neighbour has come. Nothing on it is inked. The figures stand four millimetres proud, and the row of domes tells the hand which side the kerb is on. The driver is not mentioned.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 170,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 170,
+        "fill": "#E6E2D6"
+      },
+      {
+        "id": "domes",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 170,
+        "viewBox": [
+          0,
+          0,
+          300,
+          170
+        ],
+        "markup": "<rect x=\"6\" y=\"6\" width=\"288\" height=\"158\" rx=\"10\" fill=\"none\" stroke=\"#C9C4B5\" stroke-width=\"2.4\"/><circle cx=\"35.6\" cy=\"144\" r=\"8\" fill=\"#B5B0A2\"/><circle cx=\"34\" cy=\"142\" r=\"8\" fill=\"#F8F6EF\"/><circle cx=\"31.6\" cy=\"139.2\" r=\"2.6\" fill=\"#FFFFFF\"/><circle cx=\"59.6\" cy=\"144\" r=\"8\" fill=\"#B5B0A2\"/><circle cx=\"58\" cy=\"142\" r=\"8\" fill=\"#F8F6EF\"/><circle cx=\"55.6\" cy=\"139.2\" r=\"2.6\" fill=\"#FFFFFF\"/><circle cx=\"83.6\" cy=\"144\" r=\"8\" fill=\"#B5B0A2\"/><circle cx=\"82\" cy=\"142\" r=\"8\" fill=\"#F8F6EF\"/><circle cx=\"79.6\" cy=\"139.2\" r=\"2.6\" fill=\"#FFFFFF\"/><circle cx=\"107.6\" cy=\"144\" r=\"8\" fill=\"#B5B0A2\"/><circle cx=\"106\" cy=\"142\" r=\"8\" fill=\"#F8F6EF\"/><circle cx=\"103.6\" cy=\"139.2\" r=\"2.6\" fill=\"#FFFFFF\"/><circle cx=\"131.6\" cy=\"144\" r=\"8\" fill=\"#B5B0A2\"/><circle cx=\"130\" cy=\"142\" r=\"8\" fill=\"#F8F6EF\"/><circle cx=\"127.6\" cy=\"139.2\" r=\"2.6\" fill=\"#FFFFFF\"/><circle cx=\"155.6\" cy=\"144\" r=\"3.4\" fill=\"#B5B0A2\"/><circle cx=\"154\" cy=\"142\" r=\"3.4\" fill=\"#F8F6EF\"/><circle cx=\"153\" cy=\"140.8\" r=\"1.1\" fill=\"#FFFFFF\"/><circle cx=\"179.6\" cy=\"144\" r=\"3.4\" fill=\"#B5B0A2\"/><circle cx=\"178\" cy=\"142\" r=\"3.4\" fill=\"#F8F6EF\"/><circle cx=\"177\" cy=\"140.8\" r=\"1.1\" fill=\"#FFFFFF\"/><circle cx=\"203.6\" cy=\"144\" r=\"3.4\" fill=\"#B5B0A2\"/><circle cx=\"202\" cy=\"142\" r=\"3.4\" fill=\"#F8F6EF\"/><circle cx=\"201\" cy=\"140.8\" r=\"1.1\" fill=\"#FFFFFF\"/><path d=\"M232 130 l24 12 l-24 12 Z\" fill=\"#B5B0A2\" transform=\"translate(1.6 2)\"/><path d=\"M232 130 l24 12 l-24 12 Z\" fill=\"#F8F6EF\"/>"
+      },
+      {
+        "id": "shade",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 31.2,
+        "y": 28.6,
+        "width": 240,
+        "size": 86,
+        "text": "382",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#A39D8D",
+        "letterSpacing": 12
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28,
+        "y": 25,
+        "width": 240,
+        "size": 86,
+        "text": "382",
+        "font": "gothic-a1",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F8F6EF",
+        "letterSpacing": 12
+      }
+    ]
+  }
+}

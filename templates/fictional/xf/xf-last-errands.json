@@ -1,0 +1,228 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-last-errands",
+  "names": {
+    "en": "Car of the Late Ondine Farrow",
+    "zh": "已故翁丁·法罗之车"
+  },
+  "country": "XF",
+  "subdivision": "XF-NF",
+  "scene": "rites",
+  "setting": {
+    "id": "funerary",
+    "names": {
+      "en": "Funerary",
+      "zh": "丧葬"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "\\Ondine \\Farrow NN of NN",
+    "sample": "Ondine Farrow 14 of 31",
+    "hint": {
+      "en": "Errands done, of errands left on the list",
+      "zh": "已办与清单上的差事数"
+    },
+    "segments": [
+      {
+        "layer": "late",
+        "pattern": "",
+        "sample": "Ondine Farrow",
+        "label": {
+          "en": "The late",
+          "zh": "逝者"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN of NN",
+        "sample": "14 of 31"
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 2384. Cars outlive their owners and most of them know the shopping list. The probate court lets the car of the dead finish what is on it, and nothing else, behind a black-edged plate; shopkeepers take off their hats and do not ask for payment. When the last line is crossed out the car parks and switches itself off.",
+  "design": {
+    "plate": {
+      "width": 290,
+      "height": 200,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 290,
+        "height": 200,
+        "fill": "#FDFCF8"
+      },
+      {
+        "id": "edge",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 290,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          290,
+          200
+        ],
+        "markup": "<path fill-rule=\"evenodd\" d=\"M0 0H290V200H0Z M13 13V187H277V13Z\" fill=\"#111\"/><path d=\"M18 18H272V182H18Z\" fill=\"none\" stroke=\"#111\" stroke-width=\".8\"/><path d=\"M36 118h62M36 134h84M36 150h70\" stroke=\"#111\" stroke-width=\"1.2\"/>"
+      },
+      {
+        "id": "l",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 30,
+        "width": 100,
+        "size": 9,
+        "text": "The late",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "late",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30,
+        "y": 48,
+        "width": 230,
+        "size": 20,
+        "text": "Ondine Farrow",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "s",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 55,
+        "y": 79,
+        "width": 180,
+        "size": 8,
+        "text": "still has a few things to see to",
+        "font": "source-serif-italic",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "i1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 114,
+        "width": 62,
+        "size": 8,
+        "text": "the baker",
+        "font": "source-serif-italic",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#555555"
+      },
+      {
+        "id": "i2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 130,
+        "width": 84,
+        "size": 8,
+        "text": "blue thread, 2 m",
+        "font": "source-serif-italic",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#555555"
+      },
+      {
+        "id": "i3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 146,
+        "width": 70,
+        "size": 8,
+        "text": "return the dish",
+        "font": "source-serif-italic",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#555555"
+      },
+      {
+        "id": "i4",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 36,
+        "y": 162,
+        "width": 84,
+        "size": 8,
+        "text": "ring her sister",
+        "font": "source-serif-italic",
+        "align": "start",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 122,
+        "width": 116,
+        "size": 26,
+        "text": "14 of 31",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "er",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 160,
+        "width": 100,
+        "size": 8,
+        "text": "ERRANDS",
+        "font": "cinzel",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

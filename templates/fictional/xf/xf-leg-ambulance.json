@@ -1,0 +1,201 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-leg-ambulance",
+  "names": {
+    "en": "Four Parishes Beast Ambulance",
+    "zh": "四堂区牲畜救护车"
+  },
+  "country": "XF",
+  "subdivision": "XF-MO",
+  "scene": "land",
+  "setting": {
+    "id": "road-trades",
+    "names": {
+      "en": "Road trades",
+      "zh": "路上行当"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N \\LEGS NNN",
+    "sample": "4 LEGS 900",
+    "hint": {
+      "en": "Most legs + most kilograms the ambulance takes",
+      "zh": "最多腿数 + 最大公斤数"
+    },
+    "segments": [
+      {
+        "layer": "legs",
+        "pattern": "N",
+        "sample": "4",
+        "digits": "2468",
+        "label": {
+          "en": "Legs",
+          "zh": "腿数"
+        }
+      },
+      {
+        "layer": "legword",
+        "pattern": "",
+        "sample": "LEGS"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "900",
+        "label": {
+          "en": "Kilograms",
+          "zh": "公斤"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "The mutual of the Four Parishes answers for anything that has been born in a barn. A farmer at the gate needs to know one thing, whether the patient will fit, so the plate gives the legs and the weight the vehicle can take and shows the usual callers from the knee down. The snake is there because of an argument at the annual meeting.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 170,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 170,
+        "fill": "#C4DF3C"
+      },
+      {
+        "id": "patients",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 72,
+        "viewBox": [
+          0,
+          0,
+          420,
+          72
+        ],
+        "markup": "<path d=\"M0 63.5 H420\" stroke=\"#1D2A1A\" stroke-width=\"3\"/><path d=\"M24 0 h11 l-1 31 l1 25 h-10 l1 -25 Z\" fill=\"#7A4A28\"/><path d=\"M23 62 v-7 h12 l2 7 Z\" fill=\"#1D2A1A\"/><path d=\"M44 0 h11 l-1 31 l1 25 h-10 l1 -25 Z\" fill=\"#8F5A33\"/><path d=\"M43 62 v-7 h12 l2 7 Z\" fill=\"#1D2A1A\"/><path d=\"M92 0 h11 l-1 31 l1 25 h-10 l1 -25 Z\" fill=\"#7A4A28\"/><path d=\"M91 62 v-7 h12 l2 7 Z\" fill=\"#1D2A1A\"/><path d=\"M112 0 h11 l-1 31 l1 25 h-10 l1 -25 Z\" fill=\"#8F5A33\"/><path d=\"M111 62 v-7 h12 l2 7 Z\" fill=\"#1D2A1A\"/><path d=\"M126 0 q14 18 6 44 q-6 -16 -12 -44 Z\" fill=\"#2A211B\"/><path d=\"M160 0 V54 M182 0 V54\" stroke=\"#E2741B\" stroke-width=\"5\"/><path d=\"M150 62 L160 50 L172 62 Z M172 62 L182 50 L194 62 Z\" fill=\"#E2741B\"/><path d=\"M214 0 h8 v55 h5 v7 h-13 Z\" fill=\"#E7E9DC\"/><path d=\"M224 0 h8 v55 h5 v7 h-13 Z\" fill=\"#FFFFFF\"/><path d=\"M250 0 h8 v55 h5 v7 h-13 Z\" fill=\"#E7E9DC\"/><path d=\"M260 0 h8 v55 h5 v7 h-13 Z\" fill=\"#FFFFFF\"/><path d=\"M290 0 l5 62 M299 0 l3 62 M330 0 l3 62 M339 0 l3 62\" stroke=\"#1D2A1A\" stroke-width=\"3.4\"/><path d=\"M356 56 q10 -14 20 -2 t18 -2 q6 -8 12 -4\" fill=\"none\" stroke=\"#2F6B3C\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"406\" cy=\"47\" r=\"1.2\" fill=\"#FFFFFF\"/>"
+      },
+      {
+        "id": "legs",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 84,
+        "width": 46,
+        "size": 62,
+        "text": "4",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2A1A"
+      },
+      {
+        "id": "legword",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 84,
+        "width": 74,
+        "size": 24,
+        "text": "LEGS",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D2A1A"
+      },
+      {
+        "id": "upto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 68,
+        "y": 120,
+        "width": 74,
+        "size": 10,
+        "text": "AT MOST",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D2A1A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 84,
+        "width": 190,
+        "size": 62,
+        "text": "900",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2A1A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "kg",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 348,
+        "y": 84,
+        "width": 60,
+        "size": 24,
+        "text": "KG",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D2A1A"
+      },
+      {
+        "id": "live",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 348,
+        "y": 120,
+        "width": 60,
+        "size": 10,
+        "text": "ALIVE",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#1D2A1A"
+      },
+      {
+        "id": "mutual",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 154.5,
+        "width": 388,
+        "size": 7,
+        "text": "FOUR PARISHES BEAST AMBULANCE · OPEN THE GATE, THEN ASK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1D2A1A",
+        "letterSpacing": 0.8
+      }
+    ]
+  }
+}
