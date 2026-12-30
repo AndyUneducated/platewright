@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-colonial",
+  "names": {
+    "en": "Korea · Keijo (Seoul), Japanese period",
+    "zh": "朝鲜 · 京城（日据时期）"
+  },
+  "country": "KR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1910-1945",
+  "serial": {
+    "pattern": "京 NNN",
+    "sample": "京 526",
+    "hint": {
+      "en": "京 + number",
+      "zh": "“京” + 号码"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "京",
+        "sample": "京",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "526",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Black on white, painted by hand: 京 for Keijo, today Seoul, and a number. Layout, colours and proportions follow the photographed plate 京 547. The collector page gives the years 1910 to 1945; Korean Wikipedia says that number plates were first used in 1910 and that white letters on black were prescribed in 1921, so this plate may be older than that. No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a heavy stroke and Noto Sans KR stand in for the painted characters, which are uneven.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 125,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 125,
+        "fill": "#ECE9E5"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8.2,
+        "y": 25,
+        "width": 70.2,
+        "size": 71,
+        "text": "京",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.85
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 107,
+        "y": 29,
+        "width": 199.4,
+        "size": 63,
+        "text": "526",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 8,
+        "scaleX": 1.1,
+        "letterSpacing": 16.31
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 85.5,
+        "y": 6.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 246.5,
+        "y": 6.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-guangzhou",
+  "names": {
+    "en": "China · Guangzhou region, front (2012 pattern, G)",
+    "zh": "中国 · 广州军区汽车前号牌（2012 式，G 字头）"
+  },
+  "country": "CN",
+  "series": {
+    "family": {
+      "id": "cn-military",
+      "order": 1,
+      "names": {
+        "en": "Military plates by service",
+        "zh": "军用号牌（按军种和军区）"
+      }
+    },
+    "id": "cn-military-2012-front",
+    "order": 3,
+    "names": {
+      "en": "2012 pattern, front",
+      "zh": "2012 式前号牌"
+    },
+    "member": {
+      "id": "guangzhou",
+      "order": 9,
+      "names": {
+        "en": "Guangzhou region",
+        "zh": "广州军区"
+      }
+    }
+  },
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2013-?",
+  "serial": {
+    "pattern": "L L NNNNN",
+    "sample": "G A 13507",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "G",
+        "label": {
+          "en": "Branch",
+          "zh": "军种"
+        }
+      },
+      {
+        "layer": "letter-2",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "13507",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://news.ifeng.com/c/7qdjGayLt1n",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX"
+  ],
+  "notes": "Front plate with both letters and the separator in red, after the photographed plate GA 13244, which a collector page assigns to Guangzhou. A news report says that the first letter abbreviates the military region or service and the second names the staff, political, logistics or other department; the regions were replaced by theatre commands in 2016, and no public source with the present allocation was found. No official drawing was found: 440 mm is assumed for the width, and photographed plates 3.7 times as wide as high give the height. Gidole with a stroke stands in for the characters. The end year is left open: it rests on the end of the regions, but plates of this kind were still photographed in 2017.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 430,
+        "height": 110,
+        "radius": 1,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 25,
+        "width": 55,
+        "size": 70,
+        "text": "G",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 1.09,
+        "letterSpacing": -5.72,
+        "stroke": "#D0212B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "letter-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 69,
+        "y": 25,
+        "width": 55,
+        "size": 70,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 1.09,
+        "letterSpacing": -5.72,
+        "stroke": "#D0212B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 129.5,
+        "y": 54,
+        "width": 13,
+        "height": 13,
+        "fill": "#D0212B"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 153,
+        "y": 25,
+        "width": 271,
+        "size": 70,
+        "text": "13507",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.09,
+        "letterSpacing": -5.72,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 115.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 314.5,
+        "y": 7.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 115.5,
+        "y": 106.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 314.5,
+        "y": 106.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

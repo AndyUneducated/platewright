@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-dealer-motorcycle",
+  "names": {
+    "en": "Austria · Motorcycle, trial runs, blue",
+    "zh": "奥地利 · 摩托车试车牌照（蓝底）"
+  },
+  "country": "AT",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "2005-present",
+  "serial": {
+    "pattern": "\\B\\R N LLL",
+    "sample": "BR 6 KCD",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "Upper row: district; lower row: number",
+      "zh": "上行为地区代码，下行为号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\B\\R",
+        "sample": "BR",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LLL",
+        "sample": "6 KCD",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. The size is that of the motorcycle plate, 210 x 170 mm with 58 mm characters (sample VIII of Annex 5e of the KDV 1967). The annex lists trial-run plates without a Euro field, but the photographed one shows the field and the letter A in white on the blue ground. The arms are left out: the photographed plate shows none. That motorcycles took this size from 2005 is known for the white plates. The shades are estimates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 170,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 170,
+        "fill": "#4FA3D8"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 14.6,
+        "y": 18,
+        "width": 26.8,
+        "height": 26.8,
+        "asset": "eu-stars",
+        "colors": {
+          "star": "#FFFFFF"
+        }
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 54.5,
+        "width": 28,
+        "size": 16,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 58,
+        "y": 21.1,
+        "width": 110,
+        "size": 55.71,
+        "scaleX": 0.7,
+        "text": "BR",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.89,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.29
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 91.1,
+        "width": 186,
+        "size": 55.71,
+        "scaleX": 0.7,
+        "text": "6 KCD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.89,
+        "wordSpacing": -11.09,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.29
+      }
+    ]
+  }
+}

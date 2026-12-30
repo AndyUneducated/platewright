@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-rental",
+  "names": {
+    "en": "South Korea · Rental car",
+    "zh": "韩国 · 租赁车（허、하、호）"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "2007-2019",
+  "serial": {
+    "pattern": "NN L NNNN",
+    "sample": "52 허 6347",
+    "letters": "허하호",
+    "hint": {
+      "en": "2 digits + hangul + 4 digits",
+      "zh": "2 位数字 + 韩文 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "52",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "허",
+        "label": {
+          "en": "Usage",
+          "zh": "用途"
+        },
+        "letters": "허하호"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "6347",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "White plate of a hired car: the syllable is 허, since 2013 also 하 and 호. The arrangement is that of the photographed plate 52허 6280; size and characters are those of kr-passenger-2006. Rental cars changed to this format in January 2007 and have three digits in front since September 2019. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 47,
+        "y": 18.8,
+        "width": 110,
+        "size": 72.4,
+        "text": "52",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.89,
+        "letterSpacing": 4.83,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 156.55,
+        "y": 23.9,
+        "width": 52.9,
+        "size": 64.8,
+        "text": "허",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.79
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 253,
+        "y": 18.8,
+        "width": 224,
+        "size": 72.4,
+        "text": "6347",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.89,
+        "letterSpacing": 5.83,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 16,
+        "y": 51,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 496,
+        "y": 51,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

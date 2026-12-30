@@ -1,0 +1,138 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-non-diplomatic-short",
+  "names": {
+    "en": "South Korea · Embassy staff without diplomatic rank, short plate",
+    "zh": "韩国 · 准外交人员短牌（“준외”字）"
+  },
+  "country": "KR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "",
+    "sample": "준외 117-248",
+    "hint": {
+      "en": "준외 + 3-digit number + 3 digits",
+      "zh": "“준외” + 3 位代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "준외",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-NNN",
+        "sample": "117-248",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:ROK_Vehicle_Registration_Plate_for_Diplomat_Passenger_Car_-_Paradiplomat(American_Standard).jpg",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "White on blue with 준외, for embassy staff who are not diplomats. The arrangement is that of the photographed plate 준외 117-205. Korean Wikipedia lists the kinds: 외교 embassies, 영사 consulates, 준외 and 준영 staff of either, 국기 international organisations, 대표 missions of states without full relations, 협정 under agreements, which was never issued. Size, colours and characters are those of kr-diplomatic-short. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#0B348F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 147,
+        "radius": 7,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 105,
+        "y": 14,
+        "width": 110,
+        "size": 39,
+        "text": "준외",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "scaleX": 1,
+        "letterSpacing": 20
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 75.7,
+        "width": 290,
+        "size": 57.6,
+        "text": "117-248",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBFB",
+        "scaleX": 1.02,
+        "letterSpacing": -3.92,
+        "stroke": "#FBFBFB",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 38,
+        "y": 13,
+        "width": 12,
+        "height": 12
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 274,
+        "y": 13,
+        "width": 12,
+        "height": 12
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-ambassador",
+  "names": {
+    "en": "Japan · Ambassador's car",
+    "zh": "日本 · 大使座车（圆圈“外”字）"
+  },
+  "country": "JP",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1971-present",
+  "serial": {
+    "pattern": "",
+    "sample": "外 14201",
+    "hint": {
+      "en": "Class character + 3 to 5 digits; the last digits stand for the country",
+      "zh": "类别字 + 3 至 5 位数字，末尾数字代表国家"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "外",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "14201",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/japan.htm",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+  ],
+  "notes": "White on blue: 外 in a ring marks the official car of an ambassador, five digits for a state with a number above 99, and 01 at the end for the ambassador. Colours, arrangement and proportions follow the photographed plate 外 14801. Issued by the Ministry of Foreign Affairs. The size is that of jp-diplomatic: 330 mm is assumed for the width. Gidole with a stroke stands in for the digits and Noto Sans JP for the character.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 140,
+        "fill": "#1450A3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 324,
+        "height": 134,
+        "radius": 7,
+        "stroke": "#3A6DB8",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 29,
+        "y": 59,
+        "width": 46,
+        "size": 38,
+        "text": "外",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "scaleX": 0.8
+      },
+      {
+        "id": "ambassador-circle",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 22,
+        "y": 48,
+        "width": 60,
+        "height": 60,
+        "stroke": "#FBFBF8",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 78.3,
+        "y": 40.8,
+        "width": 242.8,
+        "size": 74.5,
+        "text": "14201",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "scaleX": 1.023,
+        "letterSpacing": -4.7,
+        "stroke": "#FBFBF8",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 50.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 268.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
+      }
+    ]
+  }
+}

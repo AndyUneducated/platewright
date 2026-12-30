@@ -1,0 +1,213 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-construction-government-1994",
+  "names": {
+    "en": "South Korea · Construction machinery, government (regional plate)",
+    "zh": "韩国 · 官用工程机械（地区白牌）"
+  },
+  "country": "KR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1994-2022",
+  "serial": {
+    "pattern": "경 기 NN L NNNN",
+    "sample": "경 기 02 고 9146",
+    "letters": "가나다라마거너더러머고노도로모구누두루무",
+    "hint": {
+      "en": "Region + type + hangul + 4 digits",
+      "zh": "地区 + 机种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "경",
+        "sample": "경",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "기",
+        "sample": "기"
+      },
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "02",
+        "label": {
+          "en": "Type",
+          "zh": "机种"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "고",
+        "label": {
+          "en": "Letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "9146",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "digits": "123456789"
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:South_Korean_License_Plate_for_Gov_Excavator_-_Gyeonggi.jpg",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Black on white for machines of the authorities: region name, type of machine (02 is an excavator), a syllable and four digits. After the photographed plate 경기 02 고 9019, whose picture is black and white; Korean Wikipedia gives the colours. Size (400 x 220 mm, 600 x 280 mm for dump trucks, mixers, pumps and tower cranes) and years follow Korean Wikipedia, which quotes the enforcement rules of the Construction Machinery Management Act; layout, colours and proportions are measured from photographs. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 220,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 220,
+        "fill": "#F3F3F1"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 372,
+        "height": 192,
+        "radius": 13,
+        "stroke": "#141414",
+        "strokeWidth": 5
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 92.3,
+        "y": 39.3,
+        "width": 77.5,
+        "size": 55.1,
+        "text": "경",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.325
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 229.2,
+        "y": 39.3,
+        "width": 87.3,
+        "size": 54.8,
+        "text": "기",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.516
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.5,
+        "y": 112.5,
+        "width": 101.4,
+        "size": 67,
+        "text": "02",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5,
+        "scaleX": 0.935
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 126.3,
+        "y": 108.6,
+        "width": 44.4,
+        "size": 76.6,
+        "text": "고",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.512
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 175.4,
+        "y": 112.5,
+        "width": 203,
+        "size": 67,
+        "text": "9146",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5,
+        "scaleX": 0.95,
+        "letterSpacing": 4.56
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 80.5,
+        "y": 90.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 308.5,
+        "y": 90.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-police-2002",
+  "names": {
+    "en": "Austria · Federal police, short number (2002–2005)",
+    "zh": "奥地利 · 联邦警察，短号码（2002–2005）"
+  },
+  "country": "AT",
+  "category": "police",
+  "fidelity": "faithful",
+  "era": "2002-2005",
+  "serial": {
+    "pattern": "\\B\\P NNNN",
+    "sample": "BP 1462",
+    "hint": {
+      "en": "Service code + federal arms + number of up to 5 digits",
+      "zh": "机构代码 + 联邦国徽 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\B\\P",
+        "sample": "BP",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1462",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:BP_Kennzeichen_alt.PNG"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, red edge stripes, Euro field and characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. Before police and gendarmerie merged in 2005 the numbers mostly had three or four digits; some of these plates are still in use. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 11,
+        "width": 42,
+        "height": 98,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 17,
+        "y": 24.72,
+        "width": 34,
+        "height": 34,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 71.76,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 25.5,
+        "width": 98.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "BP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 216.5,
+        "y": 26,
+        "width": 52,
+        "height": 62,
+        "asset": "at-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 274.5,
+        "y": 25.5,
+        "width": 182.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "1462",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

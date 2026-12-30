@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-empire-bremen",
+  "names": {
+    "en": "German Empire · Bremen, HB",
+    "zh": "德意志帝国 · 不来梅（HB）"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-empire",
+      "order": 4,
+      "names": {
+        "en": "German Empire and Weimar",
+        "zh": "德意志帝国与魏玛时期"
+      }
+    },
+    "id": "de-empire-front",
+    "order": 1,
+    "names": {
+      "en": "Front plates",
+      "zh": "前牌"
+    },
+    "member": {
+      "id": "bremen",
+      "order": 3,
+      "names": {
+        "en": "Bremen",
+        "zh": "不来梅"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1906-1945",
+  "serial": {
+    "pattern": "\\HB-NNNNN",
+    "sample": "HB-23614",
+    "hint": {
+      "en": "Code of the state or district, hyphen, number",
+      "zh": "邦或行政区代码 + 连字符 + 号码"
+    }
+  },
+  "sources": [
+    "https://de.wikisource.org/wiki/Bekanntmachung,_betreffend_die_Regelung_des_Verkehrs_mit_Kraftfahrzeugen",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://www.matriculasdelmundo.com/en/germany.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the block lettering (Balkenschrift). The ordinance of 3 February 1910 (Reichsgesetzblatt 1910, p. 389, section 8 and samples 3 to 5) gives front plates characters 75 mm high with a 12 mm stroke, 20 mm gaps, a hyphen of 25 x 12 mm, a black frame of at least 10 mm and a height of 115 mm inside it; the width follows from the number. The Hanseatic cities had HB, HH and HL, which were taken up again in 1956. Bremen is shown; it was compared with a drawing on a collector site.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 506,
+      "height": 135,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 506,
+        "height": 135,
+        "fill": "#FBFAF6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 496,
+        "height": 125,
+        "stroke": "#111111",
+        "strokeWidth": 10
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 31.6,
+        "width": 470,
+        "size": 71.9,
+        "scaleX": 0.93,
+        "text": "HB-23614",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 10,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.6
+      }
+    ]
+  }
+}

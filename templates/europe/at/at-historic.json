@@ -1,0 +1,215 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-historic",
+  "names": {
+    "en": "Austria · Historic vehicle",
+    "zh": "奥地利 · 历史车辆（H）"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "\\L\\Z NN \\H",
+    "sample": "LZ 24 H",
+    "hint": {
+      "en": "District + state arms + digits + H",
+      "zh": "地区代码 + 州徽 + 数字 + H"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\L\\Z",
+        "sample": "LZ",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN \\H",
+        "sample": "24 H",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austrian_Historical_plate.jpg"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Sample IX of Annex 5e of the KDV 1967 gives the shorter plate of 460 x 120 mm; characters 72 mm high and 38 mm wide with a 10 mm stroke, stripes and Euro field are those of the ordinary plate. Historic vehicles more than 30 years old may carry since 2019 a plate whose only letter is an H. Tyrol is shown. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 460,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 460,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.8,
+        "width": 460,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.4,
+        "width": 460,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 11,
+        "width": 42,
+        "height": 98,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 17,
+        "y": 24.72,
+        "width": 34,
+        "height": 34,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 71.76,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 99.5,
+        "y": 25.5,
+        "width": 93.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "LZ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 200,
+        "y": 28.5,
+        "width": 50,
+        "height": 55,
+        "asset": "at-tyrol"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 197,
+        "y": 93,
+        "width": 56,
+        "size": 5,
+        "text": "TIROL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 257,
+        "y": 25.5,
+        "width": 152.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "24 H",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

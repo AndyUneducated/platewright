@@ -1,0 +1,195 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-consular",
+  "names": {
+    "en": "Germany · Consular corps",
+    "zh": "德国 · 领事团"
+  },
+  "country": "DE",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "L NNNN",
+    "sample": "K 9014",
+    "hint": {
+      "en": "District + number beginning with 9",
+      "zh": "地区代码 + 以 9 开头的号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "L",
+        "sample": "K",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "9014",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://de.wikipedia.org/wiki/Diplomatenkennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm",
+    "https://commons.wikimedia.org/wiki/File:Hamburg_CC_Diplomatic_license_plate.jpg"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (520 x 110 mm), 75 mm characters, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). Career consulates have the letters of the district and a number of three to five digits beginning with 9; the oval CC badge is separate. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027).",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 117.25,
+        "y": 18.6,
+        "width": 55.5,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "K",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 187.75,
+        "y": 11,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 197.2,
+        "y": 23.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 182.75,
+        "y": 51.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-nrw"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 237.75,
+        "y": 18.8,
+        "width": 210,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "9014",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

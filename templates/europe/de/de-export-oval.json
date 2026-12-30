@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-export-oval",
+  "names": {
+    "en": "Germany · Export and customs, oval (until 1988)",
+    "zh": "德国 · 椭圆形出口/海关牌照（至 1988）"
+  },
+  "country": "DE",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "until 1988",
+  "serial": {
+    "pattern": "NNN Z-NNNN",
+    "sample": "416 Z-8247",
+    "hint": {
+      "en": "Digits above, Z and digits below",
+      "zh": "上行为数字，下行为 Z 与数字"
+    },
+    "segments": [
+      {
+        "layer": "upper",
+        "pattern": "NNN",
+        "sample": "416",
+        "label": {
+          "en": "Upper row",
+          "zh": "上行"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "Z-NNNN",
+        "sample": "Z-8247",
+        "label": {
+          "en": "Z and number",
+          "zh": "Z 与号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Germany_for_export_vehicles.png"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. From 1910 to 1988 vehicles for export and foreign vehicles in Germany had an oval plate with the seal of the customs. No document with the size was opened: 335 x 200 mm is assumed from the photograph with characters 75 mm high; slots and holes are left out. The corners outside the oval are transparent. The eagle seal is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 200,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "oval",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 200,
+        "viewBox": [
+          0,
+          0,
+          335,
+          200
+        ],
+        "markup": "<path d=\"M0 100 A167.5 100 0 0 1 335 100 A167.5 100 0 0 1 0 100Z\" fill=\"#111111\"/><path d=\"M3.5 100 A164 96.5 0 0 1 331.5 100 A164 96.5 0 0 1 3.5 100Z\" fill=\"#FBFBF7\"/>"
+      },
+      {
+        "id": "upper",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 108,
+        "y": 24,
+        "width": 116,
+        "size": 72,
+        "scaleX": 0.62,
+        "text": "416",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 106,
+        "width": 212,
+        "size": 72,
+        "scaleX": 0.56,
+        "text": "Z-8247",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 240,
+        "y": 43,
+        "width": 48,
+        "height": 48,
+        "asset": "de-seal-federal"
+      }
+    ]
+  }
+}

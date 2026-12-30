@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-agricultural",
+  "names": {
+    "en": "Japan · Small agricultural vehicle (municipal)",
+    "zh": "日本 · 小型农耕车（市町村号牌）"
+  },
+  "country": "JP",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "農 NNN",
+    "sample": "農 274",
+    "hint": {
+      "en": "農 + number",
+      "zh": "“農” + 号码"
+    },
+    "segments": [
+      {
+        "layer": "kind",
+        "pattern": "農",
+        "sample": "農",
+        "label": {
+          "en": "Kind",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "274",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_JAPA.html"
+  ],
+  "notes": "Black on green: the municipality on top (多良見町), 農 (agriculture), the number and the prefecture (長崎県) below. Municipalities design these plates themselves, so other towns differ. Layout, colours and proportions follow the photographed plate of Tarami 農 265; Tarami became part of Isahaya in 2005. No published size was found: 170 mm, the width of municipal moped plates, is assumed, and the height follows from the photograph. Gidole with a stroke and Noto Sans JP stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 100,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 100,
+        "fill": "#22A069"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 165,
+        "height": 95,
+        "radius": 6,
+        "stroke": "#6CC79A",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "municipality",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 43.9,
+        "y": 10,
+        "width": 85.7,
+        "size": 16.9,
+        "text": "多良見町",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16241D",
+        "scaleX": 1.108
+      },
+      {
+        "id": "kind",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.1,
+        "y": 36,
+        "width": 32.6,
+        "size": 32,
+        "text": "農",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16241D",
+        "scaleX": 0.78
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53.1,
+        "y": 32,
+        "width": 103.4,
+        "size": 40,
+        "text": "274",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16241D",
+        "stroke": "#16241D",
+        "strokeWidth": 2,
+        "scaleX": 0.95,
+        "letterSpacing": 7.45
+      },
+      {
+        "id": "prefecture",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 46.2,
+        "y": 77,
+        "width": 80.5,
+        "size": 15,
+        "text": "長崎県",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#16241D",
+        "letterSpacing": 10,
+        "scaleX": 1.138
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 24.5,
+        "y": 13.5,
+        "width": 17,
+        "height": 7,
+        "radius": 3.5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 133.5,
+        "y": 13.5,
+        "width": 17,
+        "height": 7,
+        "radius": 3.5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

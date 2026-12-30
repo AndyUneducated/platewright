@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-hyogo-1948",
+  "names": {
+    "en": "Japan · Hyogo, commercial vehicle (1948-1951)",
+    "zh": "日本 · 兵库营业用车（1948—1951 年）"
+  },
+  "country": "JP",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1948-1951",
+  "serial": {
+    "pattern": "兵 NNNN",
+    "sample": "兵 1526",
+    "hint": {
+      "en": "Prefecture + 4 digits",
+      "zh": "县名 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "兵",
+        "sample": "兵",
+        "label": {
+          "en": "Prefecture",
+          "zh": "县名"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1526",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_JAPA.html"
+  ],
+  "notes": "Silver grey on black: 兵 for Hyogo and four digits as large as the plate. Layout, colours and proportions follow the photographed plate 兵 1478, which a collector page calls that of a commercial vehicle and dates to 1948 to 1951. No published size was found: 330 mm, the width of later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans JP stand in for the cut-out characters.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 112,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 112,
+        "fill": "#1B1B1D"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 5.1,
+        "y": 15.1,
+        "width": 72.6,
+        "size": 79.7,
+        "text": "兵",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9C9CB",
+        "scaleX": 0.786
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74.7,
+        "y": 18,
+        "width": 254.3,
+        "size": 75,
+        "text": "1526",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9C9CB",
+        "stroke": "#C9C9CB",
+        "strokeWidth": 6,
+        "scaleX": 1.16
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 82.5,
+        "y": 96.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 234.5,
+        "y": 96.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

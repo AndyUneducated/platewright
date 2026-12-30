@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-gendarmerie",
+  "names": {
+    "en": "Austria · Federal gendarmerie (1990–2005)",
+    "zh": "奥地利 · 联邦宪兵队（1990–2005）"
+  },
+  "country": "AT",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1990-2005",
+  "serial": {
+    "pattern": "\\B\\G NNNN",
+    "sample": "BG 7254",
+    "hint": {
+      "en": "Service code + federal arms + number of up to 5 digits",
+      "zh": "机构代码 + 联邦国徽 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\B\\G",
+        "sample": "BG",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7254",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, red edge stripes, Euro field and characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. Those numbers are those of the present annex; plates issued before November 2002 have no Euro field. BG stood for Bundesgendarmerie, which merged into the federal police on 1 July 2005; the first digit named the state. Compared with a small photograph; the plate shown is the form without Euro field. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 81,
+        "y": 25.5,
+        "width": 98.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "BG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 185.5,
+        "y": 26,
+        "width": 52,
+        "height": 62,
+        "asset": "at-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 243.5,
+        "y": 25.5,
+        "width": 195.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "7254",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

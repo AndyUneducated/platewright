@@ -1,0 +1,188 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-truck-1970s",
+  "names": {
+    "en": "South Korea · Commercial lorry (1970s)",
+    "zh": "韩国 · 营业用货车（1970 年代，“영”字）"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1970s",
+  "serial": {
+    "pattern": "경 북 영 N-NNNN",
+    "sample": "경 북 영 7-1254",
+    "hint": {
+      "en": "Region + 영 + class digit + 4 digits",
+      "zh": "地区 + “영” + 1 位车种号 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "경",
+        "sample": "경",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "북",
+        "sample": "북"
+      },
+      {
+        "layer": "class",
+        "pattern": "영",
+        "sample": "영",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N-NNNN",
+        "sample": "7-1254",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "Black on yellow: the region name 경북 (North Gyeongsang), 영 (business) and a number whose first digit, 7, is that of lorries in the later system. Layout, colours and proportions follow the photographed plate 경북영 7-1168, which a collector page calls a heavy lorry of the 1970s. No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 182,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 182,
+        "fill": "#E5B116"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 325,
+        "height": 172,
+        "radius": 7,
+        "stroke": "#B98C0C",
+        "strokeWidth": 2
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 39.3,
+        "y": 19.5,
+        "width": 58.3,
+        "size": 43.8,
+        "text": "경",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.22
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 119,
+        "y": 18.4,
+        "width": 52,
+        "size": 41.6,
+        "text": "북",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.131
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 224.4,
+        "y": 19.4,
+        "width": 68.4,
+        "size": 43.7,
+        "text": "영",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.46
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14.2,
+        "y": 78.5,
+        "width": 304.9,
+        "size": 75,
+        "text": "7-1254",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3,
+        "scaleX": 0.95,
+        "letterSpacing": -1.08
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 82,
+        "width": 10,
+        "height": 10,
+        "radius": 5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 319,
+        "y": 75,
+        "width": 10,
+        "height": 10,
+        "radius": 5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-passenger-1950s",
+  "names": {
+    "en": "South Korea · Private car (1950s)",
+    "zh": "韩国 · 自用车（1950 年代，“자”字）"
+  },
+  "country": "KR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1950s",
+  "serial": {
+    "pattern": "서 울 자 NNN",
+    "sample": "서 울 자 124",
+    "hint": {
+      "en": "Region + 자 + number",
+      "zh": "地区 + “자” + 号码"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "서",
+        "sample": "서",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "울",
+        "sample": "울"
+      },
+      {
+        "layer": "class",
+        "pattern": "자",
+        "sample": "자",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "124",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "Black on cream with a black frame: Seoul from top to bottom, 자 and a number; 자 is probably short for private use (자가용), which the source does not say. Layout, colours and proportions follow the photographed plate 서울자 1, whose single digit stands alone; the place of further digits is assumed. No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 113,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 113,
+        "fill": "#E7E8D2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 105,
+        "radius": 3,
+        "stroke": "#15171A",
+        "strokeWidth": 8
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28.7,
+        "y": 11.5,
+        "width": 46.8,
+        "size": 40.5,
+        "text": "서",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.029
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28.3,
+        "y": 55,
+        "width": 44.4,
+        "size": 43.3,
+        "text": "울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.907
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 83.7,
+        "y": 26.2,
+        "width": 64.5,
+        "size": 60.9,
+        "text": "자",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.982
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 162.4,
+        "y": 20.5,
+        "width": 155.6,
+        "size": 75,
+        "text": "124",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5,
+        "scaleX": 0.8,
+        "letterSpacing": 12.73
+      }
+    ]
+  }
+}

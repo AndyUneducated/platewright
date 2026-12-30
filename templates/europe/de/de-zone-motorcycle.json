@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-zone-motorcycle",
+  "names": {
+    "en": "Germany · British zone, motorcycle (1948–1956)",
+    "zh": "德国 · 英占区，摩托车（1948–1956）"
+  },
+  "country": "DE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1948-1956",
+  "serial": {
+    "pattern": "B R NNN-NNN",
+    "sample": "B R 614-283",
+    "hint": {
+      "en": "Zone and state above, district and number below",
+      "zh": "上行为占领区与州，下行为地区号与号码"
+    },
+    "segments": [
+      {
+        "layer": "zone",
+        "pattern": "B R",
+        "sample": "B R",
+        "label": {
+          "en": "Zone and state",
+          "zh": "占领区与州"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN-NNN",
+        "sample": "614-283",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_occupied_Germany_British_Zone_1948-56_motorcycle.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. B R stands for the British zone and North Rhine-Westphalia. No document with the size was opened: 270 x 140 mm is assumed, and shape and proportions are measured from the photograph. The stamp is simplified, the bolt holes are left out and the corners outside the plate are transparent.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 270,
+      "height": 140,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 140,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "shape",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 140,
+        "viewBox": [
+          0,
+          0,
+          270,
+          140
+        ],
+        "markup": "<path d=\"M44 0 H226 L270 46 V128 A12 12 0 0 1 258 140 H12 A12 12 0 0 1 0 128 V46Z\" fill=\"#121212\"/><path d=\"M46.5 6 H223.5 L264 48.5 V127 A7 7 0 0 1 257 134 H13 A7 7 0 0 1 6 127 V48.5Z\" fill=\"none\" stroke=\"#F1EEE4\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 52,
+        "y": 21,
+        "width": 31,
+        "height": 31,
+        "asset": "de-seal",
+        "colors": {
+          "ground": "#E4E2DA",
+          "line": "#5A6066"
+        }
+      },
+      {
+        "id": "zone",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 98,
+        "y": 21,
+        "width": 100,
+        "size": 33,
+        "text": "B R",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "wordSpacing": 14,
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 66,
+        "width": 234,
+        "size": 56,
+        "scaleX": 0.92,
+        "text": "614-283",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4,
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-black-railways",
+  "names": {
+    "en": "Austria · Federal railways, black (1967–1990)",
+    "zh": "奥地利 · 联邦铁路，黑底白字（1967–1990）"
+  },
+  "country": "AT",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1967-1990",
+  "serial": {
+    "pattern": "\\B\\B N.NNN",
+    "sample": "BB 5.647",
+    "hint": {
+      "en": "BB + number",
+      "zh": "BB + 数字"
+    }
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/BgblPdf/1947_83_0/1947_83_0.pdf",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. Annex 4 of the Kraftfahrverordnung 1947 (BGBl. 83/1947) gives rear plates of cars characters 100 mm high with a 12 mm stroke but no plate size; 467 x 141 mm is calculated from the 100 mm characters and the proportions of photographed plates. BB stood for the Austrian federal railways (Bundesbahnen), whose buses carried it too. The shades are estimates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 467,
+      "height": 141,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 467,
+        "height": 141,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 459,
+        "height": 133,
+        "radius": 9.0,
+        "stroke": "#3A3C40",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 23.5,
+        "width": 427,
+        "size": 94,
+        "scaleX": 0.69,
+        "text": "BB 5.647",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "wordSpacing": -10,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 6
+      }
+    ]
+  }
+}

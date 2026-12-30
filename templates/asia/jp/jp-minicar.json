@@ -1,0 +1,171 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-minicar",
+  "names": {
+    "en": "Japan · Mini-car up to 50 cc (municipal)",
+    "zh": "日本 · 微型车（50 cc 以下，浅蓝色市町村号牌）"
+  },
+  "country": "JP",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "杉並区 い 1234",
+    "letters": "あいうえかきくけこさすせそたちつてとなにぬねのはひふほまみむめもやゆよらるを",
+    "hint": {
+      "en": "Municipality, kana, 4 digits; with fewer, a dot stands for the missing one: ・123",
+      "zh": "市区町村名 + 假名 + 4 位数字；不足 4 位时以圆点补位：・123"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "杉並区",
+        "label": {
+          "en": "Municipality",
+          "zh": "市区町村"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "L",
+        "sample": "い",
+        "label": {
+          "en": "Kana",
+          "zh": "假名"
+        },
+        "letters": "あいうえかきくけこさすせそたちつてとなにぬねのはひふほまみむめもやゆよらるを"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/japan.htm",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+  ],
+  "notes": "Dark blue on light blue, for four-wheeled mini-cars with an engine of up to 50 cc. The colours and the arrangement are those of the photographed plate of Suginami, い 2 33, with the municipality on top; other municipalities use other shapes, for example one with cut corners in Setagaya. Sizes and lettering are those of the rectangular municipal plate jp-moped-pink. Noto Sans and Noto Sans JP stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 100,
+      "cornerRadius": 14
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 100,
+        "fill": "#9FD3EE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 163,
+        "height": 93,
+        "radius": 11,
+        "stroke": "#6FB4D8",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 43,
+        "y": 6,
+        "width": 84,
+        "size": 17.5,
+        "text": "杉並区",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A63",
+        "letterSpacing": 3.6
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 57.5,
+        "width": 25,
+        "size": 25,
+        "text": "い",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A63"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 33,
+        "y": 44.5,
+        "width": 131,
+        "size": 38.3,
+        "text": "1234",
+        "font": "noto-sans",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B2A63",
+        "scaleX": 0.93,
+        "letterSpacing": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 24.799999999999997,
+        "y": 5.9,
+        "width": 16,
+        "height": 6.7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 130.4,
+        "y": 5.9,
+        "width": 16,
+        "height": 6.7
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "rect",
+        "visible": false,
+        "x": 8,
+        "y": 16,
+        "width": 30,
+        "height": 30,
+        "fill": "#6A2D73"
+      }
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-interchangeable-motorcycle",
+  "names": {
+    "en": "Germany · Interchangeable, motorcycle",
+    "zh": "德国 · 两车共用牌照（W），摩托车"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-classes",
+      "order": 1,
+      "names": {
+        "en": "Plate sizes by class",
+        "zh": "各类牌照 × 尺寸"
+      }
+    },
+    "id": "de-motorcycle",
+    "order": 3,
+    "names": {
+      "en": "Motorcycle size",
+      "zh": "摩托车尺寸"
+    },
+    "member": {
+      "id": "interchangeable",
+      "order": 7,
+      "names": {
+        "en": "Interchangeable",
+        "zh": "两车共用"
+      }
+    }
+  },
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "LL L NN N",
+    "sample": "KA E 14 2",
+    "hint": {
+      "en": "Shared part with a W; the last digit stands on the part that stays on each vehicle",
+      "zh": "共用部分带 W；末位数字在各车固定的小牌上"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "L",
+        "sample": "E",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "14",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "vehicle",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Vehicle",
+          "zh": "车辆序号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Since July 2012 two vehicles may share one registration. The large part with a small W moves between them, the 60 mm part with the last digit, the inspection sticker and the repeated number stays on each vehicle. Overall size, the 60 mm part, the W and the seal follow the drawings in section 2a of Annex 4 of the vehicle registration ordinance (FZV); the split of the remaining width is measured from the drawing. Compared with the drawing in the annex; no photograph of this size was opened. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027). ",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 200,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 200,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "main",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 178,
+        "height": 200,
+        "fill": "#FFFFFF",
+        "radius": 10
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 88,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 5.75,
+        "y": 10.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 61.5,
+        "width": 38,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 173,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "part",
+        "role": "art",
+        "type": "rect",
+        "visible": true,
+        "x": 180,
+        "y": 0,
+        "width": 60,
+        "height": 200,
+        "fill": "#FFFFFF",
+        "radius": 10
+      },
+      {
+        "id": "part-border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 182.5,
+        "y": 2.5,
+        "width": 55,
+        "height": 195,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70.5,
+        "y": 11.2,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "KA",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28.25,
+        "y": 141.2,
+        "width": 39.5,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "E",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 74.75,
+        "y": 141.3,
+        "width": 75,
+        "size": 47.35,
+        "scaleX": 1.18,
+        "text": "14",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 62,
+        "y": 77.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-baden-wuerttemberg"
+      },
+      {
+        "id": "w",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 125,
+        "y": 90.6,
+        "width": 27,
+        "size": 18.8,
+        "scaleX": 1.2,
+        "text": "W",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 192.5,
+        "y": 30,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 201.95,
+        "y": 42.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "vehicle",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 188,
+        "y": 143.6,
+        "width": 44,
+        "size": 30.8,
+        "text": "2",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "vehicle-tag",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 186,
+        "y": 182,
+        "width": 48,
+        "size": 5,
+        "text": "KA E 14",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-taxi",
+  "names": {
+    "en": "Austria · Taxi, letters TX",
+    "zh": "奥地利 · 出租车（TX）"
+  },
+  "country": "AT",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2002-present",
+  "serial": {
+    "pattern": "\\K\\U NNN \\T\\X",
+    "sample": "KU 146 TX",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District + state arms + digits and letters",
+      "zh": "地区代码 + 州徽 + 数字和字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\K\\U",
+        "sample": "KU",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN \\T\\X",
+        "sample": "146 TX",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austria_taxi_license_plate_Bezirk_Kufstein_A_-_KU_100_TX.jpg",
+    "https://www.matriculasdelmundo.com/en/austria.html"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, red edge stripes, Euro field and characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. The letters TX mark taxis in several states; Vienna used them after a time and added a third letter in 2024 (ATX, BTX). Kufstein in Tyrol is shown. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 11,
+        "width": 42,
+        "height": 98,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 17,
+        "y": 24.72,
+        "width": 34,
+        "height": 34,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 71.76,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 85,
+        "y": 25.5,
+        "width": 98.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "KU",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 190.5,
+        "y": 28.5,
+        "width": 50,
+        "height": 55,
+        "asset": "at-tyrol"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 187.5,
+        "y": 93,
+        "width": 56,
+        "size": 5,
+        "text": "TIROL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 247.5,
+        "y": 25.5,
+        "width": 236.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "146 TX",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

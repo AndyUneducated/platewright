@@ -1,0 +1,271 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-t-2007",
+  "names": {
+    "en": "China · Armed police (2007 pattern, T)",
+    "zh": "中国 · 武警部队（2007 式，T 字头）"
+  },
+  "country": "CN",
+  "series": {
+    "family": {
+      "id": "cn-armed-police",
+      "order": 2,
+      "names": {
+        "en": "Armed police plates by branch",
+        "zh": "武警号牌（按警种）"
+      }
+    },
+    "id": "cn-armed-police-2007",
+    "order": 2,
+    "names": {
+      "en": "2007 pattern, front",
+      "zh": "2007 式前号牌"
+    },
+    "member": {
+      "id": "t",
+      "order": 5,
+      "names": {
+        "en": "Letter T",
+        "zh": "T 字头"
+      }
+    }
+  },
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2007-2013",
+  "serial": {
+    "pattern": "WJ NN T NNNN",
+    "sample": "WJ 01 T 4027",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "WJ + 2-digit region code + branch letter + 4 characters",
+      "zh": "WJ + 2 位地区代码 + 警种字母 + 4 位"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "01",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "branch",
+        "pattern": "T",
+        "sample": "T",
+        "label": {
+          "en": "Class",
+          "zh": "警种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4027",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/china.htm",
+    "https://news.ifeng.com/c/7qdjGayLt1n",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Front plate with a red letter T after the region code, here 01, the headquarters according to English Wikipedia. Layout and colours follow the photographed plate WJ01 T4016. No source was found that says what T stands for. The digits of real plates are printed with fine slanting lines, which the solid dark grey here leaves out; the badge is a simplified original drawing. The news report dates this pattern to 1 May 2007; it was replaced in 2013 (cn-armed-police). No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of a straight-on photograph. Gidole with a stroke stands in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 124,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 124,
+        "fill": "#E9EEF0"
+      },
+      {
+        "id": "stripe-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 2.5,
+        "width": 440,
+        "height": 1.8,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 6.5,
+        "width": 440,
+        "height": 1.8,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-3",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.7,
+        "width": 440,
+        "height": 1.8,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-4",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 119.7,
+        "width": 440,
+        "height": 1.8,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 29,
+        "width": 90,
+        "size": 69,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D93A28",
+        "scaleX": 0.782,
+        "letterSpacing": 4.51,
+        "stroke": "#D93A28",
+        "strokeWidth": 4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 58,
+        "width": 66,
+        "size": 41,
+        "text": "01",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D93A28",
+        "scaleX": 0.994,
+        "stroke": "#D93A28",
+        "strokeWidth": 2,
+        "letterSpacing": 0.217
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 122,
+        "y": 18,
+        "width": 28,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          26,
+          32
+        ],
+        "markup": "<path d=\"M1 2.500Q7 4 13 1Q19 4 25 2.500V17Q24 26 13 31Q2 26 1 17Z\" fill=\"#23335C\" stroke=\"#C9A227\" stroke-width=\"1.6\"/><circle cx=\"13\" cy=\"16.500\" r=\"6.800\" fill=\"#C9A227\"/><circle cx=\"13\" cy=\"16.500\" r=\"4.200\" fill=\"#7FA6D6\"/><path d=\"M6 6.500H20\" stroke=\"#C9A227\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 170.5,
+        "y": 28.5,
+        "width": 54,
+        "size": 70,
+        "text": "T",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D93A28",
+        "scaleX": 1.019,
+        "stroke": "#D93A28",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 222.5,
+        "y": 28.5,
+        "width": 210,
+        "size": 70,
+        "text": "4027",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2A2D31",
+        "scaleX": 1.019,
+        "stroke": "#2A2D31",
+        "strokeWidth": 3,
+        "letterSpacing": -3.62
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 115,
+        "y": 11,
+        "width": 6,
+        "height": 6
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 319,
+        "y": 11,
+        "width": 6,
+        "height": 6
+      }
+    ]
+  }
+}

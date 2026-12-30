@@ -1,0 +1,243 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-large-2007",
+  "names": {
+    "en": "China · Armed police, large plate, front (2007 pattern)",
+    "zh": "中国 · 武警大型号牌（2007 式，双行，前牌）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2007-2013",
+  "serial": {
+    "pattern": "WJ NN \\X NNNN",
+    "sample": "WJ 08 X 6127",
+    "hint": {
+      "en": "WJ + 2-digit region code + branch letter + 4 digits",
+      "zh": "WJ + 2 位地区代码 + 警种字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "08",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "branch",
+        "pattern": "\\X",
+        "sample": "X",
+        "label": {
+          "en": "Class",
+          "zh": "警种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "6127",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/china.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China",
+    "https://news.ifeng.com/c/7qdjGayLt1n"
+  ],
+  "notes": "Two-row front plate: WJ, the region code and the branch letter are red. Colours and layout follow the photographed pair WJ08 X6003 on one van. 08 is Shanghai; X marks the fire service according to English Wikipedia, a secondary source. Both photographs are taken at an angle: the rear plate, seen less obliquely, looks 1.54 times as wide as high, which is followed here with little correction, so the real plate may be flatter. 440 mm is assumed for the width. The digits of real plates are printed with fine slanting lines, which the solid colour leaves out; the badge is a simplified original drawing. Gidole with a stroke stands in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 280,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 280,
+        "fill": "#F3F5F6"
+      },
+      {
+        "id": "stripe-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 5,
+        "width": 440,
+        "height": 2.2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 10,
+        "width": 440,
+        "height": 2.2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-3",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 268,
+        "width": 440,
+        "height": 2.2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-4",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 273,
+        "width": 440,
+        "height": 2.2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 85.8,
+        "y": 35.5,
+        "width": 104.9,
+        "size": 67,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "stroke": "#C9242C",
+        "strokeWidth": 7,
+        "scaleX": 0.953
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 205,
+        "y": 52,
+        "width": 35,
+        "height": 42.5,
+        "viewBox": [
+          0,
+          0,
+          26,
+          32
+        ],
+        "markup": "<path d=\"M1 2.500Q7 4 13 1Q19 4 25 2.500V17Q24 26 13 31Q2 26 1 17Z\" fill=\"#23335C\" stroke=\"#C9A227\" stroke-width=\"1.6\"/><circle cx=\"13\" cy=\"16.500\" r=\"6.800\" fill=\"#C9A227\"/><circle cx=\"13\" cy=\"16.500\" r=\"4.200\" fill=\"#7FA6D6\"/><path d=\"M6 6.500H20\" stroke=\"#C9A227\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 242.6,
+        "y": 35.5,
+        "width": 140.5,
+        "size": 67,
+        "text": "08",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "stroke": "#C9242C",
+        "strokeWidth": 7,
+        "letterSpacing": 6,
+        "scaleX": 1.225
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30.8,
+        "y": 128.5,
+        "width": 78.4,
+        "size": 101,
+        "text": "X",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "stroke": "#C9242C",
+        "strokeWidth": 9,
+        "scaleX": 0.944
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 114.1,
+        "y": 128.5,
+        "width": 317.4,
+        "size": 101,
+        "text": "6127",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#33363B",
+        "stroke": "#33363B",
+        "strokeWidth": 9,
+        "letterSpacing": 9,
+        "scaleX": 1.011
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 93.5,
+        "y": 13.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 347.5,
+        "y": 13.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-construction-private-1994",
+  "names": {
+    "en": "South Korea · Construction machinery, own use (regional plate)",
+    "zh": "韩国 · 工程机械自用（地区绿牌）"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1994-2022",
+  "serial": {
+    "pattern": "전 남 NN L NNNN",
+    "sample": "전 남 04 마 4826",
+    "letters": "가나다라마거너더러머고노도로모구누두루무",
+    "hint": {
+      "en": "Region + type + hangul + 4 digits",
+      "zh": "地区 + 机种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "전",
+        "sample": "전",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "남",
+        "sample": "남"
+      },
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "04",
+        "label": {
+          "en": "Type",
+          "zh": "机种"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "마",
+        "label": {
+          "en": "Letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4826",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "digits": "123456789"
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:ROK_Construction_Equipment_Registration_Plate_for_Private_Fork_Lift_Truck_-_Jeonnam.jpg",
+    "https://commons.wikimedia.org/wiki/File:South_Korean_License_Plate_for_Private_Dumptruck_-_Gyeonggi.jpg",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "White on green for machines of their owner's own business: region name, type of machine (04 is a forklift), a syllable and four digits from 1001 to 4999. After the photographed plates 전남 04 마 4924 and 경기 06 노 1514. Size (400 x 220 mm, 600 x 280 mm for dump trucks, mixers, pumps and tower cranes) and years follow Korean Wikipedia, which quotes the enforcement rules of the Construction Machinery Management Act; layout, colours and proportions are measured from photographs. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 220,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 220,
+        "fill": "#128556"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 372,
+        "height": 192,
+        "radius": 13,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 93.3,
+        "y": 39.2,
+        "width": 74.9,
+        "size": 55.8,
+        "text": "전",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.262
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 226.4,
+        "y": 39.3,
+        "width": 82.9,
+        "size": 55.4,
+        "text": "남",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.419
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.8,
+        "y": 112.5,
+        "width": 100.2,
+        "size": 67,
+        "text": "04",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 0.884
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 125.1,
+        "y": 115.2,
+        "width": 44.7,
+        "size": 60.9,
+        "text": "마",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 0.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 175.7,
+        "y": 112.5,
+        "width": 202.7,
+        "size": 67,
+        "text": "4826",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 0.95,
+        "letterSpacing": -0.48
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 80.5,
+        "y": 90.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 308.5,
+        "y": 90.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

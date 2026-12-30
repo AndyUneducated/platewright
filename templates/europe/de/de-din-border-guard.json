@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-din-border-guard",
+  "names": {
+    "en": "Germany · 1956 format, federal border guard",
+    "zh": "德国 · 1956 年式联邦边防军（BG）"
+  },
+  "country": "DE",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1956-2000",
+  "serial": {
+    "pattern": "BG NN NNN",
+    "sample": "BG 25 316",
+    "hint": {
+      "en": "BG, type of vehicle, number",
+      "zh": "BG + 车型 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "BG",
+        "sample": "BG",
+        "label": {
+          "en": "Authority",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "NN",
+        "sample": "25",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "316",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The sources give no size for this issue, so the plate and the 75 mm characters are taken from the present rules, which the proportions of the photograph match. BG stood for Bundesgrenzschutz and 25 for the type of vehicle, here a minibus. Compared with a small photograph. The grey seal is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.75,
+        "y": 2.75,
+        "width": 514.5,
+        "height": 104.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34.5,
+        "y": 18.9,
+        "width": 116,
+        "size": 72.28,
+        "text": "BG",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.72
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 166.5,
+        "y": 19.1,
+        "width": 107,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "25",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 286.5,
+        "y": 49,
+        "width": 27,
+        "height": 11,
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 282.5,
+        "y": 63,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 326.5,
+        "y": 19.1,
+        "width": 159,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "316",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      }
+    ]
+  }
+}

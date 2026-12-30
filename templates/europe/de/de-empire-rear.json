@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-empire-rear",
+  "names": {
+    "en": "German Empire · Rear plate, Schleswig-Holstein, I-P",
+    "zh": "德意志帝国 · 后牌，石勒苏益格-荷尔斯泰因（I-P）"
+  },
+  "country": "DE",
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1906-1945",
+  "serial": {
+    "pattern": "I-P NNNNN",
+    "sample": "I-P 52418",
+    "hint": {
+      "en": "Code above, number below",
+      "zh": "上行为代码，下行为号码"
+    },
+    "segments": [
+      {
+        "layer": "state",
+        "pattern": "I-P",
+        "sample": "I-P",
+        "label": {
+          "en": "State and province",
+          "zh": "邦与省"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "52418",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikisource.org/wiki/Bekanntmachung,_betreffend_die_Regelung_des_Verkehrs_mit_Kraftfahrzeugen",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:KFZ_Kennzeichen_Pr.S-H_01.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the block lettering (Balkenschrift). The ordinance of 3 February 1910 (Reichsgesetzblatt 1910, p. 389, section 8 and samples 3 to 5) gives rear plates two rows of characters 100 mm high with a 15 mm stroke, 20 mm gaps, a black frame of at least 10 mm and a height of 260 mm inside it, the code above the number; the width follows from the number and is measured from a photographed plate, as is the hyphen in the code. I stood for Prussia and P for the province of Schleswig-Holstein. Holes and the stamps of the police are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 390,
+      "height": 280,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 280,
+        "fill": "#FBFAF6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 380,
+        "height": 270,
+        "stroke": "#111111",
+        "strokeWidth": 10
+      },
+      {
+        "id": "state",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 32.5,
+        "width": 200,
+        "size": 95,
+        "scaleX": 0.86,
+        "text": "I-P",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 12,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 152.5,
+        "width": 342,
+        "size": 95,
+        "scaleX": 0.86,
+        "text": "52418",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 11,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 7
+      }
+    ]
+  }
+}

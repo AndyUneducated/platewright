@@ -1,0 +1,125 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-moped-dealer",
+  "names": {
+    "en": "Austria · Moped, trial runs, blue",
+    "zh": "奥地利 · 轻便摩托车试车牌照（蓝底）"
+  },
+  "country": "AT",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1990-present",
+  "serial": {
+    "pattern": "\\D\\O-N N LL",
+    "sample": "DO-1 6 KV",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District, hyphen and digits above, the rest below",
+      "zh": "上行为地区代码、连字符与数字，下行为其余字符"
+    },
+    "segments": [
+      {
+        "layer": "upper",
+        "pattern": "\\D\\O-N",
+        "sample": "DO-1",
+        "label": {
+          "en": "District and first characters",
+          "zh": "地区代码与首位字符"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LL",
+        "sample": "6 KV",
+        "label": {
+          "en": "Rest of the number",
+          "zh": "其余号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austria_dealer_plate_(Moped)_Dornbirn_Vorarlberg.jpg"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Sample VI of Annex 5e of the KDV 1967 gives 115 x 150 mm, the rounded point at the bottom, the hyphen, two rows of characters 40 mm high and 19 mm wide with a 5 mm stroke and a 5 mm edge. The corners outside the shield are transparent. The annex has trial-run plates of this size on a blue ground. The shades are estimates; the maker's mark is left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 115,
+      "height": 150,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 115,
+        "height": 150,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "shield",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 115,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          115,
+          150
+        ],
+        "markup": "<path d=\"M12 0 H103 A12 12 0 0 1 115 12 V101 A12 12 0 0 1 111.4 109.6 L78.7 141.4 A30 30 0 0 1 36.3 141.4 L3.6 109.6 A12 12 0 0 1 0 101 V12 A12 12 0 0 1 12 0 Z\" fill=\"#F6F6F4\"/><path d=\"M12 0 H103 A12 12 0 0 1 115 12 V101 A12 12 0 0 1 111.4 109.6 L78.7 141.4 A30 30 0 0 1 36.3 141.4 L3.6 109.6 A12 12 0 0 1 0 101 V12 A12 12 0 0 1 12 0 Z\" transform=\"translate(57.5 74) scale(.91 .925) translate(-57.5 -74)\" fill=\"#4FA3D8\"/>"
+      },
+      {
+        "id": "upper",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 13.2,
+        "width": 97,
+        "size": 38.6,
+        "scaleX": 0.72,
+        "text": "DO-1",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.4,
+        "fit": "squeeze",
+        "fill": "#F6F6F4",
+        "stroke": "#F6F6F4",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 70.7,
+        "width": 91,
+        "size": 38.6,
+        "scaleX": 0.72,
+        "text": "6 KV",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.4,
+        "wordSpacing": -6,
+        "fit": "squeeze",
+        "fill": "#F6F6F4",
+        "stroke": "#F6F6F4",
+        "strokeWidth": 1.4
+      }
+    ]
+  }
+}

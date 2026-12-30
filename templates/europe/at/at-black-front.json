@@ -1,0 +1,81 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-black-front",
+  "names": {
+    "en": "Austria · Black front plate, small (1947–1990)",
+    "zh": "奥地利 · 黑底前牌，小号（1947–1990）"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1947-1990",
+  "serial": {
+    "pattern": "\\N NNN.NNN",
+    "sample": "N 605.412",
+    "hint": {
+      "en": "State letter + up to 6 digits, with a dot at the thousands",
+      "zh": "州代码 + 最多 6 位数字，千位处加点"
+    }
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/BgblPdf/1947_83_0/1947_83_0.pdf",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. Annex 4 of the Kraftfahrverordnung 1947 (BGBl. 83/1947) gives front plates of cars characters 80 mm high with a 9 mm stroke but no plate size; 374 x 113 mm is calculated from the 80 mm characters and the proportions of photographed plates. Lower Austria is shown. The shades are estimates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 374,
+      "height": 113,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 374,
+        "height": 113,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 367.6,
+        "height": 106.6,
+        "radius": 7.2,
+        "stroke": "#3A3C40",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 18.9,
+        "width": 342,
+        "size": 75.2,
+        "scaleX": 0.69,
+        "text": "N 605.412",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.8,
+        "wordSpacing": -8,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 4.8
+      }
+    ]
+  }
+}

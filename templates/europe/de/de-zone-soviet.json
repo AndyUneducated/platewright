@@ -1,0 +1,225 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-zone-soviet",
+  "names": {
+    "en": "Germany · Soviet zone, Saxony (1948–1953)",
+    "zh": "德国 · 苏占区，萨克森（1948–1953）"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-occupation",
+      "order": 5,
+      "names": {
+        "en": "Occupation zones",
+        "zh": "占领区"
+      }
+    },
+    "id": "de-occupation-1948",
+    "order": 1,
+    "names": {
+      "en": "White on black, 1948",
+      "zh": "1948 年黑底白字"
+    },
+    "member": {
+      "id": "soviet",
+      "order": 3,
+      "names": {
+        "en": "Soviet zone",
+        "zh": "苏占区"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1948-1953",
+  "serial": {
+    "pattern": "S \\L NN NNNN",
+    "sample": "S L 22 2643",
+    "hint": {
+      "en": "Zone and state letters, district number, serial number",
+      "zh": "占领区与州字母 + 地区号 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "zone",
+        "pattern": "S",
+        "sample": "S",
+        "label": {
+          "en": "Zone",
+          "zh": "占领区"
+        }
+      },
+      {
+        "layer": "land",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "State",
+          "zh": "州"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "NN",
+        "sample": "22",
+        "label": {
+          "en": "District number",
+          "zh": "地区号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2643",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:Kennzeichen_Sowjetischen_Besatzungszone-_Stadt_Dresden,_Sachsen_1951.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. No document with the size was opened: 455 x 140 mm is assumed, and all proportions are measured from a photograph of a plate from Dresden. S over L stands for the Soviet zone and Saxony (B was Brandenburg, M Mecklenburg, N Saxony-Anhalt, T Thuringia). A small 48 for the year stands below the hyphen; the photograph is black and white and taken at an angle, and shows no stamp.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 455,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 455,
+        "height": 140,
+        "fill": "#121212"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 446,
+        "height": 131,
+        "radius": 8,
+        "stroke": "#E9E6DA",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "zone",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 17,
+        "width": 48,
+        "size": 49,
+        "scaleX": 0.85,
+        "text": "S",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 4
+      },
+      {
+        "id": "land",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 75,
+        "width": 48,
+        "size": 49,
+        "scaleX": 0.85,
+        "text": "L",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 4
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62.25,
+        "y": 21,
+        "width": 116,
+        "size": 98,
+        "scaleX": 0.7,
+        "text": "22",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 5
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 180.25,
+        "y": 68,
+        "width": 32,
+        "height": 11,
+        "fill": "#F1EEE4"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 181.25,
+        "y": 104,
+        "width": 32,
+        "size": 14,
+        "text": "48",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 216.25,
+        "y": 21,
+        "width": 228,
+        "size": 98,
+        "scaleX": 0.7,
+        "text": "2643",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

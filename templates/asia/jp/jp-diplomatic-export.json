@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-diplomatic-export",
+  "names": {
+    "en": "Japan · Diplomatic export plate (CD)",
+    "zh": "日本 · 外交车辆出境号牌（CD）"
+  },
+  "country": "JP",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "CD NNNN",
+    "sample": "CD 1246",
+    "hint": {
+      "en": "CD + 4 digits",
+      "zh": "CD + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "CD",
+        "sample": "CD",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1246",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_JAPA.html"
+  ],
+  "notes": "Dark green on white: CD in Latin letters and four digits, for a diplomat's car leaving the country. Layout, colours and proportions follow the photographed plate CD 1131; the collector page calls it a diplomatic exit plate and discontinued, without giving years, so the first year is unknown too. No published size was found: 330 mm, the width of later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke stands in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 160,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 160,
+        "fill": "#F3F3FA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 322,
+        "height": 152,
+        "radius": 5,
+        "stroke": "#D5D8DE",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 89,
+        "width": 76.9,
+        "size": 39,
+        "text": "CD",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17352B",
+        "stroke": "#17352B",
+        "strokeWidth": 2,
+        "scaleX": 1.104
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 108.8,
+        "y": 70.5,
+        "width": 197.8,
+        "size": 74,
+        "text": "1246",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#17352B",
+        "stroke": "#17352B",
+        "strokeWidth": 5,
+        "scaleX": 0.909
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 56,
+        "y": 20,
+        "width": 6,
+        "height": 6
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 266,
+        "y": 20,
+        "width": 6,
+        "height": 6
+      }
+    ]
+  }
+}

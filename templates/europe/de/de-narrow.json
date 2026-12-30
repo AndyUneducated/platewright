@@ -1,0 +1,220 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-narrow",
+  "names": {
+    "en": "Germany · Eight characters, narrow lettering",
+    "zh": "德国 · 八位字符窄体牌照"
+  },
+  "country": "DE",
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "LLL LL NNN",
+    "sample": "BRB PW 468",
+    "hint": {
+      "en": "District, 1 or 2 letters, up to 4 digits",
+      "zh": "地区代码 + 1-2 位字母 + 最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LLL",
+        "sample": "BRB",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "PW",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "468",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (520 x 110 mm), 75 mm characters, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). The narrow lettering (Engschrift, letters 40.5 mm and digits 38.5 mm wide) is allowed where the ordinary one does not fit, as with a three-letter district and eight characters. The annex shows the alphabet and uses it for a short-term plate. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027).",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 57,
+        "y": 18.6,
+        "width": 147,
+        "size": 72.74,
+        "scaleX": 1.05,
+        "text": "BRB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -10.06,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 214.56,
+        "y": 11,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 224.01,
+        "y": 23.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 209.56,
+        "y": 51.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-brandenburg"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 260.11,
+        "y": 18.6,
+        "width": 98,
+        "size": 72.74,
+        "scaleX": 1.05,
+        "text": "PW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -10.06,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 367,
+        "y": 18.8,
+        "width": 141,
+        "size": 72.48,
+        "scaleX": 1.02,
+        "text": "468",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -3.46,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

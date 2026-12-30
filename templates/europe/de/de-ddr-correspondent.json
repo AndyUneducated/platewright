@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-ddr-correspondent",
+  "names": {
+    "en": "East Germany · foreign correspondents, QA",
+    "zh": "民主德国（东德）· 外国记者（QA，蓝底）"
+  },
+  "country": "DE",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1974-1990",
+  "serial": {
+    "pattern": "QA NN NN",
+    "sample": "QA 41 16",
+    "hint": {
+      "en": "Code, country number, serial number",
+      "zh": "代码 + 国家编号 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "QA",
+        "sample": "QA",
+        "label": {
+          "en": "Status",
+          "zh": "身份代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "41",
+        "label": {
+          "en": "Country",
+          "zh": "国家编号"
+        }
+      },
+      {
+        "layer": "number-2",
+        "pattern": "NN",
+        "sample": "16",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_der_DDR_(1953–1990)",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:DDR_foreign_correspondents_license_plate.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the condensed DIN 1451 lettering of East Germany. No document with the size was opened: 340 x 185 mm is assumed from the proportions of the photograph and the lettering of the one-row plates. From January 1974 foreigners without diplomatic status had white on blue plates: QA correspondents, QB and QX trade offices, QC airlines and travel agencies, QD others. 41 was the United Kingdom. The label for the year is simplified; the hyphen is a layer of its own.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 185,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 185,
+        "fill": "#1D3F78"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 334.8,
+        "height": 179.8,
+        "radius": 9,
+        "stroke": "#F2F2EC",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 95,
+        "y": 10,
+        "width": 150,
+        "size": 75,
+        "text": "QA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#F2F2EC",
+        "stroke": "#F2F2EC",
+        "strokeWidth": 5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 97,
+        "width": 116,
+        "size": 75,
+        "scaleX": 0.92,
+        "text": "41",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#F2F2EC",
+        "stroke": "#F2F2EC",
+        "strokeWidth": 5
+      },
+      {
+        "id": "number-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 202,
+        "y": 97,
+        "width": 116,
+        "size": 75,
+        "scaleX": 0.92,
+        "text": "16",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#F2F2EC",
+        "stroke": "#F2F2EC",
+        "strokeWidth": 5
+      },
+      {
+        "id": "bolt-l",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 35,
+        "y": 130,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-r",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 294,
+        "y": 130,
+        "width": 9,
+        "height": 9,
+        "asset": "hole"
+      },
+      {
+        "id": "hyphen",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 157,
+        "y": 136,
+        "width": 26,
+        "height": 9,
+        "fill": "#F2F2EC"
+      },
+      {
+        "id": "year-label",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 146,
+        "y": 150,
+        "width": 50,
+        "height": 22,
+        "fill": "#F6F4EE",
+        "radius": 1
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 155,
+        "width": 20,
+        "size": 11,
+        "text": "87",
+        "font": "source-serif",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C8302A"
+      }
+    ]
+  }
+}

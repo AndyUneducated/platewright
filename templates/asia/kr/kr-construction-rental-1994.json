@@ -1,0 +1,229 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-construction-rental-1994",
+  "names": {
+    "en": "South Korea · Construction machinery, rental (regional plate)",
+    "zh": "韩国 · 工程机械租赁营业用（地区号牌，“영”字）"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1994-2022",
+  "serial": {
+    "pattern": "영 서울 NN L NNNN",
+    "sample": "영 서울 02 자 8716",
+    "letters": "가나다라마바사아자",
+    "hint": {
+      "en": "영 + region + type + hangul + 4 digits",
+      "zh": "영 + 地区 + 机种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "mark",
+        "pattern": "영",
+        "sample": "영",
+        "label": {
+          "en": "Business",
+          "zh": "营业"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "서울",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "02",
+        "label": {
+          "en": "Type",
+          "zh": "机种"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "자",
+        "label": {
+          "en": "Letter",
+          "zh": "韩文字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8716",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "digits": "123456789"
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/zuidkorea.htm",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "White on orange: 영 (business) in a ring, the region name, the type of machine (02 is an excavator), a syllable and four digits from 5001. Size (400 x 220 mm for machines other than dump trucks, mixers, pumps and tower cranes), colours and years follow Korean Wikipedia, which quotes the enforcement rules of the Construction Machinery Management Act; layout and proportions are measured from a photograph of 영 서울 02 자 8944, taken a little from the side, on which the plate looks redder. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 220,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 220,
+        "fill": "#BE4A2C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 388,
+        "height": 208,
+        "radius": 10,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "ring",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 26,
+        "y": 25,
+        "width": 60,
+        "height": 60,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32.6,
+        "y": 36.5,
+        "width": 49.1,
+        "size": 36.5,
+        "text": "영",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.207
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 99.1,
+        "y": 27.3,
+        "width": 207.7,
+        "size": 58.7,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "letterSpacing": 80,
+        "scaleX": 1.059
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 105.5,
+        "width": 93.4,
+        "size": 72,
+        "text": "02",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 0.797
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 124.1,
+        "y": 115.3,
+        "width": 47.9,
+        "size": 50.8,
+        "text": "자",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 0.842
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 178.3,
+        "y": 105.5,
+        "width": 196.4,
+        "size": 72,
+        "text": "8716",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 0.93,
+        "letterSpacing": -0.92
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 61.5,
+        "y": 92.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 329.5,
+        "y": 92.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

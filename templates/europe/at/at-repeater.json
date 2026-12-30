@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-repeater",
+  "names": {
+    "en": "Austria · Rack and trailer repeater, red",
+    "zh": "奥地利 · 自行车架/挂车重复牌照（红底）"
+  },
+  "country": "AT",
+  "category": "other",
+  "fidelity": "faithful",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "\\G NNN LL",
+    "sample": "G 247 KD",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District + state arms + digits and letters",
+      "zh": "地区代码 + 州徽 + 数字和字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\G",
+        "sample": "G",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN LL",
+        "sample": "247 KD",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Vergleich_Kfz-Kennzeichen_rot_(%C3%96sterreich).jpg",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, Euro field and characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. For trailers registered abroad and, since 2007, as a third plate for bicycle racks it repeats the number of the towing vehicle in white on red, without the red stripes of the white plates. The Euro field was added on 12 April 2021. Styria is shown. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#C4161F"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 11,
+        "width": 42,
+        "height": 98,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 17,
+        "y": 24.72,
+        "width": 34,
+        "height": 34,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 71.76,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 102.75,
+        "y": 25.5,
+        "width": 50,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "G",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 158.75,
+        "y": 22,
+        "width": 52,
+        "height": 76,
+        "fill": "#ECEEF0",
+        "radius": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 167.1,
+        "y": 24.3,
+        "width": 35.29,
+        "height": 60,
+        "asset": "at-styria"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 156.75,
+        "y": 91.6,
+        "width": 56,
+        "size": 4,
+        "text": "STEIERMARK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 216.75,
+        "y": 25.5,
+        "width": 249.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "247 KD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

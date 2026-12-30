@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-ddr-gst",
+  "names": {
+    "en": "East Germany · Society for Sport and Technology",
+    "zh": "民主德国（东德）· 体育技术协会（GST，黄底）"
+  },
+  "country": "DE",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1953-1990",
+  "serial": {
+    "pattern": "L NN-NN",
+    "sample": "T 43-26",
+    "letters": "ABCDEHIKLNORSTZ",
+    "hint": {
+      "en": "District letter + 4 digits",
+      "zh": "专区字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_der_DDR_(1953–1990)",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:East_Germany_GDR_License_plate_for_the_GST.png"
+  ],
+  "notes": "Gidole with a stroke stands in for the condensed DIN 1451 lettering of East Germany. No document with the size was opened: 315 x 90 mm is assumed from the height of the ordinary plate and the proportions of the photograph. The Gesellschaft für Sport und Technik, which gave pre-military training, had yellow plates with one letter for the district; T was Karl-Marx-Stadt.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 315,
+      "height": 90,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 315,
+        "height": 90,
+        "fill": "#F3E3A0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 309.8,
+        "height": 84.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 17.5,
+        "width": 267,
+        "size": 55,
+        "scaleX": 0.72,
+        "text": "T 43-26",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "wordSpacing": 18,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 5
+      },
+      {
+        "id": "bolt-left",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 41,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-right",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 298,
+        "y": 41,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

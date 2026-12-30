@@ -1,0 +1,195 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-ddr-police",
+  "names": {
+    "en": "East Germany · People's Police, VP",
+    "zh": "民主德国（东德）· 人民警察（VP）"
+  },
+  "country": "DE",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1949-1990",
+  "serial": {
+    "pattern": "V P NN NNNN",
+    "sample": "V P 06 2418",
+    "hint": {
+      "en": "V over P and 2 digits above, 4 digits below",
+      "zh": "上行为叠排的 V、P 与 2 位数字，下行为 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "v",
+        "pattern": "V",
+        "sample": "V",
+        "label": {
+          "en": "Police",
+          "zh": "警察代码"
+        }
+      },
+      {
+        "layer": "p",
+        "pattern": "P",
+        "sample": "P",
+        "label": {
+          "en": "Police",
+          "zh": "警察代码"
+        }
+      },
+      {
+        "layer": "type",
+        "pattern": "NN",
+        "sample": "06",
+        "label": {
+          "en": "First digits",
+          "zh": "前两位数字"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2418",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_der_DDR_(1953–1990)",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_GDR_peoples_police_1960's.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the condensed DIN 1451 lettering of East Germany. No document with the size was opened: 265 x 150 mm is assumed from the proportions of the photograph and the lettering of the one-row plates. VP stood for Volkspolizei; V stands above P. The first digits named the district, 04 being that of Potsdam on the photographed plate. ",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 265,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 265,
+        "height": 150,
+        "fill": "#F1E6D6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 259.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "v",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 11.4,
+        "width": 30,
+        "size": 24.2,
+        "scaleX": 0.95,
+        "text": "V",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "p",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 44.4,
+        "width": 30,
+        "size": 24.2,
+        "scaleX": 0.95,
+        "text": "P",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "type",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 14.4,
+        "width": 100,
+        "size": 54.2,
+        "scaleX": 0.95,
+        "text": "06",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 26,
+        "y": 82.4,
+        "width": 213,
+        "size": 54.2,
+        "scaleX": 0.95,
+        "text": "2418",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "bolt-l",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 71,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-r",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 247,
+        "y": 71,
+        "width": 8,
+        "height": 8,
+        "asset": "hole"
+      }
+    ]
+  }
+}

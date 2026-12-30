@@ -1,0 +1,85 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-empire-motorcycle",
+  "names": {
+    "en": "Germany · Hesse, motorcycle, curved (1937–1945)",
+    "zh": "德国 · 黑森，摩托车弧形前牌（1937–1945）"
+  },
+  "country": "DE",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1937-1945",
+  "serial": {
+    "pattern": "V\\H-NNNNN",
+    "sample": "VH-47218",
+    "hint": {
+      "en": "VH, hyphen and number",
+      "zh": "VH + 连字符 + 号码"
+    }
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://de.wikisource.org/wiki/Bekanntmachung,_betreffend_die_Regelung_des_Verkehrs_mit_Kraftfahrzeugen",
+    "https://commons.wikimedia.org/wiki/File:Germany_Hesse_motorcycle_license_plate_VH-52949.png"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. VH was the code of Hesse from 1937. The red V of the photographed plate, a permit to drive during the war, is left out, and so is the seal. Motorcycles carried such a curved plate lengthwise on the front mudguard. The ordinance of 1910 gives characters 60 mm high with a 10 mm stroke, but describes a rectangular plate; the width of 440 mm and the curve are measured from the photograph with characters 60 mm high. The corners outside the plate are transparent.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 116,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 116,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "shape",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 116,
+        "viewBox": [
+          0,
+          0,
+          440,
+          116
+        ],
+        "markup": "<path d=\"M0.0 42.0 A597 597 0 0 1 440.0 42.0 L411.3 114.5 A519 519 0 0 0 28.7 114.5Z\" fill=\"#111111\"/><path d=\"M6.8 44.7 A592 592 0 0 1 433.2 44.7 L408.7 108.2 A524 524 0 0 0 31.3 108.2Z\" fill=\"#F1ECD8\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34,
+        "y": 11.5,
+        "width": 372,
+        "size": 55,
+        "scaleX": 0.92,
+        "text": "VH-47218",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.5,
+        "arc": 33.8
+      }
+    ]
+  }
+}

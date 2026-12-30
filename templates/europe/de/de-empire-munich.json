@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-empire-munich",
+  "names": {
+    "en": "German Empire · Munich, IIA",
+    "zh": "德意志帝国 · 慕尼黑（IIA）"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-empire",
+      "order": 4,
+      "names": {
+        "en": "German Empire and Weimar",
+        "zh": "德意志帝国与魏玛时期"
+      }
+    },
+    "id": "de-empire-front",
+    "order": 1,
+    "names": {
+      "en": "Front plates",
+      "zh": "前牌"
+    },
+    "member": {
+      "id": "munich",
+      "order": 2,
+      "names": {
+        "en": "Munich",
+        "zh": "慕尼黑"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "faithful",
+  "era": "1906-1945",
+  "serial": {
+    "pattern": "\\I\\IA-NNNN",
+    "sample": "IIA-1346",
+    "hint": {
+      "en": "Code of the state or district, hyphen, number",
+      "zh": "邦或行政区代码 + 连字符 + 号码"
+    }
+  },
+  "sources": [
+    "https://de.wikisource.org/wiki/Bekanntmachung,_betreffend_die_Regelung_des_Verkehrs_mit_Kraftfahrzeugen",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:Deutsches_Reichsgesetzblatt_1910_005_Muster_3.png",
+    "https://www.matriculasdelmundo.com/en/germany.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the block lettering (Balkenschrift). The ordinance of 3 February 1910 (Reichsgesetzblatt 1910, p. 389, section 8 and samples 3 to 5) gives front plates characters 75 mm high with a 12 mm stroke, 20 mm gaps, a hyphen of 25 x 12 mm, a black frame of at least 10 mm and a height of 115 mm inside it; the width follows from the number. II stood for Bavaria and A for the city of Munich, as in the official drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 456,
+      "height": 135,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 456,
+        "height": 135,
+        "fill": "#FBFAF6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 446,
+        "height": 125,
+        "stroke": "#111111",
+        "strokeWidth": 10
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 31.6,
+        "width": 420,
+        "size": 71.9,
+        "scaleX": 0.93,
+        "text": "IIA-1346",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 10,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.6
+      }
+    ]
+  }
+}

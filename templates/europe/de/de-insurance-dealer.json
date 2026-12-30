@@ -1,0 +1,138 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-insurance-dealer",
+  "names": {
+    "en": "Germany · Moped insurance plate, dealer, red",
+    "zh": "德国 · 轻便摩托车保险牌照，经销商（红字）"
+  },
+  "country": "DE",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1961-present",
+  "serial": {
+    "pattern": "NNN ZLL",
+    "sample": "574 ZKB",
+    "hint": {
+      "en": "3 digits above, 3 letters below",
+      "zh": "上行 3 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "number",
+        "pattern": "NNN",
+        "sample": "574",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "ZLL",
+        "sample": "ZKB",
+        "label": {
+          "en": "Letters of the insurer",
+          "zh": "保险公司字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_17_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:Wskz1.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The insurance plate for mopeds, light four-wheelers and powered wheelchairs is 105.5 x 130 mm with 10 mm corners, a 4 mm frame and characters 49 mm high with a 7 mm stroke, and has GDV and the year in the gap of the frame (Annex 17 of the vehicle registration ordinance, FZV). Dealers have red ones for test and transfer rides; their letters begin with Z so that no other plate can be painted over.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 105.5,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 105.5,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 105.5,
+        "height": 130,
+        "viewBox": [
+          0,
+          0,
+          105.5,
+          130
+        ],
+        "markup": "<path d=\"M35.3 128 H12 A10 10 0 0 1 2 118 V12 A10 10 0 0 1 12 2 H93.5 A10 10 0 0 1 103.5 12 V118 A10 10 0 0 1 93.5 128 H70.2\" fill=\"none\" stroke=\"#D0301C\" stroke-width=\"4\"/>"
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 10.9,
+        "width": 87.5,
+        "size": 47.2,
+        "scaleX": 0.8,
+        "text": "574",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.5,
+        "fit": "squeeze",
+        "fill": "#D0301C",
+        "stroke": "#D0301C",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 71.9,
+        "width": 89.5,
+        "size": 47.2,
+        "scaleX": 0.72,
+        "text": "ZKB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.5,
+        "fit": "squeeze",
+        "fill": "#D0301C",
+        "stroke": "#D0301C",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "year",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 37,
+        "y": 123.6,
+        "width": 31.5,
+        "size": 4,
+        "text": "GDV 2026",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0301C"
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-air-force-rear-1997",
+  "names": {
+    "en": "China · Air Force (1997 and 2004 patterns), rear",
+    "zh": "中国 · 空军汽车后号牌（1997 式、2004 式）"
+  },
+  "country": "CN",
+  "series": {
+    "family": {
+      "id": "cn-military",
+      "order": 1,
+      "names": {
+        "en": "Military plates by service",
+        "zh": "军用号牌（按军种和军区）"
+      }
+    },
+    "id": "cn-military-1997-rear",
+    "order": 2,
+    "names": {
+      "en": "1997 and 2004 patterns, rear",
+      "zh": "1997 式、2004 式后号牌"
+    },
+    "member": {
+      "id": "air",
+      "order": 3,
+      "names": {
+        "en": "Air Force",
+        "zh": "空军"
+      }
+    }
+  },
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1997-2013",
+  "serial": {
+    "pattern": "空 L NNNNN",
+    "sample": "空 E 21406",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "Arm or region + letter + 5 digits",
+      "zh": "军种或军区 + 字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "空",
+        "sample": "空",
+        "label": {
+          "en": "Branch",
+          "zh": "军种或军区"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "L",
+        "sample": "E",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "21406",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://licenseplatemania.com/landenpaginas/china.htm",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
+  ],
+  "notes": "Rear plate: only the character is red. 空 stands for the air force. The arrangement is that of the photographed plates 空E 21095, 空U 31809 and 空U 06006. English Wikipedia, a secondary source, gives the meaning of the character; no regulation was found that does. A news report dates capital letters after the character, and different colours for front and rear, to the pattern of August 1997, and says that of December 2004 differs by its protective film; photographs do not show which of the two a plate is. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of straight-on photographs. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#F4F5F3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 428,
+        "height": 128,
+        "radius": 5,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.01,
+        "y": 26,
+        "width": 55.98,
+        "size": 89,
+        "text": "空",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.034
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 63.5,
+        "y": 28,
+        "width": 59,
+        "size": 85,
+        "text": "E",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.839,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 132,
+        "y": 64,
+        "width": 12,
+        "height": 12,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 151.5,
+        "y": 28,
+        "width": 277,
+        "size": 85,
+        "text": "21406",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.839,
+        "stroke": "#111111",
+        "strokeWidth": 4,
+        "letterSpacing": -0.62
+      }
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-dealer-two-row",
+  "names": {
+    "en": "Germany · Dealer, two rows, red",
+    "zh": "德国 · 红字经销商牌照，双行"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-classes",
+      "order": 1,
+      "names": {
+        "en": "Plate sizes by class",
+        "zh": "各类牌照 × 尺寸"
+      }
+    },
+    "id": "de-two-row",
+    "order": 2,
+    "names": {
+      "en": "Two rows",
+      "zh": "双行"
+    },
+    "member": {
+      "id": "dealer",
+      "order": 9,
+      "names": {
+        "en": "Trade (06)",
+        "zh": "经销商（06）"
+      }
+    }
+  },
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "LL 06NNN",
+    "sample": "KA 06428",
+    "hint": {
+      "en": "District above, 06 and up to 4 digits below",
+      "zh": "上行为地区代码，下行为 06 加最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "06NNN",
+        "sample": "06428",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (340 x 200 mm), 75 mm characters, 40 x 88 mm Euro field and the sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). Section 7 of the annex gives red plates the layout of the ordinary ones, with red characters and frame (shade estimated) and no inspection sticker. Numbers beginning with 06 are for dealers and workshops. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 88,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 5.75,
+        "y": 10.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 61.5,
+        "width": 38,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 335,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#C8102E",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "KA",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#C8102E",
+        "stroke": "#C8102E",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 227,
+        "y": 53,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-baden-wuerttemberg"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38.75,
+        "y": 108.8,
+        "width": 262.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "06428",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#C8102E",
+        "stroke": "#C8102E",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

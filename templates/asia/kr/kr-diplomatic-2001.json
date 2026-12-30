@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-diplomatic-2001",
+  "names": {
+    "en": "South Korea · Diplomatic (2001)",
+    "zh": "韩国 · 外交车辆（2001 年式）"
+  },
+  "country": "KR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "2001-2007",
+  "serial": {
+    "pattern": "외교 N NNNNNN",
+    "sample": "외교 1 061234",
+    "hint": {
+      "en": "외교 + class digit + 6 digits",
+      "zh": "“외교” + 1 位车种号 + 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "mark",
+        "pattern": "외교",
+        "sample": "외교",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Class digit",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNNN",
+        "sample": "061234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/zuidkorea.htm",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "White on dark blue: 외교, a digit for the class of vehicle and six digits, of which the first three stand for the mission (014 Japan, 061 the European Union). Layout, colours and proportions follow the photographed plates 외교1 061120 and 외교5 014020. The collector page gives the years 2001 to 2007; Korean Wikipedia puts the change to blue at about 2002. The later plate (kr-diplomatic-short) has no class digit and a hyphen. The size is that of the private plates of the time, 335 x 170 mm, with which the photograph agrees. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 13
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#27325A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 325,
+        "height": 160,
+        "radius": 11,
+        "stroke": "#F2F5F9",
+        "strokeWidth": 3
+      },
+      {
+        "id": "mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94.9,
+        "y": 12.6,
+        "width": 90.9,
+        "size": 36.4,
+        "text": "외교",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F5F9",
+        "scaleX": 1.192
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 207.1,
+        "y": 14.5,
+        "width": 27.8,
+        "size": 32,
+        "text": "1",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F5F9",
+        "stroke": "#F2F5F9",
+        "strokeWidth": 3,
+        "scaleX": 1.27
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22.8,
+        "y": 70,
+        "width": 288.1,
+        "size": 78,
+        "text": "061234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2F5F9",
+        "stroke": "#F2F5F9",
+        "strokeWidth": 4,
+        "scaleX": 0.824
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 51.5,
+        "y": 16.5,
+        "width": 13,
+        "height": 13
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 263.5,
+        "y": 14.5,
+        "width": 13,
+        "height": 13
+      }
+    ]
+  }
+}

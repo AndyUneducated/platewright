@@ -1,0 +1,214 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-2013-number",
+  "names": {
+    "en": "China · Armed police (2013 pattern, five digits)",
+    "zh": "中国 · 武警汽车（2013 式，五位数字）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2013-2019",
+  "serial": {
+    "pattern": "WJ H NNNNN",
+    "sample": "WJ 皖 12367",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "WJ + province + 5 digits",
+      "zh": "WJ + 省份简称 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "province",
+        "pattern": "H",
+        "sample": "皖",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12367",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://news.ifeng.com/c/7qdjGayLt1n",
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Plate of the 2013 pattern without a branch letter: red WJ and province, a small badge and five black digits, between double red lines; 皖 is Anhui. Layout and colours follow the plate WJ皖 12004 in a press photograph that shows it next to its predecessor; the version with a branch letter is cn-armed-police. It was replaced in October 2019. No official drawing was found: 480 x 120 mm assumes characters as large as on the plates of the armed forces. Gidole with a stroke and Noto Sans SC stand in for the lettering; the badge is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": "#F7F8F8"
+      },
+      {
+        "id": "stripe-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 3,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-3",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 111,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "stripe-4",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115,
+        "width": 480,
+        "height": 2,
+        "fill": "#D8343C"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 28.5,
+        "width": 92,
+        "size": 67,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 0.88,
+        "letterSpacing": 1,
+        "stroke": "#D0212B",
+        "strokeWidth": 5
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 107,
+        "y": 26,
+        "width": 50,
+        "size": 72,
+        "text": "皖",
+        "font": "noto-sans-sc",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D0212B",
+        "scaleX": 0.68
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 166,
+        "y": 48,
+        "width": 26,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          26,
+          32
+        ],
+        "markup": "<path d=\"M1 2.500Q7 4 13 1Q19 4 25 2.500V17Q24 26 13 31Q2 26 1 17Z\" fill=\"#1F4A35\" stroke=\"#C9A227\" stroke-width=\"1.6\"/><circle cx=\"13\" cy=\"16\" r=\"6.500\" fill=\"#C9A227\"/><path d=\"M13 11.500L14.200 14.800H17.600L14.900 16.900L15.900 20.200L13 18.200L10.100 20.200L11.100 16.900L8.400 14.800H11.800Z\" fill=\"#C62828\"/><path d=\"M6 6.500H20\" stroke=\"#C9A227\" stroke-width=\"1.8\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 200,
+        "y": 27,
+        "width": 272,
+        "size": 70,
+        "text": "12367",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.04,
+        "letterSpacing": -3.07,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 69.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 392.5,
+        "y": 9.5,
+        "width": 11,
+        "height": 11
+      }
+    ]
+  }
+}

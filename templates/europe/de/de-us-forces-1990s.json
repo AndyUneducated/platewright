@@ -1,0 +1,178 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-us-forces-1990s",
+  "names": {
+    "en": "Germany · US forces, white with black edges (1990s)",
+    "zh": "德国 · 驻德美军，白底黑边（1990 年代）"
+  },
+  "country": "DE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1990s",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "VB 0628",
+    "hint": {
+      "en": "2 letters, USA, 4 digits",
+      "zh": "2 位字母 + USA + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "VB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0628",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_der_US-Streitkräfte_in_Deutschland",
+    "https://commons.wikimedia.org/wiki/File:KFZ-Kennzeichen_der_Streitkr%C3%A4fte_der_US-Armee_in_Deutschland.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the dies. From about the middle of the 1990s the white plates had broad black edges above and below, which brought their proportions closer to those of the German ones. Drawn after one small photograph taken at an angle; the height of the edges is estimated. The North American size of 304.8 x 152.4 mm (12 x 6 in) is the one Wikipedia gives for the plates before 2000.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#F6F6F2"
+      },
+      {
+        "id": "edge-top",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 27,
+        "fill": "#111111"
+      },
+      {
+        "id": "edge-bottom",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 125.4,
+        "width": 304.8,
+        "height": 27,
+        "fill": "#111111"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 42,
+        "width": 104,
+        "size": 70,
+        "scaleX": 0.88,
+        "text": "VB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "usa-0",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 42,
+        "width": 18,
+        "size": 18,
+        "text": "U",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "usa-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 67,
+        "width": 18,
+        "size": 18,
+        "text": "S",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "usa-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 92,
+        "width": 18,
+        "size": 18,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 146,
+        "y": 42,
+        "width": 146,
+        "size": 70,
+        "scaleX": 0.7,
+        "text": "0628",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

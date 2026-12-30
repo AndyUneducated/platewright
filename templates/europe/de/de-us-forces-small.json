@@ -1,0 +1,225 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-us-forces-small",
+  "names": {
+    "en": "Germany · US forces, private vehicle, small (2004–2009)",
+    "zh": "德国 · 驻德美军人员私车，小号（2004–2009）"
+  },
+  "country": "DE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2004-2009",
+  "serial": {
+    "pattern": "\\HK LL NNN",
+    "sample": "HK TB 468",
+    "hint": {
+      "en": "Code above, letters and digits below",
+      "zh": "上行为代码，下行为字母与数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\HK",
+        "sample": "HK",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "TB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "468",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_der_US-Streitkräfte_in_Deutschland",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:US-Streitkr%C3%A4fte_Kennzeichen.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Size and lettering are taken from the reduced German plate (255 x 130 mm, Annex 4 of the FZV), whose proportions the photographs match. Lettering and layout imitate the German plate, with the NATO star and USA in the blue field. HK followed AF on the small plate, which fits American cars; it was issued until 2009 and belongs to the Heidekreis district since 2012. The registration seal is a simplified original drawing with a shield standing for the three services and dashes instead of lettering; the renewal sticker is drawn like a German inspection sticker.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 255,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 255,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 35,
+        "height": 56,
+        "fill": "#1E7BC8"
+      },
+      {
+        "id": "band-star",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 7.5,
+        "y": 7,
+        "width": 28,
+        "height": 28,
+        "asset": "de-nato-star"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 44.32,
+        "width": 29,
+        "size": 10,
+        "text": "USA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 250.6,
+        "height": 125.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100,
+        "y": 10.7,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "HK",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28.25,
+        "y": 71.7,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "TB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 114.25,
+        "y": 71.8,
+        "width": 112.5,
+        "size": 47.35,
+        "scaleX": 1.18,
+        "text": "468",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 47,
+        "y": 9,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-us-forces"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 198,
+        "y": 13,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#E77E1B"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 207.45,
+        "y": 25.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "07",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

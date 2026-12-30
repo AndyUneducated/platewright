@@ -1,0 +1,169 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-din-authority",
+  "names": {
+    "en": "Germany · 1956 format, authority",
+    "zh": "德国 · 1956 年式机构牌照"
+  },
+  "country": "DE",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1956-2000",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "ERH 8246",
+    "hint": {
+      "en": "District and number without letters",
+      "zh": "地区代码 + 不带字母的号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LLL",
+        "sample": "ERH",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8246",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:Deutsches_Kfz-Kennzeichen_f%C3%BCr_Beh%C3%B6rdenfahrzeuge_(Nummernbereich_8).jpg",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The sources give no size for this issue, so the plate and the 75 mm characters are taken from the present rules, which the proportions of the photograph match. Authorities had numbers without letters; 8000 was a range for civil protection. Erlangen-Höchstadt is shown. The grey seal is a simplified original drawing; the inspection sticker is simplified too.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.75,
+        "y": 2.75,
+        "width": 514.5,
+        "height": 104.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 41.75,
+        "y": 18.9,
+        "width": 172.5,
+        "size": 72.28,
+        "text": "ERH",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.72
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 227.25,
+        "y": 49,
+        "width": 27,
+        "height": 11,
+        "fill": "#111111"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 223.25,
+        "y": 9,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#48A43F"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 232.7,
+        "y": 21.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "94",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 223.25,
+        "y": 63,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 267.25,
+        "y": 19.1,
+        "width": 211,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "8246",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      }
+    ]
+  }
+}

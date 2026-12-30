@@ -1,0 +1,207 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-president",
+  "names": {
+    "en": "Germany · Federal president, 0-1",
+    "zh": "德国 · 联邦总统（0-1）"
+  },
+  "country": "DE",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "0 N",
+    "sample": "0 1",
+    "hint": {
+      "en": "0 - 1 president, 0 - 2 chancellor, 0 - 3 foreign minister",
+      "zh": "0-1 总统，0-2 总理，0-3 外交部长"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "0",
+        "sample": "0",
+        "label": {
+          "en": "Federal head",
+          "zh": "国家元首代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:Kfz-Kennzeichen_Bundespr%C3%A4sident.JPG"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (520 x 110 mm), 75 mm characters, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). 0 - 1 is the car of the federal president, 0 - 2 that of the chancellor. The dash runs between sticker and seal as in the photograph. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 196,
+        "y": 18.8,
+        "width": 52.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 316.5,
+        "y": 18.8,
+        "width": 52.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "1",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 265,
+        "y": 8,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#2874B2"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 274.45,
+        "y": 20.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "26",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 258.5,
+        "y": 49.5,
+        "width": 48,
+        "height": 8,
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 262.5,
+        "y": 63,
+        "width": 40,
+        "height": 40,
+        "asset": "de-seal-berlin"
+      }
+    ]
+  }
+}

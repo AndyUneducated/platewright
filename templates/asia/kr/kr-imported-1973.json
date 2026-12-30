@@ -1,0 +1,191 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-imported-1973",
+  "names": {
+    "en": "South Korea · Imported car, class 0 (1973)",
+    "zh": "韩国 · 进口车（1973 年式，0 类）"
+  },
+  "country": "KR",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1973-1991",
+  "serial": {
+    "pattern": "서울 0 L NNNN",
+    "sample": "서울 0 가 1926",
+    "letters": "가나다라마거너더러머고노도로모구누두루무",
+    "hint": {
+      "en": "Region + class digit + hangul + 4 digits",
+      "zh": "地区 + 1 位车种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "서울",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "0",
+        "sample": "0",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "가",
+        "label": {
+          "en": "Usage",
+          "zh": "用途"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1926",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Green plate with region name, a one-digit class, a usage syllable and four digits. Class 0 marked cars built abroad until 1991. The photographed plate is 서울0 가 1840, of a bluer green than the others. Layout, colours and proportions are measured from straight-on photographs of real plates, twice as wide as high; the size, 335 x 170 mm, is that of the ministry's table for the plates that followed. Gidole with a stroke and Noto Sans KR stand in for the lettering: the syllable of real plates of this time is in a brush-like style.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#14786A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 162,
+        "radius": 9,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96.8,
+        "y": 19.6,
+        "width": 85,
+        "size": 35.4,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.14
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 196.4,
+        "y": 21,
+        "width": 35.2,
+        "size": 32,
+        "text": "0",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 2,
+        "scaleX": 1.164
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20.2,
+        "y": 78.4,
+        "width": 60.3,
+        "size": 56.8,
+        "text": "가",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 0.976
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86.7,
+        "y": 66,
+        "width": 223.1,
+        "size": 82,
+        "text": "1926",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 4,
+        "scaleX": 0.9,
+        "letterSpacing": 3.14
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 60.5,
+        "y": 22.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 265.5,
+        "y": 22.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

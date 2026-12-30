@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-army-short",
+  "names": {
+    "en": "South Korea · Army, short plate",
+    "zh": "韩国 · 陆军短牌（“육”字）"
+  },
+  "country": "KR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "NN 육 NNNN",
+    "sample": "38 육 4176",
+    "letters": "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주",
+    "hint": {
+      "en": "2 digits + 육 + 4 digits",
+      "zh": "2 位数字 + “육” + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "38",
+        "label": {
+          "en": "Unit digits",
+          "zh": "部队编号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "육",
+        "sample": "육",
+        "label": {
+          "en": "Service",
+          "zh": "军种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4176",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:South_Korean_License_Plate_for_Military_vehicle_-_Army.jpg",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Short white plate with 육 (army) in the place of the usage syllable. The arrangement is that of the photographed plate 38육 4104. Korean Wikipedia lists the syllables: 육 army, 해 navy and marines, 공 air force, 합 joint chiefs of staff, 국 ministry of defence; only plates of the army could be seen in a picture. Military cars, vans and uncamouflaged lorries took this white format in January 2007; the digits in front are those of the unit. Size and characters are those of kr-passenger-short. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FCFCFB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 7,
+        "y": 50.2,
+        "width": 86,
+        "size": 74.6,
+        "text": "38",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.75,
+        "letterSpacing": -0.93,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 62,
+        "width": 47,
+        "size": 62,
+        "text": "육",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.72
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 146.5,
+        "y": 50.2,
+        "width": 182,
+        "size": 74.6,
+        "text": "4176",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.76,
+        "letterSpacing": 0.91,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 59,
+        "y": 20,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 268,
+        "y": 20,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

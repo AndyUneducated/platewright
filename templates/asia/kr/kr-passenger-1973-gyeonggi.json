@@ -1,0 +1,216 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-passenger-1973-gyeonggi",
+  "names": {
+    "en": "South Korea · Gyeonggi, regional plate (1973)",
+    "zh": "韩国 · 京畿道（1973 年式地区绿牌）"
+  },
+  "country": "KR",
+  "series": {
+    "family": {
+      "id": "kr-1973-regions",
+      "order": 1,
+      "names": {
+        "en": "Green regional plates, 1973-2003",
+        "zh": "地区绿牌（1973—2003 年）"
+      }
+    },
+    "id": "kr-regions-1973",
+    "order": 1,
+    "names": {
+      "en": "1973 series, one-digit class",
+      "zh": "1973 年式（一位车种号）"
+    },
+    "member": {
+      "id": "gyeonggi",
+      "order": 8,
+      "names": {
+        "en": "Gyeonggi",
+        "zh": "京畿"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1973-1995",
+  "serial": {
+    "pattern": "경기 N L NNNN",
+    "sample": "경기 2 초 7216",
+    "letters": "가나다라마거너더러머고노도로모구누두루무버서어저처커터퍼보소오조초코토포호",
+    "hint": {
+      "en": "Region + class digit + hangul + 4 digits",
+      "zh": "地区 + 1 位车种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "경기",
+        "sample": "경기",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "초",
+        "label": {
+          "en": "Usage",
+          "zh": "用途"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무버서어저처커터퍼보소오조초코토포호"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7216",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/zuidkorea.htm",
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Green plate with region name, a one-digit class, a usage syllable and four digits. The arrangement of the region name and class is that of the photographed plate 경기2 초 7453. Layout, colours and proportions are measured from straight-on photographs of real plates, twice as wide as high; the size, 335 x 170 mm, is that of the ministry's table for the plates that followed. Gidole with a stroke and Noto Sans KR stand in for the lettering: the syllable of real plates of this time is in a brush-like style.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#1F7D43"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 162,
+        "radius": 9,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 95.9,
+        "y": 19.6,
+        "width": 89,
+        "size": 35.5,
+        "text": "경기",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.194
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 196.1,
+        "y": 21,
+        "width": 35.9,
+        "size": 32,
+        "text": "2",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 2,
+        "scaleX": 1.192
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19.5,
+        "y": 77.3,
+        "width": 61.9,
+        "size": 65.1,
+        "text": "초",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 0.878
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86.4,
+        "y": 66,
+        "width": 223.4,
+        "size": 82,
+        "text": "7216",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 4,
+        "scaleX": 0.9,
+        "letterSpacing": 2.9
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 60.5,
+        "y": 22.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 265.5,
+        "y": 22.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

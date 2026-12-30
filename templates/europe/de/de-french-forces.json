@@ -1,0 +1,183 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-french-forces",
+  "names": {
+    "en": "Germany · French forces, RF",
+    "zh": "德国 · 驻德法国军人（RF）"
+  },
+  "country": "DE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "RF LL NNN",
+    "sample": "RF EK 372",
+    "hint": {
+      "en": "RF, 2 letters, 3 digits",
+      "zh": "RF + 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "RF",
+        "sample": "RF",
+        "label": {
+          "en": "France",
+          "zh": "法国"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "EK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "372",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:French_RF_license_plate.jpg"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Size and lettering are taken from the German plate (Annex 4 of the FZV), which the photographed plate resembles. RF stands for République Française; members of the French part of the Franco-German brigade and of liaison staffs have this plate since 2016. The Euro field has the letter F and there are no seals.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 75.25,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "RF",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 202.25,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "EK",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 329.25,
+        "y": 18.8,
+        "width": 157.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "372",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

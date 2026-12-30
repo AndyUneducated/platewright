@@ -1,0 +1,124 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-moped-old",
+  "names": {
+    "en": "Austria · Moped, red (until 1990)",
+    "zh": "奥地利 · 轻便摩托车（红底，至 1990）"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "until 1990",
+  "serial": {
+    "pattern": "\\V NN NNN",
+    "sample": "V 45 286",
+    "hint": {
+      "en": "State letter and thousands above, last three digits below",
+      "zh": "上行为州代码与千位，下行为末三位数字"
+    },
+    "segments": [
+      {
+        "layer": "upper",
+        "pattern": "\\V NN",
+        "sample": "V 45",
+        "label": {
+          "en": "State letter and thousands",
+          "zh": "州代码与千位"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "286",
+        "label": {
+          "en": "Last three digits",
+          "zh": "末三位数字"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://commons.wikimedia.org/wiki/File:Altes_Moped-Kennzeichen_Vorarlberg_1947-1990.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. No document with the size of this plate was opened: 115 x 150 mm and the outline are those of the present moped plate (Annex 5e of the KDV 1967), whose shape the photographed plate shares. The first year of issue is not known; the plates were replaced in 1990. Vorarlberg is shown. The shades are estimates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 115,
+      "height": 150,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 115,
+        "height": 150,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "shield",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 115,
+        "height": 150,
+        "viewBox": [
+          0,
+          0,
+          115,
+          150
+        ],
+        "markup": "<path d=\"M12 0 H103 A12 12 0 0 1 115 12 V101 A12 12 0 0 1 111.4 109.6 L78.7 141.4 A30 30 0 0 1 36.3 141.4 L3.6 109.6 A12 12 0 0 1 0 101 V12 A12 12 0 0 1 12 0 Z\" fill=\"#EDEBE6\"/><path d=\"M12 0 H103 A12 12 0 0 1 115 12 V101 A12 12 0 0 1 111.4 109.6 L78.7 141.4 A30 30 0 0 1 36.3 141.4 L3.6 109.6 A12 12 0 0 1 0 101 V12 A12 12 0 0 1 12 0 Z\" transform=\"translate(57.5 74) scale(.91 .925) translate(-57.5 -74)\" fill=\"#D2281F\"/>"
+      },
+      {
+        "id": "upper",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 13.2,
+        "width": 97,
+        "size": 38.6,
+        "scaleX": 0.72,
+        "text": "V 45",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.4,
+        "wordSpacing": -6,
+        "fit": "squeeze",
+        "fill": "#EDEBE6",
+        "stroke": "#EDEBE6",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 70.7,
+        "width": 91,
+        "size": 38.6,
+        "scaleX": 0.72,
+        "text": "286",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.4,
+        "fit": "squeeze",
+        "fill": "#EDEBE6",
+        "stroke": "#EDEBE6",
+        "strokeWidth": 1.4
+      }
+    ]
+  }
+}

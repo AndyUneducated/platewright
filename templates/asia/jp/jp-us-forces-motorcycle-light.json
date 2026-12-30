@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-us-forces-motorcycle-light",
+  "names": {
+    "en": "Japan · United States forces, motorcycle up to 250 cc (class 88)",
+    "zh": "日本 · 驻日美军轻型摩托车（250 cc 以下，88 类）"
+  },
+  "country": "JP",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1970s",
+  "serial": {
+    "pattern": "N N 山 A NN￼NN",
+    "sample": "8 8 山 A 12￼76",
+    "hint": {
+      "en": "88 + office + A + 4 digits",
+      "zh": "88 + 车籍地 + A + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "N N",
+        "sample": "8 8",
+        "label": {
+          "en": "Class",
+          "zh": "分类号"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "山",
+        "sample": "山",
+        "label": {
+          "en": "Office",
+          "zh": "车籍地"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "A",
+        "sample": "A",
+        "label": {
+          "en": "Letter",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NN",
+        "sample": "12￼76",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_JAPA.html",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+  ],
+  "notes": "White plate without a frame, class 88, a single character for the office (山, which the source does not explain, probably Yamaguchi with the base at Iwakuni) and the Latin letter A in the place of the kana. The arrangement is that of the photographed plate 88 山 A 170, on which a dot stands for the missing first digit; a collector page dates it to a series of 1975. Size and character heights are those of jp-motorcycle-light. M PLUS Rounded 1c stands in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 125,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 125,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 225,
+        "height": 120,
+        "radius": 4.5,
+        "stroke": "#D5D8D3",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 13,
+        "width": 68,
+        "size": 30,
+        "text": "8 8",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.95
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 13,
+        "width": 36,
+        "size": 30,
+        "text": "山",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 5,
+        "scaleX": 0.9
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 184.5,
+        "y": 13,
+        "width": 32,
+        "size": 30,
+        "text": "A",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.93
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 53,
+        "width": 206,
+        "size": 60,
+        "text": "12￼76",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.738,
+        "letterSpacing": 6.9,
+        "inline": {
+          "asset": "dash",
+          "width": 15,
+          "height": 10,
+          "colors": {
+            "fill": "#0B5D3B"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 49.5,
+        "y": 14.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 169.5,
+        "y": 14.5,
+        "width": 11,
+        "height": 11
+      }
+    ]
+  }
+}

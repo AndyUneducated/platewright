@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-black-trailer",
+  "names": {
+    "en": "Austria · Trailer, black with red frame (1947–1990)",
+    "zh": "奥地利 · 挂车，黑底红框（1947–1990）"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1947-1990",
+  "serial": {
+    "pattern": "\\O-NNN.NNN",
+    "sample": "O-390.725",
+    "hint": {
+      "en": "State letter + up to 6 digits, with a dot at the thousands",
+      "zh": "州代码 + 最多 6 位数字，千位处加点"
+    }
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/BgblPdf/1947_83_0/1947_83_0.pdf",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austria_old_plate.JPG"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. Annex 4 of the Kraftfahrverordnung 1947 (BGBl. 83/1947) gives rear plates of cars characters 100 mm high with a 12 mm stroke but no plate size; 467 x 141 mm is calculated from the 100 mm characters and the proportions of photographed plates. The ordinance has trailers carry the same plate with a red frame; its width is measured from the photograph. Upper Austria is shown. The shades are estimates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 467,
+      "height": 141,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 467,
+        "height": 141,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 460,
+        "height": 134,
+        "radius": 9,
+        "stroke": "#C5283A",
+        "strokeWidth": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 23.5,
+        "width": 427,
+        "size": 94,
+        "scaleX": 0.69,
+        "text": "O-390.725",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 6
+      }
+    ]
+  }
+}

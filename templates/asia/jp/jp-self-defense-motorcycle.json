@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-self-defense-motorcycle",
+  "names": {
+    "en": "Japan · Ground Self-Defense Force, motorcycle",
+    "zh": "日本 · 陆上自卫队摩托车"
+  },
+  "country": "JP",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "current in 2012",
+  "serial": {
+    "pattern": "\\1\\1-NNNN",
+    "sample": "11-4326",
+    "hint": {
+      "en": "11 + 4 digits",
+      "zh": "11 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:JGSDF_reconnaissance_bicycle_(Kawasaki_KLX250)_20120408-02.JPG",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート"
+  ],
+  "notes": "Green on white: 11, the number for motorcycles in the table of the Ground Self-Defense Force that Japanese Wikipedia quotes, a hyphen and four digits, below the bolts. The layout follows a photograph of the reconnaissance motorcycle 11-4268 taken in 2012, on which the plate is small and seen from the side; its size cannot be measured there, and that of civilian motorcycle plates, 230 x 125 mm, is assumed. Colour and lettering are those of jp-self-defense. Gidole with a stroke stands in for the characters.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 125,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 125,
+        "fill": "#FAFAF7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 225,
+        "height": 120,
+        "radius": 5,
+        "stroke": "#CDD2CC",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14.7,
+        "y": 52.8,
+        "width": 203,
+        "size": 50.5,
+        "text": "11-4326",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0F5A3C",
+        "stroke": "#0F5A3C",
+        "strokeWidth": 1.5,
+        "scaleX": 0.72,
+        "letterSpacing": 4.3
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 51.5,
+        "y": 20.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 171.5,
+        "y": 20.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

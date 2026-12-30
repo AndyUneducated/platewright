@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-navy-h-prefix",
+  "names": {
+    "en": "China · Navy (H and two digits)",
+    "zh": "中国 · 海军汽车（H 加两位数字）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "\\H NN-NNNN",
+    "sample": "H 70-6248",
+    "hint": {
+      "en": "H + 2 digits + 4 digits",
+      "zh": "H + 2 位数字 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "\\H",
+        "sample": "H",
+        "label": {
+          "en": "Branch",
+          "zh": "军种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNNN",
+        "sample": "70-6248",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX"
+  ],
+  "notes": "Red H and a black number of two and four digits. Layout, colours and proportions follow the photographed plate H70-6069. A collector page files it under the navy and a 2013 series, but it does not have the form that a news report describes for the 2012 pattern (two letters, a square and five digits), so the date is left open here and the use may be a special one. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of the photograph. Gidole with a stroke stands in for the characters.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 152,
+        "fill": "#E4E7EE"
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 1,
+        "y": 30,
+        "width": 64,
+        "size": 90,
+        "text": "H",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "stroke": "#C9242C",
+        "strokeWidth": 4,
+        "scaleX": 0.786
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 58.3,
+        "y": 29.5,
+        "width": 380.7,
+        "size": 91,
+        "text": "70-6248",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3,
+        "scaleX": 0.88,
+        "letterSpacing": -5.86
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 65,
+        "y": 8.5,
+        "width": 42,
+        "height": 9,
+        "radius": 4.5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 335,
+        "y": 11.5,
+        "width": 42,
+        "height": 9,
+        "radius": 4.5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 61,
+        "y": 132.5,
+        "width": 42,
+        "height": 9,
+        "radius": 4.5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "rect",
+        "visible": true,
+        "x": 335,
+        "y": 136.5,
+        "width": 42,
+        "height": 9,
+        "radius": 4.5,
+        "fill": "#FFFFFF",
+        "stroke": "#8A8F96",
+        "strokeWidth": 0.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-central-guard",
+  "names": {
+    "en": "China · Central Guard Bureau (京V), front",
+    "zh": "中国 · 中央警卫局汽车前号牌（京V）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "current in 2008",
+  "serial": {
+    "pattern": "京 V NNNNN",
+    "sample": "京 V 06418",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "京V + 5 digits",
+      "zh": "京V + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "branch",
+        "pattern": "京",
+        "sample": "京",
+        "label": {
+          "en": "Beijing",
+          "zh": "北京"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "V",
+        "sample": "V",
+        "label": {
+          "en": "Letter",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "06418",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/china.htm",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
+  ],
+  "notes": "京V with a red separator and a black number in the manner of the military plates, not of the blue civilian ones. The arrangement is that of the photographed plate 京V 06255; the rear plate (cn-central-guard-rear) was photographed in 2008. English Wikipedia, a secondary source, assigns 京V to the Central Guard Bureau; the collector page files the plate under the military. When these plates were first and last issued is not known. The sizes are those of cn-military-1997: 440 mm is assumed for the width. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#F4F5F3"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 6,
+        "y": 6,
+        "width": 428,
+        "height": 128,
+        "radius": 5,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "branch",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.01,
+        "y": 26,
+        "width": 55.98,
+        "size": 89,
+        "text": "京",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.034
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 63.5,
+        "y": 28,
+        "width": 59,
+        "size": 85,
+        "text": "V",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 0.839,
+        "stroke": "#C9242C",
+        "strokeWidth": 4
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 132,
+        "y": 64,
+        "width": 12,
+        "height": 12,
+        "fill": "#C9242C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 151.5,
+        "y": 28,
+        "width": 277,
+        "size": 85,
+        "text": "06418",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.839,
+        "stroke": "#111111",
+        "strokeWidth": 4,
+        "letterSpacing": -0.62
+      }
+    ]
+  }
+}

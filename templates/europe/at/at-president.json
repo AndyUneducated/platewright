@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-president",
+  "names": {
+    "en": "Austria · Federal president",
+    "zh": "奥地利 · 联邦总统"
+  },
+  "country": "AT",
+  "category": "government",
+  "fidelity": "faithful",
+  "era": "2002-present",
+  "serial": {
+    "pattern": "\\A 1000",
+    "sample": "A 1000",
+    "hint": {
+      "en": "A + federal arms + number",
+      "zh": "A + 联邦国徽 + 数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "1000",
+        "sample": "1000",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:A_1000_-_License_plate_of_the_president_of_Austria.jpg"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, red edge stripes, Euro field and characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. The letter A marks the cars of the highest federal office holders; Wikipedia gives A 1000 as the plate of the federal president. For ceremonies the plate may be covered by one with the federal arms. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 11,
+        "width": 42,
+        "height": 98,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 17,
+        "y": 24.72,
+        "width": 34,
+        "height": 34,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 71.76,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 131.75,
+        "y": 25.5,
+        "width": 59,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 196.75,
+        "y": 26,
+        "width": 52,
+        "height": 62,
+        "asset": "at-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 254.75,
+        "y": 25.5,
+        "width": 182.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "1000",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

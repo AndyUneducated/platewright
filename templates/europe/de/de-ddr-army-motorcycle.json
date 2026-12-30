@@ -1,0 +1,146 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-ddr-army-motorcycle",
+  "names": {
+    "en": "East Germany · National People's Army, motorcycle",
+    "zh": "民主德国（东德）· 国家人民军，摩托车"
+  },
+  "country": "DE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1957-1990",
+  "serial": {
+    "pattern": "VA NN NN NN",
+    "sample": "VA 57 42 68",
+    "hint": {
+      "en": "VA and 2 digits above, 4 digits below",
+      "zh": "上行为 VA 与 2 位数字，下行为 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "VA",
+        "sample": "VA",
+        "label": {
+          "en": "Army",
+          "zh": "军队代码"
+        }
+      },
+      {
+        "layer": "type",
+        "pattern": "NN",
+        "sample": "57",
+        "label": {
+          "en": "Type of vehicle",
+          "zh": "车型"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN NN",
+        "sample": "42 68",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_Kfz-Kennzeichen_der_DDR_(1953–1990)",
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Nationale_Volksarmee_of_Kreis_Artern_(DDR).jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the condensed DIN 1451 lettering of East Germany. No document with the size was opened: 265 x 150 mm is assumed from the proportions of the photograph and the lettering of the one-row plates. The two-row plate for motorcycles of the army; the holes are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 265,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 265,
+        "height": 150,
+        "fill": "#F4EFE2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 259.8,
+        "height": 144.8,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14.4,
+        "width": 90,
+        "size": 54.2,
+        "scaleX": 0.95,
+        "text": "VA",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "type",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 142,
+        "y": 14.4,
+        "width": 108,
+        "size": 54.2,
+        "scaleX": 0.95,
+        "text": "57",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 81.4,
+        "width": 236,
+        "size": 54.2,
+        "scaleX": 0.95,
+        "text": "42 68",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 4.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-din-diplomatic",
+  "names": {
+    "en": "Germany · 1956 format, diplomatic",
+    "zh": "德国 · 1956 年式外交牌照"
+  },
+  "country": "DE",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1956-2000",
+  "serial": {
+    "pattern": "0 NN - N",
+    "sample": "0 83 - 7",
+    "hint": {
+      "en": "0 + country code + serial number",
+      "zh": "0 + 国家代码 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "0",
+        "sample": "0",
+        "label": {
+          "en": "Status",
+          "zh": "身份代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN - N",
+        "sample": "83 - 7",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Diplomatenkennzeichen_(Deutschland)",
+    "http://www.dr-herzfeld.de/kennzeichengeschichte/kennzeichen.pdf"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The sources give no size for this issue, so the plate and the 75 mm characters are taken from the present rules, which the proportions of the photograph match. The 0 for the diplomatic corps dates from March 1950. Compared with a small photograph. The grey seal is a simplified original drawing; the inspection sticker is simplified too.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.75,
+        "y": 2.75,
+        "width": 514.5,
+        "height": 104.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 41.5,
+        "y": 19.1,
+        "width": 55,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "0",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 116.5,
+        "y": 49,
+        "width": 27,
+        "height": 11,
+        "fill": "#111111"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 112.5,
+        "y": 9,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 121.95,
+        "y": 21.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "95",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 112.5,
+        "y": 63,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 163.5,
+        "y": 19.1,
+        "width": 315,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "83 - 7",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      }
+    ]
+  }
+}

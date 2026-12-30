@@ -1,0 +1,225 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-bundeswehr-light-motorcycle",
+  "names": {
+    "en": "Germany · Bundeswehr, light motorcycle",
+    "zh": "德国 · 联邦国防军，轻型摩托车"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-bundeswehr",
+      "order": 3,
+      "names": {
+        "en": "Bundeswehr sizes",
+        "zh": "联邦国防军各尺寸"
+      }
+    },
+    "id": "de-bundeswehr-sizes",
+    "order": 1,
+    "names": {
+      "en": "Sizes",
+      "zh": "尺寸"
+    },
+    "member": {
+      "id": "light-motorcycle",
+      "order": 4,
+      "names": {
+        "en": "Light motorcycle",
+        "zh": "轻型摩托车"
+      }
+    }
+  },
+  "category": "military",
+  "fidelity": "faithful",
+  "era": "1956-present",
+  "serial": {
+    "pattern": "Y NN NNNN",
+    "sample": "Y 23 4567",
+    "hint": {
+      "en": "Y and 2 digits above, the rest below",
+      "zh": "上行为 Y 与 2 位数字，下行为其余数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "Y",
+        "sample": "Y",
+        "label": {
+          "en": "Armed forces",
+          "zh": "军队代码"
+        }
+      },
+      {
+        "layer": "upper",
+        "pattern": "NN",
+        "sample": "23",
+        "label": {
+          "en": "First digits",
+          "zh": "前两位数字"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4567",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The armed forces kept DIN 1451. Size (240 x 130 mm), characters 49 mm high, flag, hyphen, 35 mm seal and all gaps follow the drawing in section 3 of Annex 4 of the vehicle registration ordinance (FZV); the size is for light and small motorcycles. Compared with the drawing in the annex; no photograph of this size was opened. White is RAL 9001 and the flag uses the RAL colours of the ordinance, converted by eye. The seal is a simplified original drawing. The plate does not reflect.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 240,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 130,
+        "fill": "#F4F1E6"
+      },
+      {
+        "id": "flag-black",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 35,
+        "width": 35,
+        "height": 20,
+        "fill": "#0A0A0A"
+      },
+      {
+        "id": "flag-red",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 55,
+        "width": 35,
+        "height": 20,
+        "fill": "#A72920"
+      },
+      {
+        "id": "flag-gold",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 75,
+        "width": 35,
+        "height": 20,
+        "fill": "#E4B40A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 236,
+        "height": 126,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 10.76,
+        "width": 41,
+        "size": 47.47,
+        "scaleX": 1.09,
+        "text": "Y",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -3.21,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.53
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 111.5,
+        "y": 19,
+        "width": 25,
+        "height": 7,
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 106.5,
+        "y": 30.5,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal-federal"
+      },
+      {
+        "id": "upper",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 150,
+        "y": 11.02,
+        "width": 80,
+        "size": 46.93,
+        "scaleX": 0.91,
+        "text": "23",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 10.3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.07
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 72.02,
+        "width": 168,
+        "size": 46.93,
+        "scaleX": 0.91,
+        "text": "4567",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 10.3,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.07
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-temporary-two-row",
+  "names": {
+    "en": "Austria · Temporary, two rows, blue and red",
+    "zh": "奥地利 · 临时牌照，双行（蓝底红边）"
+  },
+  "country": "AT",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "1990-present",
+  "serial": {
+    "pattern": "\\R\\E N N LL",
+    "sample": "RE 6 4 DT",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District, arms and first digit above, the rest below",
+      "zh": "上行为地区代码、州徽与首位数字，下行为其余号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\R\\E",
+        "sample": "RE",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "first",
+        "pattern": "N",
+        "sample": "6",
+        "label": {
+          "en": "First character",
+          "zh": "首位字符"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LL",
+        "sample": "4 DT",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Sample V of Annex 5e of the KDV 1967: 270 x 200 mm, characters 72 mm high, a 70 x 100 mm field in the lower right corner with the last two digits of the year of expiry, white on red; the plate is white on blue. Only the drawing in the annex was opened, no photograph of this size. Tyrol is shown. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 270,
+      "height": 200,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 200,
+        "fill": "#4FA3D8"
+      },
+      {
+        "id": "year-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 200,
+        "y": 100,
+        "width": 70,
+        "height": 100,
+        "fill": "#C4202B"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 23.75,
+        "y": 26.5,
+        "width": 98.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "RE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 130.25,
+        "y": 23,
+        "width": 52,
+        "height": 76,
+        "fill": "#ECEEF0",
+        "radius": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 131.25,
+        "y": 26.35,
+        "width": 50,
+        "height": 55,
+        "asset": "at-tyrol"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 128.25,
+        "y": 92.6,
+        "width": 56,
+        "size": 5,
+        "text": "TIROL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "first",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 190.25,
+        "y": 26.5,
+        "width": 50,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "6",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 108.5,
+        "width": 182,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "4 DT",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 207,
+        "y": 130.6,
+        "width": 56,
+        "size": 38.74,
+        "scaleX": 0.75,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.73,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.26
+      }
+    ]
+  }
+}

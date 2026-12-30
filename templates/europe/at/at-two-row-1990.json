@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-two-row-1990",
+  "names": {
+    "en": "Austria · Two rows, without Euro field (1990–2002)",
+    "zh": "奥地利 · 双行牌照，无欧盟标识（1990–2002）"
+  },
+  "country": "AT",
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1990-2002",
+  "serial": {
+    "pattern": "\\S N NN LL",
+    "sample": "S 4 27 HK",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District, arms and first digit above, the rest below",
+      "zh": "上行为地区代码、州徽与首位数字，下行为其余号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\S",
+        "sample": "S",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "first",
+        "pattern": "N",
+        "sample": "4",
+        "label": {
+          "en": "First character",
+          "zh": "首位字符"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN LL",
+        "sample": "27 HK",
+        "label": {
+          "en": "Second row",
+          "zh": "下行"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austria_license_plates_I_1170G_%2B_I_2920E.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Characters follow Annex 5e of the KDV 1967. The present annex gives plates without a Euro field a width of 270 mm (sample IIIa), which the proportions of two photographed plates match; that it also held for the white plates before 2002 is an assumption. Salzburg is shown. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 270,
+      "height": 200,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 270,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 270,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 189.8,
+        "width": 270,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 195.4,
+        "width": 270,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 54,
+        "y": 26.5,
+        "width": 50,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "S",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 119.77,
+        "y": 26,
+        "width": 36.47,
+        "height": 62,
+        "asset": "at-salzburg"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 94,
+        "width": 56,
+        "size": 5,
+        "text": "SALZBURG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "first",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 26.5,
+        "width": 50,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "4",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 108.5,
+        "width": 242,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "27 HK",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

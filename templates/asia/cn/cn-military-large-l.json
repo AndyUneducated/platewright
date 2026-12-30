@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-military-large-l",
+  "names": {
+    "en": "China · Military, large vehicle, front (2012 pattern, L)",
+    "zh": "中国 · 军用大型汽车前号牌（2012 式，L 字头，双行）"
+  },
+  "country": "CN",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2013-present",
+  "serial": {
+    "pattern": "\\L L NNNNN",
+    "sample": "L J 14728",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "2 letters + 5 digits",
+      "zh": "2 位字母 + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "Branch",
+          "zh": "军种或军区"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "letter-2",
+        "pattern": "L",
+        "sample": "J",
+        "label": {
+          "en": "Unit letter",
+          "zh": "单位字母"
+        },
+        "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "14728",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:JMC_Yuhu_7_Chinese_army_truck_02.jpg",
+    "https://mil.huanqiu.com/article/9CaKrnJzTZX",
+    "https://news.ifeng.com/c/7qdjGayLt1n"
+  ],
+  "notes": "Two-row front plate with both letters in red, after the plate LJ 14601 on a desert-coloured pickup, photographed in 2022. What L stands for is not given by the photograph, and no public source with the allocation after the reform of 2016 was found. The photograph, taken at an angle, agrees with the layout of cn-military-large, whose size is used: 440 mm is assumed for the width. Gidole with a stroke stands in for the characters.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 200,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 430,
+        "height": 190,
+        "radius": 1,
+        "stroke": "#D3D7DA",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 19.5,
+        "width": 92,
+        "size": 51,
+        "text": "L",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 2.031,
+        "stroke": "#C9242C",
+        "strokeWidth": 7
+      },
+      {
+        "id": "letter-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 238,
+        "y": 19.5,
+        "width": 92,
+        "size": 51,
+        "text": "J",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 2.031,
+        "stroke": "#C9242C",
+        "strokeWidth": 7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 19,
+        "y": 91,
+        "width": 402,
+        "size": 78,
+        "text": "14728",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.35,
+        "stroke": "#111111",
+        "strokeWidth": 6,
+        "letterSpacing": -2.105
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 50.5,
+        "y": 11.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 380.5,
+        "y": 11.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

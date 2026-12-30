@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-consular",
+  "names": {
+    "en": "Japan · Consular",
+    "zh": "日本 · 领事馆车辆"
+  },
+  "country": "JP",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1971-present",
+  "serial": {
+    "pattern": "",
+    "sample": "領 1126",
+    "hint": {
+      "en": "Class character + 3 to 5 digits; the last digits stand for the country",
+      "zh": "类别字 + 3 至 5 位数字，末尾数字代表国家"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "",
+        "sample": "領",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1126",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:02領-1120PC235697_edited-2.jpg",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://matome.response.jp/articles/5938"
+  ],
+  "notes": "Blue on white: 領 (consular corps), a hyphen and the number, the first digits of which stand for the state. Colours and arrangement follow the photographed plate 領-1120 on a car, small in the picture; Japanese Wikipedia and a motoring site describe the same colours. Issued by the Ministry of Foreign Affairs. Sizes are those of jp-diplomatic: 330 mm is assumed for the width. Gidole with a stroke stands in for the digits and Noto Sans JP for the character.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 140,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 140,
+        "fill": "#F8F9FB"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 324,
+        "height": 134,
+        "radius": 7,
+        "stroke": "#CBD3E0",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 13,
+        "y": 50,
+        "width": 52,
+        "size": 52,
+        "text": "領",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B4C9E",
+        "scaleX": 0.8
+      },
+      {
+        "id": "hyphen",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 72,
+        "y": 72,
+        "width": 18,
+        "height": 8,
+        "radius": 2,
+        "fill": "#1B4C9E"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 92,
+        "y": 36.75,
+        "width": 229,
+        "size": 80.5,
+        "text": "1126",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1B4C9E",
+        "scaleX": 0.97,
+        "letterSpacing": -4.7,
+        "stroke": "#1B4C9E",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 50.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 268.5,
+        "y": 15.5,
+        "width": 11,
+        "height": 11
+      }
+    ]
+  }
+}

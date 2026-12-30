@@ -1,0 +1,142 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-nato",
+  "names": {
+    "en": "Germany · NATO headquarters, X",
+    "zh": "德国 · 北约司令部（X）"
+  },
+  "country": "DE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1967-present",
+  "serial": {
+    "pattern": "\\X NNNN",
+    "sample": "X 2418",
+    "hint": {
+      "en": "X and 4 digits",
+      "zh": "X + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\X",
+        "sample": "X",
+        "label": {
+          "en": "NATO headquarters",
+          "zh": "北约司令部"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2418",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "http://www.dr-herzfeld.de/kennzeichengeschichte/kennzeichen.pdf",
+    "https://commons.wikimedia.org/wiki/File:2017_X-Kennzeichen_Luftwaffenbasis_in_Geilenkirchen.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. International NATO headquarters in Germany have had an X and four digits since March 1967, registered by the vehicle centre of the Bundeswehr. Annex 4 of the vehicle registration ordinance has no drawing of it: size and lettering are taken from the Bundeswehr plate, the wide spacing of the digits and the seal under the hyphen from two photographs, in which the plate may be somewhat shorter. The seal is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F4F1E6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.75,
+        "y": 2.75,
+        "width": 514.5,
+        "height": 104.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68.25,
+        "y": 18.9,
+        "width": 59.5,
+        "size": 72.28,
+        "text": "X",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.72
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 141.75,
+        "y": 49,
+        "width": 27,
+        "height": 11,
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 137.75,
+        "y": 63,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 182.75,
+        "y": 19.1,
+        "width": 271,
+        "size": 71.86,
+        "scaleX": 0.91,
+        "text": "2418",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 14.71,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.14
+      }
+    ]
+  }
+}

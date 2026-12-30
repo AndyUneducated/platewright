@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-passenger-1996-daejeon",
+  "names": {
+    "en": "South Korea · Daejeon, regional plate (1996)",
+    "zh": "韩国 · 大田（1996 年式地区绿牌）"
+  },
+  "country": "KR",
+  "series": {
+    "family": {
+      "id": "kr-1973-regions",
+      "order": 1,
+      "names": {
+        "en": "Green regional plates, 1973-2003",
+        "zh": "地区绿牌（1973—2003 年）"
+      }
+    },
+    "id": "kr-regions-1996",
+    "order": 2,
+    "names": {
+      "en": "1996 series, two-digit class",
+      "zh": "1996 年式（两位车种号）"
+    },
+    "member": {
+      "id": "daejeon",
+      "order": 6,
+      "names": {
+        "en": "Daejeon",
+        "zh": "大田"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1996-2003",
+  "serial": {
+    "pattern": "대전 NN L NNNN",
+    "sample": "대전 31 러 2184",
+    "letters": "가나다라마거너더러머고노도로모구누두루무",
+    "hint": {
+      "en": "Region + 2 digits, below hangul + 4 digits",
+      "zh": "上行 地区 + 2 位数字，下行 韩文 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "대전",
+        "sample": "대전",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "31",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "러",
+        "label": {
+          "en": "Usage",
+          "zh": "用途"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2184",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/zuidkorea.htm",
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Green plate with the region name 대전. The arrangement is that of the photographed plates 대전31 러 2096 and 대전31 누 5694. Layout, colours and sizes are those of kr-passenger-1996, measured from a straight-on photograph of a plate from Busan; the size is the documented 335 x 170 mm. From about 1997 the number is repeated in small pressed hangul at the lower left, which is left out. Gidole with a stroke and Noto Sans KR stand in for the lettering; the real strokes have round ends.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#207545"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 328,
+        "height": 163,
+        "radius": 9,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 14,
+        "width": 82,
+        "size": 33,
+        "text": "대전",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "letterSpacing": 3,
+        "scaleX": 1.02
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 171,
+        "y": 14,
+        "width": 79,
+        "size": 39,
+        "text": "31",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.29,
+        "letterSpacing": -2.49,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 2
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 68,
+        "width": 62,
+        "size": 50,
+        "text": "러",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.15
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 66.25,
+        "width": 226,
+        "size": 90.5,
+        "text": "2184",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 0.81,
+        "letterSpacing": -0.27,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 2.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-nrw",
+  "names": {
+    "en": "Germany · North Rhine-Westphalia, state chancellery",
+    "zh": "德国 · 北莱茵-威斯特法伦州政府"
+  },
+  "country": "DE",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "\\NRW N-NNN",
+    "sample": "NRW 3-464",
+    "hint": {
+      "en": "Authority code, number",
+      "zh": "机构代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\NRW",
+        "sample": "NRW",
+        "label": {
+          "en": "Authority",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N-NNN",
+        "sample": "3-464",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (520 x 110 mm), 75 mm characters, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). NRW is the code of the state of North Rhine-Westphalia; 3 is the state chancellery, 4 to 6 the interior ministry with the police. Compared with a small photograph. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027).",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62,
+        "y": 18.6,
+        "width": 147,
+        "size": 72.74,
+        "scaleX": 1.05,
+        "text": "NRW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -10.06,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 221,
+        "y": 11,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 230.45,
+        "y": 23.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 216,
+        "y": 51.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-nrw"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 268,
+        "y": 18.8,
+        "width": 235,
+        "size": 72.48,
+        "scaleX": 1.02,
+        "text": "3-464",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -3.46,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

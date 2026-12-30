@@ -1,0 +1,224 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-us-forces",
+  "names": {
+    "en": "Germany · US forces, private vehicle (2000–2005)",
+    "zh": "德国 · 驻德美军人员私车（2000–2005）"
+  },
+  "country": "DE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2000-2005",
+  "serial": {
+    "pattern": "AD LL NNN",
+    "sample": "AD BK 418",
+    "hint": {
+      "en": "Two letters, 2 letters, 3 digits",
+      "zh": "2 位字母 + 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "AD",
+        "sample": "AD",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "BK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "418",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_der_US-Streitkräfte_in_Deutschland",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm",
+    "https://commons.wikimedia.org/wiki/File:US_Army_in_Europe_license_plate_-_Euro_dimensions.JPG"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Size and lettering are taken from the German plate (Annex 4 of the FZV), whose proportions the photographs match. Lettering and layout imitate the German plate, with the NATO star and USA in the blue field. AD was the code of the standard size for private vehicles; since the end of 2005 they have ordinary German plates. The registration seal is a simplified original drawing with a shield standing for the three services and dashes instead of lettering; the renewal sticker is drawn like a German inspection sticker.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#1E7BC8"
+      },
+      {
+        "id": "band-star",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 16.62,
+        "width": 36,
+        "height": 36,
+        "asset": "de-nato-star"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7.5,
+        "y": 71.16,
+        "width": 39,
+        "size": 13,
+        "text": "USA",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 57,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "AD",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 180.36,
+        "y": 11,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#8F4E35"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 189.81,
+        "y": 23.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "05",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 175.36,
+        "y": 51.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-us-forces"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 227.72,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "BK",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 350.5,
+        "y": 18.8,
+        "width": 157.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "418",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

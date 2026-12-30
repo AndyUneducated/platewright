@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-imperial-navy-yard-1940",
+  "names": {
+    "en": "Japan · Imperial Navy yard (1940-1945)",
+    "zh": "日本 · 旧海军工厂（1940—1945 年）"
+  },
+  "country": "JP",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1940s",
+  "serial": {
+    "pattern": "工 廠 NNN",
+    "sample": "工 廠 146",
+    "hint": {
+      "en": "工廠 + number",
+      "zh": "“工廠” + 号码"
+    },
+    "segments": [
+      {
+        "layer": "unit-1",
+        "pattern": "工",
+        "sample": "工",
+        "label": {
+          "en": "Unit",
+          "zh": "单位"
+        }
+      },
+      {
+        "layer": "unit-2",
+        "pattern": "廠",
+        "sample": "廠"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "146",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_JAPA.html"
+  ],
+  "notes": "Pale characters on black: the anchor of the navy, 工廠 (naval yard) from top to bottom and a number. Layout, colours and proportions follow the photographed plate 工廠 122, which a collector page dates to 1940 to 1945. The anchor is a simplified original drawing. No published size was found: 330 mm, the width of later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans JP stand in for the hand-painted characters.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 170,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 170,
+        "fill": "#13262B"
+      },
+      {
+        "id": "anchor",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 33,
+        "width": 69.4,
+        "height": 107,
+        "viewBox": [
+          0,
+          0,
+          70,
+          108
+        ],
+        "markup": "<g fill=\"#E6E6DA\"><path d=\"M35 0a10 10 0 1 0 .01 0zM35 5.5a4.5 4.5 0 1 1-.01 0z\" fill-rule=\"evenodd\"/><path d=\"M31 19H39V30H57V39H39V88Q56 84 58 71L52 73L63 52L70 77L65 74Q62 98 35 108Q8 98 5 74L0 77L7 52L18 73L12 71Q14 84 31 88V39H13V30H31Z\"/></g>"
+      },
+      {
+        "id": "unit-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 82.1,
+        "y": 34.1,
+        "width": 69.5,
+        "size": 44.2,
+        "text": "工",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E6E6DA",
+        "scaleX": 1.35
+      },
+      {
+        "id": "unit-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 83.4,
+        "y": 87,
+        "width": 73,
+        "size": 58.9,
+        "text": "廠",
+        "font": "noto-sans-jp",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E6E6DA",
+        "scaleX": 1.07
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 163.6,
+        "y": 28.5,
+        "width": 165.4,
+        "size": 117,
+        "text": "146",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#E6E6DA",
+        "stroke": "#E6E6DA",
+        "strokeWidth": 7,
+        "scaleX": 0.671
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 62.5,
+        "y": 9.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 300.5,
+        "y": 12.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

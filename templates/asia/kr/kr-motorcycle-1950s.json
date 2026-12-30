@@ -1,0 +1,157 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-motorcycle-1950s",
+  "names": {
+    "en": "South Korea · Motorcycle (1950s-1960s)",
+    "zh": "韩国 · 摩托车（1950—1960 年代）"
+  },
+  "country": "KR",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1950s",
+  "serial": {
+    "pattern": "서 울 NNN",
+    "sample": "서 울 536",
+    "hint": {
+      "en": "Region + number",
+      "zh": "地区 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "서",
+        "sample": "서",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "울",
+        "sample": "울"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "536",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "Black on cream: Seoul from top to bottom and a number. Layout, colours and proportions follow the photographed plate 서울 527, which a collector page files under motorcycles and dates to the 1950s and 1960s. No published size was found: 210 mm, the width of later motorcycle plates, is assumed, and the height follows from the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 210,
+      "height": 88,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 210,
+        "height": 88,
+        "fill": "#E8DFC6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 200,
+        "height": 78,
+        "radius": 4,
+        "stroke": "#3A342A",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.2,
+        "y": 13.7,
+        "width": 31.6,
+        "size": 28.3,
+        "text": "서",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.924
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.9,
+        "y": 45.3,
+        "width": 30.2,
+        "size": 28.9,
+        "text": "울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.855
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 51.3,
+        "y": 26.5,
+        "width": 129.5,
+        "size": 45,
+        "text": "536",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5,
+        "scaleX": 0.8,
+        "letterSpacing": 19.47
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 40,
+        "y": 13,
+        "width": 8,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 159,
+        "y": 13,
+        "width": 8,
+        "height": 8
+      }
+    ]
+  }
+}

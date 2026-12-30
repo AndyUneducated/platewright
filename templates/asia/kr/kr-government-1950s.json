@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-government-1950s",
+  "names": {
+    "en": "South Korea · Government (1950s)",
+    "zh": "韩国 · 官用车（1950 年代）"
+  },
+  "country": "KR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1950s",
+  "serial": {
+    "pattern": "서 울 관 NNNN",
+    "sample": "서 울 관 0024",
+    "hint": {
+      "en": "Region + 관 + 4 digits",
+      "zh": "地区 + “관” + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "서",
+        "sample": "서",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "울",
+        "sample": "울"
+      },
+      {
+        "layer": "class",
+        "pattern": "관",
+        "sample": "관",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0024",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "Cream on blue with a broad frame; 관 stands for government use (관용). Layout, colours and proportions follow the photographed plate 서울관 0002, whose characters are cut-outs held by rivets, which are left out. The collector page dates it to the 1950s and up to 1962. No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 122,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 122,
+        "fill": "#1F3F78"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 326,
+        "height": 113,
+        "radius": 4,
+        "stroke": "#EDE6D3",
+        "strokeWidth": 9
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.6,
+        "y": 15.5,
+        "width": 51.5,
+        "size": 41.5,
+        "text": "서",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2EBDA",
+        "scaleX": 1.119
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.1,
+        "y": 59,
+        "width": 48.9,
+        "size": 45.4,
+        "text": "울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2EBDA",
+        "scaleX": 0.965
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 61.4,
+        "y": 32.3,
+        "width": 62.4,
+        "size": 56.7,
+        "text": "관",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2EBDA",
+        "scaleX": 1.016
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 119.2,
+        "y": 27,
+        "width": 206.4,
+        "size": 74,
+        "text": "0024",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F2EBDA",
+        "stroke": "#F2EBDA",
+        "strokeWidth": 6,
+        "scaleX": 0.82,
+        "letterSpacing": 4.97
+      }
+    ]
+  }
+}

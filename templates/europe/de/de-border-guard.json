@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-border-guard",
+  "names": {
+    "en": "Germany · Federal border guard, BG (until 2006)",
+    "zh": "德国 · 联邦边防军（BG，至 2006）"
+  },
+  "country": "DE",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1995-2006",
+  "serial": {
+    "pattern": "BG NN-NNN",
+    "sample": "BG 18-746",
+    "hint": {
+      "en": "Authority code, number",
+      "zh": "机构代码 + 号码"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "BG",
+        "sample": "BG",
+        "label": {
+          "en": "Authority",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "18-746",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (520 x 110 mm), 75 mm characters, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). BG stood for Bundesgrenzschutz, which became the federal police; new plates have had BP since 30 April 2006. The digits after the seal name the type of vehicle, 18 a car. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027).",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60,
+        "y": 18.6,
+        "width": 98,
+        "size": 72.74,
+        "scaleX": 1.05,
+        "text": "BG",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -10.06,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 168,
+        "y": 53,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 223,
+        "y": 18.8,
+        "width": 282,
+        "size": 72.48,
+        "scaleX": 1.02,
+        "text": "18-746",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -3.46,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

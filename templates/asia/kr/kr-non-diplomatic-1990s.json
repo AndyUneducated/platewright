@@ -1,0 +1,200 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-non-diplomatic-1990s",
+  "names": {
+    "en": "South Korea · Mission staff without diplomatic rank (1990s)",
+    "zh": "韩国 · 准外交人员（1990 年代，“준”字）"
+  },
+  "country": "KR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1990s",
+  "serial": {
+    "pattern": "서울 N 준 NNNNN",
+    "sample": "서울 1 준 01284",
+    "hint": {
+      "en": "Seoul + class digit + 준 + 5 digits",
+      "zh": "首尔 + 1 位车种号 + “준” + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "서울",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "mark",
+        "pattern": "준",
+        "sample": "준",
+        "label": {
+          "en": "Class",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "01284",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "Black on white with 준 in an oval, which a collector page explains as non-diplomatic staff and dates to the 1990s. Layout, colours and proportions follow the photographed plate 서울1 준 01076. No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 167,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 167,
+        "fill": "#F2F3F6"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 326,
+        "height": 158,
+        "radius": 9,
+        "stroke": "#141414",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 95.8,
+        "y": 16.6,
+        "width": 82.9,
+        "size": 34.4,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 1.142
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 206.1,
+        "y": 18,
+        "width": 24.1,
+        "size": 31,
+        "text": "1",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2,
+        "scaleX": 1.092
+      },
+      {
+        "id": "ring",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 25,
+        "y": 77,
+        "width": 52,
+        "height": 75,
+        "radius": 26,
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 29.4,
+        "y": 89.3,
+        "width": 43.3,
+        "size": 48.6,
+        "text": "준",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.784
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 87.6,
+        "y": 71.5,
+        "width": 230.4,
+        "size": 74,
+        "text": "01284",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3,
+        "scaleX": 0.828
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 58.5,
+        "y": 19.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 262.5,
+        "y": 19.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

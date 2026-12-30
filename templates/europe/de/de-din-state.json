@@ -1,0 +1,195 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-din-state",
+  "names": {
+    "en": "Germany · 1956 format, state authority",
+    "zh": "德国 · 1956 年式州机构牌照"
+  },
+  "country": "DE",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1956-2000",
+  "serial": {
+    "pattern": "\\HE\\L N N",
+    "sample": "HEL 3 4",
+    "hint": {
+      "en": "State, number of the ministry, serial number",
+      "zh": "州代码 + 部门编号 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\HE\\L",
+        "sample": "HEL",
+        "label": {
+          "en": "Authority",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "N",
+        "sample": "3",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "4",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "http://www.dr-herzfeld.de/kennzeichengeschichte/kennzeichen.pdf"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The sources give no size for this issue, so the plate and the 75 mm characters are taken from the present rules, which the proportions of the photograph match. The states had codes of their own, here HEL for Hesse; the first number named the ministry. Compared with a small photograph. The grey seal is a simplified original drawing; the inspection sticker is simplified too.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.75,
+        "y": 2.75,
+        "width": 514.5,
+        "height": 104.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 107.5,
+        "y": 18.9,
+        "width": 144,
+        "size": 72.28,
+        "scaleX": 0.82,
+        "text": "HEL",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 267.5,
+        "y": 19.1,
+        "width": 46,
+        "size": 71.86,
+        "scaleX": 0.74,
+        "text": "3",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.7
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 326.5,
+        "y": 49,
+        "width": 27,
+        "height": 11,
+        "fill": "#111111"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 322.5,
+        "y": 9,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#D7A0A6"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 331.95,
+        "y": 21.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "99",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 322.5,
+        "y": 63,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 366.5,
+        "y": 19.1,
+        "width": 46,
+        "size": 71.86,
+        "scaleX": 0.74,
+        "text": "4",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.7
+      }
+    ]
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cn-armed-police-border-1999",
+  "names": {
+    "en": "China · Armed police, border troops (1999 pattern, 边)",
+    "zh": "中国 · 武警边防部队（1999 式，“边”字）"
+  },
+  "country": "CN",
+  "series": {
+    "family": {
+      "id": "cn-armed-police",
+      "order": 2,
+      "names": {
+        "en": "Armed police plates by branch",
+        "zh": "武警号牌（按警种）"
+      }
+    },
+    "id": "cn-armed-police-1999",
+    "order": 1,
+    "names": {
+      "en": "1999 pattern",
+      "zh": "1999 式"
+    },
+    "member": {
+      "id": "border",
+      "order": 2,
+      "names": {
+        "en": "Border troops",
+        "zh": "边防"
+      }
+    }
+  },
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1999-2007",
+  "serial": {
+    "pattern": "WJ NN 边 NNNN",
+    "sample": "WJ 15 边 3157",
+    "letters": "ABCDEFGHJKLMNPQRSTUVWXYZ",
+    "hint": {
+      "en": "WJ + 2-digit region code + 边 + 4 digits",
+      "zh": "WJ + 2 位地区代码 + 边 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "WJ",
+        "sample": "WJ",
+        "label": {
+          "en": "Prefix",
+          "zh": "前缀"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "15",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "klass",
+        "pattern": "边",
+        "sample": "边",
+        "label": {
+          "en": "Class",
+          "zh": "警种"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3157",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://news.ifeng.com/c/7qdjGayLt1n",
+    "http://www.worldlicenseplates.com/world/AS_CHIN.html"
+  ],
+  "notes": "Red WJ and 边 (border), black region code and number, a dash between them, a thin red line along the edge; after the plate WJ15-边3082, held next to its successor by a member of the border troops in a press photograph. The news report calls it the 1999 pattern, in use until 30 April 2007; a collector page speaks of a 1995 series. No published size was found: 440 mm is assumed for the width, and the height follows from the proportions of a straight-on photograph of the fire-service plate. Gidole with a stroke and Noto Sans SC stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 115,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 115,
+        "fill": "#EEF0F2"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 437,
+        "height": 112,
+        "radius": 4,
+        "stroke": "#CC3038",
+        "strokeWidth": 2
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 23,
+        "width": 80,
+        "size": 68,
+        "text": "WJ",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 0.697,
+        "letterSpacing": 3.96,
+        "stroke": "#C9242C",
+        "strokeWidth": 4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 94,
+        "y": 23,
+        "width": 94,
+        "size": 68,
+        "text": "15",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.849,
+        "stroke": "#111111",
+        "strokeWidth": 4,
+        "letterSpacing": 0.975
+      },
+      {
+        "id": "separator",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 189,
+        "y": 54,
+        "width": 17,
+        "height": 9,
+        "fill": "#E2E5E8",
+        "stroke": "#C6CBD0",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "klass",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 209.47,
+        "y": 21,
+        "width": 48.07,
+        "size": 72,
+        "text": "边",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#C9242C",
+        "scaleX": 1.083
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 254.5,
+        "y": 23,
+        "width": 182,
+        "size": 68,
+        "text": "3157",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.849,
+        "stroke": "#111111",
+        "strokeWidth": 4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 121.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 316.5,
+        "y": 6.5,
+        "width": 7,
+        "height": 7
+      }
+    ]
+  }
+}

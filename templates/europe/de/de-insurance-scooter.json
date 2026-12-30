@@ -1,0 +1,137 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-insurance-scooter",
+  "names": {
+    "en": "Germany · Electric scooter insurance sticker",
+    "zh": "德国 · 电动滑板车保险贴牌"
+  },
+  "country": "DE",
+  "category": "electric",
+  "fidelity": "likeness",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "NNN LLL",
+    "sample": "246 KDP",
+    "hint": {
+      "en": "3 digits above, 3 letters below",
+      "zh": "上行 3 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "number",
+        "pattern": "NNN",
+        "sample": "246",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL",
+        "sample": "KDP",
+        "label": {
+          "en": "Letters of the insurer",
+          "zh": "保险公司字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.matriculasdelmundo.com/en/germany.html",
+    "https://commons.wikimedia.org/wiki/File:Versicherungsplakette_Elektrokleinstfahrzeug.jpg"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Electric scooters and similar small vehicles have had a sticker instead of a plate since June 2019; its colour changes every year like that of the moped plates, and blue is that of 2027. The size of 52.8 x 65 mm comes from a collector site. Compared with a picture of the specimen of 2018; the hologram is left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 52.8,
+      "height": 65,
+      "cornerRadius": 5.5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 52.8,
+        "height": 65,
+        "fill": "#F4F6F8"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 52.8,
+        "height": 65,
+        "viewBox": [
+          0,
+          0,
+          52.8,
+          65
+        ],
+        "markup": "<rect x=\"1\" y=\"1\" width=\"50.8\" height=\"63\" rx=\"4.5\" fill=\"none\" stroke=\"#1E7FC0\" stroke-width=\"2\"/><rect x=\"17\" y=\"62\" width=\"18.8\" height=\"3\" fill=\"#F4F6F8\"/>"
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4.5,
+        "y": 5.4,
+        "width": 43.8,
+        "size": 23.8,
+        "scaleX": 1.08,
+        "text": "246",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1E7FC0",
+        "stroke": "#1E7FC0",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4.5,
+        "y": 34.4,
+        "width": 43.8,
+        "size": 23.8,
+        "scaleX": 1.1,
+        "text": "KDP",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -1.2,
+        "fit": "squeeze",
+        "fill": "#1E7FC0",
+        "stroke": "#1E7FC0",
+        "strokeWidth": 0.9
+      },
+      {
+        "id": "year",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 61.8,
+        "width": 16.8,
+        "size": 2.2,
+        "text": "GDV 2027",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1E7FC0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-usfk-official-1972",
+  "names": {
+    "en": "South Korea · Government plate with 미 in a ring",
+    "zh": "韩国 · 公务用车（圆圈“미”字）"
+  },
+  "country": "KR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1970s",
+  "serial": {
+    "pattern": "NN 미 N-NNNN",
+    "sample": "72 미 2-4637",
+    "hint": {
+      "en": "2 digits + 미 + class digit + 4 digits",
+      "zh": "2 位数字 + “미” + 1 位车种号 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "year",
+        "pattern": "NN",
+        "sample": "72",
+        "label": {
+          "en": "Digits",
+          "zh": "数字"
+        }
+      },
+      {
+        "layer": "mark",
+        "pattern": "미",
+        "sample": "미",
+        "label": {
+          "en": "Mark",
+          "zh": "标记"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N-NNNN",
+        "sample": "2-4637",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "White on blue with 미 in a ring. Layout, colours and proportions follow the photographed plate 72 미 2-4510. A collector page files it under government plates and dates it to the 1970s to 1990s with a question mark; what 72 and 미 stand for is not explained (미 is the usual short form for America). No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 184,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 184,
+        "fill": "#1173AE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 176,
+        "radius": 9,
+        "stroke": "#0C5586",
+        "strokeWidth": 2
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71,
+        "y": 22.5,
+        "width": 66.6,
+        "size": 36,
+        "text": "72",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 1.094
+      },
+      {
+        "id": "ring",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 207,
+        "y": 15,
+        "width": 51,
+        "height": 51,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 212.6,
+        "y": 25.6,
+        "width": 41.7,
+        "size": 30.4,
+        "text": "미",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.199
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10.3,
+        "y": 86.5,
+        "width": 309.4,
+        "size": 71,
+        "text": "2-4637",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 0.98,
+        "letterSpacing": -1.31
+      }
+    ]
+  }
+}

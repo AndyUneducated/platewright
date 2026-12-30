@@ -1,0 +1,185 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-din-motorcycle",
+  "names": {
+    "en": "Germany · 1956 format, motorcycle",
+    "zh": "德国 · 1956 年式摩托车牌照"
+  },
+  "country": "DE",
+  "category": "motorcycle",
+  "fidelity": "likeness",
+  "era": "1956-2000",
+  "serial": {
+    "pattern": "L LL NNN",
+    "sample": "B LT 462",
+    "hint": {
+      "en": "District above, letters and digits below",
+      "zh": "上行为地区代码，下行为字母与数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "LT",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "462",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:Motorrad_Kennz.jpg",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. The sources give no size for this issue, so the plate and the 75 mm characters are taken from the present rules, which the proportions of the photograph match. Seal on the left and inspection sticker on the right of the district, as on a photographed plate from Berlin; 260 mm is its width when 200 mm is its height. The pink sticker is that of 1993. The seal is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 260,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.75,
+        "y": 2.75,
+        "width": 254.5,
+        "height": 194.5,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 100.25,
+        "y": 17.4,
+        "width": 59.5,
+        "size": 72.28,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.72
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 107.4,
+        "width": 97,
+        "size": 72.28,
+        "scaleX": 0.82,
+        "text": "LT",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 118,
+        "y": 107.6,
+        "width": 132,
+        "size": 71.86,
+        "scaleX": 0.74,
+        "text": "462",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.7
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 28,
+        "y": 50,
+        "width": 40,
+        "height": 40,
+        "asset": "de-seal"
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 188,
+        "y": 48,
+        "width": 38,
+        "height": 38,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#D7A0A6"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 198.26,
+        "y": 61.79,
+        "width": 17.48,
+        "size": 10.26,
+        "text": "93",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

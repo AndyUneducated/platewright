@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-police-dealer",
+  "names": {
+    "en": "Austria · Federal police, trial runs, blue",
+    "zh": "奥地利 · 联邦警察试车牌照（蓝底）"
+  },
+  "country": "AT",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2005-present",
+  "serial": {
+    "pattern": "\\B\\P NNNNN",
+    "sample": "BP 85037",
+    "hint": {
+      "en": "Service code + federal arms + number of up to 5 digits",
+      "zh": "机构代码 + 联邦国徽 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\B\\P",
+        "sample": "BP",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "85037",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austria_police_temporary_license_plate.jpg"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. The blue plate for trial runs with the code of the federal police; the 8 names Vorarlberg. The photograph is taken at a slight angle. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#4FA3D8"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56.75,
+        "y": 25.5,
+        "width": 98.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "BP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 161.25,
+        "y": 22,
+        "width": 52,
+        "height": 76,
+        "fill": "#ECEEF0",
+        "radius": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 161.25,
+        "y": 24.6,
+        "width": 52,
+        "height": 62,
+        "asset": "at-federal"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 219.25,
+        "y": 25.5,
+        "width": 244,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "85037",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

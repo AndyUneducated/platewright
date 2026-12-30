@@ -1,0 +1,200 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-diplomatic-1960s",
+  "names": {
+    "en": "South Korea · Diplomatic (1960s)",
+    "zh": "韩国 · 外交车辆（1960 年代）"
+  },
+  "country": "KR",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1960s",
+  "serial": {
+    "pattern": "서울 0 외교 NNN",
+    "sample": "서울 0 외교 648",
+    "hint": {
+      "en": "Seoul 0 + 외교 + number",
+      "zh": "首尔 0 + “외교” + 号码"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "서울",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "0",
+        "sample": "0",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "mark",
+        "pattern": "외교",
+        "sample": "외교",
+        "label": {
+          "en": "Diplomat",
+          "zh": "外交"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "648",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Silver on black with 외교 (diplomat) in a ring. Layout, colours and proportions follow the photographed plate 서울0 외교 653, which a collector page dates to the 1960s. In the numbering of 1973 class 0 was that of cars built abroad. No published size was found: 335 mm, the width of the later plates, is assumed, and the height follows from the proportions of the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 172,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 172,
+        "fill": "#2B2D28"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 164,
+        "radius": 9,
+        "stroke": "#D3D5D2",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 101.8,
+        "y": 18.5,
+        "width": 84,
+        "size": 39.5,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3D5D2",
+        "scaleX": 1.009
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 191.6,
+        "y": 20.5,
+        "width": 53.7,
+        "size": 34,
+        "text": "0",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3D5D2",
+        "stroke": "#D3D5D2",
+        "strokeWidth": 3,
+        "scaleX": 1.792
+      },
+      {
+        "id": "ring",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 22,
+        "y": 68,
+        "width": 86,
+        "height": 86,
+        "stroke": "#D3D5D2",
+        "strokeWidth": 3
+      },
+      {
+        "id": "mark",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35.7,
+        "y": 87.5,
+        "width": 60.5,
+        "size": 46.5,
+        "text": "외교",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3D5D2",
+        "scaleX": 0.599
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140.8,
+        "y": 69.5,
+        "width": 177.4,
+        "size": 84,
+        "text": "648",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D3D5D2",
+        "stroke": "#D3D5D2",
+        "strokeWidth": 5,
+        "scaleX": 0.865
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 71.5,
+        "y": 24.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 265.5,
+        "y": 23.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

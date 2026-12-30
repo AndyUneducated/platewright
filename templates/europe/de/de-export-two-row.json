@@ -1,0 +1,254 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-export-two-row",
+  "names": {
+    "en": "Germany · Export, two rows",
+    "zh": "德国 · 出口临时牌照，双行"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-classes",
+      "order": 1,
+      "names": {
+        "en": "Plate sizes by class",
+        "zh": "各类牌照 × 尺寸"
+      }
+    },
+    "id": "de-two-row",
+    "order": 2,
+    "names": {
+      "en": "Two rows",
+      "zh": "双行"
+    },
+    "member": {
+      "id": "export",
+      "order": 12,
+      "names": {
+        "en": "Export",
+        "zh": "出口"
+      }
+    }
+  },
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1998-present",
+  "serial": {
+    "pattern": "LL NN L",
+    "sample": "HH 26 A",
+    "hint": {
+      "en": "District above, digits and a letter below; date of expiry on the right",
+      "zh": "上行为地区代码，下行为数字与字母；右侧为到期日"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "HH",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "26",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Series",
+          "zh": "序列字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (340 x 200 mm), 75 mm characters, the 35 mm seal and the date field follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). The red field of 55 x 95 mm gives day, month and year of expiry; the seal is red and there is no Euro field. The seal is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "date-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 280.5,
+        "y": 4.5,
+        "width": 55,
+        "height": 95,
+        "fill": "#D9232A"
+      },
+      {
+        "id": "date-day",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 291,
+        "y": 18.1,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "31",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "date-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 291,
+        "y": 45.6,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "08",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "date-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 291,
+        "y": 73.1,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 335,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 67,
+        "y": 38,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal",
+        "colors": {
+          "ground": "#EE5A24",
+          "line": "#111111"
+        }
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 112,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "HH",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53.75,
+        "y": 108.8,
+        "width": 105,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "26",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 182.75,
+        "y": 108.6,
+        "width": 55.5,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "A",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      }
+    ]
+  }
+}

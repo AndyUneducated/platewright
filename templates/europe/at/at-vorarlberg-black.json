@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-vorarlberg-black",
+  "names": {
+    "en": "Austria · Vorarlberg, black (1947–1990)",
+    "zh": "奥地利 · 福拉尔贝格州，黑底白字（1947–1990）"
+  },
+  "country": "AT",
+  "subdivision": "AT-8",
+  "series": {
+    "family": {
+      "id": "at-states",
+      "order": 1,
+      "names": {
+        "en": "State by state",
+        "zh": "各联邦州"
+      }
+    },
+    "id": "at-1947",
+    "order": 1,
+    "names": {
+      "en": "1947 black plates",
+      "zh": "1947 年黑底牌照"
+    },
+    "member": {
+      "id": "vorarlberg",
+      "order": 8,
+      "names": {
+        "en": "Vorarlberg",
+        "zh": "福拉尔贝格州"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1947-1990",
+  "serial": {
+    "pattern": "\\V NN.NNN",
+    "sample": "V 72.458",
+    "hint": {
+      "en": "State letter + up to 6 digits, with a dot at the thousands",
+      "zh": "州代码 + 最多 6 位数字，千位处加点"
+    }
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/BgblPdf/1947_83_0/1947_83_0.pdf",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Austria_Vorarlberg_license_plate_(1947-1989).jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. Annex 4 of the Kraftfahrverordnung 1947 (BGBl. 83/1947) gives rear plates of cars characters 100 mm high with a 12 mm stroke but no plate size; 467 x 141 mm is calculated from the 100 mm characters and the proportions of photographed plates. The number range told the district. The shades are estimates. Plates issued before 1990 remain valid.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 467,
+      "height": 141,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 467,
+        "height": 141,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 459,
+        "height": 133,
+        "radius": 9.0,
+        "stroke": "#3A3C40",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 23.5,
+        "width": 427,
+        "size": 94,
+        "scaleX": 0.69,
+        "text": "V 72.458",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1,
+        "wordSpacing": -10,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 6
+      }
+    ]
+  }
+}

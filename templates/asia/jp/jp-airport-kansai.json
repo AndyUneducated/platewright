@@ -1,0 +1,99 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-airport-kansai",
+  "names": {
+    "en": "Japan · Kansai Airport vehicle",
+    "zh": "日本 · 关西机场场内车辆"
+  },
+  "country": "JP",
+  "category": "other",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "RJBB NNNN",
+    "sample": "RJBB 4826",
+    "hint": {
+      "en": "RJBB + 4 digits",
+      "zh": "RJBB + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "RJBB",
+        "sample": "RJBB",
+        "label": {
+          "en": "Airport",
+          "zh": "机场代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4826",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/japan.htm"
+  ],
+  "notes": "White on blue: RJBB, the international code of Kansai Airport, and four digits, on vehicles that stay inside the airport. Colours and arrangement follow the photographed plate RJBB 4794, about 110 pixels wide and seen from the side, so sizes are rough. The collector page gives the first letter as A and the place as Tokyo; the picture shows R, and RJBB is Kansai. The size, 330 x 165 mm, is assumed. Overpass stands in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 165,
+      "cornerRadius": 4
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 165,
+        "fill": "#0A85D6"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 33.3,
+        "y": 21,
+        "width": 122.2,
+        "size": 28,
+        "text": "RJBB",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4FAFE",
+        "scaleX": 1.114
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 56.1,
+        "y": 79.5,
+        "width": 229.1,
+        "size": 66,
+        "text": "4826",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4FAFE",
+        "stroke": "#F4FAFE",
+        "strokeWidth": 1,
+        "scaleX": 0.955
+      }
+    ]
+  }
+}

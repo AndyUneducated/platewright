@@ -1,0 +1,223 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-zone-american",
+  "names": {
+    "en": "Germany · American zone, Bavaria (1948–1956)",
+    "zh": "德国 · 美占区，巴伐利亚（1948–1956）"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-occupation",
+      "order": 5,
+      "names": {
+        "en": "Occupation zones",
+        "zh": "占领区"
+      }
+    },
+    "id": "de-occupation-1948",
+    "order": 1,
+    "names": {
+      "en": "White on black, 1948",
+      "zh": "1948 年黑底白字"
+    },
+    "member": {
+      "id": "american",
+      "order": 1,
+      "names": {
+        "en": "American zone",
+        "zh": "美占区"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1948-1956",
+  "serial": {
+    "pattern": "A B NN NNNN",
+    "sample": "A B 70 4627",
+    "hint": {
+      "en": "Zone and state letters, district number, serial number",
+      "zh": "占领区与州字母 + 地区号 + 序号"
+    },
+    "segments": [
+      {
+        "layer": "zone",
+        "pattern": "A",
+        "sample": "A",
+        "label": {
+          "en": "Zone",
+          "zh": "占领区"
+        }
+      },
+      {
+        "layer": "land",
+        "pattern": "B",
+        "sample": "B",
+        "label": {
+          "en": "State",
+          "zh": "州"
+        }
+      },
+      {
+        "layer": "number",
+        "pattern": "NN",
+        "sample": "70",
+        "label": {
+          "en": "District number",
+          "zh": "地区号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4627",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://de.wikipedia.org/wiki/Liste_der_deutschen_Kfz-Kennzeichen_(historisch)",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://commons.wikimedia.org/wiki/File:1945-1956_license_plate_Bavaria.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the DIN 1451 lettering. No document with the size was opened: 455 x 140 mm is assumed, and all proportions are measured from a photograph of a Bavarian plate. A over B stands for the American zone and Bavaria (H was Hesse, W Württemberg-Baden), 70 for the district. The stamp above the hyphen is simplified.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 455,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 455,
+        "height": 140,
+        "fill": "#121212"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 446,
+        "height": 131,
+        "radius": 8,
+        "stroke": "#E9E6DA",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "zone",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 17,
+        "width": 48,
+        "size": 49,
+        "scaleX": 0.85,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 4
+      },
+      {
+        "id": "land",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 75,
+        "width": 48,
+        "size": 49,
+        "scaleX": 0.85,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 4
+      },
+      {
+        "id": "number",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 62.25,
+        "y": 21,
+        "width": 116,
+        "size": 98,
+        "scaleX": 0.7,
+        "text": "70",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 5
+      },
+      {
+        "id": "dash",
+        "role": "serial-2",
+        "type": "rect",
+        "visible": true,
+        "x": 180.25,
+        "y": 68,
+        "width": 32,
+        "height": 11,
+        "fill": "#F1EEE4"
+      },
+      {
+        "id": "stamp",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 183.25,
+        "y": 27,
+        "width": 27,
+        "height": 27,
+        "asset": "de-seal",
+        "colors": {
+          "ground": "#D9DCDD",
+          "line": "#5A6066"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 216.25,
+        "y": 21,
+        "width": 228,
+        "size": 98,
+        "scaleX": 0.7,
+        "text": "4627",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8,
+        "fit": "squeeze",
+        "fill": "#F1EEE4",
+        "stroke": "#F1EEE4",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

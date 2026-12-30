@@ -1,0 +1,225 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-short-term-reduced",
+  "names": {
+    "en": "Germany · Short-term, reduced two rows",
+    "zh": "德国 · 短期牌照，小号双行"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-classes",
+      "order": 1,
+      "names": {
+        "en": "Plate sizes by class",
+        "zh": "各类牌照 × 尺寸"
+      }
+    },
+    "id": "de-reduced",
+    "order": 4,
+    "names": {
+      "en": "Reduced two rows",
+      "zh": "小号双行"
+    },
+    "member": {
+      "id": "short-term",
+      "order": 11,
+      "names": {
+        "en": "Short-term",
+        "zh": "短期"
+      }
+    }
+  },
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1998-present",
+  "serial": {
+    "pattern": "LLL 04NNN",
+    "sample": "BRB 04186",
+    "hint": {
+      "en": "District above; 03 or 04 and digits below; date of expiry on the right",
+      "zh": "上行为地区代码，下行为 03 或 04 加数字；右侧为到期日"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LLL",
+        "sample": "BRB",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "04NNN",
+        "sample": "04186",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (255 x 130 mm), 49 mm characters, the 35 mm seal and the date field follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). The yellow field of 46 x 87 mm gives day, month and year of expiry; the seal is blue and there is no Euro field. Compared with the drawing in the annex; no photograph of this size was opened. The seal is a simplified original drawing.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 255,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 255,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "date-field",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 205,
+        "y": 4,
+        "width": 46,
+        "height": 87,
+        "fill": "#FFC400"
+      },
+      {
+        "id": "date-day",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 10.3,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "31",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "date-month",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 37.8,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "08",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "date-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 210,
+        "y": 65.3,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 250.6,
+        "height": 125.6,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 18,
+        "y": 14,
+        "width": 35,
+        "height": 35,
+        "asset": "de-seal",
+        "colors": {
+          "ground": "#2F6FC4",
+          "line": "#0B2350"
+        }
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 64.75,
+        "y": 10.7,
+        "width": 118.5,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "BRB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12.25,
+        "y": 71.8,
+        "width": 187.5,
+        "size": 47.35,
+        "scaleX": 1.18,
+        "text": "04186",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      }
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-temporary-police",
+  "names": {
+    "en": "South Korea · Temporary permit, issued by the police",
+    "zh": "韩国 · 临时行驶许可（警察署签发）"
+  },
+  "country": "KR",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "serial": {
+    "pattern": "",
+    "sample": "임 19746 부평경찰서",
+    "hint": {
+      "en": "임 + 5 digits + issuing station",
+      "zh": "“임” + 5 位数字 + 签发警署"
+    },
+    "segments": [
+      {
+        "layer": "category",
+        "pattern": "임",
+        "sample": "임",
+        "label": {
+          "en": "Category",
+          "zh": "类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "19746",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "부평경찰서",
+        "label": {
+          "en": "Office",
+          "zh": "签发机关"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html"
+  ],
+  "notes": "Stencilled black on a bare wooden board: 임 (temporary) and the number in one row, the issuing police station (부평경찰서, Bupyeong) below, two red diagonals. Layout, colours and proportions follow the photographed plate 임 19908; the collector page gives no date, and today mayors issue these plates (kr-temporary). The size, 335 mm wide, is assumed after the present plate, the height follows from the photograph. Gidole with a stroke and Noto Sans KR stand in for the lettering; the gaps of the stencil and the grain of the wood are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 179,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 179,
+        "fill": "#DA9450"
+      },
+      {
+        "id": "red-lines",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 179,
+        "viewBox": [
+          0,
+          0,
+          335,
+          179
+        ],
+        "markup": "<path d=\"M38 152L190 70M70 179L300 55\" fill=\"none\" stroke=\"#D9543A\" stroke-width=\"4\"/>"
+      },
+      {
+        "id": "category",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 1,
+        "y": 34.9,
+        "width": 61.7,
+        "size": 79,
+        "text": "임",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2E2820",
+        "scaleX": 0.787
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 51.8,
+        "y": 21.5,
+        "width": 272.1,
+        "size": 90,
+        "text": "19746",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2E2820",
+        "stroke": "#2E2820",
+        "strokeWidth": 3,
+        "scaleX": 0.88,
+        "letterSpacing": -2.87
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 128.2,
+        "y": 129.6,
+        "width": 192,
+        "size": 34.4,
+        "text": "부평경찰서",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#2E2820",
+        "scaleX": 1.105
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 55.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 281.5,
+        "y": 15.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-construction-rental-1976",
+  "names": {
+    "en": "South Korea · Construction machinery, rental (blue, before 1994)",
+    "zh": "韩国 · 工程机械租赁营业用（1994 年前蓝牌）"
+  },
+  "country": "KR",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1976-1994",
+  "serial": {
+    "pattern": "서 울 NN L NNNN",
+    "sample": "서 울 06 가 7285",
+    "letters": "가나다라마거너더러머고노도로모구누두루무",
+    "hint": {
+      "en": "Region + type + hangul + 4 digits",
+      "zh": "地区 + 机种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region-1",
+        "pattern": "서",
+        "sample": "서",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "region-2",
+        "pattern": "울",
+        "sample": "울"
+      },
+      {
+        "layer": "class",
+        "pattern": "NN",
+        "sample": "06",
+        "label": {
+          "en": "Type",
+          "zh": "机种"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "가",
+        "label": {
+          "en": "Letter",
+          "zh": "韩文字母"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7285",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        },
+        "digits": "123456789"
+      }
+    ]
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:South_Korean_Heavy_equipment_License_plate_for_Commercial_Dumptruck_-_Seoul(Before_1994).jpg",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "White on blue for machines let on hire: region name, type of machine (06 is a dump truck), a syllable and four digits. Korean Wikipedia says that this colour was used until 24 March 1994 and that number plates for machines began in 1976; the first year of the blue ones is not given apart from that. After the photographed plate 서울 06 가 7449, taken at an angle, whose layout is that of the later plates. Size (400 x 220 mm, 600 x 280 mm for dump trucks, mixers, pumps and tower cranes) and years follow Korean Wikipedia, which quotes the enforcement rules of the Construction Machinery Management Act; layout, colours and proportions are measured from photographs. Gidole with a stroke and Noto Sans KR stand in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 600,
+      "height": 280,
+      "cornerRadius": 16
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 280,
+        "fill": "#3A3C9C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 572,
+        "height": 252,
+        "radius": 13,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5
+      },
+      {
+        "id": "region-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 142.3,
+        "y": 50.1,
+        "width": 110.8,
+        "size": 69.5,
+        "text": "서",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.54
+      },
+      {
+        "id": "region-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 346.2,
+        "y": 49.3,
+        "width": 117.9,
+        "size": 70.8,
+        "text": "울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.615
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32.7,
+        "y": 142.5,
+        "width": 150.3,
+        "size": 86.6,
+        "text": "06",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 1.064
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 191.6,
+        "y": 146.7,
+        "width": 61.9,
+        "size": 77.5,
+        "text": "가",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 0.737
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 263.9,
+        "y": 142.5,
+        "width": 303.9,
+        "size": 86.6,
+        "text": "7285",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 5,
+        "scaleX": 1.12,
+        "letterSpacing": -0.57
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 123,
+        "y": 116.4090909090909,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 465,
+        "y": 116.4090909090909,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-seasonal-motorcycle",
+  "names": {
+    "en": "Germany · Seasonal, motorcycle",
+    "zh": "德国 · 季节性牌照，摩托车"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-classes",
+      "order": 1,
+      "names": {
+        "en": "Plate sizes by class",
+        "zh": "各类牌照 × 尺寸"
+      }
+    },
+    "id": "de-motorcycle",
+    "order": 3,
+    "names": {
+      "en": "Motorcycle size",
+      "zh": "摩托车尺寸"
+    },
+    "member": {
+      "id": "seasonal",
+      "order": 4,
+      "names": {
+        "en": "Seasonal",
+        "zh": "季节性"
+      }
+    }
+  },
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "LL LL NN",
+    "sample": "KA PW 78",
+    "hint": {
+      "en": "District above, letters and digits below; months on the right",
+      "zh": "上行为地区代码，下行为字母与数字；右侧为有效月份"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "KA",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "PW",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "78",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (width 180 to 220 mm, height 200 mm), 49 mm characters, 40 x 88 mm Euro field and the sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). The field with the first and the last month of validity stands in 20 mm DIN 1451 digits. Compared with the drawing in the annex; no photograph of this size was opened. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too (yellow is the colour of 2027). ",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 88,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 5.75,
+        "y": 10.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 61.5,
+        "width": 38,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 215,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90.5,
+        "y": 11.2,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "KA",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 29.5,
+        "y": 141.2,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "PW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 115.5,
+        "y": 141.3,
+        "width": 75,
+        "size": 47.35,
+        "scaleX": 1.18,
+        "text": "78",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 60,
+        "y": 82.5,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection"
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 69.45,
+        "y": 95.2,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "27",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 107,
+        "y": 77.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-baden-wuerttemberg"
+      },
+      {
+        "id": "season-from",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 77,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "04",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      },
+      {
+        "id": "season-line",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 174,
+        "y": 99.2,
+        "width": 30,
+        "height": 3.25,
+        "fill": "#111111"
+      },
+      {
+        "id": "season-to",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 172,
+        "y": 105.6,
+        "width": 34,
+        "size": 19.32,
+        "scaleX": 1.04,
+        "text": "10",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.84,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.68
+      }
+    ]
+  }
+}

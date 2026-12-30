@@ -1,0 +1,206 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-styria-1990",
+  "names": {
+    "en": "Austria · Styria, without Euro field (1990–2002)",
+    "zh": "奥地利 · 施蒂利亚州，无欧盟标识（1990–2002）"
+  },
+  "country": "AT",
+  "subdivision": "AT-6",
+  "series": {
+    "family": {
+      "id": "at-states",
+      "order": 1,
+      "names": {
+        "en": "State by state",
+        "zh": "各联邦州"
+      }
+    },
+    "id": "at-1990",
+    "order": 2,
+    "names": {
+      "en": "1990 white plates",
+      "zh": "1990 年白底牌照"
+    },
+    "member": {
+      "id": "styria",
+      "order": 6,
+      "names": {
+        "en": "Styria",
+        "zh": "施蒂利亚州"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "likeness",
+  "era": "1990-2002",
+  "serial": {
+    "pattern": "\\L\\B N LLL",
+    "sample": "LB 4 ACE",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District + state arms + digits and letters",
+      "zh": "地区代码 + 州徽 + 数字和字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\L\\B",
+        "sample": "LB",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N LLL",
+        "sample": "4 ACE",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm",
+    "https://www.matriculasdelmundo.com/en/austria.html",
+    "https://commons.wikimedia.org/wiki/File:License_plate_of_Austria_1990-2002.jpg"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, red edge stripes, Euro field and characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. Those numbers are those of the present annex; the plates issued before November 2002 look the same but have no Euro field, as photographs of plates from this state and others show. The mix of digits and letters differed from state to state at first (Vienna one letter, Styria three) and was unified from 1999. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "stripe-top-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 1.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-top-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 7.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 109.8,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "stripe-bottom-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 115.4,
+        "width": 520,
+        "height": 2.8,
+        "fill": "#D3222A"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 76.25,
+        "y": 25.5,
+        "width": 93.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "LB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 183.51,
+        "y": 25,
+        "width": 36.47,
+        "height": 62,
+        "asset": "at-styria"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 173.75,
+        "y": 93,
+        "width": 56,
+        "size": 4,
+        "text": "STEIERMARK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 233.75,
+        "y": 25.5,
+        "width": 210,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "4 ACE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}

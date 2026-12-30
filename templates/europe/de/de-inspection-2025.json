@@ -1,0 +1,247 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-inspection-2025",
+  "names": {
+    "en": "Germany · Munich, inspection sticker of 2025",
+    "zh": "德国 · 慕尼黑，2025 年检验标志（橙色）"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-inspection",
+      "order": 2,
+      "names": {
+        "en": "Inspection stickers by year",
+        "zh": "各年检验标志颜色"
+      }
+    },
+    "id": "de-inspection-stickers",
+    "order": 1,
+    "names": {
+      "en": "Sticker colours",
+      "zh": "标志颜色"
+    },
+    "member": {
+      "id": "y2025",
+      "order": 3,
+      "names": {
+        "en": "2025, orange",
+        "zh": "2025 年（橙色）"
+      }
+    }
+  },
+  "category": "passenger",
+  "fidelity": "faithful",
+  "era": "1994-present",
+  "serial": {
+    "pattern": "M LL NNN",
+    "sample": "M PW 246",
+    "hint": {
+      "en": "District, 1 or 2 letters, up to 4 digits",
+      "zh": "地区代码 + 1-2 位字母 + 最多 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "M",
+        "sample": "M",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "PW",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "246",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (520 x 110 mm), 75 mm characters, their gaps, the 45 x 101 mm Euro field and the 35 mm and 45 mm sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). The district code M is Munich. The colour of the inspection sticker repeats every six years; orange stands for 2025 (Annex IX of the StVZO, as listed in Wikipedia). The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering; the inspection sticker is simplified too.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 45,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.25,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 68.5,
+        "width": 43,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 80,
+        "y": 18.6,
+        "width": 55.5,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "M",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "inspection",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 150.5,
+        "y": 11,
+        "width": 35,
+        "height": 35,
+        "asset": "de-inspection",
+        "colors": {
+          "ground": "#E77E1B"
+        }
+      },
+      {
+        "id": "inspection-year",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 159.95,
+        "y": 23.7,
+        "width": 16.1,
+        "size": 9.45,
+        "text": "25",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 145.5,
+        "y": 51.5,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-bavaria"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 200.5,
+        "y": 18.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "PW",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 327.5,
+        "y": 18.8,
+        "width": 157.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "246",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

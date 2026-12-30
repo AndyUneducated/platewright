@@ -1,0 +1,170 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "jp-foreign-travel-motorcycle",
+  "names": {
+    "en": "Japan · Motorcycle plate for travel abroad",
+    "zh": "日本 · 出国旅行用摩托车号牌（拉丁字母）"
+  },
+  "country": "JP",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1964-present",
+  "serial": {
+    "pattern": "LLL L LL NN￼NN",
+    "sample": "OSO C KO 12￼34",
+    "hint": {
+      "en": "Office code + letter + 2 letters + 4 digits",
+      "zh": "车籍地代码 + 字母 + 2 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "LLL L",
+        "sample": "OSO C",
+        "label": {
+          "en": "Office and letter",
+          "zh": "车籍地与字母"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "LL",
+        "sample": "KO",
+        "label": {
+          "en": "Kana in Latin letters",
+          "zh": "假名转写"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NN",
+        "sample": "12￼34",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://licenseplatemania.com/landenpaginas/japan.htm",
+    "http://www.worldlicenseplates.com/world/AS_JAPA.html",
+    "http://www.olavsplates.com/japan.html"
+  ],
+  "notes": "For motorcycles over 250 cc taken abroad: the registration in Latin letters, here OSO for Osaka, a serial letter and KO for the kana こ, in a green frame. The arrangement is that of the photographed plate OSO C KO 11-11. A collector site dates these plates to 1964 and later, and the serial letter after the office to 2001. Size and character heights are those of jp-motorcycle. M PLUS Rounded 1c stands in for the lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 230,
+      "height": 125,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 230,
+        "height": 125,
+        "fill": "#FCFCFA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 222,
+        "height": 117,
+        "radius": 2,
+        "stroke": "#0B5D3B",
+        "strokeWidth": 8
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 70,
+        "y": 13,
+        "width": 95,
+        "size": 30,
+        "text": "OSO C",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "letterSpacing": 5,
+        "scaleX": 0.9
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 183,
+        "y": 13,
+        "width": 36,
+        "size": 30,
+        "text": "KO",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.93
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 53,
+        "width": 206,
+        "size": 60,
+        "text": "12￼34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B5D3B",
+        "scaleX": 0.738,
+        "letterSpacing": 6.9,
+        "inline": {
+          "asset": "dash",
+          "width": 15,
+          "height": 10,
+          "colors": {
+            "fill": "#0B5D3B"
+          }
+        }
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 49.5,
+        "y": 14.5,
+        "width": 11,
+        "height": 11
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "bolt",
+        "visible": true,
+        "x": 169.5,
+        "y": 14.5,
+        "width": 11,
+        "height": 11
+      }
+    ]
+  }
+}

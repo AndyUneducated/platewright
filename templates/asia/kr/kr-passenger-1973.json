@@ -1,0 +1,215 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "kr-passenger-1973",
+  "names": {
+    "en": "South Korea · Seoul, regional plate (1973)",
+    "zh": "韩国 · 首尔（1973 年式地区绿牌）"
+  },
+  "country": "KR",
+  "series": {
+    "family": {
+      "id": "kr-1973-regions",
+      "order": 1,
+      "names": {
+        "en": "Green regional plates, 1973-2003",
+        "zh": "地区绿牌（1973—2003 年）"
+      }
+    },
+    "id": "kr-regions-1973",
+    "order": 1,
+    "names": {
+      "en": "1973 series, one-digit class",
+      "zh": "1973 年式（一位车种号）"
+    },
+    "member": {
+      "id": "seoul",
+      "order": 1,
+      "names": {
+        "en": "Seoul",
+        "zh": "首尔"
+      }
+    }
+  },
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1973-1995",
+  "serial": {
+    "pattern": "서울 N L NNNN",
+    "sample": "서울 1 나 6824",
+    "letters": "가나다라마거너더러머고노도로모구누두루무",
+    "hint": {
+      "en": "Region + class digit + hangul + 4 digits",
+      "zh": "地区 + 1 位车种号 + 韩文字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "서울",
+        "sample": "서울",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "Class",
+          "zh": "车种号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "L",
+        "sample": "나",
+        "label": {
+          "en": "Usage",
+          "zh": "用途"
+        },
+        "letters": "가나다라마거너더러머고노도로모구누두루무"
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "6824",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_SKOR.html",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판"
+  ],
+  "notes": "Green plate with region name, a one-digit class, a usage syllable and four digits. 1 to 4 are passenger cars, 5 and 6 buses, 7 and 8 lorries, 9 special vehicles. The photographed plates are 서울1 나 6981 and 서울4 서 8455. Layout, colours and proportions are measured from straight-on photographs of real plates, twice as wide as high; the size, 335 x 170 mm, is that of the ministry's table for the plates that followed. Gidole with a stroke and Noto Sans KR stand in for the lettering: the syllable of real plates of this time is in a brush-like style.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 170,
+      "cornerRadius": 11
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 170,
+        "fill": "#1F7D43"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 327,
+        "height": 162,
+        "radius": 9,
+        "stroke": "#FCFCFB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 96.8,
+        "y": 19.6,
+        "width": 85,
+        "size": 35.4,
+        "text": "서울",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.14
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 194.8,
+        "y": 21,
+        "width": 38.6,
+        "size": 32,
+        "text": "1",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 2,
+        "scaleX": 1.904
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 17.8,
+        "y": 78.4,
+        "width": 62.8,
+        "size": 56.8,
+        "text": "나",
+        "font": "noto-sans-kr",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "scaleX": 1.021
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86.2,
+        "y": 66,
+        "width": 223.6,
+        "size": 82,
+        "text": "6824",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FCFCFB",
+        "stroke": "#FCFCFB",
+        "strokeWidth": 4,
+        "scaleX": 0.9,
+        "letterSpacing": -3.71
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 60.5,
+        "y": 22.5,
+        "width": 9,
+        "height": 9
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "hole",
+        "visible": true,
+        "x": 265.5,
+        "y": 22.5,
+        "width": 9,
+        "height": 9
+      }
+    ]
+  }
+}

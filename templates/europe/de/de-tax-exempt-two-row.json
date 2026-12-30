@@ -1,0 +1,219 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "de-tax-exempt-two-row",
+  "names": {
+    "en": "Germany · Tax-exempt, two rows, green",
+    "zh": "德国 · 免税车辆（绿字），双行"
+  },
+  "country": "DE",
+  "series": {
+    "family": {
+      "id": "de-classes",
+      "order": 1,
+      "names": {
+        "en": "Plate sizes by class",
+        "zh": "各类牌照 × 尺寸"
+      }
+    },
+    "id": "de-two-row",
+    "order": 2,
+    "names": {
+      "en": "Two rows",
+      "zh": "双行"
+    },
+    "member": {
+      "id": "tax-exempt",
+      "order": 8,
+      "names": {
+        "en": "Tax-exempt",
+        "zh": "免税"
+      }
+    }
+  },
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "LLL LL NNN",
+    "sample": "HSK PK 342",
+    "hint": {
+      "en": "District above, letters and digits below",
+      "zh": "上行为地区代码，下行为字母与数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LLL",
+        "sample": "HSK",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "PK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "342",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.buzer.de/Anlage_4_FZV.htm",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)",
+    "https://www.licenseplatemania.com/landenpaginas/duitsland.htm"
+  ],
+  "notes": "Share Tech Mono (letters) and Share Tech (digits), widened and with a stroke, stand in for FE-Schrift; their shapes are plainer and the zero has no notch. Plate size (340 x 200 mm), 75 mm characters, 40 x 88 mm Euro field and the sticker circles follow the drawings in Annex 4 of the vehicle registration ordinance (FZV). Characters and frame are green (shade estimated) for vehicles free of tax: farm vehicles, trailers, relief organisations. The front plate without an inspection sticker is shown, as in a photograph from the Hochsauerland. The district fills the width with three letters. The registration seal is a simplified original drawing with the arms of the state and dashes instead of lettering.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 88,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 5.75,
+        "y": 10.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 61.5,
+        "width": 38,
+        "size": 20,
+        "text": "D",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 335,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#007A3D",
+        "strokeWidth": 3
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78.25,
+        "y": 18.6,
+        "width": 166.5,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "HSK",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#007A3D",
+        "stroke": "#007A3D",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "seal",
+        "role": "sticker",
+        "type": "asset",
+        "visible": true,
+        "x": 254.75,
+        "y": 53,
+        "width": 45,
+        "height": 45,
+        "asset": "de-seal-nrw"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 27.75,
+        "y": 108.6,
+        "width": 111,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "PK",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -13.69,
+        "fit": "squeeze",
+        "fill": "#007A3D",
+        "stroke": "#007A3D",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 154.75,
+        "y": 108.8,
+        "width": 157.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "342",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.87,
+        "fit": "squeeze",
+        "fill": "#007A3D",
+        "stroke": "#007A3D",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

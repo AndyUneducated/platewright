@@ -1,0 +1,132 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-black-light-motorcycle",
+  "names": {
+    "en": "Austria · Light motorcycle, black with reflecting bar (until 1990)",
+    "zh": "奥地利 · 轻型摩托车，黑底带反光条（至 1990）"
+  },
+  "country": "AT",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "until 1990",
+  "serial": {
+    "pattern": "\\V NNN NNN",
+    "sample": "V 140 528",
+    "hint": {
+      "en": "State letter and thousands above, last three digits below",
+      "zh": "上行为州代码与千位，下行为末三位数字"
+    },
+    "segments": [
+      {
+        "layer": "upper",
+        "pattern": "\\V NNN",
+        "sample": "V 140",
+        "label": {
+          "en": "State letter and thousands",
+          "zh": "州代码与千位"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "528",
+        "label": {
+          "en": "Last three digits",
+          "zh": "末三位数字"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/BgblPdf/1947_83_0/1947_83_0.pdf",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Kleinmotorrad_Kennzeichen_%C3%96sterreich_1947-1990.jpg"
+  ],
+  "notes": "Gidole with a stroke stands in for the lettering. Annex 4 of the Kraftfahrverordnung 1947 (BGBl. 83/1947) gives rear plates of motorcycles characters 80 mm high with a 9 mm stroke in two rows and draws the layout (sample II) without a plate size; 217 x 228 mm is calculated from the 80 mm characters and the proportions of that drawing, which a photographed plate matches. Light motorcycles (Kleinmotorräder) had an orange-red reflecting bar along the bottom; its height is estimated from one photograph taken at an angle, and the first year of issue is not known. The shades are estimates.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 217,
+      "height": 228,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 217,
+        "height": 228,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 210.6,
+        "height": 221.6,
+        "radius": 8,
+        "stroke": "#3A3C40",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "upper",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 17.4,
+        "width": 189,
+        "size": 75.2,
+        "scaleX": 0.69,
+        "text": "V 140",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "wordSpacing": -8,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 105.4,
+        "width": 189,
+        "size": 75.2,
+        "scaleX": 0.69,
+        "text": "528",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "fill": "#F4F4F2",
+        "stroke": "#F4F4F2",
+        "strokeWidth": 4.8
+      },
+      {
+        "id": "reflector",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 8,
+        "y": 191,
+        "width": 201,
+        "height": 29,
+        "fill": "#F0502A",
+        "radius": 2
+      }
+    ]
+  }
+}

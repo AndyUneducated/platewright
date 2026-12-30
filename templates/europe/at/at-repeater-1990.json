@@ -1,0 +1,148 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "at-repeater-1990",
+  "names": {
+    "en": "Austria · Rack and trailer repeater, red, without Euro field (1990–2021)",
+    "zh": "奥地利 · 自行车架/挂车重复牌照，无欧盟标识（1990–2021）"
+  },
+  "country": "AT",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "1990-2021",
+  "serial": {
+    "pattern": "\\L NNNN L",
+    "sample": "L 5264 J",
+    "letters": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+    "hint": {
+      "en": "District + state arms + digits and letters",
+      "zh": "地区代码 + 州徽 + 数字和字母"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "\\L",
+        "sample": "L",
+        "label": {
+          "en": "District",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN L",
+        "sample": "5264 J",
+        "label": {
+          "en": "Number and letters",
+          "zh": "数字与字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267389/NOR40267389.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Österreich)",
+    "https://commons.wikimedia.org/wiki/File:Vergleich_Kfz-Kennzeichen_rot_(%C3%96sterreich).jpg",
+    "https://www.licenseplatemania.com/landenpaginas/oostenrijk.htm"
+  ],
+  "notes": "Gidole, widened and with a stroke, stands in for the lettering drawn in the annex. Size, 7 mm corner radius, characters 72 mm high, 38 mm wide with a 10 mm stroke follow Annex 5e of the KDV 1967. For trailers registered abroad and, since 2007, as a third plate for bicycle racks it repeats the number of the towing vehicle in white on red, without the red stripes of the white plates. Before 12 April 2021 it had no Euro field. Upper Austria is shown. The arms are an original, simplified drawing. The shades are estimates; the embossed rim and the maker's mark are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#C4161F"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 80.75,
+        "y": 25.5,
+        "width": 45,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "L",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      },
+      {
+        "id": "plaque",
+        "role": "emblem",
+        "type": "rect",
+        "visible": true,
+        "x": 131.75,
+        "y": 22,
+        "width": 52,
+        "height": 76,
+        "fill": "#ECEEF0",
+        "radius": 1
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 140.1,
+        "y": 24.3,
+        "width": 35.29,
+        "height": 60,
+        "asset": "at-upper-austria"
+      },
+      {
+        "id": "state",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 129.75,
+        "y": 91.6,
+        "width": 56,
+        "size": 4,
+        "text": "OBERÖSTERREICH",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.2,
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 189.75,
+        "y": 25.5,
+        "width": 249.5,
+        "size": 68.96,
+        "scaleX": 0.83,
+        "text": "5264 J",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.14,
+        "wordSpacing": -8.02,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3.04
+      }
+    ]
+  }
+}
