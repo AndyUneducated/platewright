@@ -49,7 +49,8 @@ export function readEra(era: string | undefined): Era {
   const main = era.replace(/\(.*?\)/g, "").trim();
   if (/present|current|series$/.test(era) || main.endsWith("-")) return { ...from, ended: false, clear: true };
   // An end that is named, or a decade: "1970s" is over.
-  if (/until|\d{4}s?\s*-.*\d{4}|\d{4}s$/.test(main)) return { ...from, ended: true, clear: true };
+  // And "1998-?": over, in a year nobody has found.
+  if (/until|\d{4}s?\s*-.*\d{4}|\d{4}s$|\d{4}\s*-\s*\?$/.test(main)) return { ...from, ended: true, clear: true };
   return { ...from, ended: false, clear: false };
 }
 

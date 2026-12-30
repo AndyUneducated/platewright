@@ -38,14 +38,15 @@ describe("the era of a template", () => {
     ["1970s", 1970, true, true],
     ["2022-2022", 2022, true, true],
     ["current in 2022", 2022, false, true],
+    ["1998-?", 1998, true, true],
+    ["c. 2000-?", 2000, true, true],
     ["2016", 2016, false, false],
     ["c. 2022", 2022, false, false],
   ])("%s", (era, from, ended, clear) => expect(readEra(era)).toEqual({ ...(from === undefined ? {} : { from }), ended, clear }));
   it("is unclear only for a bare year", () => {
     const unclear = builtIn.filter((m) => !readEra(m.era).clear);
     expect(unclear.every((m) => /^(c\. )?\d{4}$/.test(m.era!))).toBe(true);
-    // Their files do not say when they ended, or whether they did.
-    expect(unclear.map((m) => m.id).sort()).toEqual(["us-ar-state-police", "us-federal-motorcycle-embossed", "us-nc-highway-patrol"]);
+    expect(unclear.map((m) => m.id)).toEqual([]);
   });
   it("puts dated plates that a later one replaced among the historic ones", () => {
     const classes = (...list: string[]) => list.map((id) => classOf(builtIn.find((m) => m.id === id)!));

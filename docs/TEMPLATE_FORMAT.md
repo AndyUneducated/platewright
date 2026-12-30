@@ -40,6 +40,7 @@ Written for people, and read by the Templates page: a plate that is no longer is
 | `"1992-2023"`, `"1994-2010s"`, `"until 2022"` | No longer issued. The end is the year in which the next design replaced it |
 | `"2022-2022"` | Issued for one year only |
 | `"1970s"` | Issued in that decade and not after it, years not known more closely |
+| `"1998-?"` | No longer issued, end year unknown. Say in `notes` what the statement rests on |
 
 `c.` may stand before a year, a month too, and a remark in brackets at the end. A bare year, `"2016"`, does not say whether the plate is still issued: it counts as current, and `npm run validate` warns. Do not guess an end; leave the warning when no source has one.
 

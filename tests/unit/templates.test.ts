@@ -19,9 +19,9 @@ describe("template files", () => {
     const problems = await validateTemplates(files, plan);
     expect(problems.filter((p) => p.level === "error")).toEqual([]);
   });
-  it("have an era that says whether the plate is still issued, but for three whose sources do not", async () => {
+  it("have an era that says whether the plate is still issued", async () => {
     const unclear = (await validateTemplates(files, plan)).filter((p) => /^era /.test(p.message));
-    expect(unclear.map((p) => [p.level, path.basename(p.file, ".json")])).toEqual([["warning", "us-ar-state-police"], ["warning", "us-federal-motorcycle-embossed"], ["warning", "us-nc-highway-patrol"]]);
+    expect(unclear.map((p) => [p.level, path.basename(p.file, ".json")])).toEqual([]);
   });
   it.each(readTemplates().map((t) => [t.id, t] as const))("%s renders", async (_, t) => {
     const svg = await renderNode(t.design);
