@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-tatarstan-1992",
+  "names": {
+    "en": "Tatarstan · State-owned vehicle (1992)",
+    "zh": "鞑靼斯坦 · 公有车辆（1992）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1992-1994",
+  "serial": {
+    "pattern": "NNNN \\Т\\БL",
+    "sample": "8423 ТБА",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits + ТБ and a letter",
+      "zh": "4 位数字 + ТБ 与 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8423",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "\\Т\\БL",
+        "sample": "ТБА",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_RUSS.html"
+  ],
+  "notes": "Soviet format with the flag of Tatarstan. The page says that the republic began issuing them around 1992, that they were never officially recognised and that many drivers changed to Russian plates in 1994 and 1995. No measurement was found: 520 x 112 mm is the size of the present plate and agrees with the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#F6F6F4"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 18,
+        "y": 18,
+        "width": 62,
+        "height": 40,
+        "viewBox": [
+          0,
+          0,
+          62,
+          40
+        ],
+        "markup": "<rect width=\"62\" height=\"40\" fill=\"#1F9A53\"/><rect y=\"18\" width=\"62\" height=\"4\" fill=\"#FFFFFF\"/><rect y=\"22\" width=\"62\" height=\"18\" fill=\"#D02F28\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 80.11,
+        "y": 21.8,
+        "width": 211.79,
+        "size": 68.4,
+        "scaleX": 0.91,
+        "text": "8423",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 293.99,
+        "y": 21.8,
+        "width": 204.93,
+        "size": 68.4,
+        "scaleX": 1.13,
+        "text": "ТБА",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-army-1939",
+  "names": {
+    "en": "Netherlands · Army, Fourth Division (1939–1940)",
+    "zh": "荷兰 · 陆军第四师（1939–1940）"
+  },
+  "country": "NL",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1939-1940",
+  "serial": {
+    "pattern": "\\I\\V -NNN",
+    "sample": "IV -152",
+    "hint": {
+      "en": "Division in Roman numerals + 3 digits",
+      "zh": "罗马数字师番号 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "division",
+        "pattern": "\\I\\V",
+        "sample": "IV",
+        "label": {
+          "en": "Division",
+          "zh": "师番号"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "-NNN",
+        "sample": "-152",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_NETH.html"
+  ],
+  "notes": "Black on red, with the division in Roman numerals. No page read gives the size: 340 x 110 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 110,
+      "cornerRadius": 3
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "fill": "#D03B2A"
+      },
+      {
+        "id": "division",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8.68,
+        "y": 17,
+        "width": 82.3,
+        "size": 74,
+        "scaleX": 0.52,
+        "text": "IV",
+        "font": "source-serif",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#1B1514"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 83.57,
+        "y": 18.85,
+        "width": 238.05,
+        "size": 70.3,
+        "scaleX": 1.17,
+        "text": "-152",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#1B1514",
+        "stroke": "#1B1514",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

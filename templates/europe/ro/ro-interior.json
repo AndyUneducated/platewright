@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ro-interior",
+  "names": {
+    "en": "Romania · Ministry of Internal Affairs",
+    "zh": "罗马尼亚 · 内务部"
+  },
+  "country": "RO",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2005-2007",
+  "serial": {
+    "pattern": "\\M\\A\\I NNNNN",
+    "sample": "MAI 10013",
+    "hint": {
+      "en": "MAI + 5 digits",
+      "zh": "MAI + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/ro/7521-POLICE"
+  ],
+  "notes": "MAI is the ministry of the interior, whose register covers the police, the gendarmerie, the border police and the fire service. The flag band is that of 1992 to 2007; the other page dates the letters 2005. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 38,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 9,
+        "y": 17,
+        "width": 28,
+        "height": 21,
+        "viewBox": [
+          0,
+          0,
+          28,
+          21
+        ],
+        "markup": "<rect width=\"9.4\" height=\"21\" fill=\"#12327E\"/><rect x=\"9.3\" width=\"9.4\" height=\"21\" fill=\"#FCD116\"/><rect x=\"18.6\" width=\"9.4\" height=\"21\" fill=\"#CE1126\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 34,
+        "size": 19,
+        "text": "RO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 7.3,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86,
+        "y": 19.85,
+        "width": 386.05,
+        "size": 70.3,
+        "scaleX": 0.8,
+        "text": "MAI 10013",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

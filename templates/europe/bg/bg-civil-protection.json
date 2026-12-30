@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bg-civil-protection",
+  "names": {
+    "en": "Bulgaria · Civil Protection",
+    "zh": "保加利亚 · 民防"
+  },
+  "country": "BG",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2000-2008",
+  "serial": {
+    "pattern": "\\C\\P NN NNN",
+    "sample": "CP 10 260",
+    "hint": {
+      "en": "CP + 5 digits",
+      "zh": "CP + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/bg/6436-OFFICIAL"
+  ],
+  "notes": "Blue on white. The page files it under official without a caption; CP is read as Civil Protection, which is general knowledge. The flag band was used from 2000 to 2008. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 101,
+        "fill": "#1F56A8"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 9.5,
+        "y": 19.5,
+        "width": 30,
+        "height": 18,
+        "viewBox": [
+          0,
+          0,
+          35,
+          21
+        ],
+        "markup": "<g transform=\"scale(1 0.91304)\"><rect width=\"35\" height=\"23\" fill=\"#FFFFFF\"/><rect y=\"7.7\" width=\"35\" height=\"7.7\" fill=\"#00966E\"/><rect y=\"15.3\" width=\"35\" height=\"7.7\" fill=\"#D62612\"/></g>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 3.51,
+        "y": 69.5,
+        "width": 41.51,
+        "size": 21,
+        "text": "BG",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.04,
+        "letterSpacing": 0
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 7.3,
+        "stroke": "#4459B4",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68.17,
+        "y": 20.8,
+        "width": 407.92,
+        "size": 68.4,
+        "scaleX": 0.88,
+        "text": "CP 10 260",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#4459B4",
+        "stroke": "#4459B4",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

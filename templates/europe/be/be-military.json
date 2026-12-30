@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-military",
+  "names": {
+    "en": "Belgium · Armed forces",
+    "zh": "比利时 · 军用"
+  },
+  "country": "BE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2010-present",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "10940",
+    "hint": {
+      "en": "5 digits",
+      "zh": "5 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/belgie.htm"
+  ],
+  "notes": "The number is a plain serial, with the Belgian flag at the left; in use since 1947. The long plate follows a photograph; World License Plates ends the small plate in 2010. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 100,
+        "radius": 5,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 176.68,
+        "y": 21.75,
+        "width": 246.34,
+        "size": 66.5,
+        "scaleX": 0.93,
+        "text": "10940",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 114,
+        "y": 32,
+        "width": 30,
+        "height": 46,
+        "viewBox": [
+          0,
+          0,
+          30,
+          46
+        ],
+        "markup": "<g transform=\"scale(0.3 0.46)\"><rect width=\"34\" height=\"100\" fill=\"#17181A\"/><rect x=\"33.3\" width=\"33.4\" height=\"100\" fill=\"#F5C81E\"/><rect x=\"66.6\" width=\"33.4\" height=\"100\" fill=\"#D6322F\"/></g>"
+      }
+    ]
+  }
+}

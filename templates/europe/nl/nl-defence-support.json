@@ -1,0 +1,62 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-defence-support",
+  "names": {
+    "en": "Netherlands · Defence support command",
+    "zh": "荷兰 · 国防支援司令部"
+  },
+  "country": "NL",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\K\\W-NN-NN",
+    "sample": "KW-60-00",
+    "hint": {
+      "en": "KW + 4 digits",
+      "zh": "KW + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://olavsplates.com/netherlands_slow.html"
+  ],
+  "notes": "KW is given as the Defence Interservice Command (DICO). 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Overpass stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F5B800"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16.79,
+        "y": 18.5,
+        "width": 485.47,
+        "size": 73,
+        "scaleX": 0.87,
+        "text": "KW-60-00",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414"
+      }
+    ]
+  }
+}

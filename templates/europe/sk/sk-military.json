@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "sk-military",
+  "names": {
+    "en": "Slovakia · Armed forces",
+    "zh": "斯洛伐克 · 军用"
+  },
+  "country": "SK",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2023-present",
+  "serial": {
+    "pattern": "NN NNNNN",
+    "sample": "75 25077",
+    "hint": {
+      "en": "Year of registration + 50, then 5 digits",
+      "zh": "登记年份加 50，后接 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "year",
+        "pattern": "NN",
+        "sample": "75",
+        "label": {
+          "en": "Year code",
+          "zh": "年份代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "25077",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://olavsplates.com/slovakia_slow.html"
+  ],
+  "notes": "The first two digits are the year of first registration plus 50, so 75 is 2025. The series began in 2004; this is the plate style of 2023. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.4,
+        "y": 4.4,
+        "width": 44.6,
+        "height": 101.2,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10.4,
+        "y": 17.5,
+        "width": 34,
+        "height": 34,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.77,
+        "y": 68,
+        "width": 42.34,
+        "size": 21.5,
+        "text": "SK",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.05,
+        "letterSpacing": 0
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 7.5,
+        "stroke": "#141414",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "year",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 73.17,
+        "y": 22.7,
+        "width": 103.1,
+        "size": 64.6,
+        "scaleX": 0.95,
+        "text": "75",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.76,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 215.17,
+        "y": 22.7,
+        "width": 283.7,
+        "size": 64.6,
+        "scaleX": 1.05,
+        "text": "25077",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.76,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 184,
+        "y": 40.6,
+        "width": 25.5,
+        "height": 29.3,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#D8202F\"/><path d=\"M4 30 C7 25.6 11 26 13 28.4 C15 23.6 25 23.6 27 28.4 C29 26 33 25.6 36 30 C33.6 36.6 28 40.6 20 44 C12 40.6 6.4 36.6 4 30 Z\" fill=\"#1D4F9E\"/><path d=\"M18 26 V20.4 H10.4 V16.6 H18 V12.6 H13 V9 H18 V5.6 H22 V9 H27 V12.6 H22 V16.6 H29.6 V20.4 H22 V26 Z\" fill=\"#FFFFFF\"/><path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.2\"/>"
+      }
+    ]
+  }
+}

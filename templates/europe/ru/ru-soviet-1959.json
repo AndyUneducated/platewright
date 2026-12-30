@@ -1,0 +1,107 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1959",
+  "names": {
+    "en": "Soviet Union · 1959 series, front",
+    "zh": "苏联 · 1959 年式（前牌）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1959-1980",
+  "serial": {
+    "pattern": "NN-NN LLL",
+    "sample": "67-42 МОЦ",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits + 3 letters, the first two for the region",
+      "zh": "4 位数字 + 3 位字母，前两位代表地区"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "67-42",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "МОЦ",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union",
+    "https://commons.wikimedia.org/wiki/File:USSR_Donetsk_UKRAINIAN_SSR_passenger_1960_series_-_Flickr_-_woody1778a.jpg"
+  ],
+  "notes": "White on black: two pairs of digits, two letters for the region (МО Moscow) and one serial letter. No measurement was found: 460 x 112 mm is assumed from the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 112,
+        "fill": "#17181A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 12.66,
+        "y": 22.73,
+        "width": 265.39,
+        "size": 65.55,
+        "scaleX": 1.02,
+        "text": "67-42",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.83,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 3.45
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 276.81,
+        "y": 48.08,
+        "width": 169.39,
+        "size": 40.85,
+        "scaleX": 1.38,
+        "text": "МОЦ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.01,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 2.15
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "bg-military-general-staff",
+  "names": {
+    "en": "Bulgaria · General staff and senior military police",
+    "zh": "保加利亚 · 军用（总参谋部与宪兵高级军官）"
+  },
+  "country": "BG",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\A NNNNN",
+    "sample": "A 04623",
+    "hint": {
+      "en": "A + 5 digits",
+      "zh": "A + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "04623",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_BULG.html",
+    "https://francoplaque.fr/eur/bg/6452-MILIT"
+  ],
+  "notes": "Red on white with a small lozenge after the letter; A is captioned General Staff and Senior Military Police Officers. Neither page dates the series. No page read gives the size: 380 x 110 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 380,
+      "height": 110,
+      "cornerRadius": 7
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 380,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 370,
+        "height": 100,
+        "radius": 2,
+        "stroke": "#C32A34",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19.08,
+        "y": 22.68,
+        "width": 53.84,
+        "size": 63.65,
+        "scaleX": 0.81,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.69,
+        "fit": "squeeze",
+        "fill": "#C32A34",
+        "stroke": "#C32A34",
+        "strokeWidth": 3.35
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 110.85,
+        "y": 22.68,
+        "width": 246.1,
+        "size": 63.65,
+        "scaleX": 0.91,
+        "text": "04623",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.69,
+        "fit": "squeeze",
+        "fill": "#C32A34",
+        "stroke": "#C32A34",
+        "strokeWidth": 3.35
+      },
+      {
+        "id": "diamond",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 87,
+        "y": 32,
+        "width": 15,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          15,
+          20
+        ],
+        "markup": "<g transform=\"scale(0.15 0.2)\"><path d=\"M50 0 L100 50 L50 100 L0 50 Z\" fill=\"#C32A34\"/></g>"
+      }
+    ]
+  }
+}

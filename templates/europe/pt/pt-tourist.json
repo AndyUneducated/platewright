@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pt-tourist",
+  "names": {
+    "en": "Portugal · Temporary, tourist",
+    "zh": "葡萄牙 · 游客临时牌照"
+  },
+  "country": "PT",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "current in 2020",
+  "serial": {
+    "pattern": "\\T\\B-NN-NN",
+    "sample": "TB-91-07",
+    "hint": {
+      "en": "TB + 4 digits",
+      "zh": "TB + 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_PORT.html"
+  ],
+  "notes": "White on red for tourists' vehicles; TB stands for Porto. The dates of the series are not given. No page read gives the size: 520 x 130 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 130,
+        "fill": "#C8352D"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 516,
+        "height": 126,
+        "radius": 8,
+        "stroke": "#9E221C",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 21.47,
+        "y": 26.1,
+        "width": 480.71,
+        "size": 79.8,
+        "scaleX": 0.98,
+        "text": "TB-91-07",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.88,
+        "fit": "squeeze",
+        "fill": "#E3ECEF",
+        "stroke": "#E3ECEF",
+        "strokeWidth": 4.2
+      }
+    ]
+  }
+}

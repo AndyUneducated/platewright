@@ -1,0 +1,149 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-army-rear-square",
+  "names": {
+    "en": "Netherlands · Army, square rear plate",
+    "zh": "荷兰 · 陆军（方形后牌）"
+  },
+  "country": "NL",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2000-present",
+  "serial": {
+    "pattern": "NN \\KL-NN",
+    "sample": "57 KZ-92",
+    "hint": {
+      "en": "2 digits above K + letter and 2 digits",
+      "zh": "上行 2 位数字，下行 K + 1 位字母与 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NN",
+        "sample": "57",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\KL-NN",
+        "sample": "KZ-92",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://olavsplates.com/netherlands_slow.html"
+  ],
+  "notes": "KZ stands for the Army, whose letters moved to the middle in 1985; the Euro band appears on staff cars since 2000. 340 x 210 mm is the size of the country's ordinary square plates; character heights and positions are measured from the photographs. Overpass stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 210,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 210,
+        "fill": "#F5B800"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 99,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 11.2,
+        "y": 8.8,
+        "width": 32.5,
+        "height": 32.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 65.4,
+        "width": 43,
+        "size": 20,
+        "text": "NL",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 204,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 121.79,
+        "y": 19,
+        "width": 110.51,
+        "size": 73,
+        "scaleX": 0.83,
+        "text": "57",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 40.63,
+        "y": 117.5,
+        "width": 265.44,
+        "size": 73,
+        "scaleX": 0.78,
+        "text": "KZ-92",
+        "font": "overpass",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414"
+      }
+    ]
+  }
+}

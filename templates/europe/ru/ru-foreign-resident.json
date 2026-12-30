@@ -1,0 +1,204 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-foreign-resident",
+  "names": {
+    "en": "Russia · Foreign national (1994)",
+    "zh": "俄罗斯 · 外国公民（1994）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1994-2002",
+  "serial": {
+    "pattern": "LL NNN L NN",
+    "sample": "XA 239 A 27",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "2 letters + 3 digits + letter, then the region code",
+      "zh": "2 位字母 + 3 位数字 + 1 位字母，另加地区代码"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "XA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "239",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter-3",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "27",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_RUSS.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Black on yellow for the vehicles of foreign citizens, until 1 March 2002. The 1993 standard was not opened: 520 x 112 mm and the character heights are those of the other plates of this standard, and the layout, the same as on the transit plate, agrees with a photograph of XA 239 A 27. Gidole with a stroke stands in for the typeface. The shades are estimates; the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFD100"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 392,
+        "y": 5,
+        "width": 3,
+        "height": 102,
+        "fill": "#111111"
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 409.88,
+        "y": 79.24,
+        "width": 71.75,
+        "size": 19.52,
+        "scaleX": 1.35,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.48
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19.33,
+        "y": 37.63,
+        "width": 130.34,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "XA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 9.42,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140.5,
+        "y": 20,
+        "width": 181,
+        "size": 73.01,
+        "scaleX": 1,
+        "text": "239",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.99
+      },
+      {
+        "id": "letter-3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 317.02,
+        "y": 37.63,
+        "width": 65.46,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 400.01,
+        "y": 15.41,
+        "width": 96.97,
+        "size": 55.18,
+        "scaleX": 1.02,
+        "text": "27",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.97,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.82
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-emergencies",
+  "names": {
+    "en": "Ukraine · Emergency Service, fire brigades",
+    "zh": "乌克兰 · 紧急情况部门（消防）"
+  },
+  "country": "UA",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1992-2021",
+  "serial": {
+    "pattern": "NNNN \\ЧN",
+    "sample": "3791 Ч2",
+    "hint": {
+      "en": "4 digits + Ч and a digit",
+      "zh": "4 位数字 + Ч 与 1 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3791",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "\\ЧN",
+        "sample": "Ч2",
+        "label": {
+          "en": "Service",
+          "zh": "军种字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_UKRA.html",
+    "https://francoplaque.fr/eur/ua/7729-FIREFIGHTER"
+  ],
+  "notes": "Ч was the letter of the Ministry of Emergencies, seen mostly on fire engines; the page dates the plate 1992. The end is the year in which the page dates the white plates with a badge. 520 x 112 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#15161A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 65.94,
+        "y": 21.8,
+        "width": 213.81,
+        "size": 68.4,
+        "scaleX": 1.03,
+        "text": "3791",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 352.5,
+        "y": 21.8,
+        "width": 111.26,
+        "size": 68.4,
+        "scaleX": 0.94,
+        "text": "Ч2",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

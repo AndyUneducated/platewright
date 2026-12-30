@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-police",
+  "names": {
+    "en": "Belarus · Ministry of Internal Affairs",
+    "zh": "白俄罗斯 · 内务部"
+  },
+  "country": "BY",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1992-present",
+  "serial": {
+    "pattern": "NNNN LL",
+    "sample": "0610 МН",
+    "letters": "АВЕКМНОРСТГ",
+    "hint": {
+      "en": "4 digits + 2 letters",
+      "zh": "4 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0610",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "МН",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_BELA.html",
+    "https://francoplaque.fr/eur/by/6489-POLICE"
+  ],
+  "notes": "White on red for the militia, dated 1992; photographed on recent cars too. 520 x 113 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#B3202B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#F4F2EE",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 36.3,
+        "y": 21.83,
+        "width": 215.41,
+        "size": 69.35,
+        "scaleX": 1.01,
+        "text": "0610",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#F4F2EE",
+        "stroke": "#F4F2EE",
+        "strokeWidth": 3.65
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 322.96,
+        "y": 21.83,
+        "width": 162.08,
+        "size": 69.35,
+        "scaleX": 1.14,
+        "text": "МН",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#F4F2EE",
+        "stroke": "#F4F2EE",
+        "strokeWidth": 3.65
+      }
+    ]
+  }
+}

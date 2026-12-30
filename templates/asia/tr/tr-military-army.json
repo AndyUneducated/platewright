@@ -1,0 +1,65 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-military-army",
+  "names": {
+    "en": "Türkiye · Armed forces, Army",
+    "zh": "土耳其 · 军用 · 陆军"
+  },
+  "country": "TR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\4NNNNN",
+    "sample": "430062",
+    "hint": {
+      "en": "6 digits, the first for the command",
+      "zh": "6 位数字，首位代表军种"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/turkije.htm",
+    "http://www.worldlicenseplates.com/world/AS_TURK.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://www.arabam.com/blog/genel/resmi-plakalar-hangileri-renkler-ne-anlama-geliyor/"
+  ],
+  "notes": "Black on white. The first digit is the command: 0 General Staff, 1 to 4 the armies, 5 Navy, 6 Air Force; here 4, the fourth of the armies. This number is photographed on a car, in plain narrow figures on a small white plate; the stencil form is drawn as on the other photographs. Wikipedia gives 7 x 20 cm, painted on the bumper with a stencil; character heights and positions are measured from the photographs. Alfa Slab One, narrowed, stands in for the stencil figures, whose gaps are not drawn; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 70,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 70,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 10.4,
+        "y": 17,
+        "width": 180.4,
+        "size": 38,
+        "scaleX": 0.8,
+        "text": "430062",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "letterSpacing": 2.66,
+        "fit": "squeeze",
+        "fill": "#141414"
+      }
+    ]
+  }
+}

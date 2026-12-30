@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-red-cross",
+  "names": {
+    "en": "Italy · Red Cross",
+    "zh": "意大利 · 红十字会"
+  },
+  "country": "IT",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1911-present",
+  "serial": {
+    "pattern": "\\C\\R\\I LNNNN",
+    "sample": "CRI A1268",
+    "hint": {
+      "en": "CRI + letter + 4 digits",
+      "zh": "CRI + 1 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\R\\I",
+        "sample": "CRI",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LNNNN",
+        "sample": "A1268",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm",
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "CRI stands for Croce Rossa Italiana, whose vehicles have a register of their own; a red cross in a ring follows. License Plate Mania dates the register from 1911. No page read gives the size: 340 x 107 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 107,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 107,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 105.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.94,
+        "y": 25.53,
+        "width": 92.58,
+        "size": 57.95,
+        "scaleX": 0.71,
+        "text": "CRI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.27,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 3.05
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 143.02,
+        "y": 25.53,
+        "width": 186.79,
+        "size": 57.95,
+        "scaleX": 0.76,
+        "text": "A1268",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.27,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.05
+      },
+      {
+        "id": "cross",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 102,
+        "y": 36,
+        "width": 37,
+        "height": 37,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"#C93A2E\" stroke-width=\"10\"/><path d=\"M41 22 H59 V41 H78 V59 H59 V78 H41 V59 H22 V41 H41 Z\" fill=\"#C93A2E\"/>"
+      }
+    ]
+  }
+}

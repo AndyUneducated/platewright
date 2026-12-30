@@ -1,0 +1,129 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-civil-defence",
+  "names": {
+    "en": "Denmark · Civil Defence",
+    "zh": "丹麦 · 民防"
+  },
+  "country": "DK",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "until 1990s",
+  "serial": {
+    "pattern": "\\C\\F NN.NNN",
+    "sample": "CF 42.156",
+    "hint": {
+      "en": "CF + 5 digits",
+      "zh": "CF + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\F",
+        "sample": "CF",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN.NNN",
+        "sample": "42.156",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_DENM.html"
+  ],
+  "notes": "CF stands for Civilforsvaret, the Civil Defence, golden on blue under a crown. The page gives no dates; the body was renamed Emergency Management Agency in 1993, which is general knowledge. No page read gives the size: 440 x 121 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Barlow Semi Condensed stands in for the enamelled lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 121,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 121,
+        "fill": "#1C7BD0"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 430,
+        "height": 111,
+        "radius": 4,
+        "stroke": "#1566AF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 30.31,
+        "y": 56,
+        "width": 65.51,
+        "size": 48,
+        "scaleX": 0.8,
+        "text": "CF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 3.36,
+        "fit": "squeeze",
+        "fill": "#DDA53A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 108.67,
+        "y": 24,
+        "width": 313.21,
+        "size": 82,
+        "scaleX": 0.93,
+        "text": "42.156",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.74,
+        "fit": "squeeze",
+        "fill": "#DDA53A"
+      },
+      {
+        "id": "crown",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 46,
+        "y": 18,
+        "width": 44,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          44,
+          34
+        ],
+        "markup": "<g transform=\"scale(0.44 0.34)\"><path d=\"M12 78 L4 34 Q14 22 26 34 L34 60 Q34 28 50 26 Q66 28 66 60 L74 34 Q86 22 96 34 L88 78 Z M10 82 H90 V94 H10 Z\" fill=\"#C9A646\"/><circle cx=\"50\" cy=\"14\" r=\"8\" fill=\"#C9A646\"/></g>"
+      }
+    ]
+  }
+}

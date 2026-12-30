@@ -1,0 +1,145 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1980-foreign-resident",
+  "names": {
+    "en": "Soviet Union · Foreign resident (1980)",
+    "zh": "苏联 · 外国居民（1980）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1980-1994",
+  "serial": {
+    "pattern": "\\H NNN NNN",
+    "sample": "H 681 389",
+    "hint": {
+      "en": "Letter + 3-digit code + 3 digits",
+      "zh": "1 位字母 + 3 位代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "\\H",
+        "sample": "H",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NNN",
+        "sample": "681",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "389",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР"
+  ],
+  "notes": "Black on yellow for foreigners without diplomatic status. The page explains H as foreign specialists, foreign nationals and hire cars for foreigners; K and M were press and trade missions. For H and P the first three digits stand for the region, from 501. No measurement was found: 520 x 112 mm is the size of the present plate and agrees with the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#E9B70F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 25.26,
+        "y": 21.8,
+        "width": 77.48,
+        "size": 68.4,
+        "scaleX": 1.22,
+        "text": "H",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 119.68,
+        "y": 21.8,
+        "width": 174.51,
+        "size": 68.4,
+        "scaleX": 1.13,
+        "text": "681",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 311.22,
+        "y": 21.8,
+        "width": 171.13,
+        "size": 68.4,
+        "scaleX": 0.99,
+        "text": "389",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

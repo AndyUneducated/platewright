@@ -1,0 +1,152 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-coast-guard",
+  "names": {
+    "en": "Italy · Coast Guard",
+    "zh": "意大利 · 海岸警卫队"
+  },
+  "country": "IT",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "\\C\\P NNNN",
+    "sample": "CP 2378",
+    "hint": {
+      "en": "CP + 4 digits",
+      "zh": "CP + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\P",
+        "sample": "CP",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2378",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "CP in red stands for Capitaneria di Porto, the harbour authority, whose sea service is the Coast Guard. The start of the series is not given. No page read gives the size: 340 x 107 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 107,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 107,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 105.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 4.48,
+        "y": 18.75,
+        "width": 84.07,
+        "size": 66.5,
+        "scaleX": 0.69,
+        "text": "CP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 166.87,
+        "y": 18.75,
+        "width": 166.74,
+        "size": 66.5,
+        "scaleX": 0.73,
+        "text": "2378",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "legend",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 59.79,
+        "y": 93.25,
+        "width": 191.52,
+        "size": 8.5,
+        "scaleX": 1.67,
+        "text": "GUARDIA   COSTIERA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.63,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 0.5
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 92,
+        "y": 26,
+        "width": 17,
+        "height": 17,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<polygon points=\"50,2 61.8,38.5 100,38.5 69,61 81,97 50,75 19,97 31,61 0,38.5 38,38.5\" fill=\"#2FA97F\"/>"
+      }
+    ]
+  }
+}

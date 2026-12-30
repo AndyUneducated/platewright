@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1980-rear",
+  "names": {
+    "en": "Soviet Union · 1980 series, lorry rear and motorcycle",
+    "zh": "苏联 · 1980 年式（货车后牌及摩托车）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1980-1994",
+  "serial": {
+    "pattern": "NNNN LLL",
+    "sample": "5001 МОА",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits above 3 letters",
+      "zh": "上行 4 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "МОА",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union",
+    "https://commons.wikimedia.org/wiki/File:USSR_ESTONIAN_SSR_motorcycle_1980_series_-_Flickr_-_woody1778a.jpg"
+  ],
+  "notes": "Rear plate of lorries, buses and motorcycles. The photograph shows 5001 ЕАА of Estonia; the sample has the letters МО of Moscow region. No measurement was found: 280 x 221 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 221,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 221,
+        "fill": "#F6F6F4"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 270,
+        "height": 211,
+        "radius": 8,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 21.72,
+        "y": 24.88,
+        "width": 236.58,
+        "size": 71.25,
+        "scaleX": 1.07,
+        "text": "5001",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 31.1,
+        "y": 127.9,
+        "width": 213.73,
+        "size": 72.2,
+        "scaleX": 0.99,
+        "text": "МОА",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-military-border-service",
+  "names": {
+    "en": "Russia · Military, Border Service of the FSB",
+    "zh": "俄罗斯 · 军用 · 联邦安全局边防局"
+  },
+  "country": "RU",
+  "category": "military",
+  "fidelity": "faithful",
+  "era": "1993-present",
+  "serial": {
+    "pattern": "NNNN LL \\1\\2",
+    "sample": "7053 CE 12",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "4 digits + 2 letters, then code 12",
+      "zh": "4 位数字 + 2 位字母，另加代码 12"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7053",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "CE",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "\\1\\2",
+        "sample": "12",
+        "label": {
+          "en": "Service code",
+          "zh": "军种代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 5 of the 2018 edition: 520 x 112 mm, digits of 76 mm, letters and code of 58 mm, RUS of 20 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.11). Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out. The same plate as the general military template, with service code 12, which the table of codes on the Russian Wikipedia page gives as Border Service of the FSB; the standard itself only says that the codes are set by the Ministry of Defence.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#151515"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 27.5,
+        "y": 20,
+        "width": 237,
+        "size": 73.01,
+        "scaleX": 1,
+        "text": "7053",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.34,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.99
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 259.33,
+        "y": 37.63,
+        "width": 127.34,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "CE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.42,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 392,
+        "y": 5,
+        "width": 3,
+        "height": 102,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 400.01,
+        "y": 15.41,
+        "width": 96.97,
+        "size": 55.18,
+        "scaleX": 1.02,
+        "text": "12",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.97,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.82
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 409.88,
+        "y": 79.24,
+        "width": 71.75,
+        "size": 19.52,
+        "scaleX": 1.35,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.48
+      }
+    ]
+  }
+}

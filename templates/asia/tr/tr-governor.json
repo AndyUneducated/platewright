@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-governor",
+  "names": {
+    "en": "Türkiye · Provincial governor",
+    "zh": "土耳其 · 省长"
+  },
+  "country": "TR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1962-present",
+  "serial": {
+    "pattern": "NN NNNN",
+    "sample": "35 0001",
+    "hint": {
+      "en": "Province code + 4 digits",
+      "zh": "省份代码 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "NN",
+        "sample": "35",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_TURK.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://www.arabam.com/blog/genel/resmi-plakalar-hangileri-renkler-ne-anlama-geliyor/"
+  ],
+  "notes": "Gold on red for governors, with the code of the province; other high officials have four digits without a province. Captioned 1962 Series, Provincial Governor; the other two pages describe gold on red as in use. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#C62A20"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 6,
+        "stroke": "#EBB93A",
+        "strokeWidth": 4
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53.89,
+        "y": 18.9,
+        "width": 89.13,
+        "size": 72.2,
+        "scaleX": 0.71,
+        "text": "35",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#EBB93A",
+        "stroke": "#EBB93A",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 229.4,
+        "y": 18.9,
+        "width": 245.92,
+        "size": 72.2,
+        "scaleX": 1.1,
+        "text": "0001",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#EBB93A",
+        "stroke": "#EBB93A",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-military-trailer",
+  "names": {
+    "en": "Belgium · Armed forces, trailer",
+    "zh": "比利时 · 军用挂车"
+  },
+  "country": "BE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1947-present",
+  "serial": {
+    "pattern": "\\RNNNNN",
+    "sample": "R18700",
+    "hint": {
+      "en": "R + 5 digits",
+      "zh": "R + 5 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/belgie.htm"
+  ],
+  "notes": "R marks trailers; the flag stands at the left. No page read gives the size: 340 x 107 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 107,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 107,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 101,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53.89,
+        "y": 17.77,
+        "width": 276.47,
+        "size": 67.45,
+        "scaleX": 0.83,
+        "text": "R18700",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.97,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.55
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 20,
+        "y": 17,
+        "width": 30,
+        "height": 68,
+        "viewBox": [
+          0,
+          0,
+          30,
+          68
+        ],
+        "markup": "<g transform=\"scale(0.3 0.68)\"><rect width=\"34\" height=\"100\" fill=\"#17181A\"/><rect x=\"33.3\" width=\"33.4\" height=\"100\" fill=\"#F5C81E\"/><rect x=\"66.6\" width=\"33.4\" height=\"100\" fill=\"#D6322F\"/></g>"
+      }
+    ]
+  }
+}

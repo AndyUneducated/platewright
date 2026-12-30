@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-president",
+  "names": {
+    "en": "Belarus · President",
+    "zh": "白俄罗斯 · 总统"
+  },
+  "country": "BY",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "NNN \\B\\Y",
+    "sample": "001 BY",
+    "hint": {
+      "en": "3 digits, presidential standard, BY",
+      "zh": "3 位数字、总统旗、BY"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "001",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "country",
+        "pattern": "\\B\\Y",
+        "sample": "BY",
+        "label": {
+          "en": "Country",
+          "zh": "国家代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/by/6492-PRESIDENT"
+  ],
+  "notes": "The presidential standard stands between number and BY, simplified to flag colours, ornament and a wreath. The page gives no dates. 520 x 113 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 107,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 41.52,
+        "y": 21.83,
+        "width": 132.37,
+        "size": 69.35,
+        "scaleX": 0.83,
+        "text": "001",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.65
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 338.87,
+        "y": 21.83,
+        "width": 156.93,
+        "size": 69.35,
+        "scaleX": 1.36,
+        "text": "BY",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.65
+      },
+      {
+        "id": "standard",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 194,
+        "y": 6,
+        "width": 126,
+        "height": 101,
+        "viewBox": [
+          0,
+          0,
+          126,
+          101
+        ],
+        "markup": "<rect width=\"126\" height=\"101\" fill=\"#C8313E\"/><rect y=\"66\" width=\"126\" height=\"35\" fill=\"#2E8B4B\"/><rect width=\"24\" height=\"101\" fill=\"#F6F3EE\"/><path d=\"M12 1 L22 10.5 L12 20 L2 10.5 Z M12 6 L7 10.5 L12 15 L17 10.5 Z\" fill=\"#C8313E\" fill-rule=\"evenodd\"/><path d=\"M12 21 L22 30.5 L12 40 L2 30.5 Z M12 26 L7 30.5 L12 35 L17 30.5 Z\" fill=\"#C8313E\" fill-rule=\"evenodd\"/><path d=\"M12 41 L22 50.5 L12 60 L2 50.5 Z M12 46 L7 50.5 L12 55 L17 50.5 Z\" fill=\"#C8313E\" fill-rule=\"evenodd\"/><path d=\"M12 61 L22 70.5 L12 80 L2 70.5 Z M12 66 L7 70.5 L12 75 L17 70.5 Z\" fill=\"#C8313E\" fill-rule=\"evenodd\"/><path d=\"M12 81 L22 90.5 L12 100 L2 90.5 Z M12 86 L7 90.5 L12 95 L17 90.5 Z\" fill=\"#C8313E\" fill-rule=\"evenodd\"/><circle cx=\"76\" cy=\"46\" r=\"27\" fill=\"none\" stroke=\"#E4BF45\" stroke-width=\"7\" stroke-dasharray=\"7 2\"/><path d=\"M60 62 Q76 46 92 62 Z\" fill=\"#3D8FCB\"/><circle cx=\"76\" cy=\"46\" r=\"9\" fill=\"#E4BF45\"/><path d=\"M76 14 L78 20 L84 20 L79 24 L81 30 L76 26 L71 30 L73 24 L68 20 L74 20 Z\" fill=\"#E4BF45\"/>"
+      }
+    ]
+  }
+}

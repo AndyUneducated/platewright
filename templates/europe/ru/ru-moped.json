@@ -1,0 +1,231 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-moped",
+  "names": {
+    "en": "Russia · Moped (in the standard, not issued)",
+    "zh": "俄罗斯 · 轻便摩托车（标准已定，未发行）"
+  },
+  "country": "RU",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "LL NN LL NN",
+    "sample": "MM 55 AA 23",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "2 letters + 2 digits, then 2 letters and the region code",
+      "zh": "2 位字母 + 2 位数字，下行 2 位字母与地区代码"
+    },
+    "segments": [
+      {
+        "layer": "letters-1",
+        "pattern": "LL",
+        "sample": "MM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "55",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "23",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 4B (4Б) of the 2018 edition: 190 x 145 mm, characters of 45 mm, RUS of 15 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.10). The standard says that this type may be used only once rules on registering mopeds have been adopted; no page read says that they have. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 145,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 145,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 182,
+        "height": 137,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.98,
+        "y": 16.1,
+        "width": 88.04,
+        "size": 42.8,
+        "scaleX": 0.94,
+        "text": "MM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.09,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 103.2,
+        "y": 16.15,
+        "width": 69.75,
+        "size": 42.7,
+        "text": "55",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.89,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 93.29,
+        "y": 67.88,
+        "width": 44.49,
+        "size": 14.25,
+        "scaleX": 1.15,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.49,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.75
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 141,
+        "y": 67.5,
+        "width": 26,
+        "height": 14.86,
+        "viewBox": [
+          0,
+          0,
+          33,
+          18.857
+        ],
+        "markup": "<g transform=\"scale(1 0.89795)\"><g transform=\"scale(1.1 1.05)\"><rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#1C57A7\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D52B1E\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"19.4\" fill=\"none\" stroke=\"#555555\" stroke-width=\"0.6\"/></g></g>"
+      },
+      {
+        "id": "divider-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 169,
+        "y": 73.5,
+        "width": 16,
+        "height": 3,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 97,
+        "y": 88,
+        "width": 3,
+        "height": 53,
+        "fill": "#111111"
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 11.6,
+        "y": 90.1,
+        "width": 75.8,
+        "size": 42.8,
+        "scaleX": 1.02,
+        "text": "AA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -4.15,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 105.74,
+        "y": 90.15,
+        "width": 71.06,
+        "size": 42.7,
+        "text": "23",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.8,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-transit-tractor",
+  "names": {
+    "en": "Russia · Paper transit, tractor",
+    "zh": "俄罗斯 · 纸质临牌 · 拖拉机"
+  },
+  "country": "RU",
+  "category": "temporary",
+  "fidelity": "faithful",
+  "era": "1998-2013",
+  "serial": {
+    "pattern": "LL NN NNNN",
+    "sample": "MM 57 8972",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "2 letters and the region code above, 4 digits below",
+      "zh": "上行 2 位字母与地区代码，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "MM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "57",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8972",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Printed on paper; the standard gives the lettering as typeface ZhR5 of GOST 3489.2, for which Gidole with a stroke stands in. Type 18 of GOST R 50577-2018: 260 x 220 mm, characters of 58 mm, RUS and ТРАНЗИТ of 20 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.21). For tractors, road-building and other self-propelled machines and their trailers. The Russian Wikipedia page says that none has in fact been issued since October 2013; the back carries printed fields that are not drawn. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 260,
+      "height": 220,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 260,
+        "height": 220,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 252,
+        "height": 212,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.18,
+        "y": 15.13,
+        "width": 121.65,
+        "size": 55.75,
+        "scaleX": 0.98,
+        "text": "MM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 143.5,
+        "y": 5,
+        "width": 3,
+        "height": 103,
+        "fill": "#111111"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 152,
+        "y": 15.4,
+        "width": 94.52,
+        "size": 55.2,
+        "text": "57",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.08,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 168.72,
+        "y": 79.5,
+        "width": 63.32,
+        "size": 19,
+        "scaleX": 1.15,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.32,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "rule",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 106,
+        "width": 250,
+        "height": 3,
+        "fill": "#111111"
+      },
+      {
+        "id": "transit",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 65.61,
+        "y": 116.2,
+        "width": 130.78,
+        "size": 19.6,
+        "scaleX": 1.05,
+        "text": "ТРАНЗИТ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.76,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "rule-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 142,
+        "width": 250,
+        "height": 3,
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 21.3,
+        "y": 152.4,
+        "width": 216.99,
+        "size": 55.2,
+        "text": "8972",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 15.08,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-national-police",
+  "names": {
+    "en": "Spain · National Police",
+    "zh": "西班牙 · 国家警察"
+  },
+  "country": "ES",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "\\C\\N\\P NNNN LL",
+    "sample": "CNP 3505 AF",
+    "hint": {
+      "en": "CNP + 4 digits + 2 letters",
+      "zh": "CNP + 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/spanje.htm",
+    "http://www.worldlicenseplates.com/world/EU_SPAI.html"
+  ],
+  "notes": "CNP stands for Cuerpo Nacional de Policía; in the last pair A marks a purchased vehicle and the second letter the year. License Plate Mania says since 2008, the other page speaks of the 2000 series. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 40,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 38,
+        "size": 20,
+        "text": "E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 510.6,
+        "height": 100.6,
+        "radius": 5.3,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 43.18,
+        "y": 19.85,
+        "width": 470.27,
+        "size": 70.3,
+        "scaleX": 0.76,
+        "text": "CNP 3505 AF",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "wordSpacing": -8,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

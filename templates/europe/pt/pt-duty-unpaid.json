@@ -1,0 +1,182 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pt-duty-unpaid",
+  "names": {
+    "en": "Portugal · Temporary, duty unpaid",
+    "zh": "葡萄牙 · 未完税临时牌照"
+  },
+  "country": "PT",
+  "category": "temporary",
+  "fidelity": "likeness",
+  "era": "current in 2020",
+  "serial": {
+    "pattern": "NNNNN-L",
+    "sample": "00575-L",
+    "hint": {
+      "en": "5 digits - letter, expiry at the right",
+      "zh": "5 位数字 - 1 位字母，右侧为有效期"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_PORT.html"
+  ],
+  "notes": "Black on orange, for vehicles on which duty has not been paid; the field at the right gives the expiry. The dates of the series are not given. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#EFA32B"
+      },
+      {
+        "id": "expiry-field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 456,
+        "y": 5,
+        "width": 59,
+        "height": 100,
+        "fill": "#F2F0EA"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.8,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 71,
+        "width": 43,
+        "size": 20,
+        "text": "P",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.6,
+        "y": 2.6,
+        "width": 514.8,
+        "height": 104.8,
+        "radius": 7.4,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 53.01,
+        "y": 19.85,
+        "width": 397.22,
+        "size": 70.3,
+        "scaleX": 0.99,
+        "text": "00575-L",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "expiry",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 459.96,
+        "y": 12.5,
+        "width": 49.99,
+        "size": 19,
+        "scaleX": 1.02,
+        "text": "EXP",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.4,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 1
+      },
+      {
+        "id": "expiry-1",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 463.12,
+        "y": 40.63,
+        "width": 44.66,
+        "size": 23.75,
+        "scaleX": 1.1,
+        "text": "06",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.75,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 1.25
+      },
+      {
+        "id": "expiry-2",
+        "role": "band-right",
+        "type": "text",
+        "visible": true,
+        "x": 463.1,
+        "y": 73.63,
+        "width": 45,
+        "size": 23.75,
+        "scaleX": 1.14,
+        "text": "02",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.75,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 1.25
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rs-yugoslavia-army-1952",
+  "names": {
+    "en": "Yugoslavia · People's Army, JNA (1952–1992)",
+    "zh": "南斯拉夫 · 人民军 JNA（1952–1992）"
+  },
+  "country": "RS",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1952-1992",
+  "serial": {
+    "pattern": "\\J\\N\\A L-NNNN",
+    "sample": "JNA A-7465",
+    "hint": {
+      "en": "JNA, then letter - 4 digits",
+      "zh": "JNA，后接字母 - 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\J\\N\\A",
+        "sample": "JNA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L-NNNN",
+        "sample": "A-7465",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/yu/7772-MILIT_1952"
+  ],
+  "notes": "JNA stands for Jugoslovenska narodna armija, under a red star. The page dates the form 1952 in its title; the end is that of the state. It is filed under Serbia with the other plates of Yugoslavia in this library. No page read gives the size: 420 x 150 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 150,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 150,
+        "fill": "#F2F1EE"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 131,
+        "y": 5,
+        "width": 3,
+        "height": 140,
+        "fill": "#141414"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 140,
+        "radius": 4,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35.31,
+        "y": 87.8,
+        "width": 81.53,
+        "size": 30.4,
+        "scaleX": 0.99,
+        "text": "JNA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.24,
+        "fit": "squeeze",
+        "fill": "#C4283A",
+        "stroke": "#C4283A",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 142.04,
+        "y": 40.03,
+        "width": 255.27,
+        "size": 76.95,
+        "scaleX": 0.64,
+        "text": "A-7465",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.67,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4.05
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 57,
+        "y": 32,
+        "width": 42,
+        "height": 42,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<polygon points=\"50,2 61.8,38.5 100,38.5 69,61 81,97 50,75 19,97 31,61 0,38.5 38,38.5\" fill=\"#C4283A\"/>"
+      }
+    ]
+  }
+}

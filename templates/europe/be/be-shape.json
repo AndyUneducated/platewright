@@ -1,0 +1,77 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-shape",
+  "names": {
+    "en": "Belgium · SHAPE, official vehicle",
+    "zh": "比利时 · 欧洲盟军最高司令部公务车"
+  },
+  "country": "BE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1985-present",
+  "serial": {
+    "pattern": "\\C\\H\\B-NNNN",
+    "sample": "CHB-8496",
+    "hint": {
+      "en": "CHB + 4 digits",
+      "zh": "CHB + 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/belgie.htm"
+  ],
+  "notes": "Official vehicles of SHAPE, the NATO headquarters at Casteau near Mons, since 1985; CHB is read as Casteau, Hainaut, Belgium. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#18191B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 102,
+        "radius": 6,
+        "stroke": "#C4C8CB",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 51.42,
+        "y": 24.68,
+        "width": 421.21,
+        "size": 63.65,
+        "scaleX": 0.98,
+        "text": "CHB-8496",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.69,
+        "fit": "squeeze",
+        "fill": "#D3D6D8",
+        "stroke": "#D3D6D8",
+        "strokeWidth": 3.35
+      }
+    ]
+  }
+}

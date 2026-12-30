@@ -1,0 +1,121 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lt-military",
+  "names": {
+    "en": "Lithuania · Armed Forces",
+    "zh": "立陶宛 · 军用"
+  },
+  "country": "LT",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\L\\KNNNL",
+    "sample": "LK038A",
+    "hint": {
+      "en": "LK + 3 digits + letter",
+      "zh": "LK + 3 位数字 + 1 位字母"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/lt/7190-MILIT",
+    "http://www.worldlicenseplates.com/world/EU_LITH.html"
+  ],
+  "notes": "White on black with the flag; LK is read as Lietuvos kariuomenė, the Lithuanian Armed Forces. The page gives no dates; the inspection stickers are drawn blank. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#17191B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#F2F3F1",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 103.98,
+        "y": 19.85,
+        "width": 388.4,
+        "size": 70.3,
+        "scaleX": 1.1,
+        "text": "LK038A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#F2F3F1",
+        "stroke": "#F2F3F1",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 14,
+        "width": 40,
+        "height": 27,
+        "viewBox": [
+          0,
+          0,
+          40,
+          27
+        ],
+        "markup": "<g transform=\"scale(1.3333 1.35)\"><rect width=\"30\" height=\"6.7\" fill=\"#F2B632\"/><rect y=\"6.7\" width=\"30\" height=\"6.7\" fill=\"#1E7A4C\"/><rect y=\"13.4\" width=\"30\" height=\"6.6\" fill=\"#C1312F\"/></g>"
+      },
+      {
+        "id": "sticker-1",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 68,
+        "y": 20,
+        "width": 30,
+        "height": 30,
+        "fill": "#E4E8EB",
+        "stroke": "#A9B0B6",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "sticker-2",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 68,
+        "y": 58,
+        "width": 30,
+        "height": 30,
+        "fill": "#E4E8EB",
+        "stroke": "#A9B0B6",
+        "strokeWidth": 0.6
+      }
+    ]
+  }
+}

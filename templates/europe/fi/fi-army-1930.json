@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fi-army-1930",
+  "names": {
+    "en": "Finland · Army (1930s)",
+    "zh": "芬兰 · 军用（1930 年代）"
+  },
+  "country": "FI",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1930-1939",
+  "serial": {
+    "pattern": "\\S\\A NNNNN",
+    "sample": "SA 15641",
+    "hint": {
+      "en": "SA + 5 digits",
+      "zh": "SA + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\S\\A",
+        "sample": "SA",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "15641",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_FINL.html"
+  ],
+  "notes": "SA stood for Suomen armeija, the Finnish Army, dark blue on yellow; the page says only Army, 1930 to 1939. No page read gives the size: 340 x 113 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 113,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 113,
+        "fill": "#D6AE1D"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.13,
+        "y": 39.4,
+        "width": 84.29,
+        "size": 53.2,
+        "scaleX": 0.88,
+        "text": "SA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.92,
+        "fit": "squeeze",
+        "fill": "#22314F",
+        "stroke": "#22314F",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 92.56,
+        "y": 28.7,
+        "width": 217.99,
+        "size": 64.6,
+        "scaleX": 0.9,
+        "text": "15641",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.76,
+        "fit": "squeeze",
+        "fill": "#22314F",
+        "stroke": "#22314F",
+        "strokeWidth": 3.4
+      }
+    ]
+  }
+}

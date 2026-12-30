@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gr-navy",
+  "names": {
+    "en": "Greece · Navy",
+    "zh": "希腊 · 海军"
+  },
+  "country": "GR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\Π\\Ν-NN",
+    "sample": "ΠΝ-50",
+    "hint": {
+      "en": "ΠΝ - 2 digits",
+      "zh": "ΠΝ - 2 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_GREE.html",
+    "https://francoplaque.fr/eur/gr/6943-NAVY"
+  ],
+  "notes": "White on blue; ΠΝ stands for Polemiko Naftiko, the Navy. The page says it is for navy personnel in civilian use. No page read gives the size: 425 x 122 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 425,
+      "height": 122,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 122,
+        "fill": "#1F4A86"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 415,
+        "height": 112,
+        "radius": 5,
+        "stroke": "#F2F5F7",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 84.56,
+        "y": 23,
+        "width": 245.16,
+        "size": 76,
+        "scaleX": 0.73,
+        "text": "ΠΝ-50",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#F2F5F7",
+        "stroke": "#F2F5F7",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

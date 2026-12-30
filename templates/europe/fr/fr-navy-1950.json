@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-navy-1950",
+  "names": {
+    "en": "France · Navy (1950s)",
+    "zh": "法国 · 海军（1950 年代）"
+  },
+  "country": "FR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1950s",
+  "serial": {
+    "pattern": "NNNNN NN",
+    "sample": "45700 17",
+    "hint": {
+      "en": "5 digits above 2 digits, anchor",
+      "zh": "上行 5 位数字，下行 2 位数字与船锚"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NNNNN",
+        "sample": "45700",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "17",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_FRAN.html"
+  ],
+  "notes": "Painted plate with a tricolour in the corner and an anchor for the Navy. No page read gives the size: 300 x 200 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 200,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 200,
+        "fill": "#17181B"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 11.36,
+        "y": 14,
+        "width": 275.55,
+        "size": 76,
+        "scaleX": 0.84,
+        "text": "45700",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#F3F2EC",
+        "stroke": "#F3F2EC",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 86.21,
+        "y": 119.95,
+        "width": 105.89,
+        "size": 74.1,
+        "text": "17",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.46,
+        "fit": "squeeze",
+        "fill": "#F3F2EC",
+        "stroke": "#F3F2EC",
+        "strokeWidth": 3.9
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 122,
+        "width": 64,
+        "height": 78,
+        "viewBox": [
+          0,
+          0,
+          64,
+          78
+        ],
+        "markup": "<g transform=\"scale(0.64 0.78)\"><rect width=\"34\" height=\"100\" fill=\"#1F4FA3\"/><rect x=\"33.3\" width=\"33.4\" height=\"100\" fill=\"#FFFFFF\"/><rect x=\"66.6\" width=\"33.4\" height=\"100\" fill=\"#C9302C\"/></g>"
+      },
+      {
+        "id": "anchor",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 210,
+        "y": 106,
+        "width": 72,
+        "height": 87,
+        "viewBox": [
+          0,
+          0,
+          72,
+          87
+        ],
+        "markup": "<g transform=\"scale(0.72 0.87)\"><g fill=\"none\" stroke=\"#F3F2EC\" stroke-width=\"9\" stroke-linecap=\"round\"><circle cx=\"50\" cy=\"14\" r=\"8\" stroke-width=\"7\"/><path d=\"M50 24 V90 M28 34 H72 M10 62 Q16 90 50 91 Q84 90 90 62\"/></g><path d=\"M2 70 L10 50 L24 66 Z M98 70 L90 50 L76 66 Z\" fill=\"#F3F2EC\"/></g>"
+      }
+    ]
+  }
+}

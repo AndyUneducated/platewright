@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hr-police-1991",
+  "names": {
+    "en": "Croatia · Police (1991)",
+    "zh": "克罗地亚 · 警察（1991）"
+  },
+  "country": "HR",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1991-1992",
+  "serial": {
+    "pattern": "NNN L",
+    "sample": "076 B",
+    "hint": {
+      "en": "POLICIJA + 3 digits + town",
+      "zh": "POLICIJA + 3 位数字 + 城市代码"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "076",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letter",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Town",
+          "zh": "城市代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/hr/7029-POLICE",
+    "http://www.worldlicenseplates.com/world/EU_CROA.html"
+  ],
+  "notes": "The first police plate of the independent country with POLICIJA in full; the page of World License Plates shows the same form in black on silver with SB for Slavonski Brod. No page read gives the size: 520 x 116 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 116,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 116,
+        "fill": "#16405A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 108,
+        "radius": 6,
+        "stroke": "#C9D2D2",
+        "strokeWidth": 2
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 12.43,
+        "y": 21.9,
+        "width": 295.57,
+        "size": 72.2,
+        "scaleX": 0.64,
+        "text": "POLICIJA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#EEF1EE",
+        "stroke": "#EEF1EE",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 316.42,
+        "y": 21.9,
+        "width": 130.98,
+        "size": 72.2,
+        "scaleX": 0.73,
+        "text": "076",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#EEF1EE",
+        "stroke": "#EEF1EE",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 448.54,
+        "y": 21.9,
+        "width": 56.13,
+        "size": 72.2,
+        "scaleX": 0.91,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#EEF1EE",
+        "stroke": "#EEF1EE",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

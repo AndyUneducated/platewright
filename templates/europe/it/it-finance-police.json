@@ -1,0 +1,198 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-finance-police",
+  "names": {
+    "en": "Italy · Finance Police",
+    "zh": "意大利 · 财政警察"
+  },
+  "country": "IT",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1946-present",
+  "serial": {
+    "pattern": "\\G \\d\\i \\F NNN￼LL",
+    "sample": "G di F 050￼AD",
+    "hint": {
+      "en": "GdiF + 3 digits + 2 letters",
+      "zh": "GdiF + 3 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\G",
+        "sample": "G",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "code-di",
+        "pattern": "\\d\\i",
+        "sample": "di",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "code-f",
+        "pattern": "\\F",
+        "sample": "F",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN￼LL",
+        "sample": "050￼AD",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm",
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "GdiF in red stands for Guardia di Finanza, the finance and customs police; a green star follows. License Plate Mania dates the series from 1946. No page read gives the size: 340 x 115 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 115,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 115,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 113.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.16,
+        "y": 25.65,
+        "width": 35.69,
+        "size": 62.7,
+        "scaleX": 0.52,
+        "text": "G",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.62,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 3.3
+      },
+      {
+        "id": "code-di",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42.87,
+        "y": 62.7,
+        "width": 16.3,
+        "size": 26.6,
+        "scaleX": 0.35,
+        "text": "di",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.96,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "code-f",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 55.18,
+        "y": 25.65,
+        "width": 36.77,
+        "size": 62.7,
+        "scaleX": 0.7,
+        "text": "F",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.62,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 3.3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116.51,
+        "y": 25.65,
+        "width": 215.8,
+        "size": 62.7,
+        "scaleX": 0.71,
+        "text": "050￼AD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.62,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "inline": {
+          "asset": "dot",
+          "width": 7.9,
+          "height": 7.9,
+          "colors": {
+            "fill": "#141414"
+          }
+        },
+        "stroke": "#141414",
+        "strokeWidth": 3.3
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 97,
+        "y": 49,
+        "width": 17,
+        "height": 17,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<polygon points=\"50,2 61.8,38.5 100,38.5 69,61 81,97 50,75 19,97 31,61 0,38.5 38,38.5\" fill=\"#2FA97F\"/>"
+      }
+    ]
+  }
+}

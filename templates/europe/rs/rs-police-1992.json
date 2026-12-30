@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rs-police-1992",
+  "names": {
+    "en": "Yugoslavia, Serbia · Militia and police (until 2011)",
+    "zh": "南斯拉夫 / 塞尔维亚 · 民警与警察（2011 年前）"
+  },
+  "country": "RS",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "until 2011",
+  "serial": {
+    "pattern": "\\M NN-NN",
+    "sample": "M 94-24",
+    "hint": {
+      "en": "M + 4 digits",
+      "zh": "M + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\M",
+        "sample": "M",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "94-24",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_SERB.html"
+  ],
+  "notes": "White on blue with M for milicija and a small tricolour. The page gives no dates; the end is the introduction of the present plates in 2011. No page read gives the size: 520 x 137 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 137,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 137,
+        "fill": "#1E62B8"
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.58,
+        "y": 33.95,
+        "width": 88.83,
+        "size": 74.1,
+        "scaleX": 1.11,
+        "text": "M",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.46,
+        "fit": "squeeze",
+        "fill": "#F1F3F6",
+        "stroke": "#F1F3F6",
+        "strokeWidth": 3.9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 172.8,
+        "y": 33.95,
+        "width": 336.04,
+        "size": 74.1,
+        "scaleX": 1.16,
+        "text": "94-24",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.46,
+        "fit": "squeeze",
+        "fill": "#F1F3F6",
+        "stroke": "#F1F3F6",
+        "strokeWidth": 3.9
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 127,
+        "y": 56,
+        "width": 30,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          30,
+          24
+        ],
+        "markup": "<g transform=\"scale(1 1.2)\"><rect width=\"30\" height=\"6.7\" fill=\"#24449B\"/><rect y=\"6.7\" width=\"30\" height=\"6.7\" fill=\"#FFFFFF\"/><rect y=\"13.4\" width=\"30\" height=\"6.6\" fill=\"#C92C33\"/></g>"
+      }
+    ]
+  }
+}

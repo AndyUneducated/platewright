@@ -1,0 +1,64 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-military-general-staff",
+  "names": {
+    "en": "Türkiye · Armed forces, General Staff",
+    "zh": "土耳其 · 军用 · 总参谋部"
+  },
+  "country": "TR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\0NNNNN",
+    "sample": "000900",
+    "hint": {
+      "en": "6 digits, the first for the command",
+      "zh": "6 位数字，首位代表军种"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_TURK.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey",
+    "https://www.arabam.com/blog/genel/resmi-plakalar-hangileri-renkler-ne-anlama-geliyor/"
+  ],
+  "notes": "Black on white. The first digit is the command: 0 General Staff, 1 to 4 the armies, 5 Navy, 6 Air Force; here 0 General Staff.  Wikipedia gives 7 x 20 cm, painted on the bumper with a stencil; character heights and positions are measured from the photographs. Alfa Slab One, narrowed, stands in for the stencil figures, whose gaps are not drawn; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 70,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 70,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 9.78,
+        "y": 17,
+        "width": 181.45,
+        "size": 38,
+        "scaleX": 0.76,
+        "text": "000900",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "letterSpacing": 2.66,
+        "fit": "squeeze",
+        "fill": "#141414"
+      }
+    ]
+  }
+}

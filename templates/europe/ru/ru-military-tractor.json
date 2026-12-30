@@ -1,0 +1,158 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-military-tractor",
+  "names": {
+    "en": "Russia · Military tractor and machinery",
+    "zh": "俄罗斯 · 军用拖拉机与机械"
+  },
+  "country": "RU",
+  "category": "military",
+  "fidelity": "faithful",
+  "era": "1993-present",
+  "serial": {
+    "pattern": "NNNN LL NN",
+    "sample": "3773 MM 34",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "4 digits + 2 letters, then the service code",
+      "zh": "4 位数字 + 2 位字母，另加军种代码"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3773",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "MM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "34",
+        "label": {
+          "en": "Service code",
+          "zh": "军种代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 7 of the 2018 edition: 288 x 206 mm, digits of 76 mm, letters and code of 58 mm, no RUS, with a 3 mm frame; the positions are measured from its drawing (figure A.13). Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out. The standard lets the Ministry of Defence use its own codes in place of the region code; the Russian Wikipedia page lists 45 for the Navy, 34 for the Air Force and 15 for the National Guard, among others.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 288,
+      "height": 206,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 288,
+        "height": 206,
+        "fill": "#151515"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 280,
+        "height": 198,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 31.94,
+        "y": 20.5,
+        "width": 225.31,
+        "size": 73,
+        "text": "3773",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.74,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.18,
+        "y": 132.13,
+        "width": 118.65,
+        "size": 55.75,
+        "scaleX": 0.98,
+        "text": "MM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.29,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "region-box",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 157,
+        "y": 114,
+        "width": 127,
+        "height": 88,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 177.93,
+        "y": 132.4,
+        "width": 89.74,
+        "size": 55.2,
+        "text": "34",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0.76,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-administration",
+  "names": {
+    "en": "Switzerland · Federal Administration",
+    "zh": "瑞士 · 联邦行政机构"
+  },
+  "country": "CH",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "until 2003",
+  "serial": {
+    "pattern": "\\A NNNNN",
+    "sample": "A 10078",
+    "hint": {
+      "en": "A above up to 5 digits",
+      "zh": "上行 A，下行至多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "10078",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/ch/6512-OFFICIAL"
+  ],
+  "notes": "The federal shield and A for Administration above the number, black on white. Only a small photograph on a car could be opened. The page gives no dates; 2003 as the end is a recollection and not taken from a page. 300 x 160 mm is the size of the ordinary tall rear plates in this library; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 160,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 298.8,
+        "height": 158.8,
+        "radius": 9.4,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 175.57,
+        "y": 14.45,
+        "width": 60.87,
+        "size": 55.1,
+        "scaleX": 1.14,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.06,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 23.36,
+        "y": 86.55,
+        "width": 249.78,
+        "size": 58.9,
+        "scaleX": 1.09,
+        "text": "10078",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.34,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.1
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 14,
+        "width": 42,
+        "height": 55.65,
+        "asset": "ch-arms-federal"
+      }
+    ]
+  }
+}

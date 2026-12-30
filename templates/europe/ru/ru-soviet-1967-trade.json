@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1967-trade",
+  "names": {
+    "en": "Soviet Union · Foreign trade mission (1967), rear",
+    "zh": "苏联 · 外国商务代表（1967，后牌）"
+  },
+  "country": "RU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1967-1980",
+  "serial": {
+    "pattern": "\\M-NN NNN",
+    "sample": "M-96 241",
+    "hint": {
+      "en": "M + 2-digit country code above 3 digits",
+      "zh": "上行 M + 2 位国家代码，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "\\M-NN",
+        "sample": "M-96",
+        "label": {
+          "en": "Letter and country",
+          "zh": "字母与国家代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "241",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР"
+  ],
+  "notes": "M was for foreign trade missions; the page adds airline officials and dates the plate 1962, Wikipedia dates the format to about 1967. No measurement was found: 280 x 170 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 170,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 170,
+        "fill": "#F6F6F4"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 29.66,
+        "y": 22.18,
+        "width": 224.37,
+        "size": 44.65,
+        "scaleX": 1.5,
+        "text": "M-96",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.35
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38.04,
+        "y": 82.93,
+        "width": 210.05,
+        "size": 73.15,
+        "scaleX": 1.34,
+        "text": "241",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.39,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.85
+      }
+    ]
+  }
+}

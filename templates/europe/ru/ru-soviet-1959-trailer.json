@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1959-trailer",
+  "names": {
+    "en": "Soviet Union · 1959 series, trailer",
+    "zh": "苏联 · 1959 年式（挂车）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1959-1980",
+  "serial": {
+    "pattern": "NN-NN LL",
+    "sample": "22-91 АВ",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits + 2 letters",
+      "zh": "4 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "22-91",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "АВ",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union",
+    "https://commons.wikimedia.org/wiki/File:USSR_Altai_Region_Siberia_RUSSIAN_SFSR_truck_trailer_1960's_-_Flickr_-_woody1778a.jpg"
+  ],
+  "notes": "After a photograph of a lorry trailer plate of the Altai region, with two letters where cars have three. Wikipedia describes trailers of this period as carrying the word ПРИЦЕП (trailer) as well; this one does not. No measurement was found: 460 x 112 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 460,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 112,
+        "fill": "#17181A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 15.89,
+        "y": 15.9,
+        "width": 286.22,
+        "size": 72.2,
+        "scaleX": 1.06,
+        "text": "22-91",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 325.95,
+        "y": 47.25,
+        "width": 113.74,
+        "size": 47.5,
+        "scaleX": 1.36,
+        "text": "АВ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.5,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 2.5
+      }
+    ]
+  }
+}

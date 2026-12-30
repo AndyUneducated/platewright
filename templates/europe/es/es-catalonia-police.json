@@ -1,0 +1,78 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-catalonia-police",
+  "names": {
+    "en": "Spain · Catalan police, Mossos d'Esquadra",
+    "zh": "西班牙 · 加泰罗尼亚警察"
+  },
+  "country": "ES",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "\\C\\M\\E  NNNN",
+    "sample": "CME  5314",
+    "hint": {
+      "en": "CME + 4 digits",
+      "zh": "CME + 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/spanje.htm",
+    "http://www.worldlicenseplates.com/world/EU_SPAI.html"
+  ],
+  "notes": "CME stands for Cos de Mossos d'Esquadra, the police of Catalonia. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#9A9DA1",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 31.69,
+        "y": 19.85,
+        "width": 450.61,
+        "size": 70.3,
+        "scaleX": 0.91,
+        "text": "CME  5314",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

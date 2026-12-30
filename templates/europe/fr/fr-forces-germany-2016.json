@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-forces-germany-2016",
+  "names": {
+    "en": "France · French Forces in Germany (2016)",
+    "zh": "法国 · 驻德法军（2016）"
+  },
+  "country": "FR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2016-present",
+  "serial": {
+    "pattern": "\\R\\F LL NNN",
+    "sample": "RF AM 682",
+    "hint": {
+      "en": "RF + 2 letters + 3 digits",
+      "zh": "RF + 2 位字母 + 3 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/frankrijk.htm"
+  ],
+  "notes": "RF stands for République française. The page's text speaks of silver on blue, but its photograph shows dark figures on a light silver plate, which is what is drawn. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#DCDFDF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 50,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 1,
+        "y": 67,
+        "width": 48,
+        "size": 20,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 65.18,
+        "y": 19.85,
+        "width": 412.3,
+        "size": 70.3,
+        "scaleX": 0.79,
+        "text": "RF AM 682",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#33363A",
+        "stroke": "#33363A",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

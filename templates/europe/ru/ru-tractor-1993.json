@@ -1,0 +1,158 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-tractor-1993",
+  "names": {
+    "en": "Russia · Tractor and road machinery (1993)",
+    "zh": "俄罗斯 · 拖拉机与工程机械（1993）"
+  },
+  "country": "RU",
+  "category": "commercial",
+  "fidelity": "likeness",
+  "era": "1993-2019",
+  "serial": {
+    "pattern": "NNNN LL NN",
+    "sample": "3773 MM 55",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "4 digits + 2 letters, then the region code",
+      "zh": "4 位数字 + 2 位字母，另加地区代码"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3773",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "MM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "55",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_RUSS.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России",
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 3 of the 1993 edition, without RUS and the flag. That edition was not opened: the size and the positions are those of the 2018 edition, whose military plate of the same class (type 7, figure A.13) still has this layout, and a photograph of 8233 OT 50 on World License Plates agrees. The new form was allowed from 2019 and stocks were used up after that. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out.",
+  "design": {
+    "plate": {
+      "width": 288,
+      "height": 206,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 288,
+        "height": 206,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 280,
+        "height": 198,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30.93,
+        "y": 20.5,
+        "width": 226.33,
+        "size": 73,
+        "text": "3773",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.18,
+        "y": 131.13,
+        "width": 120.65,
+        "size": 55.75,
+        "scaleX": 0.98,
+        "text": "MM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "region-box",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 158.5,
+        "y": 114,
+        "width": 125.5,
+        "height": 88,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 174,
+        "y": 132.4,
+        "width": 90.91,
+        "size": 55.2,
+        "text": "55",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.47,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

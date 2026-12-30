@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lv-government",
+  "names": {
+    "en": "Latvia · Government, AA series",
+    "zh": "拉脱维亚 · 政府（AA 系列）"
+  },
+  "country": "LV",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "\\A\\A-NNNN",
+    "sample": "AA-7112",
+    "hint": {
+      "en": "AA + 1 to 4 digits",
+      "zh": "AA + 1 至 4 位数字"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/lv/7211-GOVERNMENT_2004"
+  ],
+  "notes": "The letters AA are kept for government cars; low numbers such as AA-4 are photographed too. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 46,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 9,
+        "y": 16.5,
+        "width": 37,
+        "height": 37,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 4.25,
+        "y": 70,
+        "width": 43.67,
+        "size": 20,
+        "text": "LV",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 1.23,
+        "letterSpacing": 0
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.8,
+        "y": 2.8,
+        "width": 514.4,
+        "height": 104.4,
+        "radius": 7.2,
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 83.05,
+        "y": 19.88,
+        "width": 416.71,
+        "size": 71.25,
+        "scaleX": 1.09,
+        "text": "AA-7112",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.75
+      }
+    ]
+  }
+}

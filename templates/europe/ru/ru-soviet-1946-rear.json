@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1946-rear",
+  "names": {
+    "en": "Soviet Union · 1946 series, rear and motorcycle",
+    "zh": "苏联 · 1946 年式（后牌及摩托车）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1946-1959",
+  "serial": {
+    "pattern": "LL NN-NN",
+    "sample": "ГО 66-51",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "2 region letters above 4 digits",
+      "zh": "上行 2 位地区字母，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ГО",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "66-51",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union"
+  ],
+  "notes": "Two-row plate for the rear of cars; motorcycles had the same plate in a smaller size and lost their front plate in 1946. The photograph shows ЛР 66-51. No measurement was found: 280 x 178 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 178,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 178,
+        "fill": "#EBAA1F"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78.73,
+        "y": 22.33,
+        "width": 111.19,
+        "size": 50.35,
+        "scaleX": 1.32,
+        "text": "ГО",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.71,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 17.83,
+        "y": 91.65,
+        "width": 245.43,
+        "size": 62.7,
+        "scaleX": 1.04,
+        "text": "66-51",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.62,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ee-military",
+  "names": {
+    "en": "Estonia · Defence Forces (1992)",
+    "zh": "爱沙尼亚 · 国防军（1992）"
+  },
+  "country": "EE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1992-?",
+  "serial": {
+    "pattern": "NNN \\E\\KL",
+    "sample": "365 EKJ",
+    "hint": {
+      "en": "3 digits + EK and a letter",
+      "zh": "3 位数字 + EK 与 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "digits",
+        "pattern": "NNN",
+        "sample": "365",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "\\E\\KL",
+        "sample": "EKJ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_ESTO.html"
+  ],
+  "notes": "White on black in the format of the ordinary plates, dated 1992, with EK for Eesti Kaitsevägi, which the page does not explain. Whether it is still issued is not said. 520 x 113 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#17191C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#F0F1EE",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "digits",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 31.02,
+        "y": 21.83,
+        "width": 172.51,
+        "size": 69.35,
+        "scaleX": 0.99,
+        "text": "365",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#F0F1EE",
+        "stroke": "#F0F1EE",
+        "strokeWidth": 3.65
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 277.14,
+        "y": 21.83,
+        "width": 218.44,
+        "size": 69.35,
+        "scaleX": 1.3,
+        "text": "EKJ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#F0F1EE",
+        "stroke": "#F0F1EE",
+        "strokeWidth": 3.65
+      }
+    ]
+  }
+}

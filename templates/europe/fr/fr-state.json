@@ -1,0 +1,101 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-state",
+  "names": {
+    "en": "France · State vehicle (1992–2008), front",
+    "zh": "法国 · 国家公务车（1992–2008，前牌）"
+  },
+  "country": "FR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1992-2008",
+  "serial": {
+    "pattern": "NNL-NNNNL",
+    "sample": "35N-6317B",
+    "hint": {
+      "en": "Department + letter - 4 digits + letter",
+      "zh": "省份代码 + 字母 - 4 位数字 + 字母"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/frankrijk.htm"
+  ],
+  "notes": "Series of the state's own vehicles from 1992 to 2008. The first two digits are the department, here 35 Ille-et-Vilaine; N stands for use anywhere in France (mostly police), D for the department and its neighbours only. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 50,
+        "height": 110,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 1,
+        "y": 67,
+        "width": 48,
+        "size": 20,
+        "text": "F",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 66.53,
+        "y": 20.83,
+        "width": 435.05,
+        "size": 69.35,
+        "scaleX": 0.84,
+        "text": "35N-6317B",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.65
+      }
+    ]
+  }
+}

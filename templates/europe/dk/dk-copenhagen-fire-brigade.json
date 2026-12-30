@@ -1,0 +1,134 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-copenhagen-fire-brigade",
+  "names": {
+    "en": "Denmark · Copenhagen Fire Brigade",
+    "zh": "丹麦 · 哥本哈根消防队"
+  },
+  "country": "DK",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "current in 2024",
+  "serial": {
+    "pattern": "L N",
+    "sample": "K 5",
+    "hint": {
+      "en": "Letter for the vehicle type + number",
+      "zh": "车辆类别字母 + 编号"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "L",
+        "sample": "K",
+        "label": {
+          "en": "Vehicle type",
+          "zh": "车辆类别"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "5",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_DENM.html",
+    "http://www.licenseplatemania.com/landenpaginas/denemarken.htm"
+  ],
+  "notes": "Metal letters and a badge on a white plate: the arms of the city with three towers over crossed axes. The letter is the type of vehicle, F for lorries and A for ambulances. No page read gives the size: 340 x 160 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 160,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 160,
+        "fill": "#F0F0EE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1,
+        "y": 1,
+        "width": 338,
+        "height": 158,
+        "radius": 5,
+        "stroke": "#C5C8CA",
+        "strokeWidth": 1
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 37.56,
+        "y": 31.85,
+        "width": 42.14,
+        "size": 70.3,
+        "scaleX": 0.58,
+        "text": "K",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#7E8386",
+        "stroke": "#7E8386",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 252.67,
+        "y": 41.55,
+        "width": 41.66,
+        "size": 58.9,
+        "scaleX": 0.86,
+        "text": "5",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.34,
+        "fit": "squeeze",
+        "fill": "#7E8386",
+        "stroke": "#7E8386",
+        "strokeWidth": 3.1
+      },
+      {
+        "id": "badge",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 112,
+        "y": 10,
+        "width": 124,
+        "height": 142,
+        "viewBox": [
+          0,
+          0,
+          124,
+          142
+        ],
+        "markup": "<g transform=\"scale(1.24 1.42)\"><path d=\"M16 28 L84 84 M84 28 L16 84\" stroke=\"#8D9296\" stroke-width=\"6\"/><path d=\"M8 24 L24 18 L26 36 Z M92 24 L76 18 L74 36 Z\" fill=\"#6F7579\"/><path d=\"M28 26 Q50 18 72 26 V62 Q70 86 50 94 Q30 86 28 62 Z\" fill=\"#B9BEC1\" stroke=\"#5B6064\" stroke-width=\"3\"/><path d=\"M36 58 V42 H42 V36 H46 V44 H48 V32 H52 V44 H54 V36 H58 V42 H64 V58 Z\" fill=\"#5B6064\"/><path d=\"M34 66 Q42 62 50 66 T66 66 M36 74 Q43 70 50 74 T64 74\" stroke=\"#5B6064\" stroke-width=\"3\" fill=\"none\"/><g transform=\"translate(33 -1) scale(.34 .24)\"><path d=\"M12 78 L4 34 Q14 22 26 34 L34 60 Q34 28 50 26 Q66 28 66 60 L74 34 Q86 22 96 34 L88 78 Z M10 82 H90 V94 H10 Z\" fill=\"#7E8386\"/><circle cx=\"50\" cy=\"14\" r=\"8\" fill=\"#7E8386\"/></g></g>"
+      }
+    ]
+  }
+}

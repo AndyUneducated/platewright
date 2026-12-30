@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-afse",
+  "names": {
+    "en": "Italy · NATO, Allied Forces Southern Europe (1956)",
+    "zh": "意大利 · 北约南欧盟军（1956）"
+  },
+  "country": "IT",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1956-1968",
+  "serial": {
+    "pattern": "\\A\\F\\S\\E NNNN",
+    "sample": "AFSE 6794",
+    "hint": {
+      "en": "AFSE + 4 digits",
+      "zh": "AFSE + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\A\\F\\S\\E",
+        "sample": "AFSE",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "6794",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "Allied Forces in Southern Europe, 1956 to 1968, with the winged lion on a red shield, strongly simplified. 305 x 152 mm, the usual size of United States plates, is assumed; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F1F0EA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 146,
+        "radius": 7,
+        "stroke": "#2B2D30",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 7.2,
+        "y": 87.3,
+        "width": 91.28,
+        "size": 49.4,
+        "scaleX": 0.48,
+        "text": "AFSE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.64,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 103.44,
+        "y": 20.95,
+        "width": 197.08,
+        "size": 112.1,
+        "scaleX": 0.47,
+        "text": "6794",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8.26,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 5.9
+      },
+      {
+        "id": "shield",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 30,
+        "y": 14,
+        "width": 48,
+        "height": 60,
+        "viewBox": [
+          0,
+          0,
+          48,
+          60
+        ],
+        "markup": "<g transform=\"scale(0.48 0.6)\"><path d=\"M4 4 H96 V60 Q90 88 50 98 Q10 88 4 60 Z\" fill=\"#C9322B\"/><path d=\"M20 66 Q24 40 44 40 L48 26 L62 24 L70 34 L64 44 Q78 50 80 66 L72 78 H62 L64 66 H42 L38 78 H26 Z\" fill=\"#E9C23C\"/><path d=\"M34 40 Q36 18 22 16 Q24 34 28 46 Z\" fill=\"#E9C23C\"/></g>"
+      }
+    ]
+  }
+}

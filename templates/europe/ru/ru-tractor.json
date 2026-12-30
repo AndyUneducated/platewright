@@ -1,0 +1,194 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-tractor",
+  "names": {
+    "en": "Russia · Tractor and road machinery",
+    "zh": "俄罗斯 · 拖拉机与工程机械"
+  },
+  "country": "RU",
+  "category": "commercial",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "NNNN LL NN",
+    "sample": "3773 MM 55",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "4 digits + 2 letters, then the region code",
+      "zh": "4 位数字 + 2 位字母，另加地区代码"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3773",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "MM",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "55",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 3 of the 2018 edition: 288 x 206 mm, digits of 76 mm, letters and region code of 58 mm, RUS of 20 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.7). For tractors, self-propelled road-building and other machines and their trailers; issued by the state technical inspectorate (Gostekhnadzor). RUS and the flag are new in this edition. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 288,
+      "height": 206,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 288,
+        "height": 206,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 280,
+        "height": 198,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 30.93,
+        "y": 20.5,
+        "width": 226.33,
+        "size": 73,
+        "text": "3773",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.4,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.18,
+        "y": 131.13,
+        "width": 120.65,
+        "size": 55.75,
+        "scaleX": 0.98,
+        "text": "MM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "region-box",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 158.5,
+        "y": 107,
+        "width": 125.5,
+        "height": 95,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 174,
+        "y": 114.4,
+        "width": 90.91,
+        "size": 55.2,
+        "text": "55",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.47,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.8
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 167.72,
+        "y": 177.5,
+        "width": 60.32,
+        "size": 19,
+        "scaleX": 1.15,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.82,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 236,
+        "y": 177,
+        "width": 35,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          33,
+          18.857
+        ],
+        "markup": "<g transform=\"scale(1 0.89795)\"><g transform=\"scale(1.1 1.05)\"><rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#1C57A7\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D52B1E\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"19.4\" fill=\"none\" stroke=\"#555555\" stroke-width=\"0.6\"/></g></g>"
+      }
+    ]
+  }
+}

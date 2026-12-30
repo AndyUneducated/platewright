@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-official",
+  "names": {
+    "en": "Belarus · Official, PC series",
+    "zh": "白俄罗斯 · 公务车（PC 系列）"
+  },
+  "country": "BY",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\P\\C NNNN-\\0",
+    "sample": "PC 0229-0",
+    "letters": "ABEIKMHOPCTX",
+    "hint": {
+      "en": "2 letters + 4 digits - 0",
+      "zh": "2 位字母 + 4 位数字 - 0"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/by/6481-OFFICIAL"
+  ],
+  "notes": "The letters stand in front and the region digit is 0, which belongs to no region; filed by the page as official, without a caption. 520 x 113 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 15,
+        "y": 21.5,
+        "width": 50,
+        "height": 25,
+        "viewBox": [
+          0,
+          0,
+          36,
+          18
+        ],
+        "markup": "<g transform=\"scale(1 0.9)\"><rect width=\"36\" height=\"20\" fill=\"#CE1720\"/><rect y=\"13.3\" width=\"36\" height=\"6.7\" fill=\"#007C30\"/><rect width=\"4.6\" height=\"20\" fill=\"#FFFFFF\"/><path d=\"M2.3 0.6 L4 3.2 L2.3 5.8 L0.6 3.2 Z M2.3 7.2 L4 10 L2.3 12.8 L0.6 10 Z M2.3 14.2 L4 16.8 L2.3 19.4 L0.6 16.8 Z\" fill=\"#CE1720\"/></g>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 15.35,
+        "y": 65.8,
+        "width": 51.12,
+        "size": 28.4,
+        "text": "BY",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6,
+        "scaleX": 0.96,
+        "letterSpacing": 0
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.55,
+        "y": 2.55,
+        "width": 514.9,
+        "height": 107.9,
+        "radius": 7.45,
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 79.66,
+        "y": 21.8,
+        "width": 429.8,
+        "size": 68.4,
+        "scaleX": 0.88,
+        "text": "PC 0229-0",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

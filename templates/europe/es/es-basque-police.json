@@ -1,0 +1,111 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-basque-police",
+  "names": {
+    "en": "Spain · Basque police, Ertzaintza",
+    "zh": "西班牙 · 巴斯克警察"
+  },
+  "country": "ES",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2008-present",
+  "serial": {
+    "pattern": "NNNN",
+    "sample": "2353",
+    "hint": {
+      "en": "Ornamental E + 4 digits",
+      "zh": "花体 E + 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/spanje.htm"
+  ],
+  "notes": "An ornamental E stands for Ertzaintza, the police of the Basque Country. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#9A9DA1",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 250.47,
+        "y": 17.95,
+        "width": 255.25,
+        "size": 74.1,
+        "scaleX": 1.03,
+        "text": "2353",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.46,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.9
+      },
+      {
+        "id": "letter-e",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 14,
+        "width": 102,
+        "height": 82,
+        "viewBox": [
+          0,
+          0,
+          124,
+          100
+        ],
+        "markup": "<path d=\"M62 6 C30 8 26 32 48 44 C20 46 10 72 28 88 C56 104 108 88 104 56 C100 34 70 38 72 56 C74 68 90 66 88 56 M46 44 L20 60 M14 94 L34 90\" fill=\"none\" stroke=\"#141414\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 188,
+        "y": 48,
+        "width": 9,
+        "height": 9,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<circle cx=\"50\" cy=\"50\" r=\"50\" fill=\"#141414\"/>"
+      }
+    ]
+  }
+}

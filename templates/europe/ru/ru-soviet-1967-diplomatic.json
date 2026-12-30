@@ -1,0 +1,104 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1967-diplomatic",
+  "names": {
+    "en": "Soviet Union · Diplomatic (1967), front",
+    "zh": "苏联 · 外交牌照（1967，前牌）"
+  },
+  "country": "RU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1967-1980",
+  "serial": {
+    "pattern": "\\D -NN-NNN",
+    "sample": "D -04-203",
+    "hint": {
+      "en": "D + 2-digit country code + 3 digits",
+      "zh": "D + 2 位国家代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "\\D",
+        "sample": "D",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "-NN-NNN",
+        "sample": "-04-203",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР"
+  ],
+  "notes": "Colours reversed against the civil plates of the time. D is for diplomats, K was for correspondents and M for trade missions; 04 is the United States. No measurement was found: 466 x 110 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 466,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 466,
+        "height": 110,
+        "fill": "#F6F6F4"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 21.53,
+        "y": 35.2,
+        "width": 47.1,
+        "size": 45.6,
+        "scaleX": 1.15,
+        "text": "D",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.36,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 68.66,
+        "y": 20.83,
+        "width": 371.3,
+        "size": 69.35,
+        "scaleX": 0.97,
+        "text": "-04-203",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.65
+      }
+    ]
+  }
+}

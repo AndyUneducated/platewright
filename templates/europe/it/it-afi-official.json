@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-afi-official",
+  "names": {
+    "en": "Italy · Allied Forces in Italy, official vehicle",
+    "zh": "意大利 · 驻意盟军公务车"
+  },
+  "country": "IT",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1968-2003",
+  "serial": {
+    "pattern": "\\A\\F\\I L-NNNN",
+    "sample": "AFI H-0335",
+    "hint": {
+      "en": "Base letter + 4 digits",
+      "zh": "基地字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\A\\F\\I",
+        "sample": "AFI",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L-NNNN",
+        "sample": "H-0335",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "AFI, Allied Forces in Italy, 1968 to 2003; the first letter is the base, H for Cagliari and Y for Comiso. 305 x 152 mm, the usual size of United States plates, is assumed; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F1F3F1"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 299,
+        "height": 146,
+        "radius": 7,
+        "stroke": "#2B2D30",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60.88,
+        "y": 20.75,
+        "width": 74.72,
+        "size": 28.5,
+        "scaleX": 1.23,
+        "text": "AFI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.1,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 1.5
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 139.68,
+        "y": 27.43,
+        "width": 116.96,
+        "size": 16.15,
+        "scaleX": 1.21,
+        "text": "OFFICIAL",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.19,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 0.85
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 62.74,
+        "y": 71.4,
+        "width": 177.47,
+        "size": 53.2,
+        "scaleX": 0.64,
+        "text": "H-0335",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.92,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.8
+      }
+    ]
+  }
+}

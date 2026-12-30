@@ -1,0 +1,173 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ro-military",
+  "names": {
+    "en": "Romania · Army",
+    "zh": "罗马尼亚 · 陆军"
+  },
+  "country": "RO",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1992-present",
+  "serial": {
+    "pattern": "\\A NNNN",
+    "sample": "A 1354",
+    "hint": {
+      "en": "A + 4 digits",
+      "zh": "A + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\A",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1354",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/roemenie.htm",
+    "https://francoplaque.fr/eur/ro/7520-MILIT"
+  ],
+  "notes": "A stands for the Army (Armata). License Plate Mania dates the plate 1992 to 2007, but Francoplaque shows the flag band on cars built well after that, so it is given as still in use. The round sticker is on one of the photographs. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 38,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 9,
+        "y": 17,
+        "width": 28,
+        "height": 21,
+        "viewBox": [
+          0,
+          0,
+          28,
+          21
+        ],
+        "markup": "<rect width=\"9.4\" height=\"21\" fill=\"#12327E\"/><rect x=\"9.3\" width=\"9.4\" height=\"21\" fill=\"#FCD116\"/><rect x=\"18.6\" width=\"9.4\" height=\"21\" fill=\"#CE1126\"/>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 34,
+        "size": 19,
+        "text": "RO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 7.3,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 84.38,
+        "y": 19.85,
+        "width": 73.25,
+        "size": 70.3,
+        "scaleX": 1.06,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 230.56,
+        "y": 19.85,
+        "width": 245.43,
+        "size": 70.3,
+        "scaleX": 1.12,
+        "text": "1354",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 178,
+        "y": 42,
+        "width": 28,
+        "height": 28,
+        "fill": "#D9773A",
+        "stroke": "#B85F28",
+        "strokeWidth": 1
+      }
+    ]
+  }
+}

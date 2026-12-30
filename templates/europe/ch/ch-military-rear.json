@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-military-rear",
+  "names": {
+    "en": "Switzerland · Army, two rows",
+    "zh": "瑞士 · 军用（双行）"
+  },
+  "country": "CH",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1973-present",
+  "serial": {
+    "pattern": "\\M NNNNN",
+    "sample": "M 96971",
+    "hint": {
+      "en": "M above 4 or 5 digits",
+      "zh": "上行 M，下行 4 至 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\M",
+        "sample": "M",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "96971",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_SWIT.html",
+    "http://www.licenseplatemania.com/landenpaginas/zwitserland.htm"
+  ],
+  "notes": "The rear form of the Army plate: federal shield and M above the number. 300 x 160 mm is the size of the ordinary tall rear plates in this library, with which the proportions of the photograph roughly agree; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 160,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 160,
+        "fill": "#23262A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 298.8,
+        "height": 158.8,
+        "radius": 9.4,
+        "stroke": "#4A4E55",
+        "strokeWidth": 0.8
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 172.26,
+        "y": 14.45,
+        "width": 69.48,
+        "size": 55.1,
+        "scaleX": 1.16,
+        "text": "M",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.06,
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "stroke": "#F4F4F4",
+        "strokeWidth": 2.9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22.58,
+        "y": 86.55,
+        "width": 254.77,
+        "size": 58.9,
+        "scaleX": 1.12,
+        "text": "96971",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.34,
+        "fit": "squeeze",
+        "fill": "#F4F4F4",
+        "stroke": "#F4F4F4",
+        "strokeWidth": 3.1
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 66,
+        "y": 14,
+        "width": 42,
+        "height": 55.65,
+        "asset": "ch-arms-federal"
+      }
+    ]
+  }
+}

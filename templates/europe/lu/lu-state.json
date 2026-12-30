@@ -1,0 +1,114 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "lu-state",
+  "names": {
+    "en": "Luxembourg · State and police vehicle, AA series",
+    "zh": "卢森堡 · 国家公务与警察车辆（AA 系列）"
+  },
+  "country": "LU",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2003-present",
+  "serial": {
+    "pattern": "\\A\\A NNNN",
+    "sample": "AA 1060",
+    "hint": {
+      "en": "AA + 4 digits",
+      "zh": "AA + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/l/7139-OFFICIAL_2003"
+  ],
+  "notes": "The letters AA are kept for official vehicles; the photograph shows a police car. The plate is small on it, so the layout is that of the ordinary plate. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FBB80F"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 48,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.6,
+        "y": 13.6,
+        "width": 38.75,
+        "height": 38.75,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 68,
+        "width": 44,
+        "size": 20,
+        "text": "L",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 7.3,
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 64.06,
+        "y": 20.8,
+        "width": 443.45,
+        "size": 68.4,
+        "scaleX": 1.2,
+        "text": "AA 1060",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

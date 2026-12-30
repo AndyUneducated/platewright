@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-military-rear",
+  "names": {
+    "en": "Ukraine · Armed Forces, two rows",
+    "zh": "乌克兰 · 武装力量（双行）"
+  },
+  "country": "UA",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "NN NN \\СN",
+    "sample": "77 96 С5",
+    "hint": {
+      "en": "4 digits above С and a digit",
+      "zh": "上行 4 位数字，下行 С 与 1 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN NN",
+        "sample": "77 96",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "\\СN",
+        "sample": "С5",
+        "label": {
+          "en": "Service",
+          "zh": "军种字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_UKRA.html"
+  ],
+  "notes": "С is given as construction troops. No page read gives the size: 280 x 215 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 215,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 215,
+        "fill": "#15161A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 273,
+        "height": 208,
+        "radius": 5.5,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 17.1,
+        "y": 22,
+        "width": 249.01,
+        "size": 76,
+        "scaleX": 0.83,
+        "text": "77 96",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 4
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 114.51,
+        "y": 118.85,
+        "width": 113.26,
+        "size": 70.3,
+        "scaleX": 0.96,
+        "text": "С5",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

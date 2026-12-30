@@ -1,0 +1,146 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1980-diplomatic",
+  "names": {
+    "en": "Soviet Union · Diplomatic (1980)",
+    "zh": "苏联 · 外交牌照（1980）"
+  },
+  "country": "RU",
+  "category": "diplomatic",
+  "fidelity": "likeness",
+  "era": "1980-1994",
+  "serial": {
+    "pattern": "L NNN NNN",
+    "sample": "D 006 015",
+    "letters": "DT",
+    "hint": {
+      "en": "Letter + 3-digit code + 3 digits",
+      "zh": "1 位字母 + 3 位代码 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "L",
+        "sample": "D",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NNN",
+        "sample": "006",
+        "label": {
+          "en": "Country code",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "015",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР"
+  ],
+  "notes": "White on red for diplomatic missions: D for diplomats, T for the other staff of embassies. 006 is Spain. No measurement was found: 520 x 112 mm is the size of the present plate and agrees with the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#D23A30"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#F6EFE6",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 25.03,
+        "y": 21.8,
+        "width": 74.94,
+        "size": 68.4,
+        "scaleX": 1.24,
+        "text": "D",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F6EFE6",
+        "stroke": "#F6EFE6",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 120.42,
+        "y": 21.8,
+        "width": 167.92,
+        "size": 68.4,
+        "scaleX": 0.97,
+        "text": "006",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F6EFE6",
+        "stroke": "#F6EFE6",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 311.51,
+        "y": 21.8,
+        "width": 171.99,
+        "size": 68.4,
+        "scaleX": 1.12,
+        "text": "015",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F6EFE6",
+        "stroke": "#F6EFE6",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

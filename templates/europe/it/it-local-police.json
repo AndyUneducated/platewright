@@ -1,0 +1,223 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-local-police",
+  "names": {
+    "en": "Italy · Local Police",
+    "zh": "意大利 · 地方警察"
+  },
+  "country": "IT",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2006-present",
+  "serial": {
+    "pattern": "\\YL NNN LL",
+    "sample": "YA 032 AK",
+    "hint": {
+      "en": "Y + letter, 3 digits, 2 letters",
+      "zh": "Y + 1 位字母，3 位数字，2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\YL",
+        "sample": "YA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "032",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "suffix",
+        "pattern": "LL",
+        "sample": "AK",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm",
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "Issued since June 2006 to municipal and provincial police; the first letter is always Y and the right band has an empty yellow circle and no province. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#0F5FB8"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 8.75,
+        "y": 14.13,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 12.5,
+        "y": 60,
+        "width": 30,
+        "size": 35,
+        "scaleX": 1.15,
+        "text": "I",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "right",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 470,
+        "y": 5,
+        "width": 45,
+        "height": 100,
+        "fill": "#0F5FB8"
+      },
+      {
+        "id": "year-ring",
+        "role": "band-right",
+        "type": "ellipse",
+        "visible": true,
+        "x": 477.5,
+        "y": 16,
+        "width": 30,
+        "height": 30,
+        "stroke": "#FFC62B",
+        "strokeWidth": 2
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 143.31,
+        "y": 10.63,
+        "width": 230.79,
+        "size": 23.75,
+        "scaleX": 0.88,
+        "text": "POLIZIA LOCALE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.75,
+        "fit": "squeeze",
+        "fill": "#3E86C6",
+        "stroke": "#3E86C6",
+        "strokeWidth": 1.25
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 75.65,
+        "y": 46.43,
+        "width": 66.7,
+        "size": 54.15,
+        "scaleX": 0.68,
+        "text": "YA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.99,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.85
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 210.14,
+        "y": 46.43,
+        "width": 101,
+        "size": 54.15,
+        "scaleX": 0.73,
+        "text": "032",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.99,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.85
+      },
+      {
+        "id": "suffix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 377.76,
+        "y": 46.43,
+        "width": 67.71,
+        "size": 54.15,
+        "scaleX": 0.6,
+        "text": "AK",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.99,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.85
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "it-state-mark",
+        "visible": true,
+        "x": 169,
+        "y": 46,
+        "width": 14,
+        "height": 14
+      }
+    ]
+  }
+}

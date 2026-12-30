@@ -1,0 +1,115 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-police-directorate",
+  "names": {
+    "en": "Spain · Directorate-General of Police",
+    "zh": "西班牙 · 警察总局"
+  },
+  "country": "ES",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1986-2008",
+  "serial": {
+    "pattern": "\\D\\G\\P NNNN LL",
+    "sample": "DGP 2267 RD",
+    "hint": {
+      "en": "DGP + 4 digits + 2 letters",
+      "zh": "DGP + 4 位数字 + 2 位字母"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/spanje.htm"
+  ],
+  "notes": "DGP stands for Dirección General de la Policía. In use since 1986; the end is set to 2008, when the same page lets the CNP series begin. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 40,
+        "height": 100,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 6.2,
+        "y": 16.2,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 6,
+        "y": 67,
+        "width": 38,
+        "size": 20,
+        "text": "E",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.7,
+        "y": 4.7,
+        "width": 510.6,
+        "height": 100.6,
+        "radius": 5.3,
+        "stroke": "#C3C7CC",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 42.45,
+        "y": 19.85,
+        "width": 465.23,
+        "size": 70.3,
+        "scaleX": 0.75,
+        "text": "DGP 2267 RD",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "wordSpacing": -8,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

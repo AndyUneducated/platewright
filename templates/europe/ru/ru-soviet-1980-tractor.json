@@ -1,0 +1,123 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1980-tractor",
+  "names": {
+    "en": "Soviet Union · 1980 series, tractor and trailer",
+    "zh": "苏联 · 1980 年式（拖拉机与挂车）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1980-1994",
+  "serial": {
+    "pattern": "NNNN LL",
+    "sample": "2425 ЦЦ",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits above 2 letters",
+      "zh": "上行 4 位数字，下行 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2425",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ЦЦ",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://commons.wikimedia.org/wiki/File:USSR_Cherkassy_Oblast_UKRAINIAN_SSR,_LARGE_TRACTOR_1980_Series_-_Flickr_-_woody1778a.jpg"
+  ],
+  "notes": "Lower corners cut off, for car trailers and tractors. The letters did not follow the regional codes of cars: ЦЦ was Krasnoyarsk. The outline is drawn on a transparent base. No measurement was found: 280 x 203 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 203,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 203,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "outline",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 203,
+        "viewBox": [
+          0,
+          0,
+          280,
+          203
+        ],
+        "markup": "<path d=\"M6.5 0.5 L273.5 0.5 Q279.5 0.5 279.5 6.5 L279.5 112.75 L211.75 202.5 L68.25 202.5 L0.5 112.75 L0.5 6.5 Q0.5 0.5 6.5 0.5 Z\" fill=\"#F6F6F4\"/><path d=\"M10 4 L270 4 Q276 4 276 10 L276 111 L210 199 L70 199 L4 111 L4 10 Q4 4 10 4 Z\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 23.14,
+        "y": 29.75,
+        "width": 235.22,
+        "size": 66.5,
+        "scaleX": 1.07,
+        "text": "2425",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90.12,
+        "y": 121.35,
+        "width": 98.22,
+        "size": 51.3,
+        "scaleX": 0.98,
+        "text": "ЦЦ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.78,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.7
+      }
+    ]
+  }
+}

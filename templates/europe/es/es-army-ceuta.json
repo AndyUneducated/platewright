@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-army-ceuta",
+  "names": {
+    "en": "Spain · Army, Ceuta, two rows",
+    "zh": "西班牙 · 陆军（休达，双行）"
+  },
+  "country": "ES",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\E\\T-\\C\\E NNNN",
+    "sample": "ET-CE 1752",
+    "hint": {
+      "en": "ET-CE above 4 digits",
+      "zh": "上行 ET-CE，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\E\\T-\\C\\E",
+        "sample": "ET-CE",
+        "label": {
+          "en": "Body",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1752",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/e/6711-MILIT_ARMY_CEUTA"
+  ],
+  "notes": "CE marks the garrison of Ceuta. No page read gives the size: 285 x 190 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 190,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 190,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 279,
+        "height": 184,
+        "radius": 7,
+        "stroke": "#9A9DA1",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 15.85,
+        "y": 12.93,
+        "width": 257.5,
+        "size": 73.15,
+        "scaleX": 0.87,
+        "text": "ET-CE",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.39,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.85
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 38.57,
+        "y": 104.9,
+        "width": 216.11,
+        "size": 72.2,
+        "scaleX": 0.95,
+        "text": "1752",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

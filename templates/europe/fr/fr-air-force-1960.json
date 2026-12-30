@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-air-force-1960",
+  "names": {
+    "en": "France · Air Force (1960–1980)",
+    "zh": "法国 · 空军（1960–1980）"
+  },
+  "country": "FR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1960-1980",
+  "serial": {
+    "pattern": "NN NNNN",
+    "sample": "74 8675",
+    "hint": {
+      "en": "2 or 3 digits above 4 digits",
+      "zh": "上行 2 至 3 位数字，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NN",
+        "sample": "74",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8675",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_FRAN.html"
+  ],
+  "notes": "Two rows in white on black; the tricolour carries a white cross and golden wings for the Air Force. No page read gives the size: 300 x 218 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 218,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 218,
+        "fill": "#17181B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 296.8,
+        "height": 214.8,
+        "radius": 7.4,
+        "stroke": "#C9CACB",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 161.87,
+        "y": 11.1,
+        "width": 110.46,
+        "size": 79.8,
+        "scaleX": 0.88,
+        "text": "74",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.88,
+        "fit": "squeeze",
+        "fill": "#F3F2EC",
+        "stroke": "#F3F2EC",
+        "strokeWidth": 4.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 34.3,
+        "y": 121.13,
+        "width": 237.64,
+        "size": 80.75,
+        "scaleX": 0.87,
+        "text": "8675",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.95,
+        "fit": "squeeze",
+        "fill": "#F3F2EC",
+        "stroke": "#F3F2EC",
+        "strokeWidth": 4.25
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 48,
+        "y": 14,
+        "width": 70,
+        "height": 78,
+        "viewBox": [
+          0,
+          0,
+          70,
+          78
+        ],
+        "markup": "<g transform=\"scale(0.7 0.78)\"><rect width=\"34\" height=\"100\" fill=\"#1F4FA3\"/><rect x=\"33.3\" width=\"33.4\" height=\"100\" fill=\"#FFFFFF\"/><rect x=\"66.6\" width=\"33.4\" height=\"100\" fill=\"#C9302C\"/><path d=\"M43 24 H57 V42 H76 V58 H57 V76 H43 V58 H24 V42 H43 Z\" fill=\"#F4F4F4\"/></g>"
+      },
+      {
+        "id": "wings",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 34,
+        "width": 134,
+        "height": 28,
+        "viewBox": [
+          0,
+          0,
+          134,
+          28
+        ],
+        "markup": "<g transform=\"scale(0.67 0.35)\"><path d=\"M0 6 H78 L86 40 H114 L122 6 H200 L176 24 L152 42 L120 58 L100 74 L80 58 L48 42 L24 24 Z\" fill=\"none\" stroke=\"#E3C54A\" stroke-width=\"6\"/></g>"
+      }
+    ]
+  }
+}

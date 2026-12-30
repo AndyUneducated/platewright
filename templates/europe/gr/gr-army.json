@@ -1,0 +1,95 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gr-army",
+  "names": {
+    "en": "Greece · Army",
+    "zh": "希腊 · 陆军"
+  },
+  "country": "GR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "NNNNNN",
+    "sample": "192348",
+    "hint": {
+      "en": "6 digits",
+      "zh": "6 位数字"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_GREE.html",
+    "https://francoplaque.fr/eur/gr/6942-MILIT"
+  ],
+  "notes": "Black on white with the cross of the flag at the left, on army cars. No page read gives the size: 425 x 116 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 425,
+      "height": 116,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 116,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 417,
+        "height": 108,
+        "radius": 6,
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116.68,
+        "y": 21.9,
+        "width": 285.1,
+        "size": 72.2,
+        "scaleX": 0.8,
+        "text": "192348",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "flag-field",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 24,
+        "y": 20,
+        "width": 86,
+        "height": 76,
+        "viewBox": [
+          0,
+          0,
+          86,
+          76
+        ],
+        "markup": "<g transform=\"scale(0.86 0.76)\"><rect width=\"100\" height=\"100\" fill=\"#FFFFFF\"/><path d=\"M0 0 H44 V44 H0 Z M56 0 H100 V44 H56 Z M0 56 H44 V100 H0 Z M56 56 H100 V100 H56 Z\" fill=\"#1E57B5\"/></g>"
+      }
+    ]
+  }
+}

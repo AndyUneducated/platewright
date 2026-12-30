@@ -1,0 +1,130 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gr-police",
+  "names": {
+    "en": "Greece · Police",
+    "zh": "希腊 · 警察"
+  },
+  "country": "GR",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "\\E.\\A. NNNNN",
+    "sample": "E.A. 17244",
+    "hint": {
+      "en": "E.A. + 5 digits",
+      "zh": "E.A. + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\E.\\A.",
+        "sample": "E.A.",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "17244",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_GREE.html",
+    "http://www.licenseplatemania.com/landenpaginas/griekenland.htm",
+    "https://francoplaque.fr/eur/gr/6938-POLICE_EA"
+  ],
+  "notes": "Blue on white; E.A. stands for Elliniki Astynomia, the Hellenic Police. The page dates it 1983. The page of License Plate Mania calls the colours white on blue, against its own photographs. No page read gives the size: 340 x 131 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Saira Semi Condensed stands in for the Greek dies; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 131,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 131,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 330,
+        "height": 121,
+        "stroke": "#24589C",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.4,
+        "y": 25,
+        "width": 110.49,
+        "size": 84,
+        "scaleX": 0.42,
+        "text": "E.A.",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.88,
+        "fit": "squeeze",
+        "fill": "#24589C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 149.46,
+        "y": 25,
+        "width": 183.43,
+        "size": 84,
+        "scaleX": 0.48,
+        "text": "17244",
+        "font": "saira-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.88,
+        "fit": "squeeze",
+        "fill": "#24589C"
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 116,
+        "y": 52,
+        "width": 36,
+        "height": 36,
+        "viewBox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "markup": "<circle cx=\"15\" cy=\"15\" r=\"14\" fill=\"#F3F4F4\" stroke=\"#24589C\" stroke-width=\"1.6\"/><circle cx=\"15\" cy=\"15\" r=\"11.2\" fill=\"none\" stroke=\"#24589C\" stroke-width=\"2.4\" stroke-dasharray=\"1.5 1.1\"/><path d=\"M10 9 H20 V16 Q19.5 20.6 15 22.4 Q10.5 20.6 10 16Z\" fill=\"none\" stroke=\"#24589C\" stroke-width=\"1.3\"/><path d=\"M15 9 V22 M10 14.4 H20\" stroke=\"#24589C\" stroke-width=\"1.5\"/>"
+      }
+    ]
+  }
+}

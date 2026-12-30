@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ro-interior-euro",
+  "names": {
+    "en": "Romania · Ministry of Internal Affairs, Euro band",
+    "zh": "罗马尼亚 · 内务部（欧盟标识）"
+  },
+  "country": "RO",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2007-present",
+  "serial": {
+    "pattern": "\\M\\A\\I NNNNN",
+    "sample": "MAI 29460",
+    "hint": {
+      "en": "MAI + 5 digits",
+      "zh": "MAI + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "\\M\\A\\I",
+        "sample": "MAI",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "29460",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_ROMA.html"
+  ],
+  "notes": "The same series with the Euro band; the page captions it Police. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 38,
+        "height": 102,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 4.9,
+        "y": 13.9,
+        "width": 36.25,
+        "height": 36.25,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5,
+        "y": 67,
+        "width": 36,
+        "size": 19,
+        "text": "RO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.7,
+        "y": 2.7,
+        "width": 514.6,
+        "height": 104.6,
+        "radius": 7.3,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 51.44,
+        "y": 19.85,
+        "width": 141.12,
+        "size": 70.3,
+        "scaleX": 0.81,
+        "text": "MAI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 227.97,
+        "y": 19.85,
+        "width": 261.61,
+        "size": 70.3,
+        "scaleX": 0.88,
+        "text": "29460",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "sticker",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 198,
+        "y": 40,
+        "width": 27,
+        "height": 27,
+        "fill": "#CDBFA6",
+        "stroke": "#A8987A",
+        "strokeWidth": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-gendarmerie-1962",
+  "names": {
+    "en": "Türkiye · Gendarmerie (until 2018)",
+    "zh": "土耳其 · 宪兵（2018 年前）"
+  },
+  "country": "TR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "until 2018",
+  "serial": {
+    "pattern": "\\7NNNNN",
+    "sample": "750104",
+    "hint": {
+      "en": "6 digits, the first for the command",
+      "zh": "6 位数字，首位代表军种"
+    }
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_TURK.html",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey"
+  ],
+  "notes": "Black on white in the military series, first digit 7. Wikipedia says that the Gendarmerie left this series in 2018 for blue plates with the letters JAA to JZZ. Wikipedia gives 7 x 20 cm, painted on the bumper with a stencil; character heights and positions are measured from the photographs. Alfa Slab One, narrowed, stands in for the stencil figures, whose gaps are not drawn; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 200,
+      "height": 70,
+      "cornerRadius": 2
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 70,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 6.66,
+        "y": 13,
+        "width": 187.01,
+        "size": 45,
+        "scaleX": 0.71,
+        "text": "750104",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "letterSpacing": 3.15,
+        "fit": "squeeze",
+        "fill": "#141414"
+      }
+    ]
+  }
+}

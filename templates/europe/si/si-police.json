@@ -1,0 +1,172 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "si-police",
+  "names": {
+    "en": "Slovenia · Police",
+    "zh": "斯洛文尼亚 · 警察"
+  },
+  "country": "SI",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2004-present",
+  "serial": {
+    "pattern": "\\P NN-NNN",
+    "sample": "P 06-750",
+    "hint": {
+      "en": "P + 2-digit district - 3 digits",
+      "zh": "P + 2 位地区代码 - 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\P",
+        "sample": "P",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "06-750",
+        "label": {
+          "en": "District and number",
+          "zh": "地区与编号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/slovenie.htm",
+    "http://www.worldlicenseplates.com/world/EU_SLOV.html",
+    "https://francoplaque.fr/eur/slo/7648-POLICE"
+  ],
+  "notes": "Blue on white with the police crest; the first two digits are the district, 06 Ljubljana. The Euro band dates the form 2004. 520 x 120 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 10,
+        "y": 10,
+        "width": 46,
+        "height": 100,
+        "fill": "#0A45D6"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 14,
+        "y": 20,
+        "width": 38,
+        "height": 38,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 79,
+        "width": 44,
+        "size": 19,
+        "text": "SLO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.7,
+        "y": 5.7,
+        "width": 508.6,
+        "height": 108.6,
+        "radius": 4.3,
+        "stroke": "#27479E",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 102.43,
+        "y": 24.88,
+        "width": 60.96,
+        "size": 71.25,
+        "scaleX": 1.04,
+        "text": "P",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#27479E",
+        "stroke": "#27479E",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 218.63,
+        "y": 24.88,
+        "width": 252.75,
+        "size": 71.25,
+        "scaleX": 0.69,
+        "text": "06-750",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#27479E",
+        "stroke": "#27479E",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "crest",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 168,
+        "y": 34,
+        "width": 42,
+        "height": 50,
+        "viewBox": [
+          0,
+          0,
+          42,
+          50
+        ],
+        "markup": "<g transform=\"scale(0.42 0.5)\"><path d=\"M4 4 H96 V56 Q88 84 50 98 Q12 84 4 56 Z\" fill=\"#1D3E80\" stroke=\"#D9B23A\" stroke-width=\"7\"/><path d=\"M18 62 L38 36 L50 50 L62 36 L82 62 Z\" fill=\"#D9B23A\"/><path d=\"M24 16 H76 V24 H24 Z\" fill=\"#D9B23A\"/></g>"
+      }
+    ]
+  }
+}

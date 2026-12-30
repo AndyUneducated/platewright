@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1946",
+  "names": {
+    "en": "Soviet Union · 1946 series, front",
+    "zh": "苏联 · 1946 年式（前牌）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1946-1959",
+  "serial": {
+    "pattern": "LL NN-NN",
+    "sample": "МО 88-94",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "2 region letters + 4 digits",
+      "zh": "2 位地区字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "МО",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "88-94",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union"
+  ],
+  "notes": "Black on light orange, with the region letters smaller and raised. The photograph shows ЛЯ 88-94 of Riga; МО stands for Moscow region in the table of codes in Wikipedia. No measurement was found: 375 x 110 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 375,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 110,
+        "fill": "#EBAA1F"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 16.26,
+        "y": 15.43,
+        "width": 101.75,
+        "size": 54.15,
+        "scaleX": 0.91,
+        "text": "МО",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.99,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.85
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116.68,
+        "y": 17.83,
+        "width": 242.6,
+        "size": 69.35,
+        "scaleX": 0.86,
+        "text": "88-94",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.65
+      }
+    ]
+  }
+}

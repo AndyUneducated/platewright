@@ -1,0 +1,205 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-diplomatic-technical",
+  "names": {
+    "en": "Russia · Diplomatic, administrative and technical staff",
+    "zh": "俄罗斯 · 外交行政技术人员"
+  },
+  "country": "RU",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "1993-present",
+  "serial": {
+    "pattern": "NNN \\T NNN NN",
+    "sample": "083 T 003 77",
+    "hint": {
+      "en": "3-digit mission code + T + 3 digits, then the region code",
+      "zh": "3 位使团代码 + T + 3 位数字，另加地区代码"
+    },
+    "segments": [
+      {
+        "layer": "country-code",
+        "pattern": "NNN",
+        "sample": "083",
+        "label": {
+          "en": "Country code",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "\\T",
+        "sample": "T",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "003",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России",
+    "https://olavsplates.com/russia.html"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 10 of the 2018 edition: 520 x 112 mm, characters of 76 and 58 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.16). Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out. Series T: staff of missions, consulates and international organisations who hold service cards and no diplomatic card. 083 is Hungary.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#D8191F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "country-code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 23.5,
+        "y": 20,
+        "width": 177,
+        "size": 73.01,
+        "scaleX": 1,
+        "text": "083",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.99
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 194.27,
+        "y": 37.63,
+        "width": 65.46,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "T",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 251.01,
+        "y": 37.91,
+        "width": 138.97,
+        "size": 55.18,
+        "scaleX": 1.02,
+        "text": "003",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.47,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.82
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 392,
+        "y": 5,
+        "width": 3,
+        "height": 102,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 400.01,
+        "y": 15.41,
+        "width": 96.97,
+        "size": 55.18,
+        "scaleX": 1.02,
+        "text": "77",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.97,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.82
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 409.88,
+        "y": 79.24,
+        "width": 71.75,
+        "size": 19.52,
+        "scaleX": 1.35,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.48
+      }
+    ]
+  }
+}

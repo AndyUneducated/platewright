@@ -1,0 +1,127 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ch-post",
+  "names": {
+    "en": "Switzerland · Postal vehicle",
+    "zh": "瑞士 · 邮政车辆"
+  },
+  "country": "CH",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "until 2003",
+  "serial": {
+    "pattern": "\\P NNNN",
+    "sample": "P 5156",
+    "hint": {
+      "en": "P above 4 digits",
+      "zh": "上行 P，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\P",
+        "sample": "P",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5156",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_SWIT.html"
+  ],
+  "notes": "The post had plates of its own, dark blue on yellow with the federal shield and a P. The page gives no dates; the present plate groups of the library's Swiss sources no longer include it, and 2003 as the end is a recollection and not taken from a page. 180 x 140 mm is the size of small Swiss plates and agrees with the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 180,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 140,
+        "fill": "#E9DB1D"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 178.8,
+        "height": 138.8,
+        "radius": 9.4,
+        "stroke": "#B9AE12",
+        "strokeWidth": 1
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 106.21,
+        "y": 10.18,
+        "width": 38.95,
+        "size": 44.65,
+        "scaleX": 1.04,
+        "text": "P",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.29,
+        "fit": "squeeze",
+        "fill": "#1D2A57",
+        "stroke": "#1D2A57",
+        "strokeWidth": 2.35
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 17.98,
+        "y": 72.55,
+        "width": 143.01,
+        "size": 58.9,
+        "scaleX": 0.75,
+        "text": "5156",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.34,
+        "fit": "squeeze",
+        "fill": "#1D2A57",
+        "stroke": "#1D2A57",
+        "strokeWidth": 3.1
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 36,
+        "y": 13,
+        "width": 33,
+        "height": 43.7,
+        "asset": "ch-arms-federal"
+      }
+    ]
+  }
+}

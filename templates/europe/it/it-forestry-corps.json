@@ -1,0 +1,135 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-forestry-corps",
+  "names": {
+    "en": "Italy · State Forestry Corps",
+    "zh": "意大利 · 国家林业警察"
+  },
+  "country": "IT",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "until 2016",
+  "serial": {
+    "pattern": "\\C\\F\\S NNN￼LL",
+    "sample": "CFS 146￼AF",
+    "hint": {
+      "en": "CFS + 3 digits + 2 letters",
+      "zh": "CFS + 3 位数字 + 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\C\\F\\S",
+        "sample": "CFS",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN￼LL",
+        "sample": "146￼AF",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm"
+  ],
+  "notes": "CFS in red stands for Corpo forestale dello Stato. The page lists the series as current; the corps itself was merged into the Carabinieri at the end of 2016, which is general knowledge and not taken from the page. No page read gives the size: 340 x 115 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 115,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 115,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 113.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9.16,
+        "y": 23.8,
+        "width": 102.87,
+        "size": 68.4,
+        "scaleX": 0.55,
+        "text": "CFS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 129.91,
+        "y": 23.8,
+        "width": 197.17,
+        "size": 68.4,
+        "scaleX": 0.62,
+        "text": "146￼AF",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "inline": {
+          "asset": "dot",
+          "width": 7.2,
+          "height": 7.2,
+          "colors": {
+            "fill": "#141414"
+          }
+        },
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "it-state-mark",
+        "visible": true,
+        "x": 113,
+        "y": 56,
+        "width": 14,
+        "height": 14
+      }
+    ]
+  }
+}

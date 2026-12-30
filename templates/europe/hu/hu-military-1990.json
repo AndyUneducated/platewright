@@ -1,0 +1,123 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hu-military-1990",
+  "names": {
+    "en": "Hungary · Armed forces (1990–2022)",
+    "zh": "匈牙利 · 军用（1990–2022）"
+  },
+  "country": "HU",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1990-2022",
+  "serial": {
+    "pattern": "\\H\\A NN-NN",
+    "sample": "HA 64-85",
+    "hint": {
+      "en": "HA + 4 digits",
+      "zh": "HA + 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/hongarije.htm",
+    "https://francoplaque.fr/eur/h/6995-OFFICIAL"
+  ],
+  "notes": "Issued from August 1990; HA is for military cars and HB for military jeeps. Shown with the flag and H of the first years; the last ones had the Euro band. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 16.7,
+        "y": 20,
+        "width": 33.5,
+        "height": 31.5,
+        "viewBox": [
+          0,
+          0,
+          24,
+          22.567
+        ],
+        "markup": "<g transform=\"scale(1 1.02577)\"><rect width=\"24\" height=\"22\" fill=\"#FFFFFF\"/><rect width=\"24\" height=\"7.3\" fill=\"#CD2A3E\"/><rect y=\"14.7\" width=\"24\" height=\"7.3\" fill=\"#436F4D\"/></g>"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 7.91,
+        "y": 62,
+        "width": 52.17,
+        "size": 34,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 1.26,
+        "letterSpacing": 0
+      },
+      {
+        "id": "divider",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 65.5,
+        "y": 18,
+        "width": 2.4,
+        "height": 76,
+        "fill": "#111111"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 7.5,
+        "stroke": "#141414",
+        "strokeWidth": 4.3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 72.98,
+        "y": 19.85,
+        "width": 427.98,
+        "size": 70.3,
+        "scaleX": 0.94,
+        "text": "HA 64-85",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

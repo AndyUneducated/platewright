@@ -1,0 +1,144 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-shape-1973",
+  "names": {
+    "en": "Belgium · SHAPE, private vehicle (1973–1991)",
+    "zh": "比利时 · 欧洲盟军最高司令部私人车辆（1973–1991）"
+  },
+  "country": "BE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1973-1991",
+  "serial": {
+    "pattern": "N N .\\S\\B.NNNN",
+    "sample": "7 3 .SB.1928",
+    "hint": {
+      "en": "Year, SB + 4 digits",
+      "zh": "年份、SB + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "year-1",
+        "pattern": "N",
+        "sample": "7",
+        "label": {
+          "en": "Year",
+          "zh": "年份"
+        }
+      },
+      {
+        "layer": "year-2",
+        "pattern": "N",
+        "sample": "3",
+        "label": {
+          "en": "Year",
+          "zh": "年份"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": ".\\S\\B.NNNN",
+        "sample": ".SB.1928",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_BELG.html"
+  ],
+  "notes": "White on dark red with the year stacked at the left; plates of 1973, 1983 and 1991 are shown on the page. International staff and foreign military had them too. 340 x 110 mm is the size of the ordinary plates of the time; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "fill": "#9E1F26"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 334,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#F3EEEA",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "year-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 6.46,
+        "y": 17.85,
+        "width": 20.09,
+        "size": 32.3,
+        "scaleX": 0.68,
+        "text": "7",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.38,
+        "fit": "squeeze",
+        "fill": "#F3EEEA",
+        "stroke": "#F3EEEA",
+        "strokeWidth": 1.7
+      },
+      {
+        "id": "year-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 6.11,
+        "y": 58.85,
+        "width": 20.21,
+        "size": 32.3,
+        "scaleX": 0.72,
+        "text": "3",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.38,
+        "fit": "squeeze",
+        "fill": "#F3EEEA",
+        "stroke": "#F3EEEA",
+        "strokeWidth": 1.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 28.11,
+        "y": 18.9,
+        "width": 307.44,
+        "size": 72.2,
+        "scaleX": 0.72,
+        "text": ".SB.1928",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#F3EEEA",
+        "stroke": "#F3EEEA",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

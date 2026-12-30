@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "si-military-light",
+  "names": {
+    "en": "Slovenia · Army, light plate",
+    "zh": "斯洛文尼亚 · 军用（浅色）"
+  },
+  "country": "SI",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\S\\V NN-NNN",
+    "sample": "SV 01-696",
+    "hint": {
+      "en": "SV + 5 digits",
+      "zh": "SV + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "\\S\\V",
+        "sample": "SV",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NNN",
+        "sample": "01-696",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/slo/7649-MILIT"
+  ],
+  "notes": "The same series in dark figures on a light ground, as one photograph shows it; the page does not explain the difference. 520 x 120 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#E4E5E7"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5.7,
+        "y": 5.7,
+        "width": 508.6,
+        "height": 108.6,
+        "radius": 4.3,
+        "stroke": "#2A2B2E",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 51.43,
+        "y": 24.88,
+        "width": 109.21,
+        "size": 71.25,
+        "scaleX": 0.87,
+        "text": "SV",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#2A2B2E",
+        "stroke": "#2A2B2E",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 231.95,
+        "y": 24.88,
+        "width": 247.92,
+        "size": 71.25,
+        "scaleX": 0.73,
+        "text": "01-696",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#2A2B2E",
+        "stroke": "#2A2B2E",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "crest",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 174,
+        "y": 36,
+        "width": 44,
+        "height": 48,
+        "viewBox": [
+          0,
+          0,
+          44,
+          48
+        ],
+        "markup": "<g transform=\"scale(0.44 0.48)\"><path d=\"M6 4 H94 V54 Q90 82 50 98 Q10 82 6 54 Z\" fill=\"#F4F4F2\" stroke=\"#8D9398\" stroke-width=\"4\"/><path d=\"M20 26 H80 V40 H20 Z\" fill=\"#FFFFFF\"/><path d=\"M20 40 H80 V54 H20 Z\" fill=\"#2B56A5\"/><path d=\"M20 54 H80 Q78 66 50 80 Q22 66 20 54 Z\" fill=\"#CC2F35\"/><path d=\"M38 38 L46 28 L50 33 L54 28 L62 38 Z\" fill=\"#2B56A5\"/></g>"
+      }
+    ]
+  }
+}

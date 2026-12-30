@@ -1,0 +1,145 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rs-military-yugoslavia",
+  "names": {
+    "en": "Yugoslavia · Army (1992–2003)",
+    "zh": "南斯拉夫 · 军用（1992–2003）"
+  },
+  "country": "RS",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1992-2003",
+  "serial": {
+    "pattern": "\\V\\J L-NNNN",
+    "sample": "VJ T-4171",
+    "hint": {
+      "en": "VJ, then letter - 4 digits",
+      "zh": "VJ，后接字母 - 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\V\\J",
+        "sample": "VJ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "L-NNNN",
+        "sample": "T-4171",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_SERB.html",
+    "https://francoplaque.fr/eur/srb/7690-MILIT_VJ"
+  ],
+  "notes": "VJ stands for Vojska Jugoslavije, the army of the Federal Republic of Yugoslavia. The page gives no dates; they are those of that state. No page read gives the size: 420 x 140 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 420,
+      "height": 140,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 420,
+        "height": 140,
+        "fill": "#F1F1EF"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 96,
+        "y": 8,
+        "width": 1.6,
+        "height": 124,
+        "fill": "#C3C6CA"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2,
+        "y": 2,
+        "width": 416,
+        "height": 136,
+        "radius": 7,
+        "stroke": "#A8ABAF",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22.41,
+        "y": 75.05,
+        "width": 56.39,
+        "size": 39.9,
+        "scaleX": 0.95,
+        "text": "VJ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.94,
+        "fit": "squeeze",
+        "fill": "#C4313A",
+        "stroke": "#C4313A",
+        "strokeWidth": 2.1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 107.1,
+        "y": 28.3,
+        "width": 301.4,
+        "size": 87.4,
+        "scaleX": 0.77,
+        "text": "T-4171",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.44,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4.6
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 32,
+        "y": 26,
+        "width": 36,
+        "height": 25,
+        "viewBox": [
+          0,
+          0,
+          36,
+          25
+        ],
+        "markup": "<g transform=\"scale(1.2 1.25)\"><rect width=\"30\" height=\"6.7\" fill=\"#24449B\"/><rect y=\"6.7\" width=\"30\" height=\"6.7\" fill=\"#FFFFFF\"/><rect y=\"13.4\" width=\"30\" height=\"6.6\" fill=\"#C92C33\"/></g>"
+      }
+    ]
+  }
+}

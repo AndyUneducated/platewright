@@ -1,0 +1,175 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-federal",
+  "names": {
+    "en": "Russia · Federal plate with the flag",
+    "zh": "俄罗斯 · 联邦公务牌（国旗）"
+  },
+  "country": "RU",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "until 2007",
+  "serial": {
+    "pattern": "L NNN LL",
+    "sample": "A 134 AA",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "Letter + 3 digits + 2 letters, flag in place of the region",
+      "zh": "1 位字母 + 3 位数字 + 2 位字母，国旗代替地区代码"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "134",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России",
+    "https://commons.wikimedia.org/wiki/File:Russian_license_plate_(known_as_federal_plate).png",
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf"
+  ],
+  "notes": "Special plate for officials on a list drawn up by the government: a large flag stands where other plates have the region code, RUS and the small flag. Type 1A of the 1993 standard, which was not opened; size, characters and positions are those of type 1 in the 2018 edition, and the flag field follows the drawing on Wikimedia Commons. Wikipedia says that these plates were abolished on 1 February 2007; the pages opened do not say when they were introduced. Gidole with a stroke stands in for the typeface. The shades are estimates; the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 394,
+        "y": 5,
+        "width": 121,
+        "height": 102,
+        "viewBox": [
+          0,
+          0,
+          121,
+          102
+        ],
+        "markup": "<path d=\"M0 0 H113 Q121 0 121 8 V34 H0 Z\" fill=\"#FFFFFF\"/><rect y=\"34\" width=\"121\" height=\"34\" fill=\"#0A7CC4\"/><path d=\"M0 68 H121 V94 Q121 102 113 102 H0 Z\" fill=\"#D9281C\"/>"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24.77,
+        "y": 37.63,
+        "width": 65.46,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 85.5,
+        "y": 20,
+        "width": 177,
+        "size": 73.01,
+        "scaleX": 1,
+        "text": "134",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.99
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 258.33,
+        "y": 37.63,
+        "width": 127.34,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "AA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.42,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 392,
+        "y": 5,
+        "width": 3,
+        "height": 102,
+        "fill": "#111111"
+      }
+    ]
+  }
+}

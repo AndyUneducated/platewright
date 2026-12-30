@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-army-1960",
+  "names": {
+    "en": "France · Army (1960–1980)",
+    "zh": "法国 · 陆军（1960–1980）"
+  },
+  "country": "FR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1960-1980",
+  "serial": {
+    "pattern": "NNN NNNN",
+    "sample": "631 4576",
+    "hint": {
+      "en": "2 or 3 digits above 4 digits",
+      "zh": "上行 2 至 3 位数字，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NNN",
+        "sample": "631",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4576",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_FRAN.html"
+  ],
+  "notes": "Two rows in white on black with a plain tricolour for the Army. No page read gives the size: 300 x 218 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 218,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 218,
+        "fill": "#17181B"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.6,
+        "y": 1.6,
+        "width": 296.8,
+        "height": 214.8,
+        "radius": 7.4,
+        "stroke": "#C9CACB",
+        "strokeWidth": 1.8
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 91.02,
+        "y": 11.1,
+        "width": 176.94,
+        "size": 79.8,
+        "scaleX": 0.99,
+        "text": "631",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.88,
+        "fit": "squeeze",
+        "fill": "#F3F2EC",
+        "stroke": "#F3F2EC",
+        "strokeWidth": 4.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 27.61,
+        "y": 121.13,
+        "width": 240.83,
+        "size": 80.75,
+        "scaleX": 0.9,
+        "text": "4576",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.95,
+        "fit": "squeeze",
+        "fill": "#F3F2EC",
+        "stroke": "#F3F2EC",
+        "strokeWidth": 4.25
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 14,
+        "y": 9,
+        "width": 61,
+        "height": 84,
+        "viewBox": [
+          0,
+          0,
+          61,
+          84
+        ],
+        "markup": "<g transform=\"scale(0.61 0.84)\"><rect width=\"34\" height=\"100\" fill=\"#1F4FA3\"/><rect x=\"33.3\" width=\"33.4\" height=\"100\" fill=\"#FFFFFF\"/><rect x=\"66.6\" width=\"33.4\" height=\"100\" fill=\"#C9302C\"/></g>"
+      }
+    ]
+  }
+}

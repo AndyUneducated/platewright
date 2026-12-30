@@ -1,0 +1,213 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-diplomatic-motorcycle",
+  "names": {
+    "en": "Russia · Diplomatic motorcycle",
+    "zh": "俄罗斯 · 外交摩托车"
+  },
+  "country": "RU",
+  "category": "diplomatic",
+  "fidelity": "faithful",
+  "era": "1993-present",
+  "serial": {
+    "pattern": "L NNN NN NN",
+    "sample": "D 004 23 77",
+    "letters": "DT",
+    "hint": {
+      "en": "D or T + 3-digit mission code, then 2 digits and the region code",
+      "zh": "D 或 T + 3 位使团代码，下行 2 位数字与地区代码"
+    },
+    "segments": [
+      {
+        "layer": "letters-2",
+        "pattern": "L",
+        "sample": "D",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "code",
+        "pattern": "NNN",
+        "sample": "004",
+        "label": {
+          "en": "Mission code",
+          "zh": "使团代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "23",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "77",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 11 of the 2018 edition: 190 x 145 mm, characters of 45 mm, RUS of 15 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.17). Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out. 004 is the United States. The mission code is that of the table on the Russian Wikipedia page.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 145,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 145,
+        "fill": "#D8191F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 182,
+        "height": 137,
+        "radius": 9,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 19.46,
+        "y": 16.1,
+        "width": 39.54,
+        "size": 42.8,
+        "scaleX": 1.02,
+        "text": "D",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 75.05,
+        "y": 16.15,
+        "width": 101.72,
+        "size": 42.7,
+        "text": "004",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.8,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.3
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 93.29,
+        "y": 67.88,
+        "width": 44.49,
+        "size": 14.25,
+        "scaleX": 1.15,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.49,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.75
+      },
+      {
+        "id": "divider-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 143,
+        "y": 73.5,
+        "width": 42,
+        "height": 3,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 97,
+        "y": 88,
+        "width": 3,
+        "height": 53,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18.74,
+        "y": 90.15,
+        "width": 67.06,
+        "size": 42.7,
+        "text": "23",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -1.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.3
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 109.35,
+        "y": 90.15,
+        "width": 62.3,
+        "size": 42.7,
+        "text": "77",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -6.56,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

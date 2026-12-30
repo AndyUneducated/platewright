@@ -1,0 +1,128 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-fire-service",
+  "names": {
+    "en": "Italy · Fire service",
+    "zh": "意大利 · 消防"
+  },
+  "country": "IT",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1983-present",
+  "serial": {
+    "pattern": "\\V\\F NNNNN",
+    "sample": "VF 21127",
+    "hint": {
+      "en": "VF + 5 digits",
+      "zh": "VF + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\V\\F",
+        "sample": "VF",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "21127",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm",
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "VF in red stands for Vigili del Fuoco, the fire service. No page read gives the size: 340 x 107 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 107,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 107,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 105.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 8.83,
+        "y": 19.75,
+        "width": 81.76,
+        "size": 66.5,
+        "scaleX": 0.64,
+        "text": "VF",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 126.23,
+        "y": 19.75,
+        "width": 205.76,
+        "size": 66.5,
+        "scaleX": 0.82,
+        "text": "21127",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "state-mark",
+        "role": "emblem",
+        "type": "asset",
+        "asset": "it-state-mark",
+        "visible": true,
+        "x": 103,
+        "y": 16,
+        "width": 17,
+        "height": 17
+      }
+    ]
+  }
+}

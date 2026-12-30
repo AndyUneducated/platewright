@@ -1,0 +1,123 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1980-tractor-trailer",
+  "names": {
+    "en": "Soviet Union · 1980 series, tractor trailer",
+    "zh": "苏联 · 1980 年式（拖拉机挂车）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1980-1994",
+  "serial": {
+    "pattern": "LL NNNN",
+    "sample": "ЕР 9384",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "2 letters above 4 digits",
+      "zh": "上行 2 位字母，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ЕР",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "9384",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://commons.wikimedia.org/wiki/File:USSR_AZERBAIJAN_SSR_tractor_trailer_plate_-_Flickr_-_woody1778a.jpg"
+  ],
+  "notes": "Upper corners cut off, for the trailers of tractors and special machinery. The outline is drawn on a transparent base. No measurement was found: 280 x 203 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 203,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 203,
+        "fill": "#FFFFFF00"
+      },
+      {
+        "id": "outline",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 203,
+        "viewBox": [
+          0,
+          0,
+          280,
+          203
+        ],
+        "markup": "<path d=\"M68.25 0.5 L211.75 0.5 L279.5 90.25 L279.5 196.5 Q279.5 202.5 273.5 202.5 L6.5 202.5 Q0.5 202.5 0.5 196.5 L0.5 90.25 Z\" fill=\"#F6F6F4\"/><path d=\"M70 4 L210 4 L276 92 L276 193 Q276 199 270 199 L10 199 Q4 199 4 193 L4 92 Z\" fill=\"none\" stroke=\"#141414\" stroke-width=\"3\"/>"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 79.68,
+        "y": 24.48,
+        "width": 112.81,
+        "size": 56.05,
+        "scaleX": 1.21,
+        "text": "ЕР",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.13,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.95
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 27.06,
+        "y": 104.85,
+        "width": 224.59,
+        "size": 70.3,
+        "scaleX": 0.94,
+        "text": "9384",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.7
+      }
+    ]
+  }
+}

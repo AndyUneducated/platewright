@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-us-base",
+  "names": {
+    "en": "Netherlands · United States bases, civilian vehicles",
+    "zh": "荷兰 · 美军基地民用车辆"
+  },
+  "country": "NL",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1980s-2005",
+  "serial": {
+    "pattern": "\\CL NNNN",
+    "sample": "CS 8078",
+    "hint": {
+      "en": "C + base letter, star, 4 digits",
+      "zh": "C + 基地字母、星号、4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\CL",
+        "sample": "CS",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "8078",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/nederland.htm"
+  ],
+  "notes": "Civilian vehicles at United States army bases, from the early 1980s to 2005: C, a letter for the base, a star and four digits. The photograph is small. 305 x 152 mm, the usual size of United States plates, is assumed; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 305,
+      "height": 152,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 305,
+        "height": 152,
+        "fill": "#F0B21C"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28.03,
+        "y": 43.75,
+        "width": 86.88,
+        "size": 66.5,
+        "scaleX": 0.75,
+        "text": "CS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 140.34,
+        "y": 43.75,
+        "width": 139.33,
+        "size": 66.5,
+        "scaleX": 0.58,
+        "text": "8078",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 116,
+        "y": 65,
+        "width": 24,
+        "height": 24,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<polygon points=\"50,2 61.8,38.5 100,38.5 69,61 81,97 50,75 19,97 31,61 0,38.5 38,38.5\" fill=\"#141414\"/>"
+      }
+    ]
+  }
+}

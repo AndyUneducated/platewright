@@ -1,0 +1,122 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-military-1992",
+  "names": {
+    "en": "Russia · Military, Soviet plate with the Russian flag",
+    "zh": "俄罗斯 · 军用（苏式牌加俄国旗）"
+  },
+  "country": "RU",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1992-1994",
+  "serial": {
+    "pattern": "NN-NN LL",
+    "sample": "49-94 ИБ",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits + 2 letters for the unit",
+      "zh": "4 位数字 + 2 位部队字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "49-94",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ИБ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР"
+  ],
+  "notes": "Two photographs, from Ivanovo and Kaliningrad, show the Soviet military plate with a Russian flag added over the letters. No source dates it: 1992 to 1994 is the time between the end of the Soviet Union and the present black plate. No measurement was found: 470 x 110 mm is assumed from the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 470,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 110,
+        "fill": "#17181A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 31.64,
+        "y": 17.95,
+        "width": 266.72,
+        "size": 74.1,
+        "scaleX": 0.89,
+        "text": "49-94",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.46,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 3.9
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 366,
+        "y": 9,
+        "width": 58,
+        "height": 33.14,
+        "viewBox": [
+          0,
+          0,
+          33,
+          18.857
+        ],
+        "markup": "<g transform=\"scale(1 0.89795)\"><g transform=\"scale(1.1 1.05)\"><rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#1C57A7\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D52B1E\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"19.4\" fill=\"none\" stroke=\"#555555\" stroke-width=\"0.6\"/></g></g>"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 313.81,
+        "y": 51.15,
+        "width": 117.65,
+        "size": 43.7,
+        "scaleX": 1.48,
+        "text": "ИБ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.22,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-parliament",
+  "names": {
+    "en": "Ukraine · Parliament (1990s)",
+    "zh": "乌克兰 · 议会（1990 年代）"
+  },
+  "country": "UA",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1990s-2004",
+  "serial": {
+    "pattern": "\\О-NNN \\В\\Р",
+    "sample": "О-323 ВР",
+    "hint": {
+      "en": "О - 3 digits + ВР",
+      "zh": "О - 3 位数字 + ВР"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/ua/9763-PARLIAMENT"
+  ],
+  "notes": "ВР is read as Verkhovna Rada, the parliament, under which name the page files it. The page gives no dates; the flag without a region code belongs to the years before the reform of 2004. 520 x 112 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#F1D9BE"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 513,
+        "height": 105,
+        "radius": 6.5,
+        "stroke": "#141414",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 102.43,
+        "y": 21.83,
+        "width": 409.78,
+        "size": 69.35,
+        "scaleX": 0.92,
+        "text": "О-323 ВР",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.65
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 16,
+        "y": 32,
+        "width": 80,
+        "height": 48,
+        "viewBox": [
+          0,
+          0,
+          80,
+          48
+        ],
+        "markup": "<rect width=\"80\" height=\"24\" fill=\"#3F8FDD\"/><rect y=\"24\" width=\"80\" height=\"24\" fill=\"#FFD829\"/>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hu-military-2021-square",
+  "names": {
+    "en": "Hungary · Defence Forces, two rows (2021)",
+    "zh": "匈牙利 · 国防军（双行，2021）"
+  },
+  "country": "HU",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "2021-present",
+  "serial": {
+    "pattern": "\\H NNNNN",
+    "sample": "H 21910",
+    "hint": {
+      "en": "H and arrow above 5 digits",
+      "zh": "上行 H 与箭头，下行 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\H",
+        "sample": "H",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "21910",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/h/6985-MILIT_2021"
+  ],
+  "notes": "The two-row form of the military plate of 2021; bird and tank are strongly simplified. No page read gives the size: 340 x 193 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Share Tech with a stroke stands in for the Hungarian lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 193,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 193,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 335,
+        "height": 188,
+        "radius": 7.5,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 73.56,
+        "y": 18,
+        "width": 82.89,
+        "size": 71,
+        "scaleX": 1.45,
+        "text": "H",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 37.63,
+        "y": 104,
+        "width": 264.64,
+        "size": 74,
+        "scaleX": 0.97,
+        "text": "21910",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "badge-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 8,
+        "y": 8,
+        "width": 52,
+        "height": 84,
+        "viewBox": [
+          0,
+          0,
+          52,
+          84
+        ],
+        "markup": "<g transform=\"scale(0.8667 0.84)\"><rect width=\"60\" height=\"100\" fill=\"#8D9BA3\"/><path d=\"M8 18 Q20 24 28 16 L30 10 L32 16 Q40 24 52 18 Q46 34 34 34 L30 44 L26 34 Q14 34 8 18 Z\" fill=\"#33414A\"/><path d=\"M12 74 H48 L44 84 H16 Z M20 66 H38 V74 H20 Z M38 68 H52 V70 H38 Z\" fill=\"#33414A\"/></g>"
+      },
+      {
+        "id": "arrow",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 180,
+        "y": 28,
+        "width": 110,
+        "height": 50,
+        "viewBox": [
+          0,
+          0,
+          110,
+          50
+        ],
+        "markup": "<g transform=\"scale(0.55 0.5)\"><path d=\"M0 0 L200 50 L0 34 Z\" fill=\"#CF2B36\"/><path d=\"M0 34 L200 50 L0 66 L60 50 Z\" fill=\"#FFFFFF\"/><path d=\"M0 100 L200 50 L0 66 Z\" fill=\"#2C7A4B\"/></g>"
+      }
+    ]
+  }
+}

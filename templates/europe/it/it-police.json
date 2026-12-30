@@ -1,0 +1,96 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-police",
+  "names": {
+    "en": "Italy · State Police",
+    "zh": "意大利 · 国家警察"
+  },
+  "country": "IT",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "current in 2025",
+  "serial": {
+    "pattern": "LNNNN",
+    "sample": "M1318",
+    "hint": {
+      "en": "Letter + 4 digits",
+      "zh": "1 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm"
+  ],
+  "notes": "POLIZIA in red above the number of the State Police register. The start of the series is not given. No page read gives the size: 340 x 115 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 115,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 115,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 113.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 66.84,
+        "y": 9.88,
+        "width": 194.58,
+        "size": 33.25,
+        "scaleX": 1.14,
+        "text": "POLIZIA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.45,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 1.75
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 87.34,
+        "y": 57.3,
+        "width": 161.94,
+        "size": 49.4,
+        "scaleX": 0.8,
+        "text": "M1318",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.64,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2.6
+      }
+    ]
+  }
+}

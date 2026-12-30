@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "by-border-guard",
+  "names": {
+    "en": "Belarus · Border troops",
+    "zh": "白俄罗斯 · 边防部队"
+  },
+  "country": "BY",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "NNNN \\П\\В",
+    "sample": "1174 ПВ",
+    "hint": {
+      "en": "4 digits + ПВ",
+      "zh": "4 位数字 + ПВ"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1174",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "\\П\\В",
+        "sample": "ПВ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/by/6491-BORDER"
+  ],
+  "notes": "White on green; ПВ is read as pogranichnye voiska, border troops. The page gives no dates. 520 x 113 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 113,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 113,
+        "fill": "#1C8F55"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 105,
+        "radius": 6,
+        "stroke": "#F4F2EE",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 42.17,
+        "y": 21.83,
+        "width": 208.21,
+        "size": 69.35,
+        "scaleX": 1.1,
+        "text": "1174",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#F4F2EE",
+        "stroke": "#F4F2EE",
+        "strokeWidth": 3.65
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 343,
+        "y": 21.83,
+        "width": 142.64,
+        "size": 69.35,
+        "scaleX": 1.14,
+        "text": "ПВ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.11,
+        "fit": "squeeze",
+        "fill": "#F4F2EE",
+        "stroke": "#F4F2EE",
+        "strokeWidth": 3.65
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "gr-coast-guard",
+  "names": {
+    "en": "Greece · Coast Guard",
+    "zh": "希腊 · 海岸警卫队"
+  },
+  "country": "GR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\Λ\\Σ NNNN",
+    "sample": "ΛΣ 5958",
+    "hint": {
+      "en": "ΛΣ + 4 digits",
+      "zh": "ΛΣ + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\Λ\\Σ",
+        "sample": "ΛΣ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "5958",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_GREE.html",
+    "https://francoplaque.fr/eur/gr/6939-COAST_GUARD"
+  ],
+  "notes": "Blue on white; ΛΣ stands for Limeniko Soma, the Coast Guard. Plates with a hyphen and with stencilled figures are photographed too. No page read gives the size: 425 x 112 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 425,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 425,
+        "height": 112,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 417,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#6E9CCB",
+        "strokeWidth": 1.6
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 47.68,
+        "y": 20.88,
+        "width": 96.9,
+        "size": 71.25,
+        "scaleX": 0.75,
+        "text": "ΛΣ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#2E78C2",
+        "stroke": "#2E78C2",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 179.82,
+        "y": 20.88,
+        "width": 206.94,
+        "size": 71.25,
+        "scaleX": 0.85,
+        "text": "5958",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#2E78C2",
+        "stroke": "#2E78C2",
+        "strokeWidth": 3.75
+      }
+    ]
+  }
+}

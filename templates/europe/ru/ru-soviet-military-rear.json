@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-military-rear",
+  "names": {
+    "en": "Soviet Union · Armed forces, rear",
+    "zh": "苏联 · 军用（后牌）"
+  },
+  "country": "RU",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1959-1994",
+  "serial": {
+    "pattern": "NN-NN LL",
+    "sample": "42-12 ФК",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits above 2 letters",
+      "zh": "上行 4 位数字，下行 2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "42-12",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ФК",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union"
+  ],
+  "notes": "Two-row rear plate of the armed forces. No measurement was found: 280 x 160 mm is assumed from the proportions of the photograph, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 160,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 160,
+        "fill": "#17181A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 11.28,
+        "y": 16.85,
+        "width": 256.21,
+        "size": 70.3,
+        "scaleX": 0.96,
+        "text": "42-12",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 87.19,
+        "y": 99.15,
+        "width": 103.02,
+        "size": 43.7,
+        "scaleX": 1.2,
+        "text": "ФК",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.22,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

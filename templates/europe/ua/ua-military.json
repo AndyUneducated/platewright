@@ -1,0 +1,118 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-military",
+  "names": {
+    "en": "Ukraine · Armed Forces",
+    "zh": "乌克兰 · 武装力量"
+  },
+  "country": "UA",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "NNNN LN",
+    "sample": "0920 А9",
+    "letters": "АВЕКСТФ",
+    "hint": {
+      "en": "4 digits + letter and digit for the service",
+      "zh": "4 位数字 + 军种字母与数字"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "0920",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "unit",
+        "pattern": "LN",
+        "sample": "А9",
+        "label": {
+          "en": "Service",
+          "zh": "军种字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_UKRA.html",
+    "https://francoplaque.fr/eur/ua/7728-MILIT"
+  ],
+  "notes": "White on black. The letter stands for the service: the page gives А for the Land Forces, Е for the Navy and chemical protection troops, С for construction troops and М for trailers; other letters are photographed without an explanation. 520 x 112 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#15161A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 69.17,
+        "y": 21.8,
+        "width": 200.66,
+        "size": 68.4,
+        "scaleX": 0.87,
+        "text": "0920",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "unit",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 356.66,
+        "y": 21.8,
+        "width": 106.62,
+        "size": 68.4,
+        "scaleX": 0.85,
+        "text": "А9",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-forces-germany-1958",
+  "names": {
+    "en": "Belgium · Belgian forces in Germany (1958–2007)",
+    "zh": "比利时 · 驻德比军（1958–2007）"
+  },
+  "country": "BE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1958-2007",
+  "serial": {
+    "pattern": "\\B NNN  L",
+    "sample": "B 805  C",
+    "hint": {
+      "en": "B + 3 digits + letter",
+      "zh": "B + 3 位数字 + 1 位字母"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\B",
+        "sample": "B",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN  L",
+        "sample": "805  C",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/belgie.htm"
+  ],
+  "notes": "White on black with a seal after the B; private vehicles of the Belgian forces in Germany. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#1A1A1C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 53.9,
+        "y": 22.73,
+        "width": 59.25,
+        "size": 65.55,
+        "scaleX": 1.06,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.83,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.45
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 186.06,
+        "y": 22.73,
+        "width": 282.76,
+        "size": 65.55,
+        "scaleX": 0.98,
+        "text": "805  C",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.83,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.45
+      },
+      {
+        "id": "seal",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 132,
+        "y": 62,
+        "width": 34,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<circle cx=\"50\" cy=\"50\" r=\"47\" fill=\"#C9DCE4\" stroke=\"#8FA7B2\" stroke-width=\"5\"/><circle cx=\"50\" cy=\"50\" r=\"26\" fill=\"none\" stroke=\"#5F7884\" stroke-width=\"5\"/>"
+      }
+    ]
+  }
+}

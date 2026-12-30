@@ -1,0 +1,178 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "hu-customs",
+  "names": {
+    "en": "Hungary · Tax and Customs",
+    "zh": "匈牙利 · 税务与海关"
+  },
+  "country": "HU",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "2022-present",
+  "serial": {
+    "pattern": "\\NL NN￼NNN",
+    "sample": "NA 12￼345",
+    "hint": {
+      "en": "NA + 5 digits",
+      "zh": "NA + 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "serial-left",
+        "pattern": "\\NL",
+        "sample": "NA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN￼NNN",
+        "sample": "12￼345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/h/6970-CUSTOMS_2022"
+  ],
+  "notes": "Series of July 2022 with the arms between letters and digits; NA stands for the tax and customs administration. The page shows specimen drawings. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Share Tech with a stroke stands in for the Hungarian lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 50,
+        "height": 101,
+        "fill": "#003399"
+      },
+      {
+        "id": "band-stars",
+        "role": "band-left",
+        "type": "asset",
+        "visible": true,
+        "x": 10.8,
+        "y": 17.8,
+        "width": 37.5,
+        "height": 37.5,
+        "asset": "eu-stars"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 65,
+        "width": 39,
+        "size": 26,
+        "text": "H",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 515,
+        "height": 105,
+        "radius": 7.5,
+        "stroke": "#141414",
+        "strokeWidth": 4.3
+      },
+      {
+        "id": "serial-left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 60.26,
+        "y": 18,
+        "width": 119.18,
+        "size": 75,
+        "scaleX": 0.98,
+        "text": "NA",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 5.39,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 213.19,
+        "y": 18,
+        "width": 291.1,
+        "size": 75,
+        "scaleX": 0.98,
+        "text": "12￼345",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": 5.39,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "inline": {
+          "asset": "dash",
+          "width": 15.4,
+          "height": 8.5,
+          "colors": {
+            "fill": "#141414"
+          }
+        },
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 178.2,
+        "y": 29.5,
+        "width": 33.5,
+        "height": 52,
+        "viewBox": [
+          0,
+          0,
+          40,
+          62
+        ],
+        "markup": "<clipPath id=\"c\"><path d=\"M4 18 H36 V42 C36 52 28 57 20 60 C12 57 4 52 4 42 Z\"/></clipPath><g clip-path=\"url(#c)\"><rect width=\"40\" height=\"62\" fill=\"#CE2939\"/><path d=\"M4 26 H20 M4 36 H20 M4 46 H20 M4 56 H20\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><path d=\"M20 60 V52 C22 47 25 50 28 46 C31 50 34 47 38 52 V62 H20 Z\" fill=\"#477050\"/><path d=\"M28 23 V47 M24 28.6 H32 M22.6 34.6 H33.4\" stroke=\"#FFFFFF\" stroke-width=\"2.4\"/></g><path d=\"M4 18 H36 V42 C36 52 28 57 20 60 C12 57 4 52 4 42 Z\" fill=\"none\" stroke=\"#5A4310\" stroke-width=\"1.2\"/><path d=\"M8 16.6 V11 C8 6 13 3.6 20 3.6 C27 3.6 32 6 32 11 V16.6 Z\" fill=\"#E3B341\" stroke=\"#5A4310\" stroke-width=\"0.9\"/><path d=\"M8 12.6 H32 M20 3.6 V12.6\" stroke=\"#5A4310\" stroke-width=\"0.9\"/><path d=\"M20 3.6 L21.8 0.4 M20.2 1 L23 2.4\" stroke=\"#5A4310\" stroke-width=\"1.1\"/>"
+      }
+    ]
+  }
+}

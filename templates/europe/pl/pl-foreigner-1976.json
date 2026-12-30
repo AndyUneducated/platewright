@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "pl-foreigner-1976",
+  "names": {
+    "en": "Poland · Foreign resident (1976–2000)",
+    "zh": "波兰 · 外国居民（1976–2000）"
+  },
+  "country": "PL",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1976-2000",
+  "serial": {
+    "pattern": "\\ILL NNNN",
+    "sample": "IWA 1218",
+    "hint": {
+      "en": "I + 2 letters + 4 digits",
+      "zh": "I + 2 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "area",
+        "pattern": "\\ILL",
+        "sample": "IWA",
+        "label": {
+          "en": "Service letters",
+          "zh": "机构字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1218",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_POLA.html"
+  ],
+  "notes": "White on green for foreigners without diplomatic status. 520 x 120 mm is taken from the civil black plate in this library; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 120,
+      "cornerRadius": 6
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 120,
+        "fill": "#0F4A3A"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 511,
+        "height": 111,
+        "radius": 1.5,
+        "stroke": "#2C6B57",
+        "strokeWidth": 1
+      },
+      {
+        "id": "area",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 35.81,
+        "y": 22,
+        "width": 178.72,
+        "size": 76,
+        "scaleX": 1.02,
+        "text": "IWA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#F1F4F0",
+        "stroke": "#F1F4F0",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 277.82,
+        "y": 22,
+        "width": 226.99,
+        "size": 76,
+        "scaleX": 1.05,
+        "text": "1218",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#F1F4F0",
+        "stroke": "#F1F4F0",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

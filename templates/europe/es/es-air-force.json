@@ -1,0 +1,85 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-air-force",
+  "names": {
+    "en": "Spain · Air Force",
+    "zh": "西班牙 · 空军"
+  },
+  "country": "ES",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "present",
+  "serial": {
+    "pattern": "\\E\\A￼NNNNN",
+    "sample": "EA￼36542",
+    "hint": {
+      "en": "EA + number",
+      "zh": "EA + 编号"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/e/6709-MILIT_AIR_FORCE"
+  ],
+  "notes": "EA stands for Ejército del Aire, the Air Force. The page gives no dates; other numbers have a letter or a digit at the end. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#9A9DA1",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8.42,
+        "y": 18.9,
+        "width": 499.2,
+        "size": 72.2,
+        "scaleX": 1.13,
+        "text": "EA￼36542",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "inline": {
+          "asset": "dot",
+          "width": 8.9,
+          "height": 8.9,
+          "colors": {
+            "fill": "#141414"
+          }
+        },
+        "stroke": "#141414",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "es-state-fleet",
+  "names": {
+    "en": "Spain · State vehicle fleet, two rows",
+    "zh": "西班牙 · 国家车队（双行）"
+  },
+  "country": "ES",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1999-present",
+  "serial": {
+    "pattern": "\\P\\M\\M-L NNNN",
+    "sample": "PMM-A 7002",
+    "hint": {
+      "en": "PMM + letter above 4 digits",
+      "zh": "上行 PMM + 1 位字母，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\P\\M\\M-L",
+        "sample": "PMM-A",
+        "label": {
+          "en": "Body",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "7002",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_SPAI.html"
+  ],
+  "notes": "Captioned Government Ministry, 1999; PMM stands for Parque Móvil de Ministerios, the ministries' vehicle fleet, later PME. No page read gives the size: 285 x 200 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 285,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 285,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 279,
+        "height": 194,
+        "radius": 7,
+        "stroke": "#9A9DA1",
+        "strokeWidth": 1.2
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 5.82,
+        "y": 14,
+        "width": 257.18,
+        "size": 76,
+        "scaleX": 0.69,
+        "text": "PMM-A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 19.89,
+        "y": 108,
+        "width": 247.27,
+        "size": 76,
+        "scaleX": 0.98,
+        "text": "7002",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.6,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 4
+      }
+    ]
+  }
+}

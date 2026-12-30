@@ -1,0 +1,169 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "rs-police",
+  "names": {
+    "en": "Serbia · Police",
+    "zh": "塞尔维亚 · 警察"
+  },
+  "country": "RS",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "2011-present",
+  "serial": {
+    "pattern": "\\П NNN￼NNN",
+    "sample": "П 009￼135",
+    "hint": {
+      "en": "П + 6 digits",
+      "zh": "П + 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "letter",
+        "pattern": "\\П",
+        "sample": "П",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN￼NNN",
+        "sample": "009￼135",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_SERB.html",
+    "https://francoplaque.fr/eur/srb/7672-POLICE"
+  ],
+  "notes": "White on blue with the Cyrillic П for policija and the arms. 520.5 x 112.9 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520.5,
+      "height": 112.9,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520.5,
+        "height": 112.9,
+        "fill": "#25449F"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 6.5,
+        "y": 6.5,
+        "width": 45,
+        "height": 100,
+        "fill": "#0B3FD1"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 10.6,
+        "y": 75.5,
+        "width": 36.8,
+        "size": 18,
+        "text": "SRB",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.78,
+        "letterSpacing": 0
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512.5,
+        "height": 104.9,
+        "radius": 8,
+        "stroke": "#F1F3F6",
+        "strokeWidth": 3.4
+      },
+      {
+        "id": "letter",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 74.4,
+        "y": 22.75,
+        "width": 61.21,
+        "size": 66.5,
+        "text": "П",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#F1F3F6",
+        "stroke": "#F1F3F6",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 186.22,
+        "y": 22.75,
+        "width": 301.56,
+        "size": 66.5,
+        "scaleX": 0.88,
+        "text": "009￼135",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.9,
+        "fit": "squeeze",
+        "fill": "#F1F3F6",
+        "inline": {
+          "asset": "dot",
+          "width": 9.8,
+          "height": 9.8,
+          "colors": {
+            "fill": "#F1F3F6"
+          }
+        },
+        "stroke": "#F1F3F6",
+        "strokeWidth": 3.5
+      },
+      {
+        "id": "arms",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 141,
+        "y": 34,
+        "width": 40,
+        "height": 46,
+        "viewBox": [
+          0,
+          0,
+          40,
+          46
+        ],
+        "markup": "<path d=\"M3 3 H37 V24 C37 34 29 40 20 44 C11 40 3 34 3 24 Z\" fill=\"#C6242F\" stroke=\"#7E1119\" stroke-width=\"1.4\"/><path d=\"M17 4 H23 V17.5 H36.2 V23.5 H23 V41.6 L20 43 L17 41.6 V23.5 H3.8 V17.5 H17 Z\" fill=\"#FFFFFF\"/><path d=\"M13.8 7.4 C8 6.4 6.8 14 13.8 14.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M26.2 7.4 C32 6.4 33.2 14 26.2 14.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M14 27 C8.4 26 8.4 33.4 14 34\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/><path d=\"M26 27 C31.6 26 31.6 33.4 26 34\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.8\"/>"
+      }
+    ]
+  }
+}

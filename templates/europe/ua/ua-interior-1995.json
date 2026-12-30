@@ -1,0 +1,163 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ua-interior-1995",
+  "names": {
+    "en": "Ukraine · Ministry of Internal Affairs (1995)",
+    "zh": "乌克兰 · 内务部（1995）"
+  },
+  "country": "UA",
+  "category": "police",
+  "fidelity": "likeness",
+  "era": "1995-2005",
+  "serial": {
+    "pattern": "NN NNNN LL",
+    "sample": "04 2233 АА",
+    "letters": "АВЕІКМНОРСТХ",
+    "hint": {
+      "en": "Region code, 4 digits, 2 letters",
+      "zh": "地区代码、4 位数字、2 位字母"
+    },
+    "segments": [
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "04",
+        "label": {
+          "en": "Region code",
+          "zh": "地区代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "2233",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "АА",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_UKRA.html",
+    "https://francoplaque.fr/eur/ua/7731-MIN_INTERIOR"
+  ],
+  "notes": "White on dark blue with flag and region code. The end is the year in which the page dates the next police plate. 520 x 112 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#1B37A5"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 104,
+        "radius": 6,
+        "stroke": "#F2F2EE",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 32.95,
+        "y": 67.68,
+        "width": 49.97,
+        "size": 25.65,
+        "scaleX": 1.13,
+        "text": "04",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.89,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 1.35
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 110,
+        "y": 21.85,
+        "width": 241.24,
+        "size": 70.3,
+        "scaleX": 1.03,
+        "text": "2233",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 366.45,
+        "y": 21.85,
+        "width": 133.09,
+        "size": 70.3,
+        "scaleX": 0.99,
+        "text": "АА",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#F2F2EE",
+        "stroke": "#F2F2EE",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 35,
+        "y": 20,
+        "width": 46,
+        "height": 34,
+        "viewBox": [
+          0,
+          0,
+          46,
+          34
+        ],
+        "markup": "<rect width=\"46\" height=\"17\" fill=\"#3F8FDD\"/><rect y=\"17\" width=\"46\" height=\"17\" fill=\"#FFD829\"/>"
+      }
+    ]
+  }
+}

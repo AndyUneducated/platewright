@@ -1,0 +1,160 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-army-trailer",
+  "names": {
+    "en": "Italy · Army trailer",
+    "zh": "意大利 · 陆军挂车"
+  },
+  "country": "IT",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "\\E\\I LL￼NNN",
+    "sample": "EI BI￼108",
+    "hint": {
+      "en": "EI + 2 letters + 3 digits, RIMORCHIO above",
+      "zh": "EI + 2 位字母 + 3 位数字，上方 RIMORCHIO"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\E\\I",
+        "sample": "EI",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL￼NNN",
+        "sample": "BI￼108",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "RIMORCHIO means trailer. The small EI below the star is left out. No page read gives the size: 340 x 110 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 108.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "legend",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 80.9,
+        "y": 8.78,
+        "width": 179.39,
+        "size": 29.45,
+        "scaleX": 0.79,
+        "text": "RIMORCHIO",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.17,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 1.55
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 11.77,
+        "y": 46.45,
+        "width": 66.46,
+        "size": 55.1,
+        "scaleX": 0.96,
+        "text": "EI",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.06,
+        "fit": "squeeze",
+        "fill": "#C93A2E",
+        "stroke": "#C93A2E",
+        "strokeWidth": 2.9
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 119.73,
+        "y": 46.45,
+        "width": 208.78,
+        "size": 55.1,
+        "scaleX": 0.92,
+        "text": "BI￼108",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.06,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "inline": {
+          "asset": "dot",
+          "width": 19.7,
+          "height": 19.7,
+          "colors": {
+            "fill": "#2FA97F"
+          }
+        },
+        "stroke": "#141414",
+        "strokeWidth": 2.9
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 92,
+        "y": 42,
+        "width": 20,
+        "height": 20,
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "markup": "<polygon points=\"50,2 61.8,38.5 100,38.5 69,61 81,97 50,75 19,97 31,61 0,38.5 38,38.5\" fill=\"#2FA97F\"/>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-classic-motorcycle",
+  "names": {
+    "en": "Russia · Classic motorcycle",
+    "zh": "俄罗斯 · 经典摩托车"
+  },
+  "country": "RU",
+  "category": "motorcycle",
+  "fidelity": "faithful",
+  "era": "2019-present",
+  "serial": {
+    "pattern": "\\K NNN LL NN",
+    "sample": "K 133 AA 47",
+    "letters": "ABEKMHOPCTYX",
+    "hint": {
+      "en": "K + 3 digits above, 2 letters and the region code below",
+      "zh": "上行 K + 3 位数字，下行 2 位字母与地区代码"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "\\K",
+        "sample": "K",
+        "label": {
+          "en": "Class letter",
+          "zh": "类别字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "133",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "AA",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "47",
+        "label": {
+          "en": "Region",
+          "zh": "地区代码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Gidole with a stroke stands in for the typeface of GOST R 50577. Type 25 of the 2018 edition: 190 x 145 mm, characters of 45 mm, RUS of 15 mm, with a 3 mm frame; the positions are measured from its drawing (figure A.28). K marks classic (retro) vehicles. The standard says that these types may be used only once rules on registering such vehicles have been adopted. Only the twelve letters that look alike in Cyrillic and Latin are used: A, B, E, K, M, H, O, P, C, T, Y, X. The shades are estimates; the fixing holes and the security marks are left out.",
+  "verified": "2026-12-30",
+  "design": {
+    "plate": {
+      "width": 190,
+      "height": 145,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 190,
+        "height": 145,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 182,
+        "height": 137,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 11.31,
+        "y": 17.1,
+        "width": 38.37,
+        "size": 42.8,
+        "scaleX": 1.02,
+        "text": "K",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "class-box",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 56,
+        "height": 68,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 70.53,
+        "y": 17.15,
+        "width": 108.27,
+        "size": 42.7,
+        "text": "133",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 8.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 93.29,
+        "y": 67.88,
+        "width": 44.49,
+        "size": 14.25,
+        "scaleX": 1.15,
+        "text": "RUS",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.49,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.75
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 141,
+        "y": 67.5,
+        "width": 26,
+        "height": 14.86,
+        "viewBox": [
+          0,
+          0,
+          33,
+          18.857
+        ],
+        "markup": "<g transform=\"scale(1 0.89795)\"><g transform=\"scale(1.1 1.05)\"><rect width=\"30\" height=\"20\" fill=\"#FFFFFF\"/><rect y=\"6.67\" width=\"30\" height=\"6.67\" fill=\"#1C57A7\"/><rect y=\"13.33\" width=\"30\" height=\"6.67\" fill=\"#D52B1E\"/><rect x=\"0.3\" y=\"0.3\" width=\"29.4\" height=\"19.4\" fill=\"none\" stroke=\"#555555\" stroke-width=\"0.6\"/></g></g>"
+      },
+      {
+        "id": "divider-right",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 169,
+        "y": 73.5,
+        "width": 16,
+        "height": 3,
+        "fill": "#111111"
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 97,
+        "y": 88,
+        "width": 3,
+        "height": 53,
+        "fill": "#111111"
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10.6,
+        "y": 90.1,
+        "width": 79.8,
+        "size": 42.8,
+        "scaleX": 1.02,
+        "text": "AA",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.15,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 107.23,
+        "y": 90.15,
+        "width": 65.43,
+        "size": 42.7,
+        "text": "47",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2.65,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.3
+      }
+    ]
+  }
+}

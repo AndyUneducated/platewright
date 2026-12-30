@@ -1,0 +1,103 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fi-army-1930-square",
+  "names": {
+    "en": "Finland · Army, two rows (1930s)",
+    "zh": "芬兰 · 军用双行（1930 年代）"
+  },
+  "country": "FI",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1930-1939",
+  "serial": {
+    "pattern": "\\S  \\A NNNN",
+    "sample": "S  A 3315",
+    "hint": {
+      "en": "SA above 4 digits",
+      "zh": "上行 SA，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\S  \\A",
+        "sample": "S  A",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "3315",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_FINL.html"
+  ],
+  "notes": "Blue on light yellow, two rows. No page read gives the size: 300 x 150 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#EBCB7C"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 91.18,
+        "y": 7.35,
+        "width": 116.39,
+        "size": 51.3,
+        "scaleX": 0.79,
+        "text": "S  A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.78,
+        "fit": "squeeze",
+        "fill": "#273A78",
+        "stroke": "#273A78",
+        "strokeWidth": 2.7
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 43.04,
+        "y": 72.8,
+        "width": 213.46,
+        "size": 68.4,
+        "scaleX": 1.01,
+        "text": "3315",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#273A78",
+        "stroke": "#273A78",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

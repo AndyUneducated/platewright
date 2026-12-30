@@ -1,0 +1,120 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "be-military-motorcycle",
+  "names": {
+    "en": "Belgium · Armed forces, motorcycle",
+    "zh": "比利时 · 军用摩托车"
+  },
+  "country": "BE",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1947-present",
+  "serial": {
+    "pattern": "NN NNN",
+    "sample": "00 389",
+    "hint": {
+      "en": "2 digits above 3 digits",
+      "zh": "上行 2 位数字，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "top",
+        "pattern": "NN",
+        "sample": "00",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "389",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/belgie.htm"
+  ],
+  "notes": "Two rows with the flag at the top left. No page read gives the size: 170 x 207 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 207,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 207,
+        "fill": "#F3EFDF"
+      },
+      {
+        "id": "top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 57.62,
+        "y": 23.58,
+        "width": 105.75,
+        "size": 59.85,
+        "scaleX": 1.06,
+        "text": "00",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.41,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.15
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 5.38,
+        "y": 116.73,
+        "width": 157.93,
+        "size": 65.55,
+        "scaleX": 0.95,
+        "text": "389",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 4.83,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.45
+      },
+      {
+        "id": "flag",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 12,
+        "y": 22,
+        "width": 38,
+        "height": 63,
+        "viewBox": [
+          0,
+          0,
+          38,
+          63
+        ],
+        "markup": "<g transform=\"scale(0.38 0.63)\"><rect width=\"34\" height=\"100\" fill=\"#17181A\"/><rect x=\"33.3\" width=\"33.4\" height=\"100\" fill=\"#F5C81E\"/><rect x=\"66.6\" width=\"33.4\" height=\"100\" fill=\"#D6322F\"/></g>"
+      }
+    ]
+  }
+}

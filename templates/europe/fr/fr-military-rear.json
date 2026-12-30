@@ -1,0 +1,89 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "fr-military-rear",
+  "names": {
+    "en": "France · Army, rear",
+    "zh": "法国 · 陆军（后牌）"
+  },
+  "country": "FR",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1980-present",
+  "serial": {
+    "pattern": "NNNN NNNN",
+    "sample": "6952 1235",
+    "hint": {
+      "en": "8 digits; the first is the service, the next two the year",
+      "zh": "8 位数字，首位为军种，其后两位为年份"
+    }
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/frankrijk.htm",
+    "http://www.worldlicenseplates.com/world/EU_FRAN.html"
+  ],
+  "notes": "Black on yellow, the rear counterpart of the white front plate, with a sword on the tricolour for the Army. The first digit is the service since 1989 (6 Army, 2 Gendarmerie), the next two are the year and the fourth is the type of vehicle, says License Plate Mania. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#F6C31C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.2,
+        "y": 2.2,
+        "width": 515.6,
+        "height": 105.6,
+        "radius": 7.8,
+        "stroke": "#141414",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 102.24,
+        "y": 19.88,
+        "width": 395.71,
+        "size": 71.25,
+        "scaleX": 0.77,
+        "text": "6952 1235",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.25,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.75
+      },
+      {
+        "id": "mark",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 18,
+        "y": 23.5,
+        "width": 54.8,
+        "height": 63,
+        "asset": "fr-army-mark"
+      }
+    ]
+  }
+}

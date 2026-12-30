@@ -1,0 +1,102 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "nl-civil-defence",
+  "names": {
+    "en": "Netherlands · Civil Defence (1950s)",
+    "zh": "荷兰 · 民防（1950 年代）"
+  },
+  "country": "NL",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "1950s",
+  "serial": {
+    "pattern": "\\M\\C NN-NN",
+    "sample": "MC 25-10",
+    "hint": {
+      "en": "MC above 4 digits",
+      "zh": "上行 MC，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "\\M\\C",
+        "sample": "MC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "25-10",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_NETH.html"
+  ],
+  "notes": "MC marks the Civil Defence of the 1950s; black on yellow long before ordinary plates changed to yellow. No page read gives the size: 270 x 217 mm is assumed from the proportions of the photograph; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 270,
+      "height": 217,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 270,
+        "height": 217,
+        "fill": "#EFE01F"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 68.54,
+        "y": 19.98,
+        "width": 145.84,
+        "size": 75.05,
+        "text": "MC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.53,
+        "fit": "squeeze",
+        "fill": "#22241C",
+        "stroke": "#22241C",
+        "strokeWidth": 3.95
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 8.09,
+        "y": 112.8,
+        "width": 254.35,
+        "size": 68.4,
+        "scaleX": 0.98,
+        "text": "25-10",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#22241C",
+        "stroke": "#22241C",
+        "strokeWidth": 3.6
+      }
+    ]
+  }
+}

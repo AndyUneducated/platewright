@@ -1,0 +1,159 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "it-air-force",
+  "names": {
+    "en": "Italy · Air Force",
+    "zh": "意大利 · 空军"
+  },
+  "country": "IT",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1996-present",
+  "serial": {
+    "pattern": "\\A\\M LL￼NNN",
+    "sample": "AM AH￼886",
+    "hint": {
+      "en": "AM + 2 letters + 3 digits",
+      "zh": "AM + 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "\\A\\M",
+        "sample": "AM",
+        "label": {
+          "en": "Service",
+          "zh": "机构代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LL￼NNN",
+        "sample": "AH￼886",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.licenseplatemania.com/landenpaginas/italie.htm",
+    "http://www.worldlicenseplates.com/world/EU_ITAL.html"
+  ],
+  "notes": "AM stands for Aeronautica Militare, the Air Force. The code stands in red, repeated in small letters under a green star; the green disc and the small letters were added in 1996 to a series that began in 1983. Size and layout are those of the Army plate in this library, with which the photographs agree. Gidole with a stroke stands in for the Italian dies; the shades are estimates and the holes are left out.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 109,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 109,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 28.5,
+        "width": 60,
+        "size": 54,
+        "scaleX": 0.7,
+        "text": "AM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3,
+        "fit": "squeeze",
+        "fill": "#D03A2C",
+        "stroke": "#D03A2C",
+        "strokeWidth": 3
+      },
+      {
+        "id": "star",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 84,
+        "y": 27,
+        "width": 19,
+        "height": 19,
+        "asset": "star",
+        "colors": {
+          "fill": "#2FA08E"
+        }
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 113,
+        "y": 28.5,
+        "width": 218,
+        "size": 54,
+        "scaleX": 0.8,
+        "text": "AH￼886",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6,
+        "fit": "squeeze",
+        "inline": {
+          "asset": "dot",
+          "width": 19,
+          "height": 19,
+          "colors": {
+            "fill": "#2FA08E"
+          }
+        },
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 338.8,
+        "height": 107.8,
+        "radius": 7.4,
+        "stroke": "#8A8F96",
+        "strokeWidth": 1
+      },
+      {
+        "id": "code-small",
+        "role": "emblem",
+        "type": "text",
+        "visible": true,
+        "x": 78.5,
+        "y": 64,
+        "width": 30,
+        "size": 10,
+        "scaleX": 0.99,
+        "text": "AM",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.6,
+        "rotation": -90
+      }
+    ]
+  }
+}

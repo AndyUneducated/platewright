@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-1959-rear",
+  "names": {
+    "en": "Soviet Union · 1959 series, rear and motorcycle",
+    "zh": "苏联 · 1959 年式（后牌及摩托车）"
+  },
+  "country": "RU",
+  "category": "historic",
+  "fidelity": "likeness",
+  "era": "1959-1980",
+  "serial": {
+    "pattern": "NN-NN LLL",
+    "sample": "70-65 МОН",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits above 3 letters",
+      "zh": "上行 4 位数字，下行 3 位字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "70-65",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "МОН",
+        "label": {
+          "en": "Region letters",
+          "zh": "地区字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union"
+  ],
+  "notes": "Two-row plate for the rear of cars; motorcycles and, until about 1970, mopeds had the same plate in smaller sizes. No measurement was found: 280 x 162 mm is assumed from the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 280,
+      "height": 162,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 162,
+        "fill": "#17181A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 13.5,
+        "y": 18.85,
+        "width": 251.43,
+        "size": 70.3,
+        "scaleX": 0.88,
+        "text": "70-65",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 3.7
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 50.55,
+        "y": 106.05,
+        "width": 174.91,
+        "size": 39.9,
+        "scaleX": 1.47,
+        "text": "МОН",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.94,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 2.1
+      }
+    ]
+  }
+}

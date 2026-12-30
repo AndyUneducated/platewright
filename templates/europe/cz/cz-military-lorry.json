@@ -1,0 +1,151 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "cz-military-lorry",
+  "names": {
+    "en": "Czechia · Armed forces, lorry",
+    "zh": "捷克 · 军用货车"
+  },
+  "country": "CZ",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1987-present",
+  "serial": {
+    "pattern": "NNN NN-NN",
+    "sample": "024 56-94",
+    "hint": {
+      "en": "3 digits, then 2 - 2 digits",
+      "zh": "3 位数字，后接 2 - 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "left",
+        "pattern": "NNN",
+        "sample": "024",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "56-94",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/cz/6592-MILIT",
+    "https://olavsplates.com/czech_republic_slow.html"
+  ],
+  "notes": "The same series in black on yellow. Olav's Plates says that white is for cars and motorcycles; that yellow is for lorries follows from the civil plates of the time. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates and emblems are simplified original drawings.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#EDA51F"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.2,
+        "y": 3.2,
+        "width": 513.6,
+        "height": 103.6,
+        "radius": 6.8,
+        "stroke": "#141414",
+        "strokeWidth": 4
+      },
+      {
+        "id": "left",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 34.71,
+        "y": 20.8,
+        "width": 154.32,
+        "size": 68.4,
+        "scaleX": 0.91,
+        "text": "024",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 246.03,
+        "y": 20.8,
+        "width": 235.54,
+        "size": 68.4,
+        "scaleX": 0.85,
+        "text": "56-94",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.04,
+        "fit": "squeeze",
+        "fill": "#141414",
+        "stroke": "#141414",
+        "strokeWidth": 3.6
+      },
+      {
+        "id": "sticker-top",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 204,
+        "y": 16.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#C62034\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      },
+      {
+        "id": "sticker-bottom",
+        "role": "sticker",
+        "type": "svg",
+        "visible": true,
+        "x": 204,
+        "y": 61.5,
+        "width": 32,
+        "height": 32,
+        "viewBox": [
+          0,
+          0,
+          32,
+          32
+        ],
+        "markup": "<circle cx=\"16\" cy=\"16\" r=\"15.4\" fill=\"#F1F2F3\" stroke=\"#B9BEC3\" stroke-width=\".6\"/><path d=\"M16 2.6 L27.6 9.3 V22.7 L16 29.4 L4.4 22.7 V9.3Z\" fill=\"#1E8A4C\"/><circle cx=\"16\" cy=\"16\" r=\"5.4\" fill=\"#F1F2F3\"/>"
+      }
+    ]
+  }
+}

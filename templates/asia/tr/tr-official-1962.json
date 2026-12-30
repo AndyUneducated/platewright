@@ -1,0 +1,144 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "tr-official-1962",
+  "names": {
+    "en": "Türkiye · Official (until 1996)",
+    "zh": "土耳其 · 公务（1996 年前）"
+  },
+  "country": "TR",
+  "category": "government",
+  "fidelity": "likeness",
+  "era": "until 1996",
+  "serial": {
+    "pattern": "NN LL NNNN",
+    "sample": "06 FB 4170",
+    "hint": {
+      "en": "Province code + 2 letters + 4 digits",
+      "zh": "省份代码 + 2 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "NN",
+        "sample": "06",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "FB",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4170",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/AS_TURK.html"
+  ],
+  "notes": "White on black without a TR field; captioned 1980s, Official. The TR field came in 1996. 520 x 110 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Gidole with a stroke stands in for the official lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#151515"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#F4F4F1",
+        "strokeWidth": 1.4
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 42.37,
+        "y": 20.9,
+        "width": 103.05,
+        "size": 72.2,
+        "scaleX": 0.83,
+        "text": "06",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#F4F4F1",
+        "stroke": "#F4F4F1",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 183.17,
+        "y": 20.9,
+        "width": 105.03,
+        "size": 72.2,
+        "scaleX": 0.86,
+        "text": "FB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#F4F4F1",
+        "stroke": "#F4F4F1",
+        "strokeWidth": 3.8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 320.38,
+        "y": 20.9,
+        "width": 189.49,
+        "size": 72.2,
+        "scaleX": 0.83,
+        "text": "4170",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.32,
+        "fit": "squeeze",
+        "fill": "#F4F4F1",
+        "stroke": "#F4F4F1",
+        "strokeWidth": 3.8
+      }
+    ]
+  }
+}

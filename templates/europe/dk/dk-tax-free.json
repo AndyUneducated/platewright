@@ -1,0 +1,75 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "dk-tax-free",
+  "names": {
+    "en": "Denmark · Tax-free vehicle",
+    "zh": "丹麦 · 免税车辆"
+  },
+  "country": "DK",
+  "category": "other",
+  "fidelity": "likeness",
+  "era": "2012-present",
+  "serial": {
+    "pattern": "\\R\\F NN NNN",
+    "sample": "RF 10 272",
+    "hint": {
+      "en": "RF + 5 digits",
+      "zh": "RF + 5 位数字"
+    }
+  },
+  "sources": [
+    "https://francoplaque.fr/eur/dk/6673-TAX-FREE_2012"
+  ],
+  "notes": "Red on yellow; the page dates the form 2012 in its title. RF marks tax-free vehicles; one is photographed as a follow-me car at an airport. 504 x 120 mm is the size of the country's ordinary plates; character heights and positions are measured from the photographs. Barlow Semi Condensed stands in for the enamelled lettering; the shades are estimates.",
+  "design": {
+    "plate": {
+      "width": 504,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 504,
+        "height": 120,
+        "fill": "#F3C21C"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 496,
+        "height": 112,
+        "radius": 6,
+        "stroke": "#B8292B",
+        "strokeWidth": 2.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 31.91,
+        "y": 23,
+        "width": 436.99,
+        "size": 74,
+        "scaleX": 1.01,
+        "text": "RF 10 272",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 5.18,
+        "fit": "squeeze",
+        "fill": "#B8292B"
+      }
+    ]
+  }
+}

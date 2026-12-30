@@ -1,0 +1,106 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "ru-soviet-military",
+  "names": {
+    "en": "Soviet Union · Armed forces, front",
+    "zh": "苏联 · 军用（前牌）"
+  },
+  "country": "RU",
+  "category": "military",
+  "fidelity": "likeness",
+  "era": "1959-1994",
+  "serial": {
+    "pattern": "NN-NN LL",
+    "sample": "49-94 ИБ",
+    "letters": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ",
+    "hint": {
+      "en": "4 digits + 2 letters for the unit",
+      "zh": "4 位数字 + 2 位部队字母"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "49-94",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "ИБ",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "http://www.worldlicenseplates.com/world/EU_USSR.html",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_СССР",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_Soviet_Union"
+  ],
+  "notes": "Introduced in the early 1960s on the civil format, with two letters that stood for units of the armed forces and not for regions. Wikipedia files it under 1959-1994. The same plate with a small Russian flag was used after 1991. No measurement was found: 470 x 110 mm is assumed from the proportions of the photographs, and character heights and positions are measured from the photographs. Gidole with a stroke stands in for the dies; the shades are estimates and the fixing holes are left out.",
+  "design": {
+    "plate": {
+      "width": 470,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 110,
+        "fill": "#17181A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 31.64,
+        "y": 17.95,
+        "width": 266.72,
+        "size": 74.1,
+        "scaleX": 0.89,
+        "text": "49-94",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 5.46,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 3.9
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 314.21,
+        "y": 44.33,
+        "width": 116.87,
+        "size": 50.35,
+        "scaleX": 1.27,
+        "text": "ИБ",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 3.71,
+        "fit": "squeeze",
+        "fill": "#F4F2EC",
+        "stroke": "#F4F2EC",
+        "strokeWidth": 2.65
+      }
+    ]
+  }
+}
