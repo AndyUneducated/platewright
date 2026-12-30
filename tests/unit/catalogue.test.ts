@@ -198,7 +198,14 @@ describe("shelves", () => {
     const found = filterTemplates(builtIn, { query: "出租" });
     expect(new Set(found.map((m) => m.country)).size).toBeGreaterThan(30);
     const list = resultShelves(tree, found, "en");
-    expect(list.map((s) => s.path)).toEqual(["north-america/us", "fictional/xw", "blank", "asia", "europe", "north-america", "south-america", "africa", "oceania", "fictional"]);
+    // Countries with three matches or more first, then one gathered shelf a group. Which countries those are
+    // changes as plates are added, so the list is not spelled out.
+    const paths = list.map((s) => s.path);
+    const own = paths.filter((p) => p.includes("/"));
+    expect(paths.slice(0, own.length)).toEqual(own);
+    expect(own).toContain("north-america/us");
+    expect(paths.slice(own.length)).toEqual(["blank", "asia", "europe", "north-america", "south-america", "africa", "oceania", "fictional"].filter((g) => paths.includes(g)));
+    expect(paths.length).toBeLessThan(20);
     expect(captionsOf(list.find((s) => s.path === "south-america")!)).toContain("Peru · Taxi");
   });
   it("of a search name the country once", () => {
