@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Template } from "../src/model/types";
+import { countryNames } from "../src/templates/countries";
 import { readTemplates, ROOT, TEMPLATES_DIR } from "./lib/node";
 import { folderFor, readPlan, subdivisionsOf } from "./lib/plan";
 
@@ -40,7 +41,7 @@ if (!subdivision) {
   const guess = `${country}-${id.split("-")[1]?.toUpperCase()}`;
   if (subdivisions?.some((s) => s.code === guess)) subdivision = guess;
 }
-const place = subdivisions?.find((s) => s.code === subdivision)?.names ?? entry?.names ?? { en: "New plate", zh: "新号牌" };
+const place = subdivisions?.find((s) => s.code === subdivision)?.names ?? (entry && countryNames(entry.code)) ?? { en: "New plate", zh: "新号牌" };
 const fidelity = FICTIONAL_COUNTRIES.includes(country) ? "fictional" : BLANK_COUNTRIES.includes(country) ? "blank" : "likeness";
 
 const source = from ? (templates.find((t) => t.id === from) ?? fail(`No template with id ${from}`)) : undefined;

@@ -230,7 +230,10 @@ test("the controls of the Templates page", async ({ page, hasTouch }) => {
     for (const _ of [1, 2]) expect(await moved(page, top, how), how).toEqual([]);
     if (isPhone(page)) expect(await moved(page, page.locator(".filters > button"), how), how).toEqual([]);
     await page.getByRole("button", { name: "By format" }).click();
-    const some = page.locator('.shelf[data-shelf$="-02"] .shelf-more, .shelf[data-shelf$="-26"] .shelf-more');
+    // On a computer a set by format is one row and has no button, so there the places are pressed.
+    if (!isPhone(page)) await page.getByRole("button", { name: "By place" }).click();
+    const some = page.locator(isPhone(page) ? '.shelf[data-shelf$="-02"] .shelf-more, .shelf[data-shelf$="-26"] .shelf-more' : '.shelf:nth-of-type(2) .shelf-more, .shelf:last-of-type .shelf-more');
+    await expect(some).toHaveCount(2);
     for (const _ of [1, 2]) expect(await moved(page, some, how), how).toEqual([]);
   }
 });

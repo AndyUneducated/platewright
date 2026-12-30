@@ -8,6 +8,7 @@ import { matchesPattern, LETTERS as DEFAULT_LETTERS, mirrorText, PLACEHOLDER, sa
 import { CHECKS, type CheckId } from "../../src/model/check";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Design, type Layer, type Series, type Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
+import { readEra } from "../../src/templates/classes";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
 import { assets, shaper, type TemplateFile } from "./node";
 import { folderFor, isReal, subdivisionsOf, type Plan } from "./plan";
@@ -100,6 +101,7 @@ function checkMetadata(t: Template, add: Add) {
   const real = isReal(t);
   if (real && t.sources.length === 0) add("a real plate needs at least one source URL");
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");
+  if (!readEra(t.era).clear) add(`era "${t.era}" does not say whether the plate is still issued; write "2016-present", "2016-2022", "2016-2016" for a plate of one year, or another form of docs/TEMPLATE_FORMAT.md`, "warning");
   if (t.notes?.startsWith("TODO")) add("notes still hold the scaffold's TODO text");
   if (!/\p{Script=Han}/u.test(t.names.zh)) add("names.zh has no Chinese characters", "warning");
   if (t.serial.pattern && !matchesPattern(t.serial.pattern, t.serial.sample, t.serial)) add(`serial.sample "${t.serial.sample}" does not match the pattern "${t.serial.pattern}"${t.serial.letters ? ` with the letters ${t.serial.letters}` : ""}${t.serial.digits ? ` with the digits ${t.serial.digits}` : ""}`);

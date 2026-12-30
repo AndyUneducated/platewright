@@ -330,7 +330,8 @@ select {
 
 /*
  * Every cell has the same width and height, and the plate is fitted into it, so that columns line
- * up down the whole page. src/ui/grid.ts sets --columns, and has the gap and the smallest width too.
+ * up down the whole page. src/ui/grid.ts sets --columns, and has the gap, the smallest width
+ * and --plate-h too. For a row that holds a whole set it sets a smaller --gap-x and --plate-h.
  */
 .shelves { --pad: 16px; --gap-x: 12px; --gap-y: 8px; --plate-h: 76px; --cell-h: calc(var(--plate-h) + 36px); --head-h: 50px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .ruler { position: absolute; left: calc(var(--pad) + 1px); right: calc(var(--pad) + 1px); }

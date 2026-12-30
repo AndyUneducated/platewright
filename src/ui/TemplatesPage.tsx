@@ -7,7 +7,7 @@ import { CATEGORIES, FIDELITIES, type Design } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
-import { buildCatalogue, flatten, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
+import { buildCatalogue, captionOf, flatten, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
 import { builtIn, filterDesigns, filterTemplates } from "../templates/library";
 import { useGrid } from "./grid";
 import { Chevron } from "./Menu";
@@ -109,7 +109,8 @@ export function TemplatesPage({ path }: { path: string }) {
   const page = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
-  const grid = useGrid(ruler);
+  const bySeries = scope?.kind === "sets" && !searching;
+  const grid = useGrid(ruler, bySeries ? Math.max(0, ...shelves.map((s) => s.cells.length)) : 0);
   const chosen = useRef(false);
   const ready = grid !== null && node !== undefined;
   useLayoutEffect(() => {
@@ -156,7 +157,7 @@ export function TemplatesPage({ path }: { path: string }) {
   const usedCategories = useMemo(() => CATEGORIES.filter((c) => builtIn.some((m) => m.category === c)), []);
   const [showFilters, setShowFilters] = useState(false);
   const active = [fidelity, category].filter((v) => v !== "all").length;
-  const groups = shelves.length > 1 ? t(node?.kind === "sets" && !searching && setsBy === "format" ? "shelf.sets" : "shelf.groups", { n: shelves.length }) : undefined;
+  const groups = ids.length > 1 ? t(bySeries && setsBy === "format" ? "shelf.sets" : "shelf.groups", { n: ids.length }) : undefined;
   const full = grid ? grid.columns * grid.rows : 0;
   const expandable = shelves.some((s) => s.cells.length > full) || mine.length > full;
   const tree = <Tree nodes={nodes} selected={scope} countOf={countOf} onSelect={(n) => choose(n.path)} />;
@@ -214,7 +215,7 @@ export function TemplatesPage({ path }: { path: string }) {
               </>
             ) : null}
           </div>
-          <div className="shelves" style={grid ? ({ "--columns": grid.columns } as CSSProperties) : undefined}>
+          <div className="shelves" style={grid ? ({ "--columns": grid.columns, ...(grid.narrow ? { "--gap-x": `${grid.narrow.gap}px`, "--plate-h": `${grid.narrow.plate}px` } : {}) } as CSSProperties) : undefined}>
             <div ref={ruler} className="ruler" aria-hidden="true" />
             {grid && mine.length > 0 ? (
               <ShelfView
@@ -240,7 +241,7 @@ export function TemplatesPage({ path }: { path: string }) {
                 note={s.flag}
                 count={s.count}
                 size={s.cells.length}
-                cells={(from, to) => s.cells.slice(from, to).map((c, i) => (c.meta ? <TemplateCell key={c.meta.id} meta={c.meta} caption={c.caption} current={c.meta.id === current} /> : <EmptyCell key={`gap-${from + i}`} caption={c.caption} />))}
+                cells={(from, to) => s.cells.slice(from, to).map((c, i) => (c.meta ? <TemplateCell key={c.meta.id} meta={c.meta} caption={captionOf(c, labelOf)} current={c.meta.id === current} /> : <EmptyCell key={`gap-${from + i}`} caption={c.caption} />))}
                 grid={grid}
                 open={open.includes(s.id)}
                 onToggle={toggle}

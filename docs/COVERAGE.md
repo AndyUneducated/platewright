@@ -152,9 +152,9 @@ Real templates only, without blank and fictional ones. *Verified*: every propert
 | Botswana | BW | M5 | done | 1/1 | 4 |
 | Belize | BZ | M5 | done | 1/1 | 1 |
 | Cocos (Keeling) Islands | CC | M4 | done | 1/1 | 1 |
-| Congo - Kinshasa | CD | M5 | done | 1/1 | 1 |
+| DR Congo | CD | M5 | done | 1/1 | 1 |
 | Central African Republic | CF | M5 | done | 1/1 | 2 |
-| Congo - Brazzaville | CG | M5 | done | 1/1 | 1 |
+| Congo | CG | M5 | done | 1/1 | 1 |
 | Côte d’Ivoire | CI | M5 | done | 1/1 | 2 |
 | Cook Islands | CK | M4 | done | 1/1 | 1 |
 | Cameroon | CM | M5 | done | 1/1 | 1 |
@@ -216,7 +216,7 @@ Real templates only, without blank and fictional ones. *Verified*: every propert
 | Madagascar | MG | M5 | done | 1/1 | 1 |
 | Marshall Islands | MH | M4 | done | 1/1 | 1 |
 | Mali | ML | M5 | done | 1/1 | 1 |
-| Myanmar (Burma) | MM | M4 | done | 1/1 | 2 |
+| Myanmar | MM | M4 | done | 1/1 | 2 |
 | Mongolia | MN | M4 | done | 1/1 | 2 |
 | Northern Mariana Islands | MP | M4 | done | 1/1 | 1 |
 | Martinique | MQ | M5 | done | 1/1 | 1 |
@@ -241,7 +241,7 @@ Real templates only, without blank and fictional ones. *Verified*: every propert
 | St. Pierre & Miquelon | PM | M5 | done | 1/1 | 1 |
 | Pitcairn Islands | PN | M4 | n/a | 0/0 | 0 |
 | Puerto Rico | PR | M5 | done | 1/1 | 5 |
-| Palestinian Territories | PS | M4 | done | 1/1 | 2 |
+| Palestine | PS | M4 | done | 1/1 | 2 |
 | Palau | PW | M4 | done | 1/1 | 1 |
 | Paraguay | PY | M5 | done | 1/1 | 5 |
 | Qatar | QA | M4 | done | 1/1 | 2 |

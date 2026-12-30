@@ -4,6 +4,7 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { readTemplates, ROOT } from "./lib/node";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES } from "../src/model/types";
+import { countryName } from "../src/templates/countries";
 import { coverageOf, qualityOf, readPlan, type CountryCoverage } from "./lib/plan";
 
 const templates = readTemplates();
@@ -48,18 +49,18 @@ const out = [
 for (const tier of [1, 2, 3]) {
   out.push("", `## Tier ${tier}`, "", "| Country | Code | Milestone | State | Done | Templates |", "|---|---|---|---|---|---|");
   for (const r of rows.filter((x) => x.country.tier === tier)) {
-    out.push(`| ${r.country.names.en} | ${r.country.code} | ${r.country.milestone} | ${state(r)} | ${r.done}/${r.required} | ${r.count} |`);
+    out.push(`| ${countryName(r.country.code, "en")} | ${r.country.code} | ${r.country.milestone} | ${state(r)} | ${r.done}/${r.required} | ${r.count} |`);
   }
 }
 const open = rows.filter((r) => r.country.tier === 1 && r.missing.length > 0);
 if (open.length > 0) {
   out.push("", "## Missing in Tier 1", "");
-  for (const r of open) out.push(`- **${r.country.names.en}**: ${r.missing.join(", ")}`);
+  for (const r of open) out.push(`- **${countryName(r.country.code, "en")}**: ${r.missing.join(", ")}`);
 }
 const notes = rows.filter((r) => r.country.note);
 if (notes.length > 0) {
   out.push("", "## Notes", "");
-  for (const r of notes) out.push(`- **${r.country.names.en}** (${r.country.code}): ${r.country.note}`);
+  for (const r of notes) out.push(`- **${countryName(r.country.code, "en")}** (${r.country.code}): ${r.country.note}`);
 }
 writeFileSync(path.join(ROOT, "docs/COVERAGE.md"), `${out.join("\n")}\n`);
 console.log(`docs/COVERAGE.md: ${sum(needed, "done")} of ${sum(needed, "required")} required plates`);

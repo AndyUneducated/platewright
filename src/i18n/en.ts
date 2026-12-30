@@ -82,6 +82,7 @@ export const en = {
   "catalogue.sets": "Sets",
   "catalogue.title": "Catalogue",
   "shelf.all": "All",
+  "shelf.other": "Other",
   "shelf.plates": "{n} plates",
   "shelf.plate": "1 plate",
   "shelf.groups": "{n} groups",

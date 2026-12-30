@@ -6,7 +6,8 @@
 import type { MessageKey } from "../i18n";
 import type { Series } from "../model/types";
 import { byClass } from "./classes";
-import { collatorOf, collectionOrder, countryName, GROUPS, hasCollections, NATIONAL, subdivisionName, type Group, type Place, type TemplateMeta } from "./library";
+import { countryName } from "./countries";
+import { collatorOf, collectionOrder, fold, GROUPS, hasCollections, NATIONAL, subdivisionName, type Group, type Place, type TemplateMeta } from "./library";
 
 type Language = "en" | "zh";
 /** A name from the data, or a word of the interface. */
@@ -94,7 +95,20 @@ export function pathOf({ group, country, subdivision }: Place): string {
 }
 
 /** A plate on a shelf, or the place of one that a series lacks. */
-export type Cell = { meta: TemplateMeta; caption: string } | { meta: null; caption: string };
+export interface Cell {
+  meta: TemplateMeta | null;
+  caption: string;
+  /** On a shelf gathered from several small ones: the class or country the plate would have stood under. */
+  under?: Label;
+}
+
+/** What stands below a plate. On a gathered shelf it starts with the class or country, once. */
+export function captionOf({ caption, under }: Cell, labelOf: (label: Label) => string): string {
+  if (!under) return caption;
+  const head = labelOf(under);
+  if (!caption) return head;
+  return fold(caption).startsWith(fold(head)) ? caption : `${head} · ${caption}`;
+}
 
 export interface Shelf {
   /** Unique on the page. */
@@ -113,6 +127,8 @@ export type SetsBy = "format" | "place";
 
 /** A country with no more plates than this is not divided. */
 export const UNDIVIDED = 6;
+/** Fewer plates than this make no shelf of their own when they can be gathered with others. */
+export const SHELF_FROM = 3;
 
 interface View {
   language: Language;
@@ -125,7 +141,7 @@ export function shelvesOf(node: CatalogueNode, metas: TemplateMeta[], { language
   if (node.kind === "sets") return seriesShelves(metas, setsBy, language);
   const { compare } = collatorOf(language);
   const caption = captions(node, language);
-  const shelf = (id: string, title: Label, list: TemplateMeta[], more: Partial<Shelf> = {}, within?: string): Shelf => ({ id, title, count: list.length, cells: list.map((meta) => ({ meta, caption: caption(meta, within) })), ...more });
+  const shelf = (id: string, title: Label, list: TemplateMeta[], more: Partial<Shelf> = {}, within?: string): Shelf => ({ id, title, count: list.length, cells: list.map((meta) => ({ meta, caption: caption(meta, within) || meta.names[language] })), ...more });
   // One shelf for each node below.
   if (node.kind === "group" || node.children.some((c) => c.kind === "subdivision")) {
     const wanted = new Set(metas);
@@ -140,10 +156,18 @@ export function shelvesOf(node: CatalogueNode, metas: TemplateMeta[], { language
   const all: Label = { key: "shelf.all" };
   const divided = !isCollection(node.country as string) && node.metas.length > UNDIVIDED;
   const shelves = divided
-    ? byClass(singles, language, compare).map((c) => shelf(c.id, { key: `class.${c.id}` }, c.metas, {}, node.subdivision))
+    ? gatherClasses(byClass(singles, language, compare).map((c) => shelf(c.id, { key: `class.${c.id}` }, c.metas, {}, node.subdivision)))
     : singles.length > 0 ? [shelf("all", all, inOrder(singles, language), {}, node.subdivision)] : [];
   if (inSets.length > 0) shelves.push(shelf(SETS, { key: "catalogue.sets" }, inOrder(inSets, language), { path: `${node.group}/${node.country!.toLowerCase()}/${SETS}` }, node.subdivision));
   return shelves;
+}
+
+/** Two and more small classes become one shelf at the end. A single one stays: gathering it would only hide its name. */
+function gatherClasses(shelves: Shelf[]): Shelf[] {
+  const few = shelves.filter((s) => s.count < SHELF_FROM);
+  if (few.length < 2) return shelves;
+  const cells = few.flatMap((s) => s.cells.map((c) => ({ ...c, under: s.title })));
+  return [...shelves.filter((s) => !few.includes(s)), { id: "other", title: { key: "shelf.other" }, cells, count: cells.length }];
 }
 
 /** The plates of one place in a row: real ones by class, others by name, and sets at the end. */
@@ -172,13 +196,26 @@ export function seriesShelves(metas: TemplateMeta[], by: SetsBy, language: Langu
   });
 }
 
-/** What a search finds, one shelf for each country. */
+/** What a search finds: a shelf for each country with some plates, then one for each group with the plates of its other countries. */
 export function resultShelves(nodes: CatalogueNode[], found: TemplateMeta[], language: Language): Shelf[] {
   const groups = Map.groupBy(found, (m) => m.continent);
-  return nodes.flatMap((group) => {
-    const metas = groups.get(group.group as Group);
-    return metas ? shelvesOf(group, metas, { language, setsBy: "format" }) : [];
-  });
+  const own: Shelf[] = [];
+  const gathered: Shelf[] = [];
+  for (const group of nodes) {
+    const shelves = shelvesOf(group, groups.get(group.group as Group) ?? [], { language, setsBy: "format" });
+    own.push(...shelves.filter((s) => s.count >= SHELF_FROM));
+    const caption = captions(group, language);
+    const cells = shelves.filter((s) => s.count < SHELF_FROM).flatMap((s) =>
+      s.cells.flatMap(({ meta }): Cell[] => {
+        if (!meta) return [];
+        const name = meta.names[language];
+        // A plate that is only called like its country needs no more than that, unless it adds something: "Palestine (West Bank)".
+        const own = caption(meta) || (fold(name).startsWith(fold(countryName(meta.country, language))) ? name : "");
+        return [{ meta, caption: own, under: s.title }];
+      }));
+    if (cells.length > 0) gathered.push({ id: group.path, title: group.label, path: group.path, cells, count: cells.length });
+  }
+  return [...own, ...gathered];
 }
 
 const headOf = (name: string) => name.split(/\s*·\s*/, 1)[0] as string;
@@ -203,7 +240,7 @@ function commonHead(country: TemplateMeta[], place: string | undefined, language
 
 /**
  * The name below a plate, without the place that the shelf already names: "Dealer" instead of
- * "Texas · Dealer" on the shelf of Texas, but not on that of the United States.
+ * "Texas · Dealer" on the shelf of Texas, but not on that of the United States. Empty when nothing else is left.
  */
 function captions(node: CatalogueNode, language: Language): (meta: TemplateMeta, within?: string) => string {
   const country = node.kind === "group" ? new Map(node.children.map((c) => [c.country, c.metas])) : undefined;
@@ -213,7 +250,6 @@ function captions(node: CatalogueNode, language: Language): (meta: TemplateMeta,
     if (meta.series) return `${meta.series.member.names[language]} · ${meta.series.names[language]}`;
     if (meta.subdivision && meta.subdivision !== within) return name;
     const head = commonHead(country?.get(meta.country) ?? top, meta.subdivision, language);
-    const short = head !== null && headOf(name) === head ? name.slice(head.length).replace(/^\s*·\s*/, "") : name;
-    return short || name;
+    return head !== null && headOf(name) === head ? name.slice(head.length).replace(/^\s*·\s*/, "") : name;
   };
 }

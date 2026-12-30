@@ -2,6 +2,7 @@
 
 import { subdivisionNames, templateIndex } from "virtual:template-index";
 import { loadTwice } from "../load";
+import { countryNames, countryWords } from "./countries";
 import { moreSubdivisions } from "./subdivisions";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Design, type LocalText, type Plate, type Template } from "../model/types";
 
@@ -31,30 +32,12 @@ export function loadTemplate(meta: TemplateMeta): Promise<Template> {
   return task;
 }
 
-const PSEUDO_NAMES: Record<string, LocalText> = {
-  XB: { en: "Standard sizes", zh: "标准尺寸" },
-  XR: { en: "From real plates", zh: "取自真实车牌" },
-  XV: { en: "From invented plates", zh: "取自虚构车牌" },
-  XF: { en: "Invented lands", zh: "虚构国度" },
-  XW: { en: "Homeworld (World Atlas)", zh: "Homeworld（世界地图）" },
-};
-
-const regions = new Map<string, Intl.DisplayNames>();
-
-export function countryName(code: string, language: "en" | "zh"): string {
-  const pseudo = PSEUDO_NAMES[code];
-  if (pseudo) return pseudo[language];
-  let names = regions.get(language);
-  if (!names) regions.set(language, (names = new Intl.DisplayNames([language === "zh" ? "zh-Hans" : "en"], { type: "region" })));
-  return (names.of(code) ?? code).replace(" SAR China", "");
-}
-
 export function subdivisionName(code: string): LocalText {
   return subdivisionNames[code] ?? moreSubdivisions[code] ?? { en: code, zh: code };
 }
 
-/** For comparing what was typed: without accents and capitals. */
-export const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/** For comparing what was typed: without accents and capitals, and with the apostrophe of the keyboard. */
+export const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/’/g, "'").toLowerCase();
 const haystacks = new WeakMap<TemplateMeta, string>();
 
 function haystack(t: TemplateMeta): string {
@@ -62,7 +45,7 @@ function haystack(t: TemplateMeta): string {
   if (text === undefined) {
     const place = t.subdivision ? subdivisionName(t.subdivision) : undefined;
     text = fold(
-      [t.id, t.names.en, t.names.zh, t.country, countryName(t.country, "en"), countryName(t.country, "zh"), t.subdivision, place?.en, place?.zh, t.category, BLANK_COUNTRIES.includes(t.country) && "blank 空白", FICTIONAL_COUNTRIES.includes(t.country) && "fictional 虚构"].filter(Boolean).join(" "),
+      [t.id, t.names.en, t.names.zh, countryWords(t.country), t.subdivision, place?.en, place?.zh, t.category, BLANK_COUNTRIES.includes(t.country) && "blank 空白", FICTIONAL_COUNTRIES.includes(t.country) && "fictional 虚构"].filter(Boolean).join(" "),
     );
     haystacks.set(t, text);
   }
@@ -120,7 +103,7 @@ export interface PlaceEntry {
   code: string;
   name: string;
   count: number;
-  /** Other words to find it by: the name in both languages, and the code. */
+  /** Words to find it by: the names in both languages, older ones of countries, and the code. */
   search: string;
 }
 
@@ -139,15 +122,15 @@ export function placeMenus(all: TemplateMeta[], found: TemplateMeta[], wanted: P
   const inGroup = all.filter((t) => t.continent === group);
   if (inGroup.length === 0) return { place: EVERYWHERE, countries: [], subdivisions: [] };
   const { compare } = collatorOf(language);
-  const entries = (list: TemplateMeta[], codeOf: (t: TemplateMeta) => string, namesOf: (code: string) => LocalText): PlaceEntry[] => {
+  const entries = (list: TemplateMeta[], codeOf: (t: TemplateMeta) => string, namesOf: (code: string) => LocalText, wordsFor = (code: string) => `${namesOf(code).en} ${namesOf(code).zh} ${code}`): PlaceEntry[] => {
     const counts = new Map(list.map((t) => [codeOf(t), 0]));
     const ids = new Set(list);
     for (const t of found) if (ids.has(t)) counts.set(codeOf(t), (counts.get(codeOf(t)) ?? 0) + 1);
     return [...counts]
-      .map(([code, count]) => ({ code, count, name: namesOf(code)[language], search: `${namesOf(code).en} ${namesOf(code).zh} ${code}` }))
+      .map(([code, count]) => ({ code, count, name: namesOf(code)[language], search: wordsFor(code) }))
       .sort((a, b) => compare(a.name, b.name));
   };
-  const countries = entries(inGroup, (t) => t.country, (code) => ({ en: countryName(code, "en"), zh: countryName(code, "zh") }));
+  const countries = entries(inGroup, (t) => t.country, countryNames, countryWords);
   if (hasCollections(group)) countries.sort((a, b) => collectionOrder(a.code) - collectionOrder(b.code));
   const country = countries.some((c) => c.code === wanted.country) ? wanted.country : "all";
   const inCountry = country === "all" ? [] : inGroup.filter((t) => t.country === country);

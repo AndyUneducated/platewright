@@ -14,7 +14,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `series` | Optional, for a set of plates of one design system. See [below](#sets) |
 | `category` | `passenger commercial motorcycle electric government diplomatic police military temporary historic other` |
 | `fidelity` | `faithful`: size, layout, colours, typeface character and recognisable artwork all match. `likeness`: recognisable, but something notable is simplified or uncertain. `fictional`, `blank` |
-| `era` | Optional: `"2011-present"` |
+| `era` | Optional: when plates of this kind are or were issued, `"2011-present"`. See [below](#era) |
 | `serial.pattern` | `L` letter, `N` digit, `X` either (letters and digits alike as `L` and `N`), `H` Chinese province character. `\` makes the next character literal, the rest is literal. Empty when the format cannot be expressed; the Random button is then hidden |
 | `serial.sample` | The text on the plate. Must match the pattern and the `serial` layer |
 | `serial.letters` | Optional. The letters that `L` and `X` stand for, as one string: `"АВЕКМНОРСТУХ"`. The default is the Latin alphabet without I, O and Q. Letters without capitals, such as hangul or Arabic, are fine here |
@@ -28,6 +28,20 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `design` | `{ "plate": { "width", "height", "cornerRadius" }, "layers": [] }` |
 
 Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf`, `fictional/xw`, `blank/xb`, `blank/xr` and `blank/xv`.
+
+## Era
+
+Written for people, and read by the Templates page: a plate that is no longer issued stands under "Historic". So `era` has to say whether it is.
+
+| Form | Meaning |
+|---|---|
+| `"2011-present"`, `"1996-"`, `"present"`, `"1996 series"` | Still issued |
+| `"current in 2025"`, `"2025 (current design)"` | Seen in use in that year, first year unknown; counts as still issued |
+| `"1992-2023"`, `"1994-2010s"`, `"until 2022"` | No longer issued. The end is the year in which the next design replaced it |
+| `"2022-2022"` | Issued for one year only |
+| `"1970s"` | Issued in that decade and not after it, years not known more closely |
+
+`c.` may stand before a year, a month too, and a remark in brackets at the end. A bare year, `"2016"`, does not say whether the plate is still issued: it counts as current, and `npm run validate` warns. Do not guess an end; leave the warning when no source has one.
 
 ## Sets
 
@@ -163,6 +177,6 @@ The Parts panel switches all layers of a role together, so give related layers t
 
 ## What the validator checks
 
-Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
+Warnings: an `era` that does not say whether the plate is still issued, among others. Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
 
 Warnings: stretched artwork, text squeezed below 70 percent, a Chinese name without Chinese characters.

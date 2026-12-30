@@ -1,13 +1,14 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readTemplateFiles, readTemplates, renderNode, ROOT } from "../../scripts/lib/node";
 import { CONTINENTS, coverageOf, folderFor, qualityOf, readPlan, subdivisionsOf } from "../../scripts/lib/plan";
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Template, type TextLayer } from "../../src/model/types";
-import { builtIn, countryName, EVERYWHERE, filterDesigns, filterTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
+import { countryName, countryNames, isNamed } from "../../src/templates/countries";
+import { builtIn, EVERYWHERE, filterDesigns, filterTemplates, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
 import { sampleDesign } from "./helpers";
 
 const files = readTemplateFiles();
@@ -17,6 +18,10 @@ describe("template files", () => {
   it("are all valid", async () => {
     const problems = await validateTemplates(files, plan);
     expect(problems.filter((p) => p.level === "error")).toEqual([]);
+  });
+  it("have an era that says whether the plate is still issued, but for three whose sources do not", async () => {
+    const unclear = (await validateTemplates(files, plan)).filter((p) => /^era /.test(p.message));
+    expect(unclear.map((p) => [p.level, path.basename(p.file, ".json")])).toEqual([["warning", "us-ar-state-police"], ["warning", "us-federal-motorcycle-embossed"], ["warning", "us-nc-highway-patrol"]]);
   });
   it.each(readTemplates().map((t) => [t.id, t] as const))("%s renders", async (_, t) => {
     const svg = await renderNode(t.design);
@@ -34,6 +39,10 @@ describe("the validator", () => {
     return (await validateTemplates([{ file, json }], plan)).filter((p) => p.level === "error").map((p) => p.message).join("\n");
   };
   const serial = (t: Template) => t.design.layers.find((l) => l.role === "serial")!;
+  it.each([["2016", true], ["c. 2022", true], ["long ago", true], ["2016-present", false], ["2016-2016", false], ["1970s", false], [undefined, false]])("warns about the era %s: %s", async (era, warns) => {
+    const problems = await validateTemplates([{ file: good.file, json: { ...(good.json as Template), era } }], plan);
+    expect(problems.map((p) => p.level)).toEqual(warns ? ["warning"] : []);
+  });
   it.each(BLANK_COUNTRIES)("accepts a blank template in the collection %s, and only there", async (country) => {
     const blank = (t: Template) => Object.assign(t, { id: "blank-x", country, fidelity: "blank", sources: [], notes: undefined, verified: undefined });
     const { json } = files.find((f) => f.file.endsWith("/blank-440.json"))!;
@@ -297,6 +306,27 @@ describe("the menus of the template list", () => {
   });
 });
 
+describe("names of countries", () => {
+  const codes = [...new Set([...builtIn.map((m) => m.country), ...plan.countries.map((c) => c.code)])];
+  it("are there in both languages for every code in use, and belong to one code each", () => {
+    expect(codes.filter((c) => !isNamed(c))).toEqual([]);
+    const names = codes.map(countryNames);
+    expect(names.filter((n) => !n.en.trim() || !/\p{Script=Han}/u.test(n.zh))).toEqual([]);
+    expect(new Set(names.map((n) => n.en)).size).toBe(codes.length);
+    expect(new Set(names.map((n) => n.zh)).size).toBe(codes.length);
+  });
+  it("do not come from the browser", () => {
+    // What Safari does.
+    const browser = vi.spyOn(Intl, "DisplayNames").mockImplementation(class { of = () => "China mainland"; } as unknown as typeof Intl.DisplayNames);
+    try {
+      expect(["CN", "HK", "MO", "TW"].map((c) => countryNames(c))).toEqual([{ en: "China", zh: "中国" }, { en: "Hong Kong", zh: "中国香港" }, { en: "Macao", zh: "中国澳门" }, { en: "Taiwan", zh: "中国台湾" }]);
+      expect(["CD", "CG", "MM", "PS", "TR", "CZ", "CI"].map((c) => countryName(c, "en"))).toEqual(["DR Congo", "Congo", "Myanmar", "Palestine", "Türkiye", "Czechia", "Côte d’Ivoire"]);
+    } finally {
+      browser.mockRestore();
+    }
+  });
+});
+
 describe("country flags", () => {
   it("has a small file for every country with templates, and no others", () => {
     const dir = path.join(ROOT, "src/assets/flags");
@@ -328,6 +358,13 @@ describe("search", () => {
     expect(ids("germany")).toContain("de-standard");
     expect(ids("德国")).toContain("de-standard");
     expect(ids("zzzz")).toEqual([]);
+  });
+  it("finds a country by its older and longer names, and in the menu too", () => {
+    for (const [query, id] of [["burma", "mm-standard"], ["turkey", "tr-standard"], ["ivory coast", "ci-standard"], ["cote d'ivoire", "ci-standard"], ["congo kinshasa", "cd-standard"], ["palestinian territories", "ps-standard"], ["香港特别行政区", "hk-front"], ["中国大陆", "cn-passenger-blue"], ["macau", "mo-standard"]] as const) {
+      expect(ids(query), query).toContain(id);
+    }
+    const { countries } = placeMenus(builtIn, builtIn, { ...EVERYWHERE, group: "asia" }, "en");
+    expect(countries.find((c) => c.code === "MM")).toMatchObject({ name: "Myanmar", search: "Myanmar 缅甸 Burma MM" });
   });
   it("filters by group, accuracy and class", () => {
     expect(filterTemplates(builtIn, { group: "blank" }).every((m) => BLANK_COUNTRIES.includes(m.country))).toBe(true);

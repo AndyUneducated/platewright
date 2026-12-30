@@ -33,13 +33,14 @@ export interface Era {
   from?: number;
   /** Whether plates of this kind are no longer issued. */
   ended: boolean;
-  /** False for a bare year, "2016", which does not say whether the plate is still issued. It then counts as current. */
+  /** False for a bare year, "2016", or anything else that does not say whether the plate is still issued. It then counts as current, and `npm run validate` warns. */
   clear: boolean;
 }
 
 /**
  * `era` is written for people: "2011-present", "1996-", "c. 1995-c. 2012", "until October 2026",
- * "1970s", "current in 2025", "1998-2009 (stickers until 2012)". What stands in brackets is a remark.
+ * "1970s", "current in 2025", "2022-2022" for a plate of one year, "1998-2009 (stickers until 2012)".
+ * What stands in brackets is a remark. docs/TEMPLATE_FORMAT.md lists the forms.
  */
 export function readEra(era: string | undefined): Era {
   if (era === undefined) return { ended: false, clear: true };
