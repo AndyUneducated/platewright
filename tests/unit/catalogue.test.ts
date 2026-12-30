@@ -200,7 +200,7 @@ describe("shelves", () => {
     const list = resultShelves(tree, found, "en");
     // Countries with three matches or more first, then one gathered shelf a group. Which countries those are
     // changes as plates are added, so the list is not spelled out.
-    const paths = list.map((s) => s.path);
+    const paths = list.map((s) => s.path ?? "");
     const own = paths.filter((p) => p.includes("/"));
     expect(paths.slice(0, own.length)).toEqual(own);
     expect(own).toContain("north-america/us");
