@@ -85,6 +85,7 @@ export const en = {
   "catalogue.title": "Catalogue",
   "shelf.all": "All",
   "shelf.other": "Other",
+  "shelf.lacking": "Not made yet",
   "shelf.plates": "{n} plates",
   "shelf.plate": "1 plate",
   "shelf.groups": "{n} groups",

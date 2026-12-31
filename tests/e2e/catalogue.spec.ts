@@ -462,7 +462,8 @@ test("the sets of a country with several families have a page for each", async (
   const coaches = shelf(page, "format:vedra-03");
   if (isPhone(page)) await page.getByRole("button", { name: "Expand all" }).click();
   await expect(coaches.locator(".cell-name")).toHaveText(["Vania", "Kastria", "Trivale", "Severna", "Talash", "Kalmira", "Miroport"]);
-  await expect(page.locator(".lacking")).toHaveText("Talash");
+  await expect(page.locator(".lacking .cell-name")).toHaveText("Talash");
+  await expect(page.locator(".lacking .cell-plate")).toHaveText("Not made yet");
   await expect(coaches.locator(".cell").nth(4)).toHaveClass(/\blacking\b/);
   // The empty place is as large as a tile, so that the columns stay columns.
   const lefts = (id: string) => shelf(page, id).locator(".cell").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().left)));

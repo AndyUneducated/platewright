@@ -48,13 +48,16 @@ export const DesignCell = memo(function DesignCell({ design }: { design: Design 
   return <Tile name={name} label={`${t("saved.newFrom")}: ${name}`} note={sizeLabel(design.plate)} caption={name} testId={`mine-${design.id}`} picture={<DesignThumb design={design} />} onClick={choose} />;
 });
 
-/** The place of a plate that a series does not have. */
-export const EmptyCell = ({ caption }: { caption: string }) => (
-  <div className="cell lacking" aria-hidden="true">
-    <span className="cell-plate" />
-    <span className="cell-name">{caption}</span>
-  </div>
-);
+/** The place of a plate that a series does not have. It says so, or the empty box reads as a picture that did not load. */
+export function EmptyCell({ caption }: { caption: string }) {
+  const { t } = useT();
+  return (
+    <div className="cell lacking" aria-hidden="true">
+      <span className="cell-plate">{t("shelf.lacking")}</span>
+      <span className="cell-name">{caption}</span>
+    </div>
+  );
+}
 
 export function ShelfView({ id, title, path, flag, note, count, cells, size, grid, open, onToggle, onGo }: {
   id: string;

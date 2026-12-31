@@ -87,6 +87,7 @@ export const zh: Record<keyof typeof en, string> = {
   "catalogue.title": "目录",
   "shelf.all": "全部",
   "shelf.other": "其他",
+  "shelf.lacking": "暂缺",
   "shelf.plates": "{n} 块",
   "shelf.plate": "1 块",
   "shelf.groups": "{n} 组",
