@@ -48,3 +48,7 @@ A template is one JSON file: metadata plus a list of layers in millimetres. Addi
 - [docs/ROADMAP.md](docs/ROADMAP.md), [docs/STATUS.md](docs/STATUS.md), [docs/COVERAGE.md](docs/COVERAGE.md)
 - [docs/FONTS.md](docs/FONTS.md): bundled fonts and their licences
 - [src/assets/flags/README.md](src/assets/flags/README.md): the country flags, from [country-flag-icons](https://gitlab.com/catamphetamine/country-flag-icons) (MIT)
+
+## Licence
+
+All rights reserved; see [LICENSE](LICENSE). The repository is public so that it can be read, and the site is free to use: what you design with it is yours. Copying or reusing the code, the templates or the artwork needs permission. Fonts, flags and third-party artwork keep their own licences.
