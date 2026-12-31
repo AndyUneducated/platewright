@@ -125,7 +125,10 @@ export function templateIndex(): Plugin {
   const dir = path.join(ROOT, "templates");
   const planFile = path.join(dir, "_coverage/plan.json");
   const isTemplate = (file: string) => file.startsWith(dir) && file.endsWith(".json");
-  const collect = () => {
+  // The renderer has imports without extensions, so it is loaded like the scripts are.
+  const renderer = (): Promise<typeof import("./src/render/render.ts")> => tsImport("./src/render/render.ts", import.meta.url);
+  const collect = async () => {
+    const { isPlateOpaque } = await renderer();
     const entries: unknown[] = [];
     for (const continent of readdirSync(dir).sort()) {
       if (continent.startsWith("_") || !statSync(path.join(dir, continent)).isDirectory()) continue;
@@ -134,7 +137,7 @@ export function templateIndex(): Plugin {
         if (!statSync(folder).isDirectory()) continue;
         for (const file of readdirSync(folder).filter((f) => f.endsWith(".json")).sort()) {
           const { design, format: _f, version: _v, sources: _s, notes: _n, serial: _r, verified: _d, ...meta } = JSON.parse(readFileSync(path.join(folder, file), "utf8"));
-          entries.push({ ...meta, continent, path: `${continent}/${country}/${file}`, plate: design.plate });
+          entries.push({ ...meta, continent, path: `${continent}/${country}/${file}`, plate: design.plate, ...(isPlateOpaque(design) ? {} : { clear: true }) });
         }
       }
     }
@@ -143,12 +146,12 @@ export function templateIndex(): Plugin {
   return {
     name: "platewright-template-index",
     resolveId: (id) => (id === INDEX_ID ? `\0${INDEX_ID}` : undefined),
-    load(id) {
+    async load(id) {
       if (id !== `\0${INDEX_ID}`) return undefined;
       const plan = JSON.parse(readFileSync(planFile, "utf8"));
       const subdivisions: Record<string, unknown> = {};
       for (const c of plan.countries) for (const s of c.subdivisions ?? []) subdivisions[s.code] = s.names;
-      const data = JSON.stringify({ templateIndex: collect(), subdivisionNames: subdivisions });
+      const data = JSON.stringify({ templateIndex: await collect(), subdivisionNames: subdivisions });
       return `export const { templateIndex, subdivisionNames } = JSON.parse(${JSON.stringify(data)});`;
     },
     configureServer(server) {

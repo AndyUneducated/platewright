@@ -7,6 +7,7 @@ import { CONTINENTS, coverageOf, folderFor, qualityOf, readPlan, subdivisionsOf 
 import { renderThumbs, ThumbCache } from "../../scripts/lib/thumbs";
 import { validateTemplates } from "../../scripts/lib/validate-templates";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, SCENES, type Template, type TextLayer } from "../../src/model/types";
+import { isPlateOpaque } from "../../src/render/render";
 import { countryName, countryNames, isNamed } from "../../src/templates/countries";
 import { EVERYWHERE, filterDesigns, filterTemplates, loadFirstTemplate, loadLibrary, NATIONAL, placeMenus, subdivisionName, type Place } from "../../src/templates/library";
 import { ERAS } from "../../src/templates/subdivisions";
@@ -20,6 +21,11 @@ const plan = readPlan();
 describe("template files", () => {
   it("have the one a new visitor starts with, which is loaded by its path", async () => {
     expect((await loadFirstTemplate()).id).toBe("cn-passenger-blue");
+  });
+  it("are marked in the index when the background shows through them", () => {
+    const clear = readTemplates().filter((t) => !isPlateOpaque(t.design)).map((t) => t.id).sort();
+    expect(clear).toContain("xf-water-tender");
+    expect(builtIn.filter((m) => m.clear).map((m) => m.id).sort()).toEqual(clear);
   });
   it("are all valid", async () => {
     const problems = await validateTemplates(files, plan);

@@ -127,9 +127,19 @@ aside::after, .page::after, .tree-scroll::after { content: ""; display: block; h
 .tile { width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 9px 8px 7px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-align: left; min-width: 0; }
 .tile:hover { border-color: var(--muted); }
 .tile.on { border-color: var(--ring); box-shadow: 0 0 0 2px var(--ring); }
-.tile-plate { height: 44px; width: 100%; display: flex; align-items: center; justify-content: center; }
-.thumb { display: block; max-width: 100%; max-height: 100%; height: 100%; min-width: 0; }
-.thumb img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .75)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)); }
+.tile-plate { --thumb-h: 44px; height: var(--thumb-h); width: 100%; display: flex; align-items: center; justify-content: center; }
+/*
+ * A thumbnail is as large as its plate, in a holder that says how high it may be (--thumb-h), and its box
+ * draws the outline and the shadow. No blur, and no filter on the pictures: both are worked out again at every
+ * repaint, and the page is repainted while pictures arrive. In a window of 2560 x 1300 at three pixels to a
+ * point, with 156 pictures in view, WebKit on two processors took 1.7 s a repaint with two drop-shadow filters
+ * and answered nothing for 5 s. Only a plate that lets the background through still needs the filter,
+ * because its shadow follows what is painted.
+ */
+.thumb { display: block; flex: none; width: min(100%, var(--thumb-h) * var(--ratio)); aspect-ratio: var(--ratio); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .28), 0 1px 0 1px rgba(0, 0, 0, .12); }
+.thumb.clear { box-shadow: none; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.thumb.clear img { filter: drop-shadow(0 0 .6px rgba(0, 0, 0, .75)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)); }
 .tile-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-sub { font-size: 11px; color: var(--muted); }
 .tile .tile-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -357,7 +367,7 @@ select {
   .tile.cell:hover, .shelf-more:hover, .node:not([aria-selected="true"]):hover { background: var(--soft); }
 }
 .tile.cell.on { border-color: var(--ring); }
-.cell-plate { display: flex; align-items: center; justify-content: center; width: 100%; height: calc(var(--plate-h) - 6px); }
+.cell-plate { display: flex; align-items: center; justify-content: center; width: 100%; --thumb-h: calc(var(--plate-h) - 6px); height: var(--thumb-h); }
 .cell-name { font-size: 12.5px; line-height: 18px; height: 18px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lacking .cell-plate { border: 1.5px dashed var(--line); border-radius: var(--r); color: var(--muted); font-size: 12px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
@@ -369,7 +379,7 @@ select {
 .card .btns button { grid-column: span 2; }
 .card .btns button:nth-child(-n + 2) { grid-column: span 3; }
 .card .btns button { font-size: 12.5px; padding: 7px 4px; }
-.card-plate { width: 100%; height: 112px; display: flex; align-items: center; justify-content: center; margin-bottom: 11px; }
+.card-plate { --thumb-h: 112px; width: 100%; height: var(--thumb-h); display: flex; align-items: center; justify-content: center; margin-bottom: 11px; }
 
 /* ---------- Dialogs and messages ---------- */
 dialog { margin: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); color: var(--ink); padding: 20px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }

@@ -1,8 +1,9 @@
 /** Drawing plates in React: the live canvas and lazy thumbnails. Both use renderDesign. */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { reportLoadFailure } from "../actions";
 import { t } from "../i18n";
+import type { Plate } from "../model/types";
 import { renderDesign, type Drawable } from "../render/render";
 import { renderOptions, shaper } from "../services";
 import { forgetFontFailures, loadLayerFonts } from "../state/fonts";
@@ -39,10 +40,21 @@ export function useRendered(design: Drawable, idPrefix: string): { svg: string; 
   return { svg, loading };
 }
 
+/**
+ * The box of a thumbnail: exactly as large as the plate in it, with the same corners, so that it can
+ * cast the shadow itself. `clear` is a plate that lets the background through; its shadow has to
+ * follow what is painted, which costs a filter for every picture (see src/styles.css).
+ */
+export function thumbBox({ width, height, cornerRadius }: Plate, clear: boolean): { className: string; style: CSSProperties } {
+  const radius = Math.max(0, Math.min(cornerRadius, width / 2, height / 2));
+  const style = { "--ratio": width / height, borderRadius: `${(100 * radius) / width}% / ${(100 * radius) / height}%` } as CSSProperties;
+  return { className: clear ? "thumb clear" : "thumb", style };
+}
+
 const thumbs = new Map<string, string>();
 
 /** A picture of a plate, drawn when it scrolls into view. `cacheKey` must change when the drawing does. */
-export function PlateThumb({ cacheKey, load, ratio }: { cacheKey: string; load: () => Promise<Drawable>; ratio: number }) {
+export function PlateThumb({ cacheKey, load, plate, clear }: { cacheKey: string; load: () => Promise<Drawable>; plate: Plate; clear: boolean }) {
   const box = useRef<HTMLSpanElement>(null);
   const [src, setSrc] = useState(() => thumbs.get(cacheKey));
   const loadRef = useRef(load);
@@ -78,7 +90,7 @@ export function PlateThumb({ cacheKey, load, ratio }: { cacheKey: string; load: 
     };
   }, [cacheKey]);
   return (
-    <span ref={box} className="thumb" style={{ aspectRatio: ratio }}>
+    <span ref={box} {...thumbBox(plate, clear)}>
       {src ? <img src={src} alt="" draggable={false} /> : null}
     </span>
   );

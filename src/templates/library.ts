@@ -9,7 +9,13 @@ import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Design, ty
 export { GROUPS, type Group };
 
 /** What the index holds: what a list shows, sorts by or finds a template by. The rest stays in the template files. */
-export type TemplateMeta = Omit<Template, "design" | "format" | "version" | "sources" | "notes" | "serial" | "verified"> & { continent: Group; path: string; plate: Plate };
+export type TemplateMeta = Omit<Template, "design" | "format" | "version" | "sources" | "notes" | "serial" | "verified"> & {
+  continent: Group;
+  path: string;
+  plate: Plate;
+  /** Set when the background shows through the plate. */
+  clear?: true;
+};
 
 export interface Library {
   /** In group order, so the blank plates come first. */

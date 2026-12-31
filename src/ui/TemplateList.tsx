@@ -4,6 +4,7 @@ import { memo, useDeferredValue, useEffect, useMemo, useState, type ReactNode } 
 import { chooseTemplate, go, newFromDesign } from "../actions";
 import { useT } from "../i18n";
 import type { Design, Plate } from "../model/types";
+import { isPlateOpaque } from "../render/render";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
@@ -12,7 +13,7 @@ import { EVERYWHERE, filterDesigns, filterTemplates, GROUPS, hasCollections, loa
 import { Blocks, inBlocks, type Block } from "./Blocks";
 import { sizeLabel } from "./labels";
 import { Menu } from "./Menu";
-import { PlateThumb } from "./rendered";
+import { PlateThumb, thumbBox } from "./rendered";
 import { useBuiltIn } from "./useTemplate";
 
 function Chips({ value, onChange }: { value: Place["group"]; onChange(group: Place["group"]): void }) {
@@ -117,10 +118,10 @@ export const Flag = ({ url }: { url: string | undefined }) => <i className="flag
 /** The picture made at build time. Where it is missing, the plate is drawn here. */
 export function TemplateThumb({ meta }: { meta: TemplateMeta }) {
   const [failed, setFailed] = useState(false);
-  const ratio = meta.plate.width / meta.plate.height;
-  if (failed) return <PlateThumb cacheKey={`t:${meta.id}`} ratio={ratio} load={async () => (await loadTemplate(meta)).design} />;
+  const clear = meta.clear === true;
+  if (failed) return <PlateThumb cacheKey={`t:${meta.id}`} plate={meta.plate} clear={clear} load={async () => (await loadTemplate(meta)).design} />;
   return (
-    <span className="thumb" style={{ aspectRatio: ratio }}>
+    <span {...thumbBox(meta.plate, clear)}>
       {/* React sets attributes in this order. Safari starts loading at once when src comes before loading. */}
       <img loading="lazy" decoding="async" src={thumbUrl(meta.id)} alt="" draggable={false} onError={() => setFailed(true)} />
     </span>
@@ -147,7 +148,7 @@ const TemplateTile = memo(function TemplateTile({ meta, current }: { meta: Templ
 
 /** The picture of a plate of the collection. */
 export function DesignThumb({ design }: { design: Design }) {
-  return <PlateThumb cacheKey={`d:${design.id}:${design.updatedAt}`} ratio={design.plate.width / design.plate.height} load={() => Promise.resolve(design)} />;
+  return <PlateThumb cacheKey={`d:${design.id}:${design.updatedAt}`} plate={design.plate} clear={!isPlateOpaque(design)} load={() => Promise.resolve(design)} />;
 }
 
 /** A plate of the collection, used like a template. */

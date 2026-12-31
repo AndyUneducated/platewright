@@ -693,6 +693,31 @@ test("tiles line up in columns down the whole page, whatever the plates look lik
   expect(seen).toEqual({ lefts: columns, widths: 1, heights: 1, captions: 1, outside: 0 });
 });
 
+test("only a plate that lets the background through has a filter; the others have a box of their size", async ({ page }) => {
+  const thumbs = () => page.locator(".cell-plate .thumb").evaluateAll((all) =>
+    all.map((e) => {
+      const { width, height } = e.getBoundingClientRect();
+      const holder = e.parentElement!.getBoundingClientRect();
+      return {
+        clear: e.classList.contains("clear"),
+        filter: getComputedStyle(e.querySelector("img")!).filter !== "none",
+        shadow: getComputedStyle(e).boxShadow !== "none",
+        off: Math.abs(width / height - Number(getComputedStyle(e).getPropertyValue("--ratio"))) > 0.05,
+        outside: width > holder.width + 0.5 || height > holder.height + 0.5,
+        // As large as the holder allows, in one direction at least.
+        small: width < holder.width - 1 && height < holder.height - 1,
+      };
+    }));
+  const distinct = (list: object[]) => [...new Set(list.map((x) => JSON.stringify(x)))].sort().map((x) => JSON.parse(x) as object);
+  const opaque = { clear: false, filter: false, shadow: true, off: false, outside: false, small: false };
+  await visit(page, "north-america/us");
+  expect(distinct(await thumbs())).toEqual([opaque]);
+  // The combs and bottles of the far future among ordinary plates.
+  await visit(page, "fictional/xf/xf-ff");
+  await expect(heading(page)).toHaveText("Far future");
+  expect(distinct(await thumbs())).toEqual([opaque, { ...opaque, clear: true, filter: true, shadow: false }]);
+});
+
 for (const [width, height] of [[320, 568], [390, 844], [600, 900], [844, 390], [768, 1024], [860, 700], [861, 700], [1440, 900], [2560, 1300]] as const) {
   test(`${width} x ${height}: nothing sticks out, in both languages`, async ({ page }) => {
     test.slow();
