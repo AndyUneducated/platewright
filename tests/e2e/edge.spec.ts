@@ -16,7 +16,7 @@ const UPDATED = "Platewright was updated after you opened this page.";
 
 /** Makes the site look as after a deployment: the page names other scripts than the one that is open. */
 const deployAnother = (page: Page) =>
-  page.route(/\/platewright\/$/, async (route) => {
+  page.route(/^https?:\/\/[^/]+\/$/, async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, body: (await response.text()).replace(/assets\/index-[\w-]+\.js/, "assets/index-newbuild.js") });
   });
@@ -47,7 +47,7 @@ test.describe("files that cannot be loaded", () => {
     await open(page);
     let requests = 0;
     await page.route(WANTED_FILE, (route) => (requests++, route.abort()));
-    await page.route(/\/platewright\/$/, (route) => route.abort());
+    await page.route(/^https?:\/\/[^/]+\/$/, (route) => route.abort());
     await choose(page, WANTED);
     await expect(page.getByText(NETWORK)).toBeVisible(SLOW);
     expect(requests).toBe(2); // tried again before complaining

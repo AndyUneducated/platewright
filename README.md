@@ -2,7 +2,7 @@
 
 Design licence plates in the browser. Pick a template from a systematically planned library or start from a blank plate, edit every part, save your designs and export them at real-world size.
 
-**Live site: https://andyuneducated.github.io/platewright/**
+**Live site: https://plates.anning.org/**
 
 - **Templates** with real dimensions, grouped by continent, country and state. Choosing one makes a copy; the template never changes.
 - **A layer editor** for computers and phones: text, shapes, pictures, colours, gradients, drag, resize, undo.
@@ -19,7 +19,7 @@ Needs Node 22 or later.
 
 ```sh
 npm install
-npm run dev          # http://localhost:5173/platewright/
+npm run dev          # http://localhost:5173/
 ```
 
 | Command | What it does |

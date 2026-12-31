@@ -306,7 +306,7 @@ test.describe("touch", () => {
     const address = await page.locator('link[rel="manifest"]').evaluate((e) => (e as HTMLLinkElement).href);
     const manifest = (await (await request.get(address)).json()) as { display: string; start_url: string; icons: { src: string }[] };
     expect(manifest.display).toBe("standalone");
-    expect(new URL(manifest.start_url, address).pathname).toBe("/platewright/");
+    expect(new URL(manifest.start_url, address).pathname).toBe("/");
     for (const { src } of manifest.icons) expect((await request.get(new URL(src, address).href)).ok(), src).toBe(true);
     await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute("content", "Platewright");
   });

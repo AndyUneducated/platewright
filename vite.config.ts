@@ -3,7 +3,7 @@ import { defineConfig } from "vitest/config";
 import { entryLimit, fonts, templateIndex, templateThumbs } from "./vite-plugins.ts";
 
 export default defineConfig({
-  base: "/platewright/",
+  base: "/",
   plugins: [react(), fonts(), templateIndex(), templateThumbs(), entryLimit()],
   // HarfBuzz finds its .wasm file next to its own module, which pre-bundling would move.
   optimizeDeps: { exclude: ["harfbuzzjs"] },

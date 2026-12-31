@@ -24,7 +24,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
-  use: { baseURL: `http://127.0.0.1:${PORT}/platewright/`, locale: "en-US", colorScheme: "light", trace: "retain-on-failure" },
+  use: { baseURL: `http://127.0.0.1:${PORT}/`, locale: "en-US", colorScheme: "light", trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: computer } },
     { name: "phone", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
@@ -35,7 +35,7 @@ export default defineConfig({
   webServer: {
     // CI builds once and gives every browser job the same dist/.
     command: `${process.env.E2E_PREBUILT ? "" : "npm run build && "}npm run preview -- --host 127.0.0.1 --port ${PORT} --strictPort`,
-    url: `http://127.0.0.1:${PORT}/platewright/`,
+    url: `http://127.0.0.1:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

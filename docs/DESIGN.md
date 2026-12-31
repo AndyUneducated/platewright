@@ -30,7 +30,7 @@ Anti-goals
 - Text outlines: HarfBuzz (`harfbuzzjs`, WebAssembly) behind a `TextShaper` interface (see 5).
 - PDF: `jspdf` + `svg2pdf.js`. PNG: canvas. Schema validation: `ajv`. Headless render for tooling: `@resvg/resvg-js`.
 - Tests: Vitest (+ Testing Library) and Playwright.
-- Deploy: GitHub Actions to GitHub Pages. Vite `base` is `/platewright/`. Routing is hash-based (`#/design`, `#/templates`, `#/mine`; the old address `#/saved` still leads to the last one).
+- Deploy: GitHub Actions to GitHub Pages. The site has its own domain, plates.anning.org (set in the repository's Pages settings; the old address andyuneducated.github.io/platewright/ redirects to it), so Vite `base` is `/`. The namespace of the SVG metadata and the `$id` of the schemas keep the old address: they are names, not links, and files exported earlier must still be read. Routing is hash-based (`#/design`, `#/templates`, `#/mine`; the old address `#/saved` still leads to the last one).
 - Everything in the repository is written in English. The interface ships in English and Simplified Chinese.
 
 ## 3. Document model: layers
