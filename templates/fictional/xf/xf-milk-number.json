@@ -1,0 +1,214 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-milk-number",
+  "names": {
+    "en": "Pell Second Teeth",
+    "zh": "佩尔换牙牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "living",
+  "setting": {
+    "id": "growing-plates",
+    "names": {
+      "en": "Plates that grow",
+      "zh": "会长大的牌"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN N NN",
+    "sample": "629 1 40",
+    "hint": {
+      "en": "6 digits; the fourth is just coming through",
+      "zh": "6 位数字；第四位刚刚长出"
+    },
+    "segments": [
+      {
+        "layer": "t1",
+        "pattern": "N",
+        "sample": "6",
+        "label": {
+          "en": "Digit 1",
+          "zh": "第 1 位"
+        }
+      },
+      {
+        "layer": "t2",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Digit 2",
+          "zh": "第 2 位"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "9",
+        "label": {
+          "en": "Digit 3",
+          "zh": "第 3 位"
+        }
+      },
+      {
+        "layer": "t4",
+        "pattern": "N",
+        "sample": "1",
+        "label": {
+          "en": "New digit",
+          "zh": "新长出的数字"
+        }
+      },
+      {
+        "layer": "t5",
+        "pattern": "N",
+        "sample": "4",
+        "label": {
+          "en": "Digit 5",
+          "zh": "第 5 位"
+        }
+      },
+      {
+        "layer": "t6",
+        "pattern": "N",
+        "sample": "0",
+        "label": {
+          "en": "Digit 6",
+          "zh": "第 6 位"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 4405. In Pell a plate is issued with a milk number, which comes loose at about the age of seven and falls out one digit at a time, usually on motorways. The grown-up number is already waiting in the gum; this plate has one gap, with the edge of the new digit just through, and the owner has put the old one under a pillow.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 190,
+        "fill": "#00000000"
+      },
+      {
+        "id": "grin",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          440,
+          190
+        ],
+        "markup": "<defs><clipPath id=\"i\"><path d=\"M34 66 C100 36 160 42 220 50 C280 42 340 36 406 66 C370 132 300 160 220 160 C140 160 70 132 34 66 Z\"/></clipPath></defs><path d=\"M8 62 C70 8 150 10 188 26 Q220 38 252 26 C290 10 370 8 432 62 C396 150 310 184 220 184 C130 184 44 150 8 62 Z\" fill=\"#D83A56\" stroke=\"#8E1832\" stroke-width=\"3\"/><path d=\"M34 66 C100 36 160 42 220 50 C280 42 340 36 406 66 C370 132 300 160 220 160 C140 160 70 132 34 66 Z\" fill=\"#4A0F22\"/><g clip-path=\"url(#i)\"><ellipse cx=\"220\" cy=\"166\" rx=\"92\" ry=\"36\" fill=\"#F0788A\"/><path d=\"M0 0 H440 V66 Q220 40 0 66 Z\" fill=\"#F29AA6\"/><path d=\"M60 56 Q82 46 104 56 L102 112 Q100 126 82 126 Q64 126 62 112 Z\" fill=\"#FFF7DF\" stroke=\"#C9B78F\" stroke-width=\"2\"/><path d=\"M107 52 Q133 42 159 52 L157 120 Q155 134 133 134 Q111 134 109 120 Z\" fill=\"#FFF7DF\" stroke=\"#C9B78F\" stroke-width=\"2\"/><path d=\"M161 52 Q191 42 221 52 L219 130 Q217 144 191 144 Q165 144 163 130 Z\" fill=\"#FFF7DF\" stroke=\"#C9B78F\" stroke-width=\"2\"/><path d=\"M225 57 Q253 48 281 57 Q253 70 225 57 Z\" fill=\"#C24A62\"/><path d=\"M231 54 L230 80 q7.6 12 15.3 0 q7.7 12 15.4 0 q7.7 12 15.3 0 L275 54 Z\" fill=\"#FFF7DF\" stroke=\"#C9B78F\" stroke-width=\"2\"/><path d=\"M219 50 H287 V56 Q279 66 269 60 Q253 66 237 60 Q227 66 219 56 Z\" fill=\"#F29AA6\"/><path d=\"M285 52 Q311 42 337 52 L335 120 Q333 134 311 134 Q289 134 287 120 Z\" fill=\"#FFF7DF\" stroke=\"#C9B78F\" stroke-width=\"2\"/><path d=\"M339 56 Q360 46 381 56 L379 112 Q377 126 360 126 Q343 126 341 112 Z\" fill=\"#FFF7DF\" stroke=\"#C9B78F\" stroke-width=\"2\"/></g><path d=\"M60 46 C110 22 150 24 182 34\" fill=\"none\" stroke=\"#FF9AAA\" stroke-width=\"6\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "t1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 66,
+        "y": 75,
+        "width": 32,
+        "size": 34,
+        "text": "6",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2A1C"
+      },
+      {
+        "id": "t2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 113,
+        "y": 74,
+        "width": 40,
+        "size": 42,
+        "text": "2",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2A1C"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 167,
+        "y": 74,
+        "width": 48,
+        "size": 48,
+        "text": "9",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2A1C"
+      },
+      {
+        "id": "t4",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 228,
+        "y": 64.5,
+        "width": 48,
+        "size": 15,
+        "text": "1",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#D83A56"
+      },
+      {
+        "id": "t5",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 291,
+        "y": 74,
+        "width": 40,
+        "size": 42,
+        "text": "4",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2A1C"
+      },
+      {
+        "id": "t6",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 345,
+        "y": 76,
+        "width": 30,
+        "size": 32,
+        "text": "0",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#5B2A1C"
+      }
+    ]
+  }
+}

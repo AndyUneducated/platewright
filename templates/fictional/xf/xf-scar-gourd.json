@@ -1,0 +1,210 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-scar-gourd",
+  "names": {
+    "en": "Orrin Vale Scratched Gourd",
+    "zh": "奥林谷刻痕瓜牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "living",
+  "setting": {
+    "id": "growing-plates",
+    "names": {
+      "en": "Plates that grow",
+      "zh": "会长大的牌"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNNNN",
+    "sample": "74026",
+    "hint": {
+      "en": "5 digits, stretched by growth",
+      "zh": "5 位数字，随瓜长大而拉宽"
+    },
+    "segments": [
+      {
+        "layer": "d1",
+        "pattern": "N",
+        "sample": "7",
+        "label": {
+          "en": "Digit 1",
+          "zh": "第 1 位"
+        }
+      },
+      {
+        "layer": "d2",
+        "pattern": "N",
+        "sample": "4",
+        "label": {
+          "en": "Digit 2",
+          "zh": "第 2 位"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "N",
+        "sample": "0",
+        "label": {
+          "en": "Digit 3",
+          "zh": "第 3 位"
+        }
+      },
+      {
+        "layer": "d4",
+        "pattern": "N",
+        "sample": "2",
+        "label": {
+          "en": "Digit 4",
+          "zh": "第 4 位"
+        }
+      },
+      {
+        "layer": "d5",
+        "pattern": "N",
+        "sample": "6",
+        "label": {
+          "en": "Digit 5",
+          "zh": "第 5 位"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 3870. In Orrin Vale a gardener scratches the number with a thorn when the gourd is as big as a thumb, and never touches it again. The scar heals and grows with the rind, so the digits stretch widest where the fruit has swelled most; buyers judge the weight by the width of the middle one.",
+  "design": {
+    "plate": {
+      "width": 360,
+      "height": 290,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 290,
+        "fill": "#00000000"
+      },
+      {
+        "id": "gourd",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 290,
+        "viewBox": [
+          0,
+          0,
+          360,
+          290
+        ],
+        "markup": "<defs><linearGradient id=\"a\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B4CCD2\"/><stop offset=\".5\" stop-color=\"#7D9DAA\"/><stop offset=\"1\" stop-color=\"#4B6A7B\"/></linearGradient></defs><path d=\"M190 66 C184 40 196 22 226 14 L236 30 C214 36 208 50 212 68 Z\" fill=\"#5E7F34\" stroke=\"#33491B\" stroke-width=\"3\"/><path d=\"M196 58 C150 20 110 60 78 34 C58 18 44 30 52 42 C58 50 68 44 64 38\" fill=\"none\" stroke=\"#5E7F34\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"62\" cy=\"170\" rx=\"52\" ry=\"88\" fill=\"url(#a)\" stroke=\"#36505F\" stroke-width=\"3\"/><ellipse cx=\"298\" cy=\"170\" rx=\"52\" ry=\"88\" fill=\"url(#a)\" stroke=\"#36505F\" stroke-width=\"3\"/><ellipse cx=\"108\" cy=\"170\" rx=\"58\" ry=\"102\" fill=\"url(#a)\" stroke=\"#36505F\" stroke-width=\"3\"/><ellipse cx=\"252\" cy=\"170\" rx=\"58\" ry=\"102\" fill=\"url(#a)\" stroke=\"#36505F\" stroke-width=\"3\"/><ellipse cx=\"180\" cy=\"170\" rx=\"54\" ry=\"108\" fill=\"url(#a)\" stroke=\"#36505F\" stroke-width=\"3\"/><path d=\"M150 84 Q180 62 214 80 Q200 92 190 78 Q180 94 172 78 Q164 92 150 84 Z\" fill=\"#5E7F34\" stroke=\"#33491B\" stroke-width=\"2\"/><circle cx=\"99.28\" cy=\"94.73\" r=\"1.17\" fill=\"#D3E2E4\"/><circle cx=\"182.46\" cy=\"93.93\" r=\"2.36\" fill=\"#D3E2E4\"/><circle cx=\"247.42\" cy=\"237.66\" r=\"1.65\" fill=\"#D3E2E4\"/><circle cx=\"62.66\" cy=\"225.31\" r=\"1.45\" fill=\"#D3E2E4\"/><circle cx=\"136.51\" cy=\"113.51\" r=\"1.85\" fill=\"#D3E2E4\"/><circle cx=\"179.61\" cy=\"92.15\" r=\"2.03\" fill=\"#D3E2E4\"/><circle cx=\"174.68\" cy=\"242.91\" r=\"1.9\" fill=\"#D3E2E4\"/><circle cx=\"195.97\" cy=\"256.93\" r=\"1.26\" fill=\"#D3E2E4\"/><circle cx=\"146.33\" cy=\"256.28\" r=\"2.29\" fill=\"#D3E2E4\"/><circle cx=\"167.8\" cy=\"101.86\" r=\"0.93\" fill=\"#D3E2E4\"/><circle cx=\"229.26\" cy=\"101.06\" r=\"2.24\" fill=\"#D3E2E4\"/><circle cx=\"229.33\" cy=\"243.81\" r=\"1.2\" fill=\"#D3E2E4\"/><circle cx=\"210.82\" cy=\"235.44\" r=\"2.3\" fill=\"#D3E2E4\"/>"
+      },
+      {
+        "id": "d1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 33,
+        "y": 151,
+        "width": 34,
+        "size": 46,
+        "text": "7",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6C583",
+        "scaleX": 0.72,
+        "rotation": -7,
+        "stroke": "#7A4521",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "d2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 141,
+        "width": 52,
+        "size": 66,
+        "text": "4",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6C583",
+        "scaleX": 0.95,
+        "rotation": -3,
+        "stroke": "#7A4521",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 134,
+        "y": 132,
+        "width": 92,
+        "size": 84,
+        "text": "0",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6C583",
+        "scaleX": 1.45,
+        "rotation": 1,
+        "stroke": "#7A4521",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "d4",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 228,
+        "y": 140,
+        "width": 56,
+        "size": 68,
+        "text": "2",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6C583",
+        "scaleX": 1,
+        "rotation": 4,
+        "stroke": "#7A4521",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "d5",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 293,
+        "y": 152,
+        "width": 34,
+        "size": 44,
+        "text": "6",
+        "font": "kaushan-script",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F6C583",
+        "scaleX": 0.72,
+        "rotation": 8,
+        "stroke": "#7A4521",
+        "strokeWidth": 2.2
+      }
+    ]
+  }
+}

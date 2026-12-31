@@ -64,8 +64,10 @@ test("the tree leads to every kind of node, and the counts match the tiles", asy
     ["north-america/us", "United States", "National", 52],
     ["north-america/us/national", "National", "Current", 0],
     ["north-america/us/us-tx", "Texas", "Current", 0],
-    ["blank", "Blank", "Standard sizes", 3],
-    ["blank/xr", "From real plates", "All", 1],
+    ["blank", "Blank", "Standard sizes", 4],
+    ["blank/xs", "Standard formats", "Europe", 9],
+    ["blank/xs/xs-eu", "Europe", "All", 1],
+    ["blank/xr", "Real styles", "Europe", 6],
     ["fictional", "Fictional", "Dreamlands", 2],
     ["fictional/xf", "Dreamlands", "Retro", 4],
     ["fictional/xw", "Homeworld (World Atlas)", "California", 6],
@@ -100,13 +102,32 @@ test("the tree leads to every kind of node, and the counts match the tiles", asy
   expect(problems).toEqual([]);
 });
 
+test("the neutral and the coloured plate of a format stand side by side", async ({ page }) => {
+  for (const path of ["blank", "blank/xs", "blank/xs/xs-eu"]) {
+    await visit(page, path);
+    expect((await grid(page)).columns % 2, path).toBe(0);
+    const expand = page.getByRole("button", { name: "Expand all" });
+    if (await expand.isEnabled()) await expand.click();
+    const boxOf = async (id: string) => (await page.getByTestId(`template-${id}`).boundingBox())!;
+    // One pair of two new plates, and two that an older plate completes.
+    for (const [neutral, coloured] of [["xs-eu-motorcycle-neutral", "xs-eu-motorcycle-coloured"], ["xs-eu-long-neutral", "blank-real-left-band"], ["blank-real-region-box", "xs-ru-coloured"]] as const) {
+      await expect(page.getByTestId(`template-${neutral}`)).toHaveCount(1);
+      const [a, b] = [await boxOf(neutral), await boxOf(coloured)];
+      expect(b.y, `${path} ${neutral}`).toBeCloseTo(a.y, 0);
+      expect(b.x - a.x - a.width, `${path} ${neutral}`).toBeLessThan(20);
+      expect(b.x, `${path} ${neutral}`).toBeGreaterThan(a.x);
+    }
+  }
+  expect(await sideways(page)).toBeLessThanOrEqual(0);
+});
+
 test("Dreamlands go by era, and each era by scene", async ({ page }) => {
   test.slow();
   const problems = await open(page);
   const eras = ["xf-re", "xf-mo", "xf-nf", "xf-ff"].map((e) => `fictional/xf/${e}`);
   const words = {
-    en: { name: "Dreamlands", eras: ["Retro", "Modern", "Future", "Far future"], scenes: ["Land", "Sea", "Sky", "Orbit", "Other worlds", "Deep space", "Minds and creatures", "Rites and games"], other: "Other" },
-    zh: { name: "幻境", eras: ["复古", "现代", "未来", "超未来"], scenes: ["大地", "海洋", "天空", "轨道与月面", "异星地表", "深空", "机器与生灵", "仪式与竞技"], other: "其他" },
+    en: { name: "Dreamlands", eras: ["Retro", "Modern", "Future", "Far future"], scenes: ["Land", "Sea", "Sky", "Orbit", "Other worlds", "Deep space", "Minds and creatures", "Rites and games", "Issuers that are not people", "Living plates", "Plates without a reader", "Number and nature", "The end of language", "Taste, smell and touch", "The very small"], other: "Other" },
+    zh: { name: "幻境", eras: ["复古", "现代", "未来", "超未来"], scenes: ["大地", "海洋", "天空", "轨道与月面", "异星地表", "深空", "机器与生灵", "仪式与竞技", "非人发证", "活的牌", "无人能读", "数理为法", "语言尽头", "味嗅触", "微小之物"], other: "其他" },
   };
   const inTree = page.locator('[role=treeitem][data-path^="fictional/xf/"]');
   for (const language of ["en", "zh"] as const) {

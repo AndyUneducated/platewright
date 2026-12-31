@@ -55,13 +55,52 @@ describe("the validator", () => {
     const problems = await validateTemplates([{ file: good.file, json: { ...(good.json as Template), era } }], plan);
     expect(problems.map((p) => p.level)).toEqual(warns ? ["warning"] : []);
   });
-  it.each(BLANK_COUNTRIES)("accepts a blank template in the collection %s, and only there", async (country) => {
-    const blank = (t: Template) => Object.assign(t, { id: "blank-x", country, fidelity: "blank", sources: [], notes: undefined, verified: undefined });
+  describe("blank templates", () => {
     const { json } = files.find((f) => f.file.endsWith("/blank-440.json"))!;
-    const check = async (file: string, change = {}) => (await validateTemplates([{ file, json: Object.assign(JSON.parse(JSON.stringify(blank(structuredClone(json) as Template))), change) }], plan)).filter((p) => p.level === "error").map((p) => p.message);
-    expect(await check(`blank/${country.toLowerCase()}/blank-x.json`)).toEqual([]);
-    expect((await check("blank/zz/blank-x.json")).join()).toContain(`templates/blank/${country.toLowerCase()}/`);
-    expect((await check(`blank/${country.toLowerCase()}/blank-x.json`, { fidelity: "fictional" })).join()).toContain("go together");
+    const names = { en: "Test format", zh: "测试版型" };
+    const make = (change: object) => JSON.parse(JSON.stringify(Object.assign(structuredClone(json) as Template, { id: "blank-x" }, change))) as Template;
+    const errors = async (list: Template[], file?: string) =>
+      (await validateTemplates(list.map((t) => ({ file: file ?? `blank/${t.country.toLowerCase()}/${t.id}.json`, json: t })), plan)).filter((p) => p.level === "error").map((p) => p.message).join("\n");
+    const format = (kind: string, change: object = {}) => ({ id: "test", order: 1, names, kind, ...change });
+    const pair = (neutral: object = {}, coloured: object = {}) => ["neutral", "coloured"].map((kind, i) => make({ id: `xs-${kind}`, country: "XS", subdivision: "XS-EU", plateFormat: format(kind), sources: ["https://example.org/"], notes: "From a test.", ...[neutral, coloured][i] }));
+    it.each([["XB", "XB-LO"], ["XR", "XR-EU"], ["XV", "XV-RE"]])("are accepted in the collection %s, and only there", async (country, subdivision) => {
+      expect(await errors([make({ country, subdivision })])).toBe("");
+      expect(await errors([make({ country, subdivision })], "blank/zz/blank-x.json")).toContain(`templates/blank/${country.toLowerCase()}/`);
+      expect(await errors([make({ country, subdivision, fidelity: "fictional" })])).toContain("go together");
+      expect(await errors([make({ country, subdivision: undefined })])).toBe(`a blank plate needs a subdivision, its group in ${country}`);
+      expect(await errors([make({ country, subdivision: `${country}-ZZ` })])).toContain("is not in src/templates/subdivisions.ts");
+    });
+    it("make a standard format in pairs that agree", async () => {
+      expect(await errors(pair())).toBe("");
+      expect(await errors(pair().slice(0, 1))).toBe('format "test" has no coloured plate');
+      expect(await errors(pair({}, { plateFormat: format("neutral") }))).toBe('format "test" already has a neutral plate: xs-neutral\nformat "test" has no coloured plate');
+      expect(await errors(pair({}, { plateFormat: format("coloured", { names: { en: "Other", zh: "别的" } }) }))).toBe('format "test" has another order or other names in xs-neutral');
+      expect(await errors(pair({}, { subdivision: "XS-AF" }))).toBe('format "test" is in XS-EU in xs-neutral');
+      const [neutral, coloured] = pair() as [Template, Template];
+      coloured.design.plate.height += 1;
+      (coloured.design.layers[0] as { height: number }).height += 1;
+      expect(await errors([neutral, coloured])).toBe('format "test" has another size in xs-neutral');
+      const other = pair().map((t) => ({ ...t, id: `${t.id}-2`, plateFormat: { ...t.plateFormat!, id: "other" } }));
+      expect(await errors([...pair(), ...other])).toContain('format "other" has the same order as "test" in XS-EU: 1');
+    });
+    it("of a standard format say where it comes from", async () => {
+      const none = { sources: [] };
+      expect(await errors(pair(none, none))).toContain("a format of a region needs sources");
+      const own = { subdivision: "XS-GE" };
+      expect(await errors(pair({ ...own, ...none }, { ...own, ...none }))).toBe("");
+      expect(await errors(pair(own, own))).toContain("a proposal of our own, has none");
+      expect(await errors(pair({ notes: undefined }))).toBe("a standard format needs notes that say where its size and structure come from");
+      expect(await errors(pair({ plateFormat: undefined }))).toContain("a plate of XS needs a plateFormat");
+    });
+    it("of a real style may follow a format of their region", async () => {
+      const style = (change: object = {}) => make({ country: "XR", subdivision: "XR-EU", plateFormat: format("style"), ...change });
+      expect(await errors([...pair(), style()])).toBe("");
+      expect(await errors([style()])).toBe('there is no format "test" in XS');
+      expect(await errors([...pair(), style({ plateFormat: format("style", { order: 2 }) })])).toBe('format "test" has another order or other names in xs-neutral');
+      expect(await errors([...pair(), style({ subdivision: "XR-AF" })])).toBe('format "test" is in XS-EU, not in the region of XR-AF');
+      expect(await errors([...pair(), style({ plateFormat: format("neutral") })])).toContain('plateFormat.kind is "style" in XR');
+      expect(await errors([...pair(), make({ country: "XV", subdivision: "XV-RE", plateFormat: format("style") })])).toBe("only plates of XS and XR have a plateFormat");
+    });
   });
   describe("fictional templates", () => {
     const { json } = files.find((f) => f.file.endsWith("/xf-neon-city.json"))!;
@@ -336,7 +375,15 @@ describe("the menus of the template list", () => {
   it("shows the blank collections in their own order", () => {
     const { countries } = menus({ group: "blank" });
     expect(countries.map((c) => c.code)).toEqual(BLANK_COUNTRIES.filter((code) => builtIn.some((t) => t.country === code)));
-    expect(countries[0]?.name).toBe("Standard sizes");
+    expect(countries.map((c) => c.name)).toEqual(["Standard sizes", "Standard formats", "Real styles", "Invented styles"]);
+    const { subdivisions } = menus({ group: "blank", country: "XS" });
+    expect(subdivisions.map((s) => s.name)).toEqual(["Europe", "North America", "East Asia", "South and Southeast Asia", "Middle East", "Latin America", "Oceania", "Africa", "General"]);
+  });
+  it("lists the two plates of a standard format one after the other", () => {
+    const formats = filterTemplates(builtIn, { group: "blank", country: "XS" }).map((t) => t.plateFormat!);
+    expect(formats.length).toBeGreaterThan(40);
+    expect(formats.map((f) => f.kind)).toEqual(formats.map((_, i) => (i % 2 === 0 ? "neutral" : "coloured")));
+    for (let i = 0; i < formats.length; i += 2) expect(formats[i]!.id).toBe(formats[i + 1]!.id);
   });
   it("shows the fictional collections in their own order, then the eras of Dreamlands and the places of Homeworld", () => {
     const base = builtIn.find((t) => t.country === "XF")!;
@@ -430,7 +477,9 @@ describe("search", () => {
     expect(filterTemplates(builtIn, { category: "electric" }).map((m) => m.id)).toContain("cn-new-energy-small");
     expect(filterTemplates(builtIn, { fidelity: "fictional" }).length).toBeGreaterThanOrEqual(3);
     expect(countryName("HK", "en")).toBe("Hong Kong");
-    expect(countryName("XR", "zh")).toBe("取自真实车牌");
+    expect(countryName("XR", "zh")).toBe("真实风格");
+    // Real styles are found by the format they follow.
+    expect(ids("EU single line")).toEqual(expect.arrayContaining(["xs-eu-long-neutral", "blank-real-left-band", "blank-real-two-bands"]));
     expect(ids("空白").length).toBe(builtIn.filter((m) => m.continent === "blank").length);
   });
 });

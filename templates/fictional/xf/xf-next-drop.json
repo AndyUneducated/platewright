@@ -1,0 +1,84 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-next-drop",
+  "names": {
+    "en": "Funnel of Slow Hour",
+    "zh": "慢时漏斗牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "laws",
+  "setting": {
+    "id": "measured-numbers",
+    "names": {
+      "en": "Measured numbers",
+      "zh": "量得之数"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN",
+    "sample": "167",
+    "hint": {
+      "en": "The number of drops fallen",
+      "zh": "已落下的滴数"
+    }
+  },
+  "sources": [],
+  "notes": "Year 5009. The tankers of Slow Hour count time by a funnel of pitch, a thing that shatters under a hammer and yet flows, letting go one drop in about twelve years. A vehicle's number is the drop during which it was built. The next has been hanging for eleven years; there is always somebody watching, and it always falls while they pour the tea.",
+  "design": {
+    "plate": {
+      "width": 170,
+      "height": 350,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 350,
+        "fill": "#00000000"
+      },
+      {
+        "id": "funnel",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 170,
+        "height": 350,
+        "viewBox": [
+          0,
+          0,
+          170,
+          350
+        ],
+        "markup": "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#9CCBD0\"/><stop offset=\".2\" stop-color=\"#EAF7F6\"/><stop offset=\".8\" stop-color=\"#D3ECEC\"/><stop offset=\"1\" stop-color=\"#8FBEC4\"/></linearGradient><linearGradient id=\"w\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#B5722F\"/><stop offset=\"1\" stop-color=\"#7A4316\"/></linearGradient></defs>\n <circle cx=\"85\" cy=\"14\" r=\"9\" fill=\"#CBE6E6\" stroke=\"#4F8890\" stroke-width=\"2.5\"/><path d=\"M18 272 V92 C18 44 48 22 85 22 C122 22 152 44 152 92 V272 Z\" fill=\"url(#g)\" stroke=\"#4F8890\" stroke-width=\"3\"/>\n <path d=\"M34 128 H136\" stroke=\"#B5722F\" stroke-width=\"5\"/><path d=\"M30 128 V268 M140 128 V268\" stroke=\"#B5722F\" stroke-width=\"4\" fill=\"none\"/>\n <path d=\"M50 66 H120 L116 112 L92 146 V166 H78 V146 L54 112 Z\" fill=\"#F4FBFB\" stroke=\"#4F8890\" stroke-width=\"2\"/>\n <path d=\"M52.5 84 Q85 78 117.5 84 L115 111 L90 145 V166 C90 178 88 186 87.5 196 C101 204 102 230 85 230 C68 230 69 204 82.500 196 C82 186 80 178 80 166 V145 L55 111 Z\" fill=\"#15110F\"/><path d=\"M60 90 L63 108\" stroke=\"#6D625C\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M78 212 Q76 218 79 222\" stroke=\"#6D625C\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/>\n <path d=\"M56 246 H114 L110 268 H60 Z\" fill=\"#F4FBFB\" stroke=\"#4F8890\" stroke-width=\"2\"/><path d=\"M58.500 256 Q72 246 85 253 Q100 246 111.500 256 L109.500 266 H60.500 Z\" fill=\"#15110F\"/>\n <path d=\"M32 100 C32 66 44 48 58 40\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n <path d=\"M8 270 H162 V288 H8 Z\" fill=\"#B5722F\"/><path d=\"M0 288 H170 V350 H0 Z\" fill=\"url(#w)\"/><rect x=\"26\" y=\"298\" width=\"118\" height=\"42\" rx=\"3\" fill=\"#F4D58D\" stroke=\"#5A2F0D\" stroke-width=\"2\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 306.5,
+        "width": 100,
+        "size": 25,
+        "text": "167",
+        "font": "rye",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#3E1F07",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

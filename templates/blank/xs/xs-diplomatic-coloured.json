@@ -1,0 +1,167 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-diplomatic-coloured",
+  "names": {
+    "en": "General · Diplomatic · coloured",
+    "zh": "通用 · 外交号牌 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "diplomatic",
+    "order": 8,
+    "names": {
+      "en": "Diplomatic",
+      "zh": "外交号牌"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LL NNN NNN",
+    "sample": "CD 123 456",
+    "hint": {
+      "en": "Status, mission, vehicle",
+      "zh": "身份代码 + 使团编号 + 车辆编号"
+    },
+    "segments": [
+      {
+        "layer": "status",
+        "pattern": "",
+        "sample": "CD",
+        "label": {
+          "en": "Status",
+          "zh": "身份"
+        }
+      },
+      {
+        "layer": "mission",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Mission",
+          "zh": "使团"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "456",
+        "label": {
+          "en": "Vehicle",
+          "zh": "车辆"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. Three parts in the order in which they matter to a police officer: the status (CD, corps diplomatique, or another code), the number of the mission, the number of the vehicle. A line separates the two numbers, so that the mission is found without knowing the system. The whole ground has the colour of the status, not only a band. White on blue, one of the usual colours of diplomatic plates; the status field is reversed.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#1F4E9A"
+      },
+      {
+        "id": "status-field",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 112,
+        "height": 110,
+        "fill": "#FFFFFF",
+        "name": "Status field / 身份块"
+      },
+      {
+        "id": "status",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 30,
+        "width": 84,
+        "size": 50,
+        "text": "CD",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1F4E9A",
+        "letterSpacing": 3
+      },
+      {
+        "id": "mission",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 126,
+        "y": 20,
+        "width": 178,
+        "size": 70,
+        "text": "123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 314.5,
+        "y": 20,
+        "width": 3,
+        "height": 70,
+        "fill": "#FFFFFF",
+        "name": "Divider / 分隔线"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 328,
+        "y": 20,
+        "width": 178,
+        "size": 70,
+        "text": "456",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 6
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 517,
+        "height": 107,
+        "radius": 8.5,
+        "stroke": "#1F4E9A",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      }
+    ]
+  }
+}

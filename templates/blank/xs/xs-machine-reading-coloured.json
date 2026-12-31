@@ -1,0 +1,210 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-machine-reading-coloured",
+  "names": {
+    "en": "General · Machine reading · coloured",
+    "zh": "通用 · 机器识读 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "machine-reading",
+    "order": 4,
+    "names": {
+      "en": "Machine reading",
+      "zh": "机器识读"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLLLNNNN",
+    "sample": "ABCD1234",
+    "hint": {
+      "en": "8 characters in fixed cells",
+      "zh": "固定 8 格，每格 1 位"
+    }
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. For cameras first and people second. Eight cells of 56 mm hold one character each, always in the same place, in a face of equal widths whose zero has a slash. Four corner marks give position, size and angle; the lower right one is a full square, so that the plate is never read upside down. Ticks under the cells repeat their pitch, and 10 mm around the marks stay empty. The cells have a pale cyan tint that a red or infrared camera does not see, while the eye finds the cells at once.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "cell-1",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 37,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 1 / 第 1 格"
+      },
+      {
+        "id": "cell-2",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 93,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 2 / 第 2 格"
+      },
+      {
+        "id": "cell-3",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 149,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 3 / 第 3 格"
+      },
+      {
+        "id": "cell-4",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 205,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 4 / 第 4 格"
+      },
+      {
+        "id": "cell-5",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 261,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 5 / 第 5 格"
+      },
+      {
+        "id": "cell-6",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 317,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 6 / 第 6 格"
+      },
+      {
+        "id": "cell-7",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 373,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 7 / 第 7 格"
+      },
+      {
+        "id": "cell-8",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 429,
+        "y": 12,
+        "width": 54,
+        "height": 76,
+        "radius": 2,
+        "fill": "#D3EDF7",
+        "name": "Cell 8 / 第 8 格"
+      },
+      {
+        "id": "marks",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 10,
+        "y": 10,
+        "width": 500,
+        "height": 90,
+        "viewBox": [
+          0,
+          0,
+          500,
+          90
+        ],
+        "markup": "<path d=\"M0 0 H18 V6 H6 V18 H0 Z M500 0 H482 V6 H494 V18 H500 Z M0 90 H18 V84 H6 V72 H0 Z M482 72 H500 V90 H482 Z\" fill=\"#111111\"/>",
+        "name": "Locating marks / 定位标记"
+      },
+      {
+        "id": "ticks",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 34,
+        "y": 92,
+        "width": 452,
+        "height": 6,
+        "viewBox": [
+          0,
+          0,
+          452,
+          6
+        ],
+        "markup": "<path d=\"M0 0 h4 v6 h-4 Z M56 0 h4 v6 h-4 Z M112 0 h4 v6 h-4 Z M168 0 h4 v6 h-4 Z M224 0 h4 v6 h-4 Z M280 0 h4 v6 h-4 Z M336 0 h4 v6 h-4 Z M392 0 h4 v6 h-4 Z M448 0 h4 v6 h-4 Z\" fill=\"#111111\"/>",
+        "name": "Cell ticks / 分格刻度"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 37,
+        "y": 17,
+        "width": 446,
+        "size": 66,
+        "text": "ABCD1234",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 5.07,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

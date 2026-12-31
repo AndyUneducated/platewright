@@ -1,0 +1,99 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-part-of-a-comma",
+  "names": {
+    "en": "One Tile of a Comma",
+    "zh": "一个逗号的一角"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "unread",
+  "setting": {
+    "id": "no-such-reader",
+    "names": {
+      "en": "No such reader",
+      "zh": "并无此读者"
+    }
+  },
+  "category": "commercial",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NNN NNN",
+    "sample": "817 204",
+    "hint": {
+      "en": "Place in the stroke, one of two million",
+      "zh": "笔画中的位置，两百万分之一"
+    }
+  },
+  "sources": [],
+  "notes": "Year 140,000. Two million barges keep formation beyond the spiral, each with one flat tile of paint, and together they make a single punctuation mark for a reader wider than a galaxy. Nobody in the fleet knows the sentence. From the shape of the edge the crew of this one believe that they are the tail of a comma.",
+  "design": {
+    "plate": {
+      "width": 330,
+      "height": 330,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 330,
+        "fill": "#FFD400"
+      },
+      {
+        "id": "art1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 330,
+        "height": 330,
+        "viewBox": [
+          0,
+          0,
+          330,
+          330
+        ],
+        "markup": "<path d=\"M-10 -10 H214 C262 96 206 236 40 342 H-10 Z\" fill=\"#14120E\"/><path d=\"M0 0 h14 M0 0 v14 M330 0 h-14 M330 0 v14 M0 330 h14 M0 330 v-14 M330 330 h-14 M330 330 v-14\" stroke=\"#8A8060\" stroke-width=\"2\" fill=\"none\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 24,
+        "width": 90,
+        "size": 13,
+        "text": "817 204",
+        "font": "gothic-a1",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFD400",
+        "letterSpacing": 1
+      },
+      {
+        "id": "line",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 206,
+        "y": 298,
+        "width": 102,
+        "size": 8,
+        "text": "probably a comma",
+        "font": "gothic-a1",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#14120E"
+      }
+    ]
+  }
+}

@@ -2,12 +2,12 @@
  * npm run new-template -- <id> [--subdivision US-CA] [--from <template id>]
  * Creates templates/<continent>/<country>/<id>.json. The country is the first part of the id:
  * "us-ca-standard" is a United States plate; "xf-..." and "xw-..." (invented),
- * "blank-...", "xr-..." (blank, from a real plate) and "xv-..." (blank, from an invented one) go to those collections.
+ * "blank-..." (a standard size), "xs-..." (a standard format), "xr-..." (blank, from a real plate) and "xv-..." (blank, from an invented one) go to those collections.
  */
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, SCENE_COUNTRIES, type Template } from "../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, FORMAT_COUNTRY, SCENE_COUNTRIES, type Template } from "../src/model/types";
 import { countryNames } from "../src/templates/countries";
 import { readTemplates, ROOT, TEMPLATES_DIR } from "./lib/node";
 import { folderFor, readPlan, subdivisionsOf } from "./lib/plan";
@@ -77,5 +77,6 @@ mkdirSync(path.dirname(file), { recursive: true });
 writeFileSync(file, `${JSON.stringify(template, null, 2)}\n`);
 console.log(`Created ${path.relative(ROOT, file)}`);
 console.log(`Next: edit it, then run  npm run render -- ${id}  and  npm run validate`);
+if (BLANK_COUNTRIES.includes(country)) console.log(`It fails validation until it has a "subdivision" (its group)${country === FORMAT_COUNTRY ? `, a "plateFormat" and "notes", and its format has both plates` : ""}, see docs/TEMPLATE_FORMAT.md.`);
 if (SCENE_COUNTRIES.includes(country)) console.log(`It fails validation until it has a "subdivision" (its era), a "scene" and a "setting", see docs/TEMPLATE_FORMAT.md.`);
 if (fidelity === "likeness") console.log(`It fails validation until "sources" lists the pages you consulted.`);

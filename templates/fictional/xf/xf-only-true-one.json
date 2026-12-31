@@ -1,0 +1,480 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-only-true-one",
+  "names": {
+    "en": "The Self-Describing Plate",
+    "zh": "自述牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "laws",
+  "setting": {
+    "id": "proved-numbers",
+    "names": {
+      "en": "Proved numbers",
+      "zh": "待证之数"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "",
+    "sample": "6210001000",
+    "hint": {
+      "en": "Digit k says how many times k occurs; no other number of 10 digits works",
+      "zh": "第 k 格写明数字 k 出现几次；十位数中仅此一个成立"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "",
+        "sample": "6",
+        "label": {
+          "en": "How many 0s",
+          "zh": "0 的个数"
+        }
+      },
+      {
+        "layer": "n1",
+        "pattern": "",
+        "sample": "2",
+        "label": {
+          "en": "How many 1s",
+          "zh": "1 的个数"
+        }
+      },
+      {
+        "layer": "n2",
+        "pattern": "",
+        "sample": "1",
+        "label": {
+          "en": "How many 2s",
+          "zh": "2 的个数"
+        }
+      },
+      {
+        "layer": "n3",
+        "pattern": "",
+        "sample": "0",
+        "label": {
+          "en": "How many 3s",
+          "zh": "3 的个数"
+        }
+      },
+      {
+        "layer": "n4",
+        "pattern": "",
+        "sample": "0",
+        "label": {
+          "en": "How many 4s",
+          "zh": "4 的个数"
+        }
+      },
+      {
+        "layer": "n5",
+        "pattern": "",
+        "sample": "0",
+        "label": {
+          "en": "How many 5s",
+          "zh": "5 的个数"
+        }
+      },
+      {
+        "layer": "n6",
+        "pattern": "",
+        "sample": "1",
+        "label": {
+          "en": "How many 6s",
+          "zh": "6 的个数"
+        }
+      },
+      {
+        "layer": "n7",
+        "pattern": "",
+        "sample": "0",
+        "label": {
+          "en": "How many 7s",
+          "zh": "7 的个数"
+        }
+      },
+      {
+        "layer": "n8",
+        "pattern": "",
+        "sample": "0",
+        "label": {
+          "en": "How many 8s",
+          "zh": "8 的个数"
+        }
+      },
+      {
+        "layer": "n9",
+        "pattern": "",
+        "sample": "0",
+        "label": {
+          "en": "How many 9s",
+          "zh": "9 的个数"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 5555. A registration should be true, and the Registry of Aume took that literally: the first digit says how many noughts the number has, the second how many ones, and so on to nine. Only one number of ten digits passes the test, so only one car has ever been licensed. There is a waiting list.",
+  "design": {
+    "plate": {
+      "width": 540,
+      "height": 120,
+      "cornerRadius": 5
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 540,
+        "height": 120,
+        "fill": "#FBFBF6"
+      },
+      {
+        "id": "boxes",
+        "role": "border",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 540,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          540,
+          120
+        ],
+        "markup": "<path d=\"M70 22 V98 M120 22 V98 M170 22 V98 M220 22 V98 M270 22 V98 M320 22 V98 M370 22 V98 M420 22 V98 M470 22 V98 \" stroke=\"#0B6B4F\" stroke-width=\"1.2\" fill=\"none\"/><rect x=\"20\" y=\"22\" width=\"500\" height=\"76\" fill=\"none\" stroke=\"#0B6B4F\" stroke-width=\"2.4\"/>"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 23,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "6",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of0",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 35,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 73,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "2",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of1",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 85,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "1",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 123,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "1",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of2",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 135,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "2",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 173,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of3",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 185,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "3",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n4",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 223,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of4",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 235,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "4",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n5",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 273,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of5",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 285,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "5",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n6",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 323,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "1",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of6",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 335,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "6",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n7",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 373,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of7",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 385,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "7",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n8",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 423,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of8",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 435,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "8",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      },
+      {
+        "id": "n9",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 473,
+        "y": 34,
+        "width": 44,
+        "size": 40,
+        "text": "0",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F",
+        "stroke": "#0B6B4F",
+        "strokeWidth": 2.2
+      },
+      {
+        "id": "of9",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 485,
+        "y": 82.5,
+        "width": 20,
+        "size": 9,
+        "text": "9",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#0B6B4F"
+      }
+    ]
+  }
+}

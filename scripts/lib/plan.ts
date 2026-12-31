@@ -2,7 +2,7 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, type Category, type LocalText, type Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Category, type LocalText, type Template } from "../../src/model/types";
 import { moreSubdivisions } from "../../src/templates/subdivisions";
 import { TEMPLATES_DIR } from "./node";
 
@@ -45,7 +45,7 @@ export function folderFor(country: string, plan: Plan): string | null {
 
 /** The subdivisions a template of this country may name, or undefined when the plan does not list them. */
 export function subdivisionsOf(country: string, plan: Plan): { code: string; names: LocalText }[] | undefined {
-  if (!FICTIONAL_COUNTRIES.includes(country)) return plan.countries.find((c) => c.code === country)?.subdivisions;
+  if (!PSEUDO_COUNTRIES.includes(country)) return plan.countries.find((c) => c.code === country)?.subdivisions;
   return Object.entries(moreSubdivisions).flatMap(([code, names]) => (code.startsWith(`${country}-`) ? { code, names } : []));
 }
 

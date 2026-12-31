@@ -1,0 +1,71 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-max-legibility-coloured",
+  "names": {
+    "en": "General · Maximum legibility · coloured",
+    "zh": "通用 · 最大易读性 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "max-legibility",
+    "order": 3,
+    "names": {
+      "en": "Maximum legibility",
+      "zh": "最大易读性"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "ACE 123",
+    "letters": "ACEFHJKLMNPRTUVWXY",
+    "hint": {
+      "en": "3 letters + 3 digits, without letters that look like digits",
+      "zh": "3 位字母 + 3 位数字，不用与数字相似的字母"
+    }
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. Worked out from a reading distance of 30 m by an eye of half normal acuity (20/40), which resolves details of 2 minutes of arc: 30 000 mm x tan 2' = 17.5 mm. So strokes are 17.5 mm wide and characters, at five strokes, 88 mm tall. Gaps between characters are those of a road-sign face, up to about one stroke, the gap between the groups is about two and a half, and at least one stroke of empty ground is left above and below, which gives 88 + 2 x 18.5 = 125 mm. Only six characters fit into 520 mm, and there is no frame, band or legend, because anything near the characters makes them harder to tell apart. The letters B, D, G, I, O, Q, S and Z are left out: they are taken for 8, 0, 6, 1, 5 and 2. Overpass, made for road signs, is thickened slightly to reach the stroke. Black on yellow: nearly the contrast of black on white, and easier to find against white and grey cars.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 125,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 125,
+        "fill": "#FFD21F"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 19.1,
+        "width": 492,
+        "size": 86.8,
+        "text": "ACE 123",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "wordSpacing": 4,
+        "stroke": "#111111",
+        "strokeWidth": 1.2
+      }
+    ]
+  }
+}

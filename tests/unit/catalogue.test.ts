@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { translate } from "../../src/i18n";
-import { buildCatalogue, captionOf, flatten, labelText, longestSet, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, showsSets, trail, SHELF_FROM, UNDIVIDED, WHOLE_SCENE, type CatalogueNode, type Label, type Shelf } from "../../src/templates/catalogue";
+import { buildCatalogue, captionOf, flatten, labelText, longestSet, nodeAt, pathOf, placeOf, resultShelves, seriesShelves, shelvesOf, showsPairs, showsSets, trail, SHELF_FROM, UNDIVIDED, WHOLE_SCENE, type CatalogueNode, type Label, type Shelf } from "../../src/templates/catalogue";
 import { SCENES, type Scene } from "../../src/model/types";
 import { ERAS } from "../../src/templates/subdivisions";
 import { byClass, CLASSES, classOf, readEra } from "../../src/templates/classes";
@@ -109,7 +109,10 @@ describe("the catalogue", () => {
     expect(names(at("fictional/xw").children)[0]).toBe("catalogue.sets");
     expect(at("fictional/xw/sets").children.map((n) => [n.path, n.kind, n.metas.length])).toEqual([["china", 208], ["ilmara", 25], ["vedra", 27], ["ranova", 57]].map(([id, n]) => [`fictional/xw/sets/${id}`, "family", n]));
     expect(buildCatalogue(builtIn, "zh").flatMap((n) => flatten([n])).filter((n) => n.kind === "family" && n.country === "XW").map((n) => n.label)).toEqual(["中国", "伊尔马拉", "维德拉", "拉诺瓦"].map((text) => ({ text })));
-    expect(names(at("blank").children)).toEqual(["Standard sizes", "From real plates", "From invented plates"]);
+    expect(names(at("blank").children)).toEqual(["Standard sizes", "Standard formats", "Real styles", "Invented styles"]);
+    expect(names(at("blank/xb").children)).toEqual(["Long", "North American shape", "Two lines or square", "Motorcycle and small"]);
+    expect(names(at("blank/xs").children)).toEqual(["Europe", "North America", "East Asia", "South and Southeast Asia", "Middle East", "Latin America", "Oceania", "Africa", "General"]);
+    expect(names(at("blank/xv").children)).toEqual(["Retro", "Landscape", "Minimal and formal", "Graphic and technical"]);
   });
   it("counts every template once at every level, sets aside", () => {
     expect(tree.reduce((n, g) => n + g.metas.length, 0)).toBe(builtIn.length);
@@ -147,6 +150,25 @@ describe("shelves", () => {
     expect(shelves("oceania").map((s) => s.path)).toEqual(at("oceania").children.map((n) => n.path));
     expect(shelves("oceania").every((s) => s.flag)).toBe(true);
     expect(shelves("blank").some((s) => s.flag)).toBe(false);
+  });
+  it("of the standard formats hold the neutral and the coloured plate of each side by side", () => {
+    const pairsOf = (shelf: Shelf) => shelf.cells.map((c) => c.meta!.plateFormat!);
+    for (const path of ["blank/xs", ...at("blank/xs").children.map((n) => n.path)]) {
+      for (const shelf of shelves(path)) {
+        const formats = pairsOf(shelf);
+        expect(formats.map((f) => f.kind), path).toEqual(formats.map((_, i) => (i % 2 === 0 ? "neutral" : "coloured")));
+        for (let i = 0; i < formats.length; i += 2) expect(formats[i]!.id, path).toBe(formats[i + 1]!.id);
+      }
+    }
+    const [all] = shelves("blank").filter((s) => s.path === "blank/xs");
+    for (const [i, f] of pairsOf(all!).entries()) if (i % 2) expect(f.id).toBe(pairsOf(all!)[i - 1]!.id);
+    expect(["blank", "blank/xs", "blank/xs/xs-eu", "blank/xr", "europe"].map((path) => showsPairs(shelves(path)))).toEqual([true, true, true, false, false]);
+    expect(shelves("blank/xs/xs-eu")[0]!.cells.slice(0, 2).map((c) => c.caption)).toEqual(["EU single line · neutral", "EU single line · coloured"]);
+  });
+  it("of the real styles begin with those of a format", () => {
+    const orders = shelves("blank/xr/xr-eu")[0]!.cells.map((c) => c.meta!.plateFormat?.order ?? Infinity);
+    expect(orders[0]).toBe(1);
+    expect(orders).toEqual([...orders].sort((a, b) => (a === b ? 0 : a - b)));
   });
   it("of a country are its classes, unless it is small", () => {
     const large = [...byPath.values()].filter((n) => n.kind === "country" && n.flag && !n.children.some((c) => c.kind === "subdivision") && n.metas.length > UNDIVIDED);
@@ -433,5 +455,10 @@ describe("the number of tiles in a row", () => {
     // Wide enough for tiles of the usual size.
     [1284, 8, 8, undefined], [2200, 8, 8, undefined], [1094, 0, 6, undefined],
   ])("room of %i px for sets of %i: %i, narrow %o", (width, whole, columns, narrow) => expect(gridFor(false, width, { width: 1440, height: 900 }, whole)).toEqual({ columns, rows: 1, ...(narrow ? { narrow } : {}) }));
+  it("has an even number of columns where pairs stand", () => {
+    const columns = (phone: boolean, width: number, w: number, h: number) => gridFor(phone, width, { width: w, height: h }, 0, true).columns;
+    expect([columns(false, 150, 1440, 900), columns(false, 474, 1440, 900), columns(false, 798, 1440, 900), columns(false, 960, 1440, 900)]).toEqual([1, 2, 4, 6]);
+    expect([columns(true, 340, 390, 844), columns(true, 600, 640, 900), columns(true, 800, 844, 390)]).toEqual([2, 2, 4]);
+  });
   it("does not depend on sets on a phone", () => expect(gridFor(true, 340, { width: 390, height: 844 }, 8)).toEqual({ columns: 2, rows: 2 }));
 });

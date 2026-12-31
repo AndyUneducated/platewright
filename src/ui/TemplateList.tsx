@@ -8,7 +8,7 @@ import { isPlateOpaque } from "../render/render";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
-import { ERAS } from "../templates/subdivisions";
+import { BLANK_GROUPS, ERAS } from "../templates/subdivisions";
 import { EVERYWHERE, filterDesigns, filterTemplates, GROUPS, hasCollections, loadTemplate, NATIONAL, placeMenus, thumbUrl, type Place, type PlaceEntry, type TemplateFilter, type TemplateMeta } from "../templates/library";
 import { Blocks, inBlocks, type Block } from "./Blocks";
 import { sizeLabel } from "./labels";
@@ -50,13 +50,15 @@ function usePlaces(builtIn: TemplateMeta[], query: string) {
   return inMine ? { ...menus, place: MINE, list: [], plates } : { ...menus, list: templates, plates };
 }
 
+const ALL_OF = { era: "templates.allEras", blankGroup: "templates.allBlankGroups", place: "templates.allPlaces", subdivision: "templates.allSubdivisions" } as const;
+
 /** Continent as chips, then a menu of its countries, then one of the country's subdivisions. */
 function PlaceFilter({ place, countries, subdivisions }: { place: Place; countries: PlaceEntry[]; subdivisions: PlaceEntry[] }) {
   const { t } = useT();
   const { setPlace } = useUi.getState();
   const { group } = place;
   const collections = hasCollections(group);
-  const eras = Object.hasOwn(ERAS, place.country);
+  const division = Object.hasOwn(ERAS, place.country) ? "era" : Object.hasOwn(BLANK_GROUPS, place.country) ? "blankGroup" : collections ? "place" : "subdivision";
   const flags = useFlags(countries.length > 0 && !collections);
   const sum = (list: PlaceEntry[]) => list.reduce((n, e) => n + e.count, 0);
   const isNational = (code: string) => code === NATIONAL;
@@ -82,10 +84,10 @@ function PlaceFilter({ place, countries, subdivisions }: { place: Place; countri
               key={place.country}
               testId="subdivision-menu"
               className="sheet"
-              label={t(eras ? "templates.era" : collections ? "templates.place" : "templates.subdivision")}
+              label={t(`templates.${division}`)}
               value={place.subdivision}
               options={[
-                { value: "all", label: t(eras ? "templates.allEras" : collections ? "templates.allPlaces" : "templates.allSubdivisions"), count: sum(subdivisions) },
+                { value: "all", label: t(ALL_OF[division]), count: sum(subdivisions) },
                 ...subdivisions.map((s) => ({ value: s.code, label: isNational(s.code) ? t("templates.national") : s.name, count: s.count, search: s.search })),
               ]}
               onChange={(subdivision) => setPlace({ ...place, subdivision })}

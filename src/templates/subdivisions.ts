@@ -1,10 +1,25 @@
 /**
  * Names of states and provinces that have templates but are not required by the coverage plan,
  * templates/_coverage/plan.json, which names the others. By ISO 3166-2 code. The eras and places of
- * the fictional collections, see FICTIONAL_COUNTRIES, are all here, under codes of the same form.
+ * the fictional collections, see FICTIONAL_COUNTRIES, and the groups of the blank ones, see
+ * BLANK_COUNTRIES, are all here, under codes of the same form.
  */
 
-import type { LocalText } from "../model/types";
+import { BLANK_COUNTRIES, type LocalText } from "../model/types";
+
+/** The groups of the standard formats and of the real styles, in the order of the shelves: "XS-EU", "XR-EU". */
+const REGIONS: Record<string, [en: string, zh: string]> = {
+  EU: ["Europe", "欧洲"],
+  NA: ["North America", "北美"],
+  EA: ["East Asia", "东亚"],
+  SA: ["South and Southeast Asia", "南亚和东南亚"],
+  ME: ["Middle East", "中东"],
+  LA: ["Latin America", "拉丁美洲"],
+  OC: ["Oceania", "大洋洲"],
+  AF: ["Africa", "非洲"],
+  GE: ["General", "通用"],
+};
+const regionsOf = (country: string) => Object.fromEntries(Object.entries(REGIONS).map(([code, names]) => [`${country}-${code}`, names]));
 
 const list: Record<string, [en: string, zh: string]> = {
   "IN-AN": ["Andaman and Nicobar Islands", "安达曼和尼科巴群岛"],
@@ -107,6 +122,16 @@ const list: Record<string, [en: string, zh: string]> = {
   "SH-AC": ["Ascension Island", "阿森松岛"],
   "SH-HL": ["St. Helena", "圣赫勒拿"],
   "SH-TA": ["Tristan da Cunha", "特里斯坦-达库尼亚"],
+  "XB-LO": ["Long", "长条"],
+  "XB-NA": ["North American shape", "北美比例"],
+  "XB-SQ": ["Two lines or square", "双行或方形"],
+  "XB-SM": ["Motorcycle and small", "摩托车与小型"],
+  ...regionsOf("XS"),
+  ...regionsOf("XR"),
+  "XV-RE": ["Retro", "复古"],
+  "XV-LA": ["Landscape", "风景"],
+  "XV-MI": ["Minimal and formal", "极简与典雅"],
+  "XV-TE": ["Graphic and technical", "图形与技术"],
   "XF-RE": ["Retro", "复古"],
   "XF-MO": ["Modern", "现代"],
   "XF-NF": ["Future", "未来"],
@@ -133,7 +158,11 @@ const list: Record<string, [en: string, zh: string]> = {
   "ZA-WC": ["Western Cape", "西开普省"],
 };
 
-/** Countries and collections divided into eras. Those stand in this order; all other subdivisions go by name. */
+/** Collections divided into eras, which stand in this order. */
 export const ERAS: Record<string, readonly string[]> = { XF: ["XF-RE", "XF-MO", "XF-NF", "XF-FF"] };
+/** The groups of the blank collections, in the order of the table above. */
+export const BLANK_GROUPS: Record<string, readonly string[]> = Object.fromEntries(BLANK_COUNTRIES.map((c) => [c, Object.keys(list).filter((code) => code.startsWith(`${c}-`))]));
+/** Subdivisions with an order of their own. All others go by name. */
+export const ORDERED: Record<string, readonly string[]> = { ...ERAS, ...BLANK_GROUPS };
 
 export const moreSubdivisions: Record<string, LocalText> = Object.fromEntries(Object.entries(list).map(([code, [en, zh]]) => [code, { en, zh }]));

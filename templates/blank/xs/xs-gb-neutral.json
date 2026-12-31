@@ -1,0 +1,73 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-gb-neutral",
+  "names": {
+    "en": "Europe · British · neutral",
+    "zh": "欧洲 · 英国前后牌 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-EU",
+  "plateFormat": {
+    "id": "gb",
+    "order": 4,
+    "names": {
+      "en": "British",
+      "zh": "英国前后牌"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLNN LLL",
+    "sample": "AB12 CDE",
+    "hint": {
+      "en": "2 letters, 2 digits, 3 letters",
+      "zh": "2 位字母 + 2 位数字 + 3 位字母"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom",
+    "https://legislation.gov.uk/uksi/2001/561/schedule/3/2001-09-01/data.xht"
+  ],
+  "notes": "Size and structure are taken from gb-front and gb-rear, and the sources are the ones listed there; they were not opened again for this blank. No frame and no fixed band, 79 mm characters across the whole plate. The neutral plate is also the front plate, black on white; the coloured one is the rear plate, black on yellow. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 111,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 111,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 4,
+        "y": 16,
+        "width": 512,
+        "size": 79,
+        "scaleX": 1.04,
+        "text": "AB12 CDE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 0.95,
+        "wordSpacing": -2.37,
+        "fit": "squeeze",
+        "fill": "#111111"
+      }
+    ]
+  }
+}

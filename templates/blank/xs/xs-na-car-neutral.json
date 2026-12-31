@@ -1,0 +1,226 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-na-car-neutral",
+  "names": {
+    "en": "North America · Car · neutral",
+    "zh": "北美 · 汽车 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-NA",
+  "plateFormat": {
+    "id": "na-car",
+    "order": 1,
+    "names": {
+      "en": "Car",
+      "zh": "汽车"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "ABC 1234",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_California",
+    "https://www.licenseplates.cc/CA",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Ohio",
+    "https://www.licenseplates.cc/OH",
+    "https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4501-27-01",
+    "https://commons.wikimedia.org/wiki/File:2021_Ohio_License_Plate.png",
+    "http://www.worldlicenseplates.com/usa/US_OHXX.html"
+  ],
+  "notes": "Size and structure are taken from us-ca-standard and us-oh-standard, and the sources are the ones listed there; they were not opened again for this blank. State name above, slogan below, one line of characters between them, stickers in the upper corners, and four slots 7 in apart. The place of the stickers differs from state to state; the upper corners are those of California. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 304.8,
+      "height": 152.4,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 304.8,
+        "height": 152.4,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 297.8,
+        "height": 145.4,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 1.2,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "month",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 13,
+        "y": 11,
+        "width": 36,
+        "height": 21,
+        "radius": 1.2,
+        "fill": "#FFFFFF",
+        "stroke": "#A9AEB6",
+        "strokeWidth": 0.6,
+        "name": "Month sticker / 月份贴纸"
+      },
+      {
+        "id": "month-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 15,
+        "y": 15.5,
+        "width": 32,
+        "size": 12,
+        "text": "MON",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B7078"
+      },
+      {
+        "id": "year",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 255.8,
+        "y": 11,
+        "width": 36,
+        "height": 21,
+        "radius": 1.2,
+        "fill": "#E6E8EB",
+        "stroke": "#A9AEB6",
+        "strokeWidth": 0.6,
+        "name": "Year sticker / 年份贴纸"
+      },
+      {
+        "id": "year-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 257.8,
+        "y": 15.5,
+        "width": 32,
+        "size": 12,
+        "text": "YEAR",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B7078"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 12,
+        "width": 148.8,
+        "size": 17,
+        "text": "STATE NAME",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 43,
+        "width": 260.8,
+        "size": 67,
+        "text": "ABC 1234",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "motto",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 78,
+        "y": 126,
+        "width": 148.8,
+        "size": 10,
+        "text": "YOUR MOTTO",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 12.7,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 55.5,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "slot",
+        "visible": true,
+        "x": 233.3,
+        "y": 133.3,
+        "width": 16,
+        "height": 6.4
+      }
+    ]
+  }
+}

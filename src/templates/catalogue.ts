@@ -4,7 +4,8 @@
  */
 
 import type { MessageKey } from "../i18n";
-import { SCENES, type Series } from "../model/types";
+import { FORMAT_COUNTRY, SCENES, type Series } from "../model/types";
+import { byFormat } from "./blank";
 import { byClass, byScene, bySetting } from "./classes";
 import { countryName } from "./countries";
 import { collatorOf, collectionOrder, fold, GROUPS, hasCollections, NATIONAL, subdivisionName, subdivisionOrder, type Group, type Place, type TemplateMeta } from "./library";
@@ -229,13 +230,13 @@ const byOrder = (a: Ordered, b: Ordered) => a.order - b.order || (a.id < b.id ? 
 /** Sorts plates by family, set and member; those without a set come first. */
 const bySet = ({ series: s }: TemplateMeta) => (s ? (s.family.order * 1000 + s.order) * 1000 + s.member.order : 0);
 
-/** The plates of one place in a row: real ones by class, others by scene if they have one and by name, and sets at the end. */
+/** The plates of one place in a row: real ones by class, others by scene if they have one, by format if they have one, and by name, and sets at the end. */
 function inOrder(list: TemplateMeta[], language: Language): TemplateMeta[] {
   const { compare } = collatorOf(language);
   if (list[0] && !isCollection(list[0].country)) return byClass(list, language, compare).flatMap((c) => c.metas);
   const order = list[0] ? subdivisionOrder(list[0].country, language) : () => 0;
   const scene = (m: TemplateMeta) => (m.scene ? SCENES.indexOf(m.scene) : -1);
-  return [...list].sort((a, b) => order(a.subdivision ?? NATIONAL, b.subdivision ?? NATIONAL) || bySet(a) - bySet(b) || scene(a) - scene(b) || compare(a.names[language], b.names[language]));
+  return [...list].sort((a, b) => order(a.subdivision ?? NATIONAL, b.subdivision ?? NATIONAL) || bySet(a) - bySet(b) || scene(a) - scene(b) || byFormat(a, b) || compare(a.names[language], b.names[language]));
 }
 
 /**
@@ -258,6 +259,9 @@ export function seriesShelves(metas: TemplateMeta[], by: SetsBy, language: Langu
     return { id: `${by}:${r.id}`, title: { text: r.names[language] }, cells, count: cells.filter((c) => c.meta).length };
   });
 }
+
+/** Whether a page has the two plates of standard formats, which are to stand next to each other. */
+export const showsPairs = (shelves: Shelf[]): boolean => shelves.some((s) => s.cells.some((c) => c.meta?.country === FORMAT_COUNTRY));
 
 /** Cells of the longest set of a family: what a row has to hold to show each of its sets whole. */
 export const longestSet = (family: TemplateMeta[]): number => Math.max(0, ...seriesShelves(family, "format", "en").map((s) => s.cells.length));

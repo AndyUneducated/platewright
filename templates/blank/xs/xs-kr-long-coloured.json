@@ -1,0 +1,204 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-kr-long-coloured",
+  "names": {
+    "en": "East Asia · Korean · coloured",
+    "zh": "东亚 · 韩国长条 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-EA",
+  "plateFormat": {
+    "id": "kr-long",
+    "order": 5,
+    "names": {
+      "en": "Korean",
+      "zh": "韩国长条"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "NNN A NNNN",
+    "sample": "123 A 4567",
+    "hint": {
+      "en": "3 digits, 1 syllable, 4 digits",
+      "zh": "3 位数字 + 1 个韩文字 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "class",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Class",
+          "zh": "分类号"
+        }
+      },
+      {
+        "layer": "hangul",
+        "pattern": "",
+        "sample": "A",
+        "label": {
+          "en": "Syllable",
+          "zh": "韩文字"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "4567",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_South_Korea",
+    "https://ko.wikipedia.org/wiki/대한민국의_차량_번호판",
+    "https://www.law.go.kr/LSW/flDownload.do?flSeq=143032701",
+    "https://upload.wikimedia.org/wikipedia/commons/1/17/Republic_of_Korea_euro_license_plate.jpg",
+    "https://www.law.go.kr/LSW/flDownload.do?flSeq=158474359"
+  ],
+  "notes": "Size and structure are taken from kr-passenger, and the sources are the ones listed there; they were not opened again for this blank. Film band with an emblem place and the country code on the left, three digits, one syllable and four digits, about 75 mm tall. Black on white with the blue band in use since 2020.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3.4,
+        "y": 3.4,
+        "width": 52,
+        "height": 103.2,
+        "viewBox": [
+          0,
+          0,
+          52,
+          103.2
+        ],
+        "markup": "<path d=\"M7 0 H52 V103.2 H7 A7 7 0 0 1 0 96.2 V7 A7 7 0 0 1 7 0 Z\" fill=\"#2459C4\"/>",
+        "name": "Band / 色带"
+      },
+      {
+        "id": "band-emblem",
+        "role": "band-left",
+        "type": "ellipse",
+        "visible": true,
+        "x": 12,
+        "y": 18,
+        "width": 34,
+        "height": 34,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.4,
+        "name": "Emblem place / 徽标位"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 8,
+        "y": 76,
+        "width": 39,
+        "size": 15,
+        "text": "ABC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 7,
+        "stroke": "#141414",
+        "strokeWidth": 2.2,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 64.4,
+        "y": 18.8,
+        "width": 151.2,
+        "size": 72.4,
+        "text": "123",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.89,
+        "letterSpacing": 0.23,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "hangul",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 224.55,
+        "y": 25,
+        "width": 52.9,
+        "size": 60,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.89,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 299.2,
+        "y": 18.8,
+        "width": 201.6,
+        "size": 72.4,
+        "text": "4567",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#141414",
+        "scaleX": 0.89,
+        "letterSpacing": 0.23,
+        "stroke": "#141414",
+        "strokeWidth": 2.4
+      }
+    ]
+  }
+}

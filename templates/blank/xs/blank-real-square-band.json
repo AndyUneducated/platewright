@@ -1,0 +1,182 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "blank-real-square-band",
+  "names": {
+    "en": "Europe · EU two lines · coloured",
+    "zh": "欧洲 · 欧盟双行 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-EU",
+  "plateFormat": {
+    "id": "eu-two-line",
+    "order": 2,
+    "names": {
+      "en": "EU two lines",
+      "zh": "欧盟双行"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LL LL NNN",
+    "sample": "AB CD 123",
+    "hint": {
+      "en": "2 letters above; 2 letters and 3 digits below",
+      "zh": "上行 2 位字母，下行 2 位字母 + 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "District",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "CD",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Taken from de-two-row; the stars, country code, inspection sticker, seal and registration were removed. Size and structure are taken from de-two-row, and the sources are the ones listed there; they were not opened again for this blank. Country band beside the upper line only, 75 mm characters, and room for seals at the upper right.",
+  "design": {
+    "plate": {
+      "width": 340,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 340,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 88,
+        "fill": "#003399",
+        "name": "Band / 色带"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 61.5,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 335,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 103.5,
+        "y": 18.6,
+        "width": 112,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "AB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -12.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24.8,
+        "y": 108.6,
+        "width": 112,
+        "size": 72.74,
+        "scaleX": 1.23,
+        "text": "CD",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -12.69,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.26
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 155.8,
+        "y": 108.8,
+        "width": 159.5,
+        "size": 72.48,
+        "scaleX": 1.18,
+        "text": "123",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -4.87,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.52
+      }
+    ]
+  }
+}

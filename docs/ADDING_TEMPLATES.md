@@ -29,6 +29,8 @@ Adding a plate means writing one JSON file. No code changes. An AI coding agent 
 
 An invented plate has no sources and `"fidelity": "fictional"`. Ids starting with `xf-` go to the collection "Dreamlands" and need three more fields: `subdivision`, the era (`XF-RE` Retro, `XF-MO` Modern, `XF-NF` Future, `XF-FF` Far future), `scene` and `setting`, see [TEMPLATE_FORMAT.md](TEMPLATE_FORMAT.md#eras-scenes-and-settings). Before you invent a setting, look for one that fits: `grep -rhA3 '"setting"' templates/fictional/xf`. Those starting with `xw-` to "Homeworld", where `subdivision` names the place (`npm run new-template -- xw-ra-standard` is a plate of Ranova).
 
+A blank plate has `"fidelity": "blank"` and needs a `subdivision`, its group: ids starting with `blank-` go to "Standard sizes", `xs-` to "Standard formats", `xr-` to "Real styles" and `xv-` to "Invented styles". A standard format is always two files, `xs-<format>-neutral` and `xs-<format>-coloured`, with a `plateFormat`; see [TEMPLATE_FORMAT.md](TEMPLATE_FORMAT.md#blank-plates).
+
 ## Worked example: Ontario
 
 **Research.** Size 12 x 6 inches, so 304.8 x 152.4 mm. White plate, blue lettering, four letters and three digits, a crown between them, ONTARIO on top, YOURS TO DISCOVER below.

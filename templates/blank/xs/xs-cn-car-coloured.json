@@ -1,0 +1,209 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-cn-car-coloured",
+  "names": {
+    "en": "East Asia · Chinese car · coloured",
+    "zh": "东亚 · 中国小型汽车 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-EA",
+  "plateFormat": {
+    "id": "cn-car",
+    "order": 1,
+    "names": {
+      "en": "Chinese car",
+      "zh": "中国小型汽车"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "L L XXNNN",
+    "sample": "A B 12345",
+    "hint": {
+      "en": "Province, office letter, 5 characters",
+      "zh": "省份简称 + 发牌机关字母 + 5 位号码"
+    },
+    "segments": [
+      {
+        "layer": "province",
+        "pattern": "",
+        "sample": "A",
+        "label": {
+          "en": "Province",
+          "zh": "省份"
+        }
+      },
+      {
+        "layer": "office",
+        "pattern": "L",
+        "sample": "B",
+        "label": {
+          "en": "Office",
+          "zh": "发牌机关"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
+  ],
+  "notes": "Size and structure are taken from cn-passenger-blue, and the sources are the ones listed there; they were not opened again for this blank. One line of 45 x 90 mm characters: province and office, a raised dot, then five characters, inside a printed frame, with four slots. A blank says A for the province character, as the others here do; a Chinese character fits its place. White on blue, the plate of small vehicles.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 140,
+        "fill": "#1A4299"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 434,
+        "height": 134,
+        "radius": 8.5,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "province",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12.6,
+        "y": 26,
+        "width": 50.8,
+        "size": 88,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "name": "Office letter / 发牌机关"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 71.25,
+        "y": 26,
+        "width": 47.5,
+        "size": 88,
+        "text": "B",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "name": "Office letter / 发牌机关"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "ellipse",
+        "visible": true,
+        "x": 129.5,
+        "y": 65,
+        "width": 10,
+        "height": 10,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 145.5,
+        "y": 26,
+        "width": 285,
+        "size": 88,
+        "text": "12345",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "scaleX": 0.83,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 96,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 321,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

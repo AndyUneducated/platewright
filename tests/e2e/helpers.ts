@@ -1,11 +1,12 @@
 /** Steps shared by the end-to-end tests. */
 
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { extractDesignJson } from "../../src/export/svg";
-import type { Design } from "../../src/model/types";
+import type { Design, Template } from "../../src/model/types";
+import { byBlankGroup } from "../../src/templates/blank";
 import { GROUPS } from "../../src/templates/groups";
 
 type Tab = "Templates" | "Text" | "Colours" | "Parts" | "Export";
@@ -42,7 +43,10 @@ export async function open(page: Page, { share = false } = {}) {
 /** Ids of all built-in templates in the order of the list, read from the disk. */
 export const libraryIds: string[] = GROUPS.flatMap((group) => {
   const dir = path.join(import.meta.dirname, "../../templates", group);
-  return readdirSync(dir).sort().flatMap((country) => readdirSync(path.join(dir, country)).filter((f) => f.endsWith(".json")).sort().map((f) => path.basename(f, ".json")));
+  const files = readdirSync(dir).sort().flatMap((country) => readdirSync(path.join(dir, country)).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(dir, country, f)));
+  // Blank plates go by group and format, all others by their files.
+  if (group === "blank") return files.map((f) => JSON.parse(readFileSync(f, "utf8")) as Template).sort(byBlankGroup).map((t) => t.id);
+  return files.map((f) => path.basename(f, ".json"));
 });
 
 /**

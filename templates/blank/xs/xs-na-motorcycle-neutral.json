@@ -1,0 +1,196 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-na-motorcycle-neutral",
+  "names": {
+    "en": "North America · Motorcycle · neutral",
+    "zh": "北美 · 摩托车 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-NA",
+  "plateFormat": {
+    "id": "na-motorcycle",
+    "order": 2,
+    "names": {
+      "en": "Motorcycle",
+      "zh": "摩托车"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "NNNLNL",
+    "sample": "123A4B",
+    "hint": {
+      "en": "6 characters",
+      "zh": "6 位字符"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Texas",
+    "https://www.licenseplates.cc/TX",
+    "https://en.wikipedia.org/wiki/Vehicle_license_plates_of_the_United_States",
+    "https://prod-origin.txdmv.gov/sites/default/files/body-files/License_Plate_Specifications.pdf",
+    "http://www.worldlicenseplates.com/usa/US_TXXX.html",
+    "https://prod-origin.txdmv.gov/sites/default/files/body-files/Dealer_Plate_Issuance_Guidelines.pdf"
+  ],
+  "notes": "Size and structure are taken from us-tx-motorcycle, and the sources are the ones listed there; they were not opened again for this blank. State name and one sticker place in the upper line, one line of characters, a slogan below, and four round holes 5 13/16 x 2 3/4 in apart. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 177.8,
+      "height": 101.6,
+      "cornerRadius": 9
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 177.8,
+        "height": 101.6,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 171.8,
+        "height": 95.6,
+        "radius": 6.8,
+        "stroke": "#111111",
+        "strokeWidth": 1,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "state",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 16,
+        "width": 74,
+        "size": 11,
+        "text": "STATE NAME",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 1
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 39,
+        "width": 129.8,
+        "size": 39,
+        "text": "123A4B",
+        "font": "barlow-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 4
+      },
+      {
+        "id": "slogan",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 83.5,
+        "width": 133.8,
+        "size": 7,
+        "text": "YOUR MOTTO",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 0.8
+      },
+      {
+        "id": "expiry",
+        "role": "sticker",
+        "type": "rect",
+        "visible": true,
+        "x": 104,
+        "y": 9.5,
+        "width": 52,
+        "height": 24,
+        "radius": 2.5,
+        "fill": "#E6E8EB",
+        "stroke": "#C9CDD3",
+        "strokeWidth": 0.6,
+        "name": "Sticker place / 贴纸位"
+      },
+      {
+        "id": "expiry-text",
+        "role": "sticker",
+        "type": "text",
+        "visible": true,
+        "x": 107,
+        "y": 15.5,
+        "width": 46,
+        "size": 12,
+        "text": "YEAR",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#6B7078",
+        "letterSpacing": 0.4
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 11.11,
+        "y": 11.9,
+        "width": 7.94,
+        "height": 7.94,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.75,
+        "y": 11.9,
+        "width": 7.94,
+        "height": 7.94,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 11.11,
+        "y": 81.75,
+        "width": 7.94,
+        "height": 7.94,
+        "asset": "hole"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 158.75,
+        "y": 81.75,
+        "width": 7.94,
+        "height": 7.94,
+        "asset": "hole"
+      }
+    ]
+  }
+}

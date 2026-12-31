@@ -1,0 +1,136 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-uniform-long-neutral",
+  "names": {
+    "en": "General · Uniform single line · neutral",
+    "zh": "通用 · 全球统一单行 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "uniform-long",
+    "order": 1,
+    "names": {
+      "en": "Uniform single line",
+      "zh": "全球统一单行"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL LLL NNNN",
+    "sample": "ABC DEF 1234",
+    "hint": {
+      "en": "Country code, then 3 letters + 4 digits",
+      "zh": "国家代码 + 3 位字母 + 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Country code",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "LLL NNNN",
+        "sample": "DEF 1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. As if one long plate were designed for the whole world: 480 x 120 mm (4:1) fits the long European recess in width and is a little taller, so that seven 70 mm characters keep generous gaps. The country code has a field of its own as wide as a character group, large enough to be read with the number, because the same number may exist in every country. The two-line plate holds the same parts in 2:1. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 120,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 120,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 92,
+        "height": 120,
+        "viewBox": [
+          0,
+          0,
+          92,
+          120
+        ],
+        "markup": "<path d=\"M0 0 H92 V120 H0 Z\" fill=\"#6B7078\"/>",
+        "name": "Code field / 代码块"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 11,
+        "y": 43,
+        "width": 70,
+        "size": 34,
+        "text": "ABC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 25,
+        "width": 364,
+        "size": 70,
+        "text": "DEF 1234",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2.5
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 477,
+        "height": 117,
+        "radius": 8.5,
+        "stroke": "#6B7078",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      }
+    ]
+  }
+}

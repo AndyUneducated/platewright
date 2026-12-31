@@ -1,0 +1,165 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-mercosur-neutral",
+  "names": {
+    "en": "Latin America · Mercosur · neutral",
+    "zh": "拉丁美洲 · 南方共同市场 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-LA",
+  "plateFormat": {
+    "id": "mercosur",
+    "order": 1,
+    "names": {
+      "en": "Mercosur",
+      "zh": "南方共同市场"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL NNN",
+    "sample": "ABC 123",
+    "hint": {
+      "en": "Letters and digits; the order differs by country",
+      "zh": "字母与数字组合，顺序因国家而异"
+    }
+  },
+  "sources": [
+    "https://www.argentina.gob.ar/normativa/nacional/norma-244472/texto",
+    "https://www.argentina.gob.ar/normativa/nacional/norma-252063/texto",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Argentina",
+    "http://www.worldlicenseplates.com/world/SA_ARGE.html"
+  ],
+  "notes": "Size and structure are taken from ar-standard, and the sources are the ones listed there; they were not opened again for this blank. A 30 mm band across the top for emblem, country name and flag, and one line of 65 mm characters below it. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 400,
+      "height": 130,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 130,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "legend-top",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 32.5,
+        "fill": "#6B7078",
+        "name": "Band / 色带"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 395,
+        "height": 125,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 5,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "top",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 120,
+        "y": 14.8,
+        "width": 160,
+        "size": 11.5,
+        "text": "YOUR TEXT",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "letterSpacing": 1.2,
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 0.6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 47.8,
+        "width": 364,
+        "size": 63.46,
+        "scaleX": 1.15,
+        "text": "ABC 123",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -5.49,
+        "wordSpacing": -1.7,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.54
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 7,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 106,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 278,
+        "y": 117.6,
+        "width": 16,
+        "height": 5.4,
+        "asset": "slot"
+      }
+    ]
+  }
+}

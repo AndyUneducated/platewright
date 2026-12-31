@@ -1,0 +1,179 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-nothing-to-declare",
+  "names": {
+    "en": "Nothing to Declare",
+    "zh": "无申报物品"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "small",
+  "setting": {
+    "id": "single-grains",
+    "names": {
+      "en": "One grain, one permit",
+      "zh": "一粒一证"
+    }
+  },
+  "category": "diplomatic",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "0.0NNN \\S",
+    "sample": "0.0425 S",
+    "hint": {
+      "en": "Seconds taken to cross the planet",
+      "zh": "穿过行星所用的秒数"
+    }
+  },
+  "sources": [],
+  "notes": "Year 3,618. A planet with a customs service must have it on both sides, and a neutrino comes in through one post and out through the other forty-two milliseconds later without having noticed either, or the planet. Both officers stamp the same line. It is the shortest file in the archive.",
+  "design": {
+    "plate": {
+      "width": 470,
+      "height": 190,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 190,
+        "fill": "#00865A"
+      },
+      {
+        "id": "planet",
+        "role": "emblem",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          470,
+          190
+        ],
+        "markup": "<circle cx=\"235\" cy=\"95\" r=\"82\" fill=\"#0FA573\" /><circle cx=\"235\" cy=\"95\" r=\"70\" fill=\"#3DBB8C\" /><circle cx=\"235\" cy=\"95\" r=\"47\" fill=\"#7ED2B0\" /><circle cx=\"235\" cy=\"95\" r=\"20\" fill=\"#C9EEDD\" />"
+      },
+      {
+        "id": "path",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          470,
+          190
+        ],
+        "markup": "<path d=\"M0 95H470\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"462\" cy=\"95\" r=\"3.6\" fill=\"#FFFFFF\" />"
+      },
+      {
+        "id": "in",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 30,
+        "width": 128,
+        "size": 34,
+        "text": "IN",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "out",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 326,
+        "y": 30,
+        "width": 128,
+        "size": 34,
+        "text": "OUT",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "nothing",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 150,
+        "width": 140,
+        "size": 11,
+        "text": "NOTHING",
+        "font": "barlow-semi-condensed",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "declare",
+        "role": "legend-bottom",
+        "type": "text",
+        "visible": true,
+        "x": 314,
+        "y": 150,
+        "width": 140,
+        "size": 11,
+        "text": "TO DECLARE",
+        "font": "barlow-semi-condensed",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.4
+      },
+      {
+        "id": "tab",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          470,
+          190
+        ],
+        "markup": "<rect x=\"172\" y=\"78\" width=\"126\" height=\"34\" fill=\"#FFFFFF\" rx=\"17\" />"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 180,
+        "y": 86,
+        "width": 110,
+        "size": 18,
+        "text": "0.0425 S",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#00573B"
+      }
+    ]
+  }
+}

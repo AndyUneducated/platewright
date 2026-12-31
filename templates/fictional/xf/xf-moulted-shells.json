@@ -1,0 +1,169 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-moulted-shells",
+  "names": {
+    "en": "Hesk Moulting Plate",
+    "zh": "赫斯克蜕壳牌"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "living",
+  "setting": {
+    "id": "growing-plates",
+    "names": {
+      "en": "Plates that grow",
+      "zh": "会长大的牌"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "N NN NNN NNNN",
+    "sample": "7 38 206 1941",
+    "hint": {
+      "en": "One number per moult, each a digit longer; the last is in force",
+      "zh": "每蜕一次壳换一个号，位数加一；最后一个有效"
+    },
+    "segments": [
+      {
+        "layer": "first",
+        "pattern": "N",
+        "sample": "7",
+        "label": {
+          "en": "First shell",
+          "zh": "第一层壳"
+        }
+      },
+      {
+        "layer": "second",
+        "pattern": "NN",
+        "sample": "38",
+        "label": {
+          "en": "Second shell",
+          "zh": "第二层壳"
+        }
+      },
+      {
+        "layer": "third",
+        "pattern": "NNN",
+        "sample": "206",
+        "label": {
+          "en": "Third shell",
+          "zh": "第三层壳"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1941",
+        "label": {
+          "en": "In force",
+          "zh": "现行号码"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 6120. The walkers of Hesk grow all their lives, and so do their plates: when a shell gets tight it splits behind the head and a larger one climbs out with a new number, one digit longer. The empties stay on the string, because the tax is charged on everything the owner has outgrown.",
+  "design": {
+    "plate": {
+      "width": 560,
+      "height": 190,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 190,
+        "fill": "#00000000"
+      },
+      {
+        "id": "shells",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 190,
+        "viewBox": [
+          0,
+          0,
+          560,
+          190
+        ],
+        "markup": "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2FA58A\"/><stop offset=\".45\" stop-color=\"#0E6B5E\"/><stop offset=\"1\" stop-color=\"#07393A\"/></linearGradient></defs><path d=\"M57.52 80.12 Q50.14 68.12 73.18 68.6\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M45.23 80.12 Q40.31 68.12 50.14 68.6\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M32.94 80.12 Q33.25 68.12 20.96 68.6\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M57.52 109.88 Q50.14 121.88 73.18 121.4\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M45.23 109.88 Q40.31 121.88 50.14 121.4\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M32.94 109.88 Q33.25 121.88 20.96 121.4\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M75.45 92.6 Q80.97 81.8 79.77 74.6\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><path d=\"M75.45 97.4 Q80.97 108.2 79.77 115.4\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><ellipse cx=\"72.57\" cy=\"95\" rx=\"5.76\" ry=\"8.16\" fill=\"#E2BE7C\" stroke=\"#A87432\" stroke-width=\"1.4\"/><path d=\"M60.9 74.36 Q74.11 80.6 73.49 95 Q74.11 109.4 60.9 115.64 Z\" fill=\"#E8C88B\" stroke=\"#A87432\" stroke-width=\"1.4\"/><path d=\"M63.05 74.84 Q44 68.12 23.72 79.16 Q12.05 87.8 12.67 95 Q12.05 102.2 23.72 110.84 Q44 121.88 63.05 115.16 Q66.12 95 63.05 74.84 Z\" fill=\"#EFD6A2\" stroke=\"#A87432\" stroke-width=\"1.4\"/><path d=\"M61.82 80.12 Q44 75.36 21.27 82.8\" fill=\"none\" stroke=\"#CFA45C\" stroke-width=\"0.72\"/><path d=\"M61.82 109.88 Q44 114.64 21.27 107.2\" fill=\"none\" stroke=\"#CFA45C\" stroke-width=\"0.72\"/><path d=\"M74.11 95 L68.58 90.2 L63.05 91.88 L59.36 95 L63.05 98.12 L68.58 99.8 Z\" fill=\"#5A3712\"/><path d=\"M147.4 71.44 Q135.73 52.44 172.21 53.2\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.85\" stroke-linecap=\"round\"/><path d=\"M127.95 71.44 Q120.16 52.44 135.73 53.2\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.85\" stroke-linecap=\"round\"/><path d=\"M108.49 71.44 Q108.98 52.44 89.52 53.2\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.85\" stroke-linecap=\"round\"/><path d=\"M147.4 118.56 Q135.73 137.56 172.21 136.8\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.85\" stroke-linecap=\"round\"/><path d=\"M127.95 118.56 Q120.16 137.56 135.73 136.8\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.85\" stroke-linecap=\"round\"/><path d=\"M108.49 118.56 Q108.98 137.56 89.52 136.8\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.85\" stroke-linecap=\"round\"/><path d=\"M175.8 91.2 Q184.54 74.1 182.64 62.7\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><path d=\"M175.8 98.8 Q184.54 115.9 182.64 127.3\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><ellipse cx=\"171.24\" cy=\"95\" rx=\"9.12\" ry=\"12.92\" fill=\"#E2BE7C\" stroke=\"#A87432\" stroke-width=\"1.4\"/><path d=\"M152.75 62.32 Q173.67 72.2 172.69 95 Q173.67 117.8 152.75 127.68 Z\" fill=\"#E8C88B\" stroke=\"#A87432\" stroke-width=\"1.4\"/><path d=\"M156.16 63.08 Q126 52.44 93.9 69.92 Q75.41 83.6 76.39 95 Q75.41 106.4 93.9 120.08 Q126 137.56 156.16 126.92 Q161.02 95 156.16 63.08 Z\" fill=\"#EFD6A2\" stroke=\"#A87432\" stroke-width=\"1.4\"/><path d=\"M154.21 71.44 Q126 63.9 90.01 75.68\" fill=\"none\" stroke=\"#CFA45C\" stroke-width=\"1.14\"/><path d=\"M154.21 118.56 Q126 126.1 90.01 114.32\" fill=\"none\" stroke=\"#CFA45C\" stroke-width=\"1.14\"/><path d=\"M173.67 95 L164.91 87.4 L156.16 90.06 L150.32 95 L156.16 99.94 L164.91 102.6 Z\" fill=\"#5A3712\"/><path d=\"M276.67 59.04 Q258.85 30.04 314.53 31.2\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"4.35\" stroke-linecap=\"round\"/><path d=\"M246.97 59.04 Q235.09 30.04 258.85 31.2\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"4.35\" stroke-linecap=\"round\"/><path d=\"M217.27 59.04 Q218.02 30.04 188.32 31.2\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"4.35\" stroke-linecap=\"round\"/><path d=\"M276.67 130.96 Q258.85 159.96 314.53 158.8\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"4.35\" stroke-linecap=\"round\"/><path d=\"M246.97 130.96 Q235.09 159.96 258.85 158.8\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"4.35\" stroke-linecap=\"round\"/><path d=\"M217.27 130.96 Q218.02 159.96 188.32 158.8\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"4.35\" stroke-linecap=\"round\"/><path d=\"M320 89.2 Q333.34 63.1 330.44 45.7\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.9\" stroke-linecap=\"round\"/><path d=\"M320 100.8 Q333.34 126.9 330.44 144.3\" fill=\"none\" stroke=\"#A87432\" stroke-width=\"2.9\" stroke-linecap=\"round\"/><ellipse cx=\"313.04\" cy=\"95\" rx=\"13.92\" ry=\"19.72\" fill=\"#E2BE7C\" stroke=\"#A87432\" stroke-width=\"2.0300000000000002\"/><path d=\"M284.83 45.12 Q316.76 60.2 315.27 95 Q316.76 129.8 284.83 144.88 Z\" fill=\"#E8C88B\" stroke=\"#A87432\" stroke-width=\"2.0300000000000002\"/><path d=\"M290.03 46.28 Q244 30.04 195 56.72 Q166.79 77.6 168.28 95 Q166.79 112.4 195 133.28 Q244 159.96 290.03 143.72 Q297.45 95 290.03 46.28 Z\" fill=\"#EFD6A2\" stroke=\"#A87432\" stroke-width=\"2.0300000000000002\"/><path d=\"M287.06 59.04 Q244 47.53 189.06 65.51\" fill=\"none\" stroke=\"#CFA45C\" stroke-width=\"1.74\"/><path d=\"M287.06 130.96 Q244 142.47 189.06 124.49\" fill=\"none\" stroke=\"#CFA45C\" stroke-width=\"1.74\"/><path d=\"M316.76 95 L303.39 83.4 L290.03 87.46 L281.12 95 L290.03 102.54 L303.39 106.6 Z\" fill=\"#5A3712\"/><path d=\"M472.31 42.92 Q446.5 0.92 527.14 2.6\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M429.3 42.92 Q412.1 0.92 446.5 2.6\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M386.29 42.92 Q387.37 0.92 344.36 2.6\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M472.31 147.08 Q446.5 189.08 527.14 187.4\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M429.3 147.08 Q412.1 189.08 446.5 187.4\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M386.29 147.08 Q387.37 189.08 344.36 187.4\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"6.3\" stroke-linecap=\"round\"/><path d=\"M535.07 86.6 Q554.39 48.8 550.19 23.6\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><path d=\"M535.07 103.4 Q554.39 141.2 550.19 166.4\" fill=\"none\" stroke=\"#052B2D\" stroke-width=\"4.2\" stroke-linecap=\"round\"/><ellipse cx=\"524.99\" cy=\"95\" rx=\"20.16\" ry=\"28.56\" fill=\"#0A4A46\" stroke=\"#052B2D\" stroke-width=\"3\"/><path d=\"M484.14 22.76 Q530.37 44.6 528.22 95 Q530.37 145.4 484.14 167.24 Z\" fill=\"#0B544E\" stroke=\"#052B2D\" stroke-width=\"3\"/><path d=\"M491.66 24.44 Q425 0.92 354.04 39.56 Q313.18 69.8 315.33 95 Q313.18 120.2 354.04 150.44 Q425 189.08 491.66 165.56 Q502.41 95 491.66 24.44 Z\" fill=\"url(#g)\" stroke=\"#052B2D\" stroke-width=\"3\"/><path d=\"M487.36 42.92 Q425 26.25 345.44 52.29\" fill=\"none\" stroke=\"#5CC7A6\" stroke-width=\"2.52\"/><path d=\"M487.36 147.08 Q425 163.75 345.44 137.71\" fill=\"none\" stroke=\"#5CC7A6\" stroke-width=\"2.52\"/><path d=\"M365.86 34.52 Q425 12.68 473.38 30.32\" fill=\"none\" stroke=\"#B9F2D6\" stroke-width=\"4\" stroke-linecap=\"round\"/>"
+      },
+      {
+        "id": "first",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 25,
+        "y": 86.5,
+        "width": 24,
+        "size": 17,
+        "text": "7",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A4A17"
+      },
+      {
+        "id": "second",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 91,
+        "y": 82,
+        "width": 48,
+        "size": 26,
+        "text": "38",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A4A17"
+      },
+      {
+        "id": "third",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 183,
+        "y": 74,
+        "width": 88,
+        "size": 42,
+        "text": "206",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#7A4A17"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 338,
+        "y": 65,
+        "width": 140,
+        "size": 64,
+        "text": "1941",
+        "font": "bebas-neue",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#F4FFE6",
+        "stroke": "#052B2D",
+        "strokeWidth": 1.5,
+        "letterSpacing": 1
+      }
+    ]
+  }
+}

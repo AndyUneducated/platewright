@@ -46,7 +46,14 @@
         "worlds",
         "deep",
         "minds",
-        "rites"
+        "rites",
+        "issuers",
+        "living",
+        "unread",
+        "laws",
+        "tongues",
+        "senses",
+        "small"
       ]
     },
     "setting": {
@@ -62,6 +69,35 @@
         },
         "names": {
           "$ref": "#/$defs/names"
+        }
+      }
+    },
+    "plateFormat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "order",
+        "names",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "kind": {
+          "enum": [
+            "neutral",
+            "coloured",
+            "style"
+          ]
         }
       }
     },

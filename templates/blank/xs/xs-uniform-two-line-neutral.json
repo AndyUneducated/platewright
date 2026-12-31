@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-uniform-two-line-neutral",
+  "names": {
+    "en": "General · Uniform two lines · neutral",
+    "zh": "通用 · 全球统一双行 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "uniform-two-line",
+    "order": 2,
+    "names": {
+      "en": "Uniform two lines",
+      "zh": "全球统一双行"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL LLL NNNN",
+    "sample": "ABC DEF 1234",
+    "hint": {
+      "en": "Country code and 3 letters above, 4 digits below",
+      "zh": "上行国家代码 + 3 位字母，下行 4 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Country code",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "DEF",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. The partner of the uniform single line for short recesses: 300 x 150 mm (2:1) goes into the North American 12 x 6 in place and the two-line places of Europe and Japan. The same parts in the same order: code field and letters above, digits below, every character of the number 54 mm tall. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 300,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 150,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 92,
+        "height": 74,
+        "viewBox": [
+          0,
+          0,
+          92,
+          74
+        ],
+        "markup": "<path d=\"M0 0 H92 V74 H0 Z\" fill=\"#6B7078\"/>",
+        "name": "Code field / 代码块"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 12,
+        "y": 21.5,
+        "width": 70,
+        "size": 32,
+        "text": "ABC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 2
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 104,
+        "y": 13,
+        "width": 182,
+        "size": 54,
+        "text": "DEF",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 18,
+        "y": 82,
+        "width": 264,
+        "size": 54,
+        "text": "1234",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 18
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.5,
+        "y": 1.5,
+        "width": 297,
+        "height": 147,
+        "radius": 8.5,
+        "stroke": "#6B7078",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      }
+    ]
+  }
+}

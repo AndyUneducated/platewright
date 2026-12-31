@@ -1,0 +1,208 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-eu-motorcycle-neutral",
+  "names": {
+    "en": "Europe · EU motorcycle · neutral",
+    "zh": "欧洲 · 欧盟摩托车 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-EU",
+  "plateFormat": {
+    "id": "eu-motorcycle",
+    "order": 3,
+    "names": {
+      "en": "EU motorcycle",
+      "zh": "欧盟摩托车"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LL LL NN",
+    "sample": "AB CD 12",
+    "hint": {
+      "en": "2 letters above; 2 letters and 2 digits below",
+      "zh": "上行 2 位字母，下行 2 位字母 + 2 位数字"
+    },
+    "segments": [
+      {
+        "layer": "district",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "District",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "CD",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN",
+        "sample": "12",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.gesetze-im-internet.de/fzv_2023/anlage_4.html",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Deutschland)"
+  ],
+  "notes": "Size and structure are taken from de-motorcycle, and the sources are the ones listed there; they were not opened again for this blank. Country band beside the upper line, 49 mm characters, and room for two seals between the lines, marked by thin circles. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 220,
+      "height": 200,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 220,
+        "height": 200,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "band",
+        "role": "band-left",
+        "type": "rect",
+        "visible": true,
+        "x": 4.5,
+        "y": 4.5,
+        "width": 40,
+        "height": 88,
+        "fill": "#6B7078",
+        "name": "Band / 色带"
+      },
+      {
+        "id": "band-text",
+        "role": "band-left",
+        "type": "text",
+        "visible": true,
+        "x": 5.5,
+        "y": 61.5,
+        "width": 38,
+        "size": 20,
+        "text": "A",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 2.5,
+        "y": 2.5,
+        "width": 215,
+        "height": 195,
+        "radius": 9,
+        "stroke": "#111111",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "district",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90.5,
+        "y": 11.2,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "AB",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "seal-1",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 72,
+        "y": 82.5,
+        "width": 35,
+        "height": 35,
+        "stroke": "#A9AEB6",
+        "strokeWidth": 1,
+        "name": "Seal place / 贴标位"
+      },
+      {
+        "id": "seal-2",
+        "role": "sticker",
+        "type": "ellipse",
+        "visible": true,
+        "x": 132,
+        "y": 77.5,
+        "width": 45,
+        "height": 45,
+        "stroke": "#A9AEB6",
+        "strokeWidth": 1,
+        "name": "Seal place / 贴标位"
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 28.8,
+        "y": 141.2,
+        "width": 79,
+        "size": 47.52,
+        "scaleX": 1.23,
+        "text": "CD",
+        "font": "share-tech-mono",
+        "align": "middle",
+        "letterSpacing": -5.14,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.48
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 116.2,
+        "y": 141.3,
+        "width": 75,
+        "size": 47.35,
+        "scaleX": 1.18,
+        "text": "12",
+        "font": "share-tech",
+        "align": "middle",
+        "letterSpacing": -0.02,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 1.65
+      }
+    ]
+  }
+}

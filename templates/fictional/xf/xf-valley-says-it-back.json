@@ -1,0 +1,262 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-valley-says-it-back",
+  "names": {
+    "en": "The Valley Says It Back",
+    "zh": "山谷复述"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "issuers",
+  "setting": {
+    "id": "places-that-sign",
+    "names": {
+      "en": "Places that sign for themselves",
+      "zh": "自行签发之地"
+    }
+  },
+  "category": "passenger",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "LLLLLL",
+    "sample": "KORAMI",
+    "hint": {
+      "en": "The name as shouted; the valley repeats it",
+      "zh": "喊出的名字，山谷随后复述"
+    },
+    "letters": "AEIOKLMNRSTV",
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "LLLLLL",
+        "sample": "KORAMI"
+      },
+      {
+        "layer": "echo1",
+        "pattern": "",
+        "sample": "KORAMI",
+        "mirror": {
+          "of": "serial"
+        }
+      },
+      {
+        "layer": "echo2",
+        "pattern": "",
+        "sample": "· O · A · I",
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "A": "A",
+            "E": "E",
+            "I": "I",
+            "O": "O",
+            "K": "·",
+            "L": "·",
+            "M": "·",
+            "N": "·",
+            "R": "·",
+            "S": "·",
+            "T": "·",
+            "V": "·"
+          },
+          "separator": " "
+        }
+      },
+      {
+        "layer": "echo3",
+        "pattern": "",
+        "sample": "· O · A · I",
+        "mirror": {
+          "of": "serial",
+          "letters": {
+            "A": "A",
+            "E": "E",
+            "I": "I",
+            "O": "O",
+            "K": "·",
+            "L": "·",
+            "M": "·",
+            "N": "·",
+            "R": "·",
+            "S": "·",
+            "T": "·",
+            "V": "·"
+          },
+          "separator": " "
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 3,940. To enter the Orrin valley one shouts one's name, and is admitted if the valley repeats it. The consonants stay with the first cliff; what comes back from the last is all vowels, and that is the registration. Nobody has ever been refused, but some are answered late.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 340,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 340,
+        "fill": "#FFE2C2"
+      },
+      {
+        "id": "sun",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 340,
+        "viewBox": [
+          0,
+          0,
+          320,
+          340
+        ],
+        "markup": "<circle cx=\"160\" cy=\"82\" r=\"26\" fill=\"#FFF6DC\" />"
+      },
+      {
+        "id": "ridge1",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 340,
+        "viewBox": [
+          0,
+          0,
+          320,
+          340
+        ],
+        "markup": "<path d=\"M0 92L46 70L92 104L140 128L160 134L186 124L228 96L276 66L320 88L320 340L0 340Z\" fill=\"#F6B79E\" />"
+      },
+      {
+        "id": "ridge2",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 340,
+        "viewBox": [
+          0,
+          0,
+          320,
+          340
+        ],
+        "markup": "<path d=\"M0 120L40 112L82 142L128 174L160 186L196 170L246 134L290 108L320 116L320 340L0 340Z\" fill=\"#D97F8E\" />"
+      },
+      {
+        "id": "ridge3",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 340,
+        "viewBox": [
+          0,
+          0,
+          320,
+          340
+        ],
+        "markup": "<path d=\"M0 170L44 164L88 200L130 226L160 236L200 222L250 182L292 160L320 170L320 340L0 340Z\" fill=\"#94508A\" />"
+      },
+      {
+        "id": "ridge4",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 340,
+        "viewBox": [
+          0,
+          0,
+          320,
+          340
+        ],
+        "markup": "<path d=\"M0 232L40 232L90 262L130 276L160 280L200 272L250 246L286 230L320 232L320 340L0 340Z\" fill=\"#4A2A68\" />"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 20,
+        "y": 284,
+        "width": 280,
+        "size": 40,
+        "text": "KORAMI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE9CF",
+        "letterSpacing": 4
+      },
+      {
+        "id": "echo1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 241,
+        "width": 168,
+        "size": 24,
+        "text": "KORAMI",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFD9C8",
+        "letterSpacing": 3
+      },
+      {
+        "id": "echo2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 90,
+        "y": 196,
+        "width": 140,
+        "size": 15,
+        "text": "· O · A · I",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFE6DC",
+        "letterSpacing": 3
+      },
+      {
+        "id": "echo3",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 115,
+        "y": 150,
+        "width": 90,
+        "size": 9.5,
+        "text": "· O · A · I",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#8A3F55",
+        "letterSpacing": 2
+      }
+    ]
+  }
+}

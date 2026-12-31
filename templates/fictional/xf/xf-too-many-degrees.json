@@ -1,0 +1,166 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-too-many-degrees",
+  "names": {
+    "en": "Surveyors of Orb, Excess 72°",
+    "zh": "奥布测量队·盈余 72°"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "laws",
+  "setting": {
+    "id": "measured-numbers",
+    "names": {
+      "en": "Measured numbers",
+      "zh": "量得之数"
+    }
+  },
+  "category": "other",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "NN°NN°NN° +NN°",
+    "sample": "81°77°94° +72°",
+    "hint": {
+      "en": "Three measured angles + the excess; the angles must add up to 180° plus the excess. The triangle shown is 81°, 77°, 94°",
+      "zh": "三个实测角 + 盈余；三角之和须等于 180° 加盈余。图中三角形为 81°、77°、94°"
+    },
+    "segments": [
+      {
+        "layer": "a",
+        "pattern": "NN°",
+        "sample": "81°",
+        "label": {
+          "en": "First corner",
+          "zh": "第一角"
+        }
+      },
+      {
+        "layer": "b",
+        "pattern": "NN°",
+        "sample": "77°",
+        "label": {
+          "en": "Second corner",
+          "zh": "第二角"
+        }
+      },
+      {
+        "layer": "c",
+        "pattern": "NN°",
+        "sample": "94°",
+        "label": {
+          "en": "Third corner",
+          "zh": "第三角"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "+NN°",
+        "sample": "+72°",
+        "label": {
+          "en": "Left over",
+          "zh": "盈余"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "Year 3666. Half the people of Orb say the ground is flat. The surveyors answer with their plates: three taut lines walked over the ground and three corners measured, which ought to make 180 degrees and make 252. What is left over tells how large the triangle was, and is the registration; a plate from flat country would read nought, and none has ever been issued.",
+  "design": {
+    "plate": {
+      "width": 320,
+      "height": 300,
+      "cornerRadius": 0
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 300,
+        "fill": "#00000000"
+      },
+      {
+        "id": "triangle",
+        "role": "art",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 300,
+        "viewBox": [
+          0,
+          0,
+          320,
+          300
+        ],
+        "markup": "<defs><clipPath id=\"t\"><path d=\"M42 236 A567.55 567.55 0 0 0 278 236 A506.53 506.53 0 0 0 151.24 67.78 A482.35 482.35 0 0 0 42 236 Z\"/></clipPath></defs><path d=\"M42 236 A567.55 567.55 0 0 0 278 236 A506.53 506.53 0 0 0 151.24 67.78 A482.35 482.35 0 0 0 42 236 Z\" fill=\"none\" stroke=\"#12263A\" stroke-width=\"24\" stroke-linejoin=\"round\"/><path d=\"M42 236 A567.55 567.55 0 0 0 278 236 A506.53 506.53 0 0 0 151.24 67.78 A482.35 482.35 0 0 0 42 236 Z\" fill=\"#EAF6FF\"/><g clip-path=\"url(#t)\"><path d=\"M4 -10 Q-113 160 4 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 -6 Q160 -123 330 -6\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M30 -10 Q-67.5 160 30 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 20 Q160 -77.5 330 20\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M56 -10 Q-22 160 56 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 46 Q160 -32 330 46\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M82 -10 Q23.5 160 82 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 72 Q160 13.5 330 72\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M108 -10 Q69 160 108 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 98 Q160 59 330 98\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M134 -10 Q114.5 160 134 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 124 Q160 104.5 330 124\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M160 -10 Q160 160 160 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 150 Q160 150 330 150\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M186 -10 Q205.5 160 186 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 176 Q160 195.5 330 176\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M212 -10 Q251 160 212 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 202 Q160 241 330 202\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M238 -10 Q296.5 160 238 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 228 Q160 286.5 330 228\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M264 -10 Q342 160 264 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 254 Q160 332 330 254\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M290 -10 Q387.5 160 290 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 280 Q160 377.5 330 280\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M316 -10 Q433 160 316 330\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><path d=\"M-10 306 Q160 423 330 306\" fill=\"none\" stroke=\"#A9D3EE\" stroke-width=\"1.4\"/><circle cx=\"42\" cy=\"236\" r=\"62\" fill=\"#FF7A1A\"/><circle cx=\"278\" cy=\"236\" r=\"62\" fill=\"#FF7A1A\"/><circle cx=\"151.24\" cy=\"67.78\" r=\"62\" fill=\"#FF7A1A\"/></g><path d=\"M42 236 A567.55 567.55 0 0 0 278 236 A506.53 506.53 0 0 0 151.24 67.78 A482.35 482.35 0 0 0 42 236 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linejoin=\"round\"/>"
+      },
+      {
+        "id": "a",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 56,
+        "y": 213.5,
+        "width": 40,
+        "size": 15,
+        "text": "81°",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12263A"
+      },
+      {
+        "id": "b",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 226,
+        "y": 213.5,
+        "width": 40,
+        "size": 15,
+        "text": "77°",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12263A"
+      },
+      {
+        "id": "c",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 133.24,
+        "y": 92.28,
+        "width": 40,
+        "size": 15,
+        "text": "94°",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12263A"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 85.24,
+        "y": 144,
+        "width": 140,
+        "size": 44,
+        "text": "+72°",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#12263A"
+      }
+    ]
+  }
+}

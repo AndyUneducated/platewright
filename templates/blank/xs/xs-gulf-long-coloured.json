@@ -1,0 +1,174 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-gulf-long-coloured",
+  "names": {
+    "en": "Middle East · Gulf, code field · coloured",
+    "zh": "中东 · 海湾长条代码块 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-ME",
+  "plateFormat": {
+    "id": "gulf-long",
+    "order": 1,
+    "names": {
+      "en": "Gulf, code field",
+      "zh": "海湾长条代码块"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "NN NNNNN",
+    "sample": "00 12345",
+    "hint": {
+      "en": "Class code, then up to 5 digits",
+      "zh": "类别代码 + 最多 5 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "NN",
+        "sample": "00",
+        "label": {
+          "en": "Class code",
+          "zh": "类别代码"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNNNN",
+        "sample": "12345",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Arab_Emirates",
+    "https://matriculasdelmundo.com/en/united-arab-emirates.html",
+    "https://olavsplates.com/united_arab_emirates.html"
+  ],
+  "notes": "Size and structure are taken from ae-az-standard, and the sources are the ones listed there; they were not opened again for this blank. A field with the class code on the left, two or three lines of names beside it, and a number without letters at the right. The red code field of Abu Dhabi; other colours stand for other classes and emirates.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 96,
+        "height": 104,
+        "viewBox": [
+          0,
+          0,
+          96,
+          104
+        ],
+        "markup": "<path d=\"M8 0 H96 V104 H8 A8 8 0 0 1 0 96 V8 A8 8 0 0 1 8 0 Z\" fill=\"#C8201F\"/>",
+        "name": "Code field / 代码块"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 514,
+        "height": 104,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 10,
+        "y": 30,
+        "width": 82,
+        "size": 50,
+        "text": "00",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 4
+      },
+      {
+        "id": "name-1",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 28,
+        "width": 130,
+        "size": 17,
+        "text": "YOUR TEXT",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "name-2",
+        "role": "legend-top",
+        "type": "text",
+        "visible": true,
+        "x": 106,
+        "y": 65,
+        "width": 130,
+        "size": 17,
+        "text": "STATE NAME",
+        "font": "overpass",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 244,
+        "y": 20.5,
+        "width": 264,
+        "size": 69,
+        "text": "12345",
+        "font": "share-tech",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 2,
+        "stroke": "#111111",
+        "strokeWidth": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-ru-coloured",
+  "names": {
+    "en": "Europe · Russian, region box · coloured",
+    "zh": "欧洲 · 俄式地区框 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-EU",
+  "plateFormat": {
+    "id": "ru",
+    "order": 6,
+    "names": {
+      "en": "Russian, region box",
+      "zh": "俄式地区框"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "L NNN LL NN",
+    "sample": "A 123 BC 00",
+    "hint": {
+      "en": "1 letter, 3 digits, 2 letters; region number at the right",
+      "zh": "1 位字母 + 3 位数字 + 2 位字母，右侧为地区号"
+    },
+    "segments": [
+      {
+        "layer": "letter-1",
+        "pattern": "L",
+        "sample": "A",
+        "label": {
+          "en": "First letter",
+          "zh": "首字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      },
+      {
+        "layer": "letters-2",
+        "pattern": "LL",
+        "sample": "BC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "region",
+        "pattern": "NN",
+        "sample": "00",
+        "label": {
+          "en": "Region",
+          "zh": "地区号"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://meganorm.ru/Data2/1/4293735/4293735079.pdf",
+    "https://legalacts.ru/doc/gost-r-50577-2018-natsionalnyi-standart-rossiiskoi-federatsii-znaki-gosudarstvennye/",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia",
+    "https://de.wikipedia.org/wiki/Kfz-Kennzeichen_(Russland)",
+    "https://ru.wikipedia.org/wiki/Регистрационные_знаки_транспортных_средств_в_России"
+  ],
+  "notes": "Size and structure are taken from ru-standard, and the sources are the ones listed there; they were not opened again for this blank. Digits 76 mm and letters 58 mm tall in one line, and a separate box at the right for the region number above the country code. Ordinary Russian plates are black on white, which is the neutral plate of this format. This one has the black on yellow of ru-public-transport, the plate of vehicles that carry passengers for hire.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 112,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 112,
+        "fill": "#FFD100"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 5,
+        "y": 5,
+        "width": 510,
+        "height": 102,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 3,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "letter-1",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 24.77,
+        "y": 37.63,
+        "width": 65.46,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "A",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 85.5,
+        "y": 20,
+        "width": 177,
+        "size": 73.01,
+        "scaleX": 1,
+        "text": "123",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -2,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.99
+      },
+      {
+        "id": "letters-2",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 258.33,
+        "y": 37.63,
+        "width": 127.34,
+        "size": 55.75,
+        "scaleX": 1.1,
+        "text": "BC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 6.42,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.25
+      },
+      {
+        "id": "divider",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 392,
+        "y": 5,
+        "width": 3,
+        "height": 102,
+        "fill": "#111111",
+        "name": "Divider / 分隔线"
+      },
+      {
+        "id": "region",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 400.01,
+        "y": 15.41,
+        "width": 96.97,
+        "size": 55.18,
+        "scaleX": 1.02,
+        "text": "00",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": -0.97,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.82
+      },
+      {
+        "id": "country",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 405,
+        "y": 79.29,
+        "width": 87,
+        "size": 19.42,
+        "scaleX": 1.3,
+        "text": "ABC",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 0,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 0.58
+      }
+    ]
+  }
+}

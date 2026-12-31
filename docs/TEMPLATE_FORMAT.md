@@ -9,10 +9,11 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `format`, `version` | Always `"platewright-template"` and `1` |
 | `id` | Kebab-case, unique, starts with the country code: `us-tx-standard`. When the coverage plan lists vehicle classes for a country, the id is `<country>-<class id>` |
 | `names` | `{ "en", "zh" }`, both required |
-| `country` | ISO 3166-1 alpha-2, upper case. For fictional plates `XF` (Dreamlands) or `XW` (Homeworld, the planet of the World Atlas project); for blank plates `XB` (standard sizes), `XR` (a real plate without its registration) or `XV` (the same from an invented plate) |
-| `subdivision` | Optional ISO 3166-2 code, `US-TX`. The places of Homeworld are `XW-RA` (Ranova), `XW-VE` (Vedra), `XW-IL` (Ilmara), `XW-CN` (China's overseas territories) and `XW-US` (California); the eras of Dreamlands are `XF-RE`, `XF-MO`, `XF-NF` and `XF-FF` |
+| `country` | ISO 3166-1 alpha-2, upper case. For fictional plates `XF` (Dreamlands) or `XW` (Homeworld, the planet of the World Atlas project); for blank plates `XB` (standard sizes), `XS` (standard formats), `XR` (the style of a real plate, without its registration) or `XV` (the same from an invented plate) |
+| `subdivision` | Optional ISO 3166-2 code, `US-TX`. The places of Homeworld are `XW-RA` (Ranova), `XW-VE` (Vedra), `XW-IL` (Ilmara), `XW-CN` (China's overseas territories) and `XW-US` (California); the eras of Dreamlands are `XF-RE`, `XF-MO`, `XF-NF` and `XF-FF`. Required for a blank plate, where it is the [group](#blank-plates) |
 | `scene`, `setting` | Where a plate of Dreamlands is at home. Required for `XF`, not allowed elsewhere. See [below](#eras-scenes-and-settings) |
 | `series` | Optional, for a set of plates of one design system. See [below](#sets) |
+| `plateFormat` | The standard format of a blank plate. Required for `XS`, allowed for `XR`. See [below](#blank-plates) |
 | `category` | `passenger commercial motorcycle electric government diplomatic police military temporary historic other` |
 | `fidelity` | `faithful`: size, layout, colours, typeface character and recognisable artwork all match. `likeness`: recognisable, but something notable is simplified or uncertain. `fictional`, `blank` |
 | `era` | Optional: when plates of this kind are or were issued, `"2011-present"`. See [below](#era) |
@@ -28,7 +29,7 @@ One template is one file: `templates/<continent>/<country>/<id>.json`. The schem
 | `verified` | Optional date, `"2026-12-27"`: the day you compared the size, colours, lettering, layout and serial format with the pages in `sources`, one by one, and fixed what differed. Leave it out when you could not open the sources or a property could not be checked |
 | `design` | `{ "plate": { "width", "height", "cornerRadius" }, "layers": [] }` |
 
-Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf`, `fictional/xw`, `blank/xb`, `blank/xr` and `blank/xv`.
+Folders: `africa asia europe north-america oceania south-america` with the lower-case country code, `fictional/xf`, `fictional/xw`, `blank/xb`, `blank/xs`, `blank/xr` and `blank/xv`.
 
 ## Era
 
@@ -63,6 +64,13 @@ Every plate of Dreamlands (`XF`) has all three. They decide on which page and sh
 | `deep` | Deep space | Interplanetary and interstellar space, ships |
 | `minds` | Minds and creatures | Machines, living things and other species as issuers or bearers |
 | `rites` | Rites and games | Ceremony, sport, pilgrimage, mourning, festival, play |
+| `issuers` | Issuers that are not people | Rivers, tides, colonies, cities and other things that grant the identity themselves |
+| `living` | Living plates | Plates that are alive or change: they grow, moult, breed, age |
+| `unread` | Plates without a reader | Written for a reader who does not exist, cannot see, or must not read |
+| `laws` | Number and nature | The registration is proved or measured, not assigned: mathematics and physics as the authority |
+| `tongues` | The end of language | Peoples without numerals or letters: colour, rhythm, silence, erasure |
+| `senses` | Taste, smell and touch | Plates that are not read by eye; the picture is their recipe or chart |
+| `small` | The very small | Microbes, spores, dust, tiny machines, with all the paperwork |
 
 `setting` is the finer place or milieu within the scene, named so that several plates can share it:
 
@@ -73,6 +81,30 @@ Every plate of Dreamlands (`XF`) has all three. They decide on which page and sh
 ```
 
 An `id` has the same names in every template, and within one era it belongs to one scene. When a scene has more than 30 plates in an era, the page shows a shelf for each setting instead; settings with fewer than 3 plates share one. So aim for settings of 3 to 12 plates, not for one setting per plate.
+
+## Blank plates
+
+`subdivision` is the group in which a blank plate stands.
+
+| Collection | Groups |
+|---|---|
+| `XB` Standard sizes, by shape | `XB-LO` long, `XB-NA` North American shape (about 2:1, one line), `XB-SQ` two lines or square, `XB-SM` motorcycle and small |
+| `XS` Standard formats and `XR` Real styles, by region: `XS-EU`, `XR-EU` | `EU` Europe, `NA` North America, `EA` East Asia, `SA` South and Southeast Asia, `ME` Middle East, `LA` Latin America, `OC` Oceania, `AF` Africa, `GE` general |
+| `XV` Invented styles, by manner | `XV-RE` retro, `XV-LA` landscape, `XV-MI` minimal and formal, `XV-TE` graphic and technical |
+
+`names` are the group or region, then the format or style, then the variant: "Europe · EU single line · neutral". The interface shows the size, so it is not part of the name. `category` is `other`. No country's name, emblem or flag is on the plate; the text says `STATE NAME`, `ABC 123` and the like.
+
+A standard format is a size with a structure, and always two templates:
+
+```json
+"country": "XS",
+"subdivision": "XS-EU",
+"plateFormat": { "id": "eu-long", "order": 1, "names": { "en": "EU single line", "zh": "欧盟单行" }, "kind": "neutral" }
+```
+
+- `kind` is `neutral` (black, white and grey) or `coloured` (the colours that system typically has). Both plates have the same `order`, `names`, region and size, and no other format of the region has the same `order`.
+- A plate of `XR` that is a style of a format has the same `plateFormat` with the kind `style`. It then stands before the others of its region.
+- A format of a region has `sources` and `notes` that say where size and structure come from. One in `XS-GE` is a proposal of this project: `sources` is empty, and `notes` say that it is no standard and why it is shaped so.
 
 ## Sets
 
@@ -210,6 +242,6 @@ The Parts panel switches all layers of a role together, so give related layers t
 
 ## What the validator checks
 
-Warnings: an `era` that does not say whether the plate is still issued, among others. Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, era, scene and setting of a Dreamlands plate, and what the templates of a setting have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
+Warnings: an `era` that does not say whether the plate is still issued, among others. Errors: schema, folder and file name, unique ids, both languages, known country, subdivision, font and asset, clean `svg` markup, one `base` and one `serial`, sample against pattern (all digits in one set of numerals), mirrors (source, letter map, derived sample), check letter, sources and notes, what the templates of a series have to agree on, era, scene and setting of a Dreamlands plate, group of a blank plate, both plates of a standard format and what they have to agree on, and what the templates of a setting have to agree on, `verified` (a real date, not in the future, with at least one source), layers inside the plate (0.5 mm tolerance, `art` excepted), text that overflows without `squeeze`, characters no font can draw, segments that do not fit their layers, U+FFFC without `inline` and the reverse.
 
 Warnings: stretched artwork, text squeezed below 70 percent, a Chinese name without Chinese characters.

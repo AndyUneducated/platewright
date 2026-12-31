@@ -1,0 +1,242 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-gulf-grid-coloured",
+  "names": {
+    "en": "Middle East · Gulf, grid · coloured",
+    "zh": "中东 · 海湾分格侧条 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-ME",
+  "plateFormat": {
+    "id": "gulf-grid",
+    "order": 2,
+    "names": {
+      "en": "Gulf, grid",
+      "zh": "海湾分格侧条"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "NNNN LLL",
+    "sample": "1234 ABC",
+    "hint": {
+      "en": "4 digits + 3 letters, written twice",
+      "zh": "4 位数字 + 3 位字母，上下各写一遍"
+    },
+    "segments": [
+      {
+        "layer": "serial",
+        "pattern": "NNNN",
+        "sample": "1234",
+        "label": {
+          "en": "Digits",
+          "zh": "数字"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "digits-top",
+        "pattern": "",
+        "sample": "1234",
+        "label": {
+          "en": "Digits, upper line",
+          "zh": "上行数字"
+        },
+        "mirror": {
+          "of": "serial"
+        }
+      },
+      {
+        "layer": "letters-top",
+        "pattern": "",
+        "sample": "ABC",
+        "label": {
+          "en": "Letters, upper line",
+          "zh": "上行字母"
+        },
+        "mirror": {
+          "of": "letters"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Saudi_Arabia",
+    "https://olavsplates.com/saudi_arabia.html",
+    "https://www.matriculasdelmundo.com/en/saudi-arabia.html"
+  ],
+  "notes": "Size and structure are taken from sa-standard and sa-commercial, and the sources are the ones listed there; they were not opened again for this blank. Four boxes, digits on the left and letters on the right, each written twice for two scripts, and a strip at the right for emblem, country and class. The blue strip of commercial vehicles; that of private ones is white, as on the neutral plate.",
+  "design": {
+    "plate": {
+      "width": 335,
+      "height": 155,
+      "cornerRadius": 12
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 335,
+        "height": 155,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "strip",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 286,
+        "y": 3,
+        "width": 46,
+        "height": 149,
+        "viewBox": [
+          0,
+          0,
+          46,
+          149
+        ],
+        "markup": "<path d=\"M0 0 H38 A8 8 0 0 1 46 8 V141 A8 8 0 0 1 38 149 H0 Z\" fill=\"#2F78BF\"/>",
+        "name": "Side strip / 侧条"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 3,
+        "width": 329,
+        "height": 149,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "divider-row",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3,
+        "y": 76.3,
+        "width": 283,
+        "height": 2.4,
+        "fill": "#111111",
+        "name": "Row divider / 横向分隔线"
+      },
+      {
+        "id": "divider-column",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 170,
+        "y": 3,
+        "width": 2.4,
+        "height": 149,
+        "fill": "#111111",
+        "name": "Column divider / 纵向分隔线"
+      },
+      {
+        "id": "divider-strip",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 284.6,
+        "y": 3,
+        "width": 2.4,
+        "height": 149,
+        "fill": "#111111",
+        "name": "Side strip divider / 侧条分隔线"
+      },
+      {
+        "id": "digits-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 14.5,
+        "width": 146,
+        "size": 52.6,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letters-top",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 21.4,
+        "width": 106,
+        "size": 38.8,
+        "text": "ABC",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.2,
+        "letterSpacing": 8,
+        "scaleX": 0.88
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 89,
+        "width": 146,
+        "size": 52.6,
+        "text": "1234",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.4
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 176,
+        "y": 95.9,
+        "width": 106,
+        "size": 38.8,
+        "text": "ABC",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 8,
+        "stroke": "#111111",
+        "strokeWidth": 2.2,
+        "scaleX": 0.88
+      }
+    ]
+  }
+}

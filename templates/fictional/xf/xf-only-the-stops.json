@@ -1,0 +1,80 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xf-only-the-stops",
+  "names": {
+    "en": "Only the Punctuation",
+    "zh": "只剩标点"
+  },
+  "country": "XF",
+  "subdivision": "XF-FF",
+  "scene": "tongues",
+  "setting": {
+    "id": "after-the-last-word",
+    "names": {
+      "en": "After the last word",
+      "zh": "最后一词之后"
+    }
+  },
+  "category": "government",
+  "fidelity": "fictional",
+  "serial": {
+    "pattern": "L L L L L",
+    "sample": ", ; ? — !",
+    "hint": {
+      "en": "Five marks, any order",
+      "zh": "五个标点，次序不限"
+    },
+    "letters": ",;:?!—…"
+  },
+  "sources": [],
+  "notes": "Year 13,700. In Low Averil the words wore out first, one after another, but the punctuation still held. It turned out to be enough for most purposes: this van belongs to the town crier, who stops at every corner, raises an eyebrow and drives on.",
+  "design": {
+    "plate": {
+      "width": 470,
+      "height": 150,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 470,
+        "height": 150,
+        "fill": "#1746C7"
+      },
+      {
+        "id": "frame",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 7,
+        "y": 7,
+        "width": 456,
+        "height": 136,
+        "fill": "#FFFFFF",
+        "radius": 6
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 24,
+        "y": 36,
+        "width": 422,
+        "size": 76,
+        "text": ", ; ? — !",
+        "font": "alfa-slab-one",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#1746C7",
+        "wordSpacing": 2
+      }
+    ]
+  }
+}

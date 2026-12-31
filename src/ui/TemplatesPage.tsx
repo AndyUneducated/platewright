@@ -7,7 +7,7 @@ import { CATEGORIES, FIDELITIES, type Design } from "../model/types";
 import { useEditor } from "../state/editor";
 import { useLibrary } from "../state/library";
 import { useUi } from "../state/ui";
-import { buildCatalogue, captionOf, flatten, longestSet, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, showsSets, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
+import { buildCatalogue, captionOf, flatten, longestSet, MINE_NODE, nodeAt, pathOf, placeOf, resultShelves, shelvesOf, showsPairs, showsSets, trail, type CatalogueNode, type Shelf } from "../templates/catalogue";
 import { filterDesigns, filterTemplates, type Library, type TemplateMeta } from "../templates/library";
 import { useGrid } from "./grid";
 import { Chevron } from "./Menu";
@@ -114,7 +114,7 @@ export function TemplatesPage({ path }: { path: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
   const byFormat = !searching && scope !== undefined && showsSets(scope) && setsBy === "format";
-  const grid = useGrid(ruler, useMemo(() => (byFormat ? longestSet(scope.metas) : 0), [byFormat, scope]));
+  const grid = useGrid(ruler, useMemo(() => (byFormat ? longestSet(scope.metas) : 0), [byFormat, scope]), useMemo(() => !searching && showsPairs(shelves), [searching, shelves]));
   const chosen = useRef(false);
   const ready = grid !== null && node !== undefined;
   useLayoutEffect(() => {

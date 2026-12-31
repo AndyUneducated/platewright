@@ -6,7 +6,7 @@ import { validateTemplate } from "../../src/model/schema";
 import { wrongCheck } from "../../src/model/ops";
 import { matchesPattern, LETTERS as DEFAULT_LETTERS, mirrorText, PLACEHOLDER, sampleSerial, segmentsOf, type SerialPart } from "../../src/model/serial";
 import { CHECKS, type CheckId } from "../../src/model/check";
-import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, SCENE_COUNTRIES, type Design, type Layer, type Series, type Template } from "../../src/model/types";
+import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, FORMAT_COUNTRY, PSEUDO_COUNTRIES, SCENE_COUNTRIES, STYLE_COUNTRY, type Design, type Layer, type PlateFormat, type Series, type Template } from "../../src/model/types";
 import { sanitizeSvg } from "../../src/render/sanitize";
 import { readEra } from "../../src/templates/classes";
 import { ensureFonts, shapeLayer } from "../../src/text/shaper";
@@ -27,6 +27,7 @@ export async function validateTemplates(files: TemplateFile[], plan: Plan, now =
   const ids = new Map<string, string>();
   const inSeries: SeriesEntry[] = [];
   const settings: SettingEntry[] = [];
+  const formats: FormatEntry[] = [];
   for (const { file, json, error } of files) {
     const add = (message: string, level: Problem["level"] = "error") => problems.push({ file, level, message });
     if (error) {
@@ -49,9 +50,11 @@ export async function validateTemplates(files: TemplateFile[], plan: Plan, now =
     await checkText(template, add);
     if (template.series) inSeries.push({ template, series: template.series, add });
     if (template.setting) settings.push({ template, setting: template.setting, add });
+    if (template.plateFormat) formats.push({ template, plateFormat: template.plateFormat, add });
   }
   checkSeries(inSeries);
   checkSettings(settings);
+  checkFormats(formats);
   return problems;
 }
 
@@ -113,6 +116,48 @@ function checkSettings(entries: SettingEntry[]) {
   }
 }
 
+interface FormatEntry {
+  template: Template;
+  plateFormat: PlateFormat;
+  add: Add;
+}
+
+/** The region of a blank plate: "EU" for "XS-EU" and "XR-EU". */
+const regionOf = (t: Template) => t.subdivision?.slice(3);
+
+/** A standard format is a neutral and a coloured plate of one size in one region, with one place there. Real styles follow a format that exists. */
+function checkFormats(entries: FormatEntry[]) {
+  const heads = new Map<string, FormatEntry>();
+  const plates = new Map<string, FormatEntry>();
+  const places = new Map<string, FormatEntry>();
+  const same = (a: PlateFormat, b: PlateFormat) => a.order === b.order && a.names.en === b.names.en && a.names.zh === b.names.zh;
+  for (const entry of entries.filter((e) => e.template.country === FORMAT_COUNTRY)) {
+    const { template: t, plateFormat: { id, kind, order }, add } = entry;
+    const head = heads.get(id) ?? entry;
+    heads.set(id, head);
+    if (!same(head.plateFormat, entry.plateFormat)) add(`format "${id}" has another order or other names in ${head.template.id}`);
+    if (head.template.subdivision !== t.subdivision) add(`format "${id}" is in ${head.template.subdivision} in ${head.template.id}`);
+    const [a, b] = [head.template.design.plate, t.design.plate];
+    if (a.width !== b.width || a.height !== b.height) add(`format "${id}" has another size in ${head.template.id}`);
+    const twin = plates.get(`${id} ${kind}`);
+    if (twin) add(`format "${id}" already has a ${kind} plate: ${twin.template.id}`);
+    plates.set(`${id} ${kind}`, entry);
+    const place = `${t.subdivision} ${order}`;
+    const rival = places.get(place) ?? entry;
+    places.set(place, rival);
+    if (rival.plateFormat.id !== id) add(`format "${id}" has the same order as "${rival.plateFormat.id}" in ${t.subdivision}: ${order}`);
+  }
+  for (const { plateFormat: { id }, add } of heads.values()) {
+    for (const kind of ["neutral", "coloured"]) if (!plates.has(`${id} ${kind}`)) add(`format "${id}" has no ${kind} plate`);
+  }
+  for (const { template: t, plateFormat, add } of entries.filter((e) => e.template.country === STYLE_COUNTRY)) {
+    const head = heads.get(plateFormat.id);
+    if (!head) add(`there is no format "${plateFormat.id}" in ${FORMAT_COUNTRY}`);
+    else if (!same(head.plateFormat, plateFormat)) add(`format "${plateFormat.id}" has another order or other names in ${head.template.id}`);
+    else if (regionOf(head.template) !== regionOf(t)) add(`format "${plateFormat.id}" is in ${head.template.subdivision}, not in the region of ${t.subdivision}`);
+  }
+}
+
 function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
   const folder = folderFor(t.country, plan);
   if (!folder) add(`country "${t.country}" is not in templates/_coverage/plan.json`);
@@ -124,10 +169,17 @@ function checkPlace(t: Template, file: string, plan: Plan, add: Add) {
   for (const field of ["scene", "setting"] as const) {
     if (!SCENE_COUNTRIES.includes(t.country) && t[field]) add(`only plates of ${SCENE_COUNTRIES.join(", ")} have a ${field}`);
   }
+  if (BLANK_COUNTRIES.includes(t.country) && !t.subdivision) add(`a blank plate needs a subdivision, its group in ${t.country}`);
+  if (t.country === FORMAT_COUNTRY && !t.plateFormat) add(`a plate of ${FORMAT_COUNTRY} needs a plateFormat`);
+  if (t.plateFormat) {
+    const { kind } = t.plateFormat;
+    if (t.country !== FORMAT_COUNTRY && t.country !== STYLE_COUNTRY) add(`only plates of ${FORMAT_COUNTRY} and ${STYLE_COUNTRY} have a plateFormat`);
+    else if ((kind === "style") !== (t.country === STYLE_COUNTRY)) add(`plateFormat.kind is "style" in ${STYLE_COUNTRY}, "neutral" or "coloured" in ${FORMAT_COUNTRY}`);
+  }
   if (t.subdivision) {
     if (!t.subdivision.startsWith(`${t.country}-`)) add(`subdivision "${t.subdivision}" does not belong to ${t.country}`);
     const known = subdivisionsOf(t.country, plan);
-    if (known && !known.some((s) => s.code === t.subdivision)) add(`subdivision "${t.subdivision}" is not in ${FICTIONAL_COUNTRIES.includes(t.country) ? "src/templates/subdivisions.ts" : "the coverage plan"}`);
+    if (known && !known.some((s) => s.code === t.subdivision)) add(`subdivision "${t.subdivision}" is not in ${PSEUDO_COUNTRIES.includes(t.country) ? "src/templates/subdivisions.ts" : "the coverage plan"}`);
   }
 }
 
@@ -137,6 +189,11 @@ function checkMetadata(t: Template, add: Add) {
   const real = isReal(t);
   if (real && t.sources.length === 0) add("a real plate needs at least one source URL");
   if (real && !t.notes) add("a real plate needs notes that say what is approximated");
+  if (t.country === FORMAT_COUNTRY) {
+    // A format of a region exists somewhere; one of the general group is our own proposal.
+    if ((regionOf(t) === "GE") !== (t.sources.length === 0)) add(`a format of a region needs sources, and one of ${FORMAT_COUNTRY}-GE, a proposal of our own, has none`);
+    if (!t.notes) add("a standard format needs notes that say where its size and structure come from");
+  }
   if (!readEra(t.era).clear) add(`era "${t.era}" does not say whether the plate is still issued; write "2016-present", "2016-2022", "2016-2016" for a plate of one year, or another form of docs/TEMPLATE_FORMAT.md`, "warning");
   if (t.notes?.startsWith("TODO")) add("notes still hold the scaffold's TODO text");
   if (!/\p{Script=Han}/u.test(t.names.zh)) add("names.zh has no Chinese characters", "warning");

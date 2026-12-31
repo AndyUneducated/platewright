@@ -1,0 +1,220 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-jp-large-coloured",
+  "names": {
+    "en": "East Asia · Japanese large · coloured",
+    "zh": "东亚 · 日本大型 · 典型配色"
+  },
+  "country": "XS",
+  "subdivision": "XS-EA",
+  "plateFormat": {
+    "id": "jp-large",
+    "order": 4,
+    "names": {
+      "en": "Japanese large",
+      "zh": "日本大型"
+    },
+    "kind": "coloured"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "",
+    "sample": "ABC 000 A 12-34",
+    "hint": {
+      "en": "Office and class above, kana and number below",
+      "zh": "上行为地名和分类号，下行为假名和号码"
+    },
+    "segments": [
+      {
+        "layer": "office",
+        "pattern": "",
+        "sample": "ABC",
+        "label": {
+          "en": "Office",
+          "zh": "地名"
+        }
+      },
+      {
+        "layer": "class",
+        "pattern": "NNN",
+        "sample": "000",
+        "label": {
+          "en": "Class",
+          "zh": "分类号"
+        }
+      },
+      {
+        "layer": "kana",
+        "pattern": "",
+        "sample": "A",
+        "label": {
+          "en": "Kana",
+          "zh": "假名"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NN-NN",
+        "sample": "12-34",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://www.mlit.go.jp/common/001461030.pdf",
+    "https://www.mlit.go.jp/common/000044670.pdf",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan",
+    "https://ja.wikipedia.org/wiki/日本のナンバープレート",
+    "https://kuruma-news.jp/post/524317",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a5/Japanese_green_on_white_license_plate.png"
+  ],
+  "notes": "Size and structure are taken from jp-large, and the sources are the ones listed there; they were not opened again for this blank. The medium layout on a plate a third larger: digits 120 mm tall, the upper line still 40 mm, four bolts. White on green, the colours of commercial vehicles; private ones have green on white.",
+  "design": {
+    "plate": {
+      "width": 440,
+      "height": 220,
+      "cornerRadius": 15
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 440,
+        "height": 220,
+        "fill": "#145239"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 3.5,
+        "y": 3.5,
+        "width": 433,
+        "height": 213,
+        "radius": 11.5,
+        "stroke": "#0D3C29",
+        "strokeWidth": 1.9,
+        "name": "Inner line / 内框线"
+      },
+      {
+        "id": "office",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 97.5,
+        "y": 22.5,
+        "width": 96,
+        "size": 40,
+        "text": "ABC",
+        "font": "mplus-rounded",
+        "align": "end",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "letterSpacing": 7
+      },
+      {
+        "id": "class",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 204,
+        "y": 22.5,
+        "width": 104,
+        "size": 40,
+        "text": "000",
+        "font": "mplus-rounded",
+        "align": "start",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "scaleX": 0.92,
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "kana",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 22,
+        "y": 117.5,
+        "width": 46,
+        "size": 40,
+        "text": "A",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 77.5,
+        "width": 346,
+        "size": 120,
+        "text": "12-34",
+        "font": "mplus-rounded",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FBFBF8",
+        "scaleX": 0.63,
+        "letterSpacing": 5
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 63,
+        "y": 28,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 338,
+        "y": 28,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 63,
+        "y": 190.5,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt"
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "visible": true,
+        "x": 338,
+        "y": 190.5,
+        "width": 14,
+        "height": 14,
+        "asset": "bolt"
+      }
+    ]
+  }
+}

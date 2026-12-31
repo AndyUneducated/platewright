@@ -1,0 +1,161 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-small-neutral",
+  "names": {
+    "en": "General · Uniform small · neutral",
+    "zh": "通用 · 统一小型牌 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "small",
+    "order": 6,
+    "names": {
+      "en": "Uniform small",
+      "zh": "统一小型牌"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL LL NNN",
+    "sample": "ABC DE 123",
+    "hint": {
+      "en": "Country code and 2 letters above, 3 digits below",
+      "zh": "上行国家代码 + 2 位字母，下行 3 位数字"
+    },
+    "segments": [
+      {
+        "layer": "code",
+        "pattern": "LLL",
+        "sample": "ABC",
+        "label": {
+          "en": "Country code",
+          "zh": "国家代码"
+        }
+      },
+      {
+        "layer": "letters",
+        "pattern": "LL",
+        "sample": "DE",
+        "label": {
+          "en": "Letters",
+          "zh": "字母"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN",
+        "sample": "123",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. One plate for motorcycles, mopeds and other light vehicles: 180 x 100 mm is close to the North American 7 x 4 in and narrow enough for a mudguard. It is the uniform two-line plate at a smaller scale: code field and letters above, digits below, the characters of the number 34 mm tall, which is enough for about 12 m by the rule of the maximum legibility format (10 minutes of arc). The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 180,
+      "height": 100,
+      "cornerRadius": 8
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 180,
+        "height": 100,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "code-field",
+        "role": "band-left",
+        "type": "svg",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 66,
+        "height": 49,
+        "viewBox": [
+          0,
+          0,
+          66,
+          49
+        ],
+        "markup": "<path d=\"M0 0 H66 V49 H0 Z\" fill=\"#6B7078\"/>",
+        "name": "Code field / 代码块"
+      },
+      {
+        "id": "code",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 9,
+        "y": 14,
+        "width": 50,
+        "size": 22,
+        "text": "ABC",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#FFFFFF",
+        "letterSpacing": 1.5
+      },
+      {
+        "id": "letters",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 76,
+        "y": 10,
+        "width": 92,
+        "size": 34,
+        "text": "DE",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 10
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 55,
+        "width": 152,
+        "size": 34,
+        "text": "123",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 18
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 1.25,
+        "y": 1.25,
+        "width": 177.5,
+        "height": 97.5,
+        "radius": 6.75,
+        "stroke": "#6B7078",
+        "strokeWidth": 2.5,
+        "name": "Border / 边框"
+      }
+    ]
+  }
+}

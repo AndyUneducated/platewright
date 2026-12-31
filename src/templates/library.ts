@@ -1,9 +1,10 @@
 /** The built-in templates: their index, which is fetched after the start, their files, which load one at a time, and finding one by place and name. */
 
 import { loadTwice } from "../load";
+import { byBlankGroup } from "./blank";
 import { countryNames, countryWords } from "./countries";
 import { GROUPS, type Group } from "./groups";
-import { ERAS, moreSubdivisions } from "./subdivisions";
+import { moreSubdivisions, ORDERED } from "./subdivisions";
 import { BLANK_COUNTRIES, FICTIONAL_COUNTRIES, PSEUDO_COUNTRIES, type Design, type LocalText, type Plate, type Template } from "../model/types";
 
 export { GROUPS, type Group };
@@ -18,7 +19,7 @@ export type TemplateMeta = Omit<Template, "design" | "format" | "version" | "sou
 };
 
 export interface Library {
-  /** In group order, so the blank plates come first. */
+  /** In group order, so the blank plates come first; those by collection, group and format. */
   list: TemplateMeta[];
   byId: ReadonlyMap<string, TemplateMeta>;
   files: Record<string, () => Promise<Template>>;
@@ -36,7 +37,7 @@ export function loadLibrary(): Promise<Library> {
   if (!library) {
     library = loadTwice(() => import("./files")).then(({ templateIndex, subdivisionNames, files }) => {
       planNames = subdivisionNames;
-      const list = [...templateIndex].sort((a, b) => GROUPS.indexOf(a.continent) - GROUPS.indexOf(b.continent));
+      const list = [...templateIndex].sort((a, b) => GROUPS.indexOf(a.continent) - GROUPS.indexOf(b.continent) || (a.continent === "blank" ? byBlankGroup(a, b) : 0));
       return { list, byId: new Map(list.map((m) => [m.id, m])), files };
     });
     library.catch(() => (library = undefined)); // allow a retry after a network error
@@ -82,7 +83,7 @@ function haystack(t: TemplateMeta): string {
   if (text === undefined) {
     const place = t.subdivision ? subdivisionName(t.subdivision) : undefined;
     text = fold(
-      [t.id, t.names.en, t.names.zh, countryWords(t.country), t.subdivision, place?.en, place?.zh, t.category, BLANK_COUNTRIES.includes(t.country) && "blank 空白", FICTIONAL_COUNTRIES.includes(t.country) && "fictional 虚构"].filter(Boolean).join(" "),
+      [t.id, t.names.en, t.names.zh, countryWords(t.country), t.subdivision, place?.en, place?.zh, t.category, t.plateFormat?.names.en, t.plateFormat?.names.zh, BLANK_COUNTRIES.includes(t.country) && "blank 空白", FICTIONAL_COUNTRIES.includes(t.country) && "fictional 虚构"].filter(Boolean).join(" "),
     );
     haystacks.set(t, text);
   }
@@ -127,13 +128,13 @@ export function filterDesigns(designs: Design[], query: string): Design[] {
 const collators = new Map<string, Intl.Collator>();
 export const collatorOf = (language: string) => collators.get(language) ?? collators.set(language, new Intl.Collator(language)).get(language) as Intl.Collator;
 
-/** Orders the subdivisions of one country: national plates first, then eras in their own order, or places by name. */
+/** Orders the subdivisions of one country: national plates first, then eras and groups in their own order, or places by name. */
 export function subdivisionOrder(country: string, language: "en" | "zh"): (a: string, b: string) => number {
   const { compare } = collatorOf(language);
-  const eras = ERAS[country] ?? [];
+  const own = ORDERED[country] ?? [];
   // National plates have no name here.
   const nameOf = (code: string) => (code === NATIONAL ? "" : subdivisionName(code)[language]);
-  return (a, b) => eras.indexOf(a) - eras.indexOf(b) || compare(nameOf(a), nameOf(b));
+  return (a, b) => own.indexOf(a) - own.indexOf(b) || compare(nameOf(a), nameOf(b));
 }
 
 /** What the menus above the template list are set to. Every level is a value or "all". "mine" stands for the collection. */

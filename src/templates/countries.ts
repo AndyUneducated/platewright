@@ -261,8 +261,9 @@ const list: Record<string, [en: string, zh: string, others?: string]> = {
   ZW: ["Zimbabwe", "津巴布韦"],
   // The collections of blank and fictional plates.
   XB: ["Standard sizes", "标准尺寸"],
-  XR: ["From real plates", "取自真实车牌"],
-  XV: ["From invented plates", "取自虚构车牌"],
+  XS: ["Standard formats", "标准版型"],
+  XR: ["Real styles", "真实风格"],
+  XV: ["Invented styles", "虚构风格"],
   XF: ["Dreamlands", "幻境", "invented 虚构"],
   XW: ["Homeworld (World Atlas)", "Homeworld（世界地图）"],
 };

@@ -167,8 +167,12 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** Stand in for a country in blank templates: standard sizes, taken from real plates, taken from invented ones. */
-export const BLANK_COUNTRIES: readonly string[] = ["XB", "XR", "XV"];
+/** Stand in for a country in blank templates, in the order of the shelves: standard sizes, standard formats, styles of real plates, styles of invented ones. */
+export const BLANK_COUNTRIES: readonly string[] = ["XB", "XS", "XR", "XV"];
+/** The collection of standard formats, each of which is a pair of plates. */
+export const FORMAT_COUNTRY = "XS";
+/** The collection whose plates may name the standard format they are a style of. */
+export const STYLE_COUNTRY = "XR";
 /** Stand in for a country in fictional templates: Dreamlands, and Homeworld, the planet of the World Atlas project. */
 export const FICTIONAL_COUNTRIES: readonly string[] = ["XF", "XW"];
 /** Codes in `country` that are no country: they have no flag and do not count towards coverage. */
@@ -177,7 +181,7 @@ export const PSEUDO_COUNTRIES: readonly string[] = [...BLANK_COUNTRIES, ...FICTI
 /** The collections whose plates are sorted by scene, and within it by setting. */
 export const SCENE_COUNTRIES: readonly string[] = ["XF"];
 /** Where a plate of these is at home, in the order of the shelves. */
-export const SCENES = ["land", "sea", "sky", "orbit", "worlds", "deep", "minds", "rites"] as const;
+export const SCENES = ["land", "sea", "sky", "orbit", "worlds", "deep", "minds", "rites", "issuers", "living", "unread", "laws", "tongues", "senses", "small"] as const;
 export type Scene = (typeof SCENES)[number];
 
 export const FIDELITIES = ["faithful", "likeness", "fictional", "blank"] as const;
@@ -253,6 +257,19 @@ export interface Series {
   member: { id: string; order: number; names: LocalText };
 }
 
+/** The two plates of a standard format, in their order, and a real style that follows it. */
+export const FORMAT_KINDS = ["neutral", "coloured", "style"] as const;
+export type FormatKind = (typeof FORMAT_KINDS)[number];
+
+/** The standard format, a size with a structure, that a blank plate shows. All with the same `id` agree on `order` and `names`. */
+export interface PlateFormat {
+  id: string;
+  /** Place among the formats of its region. */
+  order: number;
+  names: LocalText;
+  kind: FormatKind;
+}
+
 export interface Template {
   format: "platewright-template";
   version: 1;
@@ -260,12 +277,14 @@ export interface Template {
   names: LocalText;
   /** ISO 3166-1 alpha-2; or a code from FICTIONAL_COUNTRIES or BLANK_COUNTRIES. */
   country: string;
-  /** ISO 3166-2, for example "US-CA". The eras of Dreamlands have codes of the same form. */
+  /** ISO 3166-2, for example "US-CA". The eras of Dreamlands and the groups of the blank plates have codes of the same form. */
   subdivision?: string;
   /** Set for the plates of SCENE_COUNTRIES, and only for them. */
   scene?: Scene;
   /** The finer place or milieu within the scene, which several plates share. All with the same `id` agree on `names`. */
   setting?: { id: string; names: LocalText };
+  /** Set for the plates of FORMAT_COUNTRY, and for those of STYLE_COUNTRY that follow a format. */
+  plateFormat?: PlateFormat;
   /** Set when the plate belongs to a set of one design system. */
   series?: Series;
   category: Category;

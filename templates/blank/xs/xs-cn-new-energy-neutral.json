@@ -1,0 +1,188 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-cn-new-energy-neutral",
+  "names": {
+    "en": "East Asia · Chinese electric · neutral",
+    "zh": "东亚 · 中国新能源 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-EA",
+  "plateFormat": {
+    "id": "cn-new-energy",
+    "order": 2,
+    "names": {
+      "en": "Chinese electric",
+      "zh": "中国新能源"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LL XXNNNN",
+    "sample": "AB 123456",
+    "hint": {
+      "en": "Province and office, then 6 characters",
+      "zh": "省份简称和发牌机关字母 + 6 位号码"
+    },
+    "segments": [
+      {
+        "layer": "prefix",
+        "pattern": "",
+        "sample": "AB",
+        "label": {
+          "en": "Province and office",
+          "zh": "省份和发牌机关"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "XXNNNN",
+        "sample": "123456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/GA_36-2018.pdf",
+    "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%9C%BA%E5%8A%A8%E8%BD%A6%E5%8F%B7%E7%89%8C",
+    "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_China"
+  ],
+  "notes": "Size and structure are taken from cn-new-energy-small, and the sources are the ones listed there; they were not opened again for this blank. 40 mm longer than the ordinary plate for a sixth character, with a gradient and room for a mark between the two groups. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 480,
+      "height": 140,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 140,
+        "fill": {
+          "type": "linear",
+          "angle": 90,
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FCFCFC"
+            },
+            {
+              "offset": 0.2,
+              "color": "#F1F1F1"
+            },
+            {
+              "offset": 1,
+              "color": "#B4B7BB"
+            }
+          ]
+        }
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 4,
+        "y": 4,
+        "width": 472,
+        "height": 132,
+        "radius": 8,
+        "stroke": "#111111",
+        "strokeWidth": 4,
+        "name": "Border / 边框"
+      },
+      {
+        "id": "prefix",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 14,
+        "y": 26,
+        "width": 104,
+        "size": 88,
+        "text": "AB",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.79,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 159,
+        "y": 26,
+        "width": 308,
+        "size": 88,
+        "text": "123456",
+        "font": "gidole",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "scaleX": 0.79,
+        "letterSpacing": -2.4,
+        "stroke": "#111111",
+        "strokeWidth": 2
+      },
+      {
+        "id": "bolt-1",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 116,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-2",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 341,
+        "y": 8.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-3",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 116,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      },
+      {
+        "id": "bolt-4",
+        "role": "bolt",
+        "type": "asset",
+        "asset": "cn-slot",
+        "visible": true,
+        "x": 341,
+        "y": 123.5,
+        "width": 23,
+        "height": 8
+      }
+    ]
+  }
+}

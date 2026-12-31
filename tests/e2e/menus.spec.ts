@@ -215,10 +215,10 @@ test.describe("places in the template list", () => {
     const menu = menuButton(page, "Collection");
     await menu.click();
     const codes = await list(page).getByRole("option").evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.value!));
-    expect(codes).toEqual(["all", "XB", "XR", "XV"]);
+    expect(codes).toEqual(["all", "XB", "XS", "XR", "XV"]);
     await expect(list(page).locator(".flag")).toHaveCount(0);
     await page.keyboard.press("Escape");
-    for (const [code, name] of [["XB", "Standard sizes"], ["XR", "From real plates"], ["XV", "From invented plates"]] as const) {
+    for (const [code, name] of [["XB", "Standard sizes"], ["XS", "Standard formats"], ["XR", "Real styles"], ["XV", "Invented styles"]] as const) {
       await menu.click();
       const wanted = await countOf(page, code);
       expect(wanted).toBeGreaterThan(0);
@@ -226,6 +226,12 @@ test.describe("places in the template list", () => {
       await expect(menu).toHaveAccessibleName(`Collection: ${name}`);
       await expect.poll(() => count(page)).toBe(wanted);
     }
+    await pick(page, "Collection", "XS");
+    await menuButton(page, "Group").click();
+    await expect(list(page).locator(".menu-name")).toHaveText(["All groups", "Europe", "North America", "East Asia", "South and Southeast Asia", "Middle East", "Latin America", "Oceania", "Africa", "General"]);
+    const europe = await countOf(page, "XS-EU");
+    await option(page, "XS-EU").click();
+    await expect.poll(() => count(page)).toBe(europe);
   });
 
   test("fictional plates come in collections, those of Dreamlands by era and those of Homeworld by place", async ({ page }) => {

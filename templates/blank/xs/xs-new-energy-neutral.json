@@ -1,0 +1,110 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-new-energy-neutral",
+  "names": {
+    "en": "General · Electric marking · neutral",
+    "zh": "通用 · 统一新能源标识 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-GE",
+  "plateFormat": {
+    "id": "new-energy",
+    "order": 5,
+    "names": {
+      "en": "Electric marking",
+      "zh": "统一新能源标识"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LLL NNNN",
+    "sample": "ABC 1234",
+    "hint": {
+      "en": "3 letters + 4 digits",
+      "zh": "3 位字母 + 4 位数字"
+    }
+  },
+  "sources": [],
+  "notes": "A proposal of this project, not a standard and not the plate of any authority. One marking for vehicles without exhaust gases that any plate can take: a field of 64 mm at the right with a lightning bolt, and a bar along the lower edge that is seen from further away than the sign. Colour never carries the meaning alone, so the plate also works in black and white and for people who do not tell red from green. The number keeps the ordinary black on white, and 75 mm characters, so that readers and cameras need nothing new. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 520,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 520,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "energy-bar",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 100,
+        "width": 520,
+        "height": 10,
+        "fill": "#6B7078",
+        "name": "Lower bar / 底条"
+      },
+      {
+        "id": "energy-field",
+        "role": "band-right",
+        "type": "rect",
+        "visible": true,
+        "x": 456,
+        "y": 0,
+        "width": 64,
+        "height": 110,
+        "fill": "#6B7078",
+        "name": "Energy field / 能源块"
+      },
+      {
+        "id": "energy-sign",
+        "role": "band-right",
+        "type": "svg",
+        "visible": true,
+        "x": 472,
+        "y": 26,
+        "width": 32,
+        "height": 54,
+        "viewBox": [
+          0,
+          0,
+          32,
+          54
+        ],
+        "markup": "<path d=\"M20 0 L0 30 H13 L8 54 L32 20 H18 Z\" fill=\"#FFFFFF\"/>",
+        "name": "Lightning bolt / 闪电"
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 16,
+        "y": 14,
+        "width": 428,
+        "size": 74,
+        "text": "ABC 1234",
+        "font": "barlow-semi-condensed",
+        "align": "middle",
+        "fit": "squeeze",
+        "fill": "#111111",
+        "letterSpacing": 3
+      }
+    ]
+  }
+}

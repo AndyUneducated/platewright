@@ -1,0 +1,176 @@
+{
+  "format": "platewright-template",
+  "version": 1,
+  "id": "xs-ch-long-neutral",
+  "names": {
+    "en": "Europe · Swiss, no band · neutral",
+    "zh": "欧洲 · 瑞士式无色带 · 中性"
+  },
+  "country": "XS",
+  "subdivision": "XS-EU",
+  "plateFormat": {
+    "id": "ch-long",
+    "order": 5,
+    "names": {
+      "en": "Swiss, no band",
+      "zh": "瑞士式无色带"
+    },
+    "kind": "neutral"
+  },
+  "category": "other",
+  "fidelity": "blank",
+  "serial": {
+    "pattern": "LL NNN NNN",
+    "sample": "AB 123 456",
+    "hint": {
+      "en": "2 letters, then up to 6 digits",
+      "zh": "2 位字母 + 最多 6 位数字"
+    },
+    "segments": [
+      {
+        "layer": "canton",
+        "pattern": "LL",
+        "sample": "AB",
+        "label": {
+          "en": "Region",
+          "zh": "地区"
+        }
+      },
+      {
+        "layer": "serial",
+        "pattern": "NNN NNN",
+        "sample": "123 456",
+        "label": {
+          "en": "Number",
+          "zh": "号码"
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1976/2423_2423_2423/20260101/de/html/fedlex-data-admin-ch-eli-cc-1976-2423_2423_2423-20260101-de-html-3.html",
+    "https://www.astra.admin.ch/dam/de/sd-web/yfNBVitf0SK9/reflektierende-kontrollschilder.pdf",
+    "https://commons.wikimedia.org/wiki/File:Plaque_suisse_-_ZH.jpg",
+    "https://commons.wikimedia.org/wiki/File:Wappen_Z%C3%BCrich_matt.svg"
+  ],
+  "notes": "Size and structure are taken from ch-zh-rear-long, and the sources are the ones listed there; they were not opened again for this blank. No band and no printed frame: a shield at each end, two letters, a raised dot and up to six digits, 70 mm tall. The shields are plain places for arms. The neutral plate of the format: black, white and grey only, to be coloured by the user.",
+  "design": {
+    "plate": {
+      "width": 500,
+      "height": 110,
+      "cornerRadius": 10
+    },
+    "layers": [
+      {
+        "id": "base",
+        "role": "base",
+        "type": "rect",
+        "visible": true,
+        "x": 0,
+        "y": 0,
+        "width": 500,
+        "height": 110,
+        "fill": "#FFFFFF"
+      },
+      {
+        "id": "border",
+        "role": "border",
+        "type": "rect",
+        "visible": true,
+        "x": 0.6,
+        "y": 0.6,
+        "width": 498.8,
+        "height": 108.8,
+        "radius": 9.4,
+        "stroke": "#B9BDC4",
+        "strokeWidth": 0.8,
+        "name": "Edge / 边缘"
+      },
+      {
+        "id": "shield-federal",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 10,
+        "y": 32,
+        "width": 40,
+        "height": 46,
+        "asset": "shield",
+        "colors": {
+          "field": "#6B7078",
+          "line": "#6B7078"
+        },
+        "name": "Shield, left / 左盾"
+      },
+      {
+        "id": "shield-canton",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 450,
+        "y": 32,
+        "width": 40,
+        "height": 46,
+        "asset": "shield",
+        "colors": {
+          "field": "#B4B9C0",
+          "line": "#B4B9C0"
+        },
+        "name": "Shield, right / 右盾"
+      },
+      {
+        "id": "dot",
+        "role": "emblem",
+        "type": "asset",
+        "visible": true,
+        "x": 151.5,
+        "y": 50.5,
+        "width": 9,
+        "height": 9,
+        "asset": "dot",
+        "colors": {
+          "fill": "#111111"
+        }
+      },
+      {
+        "id": "canton",
+        "role": "serial-2",
+        "type": "text",
+        "visible": true,
+        "x": 57.24,
+        "y": 21.65,
+        "width": 88.2,
+        "size": 66.7,
+        "scaleX": 0.78,
+        "text": "AB",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 2.79,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 3.3
+      },
+      {
+        "id": "serial",
+        "role": "serial",
+        "type": "text",
+        "visible": true,
+        "x": 166.06,
+        "y": 21.41,
+        "width": 279.56,
+        "size": 67.18,
+        "scaleX": 0.84,
+        "text": "123 456",
+        "font": "gidole",
+        "align": "middle",
+        "letterSpacing": 1.49,
+        "wordSpacing": -17.57,
+        "fit": "squeeze",
+        "fill": "#111111",
+        "stroke": "#111111",
+        "strokeWidth": 2.82
+      }
+    ]
+  }
+}
